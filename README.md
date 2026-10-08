@@ -2,7 +2,7 @@
 
 A framework for keeping a curated knowledge base **correct over time**, not just correct on the day it was built. Agents monitor the evidence, evaluate new and changed sources against what the knowledge base already holds, and propose changes. People make the final calls.
 
-> **Status: early.** The architecture and handoff conventions below are agreed design. A prototype of the screening agents exists; the other agents are not implemented yet.
+> **Status: early.** The architecture and handoff conventions below are agreed design.
 
 ## The problem
 
@@ -80,11 +80,7 @@ These cannot be automated:
 
 ## Open decisions
 
-- [ ] Assign an owner to each agent
 - [ ] Choose the delivery mechanism between agents: a shared folder of files, a table, or a queue
-- [ ] Agree the stage-specific contracts and where their schemas live
-- [ ] Decide where escalated questions appear and who answers them
-- [ ] Define the release cadence and versioning scheme
 
 ## Status
 
@@ -111,7 +107,7 @@ Records are saved under `screening/outputs/`; the shared status index is `screen
 
 ## First use case
 
-LivingKB is being designed against the [Open Pathogen Kinetics Commons](https://openpkcommons.org) (OPKC), a harmonized database of individual-level within-host pathogen kinetics pooled from published studies. OPKC exhibits every failure mode above. The framework is meant to be domain-agnostic: admission criteria, labels and record schemas are configuration, and OPKC is the first instantiation.
+LivingKB is being designed against the [Open Pathogen Kinetics Commons](https://openpkcommons.org) (OPKC), a harmonized database of individual-level within-host pathogen kinetics pooled from published studies. OPKC exhibits every failure mode above. The framework is meant to be domain-agnostic: admission criteria, labels and record schemas are configuration, and OPKC is the first instantiation. [OPKC Source Code](https://github.com/OpenPKCommons/OPKC)
 
 ## License
 
