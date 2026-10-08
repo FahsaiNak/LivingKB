@@ -1,75 +1,103 @@
 # LivingKB
 
-A framework for keeping a curated knowledge base **correct over time**, not just correct on the day it was built.
+A framework for keeping a curated knowledge base **correct over time**, not just correct on the day it was built. Agents monitor the evidence, evaluate new and changed sources against what the knowledge base already holds, and propose changes. People make the final calls.
 
-> **Status: early.** This repository currently contains design work only — no implementation yet. The roadmap below is a plan, not a feature list.
+> **Status: early.** The architecture and handoff conventions below are agreed design. A prototype of the screening agents exists; the other agents are not implemented yet.
 
 ## The problem
 
-Most curation pipelines are one-way and one-shot: a source comes in, becomes structured records, gets published, and is never looked at again. "Done" is a terminal state.
+Most curation pipelines are one-way and one-shot: a source comes in, becomes structured records, gets published, and is never looked at again. But data that was correct when ingested can become wrong without anyone touching it:
 
-But data that was correct when ingested can become wrong without anyone touching it:
+- **Sources are superseded.** A preprint becomes a paper; v1 becomes v2 with revised numbers.
+- **Sources are corrected or withdrawn.** Errata and retractions appear, and nothing is watching.
+- **Upstream data mutates.** Records derived from live repositories or hosted datasets drift silently.
+- **The schema deepens.** New fields apply only to new records, so the corpus becomes stratified by ingestion date.
+- **State drifts.** Duplicate and contradictory entries accumulate.
 
-- **Upstream sources mutate.** Records derived from live repositories, APIs, or hosted datasets drift silently.
-- **Sources are superseded.** A preprint becomes a published paper; a draft becomes a standard; v1 becomes v2 with revised numbers.
-- **Sources are corrected or withdrawn.** Errata and retractions are issued, and nothing is watching for them.
-- **The schema deepens.** New fields apply only to new records, so the corpus becomes stratified by ingestion date and a null stops meaning anything specific.
-- **State drifts.** Duplicate and contradictory entries accumulate when curation state lives in hand-edited files.
+None of these are fixed by better ingestion. They need a maintenance cycle with people in it.
 
-None of these are fixed by better ingestion. They need a maintenance cycle.
+## The workflow
 
-## The approach
+```mermaid
+flowchart LR
+    M["Monitor"] --> R["Retrieval"]
+    R --> S["Screening"]
+    S --> A["Action<br/>recruit / revise / retire"]
+    A --> H{"Human expert"}
+    H -- approved --> P[("Published KB")]
+    P --> M
+    S -. escalated questions .-> H
+    H -. decisions as feedback .-> S
+    H -. decisions as feedback .-> A
+```
 
-LivingKB reframes a single ingestion pipeline as **four loops** running against a published dataset:
+| Agent | Triggered by | Takes | Produces |
+| --- | --- | --- | --- |
+| **Monitor** | Schedule, citation thresholds, upstream changes, or a person | The KB and its watch list | Candidate sources and change events |
+| **Retrieval** | A candidate or change event | Identifiers and links | A processed source: full text plus metadata and provenance |
+| **Screening** | A processed source | The source and a read-only index of the KB | A screening record: evidence-backed facts, an admission label, and the source's relation to existing records |
+| **Action** | A screening record | The record and the affected KB entries | A proposed change (recruit, revise or retire) with a diff, a reason and evidence |
+| **Human expert** | Escalated questions and proposed changes | The question or proposal, with its evidence | A decision, logged as feedback |
+| **Release** | Approved changes | The approved diffs | A versioned, citable dataset with a changelog |
 
-| Loop | Does what | Effect on the dataset |
-|---|---|---|
-| **Grow** | Ingests new sources | Adds records |
-| **Refresh** | Watches ingested sources for change | Corrects records |
-| **Deepen** | Revisits old sources when the schema gains a field | Adds columns |
-| **Verify** | Audits the whole corpus for drift, duplication, and gaps | Flags records |
+The same agents serve four maintenance loops: **Grow** (new sources), **Refresh** (changed sources are re-screened), **Deepen** (old sources are revisited when the schema gains a field), and **Verify** (corpus-wide audits for drift, duplicates and gaps).
 
-Plus a **Release** step that cuts a pinned, citable version — so downstream users can say *which* version of the data they used, and get it back.
+## Handoff conventions
 
-Two principles govern the design:
+Every agent hands off a plain file that matches a published JSON Schema, so no agent depends on another's framework or model. Each side validates before sending.
 
-1. **Agents do the mechanical work and surface judgment as explicit, reviewable decisions.** Curation is usually a judgment problem wearing a data-transformation costume. The goal is to concentrate expert attention on the calls that need it, not to hide them.
-2. **Changing published data is a higher bar than adding new data.** Someone may already have used the old values. Every change needs a reason, a diff, and a changelog entry.
+All outputs share one envelope:
 
-A living knowledge base is therefore a *commitment to ongoing human review*, not a way to avoid it. What automation buys is that each review arrives pre-assembled — a specific diff, with evidence, with a recommendation.
+| Field | Purpose |
+| --- | --- |
+| `schema_version`, `id`, `created_at` | Identity of the item |
+| `produced_by` | Agent, prompt and rule versions, models used: what makes two outputs comparable |
+| `subject` | The source or KB record the item is about, with a content hash of what was read |
+| `payload` | The stage-specific result (facts and label, proposed change, ...) |
+| `evidence` | For every claim: an exact quote from the source or the id of a logged tool call |
+| `confidence` | A score and the signals behind it |
+| `review` | Whether a person must look, the one question to answer, and the decision once given |
+| `trace` | The steps taken: the audit trail, not an input for decisions |
 
-## Roadmap
+Stage-specific contracts (for example the processed-source format and the screening record) are defined per stage and versioned independently.
 
-**Foundations** — required before any maintenance agent is useful:
+## Design principles
 
-- [ ] **Provenance records** — source URL, retrieval timestamp, content hash, and upstream ref per raw file. Without a content hash there is no way to detect that a source changed.
-- [ ] **Versioned schema with migrations** — so a schema change doesn't silently invalidate every prior ingest.
-- [ ] **Versioned, citable releases** — version number, changelog, frozen artifact, and ideally a minted DOI per release.
-- [ ] **A real state store** — one row per source that accumulates history, with human-readable tracking files rendered from it rather than hand-edited.
+1. **No evidence, no claim.** Every claim cites an exact quote or a logged tool call, and deterministic checks verify it before anything moves on.
+2. **Code owns the workflow; models make narrow decisions.** Routing, verification and labelling rules are deterministic and auditable. Models gather facts and argue about them.
+3. **Surface judgment, don't hide it.** Agents do the mechanical work and turn uncertain calls into one specific, reviewable question with its evidence attached.
+4. **Changing published data is a higher bar than adding new data.** Every change needs a reason, a diff, a changelog entry and human approval.
+5. **People's decisions improve the agents.** Accepted and corrected decisions are kept as feedback, so the same mistake is not made twice.
 
-**Agents** — ordered roughly by when they pay off:
+## Human gates
 
-- [ ] **Steward** (Verify) — scheduled corpus-wide health report: staleness, coverage, missingness, validation sweep, queue health. Fully autonomous; it only reports.
-- [ ] **Watcher** (Refresh) — re-fetches sources, compares hashes, checks for errata, retractions, and preprint→published transitions. Detects alone; never republishes alone.
-- [ ] **Intake** — runs the same checks on outside contributions and opens a reviewed PR. The main lever for scaling with community rather than team effort.
-- [ ] **Backfill** (Deepen) — identifies which already-ingested sources have data for a newly added field, and queues them for re-opening.
-- [ ] **Linkage** (Verify) — detects when two sources describe the same underlying entity or cohort, so it isn't counted twice. Proposes only.
-- [ ] **Follow-up** — tracks outstanding data requests and drafts reminders. Drafts only; a human sends every message.
-- [ ] **Release** — assembles the version, changelog, data dictionary, and correction notices.
-
-**Human gates** — points that cannot be automated:
+These cannot be automated:
 
 - Approving a change to already-published data
-- Approving a merge or exclusion of duplicate entities
+- Approving a merge or exclusion of duplicate entries
 - Approving a retraction or removal
 - Approving a release
 
+## Open decisions
+
+- [ ] Assign an owner to each agent
+- [ ] Choose the delivery mechanism between agents: a shared folder of files, a table, or a queue
+- [ ] Agree the stage-specific contracts and where their schemas live
+- [ ] Decide where escalated questions appear and who answers them
+- [ ] Define the release cadence and versioning scheme
+
+## Status
+
+| Component | State |
+| --- | --- |
+| Architecture and handoff conventions | Agreed draft |
+| Screening | Prototype: two orchestrations on one shared core, local models, synthetic test papers, tests |
+| Monitor, Retrieval, Action, Release | Not started |
+
 ## First use case
 
-LivingKB is being designed against the [Open Pathogen Kinetics Commons](https://openpkcommons.org) (OPKC), a harmonized database of individual-level within-host pathogen kinetics pooled from published studies. OPKC exercises every decay mode above — sources read from live GitHub repositories, preprints awaiting publication, a standing backlog of deferred fields, and duplicate entries in its tracking file.
-
-The framework is intended to be domain-agnostic; OPKC is the driving case, not the only target.
+LivingKB is being designed against the [Open Pathogen Kinetics Commons](https://openpkcommons.org) (OPKC), a harmonized database of individual-level within-host pathogen kinetics pooled from published studies. OPKC exhibits every failure mode above. The framework is meant to be domain-agnostic: admission criteria, labels and record schemas are configuration, and OPKC is the first instantiation.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
