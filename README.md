@@ -2,7 +2,7 @@
 
 A framework for keeping a curated knowledge base **correct over time**, not just correct on the day it was built. Agents monitor the evidence, evaluate new and changed sources against what the knowledge base already holds, and propose changes. People make the final calls.
 
-> **Status: early.** The architecture and handoff conventions below are agreed design. A prototype of the screening agents exists; the other agents are not implemented yet.
+> **Status: early.** The architecture and handoff conventions below are agreed design.
 
 ## The problem
 
@@ -80,11 +80,7 @@ These cannot be automated:
 
 ## Open decisions
 
-- [ ] Assign an owner to each agent
 - [ ] Choose the delivery mechanism between agents: a shared folder of files, a table, or a queue
-- [ ] Agree the stage-specific contracts and where their schemas live
-- [ ] Decide where escalated questions appear and who answers them
-- [ ] Define the release cadence and versioning scheme
 
 ## Status
 
@@ -94,24 +90,9 @@ These cannot be automated:
 | Screening | Runnable LangGraph demo: local models, synthetic papers, tests, shared screening-status index |
 | Monitor, Retrieval, Action, Release | Not started |
 
-## Run the screening demo
-
-See [screening/README.md](screening/README.md) for the workflow, schemas, local model setup, and limitations.
-
-```sh
-cd screening
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python run_demo.py --mode mock --verbose
-python -m pytest -q
-```
-
-Records are saved under `screening/outputs/`; the shared status index is `screening/outputs/paper_status_index.json`. The demo uses a stage-specific record schema; the common envelope above remains an architecture proposal.
-
 ## First use case
 
-LivingKB is being designed against the [Open Pathogen Kinetics Commons](https://openpkcommons.org) (OPKC), a harmonized database of individual-level within-host pathogen kinetics pooled from published studies. OPKC exhibits every failure mode above. The framework is meant to be domain-agnostic: admission criteria, labels and record schemas are configuration, and OPKC is the first instantiation.
+LivingKB is being designed against the [Open Pathogen Kinetics Commons](https://openpkcommons.org) (OPKC), a harmonized database of individual-level within-host pathogen kinetics pooled from published studies. OPKC exhibits every failure mode above. The framework is meant to be domain-agnostic: admission criteria, labels and record schemas are configuration, and OPKC is the first instantiation. [OPKC Source Code](https://github.com/OpenPKCommons/OPKC)
 
 ## License
 
