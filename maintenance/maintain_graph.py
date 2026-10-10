@@ -14,14 +14,14 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.prebuilt import ToolNode
 from langgraph.types import interrupt
 
-from core.checks import validate
-from core.database import apply_proposal, rows_matching
-from core.intake import screening_context
-from core.models import KBChangeProposal, ValidationResult
-from core.prompts import SCREENING_NOTE, SYSTEM_PROMPT
-from core.state import AgentState
-from core.tools import TOOLS
-from core.verifier import verify_proposal
+from agent.checks import validate
+from agent.database import apply_proposal, rows_matching
+from agent.intake import proposal_links, screening_context
+from agent.models import KBChangeProposal, ValidationResult
+from agent.prompts import SCREENING_NOTE, SYSTEM_PROMPT
+from agent.state import AgentState
+from agent.tools import TOOLS
+from agent.verifier import verify_proposal
 
 MODEL_NAME = "qwen3:4b"
 MAX_TOOL_STEPS = 8   # tool rounds per attempt (stops endless tool loops)
@@ -133,11 +133,9 @@ exact "quote" from the paper or an upstream "tool_call_id".
     proposal = proposal_llm.invoke(prompt)
 
     # Link to the screening record deterministically; never trust the LLM for ids.
-    update = {"screening_record_id": state.get("screening_record_id")}
     record = state.get("screening")
-    if record and record["paper"].get("doi"):
-        update["source_doi"] = record["paper"]["doi"]
-    proposal = proposal.model_copy(update=update)
+    if record:
+        proposal = proposal.model_copy(update=proposal_links(record))
 
     # One proposal = one attempt (previously every tool round counted).
     return {"proposal": proposal, "attempt": state.get("attempt", 0) + 1}

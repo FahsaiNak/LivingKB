@@ -26,7 +26,9 @@ LABEL_HINTS = {
     ),
     "DAI": (
         "Screening says this paper is already represented in the KB "
-        "(see kb_match). Expect 'revise', 'retire' or 'no_action', "
+        "(see kb_match). Find the existing rows with kb_match.study_id / "
+        "kb_match.doi: the paper's own DOI may be a preprint DOI that the "
+        "KB rows do not carry. Expect 'revise', 'retire' or 'no_action', "
         "not 'recruit'."
     ),
 }
@@ -128,6 +130,21 @@ def mark_status(screening_dir, key, record_id, status, **extra):
     with os.fdopen(fd, "w") as f:
         json.dump(index, f, indent=2)
     os.replace(tmp, path)
+
+
+def proposal_links(record) -> dict:
+    """Fields the graph stamps onto a proposal itself (never trusted to the LLM).
+
+    source_doi is the screened paper's DOI (a preprint DOI for preprints).
+    study_id comes from kb_match, because for a DAI paper the existing KB
+    rows are filed under the matched study, not under the preprint's DOI.
+    """
+    links = {"screening_record_id": record["record_id"],
+             "source_doi": record["paper"].get("doi")}
+    match = record.get("kb_match")
+    if match and match.get("study_id"):
+        links["study_id"] = match["study_id"]
+    return {k: v for k, v in links.items() if v}
 
 
 # ------------------------------------------------------------ prompt context

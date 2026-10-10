@@ -18,7 +18,7 @@ from pathlib import Path
 
 from langgraph.types import Command
 
-from core import intake
+from agent import intake
 from maintain_graph import graph
 
 # processing_status values this agent writes into the screener's index.

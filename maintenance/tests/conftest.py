@@ -74,3 +74,59 @@ def kb(tmp_path, monkeypatch):
         "A1,10.0000/p1,P1,0,3.2\nA1,10.0000/p1,P2,0,4.0\n")
     monkeypatch.chdir(work)
     return work
+
+
+# ====================================================================
+# Screener output: a snapshot built from the peer's real fixtures, and
+# (when the screener project is present) its REAL mock-mode output.
+# ====================================================================
+import importlib.util
+import shutil
+import subprocess
+import sys
+from pathlib import Path as _Path
+
+import screening_project
+
+
+@pytest.fixture(scope="session")
+def snapshot_dir(tmp_path_factory):
+    from screener_snapshot import build_snapshot
+    return build_snapshot(tmp_path_factory.mktemp("snapshot") / "screening")
+
+
+@pytest.fixture(scope="session")
+def live_output(tmp_path_factory):
+    """Run the peer's own mock demo (no GPU) in a throwaway copy of its project."""
+    project = screening_project.root()
+    if not (project / "run_demo.py").exists():
+        pytest.skip(f"screener project not found at {project} (set SCREENING_PROJECT)")
+    if importlib.util.find_spec("langgraph") is None:
+        pytest.skip("langgraph is not installed, so the screener cannot run")
+    work = tmp_path_factory.mktemp("live") / "screening"
+    shutil.copytree(project, work, ignore=shutil.ignore_patterns(
+        ".venv", "venv", "outputs", "__pycache__", ".pytest_cache"))
+    proc = subprocess.run([sys.executable, "run_demo.py", "--mode", "mock"],
+                          cwd=work, capture_output=True, text=True, timeout=600)
+    assert proc.returncode == 0, ("screener mock run failed:\n"
+                                  + proc.stdout[-1500:] + proc.stderr[-1500:])
+    return work
+
+
+@pytest.fixture(params=["snapshot", "live"])
+def screener_output(request, tmp_path, snapshot_dir):
+    """A private copy of a screener output folder; every test runs on both variants."""
+    src = snapshot_dir if request.param == "snapshot" else request.getfixturevalue("live_output")
+    dst = tmp_path / "screener"
+    shutil.copytree(src, dst)
+    return dst
+
+
+@pytest.fixture
+def opkc_kb(tmp_path, monkeypatch):
+    """cwd = a temp dir holding data/kb/opkc.csv (rows for the peer's p4 cohort)."""
+    work = tmp_path / "maintenance_work"
+    (work / "data" / "kb").mkdir(parents=True)
+    shutil.copy(_Path(__file__).parent / "fixtures" / "opkc_sample.csv", work / "data" / "kb" / "opkc.csv")
+    monkeypatch.chdir(work)
+    return work
