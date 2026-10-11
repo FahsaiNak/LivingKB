@@ -1,0 +1,154 @@
+"""Fetch one paper, convert it, check it, and write the screener's two files.
+
+Routes, best first:
+  jats_pmc       structured XML from Europe PMC (open-access journal papers)
+  jats_preprint  structured XML from bioRxiv/medRxiv (latest posted version)
+  pdf            an open-access PDF (publisher or preprint server), via pymupdf4llm
+
+Output, per the screening interface contract:
+  inbox/<paper_id>/paper.md
+  inbox/<paper_id>/<paper_id>.meta.json
+  inbox/papers.json          index in the shape screening/core/paper.py loads
+"""
+import hashlib
+import json
+import re
+from datetime import datetime, timezone
+
+from . import convert, sources, validate
+
+ROUTES = ("jats_pmc", "jats_preprint", "pdf")
+
+
+def paper_id_for(doi):
+    """'10.1101/2020.03.09.20032896' -> '10_1101_2020_03_09_20032896' (safe as a file name)."""
+    return re.sub(r"[^a-z0-9]+", "_", sources.normalize_doi(doi)).strip("_")
+
+
+def _now():
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def available_routes(http, doi, rec):
+    """Which routes could work for this paper, with the URL each would use."""
+    out = {}
+    if rec and rec.get("pmcid"):
+        out["jats_pmc"] = rec["pmcid"]
+    versions = sources.preprint_versions(http, doi)
+    if versions and versions[-1].get("jats_url"):
+        out["jats_preprint"] = versions[-1]["jats_url"]
+    pdfs = list((rec or {}).get("pdf_urls") or [])
+    oa, _ = sources.openalex_work(http, doi)
+    if oa and oa.get("pdf_url") and oa["pdf_url"] not in pdfs:
+        pdfs.append(oa["pdf_url"])
+    if pdfs:
+        out["pdf"] = pdfs[0]
+    return out, versions, oa
+
+
+def _convert(http, route, url, title, workdir):
+    if route == "jats_pmc":  # Europe PMC, then NCBI
+        body = sources.epmc_fulltext_xml(http, url)
+        if body is None:
+            return None, f"no PMC XML with a body for {url} (Europe PMC or NCBI)"
+        return convert.jats_to_markdown(body), None
+    status, ctype, body = http.get(url)
+    if status != 200:
+        return None, f"HTTP {status} from {url}"
+    if route == "pdf":
+        if not body.startswith(b"%PDF"):
+            return None, f"{url} did not return a PDF ({ctype})"
+        workdir.mkdir(parents=True, exist_ok=True)
+        pdf = workdir / "source.pdf"
+        pdf.write_bytes(body)
+        return convert.pdf_to_markdown(pdf, title), None
+    if not body.lstrip().startswith(b"<"):
+        return None, f"{url} did not return XML ({ctype})"
+    return convert.jats_to_markdown(body), None
+
+
+def retrieve(deps, doi, route="auto", related_versions=None):
+    """Fetch, convert, validate and (if it passes) deliver one paper. Returns a report dict."""
+    doi = sources.normalize_doi(doi)
+    pid = paper_id_for(doi)
+    rec = sources.epmc_by_doi(deps.http, doi)
+    routes, versions, oa = available_routes(deps.http, doi, rec)
+    title = (rec or {}).get("title") or (oa or {}).get("title") or doi
+    report = {"doi": doi, "paper_id": pid, "title": title, "delivered": False,
+              "routes_available": list(routes), "attempts": []}
+    if not routes:
+        report["reason"] = "no open full text found (no PMC XML, preprint XML or open PDF)"
+        return report
+
+    order = [r for r in ROUTES if r in routes] if route == "auto" else [route]
+    for r in order:
+        if r not in routes:
+            report["attempts"].append({"route": r, "error": "route not available for this paper"})
+            continue
+        conv, err = _convert(deps.http, r, routes[r], title, deps.inbox / pid)
+        if err:
+            report["attempts"].append({"route": r, "error": err})
+            continue
+        issues, fid = validate.check_markdown(conv.markdown, conv.n_figures,
+                                              reference_text=(rec or {}).get("abstract"))
+        attempt = {"route": r, "fidelity": fid, "chars": len(conv.markdown),
+                   "issues": [i.as_dict() for i in issues]}
+        report["attempts"].append(attempt)
+        if validate.has_errors(issues):
+            continue  # try the next route; the agent sees why this one failed
+
+        is_preprint = bool((rec or {}).get("is_preprint") or doi.startswith("10.1101/"))
+        md_hash = "sha256:" + hashlib.sha256(conv.markdown.encode()).hexdigest()
+        supplements = []
+        if r == "jats_pmc" and conv.supplements:
+            supplements.append(f"{sources.EPMC}/{rec['pmcid']}/supplementaryFiles")
+        elif conv.supplements:
+            supplements.append(f"https://doi.org/{doi}")  # preprint landing page lists them
+        meta = {
+            "paper_id": pid,
+            "doi": doi,
+            "title": conv.title if conv.title != "Untitled" else title,
+            "is_preprint": is_preprint,
+            "version": versions[-1]["version"] if (is_preprint and versions) else "published",
+            "paper_md": "paper.md",
+            "source_url": sources.pmc_xml_urls(routes[r])[0] if r == "jats_pmc" else routes[r],
+            "retrieved_at": _now(),
+            "content_hash": md_hash,
+            "supplement_urls": supplements,
+            "authors": (rec or {}).get("authors") or (oa or {}).get("authors") or [],
+            "published_date": (rec or {}).get("date") or (oa or {}).get("date"),
+            # Extra fields (the schema allows them): how this file was made.
+            "retrieval": {"route": r, "fidelity": fid,
+                          "warnings": [i.as_dict() for i in issues],
+                          "related_versions": related_versions or [],
+                          "reference_dois": conv.reference_dois[:200]},
+        }
+        meta_issues = validate.check_meta(meta)
+        if meta_issues:
+            attempt["issues"] += [i.as_dict() for i in meta_issues]
+            continue
+        _write(deps, pid, conv.markdown, meta)
+        report.update(delivered=True, route=r, fidelity=fid,
+                      warnings=[i.message for i in issues],
+                      sections=[l[3:] for l in conv.markdown.splitlines() if l.startswith("## ")])
+        return report
+
+    report["reason"] = "every available route failed validation; see attempts"
+    return report
+
+
+def _write(deps, pid, markdown, meta):
+    folder = deps.inbox / pid
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "paper.md").write_text(markdown)
+    (folder / f"{pid}.meta.json").write_text(json.dumps(meta, indent=2) + "\n")
+
+    # Index in the shape screening/core/paper.py's load_paper(paper_id, fixtures=inbox) reads.
+    index_path = deps.inbox / "papers.json"
+    index = json.loads(index_path.read_text()) if index_path.exists() else {}
+    index[pid] = {"file": f"{pid}/paper.md", "meta": f"{pid}/{pid}.meta.json",
+                  "doi": meta["doi"], "title": meta["title"],
+                  "is_preprint": meta["is_preprint"], "version": meta["version"],
+                  "source_url": meta["source_url"], "retrieved_at": meta["retrieved_at"],
+                  "gold_label": deps.gold_labels.get(meta["doi"])}
+    index_path.write_text(json.dumps(index, indent=2) + "\n")
