@@ -41,8 +41,10 @@ def available_routes(http, doi, rec):
     oa, _ = sources.openalex_work(http, doi)
     if oa and oa.get("pdf_url") and oa["pdf_url"] not in pdfs:
         pdfs.append(oa["pdf_url"])
+    if rec and rec.get("pmcid"):  # Europe PMC renders a PDF for many PMC articles
+        pdfs.append(f"https://europepmc.org/articles/{rec['pmcid']}?pdf=render")
     if pdfs:
-        out["pdf"] = pdfs[0]
+        out["pdf"] = list(dict.fromkeys(pdfs))  # every candidate URL, tried in order
     return out, versions, oa
 
 
@@ -52,16 +54,27 @@ def _convert(http, route, url, title, workdir):
         if body is None:
             return None, f"no PMC XML with a body for {url} (Europe PMC or NCBI)"
         return convert.jats_to_markdown(body), None
+    if route == "pdf":  # several candidate URLs; publishers often refuse scripted downloads
+        errors = []
+        for u in url:
+            try:
+                status, ctype, body = http.get(u)
+            except Exception as e:  # timeouts, TLS errors: try the next URL
+                errors.append(f"{u}: {type(e).__name__}")
+                continue
+            if status != 200 or not body.startswith(b"%PDF"):
+                errors.append(f"HTTP {status} from {u}" if status != 200 else f"{u} is not a PDF")
+                continue
+            workdir.mkdir(parents=True, exist_ok=True)
+            pdf = workdir / "source.pdf"
+            pdf.write_bytes(body)
+            conv = convert.pdf_to_markdown(pdf, title)
+            conv.source_url = u
+            return conv, None
+        return None, "; ".join(errors)
     status, ctype, body = http.get(url)
     if status != 200:
         return None, f"HTTP {status} from {url}"
-    if route == "pdf":
-        if not body.startswith(b"%PDF"):
-            return None, f"{url} did not return a PDF ({ctype})"
-        workdir.mkdir(parents=True, exist_ok=True)
-        pdf = workdir / "source.pdf"
-        pdf.write_bytes(body)
-        return convert.pdf_to_markdown(pdf, title), None
     if not body.lstrip().startswith(b"<"):
         return None, f"{url} did not return XML ({ctype})"
     return convert.jats_to_markdown(body), None
@@ -91,9 +104,10 @@ def retrieve(deps, doi, route="auto", related_versions=None):
             continue
         issues, fid = validate.check_markdown(conv.markdown, conv.n_figures,
                                               reference_text=(rec or {}).get("abstract"))
-        m = re.search(r"(?:bio|med)rxiv\.org/content/(?:\w+/)*?(10\.1101/[\d.]+)", routes[r])
-        if r == "pdf" and not doi.startswith("10.1101/") and "rxiv.org" in routes[r]:
-            pre = m.group(1) if m else "unknown"
+        used = getattr(conv, "source_url", None) or routes[r]
+        m = re.search(r"(10\.1101/[\d.]+)", used) or re.search(r"/(\d{4}\.\d{2}\.\d{2}\.\d+)", used)
+        if r == "pdf" and not doi.startswith("10.1101/") and "rxiv.org" in used:
+            pre = (m.group(1) if m.group(1).startswith("10.1101/") else "10.1101/" + m.group(1)) if m else "unknown"
             issues.append(validate.Issue(
                 "VERSION", "error", f"the open PDF is the preprint ({pre}), not this journal "
                 f"version; retrieve the preprint DOI instead if that version is acceptable"))
@@ -117,7 +131,7 @@ def retrieve(deps, doi, route="auto", related_versions=None):
             "is_preprint": is_preprint,
             "version": versions[-1]["version"] if (is_preprint and versions) else "published",
             "paper_md": "paper.md",
-            "source_url": sources.pmc_xml_urls(routes[r])[0] if r == "jats_pmc" else routes[r],
+            "source_url": sources.pmc_xml_urls(routes[r])[0] if r == "jats_pmc" else used,
             "retrieved_at": _now(),
             "content_hash": md_hash,
             "supplement_urls": supplements,

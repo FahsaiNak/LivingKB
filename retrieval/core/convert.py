@@ -27,6 +27,7 @@ class Converted:
     n_figures: int = 0                           # figures/tables seen in the source
     supplements: list = field(default_factory=list)  # supplementary file hrefs
     reference_dois: list = field(default_factory=list)
+    source_url: str = ""                         # the URL actually used (PDF route)
 
 
 def _local(tag):

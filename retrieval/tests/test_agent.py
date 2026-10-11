@@ -149,10 +149,10 @@ def test_claude_cli_adapter_turns_json_into_tool_calls(world, monkeypatch):
     def fake_run(cmd, input, capture_output, text, timeout, cwd):
         calls.append({"cmd": cmd, "input": input})
         n = len(calls)
-        out = ({"thought": "search first", "tool_calls": [{"name": "search_literature",
-                                                           "args": {"query": "viral load"}}]}
+        out = ({"thought": "search first", "actions": [{"action": "search_literature",
+                                                        "args": {"query": "viral load"}}]}
                if n == 1 else
-               {"thought": "done", "tool_calls": [{"name": "final_result", "args": {"summary": "ok"}}]})
+               {"thought": "done", "actions": [{"action": "final_result", "args": {"summary": "ok"}}]})
         payload = {"structured_output": out, "total_cost_usd": 0.01, "num_turns": 2,
                    "usage": {"input_tokens": 5, "cache_read_input_tokens": 1000,
                              "cache_creation_input_tokens": 200, "output_tokens": 50}}
@@ -167,17 +167,17 @@ def test_claude_cli_adapter_turns_json_into_tool_calls(world, monkeypatch):
     assert "--strict-mcp-config" in calls[0]["cmd"]
     assert "RESULT of search_literature" in calls[1]["input"]  # tool results go back to Claude
     log = model.function.calls
-    assert len(log) == 2 and log[0]["cost_usd"] == 0.01 and log[0]["tools_called"] == ["search_literature"]
+    assert len(log) == 2 and log[0]["cost_usd"] == 0.01 and log[0]["actions"] == ["search_literature"]
     assert isinstance(model.function, ClaudeCLI)
 
 
 def test_claude_cli_adapter_does_not_finish_while_other_calls_are_pending(world, monkeypatch):
     """If Claude lists searches and the final answer in one turn, the searches run first."""
     answers = iter([
-        {"thought": "search and finish", "tool_calls": [
-            {"name": "search_literature", "args": {"query": "viral load"}},
-            {"name": "final_result", "args": {"summary": "too early"}}]},
-        {"thought": "done", "tool_calls": [{"name": "final_result", "args": {"summary": "after search"}}]}])
+        {"thought": "search and finish", "actions": [
+            {"action": "search_literature", "args": {"query": "viral load"}},
+            {"action": "final_result", "args": {"summary": "too early"}}]},
+        {"thought": "done", "actions": [{"action": "final_result", "args": {"summary": "after search"}}]}])
 
     def fake_run(cmd, input, capture_output, text, timeout, cwd):
         payload = {"structured_output": next(answers), "total_cost_usd": 0.0, "usage": {}}
@@ -187,3 +187,26 @@ def test_claude_cli_adapter_does_not_finish_while_other_calls_are_pending(world,
     result = agent.run_sync("find papers", deps=world, model=claude_cli_model("sonnet"))
     assert result.output.summary == "after search"
     assert [s["tool"] for s in world.trace] == ["search_literature"]
+
+
+def test_claude_cli_adapter_reasks_when_model_quits_before_starting(world, monkeypatch):
+    """A model that 'gives up' before running any action is asked once more, and the
+    tokens of both attempts are counted."""
+    answers = iter([
+        {"thought": "tools unavailable", "actions": [{"action": "final_result", "args": {"summary": "gave up"}}]},
+        {"thought": "start", "actions": [{"action": "search_literature", "args": {"query": "x"}}]},
+        {"thought": "done", "actions": [{"action": "final_result", "args": {"summary": "worked"}}]}])
+    prompts = []
+
+    def fake_run(cmd, input, capture_output, text, timeout, cwd):
+        prompts.append(input)
+        payload = {"structured_output": next(answers), "total_cost_usd": 0.5, "usage": {"output_tokens": 10}}
+        return subprocess.CompletedProcess(cmd, 0, json.dumps(payload), "")
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    model = claude_cli_model("haiku")
+    result = agent.run_sync("find papers", deps=world, model=model)
+    assert result.output.summary == "worked"
+    assert "tried to finish before any action had run" in prompts[1]
+    first = model.function.calls[0]
+    assert first["attempts"] == 2 and first["cost_usd"] == 1.0 and first["output_tokens"] == 20

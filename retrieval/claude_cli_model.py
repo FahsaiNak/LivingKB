@@ -25,15 +25,18 @@ from pydantic_ai.messages import (ModelRequest, ModelResponse, RetryPromptPart, 
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 from pydantic_ai.usage import RequestUsage
 
-SYSTEM = """You are the reasoning step of a tool-using agent. You cannot run the agent's tools
-yourself, and they are not available to you as native tools: each turn you read the conversation
-and write the next tool calls into the `tool_calls` field of your JSON answer. They are run in
-order and their results are shown to you on the next turn.
+SYSTEM = """You are the reasoning step of an agent. This session has no native tools: you act
+only by writing actions into your JSON answer. Each turn you read the conversation so far and
+list the next actions; the agent runs them in order and shows you their results next turn.
 
-Reply with JSON only: {"thought": "<one or two sentences>", "tool_calls": [{"name": ..., "args": {...}}]}
-List several calls in one turn when they do not depend on each other (it saves turns).
-When the task is done, and only after you have read the results of all your earlier calls, call
-the output tool named below with the complete result, alone in its own turn."""
+Reply with JSON only: {"thought": "<one or two sentences>", "actions": [{"action": ..., "args": {...}}]}
+List several actions in one turn when they do not depend on each other (it saves turns).
+When the task is done, and only after you have read the results of your earlier actions, use the
+finishing action named below with the complete result, alone in its own turn."""
+
+NOT_STARTED = """NOTE: your last answer tried to finish before any action had run. The actions
+listed above are not native tools; they run only when you write them in the "actions" list of
+your JSON answer. Start the task now by listing your first actions."""
 
 MAX_RESULT_CHARS = 15000  # long tool results are cut so the transcript stays small (about 25 search hits fit)
 
@@ -62,7 +65,7 @@ def _render(messages):
             elif isinstance(p, TextPart) and p.content:
                 lines.append(f"YOU (thought): {p.content}")
             elif isinstance(p, ToolCallPart):
-                lines.append(f"YOU CALLED {p.tool_name}({json.dumps(p.args_as_dict())}) "
+                lines.append(f"YOU ACTED {p.tool_name}({json.dumps(p.args_as_dict())}) "
                              f"[{p.tool_call_id}]")
     return "\n\n".join(lines)
 
@@ -76,16 +79,15 @@ class ClaudeCLI:
 
     def __call__(self, messages: list, info: AgentInfo) -> ModelResponse:
         tools = list(info.function_tools) + list(info.output_tools)
-        names = [t.name for t in tools]
         output_names = [t.name for t in info.output_tools]
-        system = (f"{SYSTEM}\nOutput tool: {', '.join(output_names)}.\n\n"
+        system = (f"{SYSTEM}\nFinishing action: {', '.join(output_names)}.\n\n"
                   f"# Agent instructions\n{info.instructions or ''}\n\n"
-                  f"# Tools\n{_tool_block(tools)}")
-        schema = {"type": "object", "required": ["thought", "tool_calls"], "properties": {
+                  f"# Actions\n{_tool_block(tools)}")
+        schema = {"type": "object", "required": ["thought", "actions"], "properties": {
             "thought": {"type": "string"},
-            "tool_calls": {"type": "array", "minItems": 1, "items": {
-                "type": "object", "required": ["name", "args"],
-                "properties": {"name": {"type": "string", "enum": names},
+            "actions": {"type": "array", "minItems": 1, "items": {
+                "type": "object", "required": ["action", "args"],
+                "properties": {"action": {"type": "string", "enum": [t.name for t in tools]},
                                "args": {"type": "object"}}}}}}
         # A bare session: no built-in tools, MCP servers, skills or user settings, run from an
         # empty folder so no CLAUDE.md or project memory is loaded. This keeps the fixed
@@ -97,47 +99,59 @@ class ClaudeCLI:
         if self.effort:
             cmd += ["--effort", self.effort]
 
-        t0 = time.time()
         prompt = _render(messages)
-        for attempt in range(2):  # one retry: the CLI occasionally ends without structured output
-            proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True,
-                                  timeout=self.timeout, cwd=self.workdir)
-            data = _parse(proc.stdout)
-            out = data.get("structured_output")
-            if out is None and data.get("result"):
-                try:
-                    out = json.loads(data["result"])
-                except json.JSONDecodeError:
-                    out = None
-            if out is not None and out.get("tool_calls"):
-                break
-            self.failures.append({"returncode": proc.returncode, "subtype": data.get("subtype"),
-                                  "stdout": proc.stdout[-1500:], "stderr": proc.stderr[-500:]})
-        else:
-            raise RuntimeError(f"claude -p returned no usable answer twice: {self.failures[-1]}")
-        seconds = round(time.time() - t0, 1)
-
-        u = data.get("usage", {})
-        call = {"input_tokens": u.get("input_tokens", 0),
-                "cache_read_tokens": u.get("cache_read_input_tokens", 0),
-                "cache_write_tokens": u.get("cache_creation_input_tokens", 0),
-                "output_tokens": u.get("output_tokens", 0),
-                "cost_usd": data.get("total_cost_usd", 0.0), "seconds": seconds,
-                "turns": data.get("num_turns"),
-                "tools_called": [c.get("name") for c in out.get("tool_calls", [])]}
+        started = any(isinstance(p, ToolReturnPart) and p.tool_name not in output_names
+                      for m in messages for p in m.parts)
+        call = {"input_tokens": 0, "cache_read_tokens": 0, "cache_write_tokens": 0,
+                "output_tokens": 0, "cost_usd": 0.0, "seconds": 0.0, "attempts": 0}
+        actions, out = None, {}
+        for _ in range(3):  # retry if the CLI gives no usable answer, or quits before starting
+            out = self._ask(cmd, prompt, call)
+            actions = out.get("actions") if out else None
+            if not actions:
+                continue
+            if not started and all(a["action"] in output_names for a in actions):
+                prompt = _render(messages) + "\n\n" + NOT_STARTED
+                actions = None
+                continue
+            break
+        if not actions:
+            raise RuntimeError(f"claude -p returned no usable answer: {self.failures[-3:]}")
+        call["actions"] = [a["action"] for a in actions]
         self.calls.append(call)
 
-        requested = out.get("tool_calls", [])
-        if len(requested) > 1:  # finishing in the same turn as other calls would drop their results
-            requested = [c for c in requested if c["name"] not in output_names] or requested[:1]
+        if len(actions) > 1:  # finishing in the same turn as other actions would drop their results
+            actions = [a for a in actions if a["action"] not in output_names] or actions[:1]
         parts = [TextPart(out["thought"])] if out.get("thought") else []
-        parts += [ToolCallPart(c["name"], c.get("args") or {}) for c in requested]
+        parts += [ToolCallPart(a["action"], a.get("args") or {}) for a in actions]
         usage = RequestUsage(input_tokens=call["input_tokens"] + call["cache_read_tokens"]
                              + call["cache_write_tokens"],
                              cache_read_tokens=call["cache_read_tokens"],
                              cache_write_tokens=call["cache_write_tokens"],
                              output_tokens=call["output_tokens"])
         return ModelResponse(parts=parts, usage=usage, model_name=f"claude-cli:{self.model}")
+
+    def _ask(self, cmd, prompt, call):
+        """One `claude -p` run. Adds its tokens and cost to `call`; returns the JSON answer or {}."""
+        t0 = time.time()
+        proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True,
+                              timeout=self.timeout, cwd=self.workdir)
+        data = _parse(proc.stdout)
+        u = data.get("usage", {})
+        call["attempts"] += 1
+        call["seconds"] = round(call["seconds"] + time.time() - t0, 1)
+        call["input_tokens"] += u.get("input_tokens", 0)
+        call["cache_read_tokens"] += u.get("cache_read_input_tokens", 0)
+        call["cache_write_tokens"] += u.get("cache_creation_input_tokens", 0)
+        call["output_tokens"] += u.get("output_tokens", 0)
+        call["cost_usd"] += data.get("total_cost_usd", 0.0)
+        out = data.get("structured_output")
+        if out is None and data.get("result"):
+            out = _parse(data["result"])
+        if not out:
+            self.failures.append({"returncode": proc.returncode, "subtype": data.get("subtype"),
+                                  "stdout": proc.stdout[-1500:], "stderr": proc.stderr[-500:]})
+        return out or {}
 
 
 def _parse(stdout):

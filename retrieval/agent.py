@@ -1,14 +1,14 @@
 """The Retrieval agent: find papers worth screening and deliver screener-ready markdown.
 
-The agent is a Pydantic AI agent with a goal and six tools. The model decides
+The agent is a Pydantic AI agent with a goal and seven tools. The model decides
 what to search, which candidates are in scope, whether a preprint and a journal
 paper are the same study, and when to retry or stop. The tools are plain,
 deterministic Python (core/): they call public literature APIs, convert and
 validate full text, and write files. The model never writes files directly
 and never edits the KB.
 
-    goal ──► search_literature / citation_neighbors ──► candidates (with `known` flags)
-                        │ model: in scope? already known? a preprint?
+    goal ──► kb_overview ──► search_literature / citation_neighbors ──► one line per new candidate
+                        │ model: skim titles, read_abstracts, in scope? a preprint?
                         ▼
              find_other_versions ──► model: same study? which version to fetch?
                         ▼

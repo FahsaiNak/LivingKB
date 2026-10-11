@@ -7,7 +7,8 @@ full text, and hands the Screening agent the two files the
 ```mermaid
 flowchart LR
     G([goal or trigger]) --> A{agent}
-    A -- search_literature --> EPMC[(Europe PMC)]
+    A -- kb_overview --> KB
+    A -- search_literature / read_abstracts --> EPMC[(Europe PMC)]
     A -- citation_neighbors --> OA[(OpenAlex)]
     A -- check_known --> KB[(KB index + screening index)]
     A -- find_other_versions --> V[(bioRxiv/medRxiv + Europe PMC)]
@@ -26,10 +27,10 @@ citations of this KB paper") and decides how to reach it:
 | The model decides | Code does (deterministic, tested) |
 | --- | --- |
 | which searches to run, and how to refine them when results are off-topic or already known | calls Europe PMC, OpenAlex, bioRxiv/medRxiv; caches every response |
-| whether a candidate is in scope (from title and abstract; leans toward recall) | flags candidates already in the KB, screening's index or the inbox |
+| which of the skimmed titles deserve a closer look (read_abstracts), and whether a candidate is in scope (leans toward recall) | lists search hits one line each and hides papers already in the KB, screening's index or the inbox |
 | whether a preprint and a journal article are the same study | computes title similarity and shared authors as evidence |
 | which version to fetch, and whether to retry another route after a failure | fetches JATS XML or PDF, converts, checks the five `paper.md` rules, validates `meta.json` |
-| when to stop, and what to ask the curator | enforces the KB (never re-fetches known papers) and the per-run budgets |
+| when to stop, and what to ask the curator | enforces the KB (never re-fetches known papers), a minimum survey before the first delivery, and the per-run budgets |
 
 Code owns the hand-off: the model never writes files and cannot deliver a paper that fails
 validation or is already in the KB. This follows the LivingKB design principles ("code owns the
@@ -125,14 +126,43 @@ python evaluate.py versions            # preprints with known journal versions (
 python evaluate.py rediscovery         # KB = OPKC before 2024; does the agent find OPKC's 2024+ papers?
 ```
 
-Results land in `outputs/eval/<experiment>/summary.md`. See [RESULTS.md](RESULTS.md) for the
-current numbers.
+Results land in `outputs/eval/<experiment>/summary.md`; `python evaluate.py report` combines
+them into [RESULTS.md](RESULTS.md).
+
+### Results at a glance (2026-10-11)
+
+- **Conversion.** Of OPKC's 133 papers, about 63% can be delivered automatically. About 20% have
+  no open full text anywhere, and the rest are blocked by publishers (HTTP 403) or exist only as
+  scanned PMC copies. On the 66 papers available both ways, structured XML always passed
+  validation, while the PDF route passed 44/66. PDF also lowered abstract fidelity
+  (0.97 → 0.89), found fewer availability sections (31 → 18) and fewer section headings
+  (11.4 → 4.5). That is why XML is tried first.
+- **Version linking.** 4/4 correct with both Haiku and Sonnet. The cases are: a preprint whose
+  journal version has a different title and no recorded link; a preprint with a recorded
+  link; a preprint whose journal version is already in the KB, so it is skipped; and a
+  look-alike that must not be linked. Haiku costs $0.014 for all four; Sonnet costs $0.18.
+- **Rediscovery and efficiency.** The KB holds OPKC's 105 pre-2024 papers. Per run, every model
+  surveys about 220 candidates and delivers 7–8 papers, never re-fetching a KB paper.
+  - Cost per run: Haiku $0.03, Sonnet $0.44, Opus $3.95.
+  - OPKC data-bearing 2024+ papers seen (of 19): Haiku 1, Sonnet 2.3, Opus 3. The fixed seed
+    queries alone see 1.
+  - Recall against OPKC's own list is low. 13 of the 19 missed targets were matched by the
+    agent's queries but ranked below what it read (Europe PMC returns thousands of hits), 4
+    used vocabulary no query covered, and 1 is not indexed.
+  - Most delivered papers are new in-scope candidates OPKC has not listed, for example
+    experimental H5N1 infection of dairy cows and household influenza shedding studies. Their
+    precision still needs the screener or a curator.
+
+Token use is recorded for every model call (`usage.json`, `per_call`), including retries.
+The `claude -p` adapter keeps the fixed overhead per call at about 1k tokens by running bare
+sessions. The first version, which loaded the user's MCP servers and skills, used 378k tokens
+for a 2-call run; the same run now takes 17k.
 
 ## Files
 
 | File | What it does |
 | --- | --- |
-| [agent.py](agent.py) | the agent: instructions, six tools, the report it returns |
+| [agent.py](agent.py) | the agent: instructions, seven tools, the report it returns |
 | [run.py](run.py) | command line entry point; writes report, trace and usage |
 | [claude_cli_model.py](claude_cli_model.py) | Pydantic AI model backed by `claude -p` (subscription) |
 | [core/sources.py](core/sources.py) | Europe PMC, OpenAlex, bioRxiv/medRxiv clients |

@@ -7,6 +7,7 @@ twice. `offline=True` raises instead of touching the network.
 import gzip
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import httpx
@@ -45,7 +46,9 @@ class Http:
         if status == 200:  # only successes are cached, so failures are retried next run
             path.parent.mkdir(parents=True, exist_ok=True)
             head = json.dumps({"url": url, "status": status, "content_type": ctype}).encode()
-            path.write_bytes(gzip.compress(head + b"\n" + resp.content))
+            tmp = path.with_suffix(f".{os.getpid()}.tmp")
+            tmp.write_bytes(gzip.compress(head + b"\n" + resp.content))
+            tmp.replace(path)  # atomic, so parallel runs never read a half-written entry
         return status, ctype, resp.content
 
     def get_json(self, url):
