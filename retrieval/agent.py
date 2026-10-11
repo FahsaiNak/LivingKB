@@ -46,6 +46,7 @@ class Domain:
     status_index: str = ""
     max_papers: int = 5
     max_model_requests: int = 40
+    min_searches: int = 0
 
     @classmethod
     def load(cls, path):
@@ -65,6 +66,8 @@ class Deps:
     trace: list = field(default_factory=list)        # every tool call: name, args, seconds, summary
     verbose: bool = False                            # print each tool call as it happens
     seen: set = field(default_factory=set)           # every DOI shown to the model (for evaluation)
+    single_paper: bool = False                       # a run about one given DOI: no survey needed
+    records: dict = field(default_factory=dict)      # doi -> search record, reused by read_abstracts
 
 
 # ------------------------------------------------------------------ output
@@ -113,14 +116,17 @@ Suggested starting searches (Europe PMC syntax; refine them as you learn):
 
 How to work:
 - Start with kb_overview to see what the KB already covers (pathogens, hosts, recent papers).
-- Survey before you deliver. Run several different searches that together cover the KB's
-  pathogens and host species (not only the most common one), and chase citations of two or three
-  recent KB papers with citation_neighbors. Refine queries that return off-topic or known papers.
+- Survey before you deliver (retrieve_paper refuses until you have run {min_searches} searches or
+  citation chases). Use different searches that together cover the in-scope pathogens and host
+  species, not only the most common one, with max_results around 40; chase citations of two or
+  three recent KB papers with citation_neighbors. Refine queries that return off-topic or known
+  papers.
 - Then rank the new in-scope candidates and spend the delivery budget on the most promising,
   preferring variety across pathogens and study types.
-- Each candidate carries `known`. Skip known papers (reason already_known).
-- Skip papers that are clearly out of scope from their title/abstract (out_of_scope,
-  one-line detail). When unsure, retrieve: the screener decides.
+- Search results are one line per new candidate (papers already in the KB are hidden and
+  counted). Skim the titles, then read_abstracts for the promising ones before deciding.
+- Skip papers that are clearly out of scope from their title/abstract (out_of_scope, one-line
+  detail; list only papers you considered). When unsure, retrieve: the screener decides.
 - For a preprint, call find_other_versions. If a journal version exists, retrieve the journal
   version and record a version link; if that journal version is already known, skip the
   preprint as version_of_known. Link versions only when the evidence supports it (title
@@ -140,7 +146,7 @@ def _instructions(ctx: RunContext[Deps]) -> str:
     return INSTRUCTIONS.format(name=d.name, description=d.description.strip(),
                                relevance=d.relevance.strip(),
                                queries="\n".join(f"  {q}" for q in d.seed_queries),
-                               max_papers=d.max_papers)
+                               max_papers=d.max_papers, min_searches=d.min_searches)
 
 
 def _traced(ctx, name, args, fn):
@@ -162,22 +168,28 @@ def _summary(result):
     return str(result)[:200]
 
 
-def _candidate(ctx, rec):
-    """The short view of a search hit the model sees."""
-    known = ctx.deps.known.lookup(rec["doi"]) if rec.get("doi") else None
-    if rec.get("doi"):
-        ctx.deps.seen.add(rec["doi"])
-    return {
-        "doi": rec.get("doi") or None,
-        "title": rec.get("title"),
-        "date": rec.get("date"),
-        "journal": rec.get("journal"),
-        "is_preprint": rec.get("is_preprint"),
-        "open_full_text": bool(rec.get("pmcid") or rec.get("pdf_urls") or rec.get("pdf_url")
-                               or (rec.get("doi") or "").startswith("10.1101/")),
-        "known": f"{known['where']}: {known['study_id']} ({known['status']})" if known else None,
-        "abstract": (rec.get("abstract") or "")[:400],
-    }
+def _skim(ctx, records, total=None):
+    """The compact view of search hits the model skims: one line per new paper.
+
+    Known papers are counted, not listed. Abstracts are fetched separately with read_abstracts,
+    so the model can skim many titles without carrying every abstract through the conversation.
+    """
+    lines, known = [], 0
+    for rec in records:
+        doi = rec.get("doi")
+        if not doi:
+            continue
+        ctx.deps.seen.add(doi)
+        ctx.deps.records.setdefault(doi, rec)
+        if ctx.deps.known.lookup(doi):
+            known += 1
+            continue
+        kind = "preprint" if rec.get("is_preprint") else (rec.get("journal") or "journal")[:30]
+        lines.append(f"{doi} | {(rec.get('date') or '')[:7]} | {kind} | {(rec.get('title') or '')[:150]}")
+    out = {"new_candidates": lines, "already_known_hidden": known}
+    if total is not None:
+        out["total_hits"] = total
+    return out
 
 
 @agent.tool
@@ -188,30 +200,50 @@ def kb_overview(ctx: RunContext[Deps]) -> dict:
 
 
 @agent.tool
-def search_literature(ctx: RunContext[Deps], query: str, max_results: int = 10) -> list[dict]:
-    """Search Europe PMC (journal articles and bioRxiv/medRxiv preprints).
+def search_literature(ctx: RunContext[Deps], query: str, max_results: int = 40) -> dict:
+    """Search Europe PMC (journal articles and bioRxiv/medRxiv preprints); skim the titles.
 
     `query` uses Europe PMC syntax, e.g. '"viral load" AND kinetics AND PUB_YEAR:[2023 TO 2026]'.
-    Returns candidates with doi, title, date, is_preprint, open_full_text, known, abstract.
+    Returns total_hits, one line per new candidate ('doi | year-month | journal or preprint |
+    title'; at most 60) and how many already-known papers were hidden. Use read_abstracts on the
+    titles worth a closer look.
     """
-    max_results = max(1, min(int(max_results), 25))
-    return _traced(ctx, "search_literature", {"query": query}, lambda: [
-        _candidate(ctx, r) for r in sources.epmc_search(ctx.deps.http, query, max_results)
-        if r.get("doi")])
+    max_results = max(1, min(int(max_results), 60))
+
+    def run():
+        total, records = sources.epmc_search_with_count(ctx.deps.http, query, max_results)
+        return _skim(ctx, records, total)
+    return _traced(ctx, "search_literature", {"query": query, "max_results": max_results}, run)
 
 
 @agent.tool
 def citation_neighbors(ctx: RunContext[Deps], doi: str,
                        direction: Literal["citing", "references"] = "citing",
-                       max_results: int = 15) -> list[dict]:
-    """Papers that cite `doi` (direction='citing') or that `doi` cites ('references'), via OpenAlex.
-
-    Useful from a paper already in the KB: new studies of the same kind often cite it.
-    """
+                       max_results: int = 40) -> dict:
+    """Papers that cite `doi` (direction='citing') or that `doi` cites ('references'), via OpenAlex,
+    in the same one-line format as search_literature. New studies of the same kind often cite a
+    KB paper, so recent KB papers make good seeds."""
     fn = sources.openalex_citing if direction == "citing" else sources.openalex_references
-    max_results = max(1, min(int(max_results), 25))
-    return _traced(ctx, "citation_neighbors", {"doi": doi, "direction": direction}, lambda: [
-        _candidate(ctx, r) for r in fn(ctx.deps.http, doi, max_results) if r.get("doi")])
+    max_results = max(1, min(int(max_results), 60))
+    return _traced(ctx, "citation_neighbors", {"doi": doi, "direction": direction},
+                   lambda: _skim(ctx, fn(ctx.deps.http, doi, max_results)))
+
+
+@agent.tool
+def read_abstracts(ctx: RunContext[Deps], dois: list[str]) -> list[dict]:
+    """Abstracts (and full-text availability) for up to 10 candidates, to judge scope."""
+    def run():
+        out = []
+        for doi in dois[:10]:
+            doi = sources.normalize_doi(doi)
+            rec = ctx.deps.records.get(doi) or sources.epmc_by_doi(ctx.deps.http, doi) or {}
+            out.append({"doi": doi, "title": rec.get("title"), "journal": rec.get("journal"),
+                        "is_preprint": rec.get("is_preprint"),
+                        "open_full_text": bool(rec.get("pmcid") or rec.get("pdf_urls")
+                                               or doi.startswith("10.1101/")),
+                        "abstract": (rec.get("abstract") or "(no abstract in Europe PMC)")[:900]})
+        return out
+    return _traced(ctx, "read_abstracts", {"dois": dois[:10]}, run)
 
 
 @agent.tool
@@ -269,7 +301,7 @@ def find_other_versions(ctx: RunContext[Deps], doi: str) -> dict:
     return _traced(ctx, "find_other_versions", {"doi": doi}, run)
 
 
-@agent.tool
+@agent.tool(sequential=True)  # writes files and spends the delivery budget: one at a time
 def retrieve_paper(ctx: RunContext[Deps], doi: str,
                    route: Literal["auto", "jats_pmc", "jats_preprint", "pdf"] = "auto",
                    related_versions: list[str] = []) -> dict:
@@ -285,6 +317,11 @@ def retrieve_paper(ctx: RunContext[Deps], doi: str,
     known = ctx.deps.known.lookup(doi)
     if known:
         return {"doi": doi, "delivered": False, "reason": f"already known ({known['where']})"}
+    searches = sum(s["tool"] in ("search_literature", "citation_neighbors") for s in ctx.deps.trace)
+    if searches < ctx.deps.domain.min_searches and not ctx.deps.single_paper:
+        return {"doi": doi, "delivered": False,
+                "reason": f"survey first: {searches} of {ctx.deps.domain.min_searches} searches or "
+                          f"citation chases done; keep exploring before retrieving"}
 
     def run():
         report = retrieval.retrieve(ctx.deps, doi, route, related_versions)

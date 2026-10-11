@@ -57,14 +57,18 @@ def world(tmp_path, monkeypatch):
     xml = (DATA / "mini_jats.xml").read_bytes().replace(
         b"</body>", b"<sec><title>Discussion</title><p>" + b"Padding sentence. " * 150 + b"</p></sec></body>")
     monkeypatch.setattr(sources, "epmc_search", lambda http, q, n=10: list(records.values()))
+    monkeypatch.setattr(sources, "epmc_search_with_count",
+                        lambda http, q, n=10: (len(records), list(records.values())))
     monkeypatch.setattr(sources, "epmc_by_doi", lambda http, doi: records.get(sources.normalize_doi(doi)))
     monkeypatch.setattr(sources, "epmc_fulltext_xml", lambda http, pmcid: xml)
     monkeypatch.setattr(sources, "openalex_work", lambda http, doi: (None, None))
     monkeypatch.setattr(sources, "preprint_versions", lambda http, doi: [])
     kb = tmp_path / "kb.csv"
     kb.write_text(f"study_id,doi,title,cohort,status\nOld2020,{KNOWN_DOI},Old study,,DIGESTED\n")
-    return make_deps(ROOT / "domains/opkc.toml", tmp_path / "inbox", kb_index=kb,
+    deps = make_deps(ROOT / "domains/opkc.toml", tmp_path / "inbox", kb_index=kb,
                      gold_labels={NEW_DOI: "DE"})
+    deps.domain.min_searches = 0
+    return deps
 
 
 def scripted(steps):
@@ -96,8 +100,8 @@ def test_agent_run_delivers_screener_files(world):
     result = agent.run_sync("find papers", deps=world, model=model)
 
     search = tool_results(seen[-1], "search_literature")[0]
-    assert {c["doi"]: c["known"] for c in search}[KNOWN_DOI].startswith("kb_index: Old2020")
-    assert {c["doi"]: c["known"] for c in search}[NEW_DOI] is None
+    assert search["already_known_hidden"] == 1          # the KB paper is counted, not listed
+    assert [l.split(" | ")[0] for l in search["new_candidates"]] == [NEW_DOI]
 
     pid = "10_1000_new_paper"
     folder = world.inbox / pid
@@ -124,6 +128,17 @@ def test_known_papers_and_budget_are_enforced_by_code(world):
     assert "already known" in results[0]["reason"]
     assert results[1]["delivered"] is True
     assert "budget reached" in results[2]["reason"]
+
+
+def test_survey_minimum_is_enforced_by_code(world):
+    world.domain.min_searches = 2
+    model, seen = scripted([[("retrieve_paper", {"doi": NEW_DOI})],
+                            [("search_literature", {"query": "a"}), ("search_literature", {"query": "b"})],
+                            [("retrieve_paper", {"doi": NEW_DOI})]])
+    agent.run_sync("find papers", deps=world, model=model)
+    results = tool_results(seen[-1], "retrieve_paper")
+    assert "survey first: 0 of 2" in results[0]["reason"]
+    assert results[1]["delivered"] is True
 
 
 # ------------------------------------------------------------------ claude -p adapter
@@ -154,3 +169,21 @@ def test_claude_cli_adapter_turns_json_into_tool_calls(world, monkeypatch):
     log = model.function.calls
     assert len(log) == 2 and log[0]["cost_usd"] == 0.01 and log[0]["tools_called"] == ["search_literature"]
     assert isinstance(model.function, ClaudeCLI)
+
+
+def test_claude_cli_adapter_does_not_finish_while_other_calls_are_pending(world, monkeypatch):
+    """If Claude lists searches and the final answer in one turn, the searches run first."""
+    answers = iter([
+        {"thought": "search and finish", "tool_calls": [
+            {"name": "search_literature", "args": {"query": "viral load"}},
+            {"name": "final_result", "args": {"summary": "too early"}}]},
+        {"thought": "done", "tool_calls": [{"name": "final_result", "args": {"summary": "after search"}}]}])
+
+    def fake_run(cmd, input, capture_output, text, timeout, cwd):
+        payload = {"structured_output": next(answers), "total_cost_usd": 0.0, "usage": {}}
+        return subprocess.CompletedProcess(cmd, 0, json.dumps(payload), "")
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    result = agent.run_sync("find papers", deps=world, model=claude_cli_model("sonnet"))
+    assert result.output.summary == "after search"
+    assert [s["tool"] for s in world.trace] == ["search_literature"]

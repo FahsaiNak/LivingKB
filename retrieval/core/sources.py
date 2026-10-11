@@ -53,12 +53,17 @@ def _epmc_record(r):
     }
 
 
-def epmc_search(http, query, limit=10):
-    """Europe PMC search (journal articles and preprints). `query` uses Europe PMC syntax."""
+def epmc_search_with_count(http, query, limit=10):
+    """Europe PMC search (journal articles and preprints) -> (total hits, first `limit` records).
+    `query` uses Europe PMC syntax."""
     url = (f"{EPMC}/search?query={quote(query)}&format=json&resultType=core"
            f"&pageSize={int(limit)}")
     data = http.get_json(url) or {}
-    return [_epmc_record(r) for r in data.get("resultList", {}).get("result", [])]
+    return data.get("hitCount", 0), [_epmc_record(r) for r in data.get("resultList", {}).get("result", [])]
+
+
+def epmc_search(http, query, limit=10):
+    return epmc_search_with_count(http, query, limit)[1]
 
 
 def epmc_by_doi(http, doi):

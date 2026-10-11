@@ -267,6 +267,7 @@ def versions(args):
         write_kb(kb, folder / "kb_index.csv")
         deps = make_deps(ROOT / "domains/opkc.toml", folder / "inbox", kb_index=folder / "kb_index.csv",
                          verbose=True)
+        deps.single_paper = True
         print(f"\n=== {pre}: {note}")
         report, usage = run_agent(
             f"Handle this one paper: {pre}. Check whether it is known, look for other versions "

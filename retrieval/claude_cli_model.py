@@ -32,9 +32,10 @@ order and their results are shown to you on the next turn.
 
 Reply with JSON only: {"thought": "<one or two sentences>", "tool_calls": [{"name": ..., "args": {...}}]}
 List several calls in one turn when they do not depend on each other (it saves turns).
-When the task is done, call the output tool named below with the complete result."""
+When the task is done, and only after you have read the results of all your earlier calls, call
+the output tool named below with the complete result, alone in its own turn."""
 
-MAX_RESULT_CHARS = 6000  # long tool results are cut so the transcript stays small
+MAX_RESULT_CHARS = 15000  # long tool results are cut so the transcript stays small (about 25 search hits fit)
 
 
 def _tool_block(tools):
@@ -126,8 +127,11 @@ class ClaudeCLI:
                 "tools_called": [c.get("name") for c in out.get("tool_calls", [])]}
         self.calls.append(call)
 
+        requested = out.get("tool_calls", [])
+        if len(requested) > 1:  # finishing in the same turn as other calls would drop their results
+            requested = [c for c in requested if c["name"] not in output_names] or requested[:1]
         parts = [TextPart(out["thought"])] if out.get("thought") else []
-        parts += [ToolCallPart(c["name"], c.get("args") or {}) for c in out.get("tool_calls", [])]
+        parts += [ToolCallPart(c["name"], c.get("args") or {}) for c in requested]
         usage = RequestUsage(input_tokens=call["input_tokens"] + call["cache_read_tokens"]
                              + call["cache_write_tokens"],
                              cache_read_tokens=call["cache_read_tokens"],

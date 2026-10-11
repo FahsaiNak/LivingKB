@@ -157,4 +157,6 @@ def _write(deps, pid, markdown, meta):
                   "is_preprint": meta["is_preprint"], "version": meta["version"],
                   "source_url": meta["source_url"], "retrieved_at": meta["retrieved_at"],
                   "gold_label": deps.gold_labels.get(meta["doi"])}
-    index_path.write_text(json.dumps(index, indent=2) + "\n")
+    tmp = index_path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(index, indent=2) + "\n")
+    tmp.replace(index_path)  # atomic: a reader never sees a half-written index

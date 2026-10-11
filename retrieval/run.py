@@ -71,6 +71,7 @@ def run(args):
                      kb_index=args.kb_index)
     if args.max_papers:
         deps.domain.max_papers = args.max_papers
+    deps.single_paper = bool(args.doi)
     prompt = build_prompt(args)
     print(f"Retrieval agent | domain {deps.domain.name} | model {args.model}\nGoal: {prompt}\n")
 
