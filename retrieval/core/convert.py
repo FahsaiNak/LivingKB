@@ -288,7 +288,7 @@ def tidy_pdf_markdown(md, title):
         # Known section names (bold, heading or numbered) become '##'.
         m = re.fullmatch(r"(\d+\.?\s*)?" + _HEADING_WORDS + r"[.:]?", plain, flags=re.I)
         if m and len(plain) < 60:
-            out.append("## " + plain.rstrip(".:"))
+            out.append("## " + re.sub(r"^\d+\.?\s*", "", plain).rstrip(".:"))
             continue
         # 'Data availability: text...' run into a paragraph -> its own section.
         m = re.match(r"^\**(data (and code )?availability( statement)?)\**[.:]\**\s*(.+)", s, re.I)
