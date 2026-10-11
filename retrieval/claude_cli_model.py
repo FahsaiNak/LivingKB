@@ -70,6 +70,7 @@ class ClaudeCLI:
     def __init__(self, model="sonnet", effort=None, timeout=600):
         self.model, self.effort, self.timeout = model, effort, timeout
         self.calls = []  # one dict per model call: tokens, cost_usd, seconds
+        self.failures = []  # CLI calls that returned no usable answer (retried once)
         self.workdir = tempfile.mkdtemp(prefix="retrieval-claude-")
 
     def __call__(self, messages: list, info: AgentInfo) -> ModelResponse:
@@ -96,13 +97,24 @@ class ClaudeCLI:
             cmd += ["--effort", self.effort]
 
         t0 = time.time()
-        proc = subprocess.run(cmd, input=_render(messages), capture_output=True, text=True,
-                              timeout=self.timeout, cwd=self.workdir)
+        prompt = _render(messages)
+        for attempt in range(2):  # one retry: the CLI occasionally ends without structured output
+            proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True,
+                                  timeout=self.timeout, cwd=self.workdir)
+            data = _parse(proc.stdout)
+            out = data.get("structured_output")
+            if out is None and data.get("result"):
+                try:
+                    out = json.loads(data["result"])
+                except json.JSONDecodeError:
+                    out = None
+            if out is not None and out.get("tool_calls"):
+                break
+            self.failures.append({"returncode": proc.returncode, "subtype": data.get("subtype"),
+                                  "stdout": proc.stdout[-1500:], "stderr": proc.stderr[-500:]})
+        else:
+            raise RuntimeError(f"claude -p returned no usable answer twice: {self.failures[-1]}")
         seconds = round(time.time() - t0, 1)
-        if proc.returncode != 0:
-            raise RuntimeError(f"claude -p failed ({proc.returncode}): {proc.stderr[-800:]}")
-        data = json.loads(proc.stdout)
-        out = data.get("structured_output") or json.loads(data.get("result") or "{}")
 
         u = data.get("usage", {})
         call = {"input_tokens": u.get("input_tokens", 0),
@@ -122,6 +134,13 @@ class ClaudeCLI:
                              cache_write_tokens=call["cache_write_tokens"],
                              output_tokens=call["output_tokens"])
         return ModelResponse(parts=parts, usage=usage, model_name=f"claude-cli:{self.model}")
+
+
+def _parse(stdout):
+    try:
+        return json.loads(stdout)
+    except json.JSONDecodeError:
+        return {}
 
 
 def claude_cli_model(model="sonnet", effort=None):

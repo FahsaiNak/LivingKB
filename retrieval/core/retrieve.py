@@ -91,6 +91,12 @@ def retrieve(deps, doi, route="auto", related_versions=None):
             continue
         issues, fid = validate.check_markdown(conv.markdown, conv.n_figures,
                                               reference_text=(rec or {}).get("abstract"))
+        m = re.search(r"(?:bio|med)rxiv\.org/content/(?:\w+/)*?(10\.1101/[\d.]+)", routes[r])
+        if r == "pdf" and not doi.startswith("10.1101/") and "rxiv.org" in routes[r]:
+            pre = m.group(1) if m else "unknown"
+            issues.append(validate.Issue(
+                "VERSION", "error", f"the open PDF is the preprint ({pre}), not this journal "
+                f"version; retrieve the preprint DOI instead if that version is acceptable"))
         attempt = {"route": r, "fidelity": fid, "chars": len(conv.markdown),
                    "issues": [i.as_dict() for i in issues]}
         report["attempts"].append(attempt)

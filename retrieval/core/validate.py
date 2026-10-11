@@ -39,16 +39,17 @@ class Issue:
 
 def sentences(text, min_len=40):
     text = re.sub(r"\b(Introduction|Background|Methods|Results|Conclusions?|Findings|"
-                  r"Interpretation|Objectives?)\b(?=\s+[A-Z])", ".", text or "")  # structured-abstract labels
+                  r"Interpretation|Objectives?|Funding|Aims?)\b(?=\s+[A-Z])", ".", text or "")  # structured-abstract labels
     parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", re.sub(r"\s+", " ", text))
     return [p.strip() for p in parts if len(p.strip()) >= min_len]
 
 
 def _words(s):
-    """Letters and digits only. The reference abstract comes from metadata, where
-    punctuation, section labels and symbols are formatted differently from the paper,
-    so fidelity compares words; damaged words (merged columns, broken hyphenation) still fail."""
-    return " " + re.sub(r"[^a-z0-9]+", " ", normalize(s)).strip() + " "
+    """Letters, digits and hyphens only, without spaces. The reference abstract comes from
+    metadata, where spacing, punctuation, section labels and citation marks are formatted
+    differently from the paper, so these are ignored. Text damaged by conversion still fails:
+    a hyphenated line break ("par- ticipants") or merged columns do not match."""
+    return re.sub(r"[^a-z0-9-]", "", normalize(s))
 
 
 def fidelity(markdown, reference_text):

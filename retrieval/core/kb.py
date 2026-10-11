@@ -33,7 +33,9 @@ class KnownPapers:
                     doi = normalize_doi(r.get("doi"))
                     if doi:
                         self.rows[doi] = {"where": "kb_index", "study_id": r.get("study_id"),
-                                          "status": r.get("status"), "title": r.get("title", "")}
+                                          "status": r.get("status"), "title": r.get("title", ""),
+                                          "date": r.get("date", ""), "pathogen": r.get("pathogen", ""),
+                                          "tags": r.get("tags", "")}
         if status_index and Path(status_index).exists():
             for doi, r in json.loads(Path(status_index).read_text()).items():
                 self.rows.setdefault(normalize_doi(doi), {
@@ -61,3 +63,22 @@ class KnownPapers:
                 if r.get("title")]
         return [{"doi": d, "similarity": s, **r} for s, d, r in sorted(hits, reverse=True)
                 if s >= threshold][:3]
+
+    def overview(self, recent=12):
+        """A compact picture of the KB: counts by pathogen and host tag, and recent papers."""
+        kb = {d: r for d, r in self.rows.items() if r["where"] == "kb_index"}
+        by_pathogen, by_tag = {}, {}
+        for r in kb.values():
+            for p in (r.get("pathogen") or "unlabeled").split():
+                by_pathogen[p] = by_pathogen.get(p, 0) + 1
+            for t in (r.get("tags") or "").split():
+                by_tag[t] = by_tag.get(t, 0) + 1
+        newest = sorted(kb.items(), key=lambda kv: kv[1].get("date") or "", reverse=True)[:recent]
+        return {"n_papers": len(kb),
+                "by_status": {s: sum(r["status"] == s for r in kb.values())
+                              for s in sorted({r["status"] for r in kb.values()})},
+                "by_pathogen": dict(sorted(by_pathogen.items(), key=lambda kv: -kv[1])),
+                "by_tag": dict(sorted(by_tag.items(), key=lambda kv: -kv[1])),
+                "most_recent": [{"doi": d, "title": (r.get("title") or "")[:110], "date": r.get("date"),
+                                 "status": r["status"], "pathogen": r.get("pathogen")}
+                                for d, r in newest]}

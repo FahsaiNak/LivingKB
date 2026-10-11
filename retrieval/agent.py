@@ -64,6 +64,7 @@ class Deps:
     delivered: list = field(default_factory=list)
     trace: list = field(default_factory=list)        # every tool call: name, args, seconds, summary
     verbose: bool = False                            # print each tool call as it happens
+    seen: set = field(default_factory=set)           # every DOI shown to the model (for evaluation)
 
 
 # ------------------------------------------------------------------ output
@@ -111,8 +112,12 @@ Suggested starting searches (Europe PMC syntax; refine them as you learn):
 {queries}
 
 How to work:
-- Find candidates with search_literature, or citation_neighbors from a seed paper.
-  If results are off-topic or all already known, refine the query rather than giving up.
+- Start with kb_overview to see what the KB already covers (pathogens, hosts, recent papers).
+- Survey before you deliver. Run several different searches that together cover the KB's
+  pathogens and host species (not only the most common one), and chase citations of two or three
+  recent KB papers with citation_neighbors. Refine queries that return off-topic or known papers.
+- Then rank the new in-scope candidates and spend the delivery budget on the most promising,
+  preferring variety across pathogens and study types.
 - Each candidate carries `known`. Skip known papers (reason already_known).
 - Skip papers that are clearly out of scope from their title/abstract (out_of_scope,
   one-line detail). When unsure, retrieve: the screener decides.
@@ -160,6 +165,8 @@ def _summary(result):
 def _candidate(ctx, rec):
     """The short view of a search hit the model sees."""
     known = ctx.deps.known.lookup(rec["doi"]) if rec.get("doi") else None
+    if rec.get("doi"):
+        ctx.deps.seen.add(rec["doi"])
     return {
         "doi": rec.get("doi") or None,
         "title": rec.get("title"),
@@ -171,6 +178,13 @@ def _candidate(ctx, rec):
         "known": f"{known['where']}: {known['study_id']} ({known['status']})" if known else None,
         "abstract": (rec.get("abstract") or "")[:400],
     }
+
+
+@agent.tool
+def kb_overview(ctx: RunContext[Deps]) -> dict:
+    """What the KB already holds: counts by status, pathogen and host tag, and the most recent
+    papers (good seeds for citation_neighbors). Use it to plan searches that cover the KB's scope."""
+    return _traced(ctx, "kb_overview", {}, ctx.deps.known.overview)
 
 
 @agent.tool

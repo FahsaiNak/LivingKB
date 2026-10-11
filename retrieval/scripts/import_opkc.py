@@ -6,8 +6,10 @@
 Writes fixtures/opkc/:
   opkc_papers.csv   every DOI in the list with its label (DE, DE-NEA, DME, NA, MO, DAI,
                     DIGESTED, IDed), pathogen and tags: the labeled dataset for evaluate.py
-  kb_index.csv      the same DOIs in the screener's KB index format, so the agent
-                    skips papers OPKC curators have already scanned
+  kb_index.csv      the same DOIs in the screener's KB index format (study_id, doi, title,
+                    cohort, status) plus date, pathogen and tags, so the agent skips papers
+                    OPKC curators have already scanned and can see what the KB covers
+Titles and dates come from Europe PMC / OpenAlex (cached under .cache/http).
 """
 import argparse
 import csv
@@ -19,7 +21,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from core.http import Http  # noqa: E402
-from core.sources import doi_version, normalize_doi  # noqa: E402
+from core.sources import doi_version, epmc_by_doi, normalize_doi, openalex_work  # noqa: E402
+
+KB_COLUMNS = ["study_id", "doi", "title", "cohort", "status", "date", "pathogen", "tags"]
+
+
+def kb_row(r):
+    return [r["name"], r["doi"], r.get("title", ""), "", r["label"], r.get("date", ""),
+            r.get("pathogen", ""), r.get("tags", "")]
+
 
 URL = "https://raw.githubusercontent.com/OpenPKCommons/OPKC/main/literature/main_lit_list.md"
 
@@ -51,8 +61,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--md", help="local copy of main_lit_list.md")
     args = ap.parse_args()
-    md = Path(args.md).read_text() if args.md else Http(ROOT / ".cache/http").get(URL)[2].decode()
+    http = Http(ROOT / ".cache/http")
+    md = Path(args.md).read_text() if args.md else http.get(URL)[2].decode()
     rows = parse(md)
+    for r in rows:  # titles and dates, so the agent can read what the KB covers
+        rec = epmc_by_doi(http, r["doi"]) or {}
+        if not rec.get("title") or not rec.get("date"):
+            oa, _ = openalex_work(http, r["doi"])
+            rec = {"title": rec.get("title") or (oa or {}).get("title"),
+                   "date": rec.get("date") or (oa or {}).get("date")}
+        r["title"], r["date"] = rec.get("title") or "", rec.get("date") or ""
     out = ROOT / "fixtures/opkc"
     out.mkdir(parents=True, exist_ok=True)
     with open(out / "opkc_papers.csv", "w", newline="") as f:
@@ -61,9 +79,9 @@ def main():
         w.writerows(rows)
     with open(out / "kb_index.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["study_id", "doi", "title", "cohort", "status"])
+        w.writerow(KB_COLUMNS)
         for r in rows:
-            w.writerow([r["name"], r["doi"], "", "", r["label"]])
+            w.writerow(kb_row(r))
     labels = {}
     for r in rows:
         labels[r["label"]] = labels.get(r["label"], 0) + 1

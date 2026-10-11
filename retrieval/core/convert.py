@@ -269,7 +269,13 @@ _HEADING_WORDS = r"(abstract|summary|introduction|background|methods?|materials 
 
 def tidy_pdf_markdown(md, title):
     """Bring pymupdf4llm output in line with the contract as far as text allows."""
-    lines = md.replace("\r", "").split("\n")
+    md = re.sub(r"</?(sup|sub|mark|span|b|i|u|br)\b[^>]*>", "", md.replace("\r", ""))  # inline HTML
+    lines = md.split("\n")
+
+    # Manuscripts with line numbers come out as '- 12 text': strip the numbers.
+    numbered = [ln for ln in lines if re.match(r"^\s*-?\s*\d{1,4}(\s|$)", ln)]
+    if len(numbered) > 0.3 * max(1, sum(1 for ln in lines if ln.strip())):
+        lines = [re.sub(r"^\s*-?\s*\d{1,4}(\s+|$)", "", ln) for ln in lines]
 
     # Drop running headers/footers: identical lines repeated on many pages.
     counts = {}

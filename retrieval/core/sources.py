@@ -48,7 +48,7 @@ def _epmc_record(r):
         "pmcid": r.get("pmcid"),
         "epmc_id": f"{r.get('source')}/{r.get('id')}",
         "open_access": r.get("isOpenAccess") == "Y",
-        "abstract": re.sub(r"<[^>]+>", "", r.get("abstractText") or ""),
+        "abstract": re.sub(r"<[^>]+>", " ", r.get("abstractText") or ""),  # space: labels are tags
         "pdf_urls": urls,
     }
 

@@ -30,6 +30,7 @@ from agent import ROOT, agent, make_deps  # noqa: E402
 from core import sources  # noqa: E402
 from core.retrieve import retrieve  # noqa: E402
 from run import make_model, usage_summary  # noqa: E402
+from scripts.import_opkc import KB_COLUMNS, kb_row  # noqa: E402
 
 OPKC = ROOT / "fixtures/opkc/opkc_papers.csv"
 OUT = ROOT / "outputs/eval"
@@ -45,9 +46,8 @@ def write_kb(rows, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["study_id", "doi", "title", "cohort", "status"])
-        for r in rows:
-            w.writerow([r["name"], r["doi"], r.get("title", ""), "", r["label"]])
+        w.writerow(KB_COLUMNS)
+        w.writerows(kb_row(r) for r in rows)
 
 
 def md_table(header, rows):
@@ -169,19 +169,6 @@ def run_agent(prompt, deps, model_spec, request_limit):
     return result.output.model_dump(), usage_summary(result, model, deps, time.time() - t0)
 
 
-def seen_dois(trace_deps):
-    """Every DOI the agent saw in search or citation results (we re-run the cached calls)."""
-    seen = set()
-    for step in trace_deps.trace:
-        if step["tool"] == "search_literature":
-            seen |= {r["doi"] for r in sources.epmc_search(trace_deps.http, step["args"]["query"], 25)}
-        elif step["tool"] == "citation_neighbors":
-            fn = (sources.openalex_citing if step["args"]["direction"] == "citing"
-                  else sources.openalex_references)
-            seen |= {r["doi"] for r in fn(trace_deps.http, step["args"]["doi"], 25)}
-    return seen
-
-
 def rediscovery(args):
     """Time split: the KB holds OPKC papers published before --cutoff; targets are the OPKC
     papers published on or after it. The agent searches without being told the targets."""
@@ -207,14 +194,21 @@ def rediscovery(args):
           f"after it ({len(useful_targets)} with data labels {sorted(USEFUL)})\n")
     report, usage = run_agent(prompt, deps, args.model, args.request_limit)
 
+    # Baseline without an agent: the domain's fixed seed queries, same date filter, 25 hits each.
+    baseline = set()
+    for q in deps.domain.seed_queries:
+        baseline |= {r["doi"] for r in sources.epmc_search(
+            deps.http, f"({q}) AND FIRST_PDATE:[{args.cutoff} TO 2026-12-31]", 25)}
+
     delivered = [sources.normalize_doi(d["doi"]) for d in report["delivered"]]
-    seen = seen_dois(deps)
+    seen = deps.seen
     tried_known = [s for s in deps.trace if s["tool"] == "retrieve_paper"
                    and deps.known.lookup(s["args"]["doi"]) and s["args"]["doi"] not in delivered]
     in_opkc = [d for d in delivered if d in label_of]
     results = {"cutoff": args.cutoff, "kb_size": len(kb_rows), "targets": [r["doi"] for r in targets],
                "useful_targets": sorted(useful_targets), "report": report, "usage": usage,
-               "seen": sorted(seen), "delivered": delivered, "trace": deps.trace}
+               "seen": sorted(seen), "baseline_seen": sorted(baseline), "delivered": delivered,
+               "trace": deps.trace}
     usage_rows = [[k, usage.get(k)] for k in ("model", "model_requests", "tool_calls", "input_tokens",
                                              "cache_read_tokens", "output_tokens", "cost_usd",
                                              "cost_usd_per_paper", "wall_seconds", "http_requests")]
@@ -225,6 +219,10 @@ def rediscovery(args):
              ["targets the agent saw in its searches", f"{len(seen & {r['doi'] for r in targets})}"
               f" / {len(targets)}"],
              ["data-label targets the agent saw", f"{len(seen & useful_targets)} / {len(useful_targets)}"],
+             ["  baseline: fixed seed queries, no agent (all / data labels)",
+              f"{len(baseline & {r['doi'] for r in targets})} / "
+              f"{len(baseline & useful_targets)} (of {len(baseline)} results)"],
+             ["candidates the agent saw", len(seen)],
              ["papers delivered", len(delivered)],
              ["delivered papers that are OPKC targets", len(in_opkc)],
              ["  of which OPKC labels", ", ".join(f"{label_of[d]}" for d in in_opkc) or "-"],
@@ -248,8 +246,11 @@ VERSION_CASES = [
     ("10.1101/2020.03.09.20032896", "10.1038/s41591-020-0877-5",
      "Kujawski 2020: medRxiv preprint, later Nature Medicine under a different title; "
      "no server records the link"),
-    ("10.1101/2020.03.06.20031856", "10.1016/s1473-3099(20)30232-2",
-     "Liu 2020: medRxiv preprint, later Lancet Infectious Diseases"),
+    ("10.1101/2020.03.06.20031856", "10.1016/j.micinf.2020.05.008",
+     "Liu 2020: medRxiv serology preprint; medRxiv records its Microbes and Infection version"),
+    ("10.1101/2022.02.10.479935", "10.1126/scitranslmed.abo5019",
+     "Waickman 2022: bioRxiv preprint whose Sci Transl Med version OPKC has already digested; "
+     "expected: link it and skip as version_of_known"),
     ("10.1101/2025.02.01.636082", None,
      "Eales 2025: OPKC marks it DAI because its data come from three Nature papers; "
      "those are different studies, not versions of it"),
