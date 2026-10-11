@@ -105,9 +105,9 @@ def retrieve(deps, doi, route="auto", related_versions=None):
         issues, fid = validate.check_markdown(conv.markdown, conv.n_figures,
                                               reference_text=(rec or {}).get("abstract"))
         used = getattr(conv, "source_url", None) or routes[r]
-        m = re.search(r"(10\.1101/[\d.]+)", used) or re.search(r"/(\d{4}\.\d{2}\.\d{2}\.\d+)", used)
-        if r == "pdf" and not doi.startswith("10.1101/") and "rxiv.org" in used:
-            pre = (m.group(1) if m.group(1).startswith("10.1101/") else "10.1101/" + m.group(1)) if m else "unknown"
+        m = re.search(r"(10\.(?:1101|64898)/[\d.]+)", used) or re.search(r"/(\d{4}\.\d{2}\.\d{2}\.\d+)", used)
+        if r == "pdf" and not sources.is_rxiv(doi) and "rxiv.org" in used:
+            pre = (m.group(1) if sources.is_rxiv(m.group(1)) else "the preprint " + m.group(1)) if m else "unknown"
             issues.append(validate.Issue(
                 "VERSION", "error", f"the open PDF is the preprint ({pre}), not this journal "
                 f"version; retrieve the preprint DOI instead if that version is acceptable"))
@@ -117,7 +117,7 @@ def retrieve(deps, doi, route="auto", related_versions=None):
         if validate.has_errors(issues):
             continue  # try the next route; the agent sees why this one failed
 
-        is_preprint = bool((rec or {}).get("is_preprint") or doi.startswith("10.1101/"))
+        is_preprint = bool((rec or {}).get("is_preprint") or sources.is_rxiv(doi))
         md_hash = "sha256:" + hashlib.sha256(conv.markdown.encode()).hexdigest()
         supplements = []
         if r == "jats_pmc" and conv.supplements:

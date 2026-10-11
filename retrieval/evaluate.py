@@ -360,6 +360,9 @@ def report(args):
                     ["output tokens"] + [stat(m, "out_tok") for m in runs],
                     ["cost $ (subscription-equivalent)"] + [stat(m, "cost") for m in runs],
                     ["wall time s"] + [stat(m, "secs") for m in runs]]), ""]
+        out += ["Costs are what `claude -p` reports (API-equivalent dollars counted against a "
+                "subscription). The single Opus run used an earlier wording of the claude -p adapter "
+                "prompt ('tools' rather than 'actions'); the agent, tools and task were the same.", ""]
     (ROOT / "RESULTS.md").write_text("\n".join(out) + "\n")
     print("\n".join(out))
 

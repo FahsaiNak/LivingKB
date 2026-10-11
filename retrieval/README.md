@@ -131,12 +131,12 @@ them into [RESULTS.md](RESULTS.md).
 
 ### Results at a glance (2026-10-11)
 
-- **Conversion.** Of OPKC's 133 papers, about 63% can be delivered automatically. About 20% have
-  no open full text anywhere, and the rest are blocked by publishers (HTTP 403) or exist only as
-  scanned PMC copies. On the 66 papers available both ways, structured XML always passed
-  validation, while the PDF route passed 44/66. PDF also lowered abstract fidelity
-  (0.97 → 0.89), found fewer availability sections (31 → 18) and fewer section headings
-  (11.4 → 4.5). That is why XML is tried first.
+- **Conversion.** Of OPKC's 133 papers, 84 (63%) can be delivered automatically. 26 (20%) have
+  no open full text anywhere, and 23 are blocked by publishers (HTTP 403) or exist only as
+  scanned PMC copies. On the 67 papers available both ways, structured XML always passed
+  validation, while the PDF route passed 51/67. PDF also lowered abstract fidelity
+  (0.97 → 0.90), found fewer availability sections (31 → 21) and fewer section headings
+  (11.4 → 5.1). That is why XML is tried first.
 - **Version linking.** 4/4 correct with both Haiku and Sonnet. The cases are: a preprint whose
   journal version has a different title and no recorded link; a preprint with a recorded
   link; a preprint whose journal version is already in the KB, so it is skipped; and a

@@ -240,7 +240,7 @@ def read_abstracts(ctx: RunContext[Deps], dois: list[str]) -> list[dict]:
             out.append({"doi": doi, "title": rec.get("title"), "journal": rec.get("journal"),
                         "is_preprint": rec.get("is_preprint"),
                         "open_full_text": bool(rec.get("pmcid") or rec.get("pdf_urls")
-                                               or doi.startswith("10.1101/")),
+                                               or sources.is_rxiv(doi)),
                         "abstract": (rec.get("abstract") or "(no abstract in Europe PMC)")[:900]})
         return out
     return _traced(ctx, "read_abstracts", {"dois": dois[:10]}, run)

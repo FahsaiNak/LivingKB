@@ -40,7 +40,17 @@ it to text, and hand it to screening. Real OPKC papers show five ways this break
 - Other observed damage: running headers on every page ("bioRxiv preprint doi: ... The copyright
   holder ..."), hyphenated line breaks, lost section headings (Nature Medicine PDF: only Methods and
   back matter were detected as sections).
-- XML vs PDF on the same OPKC papers: see RESULTS.md (conversion experiment).
+- XML vs PDF on the same 67 OPKC papers (RESULTS.md, conversion experiment): XML passes
+  validation 67/67, PDF 51/67; abstract fidelity 0.97 vs 0.90; data-availability section found
+  31 vs 21; mean section headings 11.4 vs 5.1.
+- Coverage: of 133 OPKC papers, 84 (63%) can be delivered automatically. 26 (20%) have no open
+  full text anywhere, and 23 are blocked by publishers or exist only as scanned PMC copies.
+
+### 6. Preprint DOIs changed prefix
+
+- bioRxiv/medRxiv DOIs moved from 10.1101 to openRxiv's 10.64898 in 2026 (for example
+  10.64898/2026.07.24.26358855, a SARS-CoV-2 Delta challenge preprint). Code that recognizes
+  preprints by "10.1101/" silently stops treating new preprints as preprints.
 
 ### 4. Look-alike papers that are not versions
 
@@ -89,6 +99,16 @@ retrieve_paper(doi):                     # code only; the model cannot bypass it
         if no errors: write paper.md + meta.json (+ papers.json index); return delivered
     return attempts with their issues               # the model decides what to do next
 ```
+
+## Evaluation numbers (2026-10-11; details in RESULTS.md)
+
+- Version linking: 4/4 cases correct with Haiku ($0.014 total) and Sonnet ($0.18 total).
+- Rediscovery (KB = 105 OPKC papers before 2024; 19 data-bearing OPKC targets since): per run
+  about 220 candidates surveyed and 7–8 papers delivered, with no KB paper ever re-fetched.
+  Targets seen: Haiku 1, Sonnet 2.3 (mean of 3), Opus 3 (1 run); fixed seed queries alone 1.
+  Cost per run: $0.03 / $0.44 / $3.95.
+- Where recall is lost: 13 of the 19 targets were matched by the agent's own queries but ranked
+  below what it read, 4 used vocabulary no query covered, 1 is not indexed in Europe PMC.
 
 What is model judgment and what is code: see the table in README.md. Every model decision ends
 up in the run report (skip reasons, link evidence, curator questions) and every tool call in

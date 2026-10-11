@@ -25,6 +25,8 @@ def test_normalize_doi():
     assert sources.normalize_doi("https://doi.org/10.1101/2025.02.01.636082v1") == "10.1101/2025.02.01.636082"
     assert sources.normalize_doi("DOI:10.1038/S41591-020-0877-5") == "10.1038/s41591-020-0877-5"
     assert sources.doi_version("10.1101/2025.02.01.636082v2") == "v2"
+    assert sources.normalize_doi("10.64898/2026.07.24.26358855v1") == "10.64898/2026.07.24.26358855"
+    assert sources.is_rxiv("10.64898/2026.07.24.26358855") and not sources.is_rxiv("10.1038/x")
 
 
 def test_known_papers(tmp_path):

@@ -10,6 +10,8 @@ from urllib.parse import quote
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 OPENALEX = "https://api.openalex.org"
 BIORXIV = "https://api.biorxiv.org/details"
+# bioRxiv/medRxiv DOIs: 10.1101 until 2026, then openRxiv's 10.64898.
+PREPRINT_PREFIXES = ("10.1101/", "10.64898/")
 NCBI_EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 
 
@@ -17,14 +19,19 @@ def normalize_doi(doi):
     """'https://doi.org/10.1101/X.Yv2' -> '10.1101/x.y' (lowercase, no version suffix)."""
     doi = (doi or "").strip().lower()
     doi = re.sub(r"^(https?://)?(dx\.)?doi\.org/", "", doi).removeprefix("doi:")
-    if doi.startswith("10.1101/"):
+    if is_rxiv(doi):
         doi = re.sub(r"v\d+$", "", doi)
     return doi
 
 
+def is_rxiv(doi):
+    """A bioRxiv/medRxiv DOI (old or new prefix)."""
+    return (doi or "").lower().startswith(PREPRINT_PREFIXES)
+
+
 def doi_version(doi):
     """'10.1101/2025.02.01.636082v1' -> 'v1'; None when the DOI carries no version."""
-    m = re.search(r"10\.1101/.*?(v\d+)$", (doi or "").strip().lower())
+    m = re.search(r"10\.(?:1101|64898)/.*?(v\d+)$", (doi or "").strip().lower())
     return m.group(1) if m else None
 
 
@@ -139,7 +146,7 @@ def preprint_versions(http, doi):
     server records a journal version, which it often never does).
     """
     doi = normalize_doi(doi)
-    if not doi.startswith("10.1101/"):
+    if not is_rxiv(doi):
         return []
     for server in ("biorxiv", "medrxiv"):
         data = http.get_json(f"{BIORXIV}/{server}/{doi}") or {}
