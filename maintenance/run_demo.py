@@ -18,7 +18,6 @@ What it does
   dai       p4 (DAI)                 -> flagged: the screener's KB study is not in the real CSV
   revise    p4 re-pointed at a real study -> one real cell is changed, nothing else
 
-Needs data/kb/opkc.csv and schemas/opkc_schema.json (or --kb / --schema, or OPKC_KB_PATH / OPKC_SCHEMA_PATH).
 The screener project is found at ../screening (or --screening-project / SCREENING_PROJECT).
 """
 import argparse
