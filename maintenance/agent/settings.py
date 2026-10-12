@@ -5,6 +5,8 @@
   KB_MODEL                 Ollama model               (default qwen3:4b)
   KB_NUM_CTX               context window in tokens   (default 16384)
   KB_MAX_ROWS_PER_TARGET   widest row match allowed   (default 1000)
+  KB_NUM_PREDICT           cap on tokens per answer   (default 2048)
+  KB_REASONING             'off' (default) stops qwen3-style thinking; 'default' leaves it on
 
 Relative defaults resolve against the working directory (run from maintenance/).
 """
@@ -30,3 +32,13 @@ def num_ctx() -> int:
 
 def max_rows_per_target() -> int:
     return int(os.environ.get("KB_MAX_ROWS_PER_TARGET", "1000"))
+
+
+def num_predict() -> int:
+    return int(os.environ.get("KB_NUM_PREDICT", "2048"))
+
+
+def reasoning():
+    """False switches a model's 'thinking' off (long hidden reasoning is slow and heavy);
+    None leaves the model's own default."""
+    return None if os.environ.get("KB_REASONING", "off").lower() in ("default", "on", "auto") else False

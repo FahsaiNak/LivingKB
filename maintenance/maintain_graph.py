@@ -30,7 +30,8 @@ MAX_TOOL_STEPS = 8   # tool rounds per attempt (stops endless tool loops)
 PROPOSALS_DIR = Path(os.environ.get("KB_PROPOSALS_DIR", "data/proposals"))
 
 # a 16k window by default: paper + screening context + tool results do not fit in Ollama's small default
-llm = ChatOllama(model=MODEL_NAME, temperature=0, num_ctx=settings.num_ctx())
+llm = ChatOllama(model=MODEL_NAME, temperature=0, num_ctx=settings.num_ctx(),
+                 num_predict=settings.num_predict(), reasoning=settings.reasoning())
 llm_with_tools = llm.bind_tools(TOOLS)
 proposal_llm = llm.with_structured_output(KBChangeProposal)
 

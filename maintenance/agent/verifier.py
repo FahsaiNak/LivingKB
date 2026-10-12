@@ -15,6 +15,8 @@ verifier_llm = ChatOllama(
     model=MODEL_NAME,
     temperature=0,
     num_ctx=settings.num_ctx(),
+    num_predict=settings.num_predict(),
+    reasoning=settings.reasoning(),
 )
 
 

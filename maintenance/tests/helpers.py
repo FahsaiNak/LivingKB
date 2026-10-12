@@ -34,3 +34,14 @@ def quotes(rec):
 
 def tool_ids(rec, fact):
     return [e["tool_call_id"] for e in rec["facts"][fact]["evidence"] if e.get("tool_call_id")]
+
+
+def repoint_p4(root, row):
+    """The peer's p4 is matched to a synthetic study that is not in the real KB.
+    Re-point the (private copy of the) record at a real study so a revise has real rows to hit."""
+    path = Path(root) / "outputs" / "p4.json"
+    rec = json.loads(path.read_text())
+    rec["kb_match"].update(study_id=row["StudyID"], doi=row["DOI"], cohort=None,
+                           title=f"{row['StudyID']} (a real KB study)")
+    path.write_text(json.dumps(rec))
+    return rec

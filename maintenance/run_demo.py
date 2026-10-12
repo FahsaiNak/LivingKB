@@ -2,7 +2,8 @@
 
   python run_demo.py --check                 # preflight only: files, mapping, screener output (no model, no langgraph)
   python run_demo.py --mode mock             # scripted model: the whole flow, no Ollama needed
-  python run_demo.py --mode ollama           # the real model (qwen3:4b) on p1 and p4
+  python run_demo.py --mode light            # the real model, LIGHT: one small call, p1 only (start here)
+  python run_demo.py --mode ollama           # the real model, FULL agent (tools, verifier, retries): heavy
   python run_demo.py --mode ollama --paper p1 --interactive
 
 What it does
@@ -13,11 +14,18 @@ What it does
   3. feeds the screened papers to the agent and walks through the review step
   4. prints what changed in the KB (one cell, for a revise) and where proposals were saved
 
+--mode light is the cheap way to see the real model's judgment on one paper:
+  one model call per attempt (2 attempts at most), thinking off, a 4k context window, capped
+  answer length, KB context pre-fetched by code instead of tool calls, no langgraph, and the
+  model is unloaded from memory when it finishes. Validation, review and the CSV edit are the same.
+  Knobs: --model qwen3:1.7b (smaller) --num-ctx --max-tokens --attempts --threads
+
 --mode mock runs three scripted scenarios against the real KB:
   recruit   p1 (DE, new data)        -> flagged: a recruit needs essential columns; saved for manual apply
   dai       p4 (DAI)                 -> flagged: the screener's KB study is not in the real CSV
   revise    p4 re-pointed at a real study -> one real cell is changed, nothing else
 
+Needs data/kb/opkc.csv and schemas/opkc_schema.json (or --kb / --schema, or OPKC_KB_PATH / OPKC_SCHEMA_PATH).
 The screener project is found at ../screening (or --screening-project / SCREENING_PROJECT).
 """
 import argparse
@@ -158,6 +166,24 @@ def run_ollama(rm, sd, paper, interactive):
         drive(rm, sd, key_of(sd, pid), interactive)
 
 
+def run_light(sd, a, model):
+    from agent import light
+    ask = lambda system, user: light.ollama_ask(model, system, user, num_ctx=a.num_ctx or 4096,
+                                                max_tokens=a.max_tokens, threads=a.threads)
+    papers = ["p1", "p4"] if a.paper == "all" else [a.paper]
+    try:
+        for pid in papers:
+            say(f"The real model ({model}), light run on {pid}")
+            out = light.run_light(sd, key_of(sd, pid), ask=ask, attempts=a.attempts, interactive=a.interactive,
+                                  proposals_dir=SCRATCH / "proposals")
+            u = out["usage"]
+            print(f"\n[light] cost: {u['calls']} model call(s), {u['prompt_tokens']:,} prompt + "
+                  f"{u['output_tokens']:,} output tokens, {u['seconds']:.1f} s of model time")
+    finally:
+        light.unload(model)
+        print(f"\n[light] unloaded {model} from memory")
+
+
 def summarize(sd, kb_src, kb_work, live_kb):
     from agent import database as db
     say("Summary")
@@ -179,8 +205,14 @@ def summarize(sd, kb_src, kb_work, live_kb):
 # ------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mode", choices=["mock", "ollama"], default="mock")
-    ap.add_argument("--paper", choices=["p1", "p4", "all"], default="all", help="ollama mode only")
+    ap.add_argument("--mode", choices=["mock", "light", "ollama"], default="mock")
+    ap.add_argument("--paper", choices=["p1", "p4", "all"], default=None,
+                    help="light/ollama modes (default: p1 for light, all for ollama)")
+    ap.add_argument("--model", help="Ollama model (default $KB_MODEL or qwen3:4b), e.g. qwen3:1.7b for lighter")
+    ap.add_argument("--num-ctx", type=int, help="context window in tokens (light default 4096, ollama 16384)")
+    ap.add_argument("--max-tokens", type=int, default=700, help="light mode: cap on tokens per answer")
+    ap.add_argument("--attempts", type=int, default=2, help="light mode: model attempts per paper")
+    ap.add_argument("--threads", type=int, help="light mode: limit CPU threads Ollama uses")
     ap.add_argument("--kb", help="KB CSV (default data/kb/opkc.csv)")
     ap.add_argument("--schema", help="schema JSON (default schemas/opkc_schema.json)")
     ap.add_argument("--screening-project", help="screener project folder (default ../screening)")
@@ -188,6 +220,11 @@ def main():
     ap.add_argument("--live-kb", action="store_true", help="edit the REAL KB file (forces --interactive)")
     ap.add_argument("--check", action="store_true", help="preflight only; no model, no langgraph needed")
     a = ap.parse_args()
+    a.paper = a.paper or ("p1" if a.mode == "light" else "all")
+    if a.model:
+        os.environ["KB_MODEL"] = a.model
+    if a.num_ctx and a.mode == "ollama":
+        os.environ["KB_NUM_CTX"] = str(a.num_ctx)
 
     kb_src = pick(a.kb, "OPKC_KB_PATH", "data/kb/opkc.csv")
     schema = pick(a.schema, "OPKC_SCHEMA_PATH", "schemas/opkc_schema.json")
@@ -218,16 +255,18 @@ def main():
         print("\nPreflight OK: KB, schema and screener output are all readable.")
         return
 
-    if a.mode == "ollama":
+    if a.mode in ("light", "ollama"):
         from agent import settings
         check_ollama(settings.model_name())
-    import maintain_graph
-    import run_maintenance
-
-    if a.mode == "mock":
-        run_mock(run_maintenance, maintain_graph, sd, df, a.interactive)
+    if a.mode == "light":
+        run_light(sd, a, settings.model_name())
     else:
-        run_ollama(run_maintenance, sd, a.paper, a.interactive)
+        import maintain_graph
+        import run_maintenance
+        if a.mode == "mock":
+            run_mock(run_maintenance, maintain_graph, sd, df, a.interactive)
+        else:
+            run_ollama(run_maintenance, sd, a.paper, a.interactive)
     summarize(sd, kb_src, kb_work, a.live_kb)
 
 
