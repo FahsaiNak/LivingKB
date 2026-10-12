@@ -68,6 +68,8 @@ def screening_dir(tmp_path):
 def kb(tmp_path, monkeypatch):
     """Run inside a temp dir holding data/kb/opkc.csv (the KB path is relative)."""
     work = tmp_path / "work"
+    monkeypatch.delenv("OPKC_KB_PATH", raising=False)
+    monkeypatch.delenv("OPKC_SCHEMA_PATH", raising=False)
     (work / "data" / "kb").mkdir(parents=True)
     (work / "data" / "kb" / "opkc.csv").write_text(
         "StudyID,DOI,Patient Identifier,Time,Load\n"
@@ -126,7 +128,68 @@ def screener_output(request, tmp_path, snapshot_dir):
 def opkc_kb(tmp_path, monkeypatch):
     """cwd = a temp dir holding data/kb/opkc.csv (rows for the peer's p4 cohort)."""
     work = tmp_path / "maintenance_work"
+    monkeypatch.delenv("OPKC_KB_PATH", raising=False)
+    monkeypatch.delenv("OPKC_SCHEMA_PATH", raising=False)
     (work / "data" / "kb").mkdir(parents=True)
     shutil.copy(_Path(__file__).parent / "fixtures" / "opkc_sample.csv", work / "data" / "kb" / "opkc.csv")
     monkeypatch.chdir(work)
     return work
+
+
+# ====================================================================
+# The REAL OPKC KB and schema (placed by you at data/kb/opkc.csv and
+# schemas/opkc_schema.json, or pointed to with OPKC_KB_PATH / OPKC_SCHEMA_PATH).
+# Tests that need them skip when they are missing. They never modify them:
+# editing tests work on a copy.
+# ====================================================================
+import hashlib
+import os
+from types import SimpleNamespace as _NS
+
+import pandas as pd
+from pathlib import Path as _P
+
+_MAINT = _P(__file__).resolve().parents[1]
+
+
+def _real(env, default):
+    path = _P(os.environ.get(env, default))
+    path = path if path.is_absolute() else _MAINT / path
+    if not path.exists():
+        pytest.skip(f"real file not found: {path} (see OPKC_KB_PATH / OPKC_SCHEMA_PATH)")
+    return path.resolve()
+
+
+@pytest.fixture(scope="session")
+def real_kb_path():
+    return _real("OPKC_KB_PATH", "data/kb/opkc.csv")
+
+
+@pytest.fixture(scope="session")
+def real_schema_path():
+    return _real("OPKC_SCHEMA_PATH", "schemas/opkc_schema.json")
+
+
+@pytest.fixture(scope="session")
+def real_df(real_kb_path):
+    """The real KB, read independently of the code under test (used to derive expectations)."""
+    return pd.read_csv(real_kb_path, dtype=str, keep_default_na=False)
+
+
+@pytest.fixture
+def real_env(monkeypatch, real_kb_path, real_schema_path):
+    """Point the code at the real files (read-only tests)."""
+    monkeypatch.setenv("OPKC_KB_PATH", str(real_kb_path))
+    monkeypatch.setenv("OPKC_SCHEMA_PATH", str(real_schema_path))
+
+
+@pytest.fixture
+def kb_copy(tmp_path, monkeypatch, real_kb_path, real_schema_path):
+    """A private, writable copy of the real KB; the code is pointed at the copy."""
+    copy = tmp_path / "kb" / "opkc.csv"
+    copy.parent.mkdir()
+    shutil.copy(real_kb_path, copy)
+    monkeypatch.setenv("OPKC_KB_PATH", str(copy))
+    monkeypatch.setenv("OPKC_SCHEMA_PATH", str(real_schema_path))
+    return _NS(path=copy, original=real_kb_path,
+               sha=lambda: hashlib.sha256(copy.read_bytes()).hexdigest())

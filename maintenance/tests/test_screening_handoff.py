@@ -201,13 +201,14 @@ def test_p4_recruit_is_flagged_because_the_study_is_already_in_the_kb(screener_o
 
 
 def test_p4_revise_of_an_existing_row_validates_against_the_live_kb(screener_output, opkc_kb):
-    rec = helpers.record(screener_output, "p4")
     from types import SimpleNamespace as NS
-    target = [NS(match={"StudyID": "Doe2025", "Patient Identifier": "FC001", "Time": "1"})]
+    rec = helpers.record(screener_output, "p4")
+    # addressed with the schema's names; the agent resolves them to GlobalIndivID / TimeDays / BiomarkerQuantity
+    target = [NS(match={"StudyID": "Doe2025", "Patient Identifier": "Doe2025_FC001", "Time": "1"})]
     good = _prop("revise", [_ev("e1", helpers.quotes(rec)[0])], target_rows=target,
-                 changes=[_ch("Load", "7.0", "7.1", ["e1"])])
+                 changes=[_ch("Biomarker Quantity", "7.0", "7.1", ["e1"])])
     assert _validate(screener_output, "p4", good) == ([], [])
     stale = _prop("revise", [_ev("e1", helpers.quotes(rec)[0])], target_rows=target,
-                  changes=[_ch("Load", "6.9", "7.1", ["e1"])])
+                  changes=[_ch("Biomarker Quantity", "6.9", "7.1", ["e1"])])
     errors, _ = _validate(screener_output, "p4", stale)
     assert any("does not match the KB value '7.0'" in e for e in errors)

@@ -14,8 +14,10 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.prebuilt import ToolNode
 from langgraph.types import interrupt
 
+from agent import settings
 from agent.checks import validate
-from agent.database import apply_proposal, rows_matching
+from agent.columns import normalize_proposal
+from agent.database import apply_proposal, compact, kb_columns, select
 from agent.intake import proposal_links, screening_context
 from agent.models import KBChangeProposal, ValidationResult
 from agent.prompts import SCREENING_NOTE, SYSTEM_PROMPT
@@ -23,11 +25,12 @@ from agent.state import AgentState
 from agent.tools import TOOLS
 from agent.verifier import verify_proposal
 
-MODEL_NAME = "qwen3:4b"
+MODEL_NAME = settings.model_name()
 MAX_TOOL_STEPS = 8   # tool rounds per attempt (stops endless tool loops)
 PROPOSALS_DIR = Path(os.environ.get("KB_PROPOSALS_DIR", "data/proposals"))
 
-llm = ChatOllama(model=MODEL_NAME, temperature=0)
+# a 16k window by default: paper + screening context + tool results do not fit in Ollama's small default
+llm = ChatOllama(model=MODEL_NAME, temperature=0, num_ctx=settings.num_ctx())
 llm_with_tools = llm.bind_tools(TOOLS)
 proposal_llm = llm.with_structured_output(KBChangeProposal)
 
@@ -132,6 +135,9 @@ exact "quote" from the paper or an upstream "tool_call_id".
 """
     proposal = proposal_llm.invoke(prompt)
 
+    # Speak the CSV's vocabulary from here on ("Time" -> TimeDays), whatever the model wrote.
+    proposal, _ = normalize_proposal(proposal, kb_columns())
+
     # Link to the screening record deterministically; never trust the LLM for ids.
     record = state.get("screening")
     if record:
@@ -182,9 +188,11 @@ def verification_node(state: AgentState):
     records = []
     for target in proposal.target_rows:
         try:
-            records.extend(rows_matching(target.match))
+            total, rows = select(target.match, limit=20)
+            records.append({"target": target.match, "total_matches": total,
+                            "rows": [compact(r) for r in rows]})
         except ValueError as e:
-            records.append({"error": str(e)})
+            records.append({"target": target.match, "error": str(e)})
 
     warnings = state["validation"].warnings
     context = _screening_text(state)
@@ -194,7 +202,7 @@ def verification_node(state: AgentState):
     result = verify_proposal(
         paper=state["paper_text"],
         proposal=proposal,
-        current_records=str(records),
+        current_records=json.dumps(records, indent=1),
         screening_context=context,
     )
     return {"verification": result}
@@ -259,6 +267,8 @@ def apply_node(state: AgentState):
     # Always keep the approved proposal on disk; only REVISE is auto-applied
     # (database.apply_proposal refuses recruit / retire / schema_gap).
     path = _save_proposal(state, "approved")
+    if state["proposal"].action == "no_action":
+        return {"status": "no_change", "proposal_path": path}
     try:
         apply_proposal(state["proposal"])
     except ValueError as e:

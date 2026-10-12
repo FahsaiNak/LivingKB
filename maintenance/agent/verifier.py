@@ -1,17 +1,20 @@
 from langchain_ollama import ChatOllama
 
+from agent import settings
+
 from agent.models import (
     KBChangeProposal,
     VerificationResult,
 )
 
 
-MODEL_NAME = "qwen3:4b"
+MODEL_NAME = settings.model_name()
 
 
 verifier_llm = ChatOllama(
     model=MODEL_NAME,
     temperature=0,
+    num_ctx=settings.num_ctx(),
 )
 
 

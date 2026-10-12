@@ -141,3 +141,28 @@ are given below as CONTEXT.
 - Never propose a value that only appears in a paper's data
   repository unless an upstream tool result shows it.
 """
+
+
+KB_VOCABULARY_NOTE = """
+==========================================================
+COLUMNS AND VALUES
+==========================================================
+
+The KB CSV uses its own column names, not the schema's display names.
+Call the schema tool: every field lists its csv_columns and the values
+already in use (observed_values).
+
+- Name columns exactly as csv_columns (TimeDays, GlobalIndivID,
+  BiomarkerQuantity ...).
+- Fields with several columns (Symptoms, Treatments, Comorbidities, Age)
+  need ONE exact column, for example Symptoms1.
+- Reuse existing values exactly ("log10(copies/mL)", not "log10 copies/mL").
+  Spelling variants such as "Human" and "human" both exist: do not
+  "correct" them without evidence from the paper.
+- Identify a row with StudyID + GlobalIndivID + TimeDays. A target that
+  selects more than 1000 rows is rejected, so be specific.
+- If the paper has information the columns cannot hold, use schema_gap.
+"""
+
+SYSTEM_PROMPT = SYSTEM_PROMPT + KB_VOCABULARY_NOTE
+

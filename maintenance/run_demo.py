@@ -1,0 +1,236 @@
+"""Demo: the KB-maintenance agent on the REAL OPKC KB and schema.
+
+  python run_demo.py --check                 # preflight only: files, mapping, screener output (no model, no langgraph)
+  python run_demo.py --mode mock             # scripted model: the whole flow, no Ollama needed
+  python run_demo.py --mode ollama           # the real model (qwen3:4b) on p1 and p4
+  python run_demo.py --mode ollama --paper p1 --interactive
+
+What it does
+  1. copies the screener project into data/demo/ and runs ITS mock demo there, so it
+     consumes real screener output without touching the screener's own files
+  2. copies the real KB into data/demo/ and works on the copy (add --live-kb to edit
+     the real file; that forces --interactive)
+  3. feeds the screened papers to the agent and walks through the review step
+  4. prints what changed in the KB (one cell, for a revise) and where proposals were saved
+
+--mode mock runs three scripted scenarios against the real KB:
+  recruit   p1 (DE, new data)        -> flagged: a recruit needs essential columns; saved for manual apply
+  dai       p4 (DAI)                 -> flagged: the screener's KB study is not in the real CSV
+  revise    p4 re-pointed at a real study -> one real cell is changed, nothing else
+
+Needs data/kb/opkc.csv and schemas/opkc_schema.json (or --kb / --schema, or OPKC_KB_PATH / OPKC_SCHEMA_PATH).
+The screener project is found at ../screening (or --screening-project / SCREENING_PROJECT).
+"""
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+
+SCRATCH = ROOT / "data" / "demo"
+
+
+def say(title):
+    print("\n" + "=" * 78 + f"\n{title}\n" + "=" * 78)
+
+
+def pick(arg, env, default):
+    path = Path(arg or os.environ.get(env) or default)
+    return path if path.is_absolute() else (ROOT / path)
+
+
+# ------------------------------------------------------------ preflight
+def need_file(path, what, hint):
+    if not path.exists():
+        raise SystemExit(f"Missing {what}: {path}\n  {hint}")
+
+
+def check_ollama(model):
+    try:
+        import ollama
+    except ImportError:
+        raise SystemExit("The ollama package is not installed: python -m pip install -r requirements.txt")
+    try:
+        have = {m.model for m in ollama.list().models}
+    except Exception as e:
+        raise SystemExit(f"Cannot reach Ollama ({e}). Start it with `ollama serve`.")
+    have |= {h.removesuffix(":latest") for h in have}
+    if model not in have:
+        raise SystemExit(f"Model missing. Run:  ollama pull {model}")
+
+
+def overview():
+    from agent import columns, database as db
+    df = db.load_kb()
+    say("The real KB and schema")
+    print(f"KB: {len(df):,} rows x {df.shape[1]} columns | {df['StudyID'].nunique()} studies | "
+          f"{df['DOI'].nunique()} DOIs")
+    print("pathogens:", ", ".join(f"{k} ({v:,})" for k, v in df["Pathogen"].value_counts().items()))
+    schema = columns.load_schema()
+    print("\nThe agent reads the schema's names but edits the CSV's. Translation it applies:")
+    for field, spec in schema["fields"].items():
+        print(f"  [{spec['tier']:<10}] {field:<20} -> {', '.join(columns.SCHEMA_TO_CSV[field])}")
+    unmapped = set(df.columns) - {c for v in columns.SCHEMA_TO_CSV.values() for c in v} - set(columns.CSV_ONLY)
+    if unmapped:
+        print("\nWARNING: CSV columns the agent has no mapping for:", ", ".join(sorted(unmapped)))
+    return df
+
+
+def screener_output(project, dest):
+    need_file(project / "run_demo.py", "screener project", "Set --screening-project or SCREENING_PROJECT.")
+    shutil.copytree(project, dest, ignore=shutil.ignore_patterns(
+        ".venv", "venv", "outputs", "__pycache__", ".pytest_cache"))
+    proc = subprocess.run([sys.executable, "run_demo.py", "--mode", "mock"], cwd=dest,
+                          capture_output=True, text=True, timeout=600)
+    if proc.returncode != 0:
+        raise SystemExit("The screener's own mock demo failed:\n" + proc.stdout[-1500:] + proc.stderr[-1500:])
+    need_file(dest / "outputs" / "paper_status_index.json", "screener output", "The screener wrote nothing.")
+
+
+# ------------------------------------------------------------ driving the agent
+def index_of(sd):
+    return json.loads((sd / "outputs" / "paper_status_index.json").read_text())
+
+
+def key_of(sd, paper_id):
+    return next(k for k, e in index_of(sd).items() if e["paper_id"] == paper_id)
+
+
+def record_of(sd, paper_id):
+    return json.loads((sd / "outputs" / f"{paper_id}.json").read_text())
+
+
+def reset_status(sd, key):
+    """Put a paper back in the queue (scratch copy only), so one paper can play two scenarios."""
+    path = sd / "outputs" / "paper_status_index.json"
+    idx = json.loads(path.read_text())
+    entry = idx[key]
+    entry["processing_status"] = "screened"
+    for k in [k for k in entry if k.startswith("kb_")]:
+        del entry[k]
+    path.write_text(json.dumps(idx, indent=2))
+
+
+def drive(rm, sd, key, interactive, approve=True):
+    """Run one paper; if it pauses for review, answer it (or let the user, if interactive)."""
+    rm.run_screened(sd, key, allow_demo=True, interactive=interactive)
+    entry = index_of(sd)[key]
+    if entry["processing_status"] == "kb_review_pending":
+        print(f"\n[demo] auto-{'approving' if approve else 'rejecting'} (pass --interactive to decide yourself)")
+        rm.resume(entry["kb_thread_id"], "approve" if approve else "reject")
+    return index_of(sd)[key]
+
+
+def run_mock(rm, mg, sd, df, interactive):
+    from agent import database as db, scripted
+
+    say("Scenario 1 of 3: recruit  (p1, label DE)")
+    scripted.install(mg, [scripted.recruit_proposal(record_of(sd, "p1"))])
+    drive(rm, sd, key_of(sd, "p1"), interactive)
+
+    say("Scenario 2 of 3: dai  (p4, label DAI)")
+    scripted.install(mg, [scripted.no_action_proposal()])
+    drive(rm, sd, key_of(sd, "p4"), interactive)
+
+    say("Scenario 3 of 3: revise a real row  (p4 re-pointed at a real KB study)")
+    row = db.find_unique_row(df)
+    path = sd / "outputs" / "p4.json"
+    rec = json.loads(path.read_text())
+    rec["kb_match"].update(study_id=row["StudyID"], doi=row["DOI"], cohort=None,
+                           title=f"{row['StudyID']} (a real KB study)")
+    path.write_text(json.dumps(rec))
+    key = key_of(sd, "p4")
+    reset_status(sd, key)
+    old, new = row["BiomarkerQuantity"], db.bump(row["BiomarkerQuantity"])
+    print(f"Target: {db.identity_match(row)}   BiomarkerQuantity {old} -> {new}")
+    scripted.install(mg, [scripted.revise_proposal(rec, db.identity_match(row), "Biomarker Quantity", old, new)])
+    drive(rm, sd, key, interactive)
+
+
+def run_ollama(rm, sd, paper, interactive):
+    papers = ["p1", "p4"] if paper == "all" else [paper]
+    for pid in papers:
+        say(f"The real model on {pid}")
+        drive(rm, sd, key_of(sd, pid), interactive)
+
+
+def summarize(sd, kb_src, kb_work, live_kb):
+    from agent import database as db
+    say("Summary")
+    for key, e in index_of(sd).items():
+        if e["processing_status"] != "screened" or e["paper_id"] in ("p1", "p4"):
+            print(f"  {e['paper_id']:<4} screened as {e['screening_label']:<7} -> {e['processing_status']}")
+    proposals = sorted((SCRATCH / "proposals").glob("*.json")) if (SCRATCH / "proposals").exists() else []
+    print("\nProposals saved:", *[f"\n  {p}" for p in proposals] if proposals else ["(none)"])
+    if live_kb:
+        print("\nThe REAL KB was edited in place; review it with git diff.")
+        return
+    d = db.diff_kb(kb_src, kb_work)
+    print(f"\nKB changes vs the real file: {d['changed_cells']} cell(s) across {d['rows_after']:,} rows")
+    for ex in d.get("examples", []):
+        print(f"  {ex['StudyID']} row {ex['row']}: {ex['column']}  {ex['old']!r} -> {ex['new']!r}")
+    print(f"The real KB at {kb_src} was not touched.")
+
+
+# ------------------------------------------------------------ main
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--mode", choices=["mock", "ollama"], default="mock")
+    ap.add_argument("--paper", choices=["p1", "p4", "all"], default="all", help="ollama mode only")
+    ap.add_argument("--kb", help="KB CSV (default data/kb/opkc.csv)")
+    ap.add_argument("--schema", help="schema JSON (default schemas/opkc_schema.json)")
+    ap.add_argument("--screening-project", help="screener project folder (default ../screening)")
+    ap.add_argument("--interactive", action="store_true", help="you approve or reject each proposal")
+    ap.add_argument("--live-kb", action="store_true", help="edit the REAL KB file (forces --interactive)")
+    ap.add_argument("--check", action="store_true", help="preflight only; no model, no langgraph needed")
+    a = ap.parse_args()
+
+    kb_src = pick(a.kb, "OPKC_KB_PATH", "data/kb/opkc.csv")
+    schema = pick(a.schema, "OPKC_SCHEMA_PATH", "schemas/opkc_schema.json")
+    project = pick(a.screening_project, "SCREENING_PROJECT", ROOT.parent / "screening")
+    need_file(kb_src, "KB", "Put your KB at data/kb/opkc.csv or pass --kb.")
+    need_file(schema, "schema", "Put your schema at schemas/opkc_schema.json or pass --schema.")
+
+    shutil.rmtree(SCRATCH, ignore_errors=True)
+    SCRATCH.mkdir(parents=True)
+    kb_work = kb_src if a.live_kb else SCRATCH / "opkc.csv"
+    if not a.live_kb:
+        shutil.copy(kb_src, kb_work)
+    else:
+        a.interactive = True
+        print(f"--live-kb: approved revisions will be written to {kb_src}")
+
+    os.environ.update(OPKC_KB_PATH=str(kb_work), OPKC_SCHEMA_PATH=str(schema),
+                      KB_PROPOSALS_DIR=str(SCRATCH / "proposals"),
+                      KB_CHECKPOINT_DB=str(SCRATCH / "checkpoints.sqlite"))
+
+    df = overview()
+    sd = SCRATCH / "screening"
+    say("Screener output (its own mock demo, run in a scratch copy)")
+    screener_output(project, sd)
+    for e in index_of(sd).values():
+        print(f"  {e['paper_id']:<4} {e['screening_label']:<7} review={e['review_status']}")
+    if a.check:
+        print("\nPreflight OK: KB, schema and screener output are all readable.")
+        return
+
+    if a.mode == "ollama":
+        from agent import settings
+        check_ollama(settings.model_name())
+    import maintain_graph
+    import run_maintenance
+
+    if a.mode == "mock":
+        run_mock(run_maintenance, maintain_graph, sd, df, a.interactive)
+    else:
+        run_ollama(run_maintenance, sd, a.paper, a.interactive)
+    summarize(sd, kb_src, kb_work, a.live_kb)
+
+
+if __name__ == "__main__":
+    main()
