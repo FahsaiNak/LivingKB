@@ -33,7 +33,32 @@ from claude_cli_model import claude_cli_model  # noqa: E402
 def make_model(spec):
     if spec.startswith("claude-cli"):
         return claude_cli_model(spec.partition(":")[2] or "sonnet")
+    if spec.startswith("ollama:"):
+        check_ollama(spec.partition(":")[2])
     return spec  # any Pydantic AI model string, e.g. "anthropic:claude-opus-5-5"
+
+
+def check_ollama(model):
+    """Fail early, with the fix, if the Ollama server or model is missing.
+
+    The agent's conversations reach tens of thousands of tokens, and Ollama's OpenAI-style
+    endpoint ignores per-request context settings, so the server itself must be started with a
+    large window, e.g.  OLLAMA_CONTEXT_LENGTH=32768 ollama serve
+    """
+    import httpx
+
+    base = os.environ.setdefault("OLLAMA_BASE_URL", "http://localhost:11434/v1")
+    try:
+        tags = httpx.get(base.removesuffix("/v1") + "/api/tags", timeout=5).json()
+    except Exception as e:
+        raise SystemExit(f"Cannot reach Ollama at {base} ({e}).\n"
+                         f"Start it with:  OLLAMA_CONTEXT_LENGTH=32768 ollama serve")
+    have = {m["name"] for m in tags.get("models", [])}
+    have |= {n.removesuffix(":latest") for n in have}
+    if model not in have:
+        raise SystemExit(f"Ollama has no model {model!r}. Run:  ollama pull {model}")
+    print("Note: start Ollama with OLLAMA_CONTEXT_LENGTH=32768 (or more); otherwise long "
+          "prompts are silently truncated.")
 
 
 def build_prompt(args):

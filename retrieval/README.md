@@ -60,7 +60,7 @@ Each run prints every tool call as it happens and writes `outputs/runs/<time>/`:
 | --- | --- | --- |
 | `claude-cli:sonnet` (default), `claude-cli:opus`, `claude-cli:haiku` | a Claude subscription and the `claude` CLI logged in | [claude_cli_model.py](claude_cli_model.py) runs each model step as one headless `claude -p` call with Claude Code's own tools, MCP servers, skills and settings switched off |
 | `anthropic:claude-opus-5-5` | `ANTHROPIC_API_KEY`, `pip install "pydantic-ai-slim[anthropic]"` | standard Pydantic AI |
-| `ollama:qwen3:8b` | an Ollama server (local or on the cluster), `pip install "pydantic-ai-slim[openai]"` | the team's local-model option |
+| `ollama:qwen3:8b` | an Ollama server, local or on the cluster (`OLLAMA_BASE_URL`, default `http://localhost:11434/v1`), and the model pulled | the team's local-model option. Start the server with `OLLAMA_CONTEXT_LENGTH=32768 ollama serve`: the agent's prompts reach tens of thousands of tokens, and Ollama silently truncates beyond its default window |
 
 The tests use a scripted model, so they need none of these.
 

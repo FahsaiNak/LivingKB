@@ -295,6 +295,11 @@ def versions(args):
 
 # ------------------------------------------------------------------ report
 
+def _total_cost(results):
+    costs = [r["usage"].get("cost_usd") for r in results]
+    return "n/a (local model)" if any(c is None for c in costs) else round(sum(costs), 3)
+
+
 def report(args):
     """Combine every experiment under outputs/eval/ into RESULTS.md."""
     out = ["# Retrieval agent: results on the OPKC literature list", "",
@@ -309,11 +314,11 @@ def report(args):
     if ver:
         out += ["## 2. Version linking", "",
                 md_table(["model", "correct", "cases", "model calls", "cost $ (total)"],
-                         [[f.parent.name.removeprefix("versions_claude-cli_"),
+                         [[f.parent.name.removeprefix("versions_").removeprefix("claude-cli_"),
                            sum(r["correct"] for r in json.loads(f.read_text())),
                            len(json.loads(f.read_text())),
                            sum(r["usage"]["model_requests"] for r in json.loads(f.read_text())),
-                           round(sum(r["usage"].get("cost_usd") or 0 for r in json.loads(f.read_text())), 3)]
+                           _total_cost(json.loads(f.read_text()))]
                           for f in ver]), ""]
         first = json.loads(ver[0].read_text())
         out += [md_table(["preprint", "expected journal version", "case"],
@@ -322,7 +327,7 @@ def report(args):
     runs = defaultdict(list)
     for f in sorted(OUT.glob("rediscovery_*/results.json")):
         r = json.loads(f.read_text())
-        model = r["usage"]["model"].removeprefix("claude-cli:")
+        model = r["usage"]["model"].removeprefix("claude-cli:").removeprefix("ollama:")
         targets, useful = set(r["targets"]), set(r["useful_targets"])
         labels = {}
         with open(OPKC, newline="") as fh:
@@ -334,11 +339,13 @@ def report(args):
             "delivered_opkc": sum(d in labels for d in r["delivered"]),
             "calls": r["usage"]["model_requests"], "tools": r["usage"]["tool_calls"],
             "in_tok": r["usage"]["input_tokens"], "out_tok": r["usage"]["output_tokens"],
-            "cost": r["usage"].get("cost_usd") or 0, "secs": r["usage"]["wall_seconds"],
+            "cost": r["usage"].get("cost_usd"), "secs": r["usage"]["wall_seconds"],
             "n_targets": len(targets), "n_useful": len(useful), "kb": r["kb_size"]})
     if runs:
         def stat(model, key):
             v = [x[key] for x in runs[model]]
+            if any(x is None for x in v):
+                return "n/a (local model)"
             m = sum(v) / len(v)
             fmt = (lambda x: f"{x:,.0f}") if m >= 100 else (lambda x: f"{x:.2f}" if key == "cost" else f"{x:.1f}")
             return fmt(m) + (f" ({fmt(min(v))}–{fmt(max(v))})" if len(v) > 1 else "")
