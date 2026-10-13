@@ -137,7 +137,10 @@ How to work:
   candidates, then return the report.
 """
 
-agent = Agent(deps_type=Deps, output_type=RetrievalReport, name="retrieval")
+# Guard rail for smaller models: when a tool call or the final report is malformed, the model
+# sees the validation error and tries again (Pydantic AI's default is a single retry).
+agent = Agent(deps_type=Deps, output_type=RetrievalReport, name="retrieval",
+              retries={"tools": 2, "output": 3})
 
 
 @agent.instructions

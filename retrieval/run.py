@@ -24,6 +24,7 @@ from pathlib import Path
 
 os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")
 
+from pydantic_ai.exceptions import UnexpectedModelBehavior, UsageLimitExceeded  # noqa: E402
 from pydantic_ai.usage import UsageLimits  # noqa: E402
 
 from agent import ROOT, agent, make_deps  # noqa: E402
@@ -101,12 +102,23 @@ def run(args):
     print(f"Retrieval agent | domain {deps.domain.name} | model {args.model}\nGoal: {prompt}\n")
 
     t0 = time.time()
-    result = agent.run_sync(prompt, deps=deps, model=model,
-                            usage_limits=UsageLimits(request_limit=deps.domain.max_model_requests))
-    seconds = time.time() - t0
-
     out = ROOT / "outputs/runs" / datetime.now().strftime("%Y%m%d-%H%M%S")
     out.mkdir(parents=True, exist_ok=True)
+    try:
+        result = agent.run_sync(prompt, deps=deps, model=model,
+                                usage_limits=UsageLimits(request_limit=deps.domain.max_model_requests))
+    except (UnexpectedModelBehavior, UsageLimitExceeded) as e:
+        # The agent gave up (malformed answers, or out of model calls). Keep the trace: a failed
+        # run is a data point for the model benchmark, not a crash.
+        (out / "trace.json").write_text(json.dumps(deps.trace, indent=2, default=str) + "\n")
+        (out / "error.json").write_text(json.dumps({
+            "error": type(e).__name__, "message": str(e), "model": args.model,
+            "tool_calls": len(deps.trace), "papers_delivered": len(deps.delivered),
+            "wall_seconds": round(time.time() - t0, 1)}, indent=2) + "\n")
+        print(f"\nAgent failed: {type(e).__name__}: {e}\nRun files: {out}")
+        raise SystemExit(1)
+    seconds = time.time() - t0
+
     report = result.output.model_dump()
     usage = usage_summary(result, model, deps, seconds)
     (out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
