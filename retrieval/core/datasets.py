@@ -9,12 +9,16 @@ from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
 from .http import check_public_url
+from .data_links import canonical_url
+from .data_providers import inspect_source
 from .retrieve import _now
 
-DATA_SUFFIXES = {".csv", ".tsv", ".json", ".xlsx", ".xls", ".rds", ".rda", ".zip", ".gz", ".txt"}
+DATA_SUFFIXES = {".csv", ".tsv", ".json", ".xlsx", ".xls", ".rds", ".rda", ".rdata", ".zip", ".gz", ".bz2", ".txt", ".pdf", ".docx"}
 
 
 def _paper(deps, paper_id):
+    if paper_id in getattr(deps, "acquisition_papers", {}):
+        return deps.acquisition_papers[paper_id]
     index = json.loads((deps.inbox / "papers.json").read_text())
     if paper_id not in index:
         raise ValueError("paper must be delivered before discovering datasets")
@@ -43,11 +47,8 @@ def discover_data_sources(deps, paper_id, url=None):
     meta = _paper(deps, paper_id)
     text = (deps.inbox / meta["file"]).read_text(encoding="utf-8")
     sources = deps.data_sources.setdefault(paper_id, set())
-    for link in re.findall(r"https?://[^\s<>\"']+", text) + meta.get("supplement_urls", []):
-        link = link.rstrip(").,;]")
-        zenodo = re.fullmatch(r"https?://(?:dx\.)?doi\.org/10\.5281/zenodo\.(\d+)", link, re.I)
-        if zenodo:
-            link = f"https://zenodo.org/records/{zenodo.group(1)}"
+    for link in meta.get("data_source_urls", re.findall(r"https?://[^\s<>\"']+", text)) + meta.get("supplement_urls", []):
+        link = canonical_url(link)
         try:
             check_public_url(link, resolve=False)
         except ValueError:
@@ -59,58 +60,22 @@ def discover_data_sources(deps, paper_id, url=None):
                 "candidates": list(deps.data_candidates.get(paper_id, {}).values())[:60]}
     if url not in sources:
         raise ValueError("source URL was not discovered in this paper")
-    parsed = urlsplit(url)
-    parts = parsed.path.strip("/").split("/")
+    listing = inspect_source(deps, url, DATA_SUFFIXES)
     candidates = []
-    if parsed.hostname == "github.com" and len(parts) >= 2:
-        owner, repo = parts[:2]
-        api = f"https://api.github.com/repos/{quote(owner, safe='')}/{quote(repo, safe='')}"
-        default = _json(deps, api).get("default_branch", "main")
-        ref = parts[3] if len(parts) >= 4 and parts[2] in ("tree", "blob") else default
-        revision = _json(deps, api + "/commits/" + quote(ref, safe=""))["sha"]
-        if not re.fullmatch(r"[0-9a-f]{40}", revision):
-            raise ValueError("GitHub did not return an immutable commit SHA")
-        tree = _json(deps, api + f"/git/trees/{revision}?recursive=1")
-        for entry in tree.get("tree", []):
-            if entry.get("type") != "blob" or entry.get("mode") == "120000":
-                continue
-            path = entry["path"]
-            raw = f"https://raw.githubusercontent.com/{owner}/{repo}/{revision}/{quote(path, safe='/')}"
-            item = _candidate(deps, paper_id, raw, path, url, revision)
-            if item:
-                candidates.append(item)
-            if len(candidates) >= 60:
-                break
-        return {"source": url, "repository_revision": revision, "candidates": candidates,
-                "truncated": bool(tree.get("truncated")) or len(candidates) == 60}
-    if parsed.hostname == "zenodo.org" and len(parts) >= 2 and parts[0] in ("record", "records"):
-        endpoint = f"https://zenodo.org/api/records/{quote(parts[1], safe='')}"
-        if parts[-1] == "latest":
-            endpoint += "/versions/latest"
-        record = _json(deps, endpoint)
-        for entry in record.get("files", [])[:60]:
-            links = entry.get("links", {})
-            link = links.get("content") or links.get("self")
-            if link:
-                item = _candidate(deps, paper_id, link, entry.get("key", ""), url, str(record.get("id", parts[1])))
-                if item:
-                    candidates.append(item)
-        related = [r.get("identifier", "") for r in record.get("metadata", {}).get("related_identifiers", [])
-                   if r.get("scheme") == "url"]
-        if record.get("links", {}).get("latest_html"):
-            related.append(record["links"]["latest_html"])
-        accepted = []
-        for link in related:
-            try:
-                check_public_url(link, resolve=False)
-            except ValueError:
-                continue
-            sources.add(link)
-            accepted.append(link)
-        return {"source": url, "record_id": str(record.get("id", parts[1])), "candidates": candidates,
-                "related_sources": sorted(set(accepted))}
-    return {"source": url, "candidates": list(deps.data_candidates.get(paper_id, {}).values())[:60],
-            "note": "Only explicit data-file links, GitHub and Zenodo listings are supported."}
+    for entry in listing["candidates"]:
+        item = _candidate(deps, paper_id, entry["url"], entry["filename"], url, entry.get("revision"))
+        if item:
+            candidates.append(item)
+    accepted = []
+    for link in listing.get("related_sources", []):
+        link = canonical_url(link)
+        try:
+            check_public_url(link, resolve=False)
+        except ValueError:
+            continue
+        sources.add(link)
+        accepted.append(link)
+    return {**listing, "source": url, "candidates": candidates, "related_sources": sorted(set(accepted))}
 
 
 def _validate_file(body, ctype, filename):
@@ -128,13 +93,66 @@ def _validate_file(body, ctype, filename):
         raise ValueError("file signature does not match XLS")
     if suffix == ".gz" and not body.startswith(b"\x1f\x8b"):
         raise ValueError("file signature does not match gzip")
+    if suffix == ".pdf" and not body.startswith(b"%PDF"):
+        raise ValueError("file signature does not match PDF")
     if suffix == ".json":
         json.loads(body)
     if suffix in (".csv", ".tsv"):
-        rows = csv.reader(io.StringIO(body.decode("utf-8-sig")), delimiter="\t" if suffix == ".tsv" else ",")
+        sample = body[:65536]
+        encoding = "utf-16" if sample.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
+        try:
+            text = sample.decode(encoding)
+        except UnicodeError:
+            text = sample.decode("cp1252")
+        try:
+            dialect = csv.Sniffer().sniff(text[:8192], delimiters=",;\t")
+        except csv.Error:
+            dialect = csv.excel_tab if suffix == ".tsv" else csv.excel
+        rows = csv.reader(io.StringIO(text), dialect)
         header = next(rows, [])
-        if len(header) < 2 or next(rows, None) is None:
+        if not header or next(rows, None) is None:
             raise ValueError("data file lacks a tabular header and records")
+
+
+def _download_candidate(deps, url, candidate, doi, limit):
+    status, ctype, body = deps.http.get_public(url, max_bytes=limit)
+    if status == 404 and url.startswith('https://codeload.github.com/') and url.endswith('/zip/main'):
+        alternative = url.removesuffix('/main') + '/master'
+        status, ctype, body = deps.http.get_public(alternative, max_bytes=limit)
+        if status == 200:
+            url = alternative
+    try:
+        if status != 200:
+            raise ValueError(f"dataset HTTP {status}")
+        _validate_file(body, ctype, candidate["filename"])
+        return ctype, body, url
+    except ValueError as original:
+        # PMC's HTML download surface can fail while the official anonymous cloud file exists.
+        pmc = re.search(r"/articles/(PMC[0-9]+)/bin/", urlsplit(url).path)
+        if urlsplit(url).hostname != "pmc.ncbi.nlm.nih.gov" or not pmc:
+            raise
+        from xml.etree import ElementTree as ET
+        from .sources import normalize_doi
+        root = "https://pmc-oa-opendata.s3.amazonaws.com/"
+        status, _, listing = deps.http.get_public(root + f"?list-type=2&prefix={pmc[1]}.&delimiter=/", max_bytes=1_000_000)
+        if status != 200:
+            raise original
+        prefixes = [n.text for n in ET.fromstring(listing).findall('.//{*}CommonPrefixes/{*}Prefix')]
+        for prefix in prefixes:
+            if not re.fullmatch(re.escape(pmc[1]) + r"\.[0-9]+/", prefix or ''):
+                continue
+            metadata = _json(deps, root + prefix + prefix.rstrip('/') + '.json')
+            if normalize_doi(metadata.get('doi')) != normalize_doi(doi):
+                continue
+            for link in metadata.get('media_urls', []):
+                link = link.replace('s3://pmc-oa-opendata/', root, 1)
+                if unquote(urlsplit(link).path).rsplit('/', 1)[-1] != candidate['filename']:
+                    continue
+                status, ctype, body = deps.http.get_public(link, max_bytes=limit)
+                if status == 200:
+                    _validate_file(body, ctype, candidate['filename'])
+                    return ctype, body, link
+        raise original
 
 
 def retrieve_dataset(deps, paper_id, url):
@@ -156,10 +174,7 @@ def retrieve_dataset(deps, paper_id, url):
     limit = min(deps.domain.max_dataset_bytes, remaining)
     if limit <= 0:
         raise ValueError("dataset byte budget reached")
-    status, ctype, body = deps.http.get_public(url, max_bytes=limit)
-    if status != 200:
-        raise ValueError(f"dataset HTTP {status}")
-    _validate_file(body, ctype, candidate["filename"])
+    ctype, body, download_url = _download_candidate(deps, url, candidate, meta['doi'], limit)
     data_candidate, warnings = True, []
     if Path(candidate["filename"]).suffix.lower() == ".zip":
         with zipfile.ZipFile(io.BytesIO(body)) as archive:
@@ -171,11 +186,12 @@ def retrieve_dataset(deps, paper_id, url):
     target = folder / "data" / name
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(body)
-    item = {"source_url": url, "file": target.relative_to(deps.inbox).as_posix(),
+    item = {"source_url": url, "download_url": download_url, "file": target.relative_to(deps.inbox).as_posix(),
             "filename": candidate["filename"], "media_type": ctype, "size_bytes": len(body),
             "sha256": hashlib.sha256(body).hexdigest(), "retrieved_at": _now(),
             "discovered_from": candidate["discovered_from"],
-            "repository_revision": candidate["repository_revision"],
+            "repository_revision": (unquote(urlsplit(download_url).path).rsplit("/zip/", 1)[-1]
+                if download_url.startswith("https://codeload.github.com/") else candidate["repository_revision"]),
             "data_candidate": data_candidate, "contents_verified": False, "warnings": warnings}
     manifest["datasets"].append(item)
     tmp = manifest_path.with_suffix(".tmp")

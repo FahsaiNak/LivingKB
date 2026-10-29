@@ -1,22 +1,23 @@
 # LangGraph retrieval agent
 
-This branch implements LivingKB's retrieval stage with an explicit LangGraph `StateGraph`.
-LangChain supplies model and typed-tool interfaces; Pydantic validates reports. The original
-Pydantic AI implementation remains on `retrieval_agent` for comparison.
+This branch implements LivingKB's retrieval stage with explicit LangGraph `StateGraph` workflows.
+**The default task is acquiring original data from a supplied paper.** Literature discovery is a
+separate mode. No chat model is needed for acquisition: Python owns source traversal, downloads,
+archive extraction, budgets and completion reporting.
 
 ```mermaid
 flowchart LR
-    START --> model
-    model -->|tool calls| tools[Serial tools]
-    tools --> model
-    model -->|final report| validate_report
-    validate_report -->|invalid: up to 3 recoveries| model
-    validate_report -->|valid| END
+    START --> prepare_paper --> discover_sources --> inspect_source
+    inspect_source -->|more sources| inspect_source
+    inspect_source --> download_files
+    download_files -->|archive documentation links| inspect_source
+    download_files --> finalize_acquisition --> END
 ```
 
-The model plans searches, reads selected abstracts, investigates versions and chooses papers
-or data files. Python owns fetching, conversion, validation, budgets and file writes. The agent
-never modifies the KB or executes downloaded repository code.
+The agent follows data-availability links, supplementary files, exact-DOI DataCite relations,
+publisher pages, repository READMEs and related/latest deposits. Downloading code alone does not
+satisfy data acquisition. It preserves original bytes and provenance and never runs repository code
+or modifies OPKC. The original Pydantic AI implementation remains on `retrieval_agent`.
 
 ## Install and test
 
@@ -40,33 +41,29 @@ uses the existing `pymupdf4llm` import. Follow the dependency lock for reproduci
 
 ## Run
 
-Start Ollama and install a tool-calling model, for example `ollama pull qwen3:8b`.
-From `retrieval/`:
+From `retrieval/`, acquire data from a supplied DOI or an existing inbox paper:
 
 ```sh
-python run.py --goal 'Find recent within-host pathogen kinetics studies since 2024'
-python run.py --doi 10.1101/2020.03.09.20032896
-python run.py --seed-doi 10.1038/s41467-023-41941-z
-python run.py --doi 10.1126/science.abi5273 --with-data
+python run.py --doi 10.1126/science.abi5273
+python run.py --paper-id 10_1126_science_abi5273
 ```
 
-The default model is `ollama:qwen3:8b`. `--model ollama:granite4.1:3b` uses another installed
-local model. `OLLAMA_BASE_URL` can point to a remote Ollama server; the client requests a 32768-token
-context. Other LangChain provider strings need their integration package and credentials,
-for example `--model openai:<model>` with `langchain-openai`. No paid API is required by tests.
+Known OPKC papers remain valid acquisition inputs; this mode bypasses the literature novelty gate.
+It attempts a screening-compatible paper handoff, but a conversion failure can still provide
+acquisition-only source text. Such text is excluded from `papers.json` and the report marks
+`screening_handoff_ready: false`.
 
-`domains/opkc.toml` configures scope, seed queries, read-only KB/status indexes and budgets.
-The default index contains the full OPKC literature list, so its known DOIs are refused. To test
-retrieval of an already listed paper, supply a separate evaluation index:
+Literature discovery uses the model/tool LangGraph workflow and requires a tool-calling model:
 
 ```sh
-printf 'study_id,doi,title,cohort,status\n' > /tmp/empty-kb.csv
-python run.py --doi 10.1126/science.abi5273 --kb-index /tmp/empty-kb.csv --with-data
+ollama pull qwen3:8b
+python run.py --mode literature --goal 'Find recent within-host pathogen kinetics studies since 2024'
+python run.py --mode literature --seed-doi 10.1038/s41467-023-41941-z
 ```
 
-`--max-papers` and `--request-limit` bound successful paper deliveries and model calls. Direct DOI
-requests bypass the survey minimum; monitoring/citation exploration does not. `--offline`
-requires cached network responses; it does not replace the chat model with a mock.
+The default literature model is `ollama:qwen3:8b`; `--model` and `OLLAMA_BASE_URL` override it.
+`--with-data` enables dataset tools in literature mode. `domains/opkc.toml` configures scope,
+read-only KB/status indexes and budgets. `--offline` requires cached network responses.
 
 Each run saves `outputs/runs/<UTC-time>/report.json`, `trace.json` and `usage.json`.
 Failures save `error.json`, trace and usage; unknown token costs remain null. The final report
@@ -111,38 +108,40 @@ The screening demo CLI and mock curator still assume synthetic fixtures. This br
 loader/contract compatibility, not a production screening CLI integration. It produces no
 screening labels, admission decisions or harmonized OPKC records.
 
-## Optional linked datasets
+## Data acquisition outputs and boundaries
 
-`--with-data` adds two tools to the seven paper tools:
+Each paper receives `acquisition.json` and, after downloads, `datasets.json` plus `data/` files.
+Reports distinguish source artifacts from possible data files and retain source URLs, actual
+download URLs, revisions, byte counts, timestamps, SHA-256 hashes and archive member paths.
+A file-format check does not establish that a file contains relevant empirical observations;
+`contents_verified` and `empirical_eligibility_verified` remain false pending scientific screening.
 
-1. `discover_data_sources(paper_id)` finds links in the delivered paper and supplements.
-2. `discover_data_sources(paper_id, url)` lists linked GitHub or Zenodo files. Zenodo DOIs resolve
-   to record URLs; Zenodo metadata exposes related repositories and latest versions. GitHub files use immutable commit URLs.
-3. `retrieve_dataset(paper_id, url)` downloads a discovered candidate, rejecting HTML landing
-   pages and obvious file-format mismatches. It preserves the bytes and writes `datasets.json`
-   with source URL, discovery source, revision, timestamp, media type, size and SHA-256.
-   ZIPs without recognizable data-file members are flagged. The final report includes a code-owned
-   acquisition summary; downloaded source artifacts do not imply verified empirical data.
+GitHub uses immutable commit URLs when the API is available, with public codeload fallback when
+rate limited. Repository plot/output directories and metadata are excluded. Zenodo, Figshare,
+Caltech Data, linked publisher files and PMC supplementary files are supported; failed PMC web
+files are resolved against the exact DOI and filename in official NCBI public-cloud metadata.
+ZIP, tar, gzip and bzip2 extraction is bounded, rejects unsafe paths/symlinks and reads README
+links without executing code. Original downloads remain intact.
 
-Default caps: 10 dataset files, 25 MB per file and 100 MB total per inbox. Existing downloads
-count toward caps and are reused. The manifests are separate from screening's metadata schema.
-Downloads are limited to supported public scholarly hosts, with HTTPS, DNS and redirect checks,
-streaming size limits, and no credentials or repository execution. Other hosts and authenticated
-repositories require an explicit future integration. GitHub listings stop at 60 candidate files;
-truncation is surfaced. GitHub branch names containing slashes and arbitrary DOI redirects are
-not currently resolved. A valid downloaded table may still be aggregate, simulated or irrelevant;
-scientific suitability belongs to screening.
+Default caps: 256 downloads, 200 MB per file, 1 GB downloaded per inbox, 128 source pages,
+512 candidates per listing, 500 MB expanded per archive and 5,000 archive members. HTTPS,
+public-host/DNS/redirect checks, streaming byte limits and a 90-second transfer budget apply.
+Truncated listings and exhausted budgets remain incomplete. Existing downloads count toward
+budgets and are reused. Unsupported hosts, controlled access, unresolved paper sources and
+unverified references remain visible; none are silently counted as successful acquisition.
 
 ## OPKC validation
 
-The frozen literature fixture contains 133 unique DOIs. Run from `retrieval/`:
+The frozen discovery fixture contains 133 unique DOIs. The data-source audit records the current
+134-DOI OPKC snapshot; unresolved accessibility stays in the audit. Run from `retrieval/`:
 
 ```sh
 python evaluate.py conversion                    # all papers, no LLM; paired JATS/PDF checks
 python evaluate.py conversion --limit 3          # quick live smoke test
 python evaluate.py rediscovery --cutoff 2024-01-01
 python evaluate.py versions                     # four curated linking/false-link cases
-python evaluate.py datasets --manifest fixtures/opkc/data_manifest.json
+python evaluate.py datasets --manifest fixtures/opkc/data_manifest.json --opkc-root /path/to/OPKC
+python evaluate.py datasets --corpus --opkc-root /path/to/OPKC
 python evaluate.py report
 ```
 
@@ -153,7 +152,8 @@ from the curated list are unjudged; precision requires curator review of new can
 
 `fixtures/opkc/data_manifest.json` is evaluator-only. It freezes OPKC commit/file hashes and
 expected provenance. Confirm paper-to-repository links before marking a case `verified`;
-provisional cases are shown but excluded from validated aggregate rates. File acquisition and
+provisional cases stay unresolved; confirmed public failures remain in the recall denominator.
+The full-corpus goal cannot pass while any case remains unresolved. File acquisition and
 content matching are separate measurements. Immutable source files use hashes; explicitly
 configured `table_rows` cases compare CSV/TSV rows independent of serialization/order and need
 `--opkc-root /path/to/OPKC`. A downloaded ZIP can be checked for a reference member without

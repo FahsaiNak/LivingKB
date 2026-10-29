@@ -50,9 +50,11 @@ class Domain:
     max_papers: int = 5
     max_model_requests: int = 40
     min_searches: int = 0
-    max_datasets: int = 10
-    max_dataset_bytes: int = 25_000_000
-    max_total_dataset_bytes: int = 100_000_000
+    max_datasets: int = 256
+    max_dataset_bytes: int = 200_000_000
+    max_total_dataset_bytes: int = 1_000_000_000
+    max_data_sources: int = 128
+    max_data_candidates: int = 512
 
     @classmethod
     def load(cls, path):

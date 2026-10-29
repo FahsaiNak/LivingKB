@@ -8,6 +8,8 @@ import gzip
 import hashlib
 import json
 import os
+import uuid
+import time
 from pathlib import Path
 
 import httpx
@@ -46,7 +48,7 @@ class Http:
         if status == 200:  # only successes are cached, so failures are retried next run
             path.parent.mkdir(parents=True, exist_ok=True)
             head = json.dumps({"url": url, "status": status, "content_type": ctype}).encode()
-            tmp = path.with_suffix(f".{os.getpid()}.tmp")
+            tmp = path.with_suffix(f".{uuid.uuid4().hex}.tmp")
             tmp.write_bytes(gzip.compress(head + b"\n" + resp.content))
             tmp.replace(path)  # atomic, so parallel runs never read a half-written entry
         return status, ctype, resp.content
@@ -73,6 +75,7 @@ class Http:
         if self.offline:
             raise OfflineMiss(f"not in cache: {url}")
         current = url
+        deadline = time.monotonic() + 90
         for _ in range(6):
             check_public_url(current)
             with self.client.stream("GET", current, follow_redirects=False) as response:
@@ -83,6 +86,8 @@ class Http:
                     raise ValueError("download exceeds byte budget")
                 chunks, size = [], 0
                 for chunk in response.iter_bytes():
+                    if time.monotonic() > deadline:
+                        raise ValueError("download time budget exceeded")
                     size += len(chunk)
                     if size > max_bytes:
                         raise ValueError("download exceeds byte budget")
@@ -93,7 +98,7 @@ class Http:
             if status == 200:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 meta = json.dumps({"url": url, "status": status, "content_type": ctype}).encode()
-                tmp = path.with_suffix(f".{os.getpid()}.tmp")
+                tmp = path.with_suffix(f".{uuid.uuid4().hex}.tmp")
                 tmp.write_bytes(gzip.compress(meta + b"\n" + body))
                 tmp.replace(path)
             return status, ctype, body
@@ -105,15 +110,22 @@ import ipaddress
 import socket
 from urllib.parse import urlsplit
 
-DATA_HOSTS = {"github.com", "api.github.com", "raw.githubusercontent.com", "zenodo.org",
+DATA_HOSTS = {"pmc-oa-opendata.s3.amazonaws.com", "github.com", "api.github.com", "codeload.github.com", "raw.githubusercontent.com", "zenodo.org",
               "figshare.com", "api.figshare.com", "ndownloader.figshare.com", "dryad.org",
               "datadryad.org", "pmc.ncbi.nlm.nih.gov", "europepmc.org", "www.ebi.ac.uk",
-              "www.biorxiv.org", "www.medrxiv.org", "biorxiv.org", "medrxiv.org"}
+              "www.biorxiv.org", "www.medrxiv.org", "biorxiv.org", "medrxiv.org", "data.caltech.edu",
+              "static-content.springer-cdn.com", "media.springernature.com", "www.nature.com", "nature.com", "science.org",
+              "www.science.org", "journals.plos.org", "academic.oup.com", "oup.silverchair-cdn.com",
+              "elifesciences.org", "api.osf.io", "osf.io", "doi.org", "api.datacite.org",
+              "s3-eu-west-1.amazonaws.com", "s3.amazonaws.com", "linkinghub.elsevier.com", "www.thelancet.com",
+              "pubmed.ncbi.nlm.nih.gov", "www.ncbi.nlm.nih.gov", "www.pnas.org", "jamanetwork.com",
+              "onlinelibrary.wiley.com", "link.springer.com", "www.sciencedirect.com", "www.cell.com"}
 
 
 def check_public_url(url, resolve=True):
     parsed = urlsplit(url)
-    if (parsed.scheme != "https" or parsed.hostname not in DATA_HOSTS or parsed.username
+    allowed = parsed.hostname in DATA_HOSTS or bool(parsed.hostname and parsed.hostname.endswith(".github.io"))
+    if (parsed.scheme != "https" or not allowed or parsed.username
             or parsed.password or parsed.port not in (None, 443)):
         raise ValueError("dataset URL must use HTTPS on a supported public repository host")
     if resolve:

@@ -1,0 +1,13 @@
+# Data-first OPKC acquisition
+
+The user prioritizes obtaining public datasets from supplied OPKC papers over discovering new papers. The target is acquisition of every confirmed publicly accessible dataset in an audited OPKC benchmark. Open access must be determined from source evidence, not inferred from DE/DIGESTED labels. The current working literature list has 134 unique DOI strings versus the frozen 133-paper fixture; retain snapshot hashes and all unresolved cases.
+
+LangGraph remains the orchestration framework. Source traversal, latest/related release following, repository listing and candidate downloads are deterministic graph work, so a small model cannot stop before the acquisition work is attempted. Model assistance may rank ambiguous leads, but does not decide whether required retrieval steps ran or whether artifacts match reference files.
+
+Inputs: DOI or an already processed paper. Known KB papers are eligible. Data acquisition must not require a new-paper survey or reject useful repository links because paper conversion fidelity is low. Failed screening conversion may supply source text for acquisition, explicitly marked as unsuitable for screening; never publish it as a valid screening handoff.
+
+Traverse the paper's availability statements, supplements and referenced deposits, provider metadata, repository documentation and recorded related/latest releases. Use public provider APIs and source evidence; never expose evaluator reference URLs/files/hashes to the acquisition workflow. Inspect all relevant candidate files and archive members within resource caps. Detect code-only archives and keep following remaining leads. Preserve originals, paths, versions, timestamps and hashes. Never execute downloaded code or modify OPKC.
+
+Extend connectors according to the corpus audit rather than relying on Github/Zenodo alone. Public source gaps, denied requests, unsupported formats and exhausted resource limits remain explicit failures/unresolved outcomes. Do not relabel them unavailable without evidence. Keep article tables, public supplements, original files, figure-digitized values and harmonized output distinct; this implementation acquires original files and supplementary tables, not figure digitization or scientific harmonization.
+
+Benchmark: audit all OPKC papers; verify each eligible case's paper-to-source provenance and expected original artifacts. Match exact bytes or documented semantic equivalence where OPKC reformatted copies. Report acquisition per paper and per expected artifact, with public-source failures in the denominator and unknown accessibility separately. Goal: 100% of confirmed accessible expected artifacts; no aggregate pass claim until the eligibility audit and retrieval results support it.

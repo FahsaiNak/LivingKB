@@ -1,4 +1,4 @@
-"""Run LangGraph retrieval: --goal TEXT, --doi DOI, or --seed-doi DOI."""
+"""Acquire original data with LangGraph: --doi DOI or --paper-id ID; --mode literature enables discovery."""
 import argparse
 import json
 import os
@@ -36,7 +36,7 @@ def build_prompt(args):
 def usage_summary(result, model, deps, seconds):
     messages = deps.model_messages
     usage = [getattr(m, "usage_metadata", None) or {} for m in messages]
-    return {"framework": "langgraph", "model": getattr(model, "model", None) or getattr(model, "model_name", str(model)),
+    return {"framework": "langgraph", "model": getattr(model, "model", None) or getattr(model, "model_name", None),
             "model_requests": deps.model_attempts, "tool_calls": len(deps.trace),
             "input_tokens": sum(u.get("input_tokens", 0) for u in usage),
             "output_tokens": sum(u.get("output_tokens", 0) for u in usage),
@@ -47,7 +47,7 @@ def usage_summary(result, model, deps, seconds):
 
 
 def run(args):
-    model = make_model(args.model)
+    model = None
     deps = make_deps(args.domain, args.inbox, cache_dir=args.cache_dir, offline=args.offline,
                      verbose=not args.quiet, kb_index=args.kb_index)
     if args.max_papers is not None:
@@ -62,6 +62,13 @@ def run(args):
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.monotonic()
     try:
+        if args.mode == "acquire":
+            from data_graph import run_acquisition
+            report = run_acquisition(deps, doi=args.doi, paper_id=args.paper_id)
+            (out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
+            print(f"{report['status']}: {report['data_files_downloaded']} data candidates downloaded. Run files: {out}")
+            return report, usage_summary(None, model, deps, time.monotonic() - t0), out
+        model = make_model(args.model)
         result = run_agent(build_prompt(args), deps, model)
     except Exception as exc:
         (out / "error.json").write_text(json.dumps({"error": type(exc).__name__, "message": str(exc)}, indent=2))
@@ -82,6 +89,8 @@ def main():
     trigger.add_argument("--goal")
     trigger.add_argument("--doi")
     trigger.add_argument("--seed-doi")
+    parser.add_argument("--mode", choices=["acquire", "literature"], default="acquire")
+    trigger.add_argument("--paper-id", help="acquire data from an existing inbox paper")
     parser.add_argument("--model", default="ollama:qwen3:8b")
     parser.add_argument("--domain", default=str(ROOT / "domains/opkc.toml"))
     parser.add_argument("--inbox", default=str(ROOT / "outputs/inbox"))
@@ -93,7 +102,10 @@ def main():
     parser.add_argument("--with-data", action="store_true", help="discover and download linked datasets")
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--quiet", action="store_true")
-    run(parser.parse_args())
+    args = parser.parse_args()
+    if args.mode == "acquire" and not (args.doi or args.paper_id):
+        parser.error("data acquisition requires --doi or --paper-id; use --mode literature for discovery")
+    run(args)
 
 
 if __name__ == "__main__":
