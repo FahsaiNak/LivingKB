@@ -37,3 +37,8 @@ status_index = ""
 max_papers = 5          # papers delivered to the screener
 max_model_requests = 40 # LLM calls in one agent run
 min_searches = 6        # searches/citation chases required before the first paper is retrieved
+
+# Optional --with-data acquisition caps (original bytes, no execution/extraction).
+max_datasets = 10
+max_dataset_bytes = 25000000
+max_total_dataset_bytes = 100000000

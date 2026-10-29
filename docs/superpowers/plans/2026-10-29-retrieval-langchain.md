@@ -41,9 +41,9 @@
 ### Task 3: Linked datasets
 **Files:** retrieval/core/datasets.py, retrieval/agent.py, retrieval/tests/test_datasets.py.
 **Interfaces:** discover_data_sources(deps, paper_id, url=None) returns source-linked candidate URLs; retrieve_dataset(deps, paper_id, url) saves original bytes and an auditable manifest. Candidate URL must originate in delivered paper or its discovered repository/supplement listing.
-- [ ] Add failing HTTP-fixture tests for paper-to-repository discovery, correct raw file download/hash, missing/wrong files, landing-page rejection, private-address rejection and byte/file budgets.
-- [ ] Implement GitHub tree and Zenodo record listing plus explicit paper/supplement links, bounded downloads and optional metadata manifest. Tools never execute source code.
-- [ ] Run complete suite and commit acquisition support.
+- [x] Add failing HTTP-fixture tests for paper-to-repository discovery, correct raw file download/hash, missing/wrong files, landing-page rejection, private-address rejection and byte/file budgets.
+- [x] Implement GitHub tree and Zenodo record listing plus explicit paper/supplement links, bounded downloads and optional metadata manifest. Tools never execute source code.
+- [x] Run complete suite and commit acquisition support.
 
 ### Task 4: OPKC benchmark and documentation
 **Files:** retrieval/evaluate.py, retrieval/core/benchmark.py, retrieval/tests/test_benchmark.py, retrieval/fixtures/opkc/data_manifest.json, retrieval/README.md, README.md.

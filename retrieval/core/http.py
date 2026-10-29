@@ -56,3 +56,67 @@ class Http:
         if status != 200:
             return None
         return json.loads(body)
+
+    def get_public(self, url, max_bytes=25_000_000):
+        """Bounded data fetch; validate each redirect before following it, including DNS."""
+        from urllib.parse import urljoin
+
+        check_public_url(url, resolve=False)
+        path = self._path("public:" + url)
+        if path.exists():
+            head, body = gzip.decompress(path.read_bytes()).split(b"\n", 1)
+            if len(body) > max_bytes:
+                raise ValueError("download exceeds byte budget")
+            meta = json.loads(head)
+            self.log.append((url, meta["status"], True))
+            return meta["status"], meta["content_type"], body
+        if self.offline:
+            raise OfflineMiss(f"not in cache: {url}")
+        current = url
+        for _ in range(6):
+            check_public_url(current)
+            with self.client.stream("GET", current, follow_redirects=False) as response:
+                if response.is_redirect:
+                    current = urljoin(current, response.headers["location"])
+                    continue
+                if int(response.headers.get("content-length", 0)) > max_bytes:
+                    raise ValueError("download exceeds byte budget")
+                chunks, size = [], 0
+                for chunk in response.iter_bytes():
+                    size += len(chunk)
+                    if size > max_bytes:
+                        raise ValueError("download exceeds byte budget")
+                    chunks.append(chunk)
+                body = b"".join(chunks)
+                status, ctype = response.status_code, response.headers.get("content-type", "")
+            self.log.append((url, status, False))
+            if status == 200:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                meta = json.dumps({"url": url, "status": status, "content_type": ctype}).encode()
+                tmp = path.with_suffix(f".{os.getpid()}.tmp")
+                tmp.write_bytes(gzip.compress(meta + b"\n" + body))
+                tmp.replace(path)
+            return status, ctype, body
+        raise ValueError("too many dataset redirects")
+
+
+# Dataset acquisition deliberately supports a finite set of public scholarly hosts.
+import ipaddress
+import socket
+from urllib.parse import urlsplit
+
+DATA_HOSTS = {"github.com", "api.github.com", "raw.githubusercontent.com", "zenodo.org",
+              "figshare.com", "api.figshare.com", "ndownloader.figshare.com", "dryad.org",
+              "datadryad.org", "pmc.ncbi.nlm.nih.gov", "europepmc.org", "www.ebi.ac.uk",
+              "www.biorxiv.org", "www.medrxiv.org", "biorxiv.org", "medrxiv.org"}
+
+
+def check_public_url(url, resolve=True):
+    parsed = urlsplit(url)
+    if (parsed.scheme != "https" or parsed.hostname not in DATA_HOSTS or parsed.username
+            or parsed.password or parsed.port not in (None, 443)):
+        raise ValueError("dataset URL must use HTTPS on a supported public repository host")
+    if resolve:
+        addresses = socket.getaddrinfo(parsed.hostname, 443, type=socket.SOCK_STREAM)
+        if not addresses or any(not ipaddress.ip_address(a[4][0]).is_global for a in addresses):
+            raise ValueError("dataset URL resolves to a non-public address")
