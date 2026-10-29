@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import re
+import zipfile
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
@@ -121,6 +122,8 @@ def _validate_file(body, ctype, filename):
     suffix = Path(filename).suffix.lower()
     if suffix in (".xlsx", ".zip") and not body.startswith(b"PK"):
         raise ValueError("file signature does not match ZIP/XLSX")
+    if suffix in (".xlsx", ".zip") and not zipfile.is_zipfile(io.BytesIO(body)):
+        raise ValueError("invalid ZIP/XLSX archive")
     if suffix == ".xls" and not body.startswith(bytes.fromhex("d0cf11e0a1b11ae1")):
         raise ValueError("file signature does not match XLS")
     if suffix == ".gz" and not body.startswith(b"\x1f\x8b"):
@@ -157,6 +160,13 @@ def retrieve_dataset(deps, paper_id, url):
     if status != 200:
         raise ValueError(f"dataset HTTP {status}")
     _validate_file(body, ctype, candidate["filename"])
+    data_candidate, warnings = True, []
+    if Path(candidate["filename"]).suffix.lower() == ".zip":
+        with zipfile.ZipFile(io.BytesIO(body)) as archive:
+            data_candidate = any(Path(i.filename).suffix.lower() in
+                (DATA_SUFFIXES - {".zip", ".txt"}) for i in archive.infolist() if not i.is_dir())
+        if not data_candidate:
+            warnings.append("Archive has no recognized raw-data files. Acquisition of empirical data is unverified; inspect related/latest sources.")
     name = hashlib.sha256(url.encode()).hexdigest()[:16] + "-" + re.sub(r"[^a-zA-Z0-9._-]", "_", candidate["filename"])[-160:]
     target = folder / "data" / name
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -165,7 +175,8 @@ def retrieve_dataset(deps, paper_id, url):
             "filename": candidate["filename"], "media_type": ctype, "size_bytes": len(body),
             "sha256": hashlib.sha256(body).hexdigest(), "retrieved_at": _now(),
             "discovered_from": candidate["discovered_from"],
-            "repository_revision": candidate["repository_revision"]}
+            "repository_revision": candidate["repository_revision"],
+            "data_candidate": data_candidate, "contents_verified": False, "warnings": warnings}
     manifest["datasets"].append(item)
     tmp = manifest_path.with_suffix(".tmp")
     tmp.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

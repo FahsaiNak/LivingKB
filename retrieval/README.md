@@ -121,6 +121,8 @@ screening labels, admission decisions or harmonized OPKC records.
 3. `retrieve_dataset(paper_id, url)` downloads a discovered candidate, rejecting HTML landing
    pages and obvious file-format mismatches. It preserves the bytes and writes `datasets.json`
    with source URL, discovery source, revision, timestamp, media type, size and SHA-256.
+   ZIPs without recognizable data-file members are flagged. The final report includes a code-owned
+   acquisition summary; downloaded source artifacts do not imply verified empirical data.
 
 Default caps: 10 dataset files, 25 MB per file and 100 MB total per inbox. Existing downloads
 count toward caps and are reused. The manifests are separate from screening's metadata schema.

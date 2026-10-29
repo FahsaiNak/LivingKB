@@ -115,6 +115,11 @@ class RetrievalReport(BaseModel):
         default=[], description="uncertain calls a person should make, one question each")
 
 
+class RetrievalResult(RetrievalReport):
+    # Populated from saved manifests after the model report is validated, never from model claims.
+    data_acquisition: dict = Field(default_factory=dict)
+
+
 # ------------------------------------------------------------------ agent
 
 INSTRUCTIONS = """You are the Retrieval agent of LivingKB for {name}: {description}
@@ -396,7 +401,16 @@ def build_agent(deps, model):
 def run_agent(prompt, deps, model):
     state = build_agent(deps, model).invoke({"messages": [{"role": "user", "content": prompt}]},
         config={"max_concurrency": 1, "recursion_limit": deps.domain.max_model_requests * 4 + 10})
-    output = state["structured_response"]
+    import json
+    artifacts = [item for path in deps.inbox.glob("*/datasets.json")
+                 for item in json.loads(path.read_text())["datasets"]
+                 if path.parent.name in deps.delivered]
+    output = RetrievalResult(**state["structured_response"].model_dump(), data_acquisition={
+        "source_artifacts_downloaded": len(artifacts), "artifacts": artifacts,
+        "empirical_contents_verified": False,
+        "note": "Downloads preserve source bytes. Raw-data content and scientific eligibility require verification."})
+    if any(a.get("data_candidate") is False for a in artifacts):
+        output.summary += " Code check: at least one downloaded archive has no recognized raw-data files; empirical data acquisition is unverified."
     claimed = {sources.normalize_doi(d.doi) for d in output.delivered}
     for r in deps.delivered_records:
         if r["doi"] not in claimed:

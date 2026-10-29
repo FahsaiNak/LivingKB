@@ -48,10 +48,14 @@
 ### Task 4: OPKC benchmark and documentation
 **Files:** retrieval/evaluate.py, retrieval/core/benchmark.py, retrieval/tests/test_benchmark.py, retrieval/fixtures/opkc/data_manifest.json, retrieval/README.md, README.md.
 **Interfaces:** evaluator creates isolated time-split KB/inbox and frozen acquisition cases; hashes or semantic table matching use only evaluator-visible references.
-- [ ] Add failing tests for time split/label isolation, seen-vs-delivered metrics, changed CSV serialization, wrong raw files and unjudged candidates.
-- [ ] Port conversion/rediscovery/version experiments to LangGraph; add dataset experiment using curator-verified manifests, provenance and explicit unverified-case reporting.
-- [ ] Document exact setup, CLI/handoff/evaluation commands and limits; run offline suite, CLI smoke checks and available live network/model checks; commit.
+- [x] Add failing tests for time split/label isolation, seen-vs-delivered metrics, changed CSV serialization, wrong raw files and unjudged candidates.
+- [x] Port conversion/rediscovery/version experiments to LangGraph; add dataset experiment using curator-verified manifests, provenance and explicit unverified-case reporting.
+- [x] Document exact setup, CLI/handoff/evaluation commands and limits; run offline suite, CLI smoke checks and available live network/model checks; commit.
 
 ### Final review
-- [ ] Fresh reviewer checks whole branch; resolve material findings with regression tests.
-- [ ] Verify final diff, complete suite and preserved screening checkout; report branch, commits, checks and live-validation limits.
+- [x] Fresh reviewer checks whole branch; resolve material findings with regression tests.
+- [x] Verify final diff, complete suite and preserved screening checkout; report branch, commits, checks and live-validation limits.
+
+## Execution record
+
+User steering: explicit LangGraph StateGraph replaces the initially implemented LangChain agent factory. LangChain remains the model/tool interface. Work was implemented inline and reviewed independently; availability text, PMC supplement paths, environmental-error retry accounting, and unavailable-source reporting were corrected with regression tests. See retrieval/docs/LANGGRAPH_VALIDATION.md for measured outcomes and limits. Branch is retained locally as requested; no merge or push.

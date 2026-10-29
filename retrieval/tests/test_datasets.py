@@ -135,7 +135,9 @@ def test_langgraph_delivers_paper_then_downloads_its_linked_data(world, data_wor
         [("discover_data_sources", {"paper_id": pid})],
         [("discover_data_sources", {"paper_id": pid, "url": REPO})],
         [("retrieve_dataset", {"paper_id": pid, "url": RAW})]])
-    run_agent("retrieve paper and data", world, model)
+    result = run_agent("retrieve paper and data", world, model)
+    assert result.output.data_acquisition["source_artifacts_downloaded"] == 1
+    assert result.output.data_acquisition["empirical_contents_verified"] is False
     manifest = json.loads((world.inbox / pid / "datasets.json").read_text())
     assert (world.inbox / manifest["datasets"][0]["file"]).read_bytes() == BODY
 
@@ -165,3 +167,21 @@ def test_zenodo_returns_related_repository_and_latest_version(data_world):
     links = discover_data_sources(data_world, "p1", record)
     assert {REPO, latest} <= set(links["related_sources"])
     assert discover_data_sources(data_world, "p1", latest)["record_id"] == "12346"
+
+
+def test_code_only_archive_is_not_marked_as_data_candidate(data_world):
+    import io
+    import zipfile
+    discover(data_world)
+    url = RAW.removesuffix('data/measurements.csv') + 'release.zip'
+    body = io.BytesIO()
+    with zipfile.ZipFile(body, 'w') as z:
+        z.writestr('release/README.md', 'Data will be released later.')
+        z.writestr('release/analysis.py', 'print("analysis")')
+    data_world.data_candidates['p1'][url] = {'url':url, 'filename':'release.zip',
+        'discovered_from':REPO, 'repository_revision':SHA}
+    data_world.http.responses[url] = (200, 'application/zip', body.getvalue())
+    result = retrieve_dataset(data_world, 'p1', url)
+    assert result['downloaded']
+    assert result['data_candidate'] is False
+    assert result['warnings']
