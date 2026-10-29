@@ -121,7 +121,7 @@ def test_public_fetch_checks_redirects_and_streams_with_limit(tmp_path, monkeypa
         client.get_public("https://raw.githubusercontent.com/data.csv", max_bytes=5)
 
 
-def test_langchain_delivers_paper_then_downloads_its_linked_data(world, data_world, monkeypatch):
+def test_langgraph_delivers_paper_then_downloads_its_linked_data(world, data_world, monkeypatch):
     from agent import run_agent
     from core import sources
     from test_agent import ScriptedModel, NEW_DOI
@@ -138,3 +138,30 @@ def test_langchain_delivers_paper_then_downloads_its_linked_data(world, data_wor
     run_agent("retrieve paper and data", world, model)
     manifest = json.loads((world.inbox / pid / "datasets.json").read_text())
     assert (world.inbox / manifest["datasets"][0]["file"]).read_bytes() == BODY
+
+
+def test_zenodo_doi_in_paper_resolves_to_record_and_archive(data_world):
+    paper = data_world.inbox / "p1/paper.md"
+    paper.write_text("# Paper\n## Data availability\nhttps://doi.org/10.5281/zenodo.12345\n")
+    record = "https://zenodo.org/records/12345"
+    archive = "https://zenodo.org/api/records/12345/files/data.zip/content"
+    data_world.http.responses["https://zenodo.org/api/records/12345"] = (200, "application/json", json.dumps({
+        "id": 12345, "files": [{"key": "data.zip", "links": {"self": archive}}]}).encode())
+    assert record in discover_data_sources(data_world, "p1")["sources"]
+    listing = discover_data_sources(data_world, "p1", record)
+    assert listing["candidates"][0]["url"] == archive
+
+
+def test_zenodo_returns_related_repository_and_latest_version(data_world):
+    record = "https://zenodo.org/records/12345"
+    latest = "https://zenodo.org/records/12345/latest"
+    (data_world.inbox / "p1/paper.md").write_text(f"# Study\n## Data availability\n{record}\n")
+    data_world.http.responses["https://zenodo.org/api/records/12345"] = (200, "application/json", json.dumps({
+        "id": 12345, "files": [], "links": {"latest_html": latest},
+        "metadata": {"related_identifiers": [{"identifier": REPO, "scheme": "url"}]}}).encode())
+    data_world.http.responses["https://zenodo.org/api/records/12345/versions/latest"] = (
+        200, "application/json", b'{"id":12346,"files":[]}')
+    discover_data_sources(data_world, "p1")
+    links = discover_data_sources(data_world, "p1", record)
+    assert {REPO, latest} <= set(links["related_sources"])
+    assert discover_data_sources(data_world, "p1", latest)["record_id"] == "12346"

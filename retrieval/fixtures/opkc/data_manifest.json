@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "opkc_commit": "1bf152ff24919fa46ece7b9bbaf1978ad8a34484",
+  "note": "Evaluator-only references. No OPKC data bytes or expected source links are supplied to agent. File hashes freeze local source copies, not harmonized output.",
+  "cases": [
+    {
+      "doi": "10.1126/science.abi5273",
+      "reference_status": "verified",
+      "expected_repository": "https://zenodo.org/records/4774226",
+      "provenance": "Verified chain: PMC9267347 reference 97 -> Zenodo 4774226 -> latest record 4945655 -> GitHub tree/20210614; both raw source files match OPKC SHA-256. Original v0.1 archive contains code/HTML only.",
+      "artifacts": [
+        {
+          "filename": "min-3-timeseries.json",
+          "match": "sha256",
+          "sha256": "ee4b73b6baf4087e39d40fa8e6c72d85de27fb807503db57c0771a4b39ae12b5",
+          "reference_file": "data/jones2021_rawfiles/min-3-timeseries.json"
+        },
+        {
+          "filename": "Culture_probability_data_wild_type.csv",
+          "match": "sha256",
+          "sha256": "37381020d5aa19d896a5b36ce72473c7028f4fc56574a1ca3715a14be54d5f00",
+          "reference_file": "data/jones2021_rawfiles/Culture_probability_data_wild_type.csv"
+        }
+      ],
+      "related_repository": "https://github.com/VirologyCharite/SARS-CoV-2-VL-paper/tree/20210614",
+      "repository_revision": "c351fcebbcca8a4171751698aa6f2113ab5e43c4"
+    },
+    {
+      "doi": "10.1101/2025.07.02.662782",
+      "reference_status": "provisional",
+      "expected_repository": "https://github.com/PunyaAlahakoon/west_nile_virus_abm",
+      "provenance": "Repository documented in OPKC study ingestion script; confirm paper-to-repository chain before claiming benchmark ground truth.",
+      "artifacts": [
+        {
+          "filename": "Nebraska_Mosquito_Pool_Data_22_23_24.csv",
+          "match": "sha256",
+          "sha256": "7b8f03b7630a4c1a57786c400445257e9e286b19d512e6f1f52a815c1be69dfa",
+          "reference_file": "data/alahakoon2025_rawfiles/Nebraska_Mosquito_Pool_Data_22_23_24.csv"
+        }
+      ]
+    }
+  ]
+}

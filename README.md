@@ -88,7 +88,7 @@ These cannot be automated:
 | --- | --- |
 | Architecture and handoff conventions | Agreed draft |
 | Screening | Runnable LangGraph demo: local models, synthetic papers, tests, shared screening-status index |
-| Retrieval | Runnable Pydantic AI agent on the `retrieval_agent` branch: literature search, preprint/journal version linking, JATS/PDF to screener markdown, OPKC evaluation (see [retrieval/README.md](retrieval/README.md)) |
+| Retrieval | Explicit LangGraph agent on `feature/retrieval-langgraph`: literature and citation search, version linking, validated screening handoff, optional linked-dataset acquisition and OPKC evaluation. Original Pydantic AI implementation remains on `retrieval_agent`. See [retrieval/README.md](retrieval/README.md). |
 | Monitor, Action, Release | Not started |
 
 ## First use case

@@ -44,6 +44,9 @@ def discover_data_sources(deps, paper_id, url=None):
     sources = deps.data_sources.setdefault(paper_id, set())
     for link in re.findall(r"https?://[^\s<>\"']+", text) + meta.get("supplement_urls", []):
         link = link.rstrip(").,;]")
+        zenodo = re.fullmatch(r"https?://(?:dx\.)?doi\.org/10\.5281/zenodo\.(\d+)", link, re.I)
+        if zenodo:
+            link = f"https://zenodo.org/records/{zenodo.group(1)}"
         try:
             check_public_url(link, resolve=False)
         except ValueError:
@@ -80,7 +83,10 @@ def discover_data_sources(deps, paper_id, url=None):
         return {"source": url, "repository_revision": revision, "candidates": candidates,
                 "truncated": bool(tree.get("truncated")) or len(candidates) == 60}
     if parsed.hostname == "zenodo.org" and len(parts) >= 2 and parts[0] in ("record", "records"):
-        record = _json(deps, f"https://zenodo.org/api/records/{quote(parts[1], safe='')}")
+        endpoint = f"https://zenodo.org/api/records/{quote(parts[1], safe='')}"
+        if parts[-1] == "latest":
+            endpoint += "/versions/latest"
+        record = _json(deps, endpoint)
         for entry in record.get("files", [])[:60]:
             links = entry.get("links", {})
             link = links.get("content") or links.get("self")
@@ -88,7 +94,20 @@ def discover_data_sources(deps, paper_id, url=None):
                 item = _candidate(deps, paper_id, link, entry.get("key", ""), url, str(record.get("id", parts[1])))
                 if item:
                     candidates.append(item)
-        return {"source": url, "candidates": candidates}
+        related = [r.get("identifier", "") for r in record.get("metadata", {}).get("related_identifiers", [])
+                   if r.get("scheme") == "url"]
+        if record.get("links", {}).get("latest_html"):
+            related.append(record["links"]["latest_html"])
+        accepted = []
+        for link in related:
+            try:
+                check_public_url(link, resolve=False)
+            except ValueError:
+                continue
+            sources.add(link)
+            accepted.append(link)
+        return {"source": url, "record_id": str(record.get("id", parts[1])), "candidates": candidates,
+                "related_sources": sorted(set(accepted))}
     return {"source": url, "candidates": list(deps.data_candidates.get(paper_id, {}).values())[:60],
             "note": "Only explicit data-file links, GitHub and Zenodo listings are supported."}
 
