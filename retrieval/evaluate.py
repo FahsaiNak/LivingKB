@@ -24,7 +24,7 @@ def load_opkc():
 
 def provenance(args):
     return {"framework": "langgraph", "langgraph_version": importlib.metadata.version("langgraph"),
-            "model": args.model, "dataset_sha256": hashlib.sha256(OPKC.read_bytes()).hexdigest(),
+            "model": args.model if args.experiment in ("rediscovery", "versions") else None, "dataset_sha256": hashlib.sha256(OPKC.read_bytes()).hexdigest(),
             "cutoff": args.cutoff, "max_papers": args.max_papers, "request_limit": args.request_limit,
             "created_at": datetime.now(timezone.utc).isoformat(),
             "domain_sha256": hashlib.sha256((ROOT / "domains/opkc.toml").read_bytes()).hexdigest()}
@@ -163,44 +163,80 @@ def versions(args, folder):
 
 
 def datasets(args, folder):
-    manifest = json.loads(Path(args.manifest).read_text())
-    results = []
-    for i, case in enumerate(manifest["cases"][:args.limit or None]):
-        case_dir = folder / str(i)
-        deps = dependencies(args, case_dir, with_data=True)
-        deps.single_paper = True
-        report, usage, error = execute(f"Retrieve the paper {case['doi']}, then follow its data availability "
-            "and supplementary links to discover and download relevant original empirical data files. "
-            "Explain inaccessible data or ambiguous relevance; do not execute repository code.", deps, args, case_dir)
-        discovered = {u for links in deps.data_sources.values() for u in links}
-        candidates = [c for items in deps.data_candidates.values() for c in items.values()]
-        downloaded = [d for f in deps.inbox.glob("*/datasets.json") for d in json.loads(f.read_text())["datasets"]]
+    """Evaluate supplied papers through the data-first graph, without exposing references."""
+    from data_graph import run_acquisition
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    manifest_bytes = Path(args.manifest).read_bytes()
+    manifest_digest = hashlib.sha256(manifest_bytes).hexdigest()
+    manifest = json.loads(manifest_bytes)
+    expected_by_doi = {c["doi"]:c for c in manifest["cases"]}
+    if args.corpus:
+        audit = json.loads((ROOT / "fixtures/opkc/source_audit.json").read_text())
+        cases = [{"doi":p["doi"], **expected_by_doi.get(p["doi"], {})} for p in audit["papers"]]
+    else:
+        cases = manifest["cases"]
+    cases = cases[:args.limit or None]
+    reference_hashes = {}
+    if args.opkc_root:
+        for path in (args.opkc_root / "data").rglob("*"):
+            if path.is_file() and path.suffix.lower() in (".csv", ".tsv", ".json", ".xlsx", ".xls", ".rds", ".pdf"):
+                reference_hashes.setdefault(hashlib.sha256(path.read_bytes()).hexdigest(), []).append(path.relative_to(args.opkc_root).as_posix())
+    def one(i, case):
+        previous = args.resume_from / str(i) / 'case.json' if args.resume_from else None
+        if previous and previous.exists():
+            saved = json.loads(previous.read_text())
+            if saved['doi'] != case['doi']:
+                raise ValueError('resume corpus order/DOI mismatch')
+            result, error = saved['acquisition'], saved.get('error')
+            artifact_root = Path(saved.get('artifact_root') or Path(saved.get('resumed_from', str(previous))).parent / 'inbox')
+            seconds = saved.get('seconds')
+        else:
+            deps = dependencies(args, folder / str(i), with_data=True)
+            deps.http.client.timeout = 15
+            start = time.monotonic()
+            result, error = None, None
+            try:
+                result = run_acquisition(deps, doi=case["doi"])
+            except Exception as exc:
+                error = {"error":type(exc).__name__, "message":str(exc)}
+            artifact_root = deps.inbox
+            seconds = round(time.monotonic()-start,2)
+        artifacts = (result or {}).get("artifacts", [])
         checks = []
-        for expected in case["artifacts"]:
-            candidates_for_reference = [d for d in downloaded if d["filename"] == expected["filename"]
-                or ("archive_member_suffix" in expected and d["filename"].endswith(".zip"))]
-            check = {"matched": False, "reason": "not_downloaded"}
-            present = False
-            for artifact in candidates_for_reference:
-                candidate_check = compare_artifact(deps.inbox / artifact["file"], expected, args.opkc_root)
-                if candidate_check["reason"] != "archive_member_missing_or_ambiguous":
-                    present, check = True, candidate_check
-                if candidate_check["matched"] is True:
-                    break
-            checks.append({"filename": expected["filename"], "downloaded": present, **check})
-        results.append({"doi": case["doi"], "reference_status": case["reference_status"],
-            "repository_found": any(u.rstrip("/") == case["expected_repository"].rstrip("/")
-                or u.startswith(case["expected_repository"].rstrip("/") + "/") for u in discovered),
-            "candidate_count": len(candidates), "downloaded_files": len(downloaded), "artifacts": checks,
-            "report": report, "usage": usage, "error": error})
-    verified = [r for r in results if r["reference_status"] == "verified"]
-    return {"manifest_sha256": hashlib.sha256(Path(args.manifest).read_bytes()).hexdigest(),
-            "reference_opkc_commit": manifest["opkc_commit"], "cases": results,
-            "verified_cases": len(verified), "provisional_cases": len(results) - len(verified),
-            "verified_repository_recall": sum(r["repository_found"] for r in verified) / len(verified) if verified else None,
-            "verified_file_retrieval_recall": _artifact_rate(verified, "downloaded"),
-            "verified_content_match_rate": _artifact_rate(verified, "matched"),
-            "note": "Provisional references are shown but excluded from validated benchmark rates."}
+        for expected in case.get("artifacts", []):
+            matches = [a for a in artifacts if a.get("sha256") == expected.get("sha256")]
+            if matches:
+                check = {"matched":True, "reason":"hash_match"}
+            else:
+                matching_names = [a for a in artifacts if a["filename"] == expected["filename"]]
+                check = compare_artifact(artifact_root / matching_names[0]["file"], expected, args.opkc_root) if matching_names else {"matched":False,"reason":"not_downloaded"}
+            checks.append({"filename":expected["filename"], **check})
+        local_matches = [{"downloaded_file":a["file"], "opkc_files":reference_hashes[a["sha256"]]}
+                         for a in artifacts if a["sha256"] in reference_hashes]
+        item = {"doi":case["doi"], "eligibility":"confirmed_public" if case.get("reference_status")=="verified" else "unresolved",
+                "artifacts":checks, "acquisition":result, "opkc_hash_matches":local_matches,
+                "error":error, "seconds":seconds, "artifact_root":str(artifact_root),
+                "manifest_sha256":manifest_digest}
+        (folder / str(i)).mkdir(parents=True,exist_ok=True)
+        (folder / str(i) / "case.json").write_text(json.dumps(item,indent=2)+"\n")
+        print(f"[{i+1}/{len(cases)}] {case['doi']} " + (result["status"] if result else "unresolved") + f" matches={sum(c['matched'] is True for c in checks)}/{len(checks)}",flush=True)
+        return item
+    results=[]
+    pool = ThreadPoolExecutor(max_workers=3)
+    try:
+        jobs=[pool.submit(one,i,c) for i,c in enumerate(cases)]
+        for job in as_completed(jobs):
+            results.append(job.result())
+            folder.mkdir(parents=True,exist_ok=True)
+            (folder/"partial_results.json").write_text(json.dumps(results,indent=2)+"\n")
+    except KeyboardInterrupt:
+        pool.shutdown(wait=False, cancel_futures=True)
+        raise
+    else:
+        pool.shutdown(wait=True)
+    from core.benchmark import acquisition_metrics
+    return {"mode":"deterministic_data_acquisition", "manifest_sha256":manifest_digest,
+            "metrics":acquisition_metrics(results), "cases":results}
 
 
 def _artifact_rate(results, field):
@@ -221,6 +257,8 @@ def main():
     ap.add_argument("--opkc-root", type=Path)
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--resume-from", type=Path, help="datasets: reuse completed per-case results from an interrupted audit")
+    ap.add_argument("--corpus", action="store_true", help="datasets: audit acquisition for the complete OPKC source corpus")
     ap.add_argument("--tag", default="")
     args = ap.parse_args()
     if args.max_papers < 1 or args.request_limit < 1 or (args.limit is not None and args.limit < 1):

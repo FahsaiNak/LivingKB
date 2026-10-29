@@ -10,6 +10,7 @@ from core.acquisition import prepare_paper, prioritize_paper_links, find_related
 from core.archives import unpack_data_files
 from pathlib import Path
 from core.http import check_public_url
+from core.data_links import download_filename
 
 
 class AcquisitionState(TypedDict):
@@ -58,6 +59,8 @@ def build_acquisition_graph(deps):
             result = datasets.discover_data_sources(deps, state["paper_id"], url)
             limited |= result.get("truncated", False)
             for related in result.get("related_sources", []):
+                if related in deps.data_candidates.get(state["paper_id"], {}):
+                    continue
                 if related not in inspected and related not in queue:
                     queue.append(related)
         except (ValueError, OSError, httpx.HTTPError) as exc:
@@ -95,6 +98,10 @@ def build_acquisition_graph(deps):
                         except ValueError:
                             continue
                         deps.data_sources[state['paper_id']].add(related)
+                        direct = datasets._candidate(deps, state['paper_id'], related,
+                            download_filename(related), url)
+                        if direct:
+                            continue
                         if related not in state['inspected'] and related not in queue:
                             queue.append(related)
                     for item in expanded["artifacts"]:
@@ -141,6 +148,7 @@ def build_acquisition_graph(deps):
     graph.add_conditional_edges("discover_sources", after_inspection, routes)
     graph.add_conditional_edges("inspect_source", after_inspection, routes)
     graph.add_conditional_edges("download_files", lambda state:
+        "download" if any(u not in state['attempted_files'] for u in deps.data_candidates.get(state['paper_id'], {})) else
         "inspect" if state['queue'] and len(state['inspected']) < getattr(deps.domain, 'max_data_sources', 64) else "finish", routes)
     graph.add_edge("finalize_acquisition", END)
     return graph.compile()

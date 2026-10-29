@@ -76,3 +76,16 @@ def compare_artifact(actual, expected, reference_root=None):
         return {"matched": False, "reason": "invalid_table"}
     matched = left is not None and right is not None and left == right
     return {"matched": matched, "reason": "table_match" if matched else "table_mismatch"}
+
+
+def acquisition_metrics(cases):
+    eligible=[r for r in cases if r['eligibility']=='confirmed_public']
+    expected=[a for r in eligible for a in r['artifacts']]
+    successful=sum(bool(r['artifacts']) and all(a.get('matched') is True for a in r['artifacts']) for r in eligible)
+    return {'eligible_papers':len(eligible),'expected_artifacts':len(expected),
+            'matched_artifacts':sum(a.get('matched') is True for a in expected),
+            'artifact_recall':sum(a.get('matched') is True for a in expected)/len(expected) if expected else None,
+            'paper_success_rate':successful/len(eligible) if eligible else None,
+            'unresolved_papers':sum(r['eligibility']=='unresolved' for r in cases),
+            'all_public_data_acquired':bool(eligible) and successful==len(eligible)
+                and not any(r['eligibility']=='unresolved' for r in cases)}

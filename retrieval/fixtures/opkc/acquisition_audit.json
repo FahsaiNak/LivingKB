@@ -1,0 +1,2532 @@
+{
+  "schema_version": "1.0",
+  "evaluated_at": "2026-10-29",
+  "corpus_papers": 134,
+  "method": "Full corpus run with saved completed cases and targeted Savela/Alahakoon retries. References are evaluator-only unchanged OPKC source copies. Hash matches verify these files, not completeness of every paper dataset.",
+  "manifest_sha256": "a972ff6bb4f1049e37222091856502c13b54d54dffe53dd73c26786c9f67236f",
+  "metrics": {
+    "eligible_papers": 10,
+    "expected_artifacts": 27,
+    "matched_artifacts": 27,
+    "artifact_recall": 1.0,
+    "paper_success_rate": 1.0,
+    "unresolved_papers": 124,
+    "all_public_data_acquired": false
+  },
+  "statuses": {
+    "unresolved": 55,
+    "partial": 71,
+    "resource_limited": 6,
+    "acquired": 2
+  },
+  "papers_with_downloads": 56,
+  "cases": [
+    {
+      "doi": "10.1001/jama.1996.03530280047035",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1001/jama.1996.03530280047035; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.1001/jama.2020.3786",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1001/jama.2020.3786; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1001/jamainternmed.2022.1827",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1001/jamainternmed.2022.1827; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1001/jamanetworkopen.2021.10071",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1001/jamanetworkopen.2021.10071",
+          "error": "source page HTTP 403: https://doi.org/10.1001/jamanetworkopen.2021.10071"
+        }
+      ]
+    },
+    {
+      "doi": "10.1001/jamanetworkopen.2021.42796",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1001/jamanetworkopen.2021.42796",
+          "error": "source page HTTP 403: https://doi.org/10.1001/jamanetworkopen.2021.42796"
+        }
+      ]
+    },
+    {
+      "doi": "10.1002/jmv.21664",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1002/jmv.21664; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1002/psp4.13022",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1002/psp4.13022",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1002/wsbm.129",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1002/wsbm.129",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1007/82_2022_257",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1007/82_2022_257; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.1007/978-1-4684-5239-6_7",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1007/978-1-4684-5239-6_7; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.1007/s40121-025-01235-x",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1007/s40121-025-01235-x",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/0025-5564(85)90064-1",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1016/0025-5564(85)90064-1; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/j.antiviral.2004.04.005",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1016/j.antiviral.2004.04.005; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/j.antiviral.2020.104763",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1016/j.antiviral.2020.104763; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/j.cmi.2022.07.010",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1016/j.cmi.2022.07.010",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/j.epidem.2025.100843",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1016/j.epidem.2025.100843; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/j.idm.2024.10.008",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1016/j.idm.2024.10.008",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/j.jinf.2020.06.067",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1016/j.jinf.2020.06.067",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/j.sste.2022.100497",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1016/j.sste.2022.100497; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/j.sste.2024.100664",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1016/j.sste.2024.100664; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s0140-6736(00)02061-4",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1016/s0140-6736(00)02061-4; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s0140-6736(03)13410-1",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1016/s0140-6736(03)13410-1",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s0140-6736(03)13412-5",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1016/s0140-6736(03)13412-5",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s0140-6736(09)62126-7",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1016/s0140-6736(09)62126-7; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s1473-3099(21)00648-4",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1016/s1473-3099(21)00648-4",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00183-x",
+      "eligibility": "confirmed_public",
+      "status": "partial",
+      "artifacts": [
+        {
+          "filename": "Unblinded_all_analysis.csv",
+          "reference_file": "data/wongnak2024.csv",
+          "sha256": "b02d02ea5927867ff4af902a3cc4bddf69a8138857f68e65ac0e23c68b58d458",
+          "matched": true,
+          "source_url": "https://codeload.github.com/jwatowatson/Determinants-viral-clearance/zip/main"
+        }
+      ],
+      "downloaded_data_candidates": 164,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1016/s1473-3099(24)00183-x",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00416-x",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1016/s1473-3099(24)00416-x; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s2213-2600(22)00226-0",
+      "eligibility": "confirmed_public",
+      "status": "partial",
+      "artifacts": [
+        {
+          "filename": "trajectories.csv",
+          "reference_file": "data/hakki2022.csv",
+          "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1",
+          "matched": true,
+          "source_url": "https://codeload.github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/zip/main"
+        }
+      ],
+      "downloaded_data_candidates": 6,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1016/s2213-2600(22)00226-0",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s2666-5247(20)30172-5",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1016/s2666-5247(20)30172-5",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s2666-5247(21)00143-9",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1016/s2666-5247(21)00143-9",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s2666-5247(23)00005-8",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1016/s2666-5247(23)00005-8",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s2666-5247(23)00101-5",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1016/s2666-5247(23)00101-5",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1017/s0950268813001672",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1017/s0950268813001672; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/nature04017",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1038/nature04017",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/nature04153",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 4,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1038/nature04153",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/nature04795",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 3,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1038/nature04795",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "inspect",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7095311/bin/41586_2006_BFnature04795_MOESM29_ESM.avi",
+          "error": "public source page returned a browser challenge; data accessibility unresolved"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-020-20568-4",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 3,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1038/s41467-020-20568-4",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-023-41941-z",
+      "eligibility": "confirmed_public",
+      "status": "resource_limited",
+      "artifacts": [
+        {
+          "filename": "ct_dat_refined.csv",
+          "reference_file": "data/kissler2023.csv",
+          "sha256": "3a3d0858059bc5e0d4e8309cb5f8e306757dd009f8dee3d08ce06565e9fbd318",
+          "matched": true,
+          "source_url": "https://raw.githubusercontent.com/skissler/Ct_SequentialInfections/60ae23b22c7dc4d99b3780bb404c2fae5c804fea/data/ct_dat_refined.csv"
+        }
+      ],
+      "downloaded_data_candidates": 5,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 2,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1038/s41467-023-41941-z",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "download",
+          "url": "https://zenodo.org/api/records/8247724/files/skissler/Ct_SequentialInfections-V1.0.zip/content",
+          "error": "download exceeds byte budget"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-025-61553-z",
+      "eligibility": "confirmed_public",
+      "status": "partial",
+      "artifacts": [
+        {
+          "filename": "extended_data_table_1.xlsx",
+          "reference_file": "data/penamosca2025.xlsx",
+          "sha256": "91db43a427479635d0027f3e91cd9fa21ace9d2ea53f5335ab6b64af9ed0ddf8",
+          "matched": true,
+          "source_url": "https://raw.githubusercontent.com/fepenamosca/hpai_impact_dairies/fd5f303f4aae47ef3a6259e7e7b94284f8c3af67/data/extended_data_table_1.xlsx"
+        }
+      ],
+      "downloaded_data_candidates": 21,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1038/s41467-025-61553-z",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-025-61737-7",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 3,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1038/s41467-025-61737-7",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41564-022-01105-z",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 42,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1038/s41564-022-01105-z",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41564-024-01668-z",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1038/s41564-024-01668-z; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41564-025-01998-6",
+      "eligibility": "confirmed_public",
+      "status": "acquired",
+      "artifacts": [
+        {
+          "filename": "41564_2025_1998_moesm4_esm.xlsx",
+          "reference_file": "data/facciuolo2025.xlsx",
+          "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27",
+          "matched": true,
+          "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM4_ESM.xlsx"
+        }
+      ],
+      "downloaded_data_candidates": 5,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 0,
+      "error_examples": []
+    },
+    {
+      "doi": "10.1038/s41586-020-2196-x",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1038/s41586-020-2196-x",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41586-024-07575-x",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 7,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1038/s41586-024-07575-x",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41586-024-07849-4",
+      "eligibility": "unresolved",
+      "status": "resource_limited",
+      "artifacts": [],
+      "downloaded_data_candidates": 380,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 83,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1038/s41586-024-07849-4",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "archive",
+          "url": "https://codeload.github.com/nanoporetech/medaka/zip/main",
+          "error": "invalid data member medaka-master/medaka/test/data/tandem/truth/decompose/unphased_region_metrics.txt: empty data file"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41586-024-08063-y",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 9,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1038/s41586-024-08063-y",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41586-024-08166-6",
+      "eligibility": "unresolved",
+      "status": "resource_limited",
+      "artifacts": [],
+      "downloaded_data_candidates": 3168,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 170,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1038/s41586-024-08166-6",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "archive",
+          "url": "https://codeload.github.com/flu-crew/Flumina/zip/main",
+          "error": "unsafe archive member rejected: Flumina-main/Scripts/flumina"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41591-020-0869-5",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 5,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "download",
+          "url": "https://doi.org/articles/s41591-020-0869-5.pdf",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41591-022-01780-9",
+      "eligibility": "unresolved",
+      "status": "acquired",
+      "artifacts": [],
+      "downloaded_data_candidates": 3,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 0,
+      "error_examples": []
+    },
+    {
+      "doi": "10.1038/s41591-022-01816-0",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1038/s41591-022-01816-0",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s44298-025-00132-x",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1038/s44298-025-00132-x",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1056/nejmc2102507",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 2,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1056/nejmc2102507",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1056/nejmc2202092",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 2,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1056/nejmc2202092",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1056/nejmcp2117115",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 2,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1056/nejmcp2117115",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1056/nejmoa0905498",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 2,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1056/nejmoa0905498",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "download",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3840270/bin/NIHMS506360-supplement-Cauchemez_NEJM_2009_SI.pdf",
+          "error": "dataset HTTP 404"
+        }
+      ]
+    },
+    {
+      "doi": "10.1056/nejmoa2116154",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1056/nejmoa2116154; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.1056/nejmp2025631",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1056/nejmp2025631; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.1073/pnas.0307506101",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1073/pnas.0307506101; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.1073/pnas.2011802117",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1073/pnas.2011802117",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1086/314938",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1086/314938; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1086/650458",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1086/650458",
+          "error": "source page HTTP 403: https://doi.org/10.1086/650458"
+        }
+      ]
+    },
+    {
+      "doi": "10.1086/652241",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1086/652241",
+          "error": "source page HTTP 403: https://doi.org/10.1086/652241"
+        }
+      ]
+    },
+    {
+      "doi": "10.1086/656582",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1086/656582; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/aje/kwh092",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1093/aje/kwh092; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/aje/kwm375",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1093/aje/kwm375; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/aje/kwq071",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1093/aje/kwq071; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/biostatistics/kxaa009",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1093/biostatistics/kxaa009; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciaa1706",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 2,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 3,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1093/cid/ciaa1706",
+          "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciaa1706"
+        },
+        {
+          "stage": "inspect",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7929138/bin/ciaa1706_suppl_supplementary_figure_s1.jpeg",
+          "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC7929138/bin/ciaa1706_suppl_supplementary_figure_s1.jpeg"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciaa310",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1093/cid/ciaa310; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciaa344",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1093/cid/ciaa344; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciaa424",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1093/cid/ciaa424; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciaa638",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1093/cid/ciaa638; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciac510",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1093/cid/ciac510; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciq026",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1093/cid/ciq026; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciq028",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1093/cid/ciq028; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/cid/civ909",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1093/cid/civ909; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/imammb/14.2.85",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1093/imammb/14.2.85; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/infdis/jiab337",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1093/infdis/jiab337; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/infdis/jiaf138",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 2,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 2,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1093/infdis/jiaf138",
+          "error": "source page HTTP 403: https://doi.org/10.1093/infdis/jiaf138"
+        },
+        {
+          "stage": "download",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13358920/bin/NIHMS2187771-supplement-Supplement.pdf",
+          "error": "HTML landing page is not a dataset"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/infdis/jis450",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1093/infdis/jis450; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/ofid/ofac192",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1093/ofid/ofac192",
+          "error": "source page HTTP 403: https://doi.org/10.1093/ofid/ofac192"
+        }
+      ]
+    },
+    {
+      "doi": "10.1097/qad.0000000000000953",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 2,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1097/qad.0000000000000953",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "download",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4840470/bin/NIHMS768602-supplement-1.docx",
+          "error": "dataset HTTP 404"
+        }
+      ]
+    },
+    {
+      "doi": "10.1098/rsif.2016.0289",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 5,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1098/rsif.2016.0289",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1101/2020.03.06.20031856",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1101/2020.03.06.20031856",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1101/2020.03.09.20032896",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1101/2020.03.09.20032896",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1101/2025.02.01.636082",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 11,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 2,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1101/2025.02.01.636082",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "download",
+          "url": "https://www.biorxiv.org/content/early/2025/02/05/supplements/636082_file02.pdf",
+          "error": "dataset HTTP 404"
+        }
+      ]
+    },
+    {
+      "doi": "10.1101/2025.07.02.662782",
+      "eligibility": "confirmed_public",
+      "status": "resource_limited",
+      "artifacts": [
+        {
+          "filename": "Colorado_Mosquito_Pool_Data_22_23_24.csv",
+          "reference_file": "data/alahakoon2025_rawfiles/Colorado_Mosquito_Pool_Data_22_23_24.csv",
+          "sha256": "b150ab0a4446758328ea5ca35d589a4c5efc1e1ae3106e5a6a6f1a4bc9d8f2aa",
+          "matched": true,
+          "source_url": "https://raw.githubusercontent.com/PunyaAlahakoon/west_nile_virus_abm/cc5f41fa0a147a70a9806c1da213c0c4282056f0/3_figure_generation/data/Colorado_Mosquito_Pool_Data_22_23_24.csv"
+        },
+        {
+          "filename": "NE_WNV_Positive_22_23_24.csv",
+          "reference_file": "data/alahakoon2025_rawfiles/NE_WNV_Positive_22_23_24.csv",
+          "sha256": "bb987686c65764dbd2ed4800c8518d1810c661ed629e1b7baa243f8bbb49b4db",
+          "matched": true,
+          "source_url": "https://raw.githubusercontent.com/PunyaAlahakoon/west_nile_virus_abm/cc5f41fa0a147a70a9806c1da213c0c4282056f0/3_figure_generation/data/NE_WNV_Positive_22_23_24.csv"
+        },
+        {
+          "filename": "Nebraska_Mosquito_Pool_Data_22_23_24.csv",
+          "reference_file": "data/alahakoon2025_rawfiles/Nebraska_Mosquito_Pool_Data_22_23_24.csv",
+          "sha256": "7b8f03b7630a4c1a57786c400445257e9e286b19d512e6f1f52a815c1be69dfa",
+          "matched": true,
+          "source_url": "https://raw.githubusercontent.com/PunyaAlahakoon/west_nile_virus_abm/cc5f41fa0a147a70a9806c1da213c0c4282056f0/3_figure_generation/data/Nebraska_Mosquito_Pool_Data_22_23_24.csv"
+        },
+        {
+          "filename": "colorado_data.csv",
+          "reference_file": "data/alahakoon2025_rawfiles/colorado_data.csv",
+          "sha256": "2fcf9d466db846e84b7e4ceee1c3b371b10508c8f962a18d368ab29681f17d13",
+          "matched": true,
+          "source_url": "https://raw.githubusercontent.com/PunyaAlahakoon/west_nile_virus_abm/cc5f41fa0a147a70a9806c1da213c0c4282056f0/3_figure_generation/data/colorado_data.csv"
+        },
+        {
+          "filename": "human_cases.csv",
+          "reference_file": "data/alahakoon2025_rawfiles/human_cases.csv",
+          "sha256": "2d01636084b29d65378e6b55dca70b3b849e8689eef780863c01273981357b2a",
+          "matched": true,
+          "source_url": "https://raw.githubusercontent.com/PunyaAlahakoon/west_nile_virus_abm/cc5f41fa0a147a70a9806c1da213c0c4282056f0/3_figure_generation/data/human_cases.csv"
+        },
+        {
+          "filename": "human_cases_99_24.csv",
+          "reference_file": "data/alahakoon2025_rawfiles/human_cases_99_24.csv",
+          "sha256": "9701036e3ff53e89f1d64f14c60e334dbfa238e8048b48790b934cf8a897f2b6",
+          "matched": true,
+          "source_url": "https://raw.githubusercontent.com/PunyaAlahakoon/west_nile_virus_abm/cc5f41fa0a147a70a9806c1da213c0c4282056f0/3_figure_generation/data/human_cases_99_24.csv"
+        },
+        {
+          "filename": "sample_sizes_by_surevil_calc.csv",
+          "reference_file": "data/alahakoon2025_rawfiles/sample_sizes_by_surevil_calc.csv",
+          "sha256": "b8dc79baf40fe6173d6c0a80b1e6c0939f19ece4b612176f5d1516304b0b8d2b",
+          "matched": true,
+          "source_url": "https://raw.githubusercontent.com/PunyaAlahakoon/west_nile_virus_abm/cc5f41fa0a147a70a9806c1da213c0c4282056f0/3_figure_generation/data/sample_sizes_by_surevil_calc.csv"
+        }
+      ],
+      "downloaded_data_candidates": 456,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/alahakoon_data_v6/inbox/10_1101_2025_07_02_662782/acquisition.json",
+      "error_count": 258,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1101/2025.07.02.662782",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "download",
+          "url": "https://www.biorxiv.org/content/early/2026/08/26/supplements/662782_file02.pdf",
+          "error": "dataset HTTP 404"
+        }
+      ]
+    },
+    {
+      "doi": "10.1101/2025.10.24.25338576",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 2,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1101/2025.10.24.25338576",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "download",
+          "url": "https://www.medrxiv.org/content/early/2026/05/02/supplements/338576_file02.pdf",
+          "error": "dataset HTTP 404"
+        }
+      ]
+    },
+    {
+      "doi": "10.1101/700401",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1101/700401",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1111/irv.12216",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 2,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1111/irv.12216",
+          "error": "source page HTTP 403: https://doi.org/10.1111/irv.12216"
+        },
+        {
+          "stage": "inspect",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4186461/bin/irv0008-0142-SD1.doc",
+          "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC4186461/bin/irv0008-0142-SD1.doc"
+        }
+      ]
+    },
+    {
+      "doi": "10.1111/j.1469-0691.2010.03399.x",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1111/j.1469-0691.2010.03399.x; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1111/jgs.19499",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1111/jgs.19499",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1126/sciadv.abd5393",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 2,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 3,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1126/sciadv.abd5393",
+          "error": "source page HTTP 403: https://doi.org/10.1126/sciadv.abd5393"
+        },
+        {
+          "stage": "inspect",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_index.html",
+          "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_index.html"
+        }
+      ]
+    },
+    {
+      "doi": "10.1126/science.1065973",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1126/science.1065973; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1126/science.1086478",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1126/science.1086478; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1126/science.1086616",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1126/science.1086616; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1126/science.abi5273",
+      "eligibility": "confirmed_public",
+      "status": "partial",
+      "artifacts": [
+        {
+          "filename": "Culture_probability_data_B.1.1.7.csv",
+          "reference_file": "data/jones2021_rawfiles/Culture_probability_data_B.1.1.7.csv",
+          "sha256": "3bcd84a0ea0ac9fe3fc818e3bfc2de3b0807db22a267d6753e1cb09792b05e59",
+          "matched": true,
+          "source_url": "https://zenodo.org/api/records/4945655/files/VirologyCharite/SARS-CoV-2-VL-paper-20210614.zip/content"
+        },
+        {
+          "filename": "Culture_probability_data_wild_type.csv",
+          "reference_file": "data/jones2021_rawfiles/Culture_probability_data_wild_type.csv",
+          "sha256": "37381020d5aa19d896a5b36ce72473c7028f4fc56574a1ca3715a14be54d5f00",
+          "matched": true,
+          "source_url": "https://zenodo.org/api/records/4945655/files/VirologyCharite/SARS-CoV-2-VL-paper-20210614.zip/content"
+        },
+        {
+          "filename": "Culture_probability_data_wild_type_woelfel.csv",
+          "reference_file": "data/jones2021_rawfiles/Culture_probability_data_wild_type_woelfel.csv",
+          "sha256": "8cd5dfb066a2510bdada550a0ea9bc4fdd3b332cdbab8378d30496034cefc612",
+          "matched": true,
+          "source_url": "https://zenodo.org/api/records/4945655/files/VirologyCharite/SARS-CoV-2-VL-paper-20210614.zip/content"
+        },
+        {
+          "filename": "min-3-timeseries.json",
+          "reference_file": "data/jones2021_rawfiles/min-3-timeseries.json",
+          "sha256": "ee4b73b6baf4087e39d40fa8e6c72d85de27fb807503db57c0771a4b39ae12b5",
+          "matched": true,
+          "source_url": "https://zenodo.org/api/records/4945655/files/VirologyCharite/SARS-CoV-2-VL-paper-20210614.zip/content"
+        },
+        {
+          "filename": "viral-load-with-negatives.tsv",
+          "reference_file": "data/jones2021_rawfiles/viral-load-with-negatives.tsv",
+          "sha256": "bc534122b01b3115275e2a2e3a860aa69b6ad0b48051ab081603f9e2b0821a83",
+          "matched": true,
+          "source_url": "https://raw.githubusercontent.com/VirologyCharite/SARS-CoV-2-VL-paper/097035f2ce2be0c09bc721265a9a0bdc2f8d1094/data/viral-load-with-negatives.tsv.bz2"
+        }
+      ],
+      "downloaded_data_candidates": 21,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1126/science.abi5273",
+          "error": "source page HTTP 403: https://doi.org/10.1126/science.abi5273"
+        }
+      ]
+    },
+    {
+      "doi": "10.1126/sciimmunol.adj9285",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1126/sciimmunol.adj9285; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1126/scitranslmed.abo5019",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1126/scitranslmed.abo5019; not evidence of absent public data. []"
+        }
+      ]
+    },
+    {
+      "doi": "10.1128/cvi.00229-08",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1128/cvi.00229-08; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.1128/iai.29.2.348-355.1980",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1128/iai.29.2.348-355.1980; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.1128/jcm.01785-21",
+      "eligibility": "confirmed_public",
+      "status": "partial",
+      "artifacts": [
+        {
+          "filename": "Fig_2B_data.xlsx",
+          "reference_file": "data/savela2022_fig2B_paired.xlsx",
+          "sha256": "15e8dde923a49fecd37551d5e57310ddf4e15d77fc23c828ec6be398951f91a0",
+          "matched": true,
+          "source_url": "https://data.caltech.edu/records/bv2tf-aap55/files/Fig_2B_data.xlsx"
+        },
+        {
+          "filename": "Fig_2G_data.xlsx",
+          "reference_file": "data/savela2022_fig2G_paired.xlsx",
+          "sha256": "91b9e766fc4d0a516f24877c1662f5c8f760d9f38147d179c7dab1375158e4e5",
+          "matched": true,
+          "source_url": "https://data.caltech.edu/records/bv2tf-aap55/files/Fig_2G_data.xlsx"
+        },
+        {
+          "filename": "SI_Fig_3B_data_swab.csv",
+          "reference_file": "data/savela2022_swab_SI.csv",
+          "sha256": "7598e347eb1f7a868ba758267747ff9e81334754605988c26568f2f2931fdec3",
+          "matched": true,
+          "source_url": "https://data.caltech.edu/records/bv2tf-aap55/files/SI_Fig_3B_data_swab.csv"
+        },
+        {
+          "filename": "Fig_2A_data.xlsx",
+          "reference_file": "data/savela2022_fig2A_paired.xlsx",
+          "sha256": "5c1d9f654ff7441d120349feead7ef514d099f60431de10bc7db90ba0649cdc1",
+          "matched": true,
+          "source_url": "https://data.caltech.edu/records/bv2tf-aap55/files/Fig_2A_data.xlsx"
+        },
+        {
+          "filename": "Fig_1_panelA_Participant_Swab_data.xlsx",
+          "reference_file": "data/savela2022_swab.xlsx",
+          "sha256": "004625c2bc5f5981a99dee7f0963a3a72aed3b18143470df38f4fd24039ad2c4",
+          "matched": true,
+          "source_url": "https://data.caltech.edu/records/bv2tf-aap55/files/Fig_1_panelA_Participant_Swab_data.xlsx"
+        },
+        {
+          "filename": "Fig_2C_data.xlsx",
+          "reference_file": "data/savela2022_fig2C_paired.xlsx",
+          "sha256": "7a9b957b40aebee10678c96f3fd7aa01ddcebc794fc5cf21358f390d45f81bd0",
+          "matched": true,
+          "source_url": "https://data.caltech.edu/records/bv2tf-aap55/files/Fig_2C_data.xlsx"
+        },
+        {
+          "filename": "Fig_1_panelB_Saliva_Participant_Data.xlsx",
+          "reference_file": "data/savela2022_saliva.xlsx",
+          "sha256": "5c4372434890d24b1da2b5dbf76bcbf2c641c3e89dfb2ca3006b09a34bda1ad5",
+          "matched": true,
+          "source_url": "https://data.caltech.edu/records/bv2tf-aap55/files/Fig_1_panelB_Saliva_Participant_Data.xlsx"
+        },
+        {
+          "filename": "SI_Fig_3B_data_saliva.xlsx",
+          "reference_file": "data/savela2022_saliva_SI.xlsx",
+          "sha256": "9f0f771e912c40ef345d9039e550c5956cd655a93e17f46701d39fcc024c8947",
+          "matched": true,
+          "source_url": "https://data.caltech.edu/records/bv2tf-aap55/files/SI_Fig_3B_data_saliva.xlsx"
+        }
+      ],
+      "downloaded_data_candidates": 91,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/savela_data_v5/inbox/10_1128_jcm_01785_21/acquisition.json",
+      "error_count": 55,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1128/jcm.01785-21",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "inspect",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55",
+          "error": "source has no supported listing or readable documentation"
+        }
+      ]
+    },
+    {
+      "doi": "10.1128/jcm.02881-20",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1128/jcm.02881-20",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1128/jvi.01623-05",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1128/jvi.01623-05; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.1172/jci1355",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1172/jci1355; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.1177/003335490912400205",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1177/003335490912400205; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.1186/1746-6148-2-3",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1186/1746-6148-2-3",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1371/journal.pbio.3001333",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 50,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 105,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1371/journal.pbio.3001333",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "archive",
+          "url": "https://zenodo.org/api/records/21862278/files/piecewise_VDO_reproducibility_public_v1_0_2_FINAL.zip/content",
+          "error": "unsafe archive member rejected: analysis\\external_bridge\\README.md"
+        }
+      ]
+    },
+    {
+      "doi": "10.1371/journal.pbio.3002463",
+      "eligibility": "confirmed_public",
+      "status": "resource_limited",
+      "artifacts": [
+        {
+          "filename": "processed-data.rds",
+          "reference_file": "data/russell2024.rds",
+          "sha256": "09ae88db5df910cfae3b1793bc82477095c586cec04c6b9527c17e7c07bc3608",
+          "matched": true,
+          "source_url": "https://raw.githubusercontent.com/thimotei/legacy_ct_modelling/23b4d94f4bcc5492fb86fff76b643dd52511db76/data_inference/processed-data.rds"
+        }
+      ],
+      "downloaded_data_candidates": 48,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 15,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1371/journal.pbio.3002463",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/thimotei/legacy_ct_modelling/23b4d94f4bcc5492fb86fff76b643dd52511db76/.devcontainer/devcontainer.json",
+          "error": "Expecting value: line 1 column 1 (char 0)"
+        }
+      ]
+    },
+    {
+      "doi": "10.1371/journal.pcbi.0030240",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1371/journal.pcbi.0030240",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1371/journal.pcbi.1002588",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 5,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 11,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1371/journal.pcbi.1002588",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "inspect",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3386161/bin/pcbi.1002588.s001.tif",
+          "error": "public source page returned a browser challenge; data accessibility unresolved"
+        }
+      ]
+    },
+    {
+      "doi": "10.1371/journal.pone.0051653",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1371/journal.pone.0051653",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1371/journal.ppat.1003205",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1371/journal.ppat.1003205",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1371/journal.ppat.1012131",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 19,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 3,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1371/journal.ppat.1012131",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "inspect",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11051653/bin/ppat.1012131.s004.eps",
+          "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC11051653/bin/ppat.1012131.s004.eps"
+        }
+      ]
+    },
+    {
+      "doi": "10.1371/journal.ppat.1012171",
+      "eligibility": "unresolved",
+      "status": "resource_limited",
+      "artifacts": [],
+      "downloaded_data_candidates": 17,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 22,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1371/journal.ppat.1012171",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "inspect",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11081500/bin/ppat.1012171.s002.tif",
+          "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC11081500/bin/ppat.1012171.s002.tif"
+        }
+      ]
+    },
+    {
+      "doi": "10.1515/ijb-2013-0026",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.1515/ijb-2013-0026; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.18637/jss.v098.i10",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.18637/jss.v098.i10; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.21203/rs.3.rs-6900680/v1",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.21203/rs.3.rs-6900680/v1",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.2217/fmb.13.9",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.2217/fmb.13.9; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.3181/00379727-122-31255",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.3181/00379727-122-31255; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.3201/eid1211.060426",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.3201/eid1211.060426",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.3201/eid1510.091013",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.3201/eid1510.091013",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.32614/rj-2020-020",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.32614/rj-2020-020",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.3389/fimmu.2018.00323",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.3389/fimmu.2018.00323",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.3389/fmicb.2019.02342",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.3389/fmicb.2019.02342",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.3390/jcm10020328",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.3390/jcm10020328",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.3390/v17101343",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 2,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.3390/v17101343",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.3390/v9080197",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 1,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.3390/v9080197",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.3851/imp2629",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.3851/imp2629; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.7326/0003-4819-151-7-200910060-00142",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.7326/0003-4819-151-7-200910060-00142; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.7326/m20-1495",
+      "eligibility": "unresolved",
+      "status": "unresolved",
+      "artifacts": [],
+      "downloaded_data_candidates": 0,
+      "source_traversal_complete": false,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "error": "ValueError",
+          "message": "paper/data source unresolved for 10.7326/m20-1495; not evidence of absent public data. ['dataset URL must use HTTPS on a supported public repository host']"
+        }
+      ]
+    },
+    {
+      "doi": "10.7554/elife.81849",
+      "eligibility": "unresolved",
+      "status": "partial",
+      "artifacts": [],
+      "downloaded_data_candidates": 6,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "archive",
+          "url": "https://codeload.github.com/gradlab/SC2-kinetics-immune-history/zip/main",
+          "error": "invalid data member SC2-kinetics-immune-history-main/data/blank.txt: empty data file"
+        }
+      ]
+    },
+    {
+      "doi": "10.7554/elife.92606.3",
+      "eligibility": "confirmed_public",
+      "status": "partial",
+      "artifacts": [
+        {
+          "filename": "Longitudinal viremia and platelet 22May2024.csv",
+          "reference_file": "data/vuong2024.csv",
+          "sha256": "f25c88ab603c0e16d9d724d4524f6a631f726ac4155b28612e583565f4d13494",
+          "matched": true,
+          "source_url": "https://codeload.github.com/Nguyenlamvuong/Dengue_Viremia_Kinetics_eLife_2024/zip/main"
+        }
+      ],
+      "downloaded_data_candidates": 22,
+      "source_traversal_complete": true,
+      "evidence_run": "retrieval/outputs/eval/datasets_20261029T194924594842Z_resumed/results.json",
+      "error_count": 1,
+      "error_examples": [
+        {
+          "stage": "download",
+          "url": "https://elifesciences.org/articles/elife-92606-mdarchecklist1-v1.pdf",
+          "error": "dataset HTTP 404"
+        }
+      ]
+    }
+  ],
+  "rescored_results": "retrieval/outputs/eval/datasets_20261029T195652427693Z_rescored/results.json",
+  "persisted_reference_files_rehashed": 27
+}

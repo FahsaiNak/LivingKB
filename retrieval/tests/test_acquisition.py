@@ -106,3 +106,30 @@ def test_readable_paper_still_checks_exact_doi_deposit_metadata(data_world):
     report=run_acquisition(data_world,paper_id='p1')
     assert report['data_files_downloaded']==1
     assert REPO in report['inspected_sources']
+
+
+def test_readme_direct_file_link_is_downloaded_not_inspected_as_html(data_world):
+    from test_datasets import SHA
+    readme=f'https://raw.githubusercontent.com/example/kinetics/{SHA}/README.md'
+    tree=f'https://api.github.com/repos/example/kinetics/git/trees/{SHA}?recursive=1'
+    data_world.http.responses[tree]=(200,'application/json',b'{"tree":[{"type":"blob","path":"README.md"}]}')
+    external='https://raw.githubusercontent.com/example/deposit/main/raw.csv'
+    data_world.http.responses[readme]=(200,'text/plain',f'Data available at {external}'.encode())
+    data_world.http.responses[external]=(200,'text/csv',BODY)
+    report=run_acquisition(data_world,paper_id='p1')
+    assert any(a['source_url']==external for a in report['artifacts'])
+    assert external not in report['inspected_sources']
+
+
+def test_readme_txt_is_documentation_and_its_deposit_is_followed(data_world):
+    from test_datasets import SHA
+    tree=f'https://api.github.com/repos/example/kinetics/git/trees/{SHA}?recursive=1'
+    readme=f'https://raw.githubusercontent.com/example/kinetics/{SHA}/README.txt'
+    data_world.http.responses[tree]=(200,'application/json',b'{"tree":[{"type":"blob","path":"README.txt"}]}')
+    data_world.http.responses[readme]=(200,'text/plain',b'Data are available at https://zenodo.org/records/42')
+    data_world.http.responses['https://zenodo.org/api/records/42']=(200,'application/json',json.dumps({
+        'id':42,'files':[{'key':'raw.csv','links':{'content':RAW}}]}).encode())
+    report=run_acquisition(data_world,paper_id='p1')
+    assert readme in report['inspected_sources']
+    assert 'https://zenodo.org/records/42' in report['inspected_sources']
+    assert [a['filename'] for a in report['artifacts']]==['raw.csv']

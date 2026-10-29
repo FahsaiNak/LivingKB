@@ -18,16 +18,18 @@
 Files: retrieval/data_graph.py, retrieval/core/acquisition.py, retrieval/run.py, retrieval/tests/test_acquisition.py.
 - [x] Write failing tests: supplied known DOI, old code-only deposit -> latest -> raw data, pending leads before stop, failed source -> other source, resource exhaustion, source-only text versus valid screening handoff.
 - [x] Implement named preparation/discovery/inspection/download/finalization nodes and CLI data-first route; retain explicit literature discovery mode.
-- [ ] Run full suite and commit.
+- [x] Run full suite and commit.
 
 ### Task 2: Corpus-required source connectors and archives
 Files: retrieval/core/datasets.py, retrieval/core/http.py, retrieval/tests/test_datasets.py.
 - [x] Audit source types across OPKC; test missed supplement/provider links, repository docs, archive members, encoding/formats and size caps.
 - [x] Add only required connectors and bounded archive access. Verify real public-source acquisition and regression tests.
-- [ ] Run full suite and commit.
+- [x] Run full suite and commit.
 
 ### Task 3: Complete OPKC eligibility and acquisition benchmark
 Files: retrieval/evaluate.py, retrieval/core/benchmark.py, retrieval/fixtures/opkc/data_manifest.json, retrieval/docs/OPKC_DATA_ACQUISITION.md.
-- [ ] Record the complete audited corpus and verified paper/source/reference mappings; retain unknown cases and provenance.
-- [ ] Run data-first acquisition on every confirmed accessible case, improve actual misses, and repeat only affected cases.
-- [ ] Report per-paper and per-artifact coverage without excluding public-source failures. Run full tests, independently review, commit and document remaining limits.
+- [x] Record the complete audited corpus and verified paper/source/reference mappings; retain unknown cases and provenance.
+- [x] Run data-first acquisition on every confirmed accessible case, improve actual misses, and repeat only affected cases.
+- [x] Report per-paper and per-artifact coverage without excluding public-source failures. Run full tests, independently review, commit and document remaining limits.
+
+Acceptance remains open: the 134-paper audit has 10 verified reference inventories and 124 unresolved inventories/accessibility decisions. Do not claim every publicly accessible OPKC dataset is covered.

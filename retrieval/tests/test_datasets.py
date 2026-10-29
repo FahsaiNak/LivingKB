@@ -287,3 +287,35 @@ def test_codeload_unknown_default_branch_tries_master_after_main_404(data_world)
     result=retrieve_dataset(data_world,'p1',main)
     assert result['download_url']==master
     assert result['repository_revision']=='master'
+
+
+def test_github_blob_paper_link_resolves_original_file_bytes(data_world):
+    blob=f'https://github.com/example/kinetics/blob/{SHA}/data/measurements.csv'
+    (data_world.inbox/'p1/paper.md').write_text(f'# Study\n## Data availability\n{blob}\n')
+    links=discover_data_sources(data_world,'p1')
+    assert RAW in links['sources']
+    result=retrieve_dataset(data_world,'p1',RAW)
+    assert (data_world.inbox/result['file']).read_bytes()==BODY
+
+
+def test_caltech_legacy_page_exposes_api_content_downloads(data_world):
+    site='https://data.caltech.edu/records/1942'
+    file='https://data.caltech.edu/api/records/abcd-12345/files/raw.csv/content'
+    (data_world.inbox/'p1/paper.md').write_text(f'# Study\n## Data availability\n{site}\n')
+    data_world.http.responses['https://data.caltech.edu/api/records/1942']=(404,'application/json',b'{}')
+    data_world.http.responses[site]=(200,'text/html',f'<a href="{file}">Raw measurements</a>'.encode())
+    discover_data_sources(data_world,'p1')
+    listing=discover_data_sources(data_world,'p1',site)
+    assert listing['candidates'][0]['url']==file
+    assert listing['candidates'][0]['filename']=='raw.csv'
+
+
+def test_raw_data_directories_take_priority_over_simulation_output_budget(data_world):
+    tree=f'https://api.github.com/repos/example/kinetics/git/trees/{SHA}?recursive=1'
+    data_world.domain.max_data_candidates=2
+    entries=[{'type':'blob','path':f'1_model/simulation_outputs/simulation_{i}.csv'} for i in range(20)]
+    entries.append({'type':'blob','path':'3_analysis/data/observations.csv'})
+    data_world.http.responses[tree]=(200,'application/json',json.dumps({'tree':entries}).encode())
+    listing=discover(data_world)
+    assert listing['candidates'][0]['filename']=='observations.csv'
+    assert listing['truncated']

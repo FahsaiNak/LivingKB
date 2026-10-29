@@ -113,7 +113,7 @@ from urllib.parse import urlsplit
 DATA_HOSTS = {"pmc-oa-opendata.s3.amazonaws.com", "github.com", "api.github.com", "codeload.github.com", "raw.githubusercontent.com", "zenodo.org",
               "figshare.com", "api.figshare.com", "ndownloader.figshare.com", "dryad.org",
               "datadryad.org", "pmc.ncbi.nlm.nih.gov", "europepmc.org", "www.ebi.ac.uk",
-              "www.biorxiv.org", "www.medrxiv.org", "biorxiv.org", "medrxiv.org", "data.caltech.edu",
+              "www.biorxiv.org", "www.medrxiv.org", "biorxiv.org", "medrxiv.org", "data.caltech.edu", "caltech2.osn.mghpcc.org",
               "static-content.springer-cdn.com", "media.springernature.com", "www.nature.com", "nature.com", "science.org",
               "www.science.org", "journals.plos.org", "academic.oup.com", "oup.silverchair-cdn.com",
               "elifesciences.org", "api.osf.io", "osf.io", "doi.org", "api.datacite.org",

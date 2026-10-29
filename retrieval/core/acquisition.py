@@ -122,10 +122,11 @@ def prioritize_paper_links(deps, paper_id):
         return meta
     text = (deps.inbox / meta["file"]).read_text(encoding="utf-8")
     selected, section = [], ""
+    has_availability = bool(re.search(r"^#+ .*availab", text, re.I | re.M))
     for line in text.splitlines():
         if line.startswith("#"):
             section = line.lower()
-        if ("availab" in section or (re.search(r"\b(data|dataset|raw)\b.{0,180}\b(available|deposited|accessible)\b|\b(available|deposited|accessible)\b.{0,100}\bdata\b", line, re.I))):
+        if ("availab" in section or (not has_availability and re.search(r"\b(data|dataset|raw)\b.{0,180}\b(available|deposited|accessible)\b|\b(available|deposited|accessible)\b.{0,100}\bdata\b", line, re.I))):
             selected.extend(u for u in linked_urls(line, meta.get("source_url", "")) if data_source_url(u))
             selected.extend(f"https://zenodo.org/records/{m}" for m in re.findall(r"10\.5281/zenodo\.(\d+)", line))
     meta["data_source_urls"] = list(dict.fromkeys(u.rstrip(").,;]") for u in selected))

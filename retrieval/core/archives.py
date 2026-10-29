@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 from .datasets import DATA_SUFFIXES, _validate_file
-from .data_links import repository_data_path, linked_urls, data_source_url
+from .data_links import repository_data_path, documentation_data_links, data_path_priority
 
 
 def unpack_data_files(archive_path, destination, source_url, max_bytes=500_000_000, max_members=5000, original_filename=None):
@@ -25,7 +25,7 @@ def unpack_data_files(archive_path, destination, source_url, max_bytes=500_000_0
         if path.name.lower().startswith('readme') and size <= 1_000_000:
             documentation = read(1_000_001)
             if len(documentation) <= 1_000_000:
-                related.extend(u for u in linked_urls(documentation.decode('utf-8', errors='replace'), '') if data_source_url(u))
+                related.extend(documentation_data_links(documentation.decode('utf-8', errors='replace')))
             return
         if not repository_data_path(name):
             return
@@ -55,7 +55,7 @@ def unpack_data_files(archive_path, destination, source_url, max_bytes=500_000_0
             'archive_member':name,'archive_source_url':source_url,'data_candidate':True,'contents_verified':False})
     if zipfile.is_zipfile(archive_path):
         with zipfile.ZipFile(archive_path) as archive:
-            members=archive.infolist()
+            members=sorted(archive.infolist(), key=lambda member: data_path_priority(member.filename))
             for member in members[:max_members]:
                 if member.is_dir():continue
                 with archive.open(member) as stream:

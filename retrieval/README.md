@@ -132,6 +132,10 @@ unverified references remain visible; none are silently counted as successful ac
 
 ## OPKC validation
 
+Current evidence: [data-acquisition validation](docs/OPKC_DATA_ACQUISITION.md). All 134 papers
+were attempted; 27 raw-reference files across 10 papers match. Full public-data coverage remains
+unverified for the remaining 124 papers.
+
 The frozen discovery fixture contains 133 unique DOIs. The data-source audit records the current
 134-DOI OPKC snapshot; unresolved accessibility stays in the audit. Run from `retrieval/`:
 

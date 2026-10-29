@@ -1,5 +1,8 @@
 # LangGraph retrieval validation
 
+Historical literature/model validation. For the current data-first workflow and 83-test suite,
+see [OPKC_DATA_ACQUISITION.md](OPKC_DATA_ACQUISITION.md).
+
 Validated on 2026-10-29. Branch: `feature/retrieval-langgraph`; baseline deterministic code:
 `retrieval_agent` commit `9ec049b`. Python 3.13.9; dependency versions in `requirements.lock`.
 The Pydantic AI package was removed from the test environment before final verification.

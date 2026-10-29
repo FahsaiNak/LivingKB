@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
 from .http import check_public_url
-from .data_links import canonical_url
+from .data_links import canonical_url, download_filename
 from .data_providers import inspect_source
 from .retrieve import _now
 
@@ -34,6 +34,8 @@ def _json(deps, url):
 
 def _candidate(deps, paper_id, url, filename, source, revision=None):
     check_public_url(url, resolve=False)
+    if Path(filename).name.lower().startswith(("readme", "license", "requirements")):
+        return None
     if Path(filename).suffix.lower() not in DATA_SUFFIXES:
         return None
     item = {"url": url, "filename": Path(filename).name, "discovered_from": source,
@@ -54,7 +56,7 @@ def discover_data_sources(deps, paper_id, url=None):
         except ValueError:
             continue
         sources.add(link)
-        _candidate(deps, paper_id, link, unquote(urlsplit(link).path).split("/")[-1], link)
+        _candidate(deps, paper_id, link, download_filename(link), link)
     if url is None:
         return {"sources": sorted(sources),
                 "candidates": list(deps.data_candidates.get(paper_id, {}).values())[:60]}
@@ -74,6 +76,7 @@ def discover_data_sources(deps, paper_id, url=None):
         except ValueError:
             continue
         sources.add(link)
+        _candidate(deps, paper_id, link, download_filename(link), url)
         accepted.append(link)
     return {**listing, "source": url, "candidates": candidates, "related_sources": sorted(set(accepted))}
 
@@ -146,7 +149,7 @@ def _download_candidate(deps, url, candidate, doi, limit):
                 continue
             for link in metadata.get('media_urls', []):
                 link = link.replace('s3://pmc-oa-opendata/', root, 1)
-                if unquote(urlsplit(link).path).rsplit('/', 1)[-1] != candidate['filename']:
+                if download_filename(link) != candidate['filename']:
                     continue
                 status, ctype, body = deps.http.get_public(link, max_bytes=limit)
                 if status == 200:

@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 from html import unescape
 
-from .data_links import linked_urls, repository_data_path
+from .data_links import linked_urls, repository_data_path, documentation_data_links, download_filename, data_path_priority
 import httpx
 
 
@@ -54,6 +54,7 @@ def inspect_source(deps, url, suffixes):
                 continue
             if repository_data_path(path):
                 add(raw, path, revision)
+        candidates.sort(key=lambda item: data_path_priority(urlsplit(item["url"]).path))
         truncated = bool(tree.get("truncated")) or len(candidates) > cap
         if not candidates and ref != default:
             related.append(f"https://github.com/{owner}/{repo}/tree/{default}")
@@ -70,7 +71,7 @@ def inspect_source(deps, url, suffixes):
             if link:
                 add(link, entry.get("key", ""), str(record.get("id", parts[1])))
         related = [r.get("identifier", "") for r in record.get("metadata", {}).get("related_identifiers", [])
-                   if r.get("scheme") == "url"]
+                   if r.get("scheme") == "url" and r.get("relation") in (None,"isSupplementTo","isIdenticalTo","isVersionOf","isNewVersionOf","isPreviousVersionOf")]
         if record.get("links", {}).get("latest_html"):
             related.append(record["links"]["latest_html"])
         return {"record_id": str(record.get("id", parts[1])), "candidates": candidates[:cap],
@@ -99,18 +100,22 @@ def inspect_source(deps, url, suffixes):
     if not ("text" in ctype or "html" in ctype or parsed.path.lower().endswith((".md", ".rst"))):
         raise ValueError("source has no supported listing or readable documentation")
     text = body.decode("utf-8", errors="replace")
+    if any(marker in text.lower() for marker in ('recaptcha', '_fs-ch-', 'verify you are human', 'checking your browser')):
+        raise ValueError('public source page returned a browser challenge; data accessibility unresolved')
     canonical = re.search(r'<link[^>]*rel=[\"\']canonical[\"\'][^>]*href=[\"\']([^\"\']+)', text, re.I)
     base = unescape(canonical[1]) if canonical else url
-    for link in linked_urls(text, base):
+    links = documentation_data_links(text) if parsed.hostname == "raw.githubusercontent.com" else linked_urls(text, base)
+    for link in links:
         path = urlsplit(link).path.lower()
-        filename = path.rsplit("/", 1)[-1]
+        filename = download_filename(link)
         if Path(filename).suffix in suffixes:
             add(link, filename)
         elif ((urlsplit(link).hostname == "github.com" and len(path.strip('/').split('/')) >= 2
                and (len(path.strip('/').split('/')) == 2 or path.strip('/').split('/')[2] in ('tree','blob')))
               or (urlsplit(link).hostname == "zenodo.org" and path.startswith(('/records/','/record/','/doi/')))
-              or (urlsplit(link).hostname in ('figshare.com','data.caltech.edu') and 'articles/' in path)
-              or (urlsplit(link).hostname == parsed.hostname and re.search(r"data|supplement|download", path))):
+              or (urlsplit(link).hostname == 'figshare.com' and '/articles/' in path)
+              or (urlsplit(link).hostname == 'data.caltech.edu' and re.fullmatch(r'/(?:api/)?records/[^/]+/?', path))
+              or (urlsplit(link).hostname == parsed.hostname and re.search(r"/(?:data|supplements?|downloads?)(?:/|$)", path))):
             related.append(link)
     return {"candidates": candidates[:cap], "related_sources": list(dict.fromkeys(related))[:cap],
             "truncated": len(candidates) > cap or len(related) > cap}

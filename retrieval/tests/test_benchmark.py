@@ -83,3 +83,16 @@ def test_semantic_table_reference_inside_archive(tmp_path):
         z.writestr("release/raw.csv", 'value,id\n"100",p1\n')
     expected = {"match": "table_rows", "reference_file": "reference.csv", "archive_member_suffix": "raw.csv"}
     assert compare_artifact(actual, expected, tmp_path)["matched"]
+
+
+def test_public_acquisition_failures_remain_in_denominator():
+    from core.benchmark import acquisition_metrics
+    result=acquisition_metrics([
+      {'eligibility':'confirmed_public','artifacts':[{'matched':True}]},
+      {'eligibility':'confirmed_public','artifacts':[{'matched':False}]},
+      {'eligibility':'unresolved','artifacts':[]}])
+    assert result['eligible_papers']==2
+    assert result['artifact_recall']==.5
+    assert result['paper_success_rate']==.5
+    assert result['unresolved_papers']==1
+    assert not result['all_public_data_acquired']
