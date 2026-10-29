@@ -126,7 +126,7 @@ class _JatsWriter:
                     self.supplements.append(href)
                 cap = text_of(c, skip=set(), sep=" ")
                 self.block(f"**Supplementary material.** {cap}" + (f" (file: {href})" if href else ""))
-            elif tag in ("p", "fig-group", "table-wrap-group", "list", "list-item", "boxed-text"):
+            elif tag in ("p", "sec", "fig-group", "table-wrap-group", "list", "list-item", "boxed-text"):
                 self.floats(c)
 
     def section(self, sec, level):
@@ -177,16 +177,17 @@ def jats_to_markdown(xml_bytes):
     w.block(f"# {title}")
 
     abstracts = [a for a in (meta.findall("abstract") if meta is not None else [])
-                 if a.get("abstract-type") in (None, "", "summary", "structured")]
+                 if a.get("abstract-type") in (None, "", "abstract", "summary", "structured")]
     if abstracts:
         w.block("## Abstract")
-        for a in abstracts[:1]:
+        for a in abstracts:
             for c in a:
                 if _local(c.tag) == "sec":
                     label = f"**{_title(c)}.** " if _title(c) else ""
                     w.block(label + " ".join(text_of(p) for p in c.findall("p")))
                 elif _local(c.tag) == "p":
                     w.block(text_of(c))
+            w.floats(a)
 
     body = root.find("body")
     if body is not None:
@@ -222,6 +223,16 @@ def jats_to_markdown(xml_bytes):
         for s in meta.iter():
             if _local(s.tag) == "supplementary-material":
                 w.floats(_wrap(s))
+
+    if meta is not None:
+        for custom in meta.findall(".//custom-meta"):
+            name = custom.find("meta-name")
+            value = custom.find("meta-value")
+            if name is not None and value is not None and "availab" in text_of(name).lower():
+                section = ET.Element("sec")
+                ET.SubElement(section, "title").text = text_of(name)
+                ET.SubElement(section, "p").text = text_of(value)
+                w.availability.append(section)
 
     seen = set()
     for sec in w.availability:

@@ -89,3 +89,37 @@ def test_pdf_tidy_applies_contract_rules():
     assert "the repo (https://github.com/a/b)" in md
     assert "**Figure 2.** Viral load over time." in md
     assert "medRxiv preprint doi" not in md        # running header removed
+
+
+def test_jats_availability_in_publisher_custom_metadata():
+    xml = (DATA / "mini_jats.xml").read_bytes().replace(b"</article-meta>",
+        b'<custom-meta-group><custom-meta><meta-name>Data Availability</meta-name>'
+        b'<meta-value><p>Original measurements are deposited at https://zenodo.org/records/42.</p>'
+        b'</meta-value></custom-meta></custom-meta-group></article-meta>')
+    md = jats_to_markdown(xml).markdown
+    assert "Original measurements are deposited at https://zenodo.org/records/42." in md
+    assert "## Data Availability" in md
+
+
+def test_all_scientific_abstracts_and_their_captions_are_preserved():
+    xml = b'''<article><front><article-meta><title-group><article-title>Study</article-title></title-group>
+      <abstract abstract-type="structured"><sec><title>Results</title><p>Detailed scientific summary.</p>
+        <fig><caption><p>Graphical summary caption.</p></caption></fig></sec></abstract>
+      <abstract><p>Independent bibliographic abstract is preserved verbatim.</p></abstract>
+      </article-meta></front><body><sec><title>Methods</title><p>Study methods.</p></sec></body></article>'''
+    c = jats_to_markdown(xml)
+    assert "Independent bibliographic abstract is preserved verbatim." in c.markdown
+    assert "Graphical summary caption." in c.markdown
+    from core.validate import check_markdown
+    issues, _ = check_markdown(c.markdown, n_figures=c.n_figures)
+    assert not any(i.code == "R3" for i in issues)
+
+
+def test_inline_link_in_custom_availability_keeps_surrounding_sentence():
+    xml = (DATA / "mini_jats.xml").read_bytes().replace(b"</article-meta>",
+        b'<custom-meta-group><custom-meta><meta-name>Data Availability</meta-name>'
+        b'<meta-value>Original individual-level data are deposited at '
+        b'<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://zenodo.org/records/42">our repository</ext-link>.'
+        b'</meta-value></custom-meta></custom-meta-group></article-meta>')
+    md = jats_to_markdown(xml).markdown
+    assert "Original individual-level data are deposited at our repository (https://zenodo.org/records/42)." in md

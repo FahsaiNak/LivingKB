@@ -123,7 +123,8 @@ def retrieve(deps, doi, route="auto", related_versions=None):
         source_url = sources.pmc_xml_urls(routes[r])[0] if r == "jats_pmc" else used
         supplement_base = (f"https://pmc.ncbi.nlm.nih.gov/articles/{rec['pmcid']}/"
                            if r == "jats_pmc" else source_url)
-        supplements = list(dict.fromkeys(urljoin(supplement_base, u) for u in conv.supplements
+        supplements = list(dict.fromkeys(urljoin(supplement_base,
+            "bin/" + u if r == "jats_pmc" and "/" not in u else u) for u in conv.supplements
                                          if not u.startswith(("javascript:", "data:"))))
         meta = {
             "paper_id": pid,

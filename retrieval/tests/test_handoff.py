@@ -65,3 +65,14 @@ def test_relative_supplement_link_kept(world, monkeypatch):
     assert rep["delivered"]
     meta = json.loads((world.inbox / rep["paper_id"] / f"{rep['paper_id']}.meta.json").read_text())
     assert "https://pmc.ncbi.nlm.nih.gov/articles/PMC0000001/bin/supplement.csv" in meta["supplement_urls"]
+
+
+def test_pmc_bare_attachment_name_resolves_under_bin(world, monkeypatch):
+    xml = (Path(__file__).parent / "data/mini_jats.xml").read_bytes().replace(
+        b"</body>", b'<supplementary-material xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="dataset.csv"/></body>')
+    xml = xml.replace(b"</body>", b"<sec><title>Discussion</title><p>" + b"Original text. " * 200 + b"</p></sec></body>")
+    monkeypatch.setattr(sources, "epmc_fulltext_xml", lambda h, p: xml)
+    rep = retrieve.retrieve(world, NEW_DOI)
+    assert rep["delivered"]
+    meta = json.loads((world.inbox / rep["paper_id"] / f"{rep['paper_id']}.meta.json").read_text())
+    assert "https://pmc.ncbi.nlm.nih.gov/articles/PMC0000001/bin/dataset.csv" in meta["supplement_urls"]

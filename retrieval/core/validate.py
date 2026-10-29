@@ -79,7 +79,7 @@ def check_markdown(md, n_figures=0, reference_text=None, min_fidelity=0.9):
     if not any("availab" in h.lower() for h in headings):
         issues.append(Issue("R2", "warning", "no '## ...availability...' section; the paper may "
                                              "not have one, or conversion missed it"))
-    n_caps = len(re.findall(r"^\*\*(?:Figure|Fig\.?|Table|Supplementary (?:Figure|Table))\s+[^*]*\*\*", md, flags=re.M))
+    n_caps = len(re.findall(r"^\*\*(?:Figure|Fig\.?|Table|Supplementary (?:Figure|Table))[^*]*\*\*", md, flags=re.M))
     if n_caps < n_figures:
         issues.append(Issue("R3", "error", f"source has {n_figures} figures/tables but only {n_caps} captions survived"))
     if re.search(r"\[[^\]]+\]\(https?://", md):
