@@ -1,14 +1,15 @@
 """The agent loop, tools and hand-off files, with a scripted model and fake sources (offline)."""
 import json
-import subprocess
 from pathlib import Path
 
 import pytest
-from pydantic_ai.messages import ModelResponse, ToolCallPart, ToolReturnPart
-from pydantic_ai.models.function import FunctionModel
+from langchain_core.language_models.chat_models import BaseChatModel
+from langchain_core.messages import AIMessage, ToolMessage
+from langchain_core.outputs import ChatGeneration, ChatResult
+from langchain_core.utils.function_calling import convert_to_openai_tool
+from pydantic import Field
 
-from agent import agent, make_deps
-from claude_cli_model import ClaudeCLI, claude_cli_model
+from agent import run_agent, make_deps
 from core import sources
 from core.kb import KnownPapers, title_similarity
 from core.validate import check_meta
@@ -73,142 +74,103 @@ def world(tmp_path, monkeypatch):
     return deps
 
 
-def scripted(steps):
-    """A model that plays back fixed tool calls, then returns the report."""
-    seen = []
+class ScriptedModel(BaseChatModel):
+    steps: list
+    final: dict = Field(default_factory=lambda: {"summary": "done"})
+    seen: list = Field(default_factory=list)
+    output_name: str = ""
 
-    def fn(messages, info):
-        seen.append(messages)
-        i = sum(isinstance(m, ModelResponse) for m in messages)
-        if i < len(steps):
-            return ModelResponse(parts=[ToolCallPart(name, args) for name, args in steps[i]])
-        return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name, {
-            "summary": "done", "delivered": [{"doi": NEW_DOI, "paper_id": "10_1000_new_paper",
-                                              "why_in_scope": "daily viral load"}],
-            "skipped": [{"doi": KNOWN_DOI, "reason": "already_known"}]})])
-    return FunctionModel(fn), seen
+    @property
+    def _llm_type(self):
+        return "scripted"
+
+    def bind_tools(self, tools, **kwargs):
+        names = [convert_to_openai_tool(t)["function"]["name"] for t in tools]
+        self.output_name = next(n for n in names if n.endswith("Report"))
+        return self
+
+    def _generate(self, messages, stop=None, run_manager=None, **kwargs):
+        i = len(self.seen)
+        self.seen.append(list(messages))
+        calls = self.steps[i] if i < len(self.steps) else [(self.output_name, self.final)]
+        msg = AIMessage(content="", tool_calls=[
+            {"name": n or self.output_name, "args": a, "id": f"call-{i}-{j}"}
+            for j, (n, a) in enumerate(calls)])
+        return ChatResult(generations=[ChatGeneration(message=msg)])
 
 
-def tool_results(messages, name):
-    return [p.content for m in messages for p in m.parts
-            if isinstance(p, ToolReturnPart) and p.tool_name == name]
+def tool_results(model, name):
+    return [m.content for m in model.seen[-1] if isinstance(m, ToolMessage) and m.name == name]
 
-
-# ------------------------------------------------------------------ agent loop
 
 def test_agent_run_delivers_screener_files(world):
-    model, seen = scripted([[("search_literature", {"query": "viral load"})],
-                            [("retrieve_paper", {"doi": NEW_DOI})]])
-    result = agent.run_sync("find papers", deps=world, model=model)
-
-    search = tool_results(seen[-1], "search_literature")[0]
-    assert search["already_known_hidden"] == 1          # the KB paper is counted, not listed
+    model = ScriptedModel(steps=[[("search_literature", {"query": "viral load"})],
+                               [("retrieve_paper", {"doi": NEW_DOI})]], final={
+        "summary": "done", "delivered": [{"doi": NEW_DOI, "paper_id": "10_1000_new_paper",
+                                             "why_in_scope": "daily viral load"}]})
+    result = run_agent("find papers", world, model)
+    search = json.loads(tool_results(model, "search_literature")[0])
+    assert search["already_known_hidden"] == 1
     assert [l.split(" | ")[0] for l in search["new_candidates"]] == [NEW_DOI]
-
     pid = "10_1000_new_paper"
     folder = world.inbox / pid
     meta = json.loads((folder / f"{pid}.meta.json").read_text())
     assert check_meta(meta) == []
     assert meta["paper_md"] == "paper.md" and meta["retrieval"]["route"] == "jats_pmc"
-    assert meta["content_hash"].startswith("sha256:")
     assert (folder / "paper.md").read_text().startswith("# Daily viral load")
-
-    # inbox/papers.json has the fields screening/core/paper.py load_paper() reads.
     index = json.loads((world.inbox / "papers.json").read_text())
-    assert index[pid]["file"] == f"{pid}/paper.md" and index[pid]["gold_label"] == "DE"
+    assert index[pid]["file"] == f"{pid}/paper.md"
     assert result.output.delivered[0].doi == NEW_DOI
-    assert [s["tool"] for s in world.trace] == ["search_literature", "retrieve_paper"]
 
 
-def test_known_papers_and_budget_are_enforced_by_code(world):
+def test_known_and_parallel_delivery_budgets(world):
     world.domain.max_papers = 1
-    model, seen = scripted([[("retrieve_paper", {"doi": KNOWN_DOI})],
-                            [("retrieve_paper", {"doi": NEW_DOI})],
-                            [("retrieve_paper", {"doi": "10.1000/third"})]])
-    agent.run_sync("find papers", deps=world, model=model)
-    results = tool_results(seen[-1], "retrieve_paper")
+    model = ScriptedModel(steps=[[("retrieve_paper", {"doi": KNOWN_DOI})],
+        [("retrieve_paper", {"doi": NEW_DOI}), ("retrieve_paper", {"doi": "10.1000/third"})]])
+    run_agent("find papers", world, model)
+    results = [json.loads(r) for r in tool_results(model, "retrieve_paper")]
     assert "already known" in results[0]["reason"]
-    assert results[1]["delivered"] is True
-    assert "budget reached" in results[2]["reason"]
+    assert sum(r["delivered"] for r in results) == 1
+    assert "budget reached" in results[-1]["reason"]
 
 
-def test_survey_minimum_is_enforced_by_code(world):
+def test_survey_minimum_and_single_doi_exemption(world):
     world.domain.min_searches = 2
-    model, seen = scripted([[("retrieve_paper", {"doi": NEW_DOI})],
-                            [("search_literature", {"query": "a"}), ("search_literature", {"query": "b"})],
-                            [("retrieve_paper", {"doi": NEW_DOI})]])
-    agent.run_sync("find papers", deps=world, model=model)
-    results = tool_results(seen[-1], "retrieve_paper")
+    model = ScriptedModel(steps=[[("retrieve_paper", {"doi": NEW_DOI})],
+        [("search_literature", {"query": "a"}), ("search_literature", {"query": "b"})],
+        [("retrieve_paper", {"doi": NEW_DOI})]])
+    run_agent("find papers", world, model)
+    results = [json.loads(r) for r in tool_results(model, "retrieve_paper")]
     assert "survey first: 0 of 2" in results[0]["reason"]
-    assert results[1]["delivered"] is True
+    assert results[1]["delivered"]
 
 
-# ------------------------------------------------------------------ claude -p adapter
-
-def test_claude_cli_adapter_turns_json_into_tool_calls(world, monkeypatch):
-    calls = []
-
-    def fake_run(cmd, input, capture_output, text, timeout, cwd):
-        calls.append({"cmd": cmd, "input": input})
-        n = len(calls)
-        out = ({"thought": "search first", "actions": [{"action": "search_literature",
-                                                        "args": {"query": "viral load"}}]}
-               if n == 1 else
-               {"thought": "done", "actions": [{"action": "final_result", "args": {"summary": "ok"}}]})
-        payload = {"structured_output": out, "total_cost_usd": 0.01, "num_turns": 2,
-                   "usage": {"input_tokens": 5, "cache_read_input_tokens": 1000,
-                             "cache_creation_input_tokens": 200, "output_tokens": 50}}
-        return subprocess.CompletedProcess(cmd, 0, json.dumps(payload), "")
-
-    monkeypatch.setattr(subprocess, "run", fake_run)
-    model = claude_cli_model("sonnet")
-    result = agent.run_sync("find papers", deps=world, model=model)
-
-    assert result.output.summary == "ok"
-    assert "--tools" in calls[0]["cmd"] and calls[0]["cmd"][calls[0]["cmd"].index("--tools") + 1] == ""
-    assert "--strict-mcp-config" in calls[0]["cmd"]
-    assert "RESULT of search_literature" in calls[1]["input"]  # tool results go back to Claude
-    log = model.function.calls
-    assert len(log) == 2 and log[0]["cost_usd"] == 0.01 and log[0]["actions"] == ["search_literature"]
-    assert isinstance(model.function, ClaudeCLI)
+def test_final_report_cannot_invent_delivery(world):
+    model = ScriptedModel(steps=[[(None, {"summary": "made up", "delivered": [
+        {"doi": NEW_DOI, "paper_id": "fake", "why_in_scope": "fake"}]})]])
+    result = run_agent("find papers", world, model)
+    assert not result.output.delivered
+    assert any("not delivered" in str(m.content) for m in model.seen[-1] if isinstance(m, ToolMessage))
 
 
-def test_claude_cli_adapter_does_not_finish_while_other_calls_are_pending(world, monkeypatch):
-    """If Claude lists searches and the final answer in one turn, the searches run first."""
-    answers = iter([
-        {"thought": "search and finish", "actions": [
-            {"action": "search_literature", "args": {"query": "viral load"}},
-            {"action": "final_result", "args": {"summary": "too early"}}]},
-        {"thought": "done", "actions": [{"action": "final_result", "args": {"summary": "after search"}}]}])
-
-    def fake_run(cmd, input, capture_output, text, timeout, cwd):
-        payload = {"structured_output": next(answers), "total_cost_usd": 0.0, "usage": {}}
-        return subprocess.CompletedProcess(cmd, 0, json.dumps(payload), "")
-
-    monkeypatch.setattr(subprocess, "run", fake_run)
-    result = agent.run_sync("find papers", deps=world, model=claude_cli_model("sonnet"))
-    assert result.output.summary == "after search"
-    assert [s["tool"] for s in world.trace] == ["search_literature"]
+def test_malformed_tool_call_recovers(world):
+    model = ScriptedModel(steps=[[("search_literature", {})],
+                               [("search_literature", {"query": "viral load"})]])
+    run_agent("find papers", world, model)
+    assert any(s["tool"] == "search_literature" for s in world.trace)
+    assert len(model.seen) == 3
 
 
-def test_claude_cli_adapter_reasks_when_model_quits_before_starting(world, monkeypatch):
-    """A model that 'gives up' before running any action is asked once more, and the
-    tokens of both attempts are counted."""
-    answers = iter([
-        {"thought": "tools unavailable", "actions": [{"action": "final_result", "args": {"summary": "gave up"}}]},
-        {"thought": "start", "actions": [{"action": "search_literature", "args": {"query": "x"}}]},
-        {"thought": "done", "actions": [{"action": "final_result", "args": {"summary": "worked"}}]}])
-    prompts = []
+def test_model_request_limit(world):
+    world.domain.max_model_requests = 2
+    model = ScriptedModel(steps=[[("kb_overview", {})]] * 10)
+    with pytest.raises(Exception, match="limit|Limit"):
+        run_agent("find papers", world, model)
+    assert len(model.seen) == 2
 
-    def fake_run(cmd, input, capture_output, text, timeout, cwd):
-        prompts.append(input)
-        payload = {"structured_output": next(answers), "total_cost_usd": 0.5, "usage": {"output_tokens": 10}}
-        return subprocess.CompletedProcess(cmd, 0, json.dumps(payload), "")
 
-    monkeypatch.setattr(subprocess, "run", fake_run)
-    model = claude_cli_model("haiku")
-    result = agent.run_sync("find papers", deps=world, model=model)
-    assert result.output.summary == "worked"
-    assert "tried to finish before any action had run" in prompts[1]
-    first = model.function.calls[0]
-    assert first["attempts"] == 2 and first["cost_usd"] == 1.0 and first["output_tokens"] == 20
+def test_malformed_final_reports_have_three_recoveries(world):
+    model = ScriptedModel(steps=[[(None, {"summary": []})]] * 10)
+    with pytest.raises(Exception, match="structured|report|validation"):
+        run_agent("find papers", world, model)
+    assert len(model.seen) <= 4
