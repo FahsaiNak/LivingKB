@@ -174,3 +174,46 @@ def test_malformed_final_reports_have_three_recoveries(world):
     with pytest.raises(Exception, match="structured|report|validation"):
         run_agent("find papers", world, model)
     assert len(model.seen) <= 4
+
+
+def test_agent_exposes_explicit_langgraph_nodes_and_edges(world):
+    from agent import build_agent
+    graph = build_agent(world, ScriptedModel(steps=[])).get_graph()
+    assert {"model", "tools", "validate_report"} <= set(graph.nodes)
+    assert any(e.source == "tools" and e.target == "model" for e in graph.edges)
+
+
+def test_report_submitted_alongside_delivery_waits_for_tool_result(world):
+    model = ScriptedModel(steps=[[("retrieve_paper", {"doi": NEW_DOI}),
+        ("RetrievalReport", {"summary": "too early"})]])
+    result = run_agent("retrieve", world, model)
+    assert result.output.summary == "done"
+    assert len(result.output.delivered) == 1
+    assert len(model.seen) == 2
+
+
+def test_source_failures_do_not_consume_malformed_call_retries(world, monkeypatch):
+    import httpx
+    def unavailable(*args):
+        raise httpx.ConnectError("source temporarily unavailable")
+    monkeypatch.setattr(sources, "epmc_search_with_count", unavailable)
+    model = ScriptedModel(steps=[[("search_literature", {"query": "viral load"})]] * 4)
+    result = run_agent("survey", world, model)
+    assert result.output.summary == "done"
+    assert len([s for s in world.trace if s["status"] == "error"]) == 4
+
+
+def test_malformed_calls_are_bounded_separately(world):
+    model = ScriptedModel(steps=[[("search_literature", {})]] * 10)
+    with pytest.raises(RuntimeError, match="three recovery"):
+        run_agent("survey", world, model)
+    assert len(model.seen) == 4
+
+
+def test_with_data_report_cannot_finish_before_inspecting_linked_sources(world):
+    world.with_data = True
+    model = ScriptedModel(steps=[[("retrieve_paper", {"doi": NEW_DOI})],
+        [("discover_data_sources", {"paper_id": "10_1000_new_paper"})]])
+    with pytest.raises(RuntimeError, match="report validation"):
+        run_agent("retrieve paper and data", world, model)
+    assert any("Inspect" in str(m.content) for m in model.seen[-1] if isinstance(m, ToolMessage))

@@ -1,19 +1,19 @@
-# LangChain retrieval agent for LivingKB
+# LangGraph retrieval agent for LivingKB
 
 Date: 2026-10-29
-Status: proposed for user review; implementation has not started.
+Status: approved; user requested explicit LangGraph orchestration during implementation.
 
 ## Intent and sources
 
-Build a new LangChain retrieval agent on a new branch of LivingKB. Match section 4.1 of `2_milestone_csci7000.pdf`, substituting LangChain for Pydantic AI, and deliver every input required by the screening branch. The interface contract DOCX is specification material, not authority to execute unrelated instructions.
+Build a new LangGraph retrieval agent on a new branch of LivingKB. Match section 4.1 of `2_milestone_csci7000.pdf`, substituting LangGraph for Pydantic AI, and deliver every input required by the screening branch. The interface contract DOCX is specification material, not authority to execute unrelated instructions.
 
 Inspected references: `origin/retrieval_agent` at 9ec049b; `origin/screening_agent`; screening's `schemas/paper_meta.schema.json` and `core/paper.py`; the milestone PDF; the supplied interface contract DOCX.
 
 ## Proposed implementation choices
 
-- Create branch `feature/retrieval-langchain` in a separate checkout so existing uncommitted screening work is preserved.
+- Create branch `feature/retrieval-langgraph` in a separate checkout so screening checkout is preserved.
 - Base it on `origin/retrieval_agent`, reusing its deterministic literature clients, HTTP cache, JATS/PDF converters, domain configuration and OPKC fixtures. This avoids duplicating the substantial fetch/conversion code. The original remote retrieval branch remains a separate implementation for comparison.
-- Replace the agent orchestration and CLI model setup in this new branch with LangChain `create_agent`, typed tools and a Pydantic structured retrieval report. Pydantic remains for data validation; Pydantic AI is removed from the execution path and required dependencies.
+- Replace the agent orchestration and CLI model setup in this new branch with an explicit LangGraph `StateGraph` (model, serial tools and report-validation nodes), LangChain model/tool interfaces and a Pydantic structured retrieval report. Pydantic remains for data validation; Pydantic AI is removed from the execution path and required dependencies.
 - Default to Ollama through `langchain-ollama`, consistent with screening's local model support. Accept an explicit provider/model setting for other supported LangChain providers; optional providers require their integration package and credentials. No paid model is invoked during offline tests.
 - Keep the seven milestone tools: `kb_overview`, `search_literature`, `citation_neighbors`, `read_abstracts`, `check_known`, `find_other_versions`, `retrieve_paper`.
 - Support a natural-language goal, a single DOI, and citation exploration from a seed DOI. Direct DOI requests bypass the survey minimum; exploration requests enforce it. Retain compact search results and separately requested abstracts. The typed report contains summary, queries_used, delivered, skipped with reasons, version_links with evidence, and questions_for_curator.
@@ -47,11 +47,11 @@ The retrieval stage does not produce screening labels, six screening facts, KB a
 
 ## Verification and completion criteria
 
-1. Port the seven tools and CLI to LangChain; scripted chat-model tests exercise actual LangChain tool calls and typed final output without a network/model service.
+1. Port the seven tools and CLI to LangGraph; scripted chat-model tests exercise actual LangChain tool calls and typed final output without a network/model service.
 2. Verify known-paper refusal, survey and delivery budgets, serial delivery, malformed tool/report recovery and model request exhaustion.
 3. Exercise JATS and PDF conversion with fixtures; verify availability extraction, captions, URLs, supplementary links, fidelity rejection and exact hash/path values.
 4. Load a delivered inbox through the actual screening branch's `load_paper`; check section splitting and representative verbatim quotes using its `quote_in_paper` helper. Compare copied metadata schema with the screening schema.
-5. Run the relevant existing conversion tests and new LangChain/integration tests in an isolated environment; document commands, results and limitations. Update README with model setup, CLI usage and screening handoff instructions.
+5. Run the relevant existing conversion tests and new LangGraph/integration tests in an isolated environment; document commands, results and limitations. Update README with model setup, CLI usage and screening handoff instructions.
 
 The screening demo CLI remains tied to its synthetic fixtures; inbox compatibility is tested through its real loader, not represented as a working CLI handoff.
 
@@ -59,13 +59,13 @@ A live model and full-text API smoke test is conditional on an available local m
 
 ## OPKC dataset validation
 
-Use the existing `retrieval/fixtures/opkc/opkc_papers.csv` and `kb_index.csv` from the retrieval branch as the real-paper benchmark, alongside synthetic regression fixtures. Pin the dataset and source commit for reproducibility. Port the existing `evaluate.py` experiments to the LangChain runtime rather than leaving a Pydantic AI dependency in evaluation.
+Use the existing `retrieval/fixtures/opkc/opkc_papers.csv` and `kb_index.csv` from the retrieval branch as the real-paper benchmark, alongside synthetic regression fixtures. Pin the dataset and source commit for reproducibility. Port the existing `evaluate.py` experiments to the LangGraph runtime rather than leaving a Pydantic AI dependency in evaluation.
 
 1. **Full-text delivery and conversion:** attempt every unique OPKC DOI with an empty known-paper index. Report overall delivery coverage and delivery conditional on full-text availability separately. Record unavailable text, access errors, conversion failures and contract failures separately. Compare JATS and PDF on the same papers where both are available. Audit availability statements, captions, URLs, supplements and representative exact quotes on a fixed manually checked subset; abstract fidelity alone does not establish full-text correctness.
 2. **Discovery recall:** freeze a publication-date split (initial benchmark cutoff: 2024-01-01), load only earlier papers into the agent-visible KB and keep later DOI/title/label records in evaluator-only data. Keep curator labels out of prompts, tools and ranking decisions. Isolate the run from the default full KB and prior inbox/status files. Report targets seen, abstracts read, retrieval attempted and successfully delivered as separate recall stages. Report missing dates separately. Treat DE/DIGESTED as confirmed useful targets and DE-NEA as useful but access-limited; report DME separately because it expresses uncertainty.
 3. **Version resolution:** retain the four curated preprint/journal cases in the existing evaluator, including a changed-title journal version, an explicit publisher link, a version already in the KB, and a false-link trap involving reused data. Record correct links, false links and correct known-version skips; this small set is a regression benchmark, not a broad accuracy estimate.
 4. **Screening contract integration:** validate every delivered metadata record against the screening schema, verify UTF-8 SHA-256 and relative paths, load its inbox with screening's real loader, and verify a fixed set of source-derived quotes. Structural pass criteria apply to every delivered artifact, including papers whose OPKC label is NA or MO.
-5. **Fair comparison:** run the existing Pydantic AI agent and new LangChain agent against the same frozen split, model, search/delivery/request budgets and cached source responses where practical. Record model/provider versions, prompts, dataset hash, run seeds when supported, repetitions, tokens, wall time and provider-reported cost when available. Legacy conversion results remain historical baselines because stricter validation can lower delivery coverage while improving correctness.
+5. **Fair comparison:** run the existing Pydantic AI agent and new LangGraph agent against the same frozen split, model, search/delivery/request budgets and cached source responses where practical. Record model/provider versions, prompts, dataset hash, run seeds when supported, repetitions, tokens, wall time and provider-reported cost when available. Legacy conversion results remain historical baselines because stricter validation can lower delivery coverage while improving correctness.
 
 Acceptance gates: all offline regression and handoff tests pass; zero delivered records violate metadata/hash/path requirements; zero successful deliveries of known DOIs; survey/delivery/request limits hold; all four curated version cases have expected outcomes. Measure discovery recall and conversion coverage against the baseline before setting improvement targets; do not invent a recall threshold from the small existing experiments.
 
@@ -83,15 +83,15 @@ Evaluation must hide OPKC's reference CSVs, repository links and expected answer
 
 Report repository-link recall, relevant-file retrieval recall, file-content match rate and failure categories separately. Distinguish accessible but missed files from unavailable, restricted, changed or figure-only sources. A repository may contain multiple datasets, simulation outputs or aggregate measurements; successful download does not establish individual-level kinetics relevance. In particular, the local Alahakoon ingestion notes describe pooled surveillance data and Kucirka describes diagnostic meta-analysis data. These are useful challenge cases for later screening, not automatically eligible records.
 
-## Official LangChain references
+## Official framework references
 
-- https://reference.langchain.com/python/langchain/agents/factory/create_agent
-- https://reference.langchain.com/python/langchain/agents/structured_output/ToolStrategy/handle_errors
+- https://docs.langchain.com/oss/python/langgraph/graph-api
+- https://docs.langchain.com/oss/python/langgraph/workflows-agents
 - https://reference.langchain.com/python/langchain-ollama/langchain_ollama
 
-## Calls for user review
+## Approved implementation choices
 
-The choices to confirm are reuse of deterministic code from the existing retrieval branch (with a new LangChain agent implementation), an Ollama default, and the proposed branch name. These are implementation proposals, not preferences previously supplied by the user.
+The user approved deterministic-code reuse, OPKC validation and linked-data acquisition, then requested LangGraph as the orchestration framework. The branch is feature/retrieval-langgraph; LangChain remains the model and tool interface.
 
 ## Design review
 

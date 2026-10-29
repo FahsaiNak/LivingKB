@@ -1,4 +1,4 @@
-"""Run LangChain retrieval: --goal TEXT, --doi DOI, or --seed-doi DOI."""
+"""Run LangGraph retrieval: --goal TEXT, --doi DOI, or --seed-doi DOI."""
 import argparse
 import json
 import os
@@ -16,7 +16,8 @@ def make_model(spec):
         from langchain_ollama import ChatOllama
         base = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434").removesuffix("/v1")
         return ChatOllama(model=spec.partition(":")[2], base_url=base, temperature=0,
-                          num_ctx=32768, num_predict=4096, client_kwargs={"timeout": 120})
+                          num_ctx=32768, num_predict=4096, reasoning=False if "gpt-oss" not in spec else "low",
+                          client_kwargs={"timeout": 120})
     return init_chat_model(spec, temperature=0)
 
 
@@ -35,8 +36,8 @@ def build_prompt(args):
 def usage_summary(result, model, deps, seconds):
     messages = deps.model_messages
     usage = [getattr(m, "usage_metadata", None) or {} for m in messages]
-    return {"framework": "langchain", "model": getattr(model, "model", None) or getattr(model, "model_name", str(model)),
-            "model_requests": len(messages), "tool_calls": len(deps.trace),
+    return {"framework": "langgraph", "model": getattr(model, "model", None) or getattr(model, "model_name", str(model)),
+            "model_requests": deps.model_attempts, "tool_calls": len(deps.trace),
             "input_tokens": sum(u.get("input_tokens", 0) for u in usage),
             "output_tokens": sum(u.get("output_tokens", 0) for u in usage),
             "wall_seconds": round(seconds, 2), "cost_usd": None,

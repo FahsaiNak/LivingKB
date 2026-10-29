@@ -1,6 +1,6 @@
 """The Retrieval agent: find papers worth screening and deliver screener-ready markdown.
 
-The agent is a LangChain agent with a goal and seven tools. The model decides
+The agent is a LangGraph agent with a goal and seven tools. The model decides
 what to search, which candidates are in scope, whether a preprint and a journal
 paper are the same study, and when to retry or stop. The tools are plain,
 deterministic Python (core/): they call public literature APIs, convert and
@@ -26,11 +26,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, Field, model_validator, ValidationError
-from langchain.agents import create_agent
-from langchain.agents.structured_output import ToolStrategy
-from langchain.agents.middleware import ModelCallLimitMiddleware, wrap_tool_call, wrap_model_call
-from langchain_core.messages import ToolMessage
+from pydantic import BaseModel, Field
 from langchain_core.tools import StructuredTool
 
 from core import retrieve as retrieval
@@ -80,6 +76,7 @@ class Deps:
     with_data: bool = False
     data_sources: dict = field(default_factory=dict)
     data_candidates: dict = field(default_factory=dict)
+    model_attempts: int = 0
     model_messages: list = field(default_factory=list)
     delivery_lock: object = field(default_factory=RLock)
     delivered_records: list = field(default_factory=list)
@@ -158,10 +155,10 @@ def _traced(ctx, name, args, fn):
     t0 = time.time()
     result = fn()
     step = {"tool": name, "args": args, "seconds": round(time.time() - t0, 2),
-            "result": _summary(result)}
+            "result": result}
     ctx.deps.trace.append(step)
     if ctx.deps.verbose:
-        print(f"  [{len(ctx.deps.trace):>2}] {name}({args}) -> {step['result']}", flush=True)
+        print(f"  [{len(ctx.deps.trace):>2}] {name}({args}) -> {_summary(result)}", flush=True)
     return result
 
 
@@ -316,7 +313,8 @@ def _retrieve_paper(ctx: object, doi: str,
     known = ctx.deps.known.lookup(doi)
     if known:
         return {"doi": doi, "delivered": False, "reason": f"already known ({known['where']})"}
-    searches = sum(s["tool"] in ("search_literature", "citation_neighbors") for s in ctx.deps.trace)
+    searches = sum(s["tool"] in ("search_literature", "citation_neighbors")
+                   and s.get("status") != "error" for s in ctx.deps.trace)
     if searches < ctx.deps.domain.min_searches and not ctx.deps.single_paper:
         return {"doi": doi, "delivered": False,
                 "reason": f"survey first: {searches} of {ctx.deps.domain.min_searches} searches or "
@@ -360,7 +358,7 @@ class RunResult:
 
 
 def build_agent(deps, model):
-    """Build a per-run LangChain agent. Tool closures keep mutable state out of prompts."""
+    """Build a per-run LangGraph agent. Tool closures keep mutable state out of prompts."""
     ctx = SimpleNamespace(deps=deps)
     def bind(fn):
         # LangChain infers the schema from the signature excluding the internal context.
@@ -387,46 +385,12 @@ def build_agent(deps, model):
         instructions += ("\nAfter delivering papers, call discover_data_sources(paper_id) to see links. "
             "Inspect linked repositories with discover_data_sources(paper_id, url), then use "
             "retrieve_dataset on relevant original data candidates. Save data, not code or README files. "
+            "Follow related_sources and latest-version links if an old deposit has no raw data. "
             "Only a successful retrieve_dataset counts as acquisition. Describe missing/restricted data "
             "in questions_for_curator. Do not infer screening eligibility from download success.")
 
-    class VerifiedReport(RetrievalReport):
-        @model_validator(mode="after")
-        def verify_deliveries(self):
-            actual = {(r["doi"], r["paper_id"]) for r in deps.delivered_records}
-            for item in self.delivered:
-                if (sources.normalize_doi(item.doi), item.paper_id) not in actual:
-                    raise ValueError(f"not delivered by retrieve_paper: {item.doi}")
-            return self
-
-    recovery = {"report": 0, "tool": 0}
-    def report_error(exc):
-        recovery["report"] += 1
-        if recovery["report"] > 3:
-            raise RuntimeError("structured report validation failed after three recovery attempts") from exc
-        return f"Invalid report: {exc}. Correct it using actual tool results."
-
-    @wrap_tool_call
-    def tool_errors(request, handler):
-        try:
-            return handler(request)
-        except (ValidationError, ValueError, OSError) as exc:
-            recovery["tool"] += 1
-            if recovery["tool"] > 3:
-                raise RuntimeError("tool validation failed after three recovery attempts") from exc
-            return ToolMessage(content=f"Tool failed: {exc}",
-                               tool_call_id=request.tool_call["id"], status="error")
-
-    @wrap_model_call
-    def record_usage(request, handler):
-        response = handler(request)
-        deps.model_messages.extend(response.result)
-        return response
-
-    return create_agent(model=model, tools=tools, system_prompt=instructions,
-        response_format=ToolStrategy(VerifiedReport, handle_errors=report_error),
-        middleware=[ModelCallLimitMiddleware(run_limit=d.max_model_requests, exit_behavior="error"),
-                    tool_errors, record_usage])
+    from retrieval_graph import build_graph
+    return build_graph(deps, model, tools, instructions)
 
 
 def run_agent(prompt, deps, model):

@@ -1,15 +1,15 @@
-# LangChain Retrieval Implementation Plan
+# LangGraph Retrieval Implementation Plan
 
 > **For agentic workers:** Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox syntax for tracking.
 
-**Goal:** Deliver a LangChain paper and linked-dataset retrieval agent compatible with screening, evaluated on OPKC.
-**Architecture:** Retain deterministic sources, conversion and cache code. Use LangChain's agent factory for decisions; enforce budgets, handoff validation and dataset acquisition in Python. OPKC answers remain evaluator-only.
-**Tech Stack:** Python 3.11+, LangChain 1.x, langchain-ollama, Pydantic, httpx, jsonschema, pymupdf4llm, pytest.
-**Spec:** ../specs/2026-10-29-retrieval-langchain-design.md
+**Goal:** Deliver a LangGraph paper and linked-dataset retrieval agent compatible with screening, evaluated on OPKC.
+**Architecture:** Retain deterministic sources, conversion and cache code. Use an explicit LangGraph StateGraph for model, serial tools and report-validation nodes; enforce budgets, handoff validation and dataset acquisition in Python. OPKC answers remain evaluator-only.
+**Tech Stack:** Python 3.11+, LangGraph 1.x, LangChain model/tool interfaces, langchain-ollama, Pydantic, httpx, jsonschema, pymupdf4llm, pytest.
+**Spec:** ../specs/2026-10-29-retrieval-langgraph-design.md
 
 ## Global Constraints
 
-- Work on feature/retrieval-langchain; preserve original retrieval and screening branches.
+- Work on feature/retrieval-langgraph; preserve original retrieval and screening branches.
 - Use seven paper tools plus bounded linked-dataset discovery/download tools.
 - All delivered papers must match screening's metadata and papers.json loader contract.
 - Never run downloaded repository code or write the KB.
@@ -24,11 +24,11 @@
 - A landing page or unsafe URL cannot become a successful data download (Task 3).
 - Reformatted reference CSVs and unjudged new papers must not become false failures (Task 4).
 
-### Task 1: LangChain orchestration and CLI
+### Task 1: LangGraph orchestration and CLI
 **Files:** retrieval/agent.py, retrieval/run.py, retrieval/requirements.txt, retrieval/tests/test_agent.py.
-**Interfaces:** make_deps retains existing deterministic dependency shape; build_agent(deps, model) returns a LangChain graph; run_agent(prompt, deps, model) returns a validated report and messages.
+**Interfaces:** make_deps retains existing deterministic dependency shape; build_agent(deps, model) returns a compiled LangGraph StateGraph; run_agent(prompt, deps, model) returns a validated report and messages.
 - [x] Replace Pydantic AI scripted tests with LangChain BaseChatModel scripts that exercise search, delivery, malformed calls/reports, serial budgets and phantom deliveries; observe failure.
-- [x] Port tools to LangChain, add bounded middleware and verified structured report; port CLI and usage collection.
+- [x] Port tools to LangChain, add bounded graph transitions and verified structured report; port CLI and usage collection.
 - [x] Run complete retrieval suite; commit orchestration and tests.
 
 ### Task 2: Strict paper handoff
@@ -49,7 +49,7 @@
 **Files:** retrieval/evaluate.py, retrieval/core/benchmark.py, retrieval/tests/test_benchmark.py, retrieval/fixtures/opkc/data_manifest.json, retrieval/README.md, README.md.
 **Interfaces:** evaluator creates isolated time-split KB/inbox and frozen acquisition cases; hashes or semantic table matching use only evaluator-visible references.
 - [ ] Add failing tests for time split/label isolation, seen-vs-delivered metrics, changed CSV serialization, wrong raw files and unjudged candidates.
-- [ ] Port conversion/rediscovery/version experiments to LangChain; add dataset experiment using curator-verified manifests, provenance and explicit unverified-case reporting.
+- [ ] Port conversion/rediscovery/version experiments to LangGraph; add dataset experiment using curator-verified manifests, provenance and explicit unverified-case reporting.
 - [ ] Document exact setup, CLI/handoff/evaluation commands and limits; run offline suite, CLI smoke checks and available live network/model checks; commit.
 
 ### Final review
