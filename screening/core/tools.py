@@ -1,0 +1,110 @@
+"""Read-only tools for the evidence agents (spec: "Tools").
+
+Every call is logged with an id like "locator-0-2" (agent, attempt, n) so a
+fact can cite a tool result as evidence and the Verifier can check that the
+call really happened. Ids are per agent, so parallel runs stay deterministic.
+
+The Data Locator reads fixtures/repos.json instead of GitHub/Zenodo so the demo
+is reproducible offline. Swap `list_repo_files`/`peek_table` for real HTTP
+calls when you move past the demo.
+"""
+import csv
+import json
+import re
+
+from .paper import FIXTURES, normalize
+
+URL_RE = re.compile(r"https?://[^\s)>\]]+")
+
+# Which tools each role may call (AutoCodeRover-style section-aware search for the Reader).
+ROLE_TOOLS = {
+    "reader": ["list_sections", "read_section", "search_paper"],
+    "locator": ["read_section", "find_data_links", "list_repo_files", "peek_table"],
+    "librarian": ["kb_lookup"],
+}
+
+
+class ToolBox:
+    def __init__(self, paper, agent, attempt, fixtures=FIXTURES):
+        self.paper, self.agent, self.attempt = paper, agent, attempt
+        self.fixtures = fixtures
+        self.calls = []  # new tool_log entries made through this box
+
+    # ------------------------------------------------------------ dispatch
+    def call(self, name, args):
+        args = args or {}
+        fn = getattr(self, f"_t_{name}", None)
+        if fn is None or name not in ROLE_TOOLS.get(self.agent, []):
+            result = {"error": f"tool '{name}' not available to {self.agent}"}
+        else:
+            try:
+                result = fn(**args)
+            except TypeError as e:
+                result = {"error": f"bad arguments: {e}"}
+        entry = {
+            "id": f"{self.agent}-{self.attempt}-{len(self.calls) + 1}",
+            "agent": self.agent, "tool": name, "args": args, "result": result,
+        }
+        self.calls.append(entry)
+        return entry
+
+    # ------------------------------------------------------------ paper tools
+    def _t_list_sections(self):
+        return list(self.paper["sections"].keys())
+
+    def _t_read_section(self, name):
+        for k, v in self.paper["sections"].items():
+            if normalize(k) == normalize(name):
+                return v[:3000]
+        return {"error": f"no section '{name}'", "sections": list(self.paper["sections"])}
+
+    def _t_search_paper(self, query):
+        words = [w for w in normalize(query).split() if len(w) > 2]
+        hits = []
+        for sec, body in self.paper["sections"].items():
+            for sent in re.split(r"(?<=[.!?])\s+", body):
+                if words and all(w in normalize(sent) for w in words):
+                    hits.append({"section": sec, "sentence": sent.strip()})
+        return hits[:8] or {"error": "no match; try fewer or different words"}
+
+    def _t_find_data_links(self):
+        out = []
+        for sec, body in self.paper["sections"].items():
+            for url in URL_RE.findall(body):
+                out.append({"section": sec, "url": url.rstrip(".,")})
+        da = next((v for k, v in self.paper["sections"].items() if "availability" in k.lower()), None)
+        return {"links": out, "data_availability_statement": da}
+
+    # ------------------------------------------------------------ repo tools (offline fixture)
+    def _repos(self):
+        return json.loads((self.fixtures / "repos.json").read_text())
+
+    def _t_list_repo_files(self, url):
+        repo = self._repos().get(url.rstrip("/"))
+        return {"files": repo["files"]} if repo else {"error": "repository not found or not reachable"}
+
+    def _t_peek_table(self, url, file):
+        repo = self._repos().get(url.rstrip("/"))
+        if not repo or file not in repo.get("tables", {}):
+            return {"error": "file not found or not a table"}
+        return {"head": repo["tables"][file]}
+
+    # ------------------------------------------------------------ KB tools
+    def _t_kb_lookup(self, query):
+        q = normalize(query)
+        rows = list(csv.DictReader((self.fixtures / "kb_index.csv").open()))
+        hits = []
+        for r in rows:
+            fields = [r["doi"], r["title"], r["cohort"]]
+            if any(f and (normalize(f) in q or q in normalize(f)) for f in fields):
+                hits.append(r)
+        return {"matches": hits}
+
+
+def valid_tool_ref(ref_id, tool_log):
+    """A tool citation is valid if the call exists and did not error."""
+    for e in tool_log:
+        if e["id"] == ref_id:
+            res = e["result"]
+            return not (isinstance(res, dict) and "error" in res)
+    return False

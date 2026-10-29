@@ -1,0 +1,1872 @@
+{
+ "_comment": "Scripted LLM answers for --mode mock. Each list is consumed in order per (paper, role).",
+ "p1": {
+  "router": [
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Twelve adult ferrets were inoculated intranasally with influenza A(H3N2) on day 0.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Nasal washes were collected daily from day 1 to day 14 after inoculation.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Each animal was identified by a unique ear tag (F01 to F12).",
+        "section": "Methods"
+       }
+      ]
+     },
+     "data_exists": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Figure 2 shows the viral load trajectory of each ferret over time.",
+        "section": "Results"
+       }
+      ]
+     },
+     "access": {
+      "value": "open_machine_readable",
+      "evidence": [
+       {
+        "quote": "Per-animal viral load data are available at https://github.com/example-lab/ferret-shedding.",
+        "section": "Data availability"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "tags": [
+     "LAB"
+    ],
+    "tier": "small",
+    "tier_reason": "single ferret experiment with an open repository",
+    "_value_probs": {
+     "in_domain": 0.99,
+     "empirical": 0.97,
+     "granularity": 0.93,
+     "data_exists": 0.94,
+     "access": 0.55
+    }
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Twelve adult ferrets were inoculated intranasally with influenza A(H3N2) on day 0.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Nasal washes were collected daily from day 1 to day 14 after inoculation.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Each animal was identified by a unique ear tag (F01 to F12).",
+        "section": "Methods"
+       }
+      ]
+     },
+     "data_exists": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Figure 2 shows the viral load trajectory of each ferret over time.",
+        "section": "Results"
+       }
+      ]
+     },
+     "access": {
+      "value": "extract_from_figure",
+      "evidence": [
+       {
+        "quote": "Figure 2 shows the viral load trajectory of each ferret over time.",
+        "section": "Results"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "tags": [
+     "LAB"
+    ],
+    "tier": "small",
+    "tier_reason": "single ferret experiment with an open repository"
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Twelve adult ferrets were inoculated intranasally with influenza A(H3N2) on day 0.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Nasal washes were collected daily from day 1 to day 14 after inoculation.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Each animal was identified by a unique ear tag (F01 to F12).",
+        "section": "Methods"
+       }
+      ]
+     },
+     "data_exists": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Figure 2 shows the viral load trajectory of each ferret over time.",
+        "section": "Results"
+       }
+      ]
+     },
+     "access": {
+      "value": "open_machine_readable",
+      "evidence": [
+       {
+        "quote": "Per-animal viral load data are available at https://github.com/example-lab/ferret-shedding.",
+        "section": "Data availability"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "tags": [
+     "LAB"
+    ],
+    "tier": "small",
+    "tier_reason": "single ferret experiment with an open repository"
+   }
+  ],
+  "planner": [
+   {
+    "study_type": "challenge",
+    "focus": "Sampling schedule in Methods; the Data availability statement.",
+    "reflection": "first attempt"
+   }
+  ],
+  "reader.step": [
+   {
+    "thought": "call read_section",
+    "action": "read_section",
+    "args": {
+     "name": "Methods"
+    }
+   },
+   {
+    "thought": "I have what I need",
+    "action": "finish",
+    "args": {}
+   }
+  ],
+  "reader.final": [
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Twelve adult ferrets were inoculated intranasally with influenza A(H3N2) on day 0.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Nasal washes were collected daily from day 1 to day 14 after inoculation.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Nasal washes were collected daily from day 1 to day 14 after inoculation.",
+        "section": "Methods"
+       },
+       {
+        "quote": "Each animal was identified by a unique ear tag (F01 to F12).",
+        "section": "Methods"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "tags": [
+     "LAB"
+    ]
+   }
+  ],
+  "locator.step": [
+   {
+    "thought": "call find_data_links",
+    "action": "find_data_links",
+    "args": {}
+   },
+   {
+    "thought": "I have what I need",
+    "action": "finish",
+    "args": {}
+   }
+  ],
+  "locator.final": [
+   {
+    "facts": {
+     "data_exists": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Figure 2 shows the viral load trajectory of each ferret over time.",
+        "section": "Results"
+       }
+      ]
+     },
+     "access": {
+      "value": "extract_from_figure",
+      "evidence": [
+       {
+        "quote": "Figure 2 shows the viral load trajectory of each ferret over time.",
+        "section": "Results"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "librarian.step": [
+   {
+    "thought": "call kb_lookup",
+    "action": "kb_lookup",
+    "args": {
+     "query": "ferret influenza H3N2 nasal shedding"
+    }
+   },
+   {
+    "thought": "I have what I need",
+    "action": "finish",
+    "args": {}
+   }
+  ],
+  "librarian.final": [
+   {
+    "facts": {
+     "kb_relation": {
+      "value": "new",
+      "evidence": [
+       {
+        "tool_call_id": "librarian-0-1"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "critic": [
+   {
+    "verdicts": [
+     {
+      "fact": "data_exists",
+      "position": "agree",
+      "proposed_value": "yes",
+      "evidence": [],
+      "argument": "Figure 2 shows per-animal trajectories."
+     },
+     {
+      "fact": "access",
+      "position": "challenge",
+      "proposed_value": "open_machine_readable",
+      "evidence": [
+       {
+        "quote": "Per-animal viral load data are available at https://github.com/example-lab/ferret-shedding.",
+        "section": "Data availability"
+       },
+       {
+        "tool_call_id": "locator-0-1"
+       }
+      ],
+      "argument": "The paper links a repository with per-animal data; the figure is not the only route."
+     }
+    ]
+   }
+  ],
+  "locator.defend.step": [
+   {
+    "thought": "call list_repo_files",
+    "action": "list_repo_files",
+    "args": {
+     "url": "https://github.com/example-lab/ferret-shedding"
+    }
+   },
+   {
+    "thought": "call peek_table",
+    "action": "peek_table",
+    "args": {
+     "url": "https://github.com/example-lab/ferret-shedding",
+     "file": "shedding_per_animal.csv"
+    }
+   },
+   {
+    "thought": "I have what I need",
+    "action": "finish",
+    "args": {}
+   }
+  ],
+  "locator.defend": [
+   {
+    "responses": [
+     {
+      "fact": "access",
+      "value": "open_machine_readable",
+      "changed": true,
+      "evidence": [
+       {
+        "tool_call_id": "locator-d-1"
+       },
+       {
+        "tool_call_id": "locator-d-2"
+       }
+      ],
+      "argument": "The repository holds shedding_per_animal.csv with animal_id, day and load columns."
+     }
+    ]
+   }
+  ],
+  "critic.final": [
+   {
+    "verdicts": [
+     {
+      "fact": "access",
+      "position": "agree",
+      "proposed_value": "open_machine_readable",
+      "evidence": [],
+      "argument": "File listing and table head confirm it."
+     }
+    ]
+   }
+  ]
+ },
+ "p2": {
+  "router": [
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Household contacts self-collected anterior nasal swabs every day for 21 days.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Household contacts self-collected anterior nasal swabs every day for 21 days.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Figure 3 shows the Ct value trajectory of each of the 40 participants.",
+        "section": "Results"
+       }
+      ]
+     },
+     "data_exists": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Figure 3 shows the Ct value trajectory of each of the 40 participants.",
+        "section": "Results"
+       }
+      ]
+     },
+     "access": {
+      "value": "on_request",
+      "evidence": [
+       {
+        "quote": "Data are available from the corresponding author upon reasonable request.",
+        "section": "Data availability"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "tags": [],
+    "tier": "large",
+    "tier_reason": "data only on request",
+    "_value_probs": {
+     "in_domain": 0.99,
+     "empirical": 0.96,
+     "granularity": 0.92,
+     "data_exists": 0.97,
+     "access": 0.93
+    }
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Household contacts self-collected anterior nasal swabs every day for 21 days.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Household contacts self-collected anterior nasal swabs every day for 21 days.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Figure 3 shows the Ct value trajectory of each of the 40 participants.",
+        "section": "Results"
+       }
+      ]
+     },
+     "data_exists": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Figure 3 shows the Ct value trajectory of each of the 40 participants.",
+        "section": "Results"
+       }
+      ]
+     },
+     "access": {
+      "value": "on_request",
+      "evidence": [
+       {
+        "quote": "Data are available from the corresponding author upon reasonable request.",
+        "section": "Data availability"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "tags": [],
+    "tier": "large",
+    "tier_reason": "data only on request"
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Household contacts self-collected anterior nasal swabs every day for 21 days.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Household contacts self-collected anterior nasal swabs every day for 21 days.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Figure 3 shows the Ct value trajectory of each of the 40 participants.",
+        "section": "Results"
+       }
+      ]
+     },
+     "data_exists": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Figure 3 shows the Ct value trajectory of each of the 40 participants.",
+        "section": "Results"
+       }
+      ]
+     },
+     "access": {
+      "value": "on_request",
+      "evidence": [
+       {
+        "quote": "Data are available from the corresponding author upon reasonable request.",
+        "section": "Data availability"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "tags": [],
+    "tier": "large",
+    "tier_reason": "data only on request"
+   }
+  ],
+  "librarian.step": [
+   {
+    "thought": "call kb_lookup",
+    "action": "kb_lookup",
+    "args": {
+     "query": "household transmission cohort SARS-CoV-2"
+    }
+   },
+   {
+    "thought": "I have what I need",
+    "action": "finish",
+    "args": {}
+   }
+  ],
+  "librarian.final": [
+   {
+    "facts": {
+     "kb_relation": {
+      "value": "new",
+      "evidence": [
+       {
+        "tool_call_id": "librarian-0-1"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "critic": [
+   {
+    "verdicts": [
+     {
+      "fact": "data_exists",
+      "position": "agree",
+      "proposed_value": "yes",
+      "evidence": [],
+      "argument": "Per-participant curves are shown."
+     },
+     {
+      "fact": "access",
+      "position": "agree",
+      "proposed_value": "on_request",
+      "evidence": [],
+      "argument": "Only an on-request statement; no repository."
+     }
+    ]
+   }
+  ],
+  "planner": [
+   {
+    "study_type": "cohort",
+    "focus": "Sampling schedule and the data-availability statement.",
+    "reflection": "first attempt"
+   }
+  ],
+  "reader.step": [
+   {
+    "thought": "call read_section",
+    "action": "read_section",
+    "args": {
+     "name": "Methods"
+    }
+   },
+   {
+    "thought": "I have what I need",
+    "action": "finish",
+    "args": {}
+   }
+  ],
+  "reader.final": [
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Household contacts self-collected anterior nasal swabs every day for 21 days.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Household contacts self-collected anterior nasal swabs every day for 21 days.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Figure 3 shows the Ct value trajectory of each of the 40 participants.",
+        "section": "Results"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "tags": []
+   }
+  ],
+  "locator.step": [
+   {
+    "thought": "call find_data_links",
+    "action": "find_data_links",
+    "args": {}
+   },
+   {
+    "thought": "I have what I need",
+    "action": "finish",
+    "args": {}
+   }
+  ],
+  "locator.final": [
+   {
+    "facts": {
+     "data_exists": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Figure 3 shows the Ct value trajectory of each of the 40 participants.",
+        "section": "Results"
+       }
+      ]
+     },
+     "access": {
+      "value": "on_request",
+      "evidence": [
+       {
+        "quote": "Data are available from the corresponding author upon reasonable request.",
+        "section": "Data availability"
+       },
+       {
+        "tool_call_id": "locator-0-1"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "p3": {
+  "router": [
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "We fitted our model to previously published viral titer data from a human challenge study [12].",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "reuses_others",
+      "evidence": [
+       {
+        "quote": "We fitted our model to previously published viral titer data from a human challenge study [12].",
+        "section": "Methods"
+       },
+       {
+        "quote": "No new samples were collected for this work.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "unknown",
+      "evidence": [
+       {
+        "quote": "No new samples were collected for this work.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "data_exists": {
+      "value": "no",
+      "evidence": [
+       {
+        "quote": "No new samples were collected for this work.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "access": {
+      "value": "unknown",
+      "evidence": [
+       {
+        "quote": "Model code is available at https://github.com/example-lab/flu-model.",
+        "section": "Data availability"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "missing"
+    },
+    "tags": [
+     "REF"
+    ],
+    "tier": "small",
+    "tier_reason": "single modeling paper",
+    "_value_probs": {
+     "in_domain": 0.91,
+     "empirical": 0.95,
+     "granularity": 0.7,
+     "data_exists": 0.88,
+     "access": 0.8
+    }
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "We fitted our model to previously published viral titer data from a human challenge study [12].",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "reuses_others",
+      "evidence": [
+       {
+        "quote": "We fitted our model to previously published viral titer data from a human challenge study [12].",
+        "section": "Methods"
+       },
+       {
+        "quote": "No new samples were collected for this work.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "unknown",
+      "evidence": [
+       {
+        "quote": "No new samples were collected for this work.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "data_exists": {
+      "value": "no",
+      "evidence": [
+       {
+        "quote": "No new samples were collected for this work.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "access": {
+      "value": "unknown",
+      "evidence": [
+       {
+        "quote": "Model code is available at https://github.com/example-lab/flu-model.",
+        "section": "Data availability"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "missing"
+    },
+    "tags": [
+     "REF"
+    ],
+    "tier": "small",
+    "tier_reason": "single modeling paper"
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "We fitted our model to previously published viral titer data from a human challenge study [12].",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "reuses_others",
+      "evidence": [
+       {
+        "quote": "We fitted our model to previously published viral titer data from a human challenge study [12].",
+        "section": "Methods"
+       },
+       {
+        "quote": "No new samples were collected for this work.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "unknown",
+      "evidence": [
+       {
+        "quote": "No new samples were collected for this work.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "data_exists": {
+      "value": "no",
+      "evidence": [
+       {
+        "quote": "No new samples were collected for this work.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "access": {
+      "value": "unknown",
+      "evidence": [
+       {
+        "quote": "Model code is available at https://github.com/example-lab/flu-model.",
+        "section": "Data availability"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "missing"
+    },
+    "tags": [
+     "REF"
+    ],
+    "tier": "small",
+    "tier_reason": "single modeling paper"
+   }
+  ],
+  "librarian.step": [
+   {
+    "thought": "call kb_lookup",
+    "action": "kb_lookup",
+    "args": {
+     "query": "within-host model influenza viral kinetics"
+    }
+   },
+   {
+    "thought": "I have what I need",
+    "action": "finish",
+    "args": {}
+   }
+  ],
+  "librarian.final": [
+   {
+    "facts": {
+     "kb_relation": {
+      "value": "new",
+      "evidence": [
+       {
+        "tool_call_id": "librarian-0-1"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "critic": [
+   {
+    "verdicts": [
+     {
+      "fact": "empirical",
+      "position": "agree",
+      "proposed_value": "reuses_others",
+      "evidence": [],
+      "argument": "No new samples; fits published data."
+     }
+    ]
+   }
+  ],
+  "planner": [
+   {
+    "study_type": "modeling",
+    "focus": "Whether any new samples were collected.",
+    "reflection": "first attempt"
+   }
+  ],
+  "reader.step": [
+   {
+    "thought": "call read_section",
+    "action": "read_section",
+    "args": {
+     "name": "Methods"
+    }
+   },
+   {
+    "thought": "I have what I need",
+    "action": "finish",
+    "args": {}
+   }
+  ],
+  "reader.final": [
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "We fitted our model to previously published viral titer data from a human challenge study [12].",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "reuses_others",
+      "evidence": [
+       {
+        "quote": "We fitted our model to previously published viral titer data from a human challenge study [12].",
+        "section": "Methods"
+       },
+       {
+        "quote": "No new samples were collected for this work.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "unknown",
+      "evidence": [
+       {
+        "quote": "No new samples were collected for this work.",
+        "section": "Methods"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "missing"
+    },
+    "tags": [
+     "REF"
+    ]
+   }
+  ],
+  "locator.step": [
+   {
+    "thought": "call find_data_links",
+    "action": "find_data_links",
+    "args": {}
+   },
+   {
+    "thought": "I have what I need",
+    "action": "finish",
+    "args": {}
+   }
+  ],
+  "locator.final": [
+   {
+    "facts": {
+     "data_exists": {
+      "value": "no",
+      "evidence": [
+       {
+        "quote": "No new samples were collected for this work.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "access": {
+      "value": "unknown",
+      "evidence": [
+       {
+        "quote": "Model code is available at https://github.com/example-lab/flu-model.",
+        "section": "Data availability"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "p4": {
+  "router": [
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "This preprint reports longitudinal SARS-CoV-2 viral loads from the FICTCOHORT household study, measured daily in 85 participants.",
+        "section": "Abstract"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Participants in the FICTCOHORT household study collected daily nasal swabs for 14 days after enrolment.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Figure 1 shows the daily viral load of each participant.",
+        "section": "Results"
+       }
+      ]
+     },
+     "data_exists": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Individual-level data are available at https://github.com/example-lab/fictcohort-vl.",
+        "section": "Data availability"
+       }
+      ]
+     },
+     "access": {
+      "value": "open_machine_readable",
+      "evidence": [
+       {
+        "quote": "Individual-level data are available at https://github.com/example-lab/fictcohort-vl.",
+        "section": "Data availability"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "tags": [],
+    "tier": "large",
+    "tier_reason": "preprint of a cohort study",
+    "_value_probs": {
+     "in_domain": 0.99,
+     "empirical": 0.95,
+     "granularity": 0.94,
+     "data_exists": 0.96,
+     "access": 0.95
+    }
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "This preprint reports longitudinal SARS-CoV-2 viral loads from the FICTCOHORT household study, measured daily in 85 participants.",
+        "section": "Abstract"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Participants in the FICTCOHORT household study collected daily nasal swabs for 14 days after enrolment.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Figure 1 shows the daily viral load of each participant.",
+        "section": "Results"
+       }
+      ]
+     },
+     "data_exists": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Individual-level data are available at https://github.com/example-lab/fictcohort-vl.",
+        "section": "Data availability"
+       }
+      ]
+     },
+     "access": {
+      "value": "open_machine_readable",
+      "evidence": [
+       {
+        "quote": "Individual-level data are available at https://github.com/example-lab/fictcohort-vl.",
+        "section": "Data availability"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "tags": [],
+    "tier": "large",
+    "tier_reason": "preprint of a cohort study"
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "This preprint reports longitudinal SARS-CoV-2 viral loads from the FICTCOHORT household study, measured daily in 85 participants.",
+        "section": "Abstract"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Participants in the FICTCOHORT household study collected daily nasal swabs for 14 days after enrolment.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Figure 1 shows the daily viral load of each participant.",
+        "section": "Results"
+       }
+      ]
+     },
+     "data_exists": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Individual-level data are available at https://github.com/example-lab/fictcohort-vl.",
+        "section": "Data availability"
+       }
+      ]
+     },
+     "access": {
+      "value": "open_machine_readable",
+      "evidence": [
+       {
+        "quote": "Individual-level data are available at https://github.com/example-lab/fictcohort-vl.",
+        "section": "Data availability"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "tags": [],
+    "tier": "large",
+    "tier_reason": "preprint of a cohort study"
+   }
+  ],
+  "librarian.step": [
+   {
+    "thought": "call kb_lookup",
+    "action": "kb_lookup",
+    "args": {
+     "query": "FICTCOHORT"
+    }
+   },
+   {
+    "thought": "I have what I need",
+    "action": "finish",
+    "args": {}
+   }
+  ],
+  "librarian.final": [
+   {
+    "facts": {
+     "kb_relation": {
+      "value": "same_cohort",
+      "evidence": [
+       {
+        "tool_call_id": "librarian-0-1"
+       },
+       {
+        "quote": "Participants in the FICTCOHORT household study collected daily nasal swabs for 14 days after enrolment.",
+        "section": "Methods"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "critic": [
+   {
+    "verdicts": [
+     {
+      "fact": "kb_relation",
+      "position": "agree",
+      "proposed_value": "same_cohort",
+      "evidence": [],
+      "argument": "KB row Doe2025 is the FICTCOHORT study."
+     }
+    ]
+   }
+  ],
+  "planner": [
+   {
+    "study_type": "cohort",
+    "focus": "Cohort name and data links; check the KB for the cohort.",
+    "reflection": "first attempt"
+   }
+  ],
+  "reader.step": [
+   {
+    "thought": "call read_section",
+    "action": "read_section",
+    "args": {
+     "name": "Methods"
+    }
+   },
+   {
+    "thought": "I have what I need",
+    "action": "finish",
+    "args": {}
+   }
+  ],
+  "reader.final": [
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "This preprint reports longitudinal SARS-CoV-2 viral loads from the FICTCOHORT household study, measured daily in 85 participants.",
+        "section": "Abstract"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Participants in the FICTCOHORT household study collected daily nasal swabs for 14 days after enrolment.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Figure 1 shows the daily viral load of each participant.",
+        "section": "Results"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "tags": []
+   }
+  ],
+  "locator.step": [
+   {
+    "thought": "call find_data_links",
+    "action": "find_data_links",
+    "args": {}
+   },
+   {
+    "thought": "I have what I need",
+    "action": "finish",
+    "args": {}
+   }
+  ],
+  "locator.final": [
+   {
+    "facts": {
+     "data_exists": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Individual-level data are available at https://github.com/example-lab/fictcohort-vl.",
+        "section": "Data availability"
+       }
+      ]
+     },
+     "access": {
+      "value": "open_machine_readable",
+      "evidence": [
+       {
+        "tool_call_id": "locator-0-1"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "p5": {
+  "router": [
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were collected weekly with CO2 light traps at 30 sites.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were collected weekly with CO2 light traps at 30 sites.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "aggregate",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were pooled by trap and species, with up to 50 mosquitoes per pool.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "data_exists": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Pool-level results are available at https://github.com/example-lab/wnv-pools.",
+        "section": "Data availability"
+       }
+      ]
+     },
+     "access": {
+      "value": "open_machine_readable",
+      "evidence": [
+       {
+        "quote": "Pool-level results are available at https://github.com/example-lab/wnv-pools.",
+        "section": "Data availability"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "missing",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "missing"
+    },
+    "tags": [
+     "XS",
+     "MOSP"
+    ],
+    "tier": "large",
+    "tier_reason": "pooled vector surveillance samples",
+    "_value_probs": {
+     "in_domain": 0.97,
+     "empirical": 0.93,
+     "granularity": 0.52,
+     "data_exists": 0.9,
+     "access": 0.88
+    }
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were collected weekly with CO2 light traps at 30 sites.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were collected weekly with CO2 light traps at 30 sites.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_single_timepoint",
+      "evidence": [
+       {
+        "quote": "Each pool was tested once by RT-qPCR and reported as a Ct value.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "data_exists": {
+      "value": "maybe",
+      "evidence": [
+       {
+        "quote": "Pool-level results are available at https://github.com/example-lab/wnv-pools.",
+        "section": "Data availability"
+       }
+      ]
+     },
+     "access": {
+      "value": "open_machine_readable",
+      "evidence": [
+       {
+        "quote": "Pool-level results are available at https://github.com/example-lab/wnv-pools.",
+        "section": "Data availability"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "missing",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "missing"
+    },
+    "tags": [
+     "XS",
+     "MOSP"
+    ],
+    "tier": "large",
+    "tier_reason": "pooled vector surveillance samples"
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were collected weekly with CO2 light traps at 30 sites.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were collected weekly with CO2 light traps at 30 sites.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "aggregate",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were pooled by trap and species, with up to 50 mosquitoes per pool.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "data_exists": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Pool-level results are available at https://github.com/example-lab/wnv-pools.",
+        "section": "Data availability"
+       }
+      ]
+     },
+     "access": {
+      "value": "open_machine_readable",
+      "evidence": [
+       {
+        "quote": "Pool-level results are available at https://github.com/example-lab/wnv-pools.",
+        "section": "Data availability"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "missing",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "missing"
+    },
+    "tags": [
+     "XS",
+     "MOSP"
+    ],
+    "tier": "large",
+    "tier_reason": "pooled vector surveillance samples"
+   }
+  ],
+  "planner": [
+   {
+    "study_type": "vector_surveillance",
+    "focus": "How samples were collected and whether results are per individual.",
+    "reflection": "first attempt"
+   },
+   {
+    "study_type": "vector_surveillance",
+    "focus": "Re-read Methods for how mosquitoes were pooled.",
+    "reflection": "The granularity quote was not in the paper; quote the pooling sentence instead of describing individuals."
+   }
+  ],
+  "reader.step": [
+   {
+    "thought": "call read_section",
+    "action": "read_section",
+    "args": {
+     "name": "Methods"
+    }
+   },
+   {
+    "thought": "I have what I need",
+    "action": "finish",
+    "args": {}
+   },
+   {
+    "thought": "call read_section",
+    "action": "read_section",
+    "args": {
+     "name": "Methods"
+    }
+   },
+   {
+    "thought": "I have what I need",
+    "action": "finish",
+    "args": {}
+   }
+  ],
+  "reader.final": [
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were collected weekly with CO2 light traps at 30 sites.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were collected weekly with CO2 light traps at 30 sites.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Each mosquito was sampled daily over the season.",
+        "section": "Methods"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "missing",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "missing"
+    },
+    "tags": [
+     "XS",
+     "MOSP"
+    ]
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were collected weekly with CO2 light traps at 30 sites.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were collected weekly with CO2 light traps at 30 sites.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "aggregate",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were pooled by trap and species, with up to 50 mosquitoes per pool.",
+        "section": "Methods"
+       },
+       {
+        "tool_call_id": "reader-1-1"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "missing",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "missing"
+    },
+    "tags": [
+     "XS",
+     "MOSP"
+    ]
+   }
+  ],
+  "locator.step": [
+   {
+    "thought": "call find_data_links",
+    "action": "find_data_links",
+    "args": {}
+   },
+   {
+    "thought": "I have what I need",
+    "action": "finish",
+    "args": {}
+   }
+  ],
+  "locator.final": [
+   {
+    "facts": {
+     "data_exists": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Pool-level results are available at https://github.com/example-lab/wnv-pools.",
+        "section": "Data availability"
+       }
+      ]
+     },
+     "access": {
+      "value": "open_machine_readable",
+      "evidence": [
+       {
+        "tool_call_id": "locator-0-1"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "librarian.step": [
+   {
+    "thought": "call kb_lookup",
+    "action": "kb_lookup",
+    "args": {
+     "query": "West Nile virus mosquito pools"
+    }
+   },
+   {
+    "thought": "I have what I need",
+    "action": "finish",
+    "args": {}
+   }
+  ],
+  "librarian.final": [
+   {
+    "facts": {
+     "kb_relation": {
+      "value": "new",
+      "evidence": [
+       {
+        "tool_call_id": "librarian-0-1"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "critic": [
+   {
+    "verdicts": [
+     {
+      "fact": "granularity",
+      "position": "agree",
+      "proposed_value": "aggregate",
+      "evidence": [],
+      "argument": "Pools of up to 50 mosquitoes are not individual hosts."
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,133 @@
+"""LLM backends for the screening workflow.
+
+- OllamaLLM: local models via Ollama, JSON-schema-constrained output, optional
+  token log-probabilities (used by the Router's confidence routing).
+- MockLLM: scripted answers (fixtures/mock_responses.json) so the whole flow,
+  every branch can be tested without a GPU.
+
+Every call names its `role` (e.g. "reader.step", "critic.final") and the
+paper's model `tier`; Config.model_for() maps them to an Ollama model.
+Both backends keep a `usage` tally used for the cost comparison.
+"""
+import json
+import math
+import threading
+import time
+from pathlib import Path
+
+from .paper import FIXTURES
+
+
+class LLMError(RuntimeError):
+    pass
+
+
+def _new_usage():
+    return {"calls": 0, "by_model": {}, "prompt_tokens": 0, "output_tokens": 0, "seconds": 0.0}
+
+
+def value_probs(logprobs, parsed):
+    """Probability of each fact's chosen value, from token log-probs.
+
+    Rebuilds the generated text from the tokens, finds each fact's
+    "value": "<v>" span, and sums the log-probs of the tokens covering it.
+    """
+    spans, text = [], ""
+    for lp in logprobs:
+        start = len(text)
+        text += lp["token"] if isinstance(lp, dict) else lp.token
+        spans.append((start, len(text), lp["logprob"] if isinstance(lp, dict) else lp.logprob))
+    probs = {}
+    for fact, d in (parsed.get("facts") or {}).items():
+        i = text.find(f'"{fact}"')
+        j = text.find('"value"', i) if i >= 0 else -1
+        k = text.find('"', text.find(":", j) + 1) if j >= 0 else -1
+        if k < 0:
+            continue
+        start, end = k + 1, k + 1 + len(str(d.get("value", "")))
+        lp_sum = sum(l for s, e, l in spans if s < end and e > start)
+        probs[fact] = round(math.exp(lp_sum), 4)
+    return probs
+
+
+class OllamaLLM:
+    def __init__(self, cfg, host=None):
+        import ollama  # imported lazily so mock runs need no Ollama install
+
+        self.client = ollama.Client(host=host) if host else ollama.Client()
+        self.cfg = cfg
+        self.ResponseError = ollama.ResponseError
+        self.usage = _new_usage()
+        self.lock = threading.Lock()
+
+    def complete(self, role, paper_id, system, user, schema, temperature=0.0,
+                 tier="small", want_probs=False):
+        model = self.cfg.model_for(role, tier)
+        system += "\n\nReturn one complete JSON object matching this schema:\n" + json.dumps(schema)
+        kwargs = dict(model=model, format=schema,
+                      messages=[{"role": "system", "content": system},
+                                {"role": "user", "content": user}],
+                      options={"temperature": temperature, "num_ctx": self.cfg.num_ctx,
+                               "num_predict": self.cfg.num_predict})
+        if want_probs:
+            kwargs["logprobs"] = True
+        last = None
+        thinking = "low" if model.split(":")[0] == "gpt-oss" else False
+        for attempt in range(2):  # one retry on malformed or truncated JSON
+            t0 = time.time()
+            try:
+                resp = self.client.chat(think=thinking, **kwargs)
+            except self.ResponseError:
+                resp = self.client.chat(**kwargs)  # model without a thinking switch
+            self._tally(model, resp, time.time() - t0)
+            try:
+                out = json.loads(resp.message.content)
+            except json.JSONDecodeError as e:
+                last = e
+                if attempt == 0 and getattr(resp, "done_reason", None) == "length":
+                    kwargs["options"]["num_predict"] = self.cfg.num_predict * 2
+                continue
+            if want_probs and resp.logprobs:
+                out["_value_probs"] = value_probs(resp.logprobs, out)
+            return out
+        raise LLMError(f"{role}: model {model} returned invalid JSON twice: {last}; "
+                       f"done_reason={getattr(resp, 'done_reason', None)}, "
+                       f"output_tokens={resp.eval_count}, "
+                       f"content_chars={len(resp.message.content or '')}, "
+                       f"num_predict={kwargs['options']['num_predict']}")
+
+    def _tally(self, model, resp, seconds):
+        with self.lock:
+            u = self.usage
+            u["calls"] += 1
+            u["by_model"][model] = u["by_model"].get(model, 0) + 1
+            u["prompt_tokens"] += resp.prompt_eval_count or 0
+            u["output_tokens"] += resp.eval_count or 0
+            u["seconds"] += seconds
+
+
+class MockLLM:
+    """Replays scripted responses per (paper, role) in order."""
+
+    def __init__(self, cfg, path=FIXTURES / "mock_responses.json"):
+        self.script = json.loads(Path(path).read_text())
+        self.cfg = cfg
+        self.cursor = {}
+        self.usage = _new_usage()
+        self.lock = threading.Lock()  # LangGraph may run owner agents in parallel
+
+    def complete(self, role, paper_id, system, user, schema, temperature=0.0,
+                 tier="small", want_probs=False):
+        with self.lock:
+            queue = self.script.get(paper_id, {}).get(role)
+            i = self.cursor.get((paper_id, role), 0)
+            if not queue or i >= len(queue):
+                raise LLMError(f"mock script has no response #{i + 1} for {paper_id}/{role}")
+            self.cursor[(paper_id, role)] = i + 1
+            model = self.cfg.model_for(role, tier)
+            self.usage["calls"] += 1
+            self.usage["by_model"][model] = self.usage["by_model"].get(model, 0) + 1
+            out = json.loads(json.dumps(queue[i]))  # deep copy
+            if not want_probs:
+                out.pop("_value_probs", None)
+            return out

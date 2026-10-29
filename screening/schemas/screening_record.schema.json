@@ -1,0 +1,702 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "screening_record.schema.json",
+  "title": "Screening Record (screening agents -> recruit/revise/retire agent)",
+  "description": "One record per paper per run. Describes the paper; it does not recommend an action.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "record_id",
+    "created_at",
+    "paper_id",
+    "paper",
+    "label",
+    "kb_match",
+    "facts",
+    "necessary_fields",
+    "tags",
+    "leads",
+    "open_questions",
+    "confidence",
+    "review",
+    "routing",
+    "agent_versions",
+    "path",
+    "tool_log",
+    "trace"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "record_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "paper_id": {
+      "type": "string"
+    },
+    "paper": {
+      "type": "object",
+      "required": [
+        "doi",
+        "title",
+        "is_preprint",
+        "version",
+        "content_hash"
+      ],
+      "properties": {
+        "doi": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "is_preprint": {
+          "type": "boolean"
+        },
+        "version": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retrieved_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content_hash": {
+          "type": "string"
+        }
+      }
+    },
+    "label": {
+      "type": "object",
+      "required": [
+        "status",
+        "derived",
+        "rule"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "DE",
+            "DE-NEA",
+            "DME",
+            "DME*",
+            "NA",
+            "MO",
+            "DAI"
+          ],
+          "description": "Final label, after any curator decision"
+        },
+        "derived": {
+          "enum": [
+            "DE",
+            "DE-NEA",
+            "DME",
+            "DME*",
+            "NA",
+            "MO",
+            "DAI"
+          ],
+          "description": "Label the agents derived by rules, before the curator"
+        },
+        "rule": {
+          "type": "string",
+          "description": "Which rule fired, e.g. 'R4: exists + open + ...'"
+        }
+      }
+    },
+    "kb_match": {
+      "description": "The KB record behind kb_relation; null when kb_relation is new",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "study_id",
+            "relation",
+            "found_by"
+          ],
+          "properties": {
+            "study_id": {
+              "type": "string"
+            },
+            "doi": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cohort": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kb_status": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "relation": {
+              "enum": [
+                "same_doi",
+                "same_cohort",
+                "preprint_of",
+                "sub_study_of"
+              ]
+            },
+            "found_by": {
+              "type": "string",
+              "description": "tool_log id of the kb_lookup call"
+            }
+          }
+        }
+      ]
+    },
+    "facts": {
+      "type": "object",
+      "properties": {
+        "in_domain": {
+          "type": "object",
+          "required": [
+            "value",
+            "evidence",
+            "owner"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  },
+                  "section": {
+                    "type": "string"
+                  },
+                  "tool_call_id": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "owner": {
+              "enum": [
+                "reader",
+                "locator",
+                "librarian"
+              ]
+            }
+          }
+        },
+        "empirical": {
+          "type": "object",
+          "required": [
+            "value",
+            "evidence",
+            "owner"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "new_data",
+                "reuses_others",
+                "model_only"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  },
+                  "section": {
+                    "type": "string"
+                  },
+                  "tool_call_id": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "owner": {
+              "enum": [
+                "reader",
+                "locator",
+                "librarian"
+              ]
+            }
+          }
+        },
+        "granularity": {
+          "type": "object",
+          "required": [
+            "value",
+            "evidence",
+            "owner"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "individual_longitudinal",
+                "individual_single_timepoint",
+                "aggregate",
+                "unknown"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  },
+                  "section": {
+                    "type": "string"
+                  },
+                  "tool_call_id": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "owner": {
+              "enum": [
+                "reader",
+                "locator",
+                "librarian"
+              ]
+            }
+          }
+        },
+        "data_exists": {
+          "type": "object",
+          "required": [
+            "value",
+            "evidence",
+            "owner"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "yes",
+                "maybe",
+                "no"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  },
+                  "section": {
+                    "type": "string"
+                  },
+                  "tool_call_id": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "owner": {
+              "enum": [
+                "reader",
+                "locator",
+                "librarian"
+              ]
+            }
+          }
+        },
+        "access": {
+          "type": "object",
+          "required": [
+            "value",
+            "evidence",
+            "owner"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "open_machine_readable",
+                "extract_from_figure",
+                "on_request",
+                "unknown"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  },
+                  "section": {
+                    "type": "string"
+                  },
+                  "tool_call_id": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "owner": {
+              "enum": [
+                "reader",
+                "locator",
+                "librarian"
+              ]
+            }
+          }
+        },
+        "kb_relation": {
+          "type": "object",
+          "required": [
+            "value",
+            "evidence",
+            "owner"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "new",
+                "same_doi",
+                "same_cohort",
+                "preprint_of",
+                "sub_study_of"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  },
+                  "section": {
+                    "type": "string"
+                  },
+                  "tool_call_id": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "owner": {
+              "enum": [
+                "reader",
+                "locator",
+                "librarian"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "necessary_fields": {
+      "type": "object",
+      "properties": {
+        "pathogen": {
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ]
+        },
+        "time_relative_to_day0": {
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ]
+        },
+        "pathogen_load": {
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ]
+        },
+        "units": {
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ]
+        },
+        "assay_type": {
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ]
+        },
+        "study_identifier": {
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ]
+        },
+        "individual_id_and_species": {
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ]
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "XS",
+          "sx",
+          "MA",
+          "REF",
+          "LAB",
+          "LOD",
+          "SEQ",
+          "Ab",
+          "BIN",
+          "MOSP",
+          "PACK",
+          "VAX"
+        ]
+      }
+    },
+    "study_type": {
+      "enum": [
+        "cohort",
+        "challenge",
+        "trial",
+        "animal",
+        "vector_surveillance",
+        "meta_analysis",
+        "modeling",
+        "other",
+        null
+      ]
+    },
+    "leads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "REF"
+            ]
+          },
+          "citation": {
+            "type": "string"
+          },
+          "doi": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "required": [
+        "score",
+        "signals"
+      ],
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "signals": {
+          "type": "object"
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "required",
+        "reasons",
+        "question",
+        "curator"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "question": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "curator": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "decision",
+                "label"
+              ],
+              "properties": {
+                "decision": {
+                  "enum": [
+                    "accept",
+                    "override"
+                  ]
+                },
+                "label": {
+                  "enum": [
+                    "DE",
+                    "DE-NEA",
+                    "DME",
+                    "DME*",
+                    "NA",
+                    "MO",
+                    "DAI"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "routing": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "confidence",
+            "vote",
+            "off"
+          ]
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "tier": {
+          "enum": [
+            "small",
+            "large"
+          ]
+        },
+        "router_labels": {
+          "type": "array"
+        }
+      }
+    },
+    "agent_versions": {
+      "type": "object",
+      "required": [
+        "prompts",
+        "rules",
+        "models"
+      ]
+    },
+    "usage": {
+      "type": "object"
+    },
+    "path": {
+      "type": "object"
+    },
+    "tool_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "agent",
+          "tool",
+          "args",
+          "result"
+        ]
+      }
+    },
+    "trace": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

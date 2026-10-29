@@ -1,0 +1,108 @@
+"""LangGraph orchestration of the screening agents.
+
+The graph mirrors the spec's figure: nodes are agents, conditional edges are
+the routing rules in core.steps, the three evidence agents fan out in
+parallel, and the Human curator is an interrupt() that pauses the run until
+someone answers (the checkpointer keeps the state meanwhile).
+"""
+import operator
+from typing import Annotated, Any, TypedDict
+
+from langgraph.checkpoint.memory import MemorySaver
+from langgraph.graph import END, START, StateGraph
+from langgraph.types import Command, interrupt
+
+from core import steps
+
+
+def _merge(a, b):
+    return {**(a or {}), **(b or {})}
+
+
+def _max(a, b):
+    return max(a or 0, b or 0)
+
+
+class ScreenState(TypedDict, total=False):
+    paper_id: str
+    route: str
+    router_labels: list
+    router_mode: Any
+    router_confidence: Any
+    tier: str
+    plan: dict
+    owners_to_run: list
+    owners_ran: int
+    replans: int
+    reflections: Annotated[list, operator.add]
+    facts: Annotated[dict, _merge]
+    necessary: dict
+    tool_log: Annotated[list, operator.add]
+    unsupported: list
+    label: str
+    rule: str
+    deciding: list
+    debate_round: Annotated[int, _max]
+    debate: Annotated[list, operator.add]
+    challenges: dict
+    critic_agreed: Any
+    defended: Annotated[list, operator.add]
+    flips_without_evidence: Annotated[list, operator.add]
+    unresolved: list
+    escalate_reasons: list
+    question: Any
+    confidence: Any
+    curator_answer: Any
+    record: Any
+    trace: Annotated[list, operator.add]
+    steps_done: Annotated[list, operator.add]
+
+
+def build_graph(ctx, checkpointer=None):
+    g = StateGraph(ScreenState)
+
+    g.add_node("router", lambda s: steps.router(s, ctx))
+    g.add_node("planner", lambda s: steps.planner(s, ctx))
+    for owner in ("reader", "locator", "librarian"):
+        g.add_node(owner, lambda s, o=owner: steps.owner_step(s, ctx, o))
+    g.add_node("verifier", lambda s: steps.verifier(s, ctx))
+    g.add_node("critic", lambda s: steps.critic(s, ctx))
+    g.add_node("gate", lambda s: steps.gate(s, ctx))
+
+    def curator(s):
+        # Pauses the graph. Resume with graph.invoke(Command(resume=answer), config).
+        answer = interrupt({"question": s["question"], "proposed_label": s["label"],
+                            "reasons": s["escalate_reasons"]})
+        parsed = steps.parse_curator_answer(answer, s["label"])
+        return {"curator_answer": parsed, "steps_done": ["curator"],
+                "trace": [f"curator: {parsed['decision']} -> {parsed['label']}"]}
+
+    g.add_node("curator", curator)
+    g.add_node("finalize", lambda s: steps.finalize(s, ctx))
+
+    g.add_edge(START, "router")
+    g.add_conditional_edges("router", steps.after_router, ["planner", "librarian"])
+    g.add_conditional_edges("planner", steps.after_planner, ["reader", "locator", "librarian"])
+    for owner in ("reader", "locator", "librarian"):
+        # extract mode -> Verifier; defend mode (answering the Critic) -> Critic
+        g.add_conditional_edges(owner, lambda s: "critic" if s.get("debate_round") == 2 else "verifier",
+                                ["verifier", "critic"])
+    g.add_conditional_edges("verifier", lambda s: steps.after_verifier(s, ctx.cfg),
+                            ["planner", "critic", "gate"])
+    g.add_conditional_edges("critic", steps.after_critic,
+                            ["reader", "locator", "librarian", "verifier"])
+    g.add_conditional_edges("gate", steps.after_gate, ["curator", "finalize"])
+    g.add_edge("curator", "finalize")
+    g.add_edge("finalize", END)
+    return g.compile(checkpointer=checkpointer or MemorySaver())
+
+
+def screen_paper(paper_id, ctx, curator_fn):
+    """Run one paper. curator_fn(payload) -> answer is called at each interrupt."""
+    graph = build_graph(ctx)
+    config = {"configurable": {"thread_id": f"screen-{paper_id}"}, "recursion_limit": 60}
+    result = graph.invoke(steps.init_state(paper_id), config)
+    while result.get("__interrupt__"):
+        payload = result["__interrupt__"][0].value
+        result = graph.invoke(Command(resume=curator_fn(payload)), config)
+    return result["record"]
