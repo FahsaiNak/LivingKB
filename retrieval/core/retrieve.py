@@ -14,6 +14,7 @@ import hashlib
 import json
 import re
 from datetime import datetime, timezone
+from urllib.parse import urljoin
 
 from . import convert, sources, validate
 
@@ -119,11 +120,11 @@ def retrieve(deps, doi, route="auto", related_versions=None):
 
         is_preprint = bool((rec or {}).get("is_preprint") or sources.is_rxiv(doi))
         md_hash = "sha256:" + hashlib.sha256(conv.markdown.encode()).hexdigest()
-        supplements = []
-        if r == "jats_pmc" and conv.supplements:
-            supplements.append(f"{sources.EPMC}/{rec['pmcid']}/supplementaryFiles")
-        elif conv.supplements:
-            supplements.append(f"https://doi.org/{doi}")  # preprint landing page lists them
+        source_url = sources.pmc_xml_urls(routes[r])[0] if r == "jats_pmc" else used
+        supplement_base = (f"https://pmc.ncbi.nlm.nih.gov/articles/{rec['pmcid']}/"
+                           if r == "jats_pmc" else source_url)
+        supplements = list(dict.fromkeys(urljoin(supplement_base, u) for u in conv.supplements
+                                         if not u.startswith(("javascript:", "data:"))))
         meta = {
             "paper_id": pid,
             "doi": doi,
@@ -131,12 +132,12 @@ def retrieve(deps, doi, route="auto", related_versions=None):
             "is_preprint": is_preprint,
             "version": versions[-1]["version"] if (is_preprint and versions) else "published",
             "paper_md": "paper.md",
-            "source_url": sources.pmc_xml_urls(routes[r])[0] if r == "jats_pmc" else used,
+            "source_url": source_url,
             "retrieved_at": _now(),
             "content_hash": md_hash,
             "supplement_urls": supplements,
             "authors": (rec or {}).get("authors") or (oa or {}).get("authors") or [],
-            "published_date": (rec or {}).get("date") or (oa or {}).get("date"),
+            "published_date": (rec or {}).get("date") or (oa or {}).get("date") or "",
             # Extra fields (the schema allows them): how this file was made.
             "retrieval": {"route": r, "fidelity": fid,
                           "warnings": [i.as_dict() for i in issues],
@@ -160,17 +161,16 @@ def retrieve(deps, doi, route="auto", related_versions=None):
 def _write(deps, pid, markdown, meta):
     folder = deps.inbox / pid
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "paper.md").write_text(markdown)
+    (folder / "paper.md").write_bytes(markdown.encode("utf-8"))
     (folder / f"{pid}.meta.json").write_text(json.dumps(meta, indent=2) + "\n")
 
     # Index in the shape screening/core/paper.py's load_paper(paper_id, fixtures=inbox) reads.
     index_path = deps.inbox / "papers.json"
     index = json.loads(index_path.read_text()) if index_path.exists() else {}
-    index[pid] = {"file": f"{pid}/paper.md", "meta": f"{pid}/{pid}.meta.json",
-                  "doi": meta["doi"], "title": meta["title"],
-                  "is_preprint": meta["is_preprint"], "version": meta["version"],
-                  "source_url": meta["source_url"], "retrieved_at": meta["retrieved_at"],
-                  "gold_label": deps.gold_labels.get(meta["doi"])}
+    index[pid] = {**meta, "file": f"{pid}/paper.md", "meta": f"{pid}/{pid}.meta.json"}
+    # Gold labels are evaluation-only and are never used for agent decisions.
+    if meta["doi"] in deps.gold_labels:
+        index[pid]["gold_label"] = deps.gold_labels[meta["doi"]]
     tmp = index_path.with_suffix(".tmp")
     tmp.write_text(json.dumps(index, indent=2) + "\n")
     tmp.replace(index_path)  # atomic: a reader never sees a half-written index

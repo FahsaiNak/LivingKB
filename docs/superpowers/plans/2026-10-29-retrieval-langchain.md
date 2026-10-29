@@ -34,9 +34,9 @@
 ### Task 2: Strict paper handoff
 **Files:** retrieval/core/validate.py, retrieval/core/retrieve.py, retrieval/core/convert.py, retrieval/tests/test_convert.py, retrieval/tests/test_handoff.py.
 **Interfaces:** retain retrieve(deps, doi, route, related_versions); preserve full metadata in papers.json. Tests load actual screening core.paper via a frozen reference loaded without package collision.
-- [ ] Add failing tests for partial captions, fidelity 0.5..0.9, supplementary URL preservation, exact hash/path and real screening loader/quote checks.
-- [ ] Enforce losses as errors; surface absent source statements and missing fidelity references without inventing paper text. Resolve supplement links; use deterministic delivery writes.
-- [ ] Run complete suite and commit handoff changes.
+- [x] Add failing tests for partial captions, fidelity 0.5..0.9, supplementary URL preservation, exact hash/path and real screening loader/quote checks.
+- [x] Enforce losses as errors; surface absent source statements and missing fidelity references without inventing paper text. Resolve supplement links; use deterministic delivery writes.
+- [x] Run complete suite and commit handoff changes.
 
 ### Task 3: Linked datasets
 **Files:** retrieval/core/datasets.py, retrieval/agent.py, retrieval/tests/test_datasets.py.

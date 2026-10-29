@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paper_meta.schema.json",
+  "title": "Processed paper metadata (retrieval agent -> screening agents)",
+  "description": "One per paper, next to paper.md. paper.md must have '# Title', '## Section' headings, a section whose heading contains 'availability', figure/table captions as text, and URLs as plain text.",
+  "type": "object",
+  "required": [
+    "paper_id",
+    "doi",
+    "title",
+    "is_preprint",
+    "version",
+    "paper_md"
+  ],
+  "properties": {
+    "paper_id": {
+      "type": "string",
+      "description": "Stable id used in file names"
+    },
+    "doi": {
+      "type": "string",
+      "description": "DOI without https://doi.org/; for preprints the preprint DOI"
+    },
+    "title": {
+      "type": "string"
+    },
+    "is_preprint": {
+      "type": "boolean"
+    },
+    "version": {
+      "type": "string",
+      "description": "e.g. v1, v2 (preprints) or 'published'"
+    },
+    "paper_md": {
+      "type": "string",
+      "description": "Path to the converted markdown, relative to this file"
+    },
+    "source_url": {
+      "type": "string",
+      "description": "Where the full text was fetched from"
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "content_hash": {
+      "type": "string",
+      "description": "sha256:<hex> of paper.md (the screener also computes it)"
+    },
+    "supplement_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "published_date": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

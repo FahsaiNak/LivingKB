@@ -79,27 +79,28 @@ def check_markdown(md, n_figures=0, reference_text=None, min_fidelity=0.9):
     if not any("availab" in h.lower() for h in headings):
         issues.append(Issue("R2", "warning", "no '## ...availability...' section; the paper may "
                                              "not have one, or conversion missed it"))
-    n_caps = len(re.findall(r"^\*\*(Figure|Fig\.?|Table|Supplementary)[^*]*\*\*", md, flags=re.M))
-    if n_figures and n_caps == 0:
-        issues.append(Issue("R3", "warning", f"source has {n_figures} figures/tables but no "
-                                             "'**Figure N.**' captions were kept"))
+    n_caps = len(re.findall(r"^\*\*(?:Figure|Fig\.?|Table|Supplementary (?:Figure|Table))\s+[^*]*\*\*", md, flags=re.M))
+    if n_caps < n_figures:
+        issues.append(Issue("R3", "error", f"source has {n_figures} figures/tables but only {n_caps} captions survived"))
     if re.search(r"\[[^\]]+\]\(https?://", md):
-        issues.append(Issue("R4", "warning", "markdown links found; URLs should be plain text"))
+        issues.append(Issue("R4", "error", "markdown links found; URLs should be plain text"))
     broken = len(re.findall(r"\b[a-z]{2,}- [a-z]{2,}\b", md))
     if broken > 20:
         issues.append(Issue("R5", "warning", f"{broken} possible broken hyphenations ('cop- ies')"))
     fid = fidelity(md, reference_text) if reference_text else None
     if fid is not None and fid < min_fidelity:
-        issues.append(Issue("FIDELITY", "error" if fid < 0.5 else "warning",
+        issues.append(Issue("FIDELITY", "error",
                             f"only {fid:.0%} of abstract sentences survive verbatim; the "
                             "screener will reject quotes from damaged text"))
+    if fid is None:
+        issues.append(Issue("FIDELITY_UNVERIFIED", "warning", "no usable independent abstract; fidelity unverified"))
     return issues, fid
 
 
 def check_meta(meta):
     schema = json.loads((SCHEMA_DIR / "paper_meta.schema.json").read_text())
     try:
-        jsonschema.validate(meta, schema)
+        jsonschema.Draft202012Validator(schema, format_checker=jsonschema.FormatChecker()).validate(meta)
         return []
     except jsonschema.ValidationError as e:
         return [Issue("SCHEMA", "error", f"meta.json: {e.message}")]

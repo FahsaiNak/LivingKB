@@ -255,7 +255,7 @@ def jats_to_markdown(xml_bytes):
                     ref_dois.append((pid.get(XLINK) or "").strip().lower())
 
     md = "\n\n".join(w.out) + "\n"
-    return Converted(markdown=md, title=title, route="jats", n_figures=w.n_figures,
+    return Converted(markdown=md, title=title, route="jats", n_figures=sum(_local(e.tag) in ("fig", "table-wrap") for e in root.iter()),
                      supplements=w.supplements, reference_dois=ref_dois)
 
 
