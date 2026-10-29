@@ -72,10 +72,11 @@ class OllamaLLM:
         if want_probs:
             kwargs["logprobs"] = True
         last = None
-        for _ in range(2):  # one retry on malformed JSON
+        thinking = "low" if model.split(":")[0] == "gpt-oss" else False
+        for attempt in range(2):  # one retry on malformed or truncated JSON
             t0 = time.time()
             try:
-                resp = self.client.chat(think=False, **kwargs)
+                resp = self.client.chat(think=thinking, **kwargs)
             except self.ResponseError:
                 resp = self.client.chat(**kwargs)  # model without a thinking switch
             self._tally(model, resp, time.time() - t0)
@@ -83,11 +84,17 @@ class OllamaLLM:
                 out = json.loads(resp.message.content)
             except json.JSONDecodeError as e:
                 last = e
+                if attempt == 0 and getattr(resp, "done_reason", None) == "length":
+                    kwargs["options"]["num_predict"] = self.cfg.num_predict * 2
                 continue
             if want_probs and resp.logprobs:
                 out["_value_probs"] = value_probs(resp.logprobs, out)
             return out
-        raise LLMError(f"{role}: model {model} returned invalid JSON twice: {last}")
+        raise LLMError(f"{role}: model {model} returned invalid JSON twice: {last}; "
+                       f"done_reason={getattr(resp, 'done_reason', None)}, "
+                       f"output_tokens={resp.eval_count}, "
+                       f"content_chars={len(resp.message.content or '')}, "
+                       f"num_predict={kwargs['options']['num_predict']}")
 
     def _tally(self, model, resp, seconds):
         with self.lock:

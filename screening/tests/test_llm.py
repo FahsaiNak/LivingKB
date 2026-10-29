@@ -101,3 +101,63 @@ def test_owner_final_excludes_failed_tool_ids():
             return result
 
     owner_step(init_state('p3'), SimpleNamespace(llm=LLM(), cfg=Config()), 'librarian')
+
+
+def test_gpt_oss_requests_low_thinking(monkeypatch):
+    class Client:
+        def __init__(self, **kwargs):
+            pass
+
+        def chat(self, **kwargs):
+            assert kwargs['model'] == 'gpt-oss:20b'
+            assert kwargs['think'] == 'low'
+            return SimpleNamespace(message=SimpleNamespace(content='{}'),
+                                   prompt_eval_count=1, eval_count=1)
+
+    monkeypatch.setattr('ollama.Client', Client)
+    result = OllamaLLM(Config()).complete('critic', 'p5', 'system', 'user',
+                                        {'type': 'object'}, tier='large')
+    assert result == {}
+
+
+def test_truncated_json_retry_gets_more_output_tokens(monkeypatch):
+    class Client:
+        def __init__(self, **kwargs):
+            self.calls = 0
+
+        def chat(self, **kwargs):
+            self.calls += 1
+            if self.calls == 1:
+                assert kwargs['options']['num_predict'] == 2048
+                return SimpleNamespace(message=SimpleNamespace(content=''),
+                                       done_reason='length', prompt_eval_count=10, eval_count=2048)
+            assert kwargs['options']['num_predict'] == 4096
+            return SimpleNamespace(message=SimpleNamespace(content='{}'),
+                                   done_reason='stop', prompt_eval_count=10, eval_count=100)
+
+    monkeypatch.setattr('ollama.Client', Client)
+    llm = OllamaLLM(Config())
+    assert llm.complete('critic', 'p5', 'system', 'user', {'type': 'object'}) == {}
+    assert llm.usage['calls'] == 2
+    assert llm.usage['output_tokens'] == 2148
+
+
+def test_malformed_json_retry_stays_bounded_and_reports_diagnostics(monkeypatch):
+    from core.llm import LLMError
+
+    class Client:
+        def __init__(self, **kwargs):
+            self.calls = 0
+
+        def chat(self, **kwargs):
+            self.calls += 1
+            assert self.calls <= 2
+            assert kwargs['options']['num_predict'] == 2048
+            return SimpleNamespace(message=SimpleNamespace(content=''),
+                                   done_reason='stop', prompt_eval_count=10, eval_count=25)
+
+    monkeypatch.setattr('ollama.Client', Client)
+    llm = OllamaLLM(Config())
+    with pytest.raises(LLMError, match='done_reason=stop, output_tokens=25, content_chars=0'):
+        llm.complete('critic', 'p5', 'system', 'user', {'type': 'object'})
+    assert llm.usage['calls'] == 2
