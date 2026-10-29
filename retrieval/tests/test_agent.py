@@ -217,3 +217,20 @@ def test_with_data_report_cannot_finish_before_inspecting_linked_sources(world):
     with pytest.raises(RuntimeError, match="report validation"):
         run_agent("retrieve paper and data", world, model)
     assert any("Inspect" in str(m.content) for m in model.seen[-1] if isinstance(m, ToolMessage))
+
+
+def test_with_data_can_finish_when_linked_repository_is_unavailable(world):
+    import httpx
+    world.with_data = True
+    def unavailable(*a, **k):
+        raise httpx.ConnectError("repository temporarily unavailable")
+    world.http.get_public = unavailable
+    pid = "10_1000_new_paper"
+    model = ScriptedModel(steps=[[("retrieve_paper", {"doi": NEW_DOI})],
+        [("discover_data_sources", {"paper_id": pid})],
+        [("discover_data_sources", {"paper_id": pid, "url": "https://github.com/example/cohort"})]],
+        final={"summary": "Paper delivered; data source unavailable.",
+               "questions_for_curator": ["Could the repository be checked again later?"]})
+    result = run_agent("retrieve paper and data", world, model)
+    assert len(result.output.delivered) == 1
+    assert result.output.questions_for_curator

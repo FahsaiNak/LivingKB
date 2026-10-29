@@ -111,7 +111,10 @@ def build_graph(deps, model, tools, instructions):
                         raise ValueError(f"Inspect data links with discover_data_sources(paper_id={pid!r}) first")
                     linked_repositories = [u for u in deps.data_sources.get(pid, [])
                                            if "github.com/" in u or "zenodo.org/records/" in u]
-                    if linked_repositories and not any(s["args"].get("url") for s in discovery):
+                    inspection_attempted = any(s["tool"] == "discover_data_sources"
+                        and s["args"].get("paper_id") == pid
+                        and s["args"].get("url") in linked_repositories for s in deps.trace)
+                    if linked_repositories and not inspection_attempted:
                         raise ValueError(f"Inspect a linked repository with discover_data_sources(paper_id={pid!r}, "
                                          f"url=...). Available links: {linked_repositories[:8]}")
             return {"structured_response": report}
