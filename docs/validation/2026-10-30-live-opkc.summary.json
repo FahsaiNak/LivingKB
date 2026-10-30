@@ -1,0 +1,194 @@
+{
+  "code_commit": "f67131e",
+  "papers_attempted": 134,
+  "metrics": {
+    "eligible_papers": 10,
+    "expected_artifacts": 27,
+    "matched_artifacts": 27,
+    "artifact_recall": 1.0,
+    "paper_success_rate": 1.0,
+    "unresolved_papers": 124,
+    "all_public_data_acquired": false
+  },
+  "operational_statuses": {
+    "acquired": 6,
+    "resource_limited": 6,
+    "unresolved": 56,
+    "partial": 66
+  },
+  "papers_with_downloaded_candidates": 58,
+  "validated_screening_handoffs": 55,
+  "reference_checks": [
+    {
+      "doi": "10.1126/science.abi5273",
+      "filename": "Culture_probability_data_B.1.1.7.csv",
+      "sha256": "3bcd84a0ea0ac9fe3fc818e3bfc2de3b0807db22a267d6753e1cb09792b05e59",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1126/science.abi5273",
+      "filename": "Culture_probability_data_wild_type.csv",
+      "sha256": "37381020d5aa19d896a5b36ce72473c7028f4fc56574a1ca3715a14be54d5f00",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1126/science.abi5273",
+      "filename": "Culture_probability_data_wild_type_woelfel.csv",
+      "sha256": "8cd5dfb066a2510bdada550a0ea9bc4fdd3b332cdbab8378d30496034cefc612",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1126/science.abi5273",
+      "filename": "min-3-timeseries.json",
+      "sha256": "ee4b73b6baf4087e39d40fa8e6c72d85de27fb807503db57c0771a4b39ae12b5",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1126/science.abi5273",
+      "filename": "viral-load-with-negatives.tsv",
+      "sha256": "bc534122b01b3115275e2a2e3a860aa69b6ad0b48051ab081603f9e2b0821a83",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1101/2025.07.02.662782",
+      "filename": "Colorado_Mosquito_Pool_Data_22_23_24.csv",
+      "sha256": "b150ab0a4446758328ea5ca35d589a4c5efc1e1ae3106e5a6a6f1a4bc9d8f2aa",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1101/2025.07.02.662782",
+      "filename": "NE_WNV_Positive_22_23_24.csv",
+      "sha256": "bb987686c65764dbd2ed4800c8518d1810c661ed629e1b7baa243f8bbb49b4db",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1101/2025.07.02.662782",
+      "filename": "Nebraska_Mosquito_Pool_Data_22_23_24.csv",
+      "sha256": "7b8f03b7630a4c1a57786c400445257e9e286b19d512e6f1f52a815c1be69dfa",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1101/2025.07.02.662782",
+      "filename": "colorado_data.csv",
+      "sha256": "2fcf9d466db846e84b7e4ceee1c3b371b10508c8f962a18d368ab29681f17d13",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1101/2025.07.02.662782",
+      "filename": "human_cases.csv",
+      "sha256": "2d01636084b29d65378e6b55dca70b3b849e8689eef780863c01273981357b2a",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1101/2025.07.02.662782",
+      "filename": "human_cases_99_24.csv",
+      "sha256": "9701036e3ff53e89f1d64f14c60e334dbfa238e8048b48790b934cf8a897f2b6",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1101/2025.07.02.662782",
+      "filename": "sample_sizes_by_surevil_calc.csv",
+      "sha256": "b8dc79baf40fe6173d6c0a80b1e6c0939f19ece4b612176f5d1516304b0b8d2b",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1371/journal.pbio.3002463",
+      "filename": "processed-data.rds",
+      "sha256": "09ae88db5df910cfae3b1793bc82477095c586cec04c6b9527c17e7c07bc3608",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1038/s41467-023-41941-z",
+      "filename": "ct_dat_refined.csv",
+      "sha256": "3a3d0858059bc5e0d4e8309cb5f8e306757dd009f8dee3d08ce06565e9fbd318",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1016/s2213-2600(22)00226-0",
+      "filename": "trajectories.csv",
+      "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00183-x",
+      "filename": "Unblinded_all_analysis.csv",
+      "sha256": "b02d02ea5927867ff4af902a3cc4bddf69a8138857f68e65ac0e23c68b58d458",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.7554/elife.92606.3",
+      "filename": "Longitudinal viremia and platelet 22May2024.csv",
+      "sha256": "f25c88ab603c0e16d9d724d4524f6a631f726ac4155b28612e583565f4d13494",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1038/s41467-025-61553-z",
+      "filename": "extended_data_table_1.xlsx",
+      "sha256": "91db43a427479635d0027f3e91cd9fa21ace9d2ea53f5335ab6b64af9ed0ddf8",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1038/s41564-025-01998-6",
+      "filename": "41564_2025_1998_moesm4_esm.xlsx",
+      "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1128/jcm.01785-21",
+      "filename": "Fig_2B_data.xlsx",
+      "sha256": "15e8dde923a49fecd37551d5e57310ddf4e15d77fc23c828ec6be398951f91a0",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1128/jcm.01785-21",
+      "filename": "Fig_2G_data.xlsx",
+      "sha256": "91b9e766fc4d0a516f24877c1662f5c8f760d9f38147d179c7dab1375158e4e5",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1128/jcm.01785-21",
+      "filename": "SI_Fig_3B_data_swab.csv",
+      "sha256": "7598e347eb1f7a868ba758267747ff9e81334754605988c26568f2f2931fdec3",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1128/jcm.01785-21",
+      "filename": "Fig_2A_data.xlsx",
+      "sha256": "5c1d9f654ff7441d120349feead7ef514d099f60431de10bc7db90ba0649cdc1",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1128/jcm.01785-21",
+      "filename": "Fig_1_panelA_Participant_Swab_data.xlsx",
+      "sha256": "004625c2bc5f5981a99dee7f0963a3a72aed3b18143470df38f4fd24039ad2c4",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1128/jcm.01785-21",
+      "filename": "Fig_2C_data.xlsx",
+      "sha256": "7a9b957b40aebee10678c96f3fd7aa01ddcebc794fc5cf21358f390d45f81bd0",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1128/jcm.01785-21",
+      "filename": "Fig_1_panelB_Saliva_Participant_Data.xlsx",
+      "sha256": "5c4372434890d24b1da2b5dbf76bcbf2c641c3e89dfb2ca3006b09a34bda1ad5",
+      "saved_bytes_verified": true
+    },
+    {
+      "doi": "10.1128/jcm.01785-21",
+      "filename": "SI_Fig_3B_data_saliva.xlsx",
+      "sha256": "9f0f771e912c40ef345d9039e550c5956cd655a93e17f46701d39fcc024c8947",
+      "saved_bytes_verified": true
+    }
+  ],
+  "result_file": "retrieval/outputs/eval/datasets_20261030T171853650039Z_live_patched/results.json",
+  "result_sha256": "53571d84686abcc6802b6fc683ac707059936a5ce652d9697f871cf54f35b01d",
+  "model": null,
+  "cache_note": "First full run used an empty cache. Fixed-code full run reused responses fetched live in the same session and fetched missing sources online.",
+  "limitations": [
+    "Downloaded candidates include PDFs and supplements, not solely empirical datasets.",
+    "124 papers lack independently verified reference inventories.",
+    "No LLM screening, labels, scientific data suitability or all-public-data completeness validated."
+  ]
+}
