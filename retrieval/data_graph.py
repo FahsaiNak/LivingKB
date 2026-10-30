@@ -57,6 +57,7 @@ def build_acquisition_graph(deps):
         limited = state["resource_limited"]
         try:
             result = datasets.discover_data_sources(deps, state["paper_id"], url)
+            errors.extend(result.get("source_errors", []))
             limited |= result.get("truncated", False)
             for related in result.get("related_sources", []):
                 if related in deps.data_candidates.get(state["paper_id"], {}):

@@ -319,3 +319,37 @@ def test_raw_data_directories_take_priority_over_simulation_output_budget(data_w
     listing=discover(data_world)
     assert listing['candidates'][0]['filename']=='observations.csv'
     assert listing['truncated']
+
+
+def test_public_fetch_follows_nature_article_identity_redirect(tmp_path, monkeypatch):
+    article = 'https://www.nature.com/articles/s41467-023-41941-z'
+    transit = 'https://idp.nature.com/transit'
+    import core.http as net
+    monkeypatch.setattr(net.socket, 'getaddrinfo', lambda *a, **kw:
+        [(2, 1, 6, '', ('93.184.216.34', 443))])
+    visited = []
+    def respond(request):
+        visited.append(str(request.url))
+        if str(request.url) == article and len(visited) == 1:
+            return httpx.Response(303, headers={'location':transit})
+        if str(request.url) == transit:
+            return httpx.Response(302, headers={'location':article})
+        return httpx.Response(200, headers={'content-type':'text/html'}, content=b'<html>Article content</html>')
+    client = Http(tmp_path/'cache')
+    client.client = httpx.Client(transport=httpx.MockTransport(respond))
+    assert client.get_public(article, max_bytes=100)[2] == b'<html>Article content</html>'
+    assert visited == [article, transit, article]
+
+
+def test_unsupported_html_file_link_does_not_hide_supported_supplement(data_world):
+    publisher = 'https://www.nature.com/articles/paper'
+    source = 'https://static-content.springer.com/esm/raw.csv'
+    index = data_world.inbox/'papers.json'
+    rows = json.loads(index.read_text()); rows['p1']['supplement_urls'] = [publisher]
+    index.write_text(json.dumps(rows))
+    data_world.http.responses[publisher] = (200, 'text/html',
+        f'<a href="https://unsupported.example/raw.csv">Other</a><a href="{source}">Data</a>'.encode())
+    discover_data_sources(data_world, 'p1')
+    listing = discover_data_sources(data_world, 'p1', publisher)
+    assert [c['url'] for c in listing['candidates']] == [source]
+    assert listing['source_errors'][0]['url'] == 'https://unsupported.example/raw.csv'

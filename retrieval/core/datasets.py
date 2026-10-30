@@ -63,9 +63,13 @@ def discover_data_sources(deps, paper_id, url=None):
     if url not in sources:
         raise ValueError("source URL was not discovered in this paper")
     listing = inspect_source(deps, url, DATA_SUFFIXES)
-    candidates = []
+    candidates, errors = [], []
     for entry in listing["candidates"]:
-        item = _candidate(deps, paper_id, entry["url"], entry["filename"], url, entry.get("revision"))
+        try:
+            item = _candidate(deps, paper_id, entry["url"], entry["filename"], url, entry.get("revision"))
+        except ValueError as exc:
+            errors.append({"stage":"candidate", "url":entry["url"], "discovered_from":url, "error":str(exc)})
+            continue
         if item:
             candidates.append(item)
     accepted = []
@@ -78,7 +82,7 @@ def discover_data_sources(deps, paper_id, url=None):
         sources.add(link)
         _candidate(deps, paper_id, link, download_filename(link), url)
         accepted.append(link)
-    return {**listing, "source": url, "candidates": candidates, "related_sources": sorted(set(accepted))}
+    return {**listing, "source": url, "candidates": candidates, "related_sources": sorted(set(accepted)), "source_errors": errors}
 
 
 def _validate_file(body, ctype, filename):
