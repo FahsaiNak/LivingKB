@@ -97,12 +97,15 @@ def build_graph(ctx, checkpointer=None):
     return g.compile(checkpointer=checkpointer or MemorySaver())
 
 
-def screen_paper(paper_id, ctx, curator_fn):
+def screen_paper(paper_id, ctx, curator_fn=None):
     """Run one paper. curator_fn(payload) -> answer is called at each interrupt."""
     graph = build_graph(ctx)
     config = {"configurable": {"thread_id": f"screen-{paper_id}"}, "recursion_limit": 60}
     result = graph.invoke(steps.init_state(paper_id), config)
     while result.get("__interrupt__"):
+        if curator_fn is None:
+            # Keep the derived prediction and pending question without fabricating a human decision.
+            return steps.finalize(result, ctx)['record']
         payload = result["__interrupt__"][0].value
         result = graph.invoke(Command(resume=curator_fn(payload)), config)
     return result["record"]

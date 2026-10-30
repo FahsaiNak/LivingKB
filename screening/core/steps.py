@@ -34,8 +34,13 @@ def init_state(paper_id):
 
 
 @lru_cache(maxsize=None)
-def _paper(paper_id):
+def _fixture_paper(paper_id):
     return load_paper(paper_id)
+
+
+def _paper(paper_id, ctx):
+    root = getattr(ctx, 'papers_dir', None)
+    return load_paper(paper_id, fixtures=root, verify=True) if root is not None else _fixture_paper(paper_id)
 
 
 def _done(name, msg):
@@ -82,7 +87,7 @@ def router(state, ctx):
     if cfg.router_mode == "off":
         return {"route": "full", "router_mode": "off", "tier": cfg.default_tier,
                 **_done("router", f"off -> full agent loop, tier={cfg.default_tier}")}
-    p = _paper(state["paper_id"])
+    p = _paper(state["paper_id"], ctx)
     vote = cfg.router_mode == "vote"
     n = cfg.router_samples if vote else 1
     samples, labels, decidings = [], [], []
@@ -132,7 +137,7 @@ def router(state, ctx):
 
 
 def planner(state, ctx):
-    p = _paper(state["paper_id"])
+    p = _paper(state["paper_id"], ctx)
     replan = state["owners_ran"] > 0
     user = f"Title: {p['meta']['title']}\n\nAbstract:\n{p['sections'].get('Abstract', '')}"
     if replan:
@@ -183,8 +188,8 @@ def owner_step(state, ctx, owner):
     """Reader-Extractor / Data Locator / KB Librarian. In debate, answers the Critic."""
     if state["debate_round"] == 1:
         return defend(state, ctx, owner)
-    p = _paper(state["paper_id"])
-    box = ToolBox(p, owner, state["replans"])
+    p = _paper(state["paper_id"], ctx)
+    box = ToolBox(p, owner, state["replans"], backend=getattr(ctx, "tool_backend", None))
     plan = state.get("plan") or {}
     task = (f"Paper: {p['meta']['title']} (DOI {p['meta']['doi']})\n"
             f"Study type: {plan.get('study_type', 'unknown')}\nFocus: {plan.get('focus', '')}")
@@ -211,7 +216,7 @@ def owner_step(state, ctx, owner):
 
 def verifier(state, ctx):
     """No LLM: check every piece of evidence, then derive the label by rules."""
-    p = _paper(state["paper_id"])
+    p = _paper(state["paper_id"], ctx)
     unsupported = []
     for f, allowed in FACT_VALUES.items():
         d = state["facts"].get(f)
@@ -248,7 +253,7 @@ def _deciding_view(state):
 
 
 def critic(state, ctx):
-    p = _paper(state["paper_id"])
+    p = _paper(state["paper_id"], ctx)
     tools = "\n".join(_fmt_tool(e, 300) for e in state["tool_log"]) or "(none)"
     if state["debate_round"] == 0:
         user = (f"PAPER:\n{p['text']}\n\nTOOL LOG:\n{tools}\n\nLABEL-DECIDING FACTS "
@@ -297,9 +302,9 @@ def critic(state, ctx):
 
 def defend(state, ctx, owner):
     """An owner answers the Critic, optionally re-checking with its tools."""
-    p = _paper(state["paper_id"])
+    p = _paper(state["paper_id"], ctx)
     mine = {f: c for f, c in state["challenges"].items() if FACT_OWNER[f] == owner}
-    box = ToolBox(p, owner, "d")
+    box = ToolBox(p, owner, "d", backend=getattr(ctx, "tool_backend", None))
     task = ("CHALLENGES TO YOUR FACTS:\n" + json.dumps(mine, indent=1)
             + "\n\nYOUR CURRENT FACTS:\n"
             + json.dumps({f: state["facts"][f] for f in mine}, indent=1))
@@ -435,7 +440,7 @@ def _open_questions(state):
 
 
 def finalize(state, ctx):
-    p = _paper(state["paper_id"])
+    p = _paper(state["paper_id"], ctx)
     ans = state["curator_answer"]
     final_label = ans["label"] if ans else state["label"]
     meta = p["meta"]

@@ -25,9 +25,10 @@ ROLE_TOOLS = {
 
 
 class ToolBox:
-    def __init__(self, paper, agent, attempt, fixtures=FIXTURES):
+    def __init__(self, paper, agent, attempt, fixtures=FIXTURES, backend=None):
         self.paper, self.agent, self.attempt = paper, agent, attempt
         self.fixtures = fixtures
+        self.backend = backend
         self.calls = []  # new tool_log entries made through this box
 
     # ------------------------------------------------------------ dispatch
@@ -80,10 +81,14 @@ class ToolBox:
         return json.loads((self.fixtures / "repos.json").read_text())
 
     def _t_list_repo_files(self, url):
+        if self.backend is not None:
+            return self.backend.list_repo_files(url)
         repo = self._repos().get(url.rstrip("/"))
         return {"files": repo["files"]} if repo else {"error": "repository not found or not reachable"}
 
     def _t_peek_table(self, url, file):
+        if self.backend is not None:
+            return self.backend.peek_table(url, file)
         repo = self._repos().get(url.rstrip("/"))
         if not repo or file not in repo.get("tables", {}):
             return {"error": "file not found or not a table"}
@@ -91,6 +96,8 @@ class ToolBox:
 
     # ------------------------------------------------------------ KB tools
     def _t_kb_lookup(self, query):
+        if self.backend is not None:
+            return self.backend.kb_lookup(query)
         q = normalize(query)
         rows = list(csv.DictReader((self.fixtures / "kb_index.csv").open()))
         hits = []

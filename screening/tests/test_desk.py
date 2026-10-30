@@ -1,0 +1,128 @@
+"""The real desk path prepares papers first and never uses demo gold answers."""
+import hashlib
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from desk import load_desk, evaluate_predictions
+from desk_graph import run_desk
+from core.paper import load_paper
+
+
+def publish(inbox, pid='p1', doi=None):
+    fixtures=Path(__file__).resolve().parents[1]/'fixtures'
+    row=json.loads((fixtures/'papers.json').read_text())[pid]
+    text=(fixtures/row['file']).read_text()
+    target=inbox/pid;target.mkdir(parents=True,exist_ok=True)
+    (target/'paper.md').write_text(text)
+    meta={k:v for k,v in row.items() if k not in ('file','tests')}
+    if doi:meta['doi']=doi
+    meta.update(paper_id=pid,paper_md='paper.md',content_hash='sha256:'+hashlib.sha256(text.encode()).hexdigest())
+    (target/f'{pid}.meta.json').write_text(json.dumps(meta))
+    index=inbox/'papers.json';rows=json.loads(index.read_text()) if index.exists() else {}
+    rows[pid]={**meta,'file':f'{pid}/paper.md','meta':f'{pid}/{pid}.meta.json'}
+    index.write_text(json.dumps(rows))
+    return {'delivered':True,'paper_id':pid}
+
+
+def test_desk_only_exposes_identifiers_and_titles(tmp_path):
+    desk=tmp_path/'desk.json';desk.write_text(json.dumps({'papers':[{'doi':'https://doi.org/10.1000/ONE',
+      'title':'A paper','gold_label':'NA','human_label':'MO','availability':'Expected source URLs'}]}))
+    assert load_desk(desk)==[{'doi':'10.1000/one','title':'A paper'}]
+
+
+def test_required_preparation_precedes_model_and_failure_does_not_reject(tmp_path):
+    desk=tmp_path/'desk.json';desk.write_text(json.dumps({'papers':[{'doi':'10.1000/one'}, {'doi':'10.1000/two'}]}))
+    inbox=tmp_path/'inbox';events=[]
+    def prepare(doi):
+        events.append(('prepare',doi))
+        return publish(inbox,doi=doi) if doi.endswith('one') else {'delivered':False,'reason':'no full text'}
+    def screen(pid):
+        events.append(('screen',pid))
+        assert 'gold_label' not in load_paper(pid,fixtures=inbox,verify=True)['meta']
+        return {'paper_id':pid,'label':{'status':'DE','derived':'DE'},'review':{'required':False,'curator':None}}
+    rows=run_desk(desk,inbox,tmp_path/'out',prepare,screen)
+    assert events==[('prepare','10.1000/one'),('screen','p1'),('prepare','10.1000/two')]
+    assert rows[1]['status']=='preparation_failed' and rows[1]['record'] is None
+    assert (tmp_path/'out/summary.json').exists()
+
+
+def test_preparation_cannot_claim_ready_without_valid_files(tmp_path):
+    desk=tmp_path/'desk.json';desk.write_text(json.dumps({'papers':[{'doi':'10.1000/one'}]}))
+    def forbidden(pid):raise AssertionError('must not call screening')
+    rows=run_desk(desk,tmp_path/'inbox',tmp_path/'out',lambda d:{'delivered':True,'paper_id':'missing'},forbidden)
+    assert rows[0]['status']=='preparation_failed'
+
+
+def test_external_paper_rejects_hash_mismatch_and_path_escape(tmp_path):
+    publish(tmp_path)
+    (tmp_path/'p1/paper.md').write_text('tampered')
+    with pytest.raises(ValueError,match='hash'):load_paper('p1',fixtures=tmp_path,verify=True)
+    index=json.loads((tmp_path/'papers.json').read_text());index['p1']['file']='../outside.md'
+    (tmp_path/'papers.json').write_text(json.dumps(index))
+    with pytest.raises(ValueError,match='outside'):load_paper('p1',fixtures=tmp_path,verify=True)
+
+
+def test_real_graph_uses_external_inbox_and_leaves_review_pending(tmp_path):
+    from config import Config
+    from core.llm import MockLLM
+    from screener_graph import screen_paper
+    from core.tools import ToolBox
+    publish(tmp_path,'p4')
+    ctx=SimpleNamespace(cfg=Config(),llm=MockLLM(Config()),papers_dir=tmp_path)
+    record=screen_paper('p4',ctx)
+    assert record['review']['required'] and record['review']['curator'] is None
+    assert record['label']['derived']=='DAI'
+
+
+def test_evaluation_is_posthoc_and_keeps_failures_in_end_to_end_denominator():
+    rows=[{'doi':'10.1000/one','record':{'label':{'derived':'DE','status':'NA'}}},
+          {'doi':'10.1000/two','record':None},{'doi':'10.1000/three','record':None}]
+    result=evaluate_predictions(rows,{'10.1000/one':'DIGESTED','10.1000/two':'DE','10.1000/three':'IDED'})
+    assert result['matched']==1 and result['eligible']==2 and result['unmapped']==1
+    assert result['end_to_end_accuracy']==0.5
+
+
+def test_external_papers_with_same_id_do_not_share_fixture_cache(tmp_path):
+    from core import steps
+    a,b=tmp_path/'a',tmp_path/'b'
+    publish(a);publish(b)
+    row=json.loads((b/'papers.json').read_text());row['p1']['title']='Different source'
+    (b/'papers.json').write_text(json.dumps(row))
+    assert steps._paper('p1',SimpleNamespace(papers_dir=a))['meta']['title']!=steps._paper('p1',SimpleNamespace(papers_dir=b))['meta']['title']
+
+
+def test_malformed_prepared_metadata_is_a_preparation_failure(tmp_path):
+    desk=tmp_path/'desk.json';desk.write_text(json.dumps({'papers':[{'doi':'10.1000/one'}]}))
+    inbox=tmp_path/'inbox'
+    def prepare(doi):
+        result=publish(inbox,doi=doi)
+        path=inbox/'papers.json';rows=json.loads(path.read_text());rows['p1']['title']=None;path.write_text(json.dumps(rows))
+        return result
+    rows=run_desk(desk,inbox,tmp_path/'out',prepare,lambda pid:pytest.fail('screening must not run'))
+    assert rows[0]['status']=='preparation_failed'
+
+
+def test_full_desk_has_134_label_free_entries_and_separate_references():
+    root=Path(__file__).resolve().parents[1]/'fixtures/opkc'
+    rows=load_desk(root/'desk.json');labels=json.loads((root/'human_labels.json').read_text())
+    assert len(rows)==134 and {r['doi'] for r in rows}==set(labels)
+    assert all(set(row)=={'doi','title'} for row in rows)
+    assert len([v for v in labels.values() if v in {'IDED','MA'}])==8
+
+
+def test_data_acquisition_is_a_required_step_for_eligible_predictions(tmp_path):
+    desk=tmp_path/'desk.json';desk.write_text(json.dumps({'papers':[{'doi':'10.1000/one'}]}))
+    inbox=tmp_path/'inbox';events=[]
+    def prepare(doi):
+        events.append('prepare');return publish(inbox,doi=doi)
+    def screen(pid):
+        events.append('screen');return {'label':{'status':'DE','derived':'DE'},'review':{'required':False,'curator':None}}
+    def acquire(pid):
+        events.append('acquire');return {'status':'partial','artifacts':[],'source_errors':[{'error':'HTTP 403'}]}
+    rows=run_desk(desk,inbox,tmp_path/'out',prepare,screen,acquire_fn=acquire)
+    assert events==['prepare','screen','acquire']
+    assert rows[0]['record']['label']['status']=='DE'
+    assert rows[0]['data_acquisition']['status']=='partial'
