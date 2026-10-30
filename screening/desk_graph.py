@@ -31,17 +31,17 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None):
         entry = state['entries'][state['index']]
         report = {}
         try:
-            report = prepare_fn(entry['doi'])
+            report = prepare_fn(entry['doi'], **({'url':entry['url']} if entry.get('url') else {}))
             if not isinstance(report, dict):
                 raise ValueError('preparation response must be an object')
             if not report.get('delivered'):
                 raise ValueError(report.get('reason') or report.get('message') or 'paper preparation failed')
             paper = load_paper(report['paper_id'], fixtures=inbox, verify=True)
-            if paper['meta']['doi'] != entry['doi']:
+            if entry['doi'] and paper['meta']['doi'] != entry['doi']:
                 raise ValueError('prepared DOI does not match desk entry')
         except (ValueError, OSError, KeyError, TypeError) as exc:
             return {'preparation':report, 'record':None, 'data_acquisition':None, 'status':'preparation_failed', 'error':str(exc)}
-        return {'preparation':report, 'record':None, 'data_acquisition':None, 'status':'ready', 'error':None}
+        return {'preparation':{**report, 'doi':paper['meta']['doi']}, 'record':None, 'data_acquisition':None, 'status':'ready', 'error':None}
 
     def screen(state):
         try:
@@ -62,7 +62,7 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None):
 
     def persist(state):
         entry = state['entries'][state['index']]
-        row = {'doi':entry['doi'], 'status':state['status'], 'preparation':state['preparation'],
+        row = {'doi':entry['doi'] or state['preparation'].get('doi'), **({'url':entry['url']} if entry.get('url') else {}), 'status':state['status'], 'preparation':state['preparation'],
                'record':state['record'], 'data_acquisition':state['data_acquisition'], 'error':state['error']}
         (output / f"{state['index']:03d}.json").write_text(json.dumps(row, indent=2) + '\n')
         rows = state['rows'] + [row]

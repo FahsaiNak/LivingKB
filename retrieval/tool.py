@@ -12,13 +12,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('action', choices=['prepare', 'acquire'])
     ap.add_argument('--doi')
+    ap.add_argument('--url', help='publisher HTML URL for preparation and data discovery')
     ap.add_argument('--paper-id')
     ap.add_argument('--inbox', required=True)
     ap.add_argument('--cache-dir', default=str(ROOT / '.cache/http'))
     ap.add_argument('--offline', action='store_true')
     args = ap.parse_args()
-    if args.action == 'prepare' and not args.doi:
-        ap.error('prepare requires --doi')
+    if args.action == 'prepare' and not (args.doi or args.url):
+        ap.error('prepare requires --doi or --url')
     if args.action == 'acquire' and not (args.doi or args.paper_id):
         ap.error('acquire requires --doi or --paper-id')
     try:
@@ -26,7 +27,7 @@ def main():
             deps = make_deps(ROOT / 'domains/opkc.toml', args.inbox,
                 cache_dir=args.cache_dir, offline=args.offline, verbose=False)
             if args.action == 'prepare':
-                result = prepare_for_screening(deps, args.doi)
+                result = prepare_for_screening(deps, args.doi, url=args.url)
             else:
                 from data_graph import run_acquisition
                 result = run_acquisition(deps, doi=args.doi, paper_id=args.paper_id)

@@ -2,6 +2,7 @@
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 LABELS = {'DE', 'DE-NEA', 'DME', 'NA', 'MO', 'DAI'}
 
@@ -11,13 +12,21 @@ def load_desk(path):
     rows = data['papers'] if isinstance(data, dict) else data
     entries, seen = [], set()
     for row in rows:
-        doi = re.sub(r'^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)', '', row['doi'].strip(), flags=re.I).lower()
-        if not re.fullmatch(r'10\.\d{4,9}/\S+', doi):
+        doi = re.sub(r'^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)', '', row.get('doi', '').strip(), flags=re.I).lower()
+        if doi and not re.fullmatch(r'10\.\d{4,9}/\S+', doi):
             raise ValueError(f'invalid desk DOI: {doi}')
-        if doi in seen:
+        url = row.get('url')
+        if url:
+            parts = urlsplit(url)
+            if parts.scheme != 'https' or not parts.hostname or parts.username or parts.password or parts.port not in (None, 443):
+                raise ValueError('desk URL must be a public HTTPS article URL')
+        if not doi and not url:
+            raise ValueError('desk entry requires a DOI or publisher URL')
+        key = doi or url
+        if key in seen:
             raise ValueError(f'duplicate desk DOI: {doi}')
-        seen.add(doi)
-        entries.append({'doi':doi, 'title':row.get('title', '')})
+        seen.add(key)
+        entries.append({'doi':doi or None, 'title':row.get('title', ''), **({'url':url} if url else {})})
     return entries
 
 

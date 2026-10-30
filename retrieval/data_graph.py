@@ -43,7 +43,7 @@ def build_acquisition_graph(deps):
             deps.acquisition_papers[state['paper_id']] = meta
         except (ValueError, OSError, httpx.HTTPError) as exc:
             errors.append({'stage':'metadata_lookup', 'url':'https://api.datacite.org', 'error':str(exc)})
-        meta['data_source_urls'] = list(dict.fromkeys(meta.get('data_source_urls', []) + [f"https://doi.org/{meta['doi']}"]))
+        meta['data_source_urls'] = list(dict.fromkeys(meta.get('data_source_urls', []) + ([meta['publisher_url']] if meta.get('publisher_url') else []) + [f"https://doi.org/{meta['doi']}"]))
         deps.acquisition_papers[state['paper_id']] = meta
         result = datasets.discover_data_sources(deps, state["paper_id"])
         direct = set(deps.data_candidates.get(state["paper_id"], {}))

@@ -126,3 +126,24 @@ def test_data_acquisition_is_a_required_step_for_eligible_predictions(tmp_path):
     assert events==['prepare','screen','acquire']
     assert rows[0]['record']['label']['status']=='DE'
     assert rows[0]['data_acquisition']['status']=='partial'
+
+
+def test_desk_accepts_url_only_and_passes_url_to_preparation(tmp_path):
+    url = 'https://www.nature.com/articles/example'
+    desk = tmp_path/'desk.json'; desk.write_text(json.dumps([{'url':url}]))
+    assert load_desk(desk) == [{'doi':None, 'title':'', 'url':url}]
+    inbox = tmp_path/'inbox'
+    def prepare(doi, url=None):
+        assert doi is None and url == 'https://www.nature.com/articles/example'
+        return {**publish(inbox, doi='10.1000/one'), 'doi':'10.1000/one'}
+    rows = run_desk(desk, inbox, tmp_path/'out', prepare, None)
+    assert rows[0]['status'] == 'prepared'
+    assert rows[0]['doi'] == '10.1000/one'
+
+
+def test_verified_paper_preserves_publisher_url(tmp_path):
+    publish(tmp_path)
+    index = tmp_path/'papers.json'; rows = json.loads(index.read_text())
+    rows['p1']['publisher_url'] = 'https://www.nature.com/articles/example'
+    index.write_text(json.dumps(rows))
+    assert load_paper('p1', fixtures=tmp_path, verify=True)['meta']['publisher_url'].startswith('https://')

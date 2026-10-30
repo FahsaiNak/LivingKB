@@ -40,8 +40,22 @@ python screening/run_desk.py --reference-labels screening/fixtures/opkc/human_la
 ```
 
 Use `--desk /path/to/desk.json` to provide a smaller or different desk. The input shape is
-`{"papers":[{"doi":"10.1126/science.abi5273","title":"Optional title"}]}`. Extra desk fields are
-ignored; only DOI and title enter the workflow. Duplicate or malformed DOIs are rejected.
+`{"papers":[{"doi":"10.1126/science.abi5273","title":"Optional title"}]}`.
+Entries may also supply `"url"` with a supported publisher's HTTPS article HTML URL,
+with or without a DOI. For example:
+
+```json
+{"papers":[{"url":"https://www.nature.com/articles/s41467-023-41941-z"}]}
+```
+
+URL-only entries require readable article DOI metadata (`citation_doi`, `dc.identifier`,
+`dc.identifier.doi`, or `prism.doi`). A supplied DOI must agree with that metadata when present.
+The URL is preserved as `publisher_url` in metadata and `papers.json`, separate from the
+actual full-text `source_url`. Acquisition inspects it for supplementary files and dataset
+repository links, including relative links. This adds link discovery, not HTML-to-Markdown
+full-text conversion; existing XML/PDF conversion and validation still apply. Existing public-host,
+redirect and download limits apply; unsupported publishers and blocked pages are reported.
+Extra desk fields are ignored. Duplicate identifiers and malformed DOIs are rejected.
 `--inbox`, `--output` and `--cache-dir` select storage locations. `--offline` requires cached
 network responses; it still uses Ollama unless combined with `--prepare-only`.
 

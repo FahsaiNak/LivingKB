@@ -133,3 +133,22 @@ def test_readme_txt_is_documentation_and_its_deposit_is_followed(data_world):
     assert readme in report['inspected_sources']
     assert 'https://zenodo.org/records/42' in report['inspected_sources']
     assert [a['filename'] for a in report['artifacts']]==['raw.csv']
+
+
+def test_publisher_html_supplies_relative_supplement_and_repository(data_world):
+    publisher = 'https://www.nature.com/articles/example'
+    supplement = 'https://www.nature.com/articles/data/raw.csv'
+    index = data_world.inbox/'papers.json'
+    rows = json.loads(index.read_text()); rows['p1']['publisher_url'] = publisher
+    index.write_text(json.dumps(rows))
+    (data_world.inbox/'p1/paper.md').write_text('# Paper\n## Data availability\nSee publisher website.\n')
+    data_world.domain.max_datasets = 3
+    data_world.http.responses[publisher] = (200, 'text/html',
+        f'<a href="data/raw.csv">Supplement</a><a href="{REPO}">Data repository</a>'.encode())
+    data_world.http.responses[supplement] = (200, 'text/csv', BODY)
+    report = run_acquisition(data_world, paper_id='p1')
+    assert publisher in report['inspected_sources']
+    assert REPO in report['inspected_sources']
+    assert report['data_files_downloaded'] == 2
+    item = next(a for a in report['artifacts'] if a['source_url'] == supplement)
+    assert item['discovered_from'] == publisher

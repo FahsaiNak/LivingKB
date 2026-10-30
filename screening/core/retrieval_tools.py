@@ -36,8 +36,13 @@ class RetrievalTools:
         except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
             return {'delivered':False, 'error':type(exc).__name__, 'message':str(exc)}
 
-    def prepare(self, doi):
-        return self._call('prepare', doi=doi)
+    def prepare(self, doi=None, url=None):
+        inputs = {}
+        if doi:
+            inputs['doi'] = doi
+        if url:
+            inputs['url'] = url
+        return self._call('prepare', **inputs)
 
     def for_paper(self, paper_id):
         if not re.fullmatch(r'[a-zA-Z0-9_]+', paper_id):
