@@ -1,0 +1,783 @@
+{
+  "papers_attempted": 134,
+  "records": 37,
+  "statuses": {
+    "screened": 30,
+    "preparation_failed": 79,
+    "screening_failed": 18,
+    "pending_review": 7
+  },
+  "evaluation": {
+    "eligible": 126,
+    "predicted": 34,
+    "matched": 13,
+    "unmapped": 8,
+    "prediction_accuracy": 0.38235294117647056,
+    "end_to_end_accuracy": 0.10317460317460317
+  },
+  "confusion": [
+    {
+      "reference": "DE",
+      "prediction": "DE",
+      "count": 1
+    },
+    {
+      "reference": "DE",
+      "prediction": "DE-NEA",
+      "count": 8
+    },
+    {
+      "reference": "DE",
+      "prediction": "MO",
+      "count": 1
+    },
+    {
+      "reference": "DE",
+      "prediction": "NA",
+      "count": 1
+    },
+    {
+      "reference": "DE-NEA",
+      "prediction": "DE-NEA",
+      "count": 2
+    },
+    {
+      "reference": "DE-NEA",
+      "prediction": "DME",
+      "count": 1
+    },
+    {
+      "reference": "DE-NEA",
+      "prediction": "MO",
+      "count": 2
+    },
+    {
+      "reference": "DME",
+      "prediction": "DE-NEA",
+      "count": 1
+    },
+    {
+      "reference": "DME",
+      "prediction": "DME",
+      "count": 4
+    },
+    {
+      "reference": "DME",
+      "prediction": "MO",
+      "count": 2
+    },
+    {
+      "reference": "DME",
+      "prediction": "NA",
+      "count": 3
+    },
+    {
+      "reference": "IDED",
+      "prediction": "DE",
+      "count": 1
+    },
+    {
+      "reference": "IDED",
+      "prediction": "DE-NEA",
+      "count": 1
+    },
+    {
+      "reference": "IDED",
+      "prediction": "NA",
+      "count": 1
+    },
+    {
+      "reference": "MO",
+      "prediction": "MO",
+      "count": 5
+    },
+    {
+      "reference": "MO",
+      "prediction": "NA",
+      "count": 2
+    },
+    {
+      "reference": "NA",
+      "prediction": "NA",
+      "count": 1
+    }
+  ],
+  "invalid_records": [
+    {
+      "doi": "10.21203/rs.3.rs-6900680/v1",
+      "errors": [
+        "[] should be non-empty"
+      ]
+    }
+  ],
+  "pending_reviews": 7,
+  "recorded_derived_labels": {
+    "DE-NEA": 12,
+    "DE": 2,
+    "NA": 8,
+    "MO": 10,
+    "DME": 5
+  },
+  "wall_seconds": 6041.622982,
+  "routes": {
+    "full": 37
+  },
+  "tiers": {
+    "small": 11,
+    "large": 26
+  },
+  "model_usage": {
+    "calls": 1005,
+    "prompt_tokens": 1966881,
+    "output_tokens": 203506,
+    "by_model": {
+      "granite4.1:3b": 322,
+      "qwen3:4b": 141,
+      "gemma4:12b": 279,
+      "qwen3:8b": 230,
+      "gpt-oss:20b": 33
+    }
+  },
+  "preparation_tool_calls": 134,
+  "mandatory_acquisition_steps": 19,
+  "logical_model_invocations": 984,
+  "model_invocation_failures": 19,
+  "tool_calls": 482,
+  "tool_errors": 95,
+  "provenance": {
+    "code_commit": "2ea68e9",
+    "configuration": "screening/config.py defaults",
+    "seeded_validated_papers": 55,
+    "source_acquisition_results": "retrieval/outputs/eval/datasets_20261030T171853650039Z_live_patched/results.json",
+    "input_desk": "screening/fixtures/opkc/desk.json",
+    "reference_labels": "post-hoc only",
+    "curator": "pending, no automatic human labels",
+    "kb": "empty to prevent benchmark self-matches",
+    "python": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+    "file_sha256": {
+      "screening/config.py": "beb74d1b958d7c368a08e0b5f67977f7f8156ba065f7317a7d900927d8d8e176",
+      "screening/core/prompts.py": "a8600a333690ea74a0d0c82b44d7710196b8e3868bdba79b309fbd9fc0fa322d",
+      "screening/core/rules.py": "18b17d94a8ea3ad04897dde1ee4f18579b820d3c8c50f8ebebd2323841313430",
+      "screening/fixtures/opkc/desk.json": "7f2579a239995c0598c5c724bd38c0e3b5f1fd55f8259b017f81744180af3123",
+      "screening/schemas/screening_record.schema.json": "af6bb6f6d3735dbec86590f1ba0f5e37dd9fe0eaba7c8aaeb8b245dfcc6e596b"
+    }
+  },
+  "model_versions": [
+    {
+      "name": "qwen3:8b",
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "8.2B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 40960,
+        "embedding_length": 4096,
+        "runner": "ggml"
+      }
+    },
+    {
+      "name": "gpt-oss:20b",
+      "digest": "17052f91a42e97930aa6e28a6c6c06a983e6a58dbb00434885a0cf5313e376f7",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "gptoss",
+        "families": [
+          "gptoss"
+        ],
+        "parameter_size": "20.9B",
+        "quantization_level": "MXFP4",
+        "context_length": 131072,
+        "embedding_length": 2880,
+        "runner": "ggml"
+      }
+    },
+    {
+      "name": "gemma4:12b",
+      "digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+      "details": {
+        "parent_model": "imatrix-20260927-12b/model-q4_K_M.gguf",
+        "format": "gguf",
+        "family": "gemma4",
+        "families": [
+          "gemma4"
+        ],
+        "parameter_size": "11.9B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 3840,
+        "runner": "llamacpp"
+      }
+    },
+    {
+      "name": "granite4.1:3b",
+      "digest": "6fd349357287c7ffc9e38189a93b48ea175d24fc566b38f09cfc564fb7f303eb",
+      "details": {
+        "parent_model": "/Users/runner/.ollama/models/blobs/sha256-662b0626cd58f443baea23559b469df6576a81d349649c59413b36a9fb32eb29",
+        "format": "gguf",
+        "family": "granite",
+        "families": [
+          "granite"
+        ],
+        "parameter_size": "3.4B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 131072,
+        "embedding_length": 2560,
+        "runner": "ggml"
+      }
+    },
+    {
+      "name": "qwen3:4b",
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "4.0B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 2560,
+        "runner": "ggml"
+      }
+    }
+  ],
+  "summary_sha256": "ad6336965ede4ccb98bdedc935350d7f19c5dee03b98c1145a8a6841251b792a",
+  "schema_valid_records": 36,
+  "schema_invalid_details": [
+    {
+      "doi": "10.21203/rs.3.rs-6900680/v1",
+      "status": "pending_review",
+      "reference": "DME",
+      "prediction": "DME",
+      "errors": [
+        {
+          "path": [
+            "facts",
+            "granularity",
+            "evidence"
+          ],
+          "message": "[] should be non-empty"
+        }
+      ]
+    }
+  ],
+  "schema_valid_mapped_predictions": 33,
+  "schema_valid_mapped_matches": 12,
+  "schema_valid_prediction_agreement": 0.36363636363636365,
+  "schema_valid_end_to_end_agreement": 0.09523809523809523,
+  "preparation_failure_reasons": {
+    "every available route failed validation; see attempts": 54,
+    "no open full text found (no PMC XML, preprint XML or open PDF)": 25
+  },
+  "screening_failure_categories": {
+    "truncated_model_json": 9,
+    "empty_model_response": 9
+  },
+  "model_invocation_failures_by_role": {
+    "router": 17,
+    "reader.step": 1,
+    "locator.step": 1
+  },
+  "top_tool_error_results": [
+    {
+      "tool": "search_paper",
+      "error": "no match; try fewer or different words",
+      "count": 43
+    },
+    {
+      "tool": "peek_table",
+      "error": "preview supports CSV, TSV and XLSX; file remains available for review",
+      "count": 7
+    },
+    {
+      "tool": "list_repo_files",
+      "error": "source is not linked to this paper",
+      "count": 6
+    },
+    {
+      "tool": "read_section",
+      "error": "no section 'methods'",
+      "count": 5
+    },
+    {
+      "tool": "peek_table",
+      "error": "bad arguments: ToolBox._t_peek_table() missing 1 required positional argument: 'file'",
+      "count": 4
+    },
+    {
+      "tool": "read_section",
+      "error": "no section 'results'",
+      "count": 4
+    },
+    {
+      "tool": "read_section",
+      "error": "no section 'Data Availability'",
+      "count": 3
+    },
+    {
+      "tool": "read_section",
+      "error": "no section 'data_availability'",
+      "count": 3
+    },
+    {
+      "tool": "peek_table",
+      "error": "source is not linked to this paper",
+      "count": 3
+    },
+    {
+      "tool": "read_section",
+      "error": "no section 'supplementary_material'",
+      "count": 2
+    },
+    {
+      "tool": "read_section",
+      "error": "no section 'supplementary_data'",
+      "count": 2
+    },
+    {
+      "tool": "read_section",
+      "error": "no section 'Methods'",
+      "count": 2
+    }
+  ],
+  "screening_failures": [
+    {
+      "doi": "10.1126/science.abi5273",
+      "error": "LLMError: router: model granite4.1:3b returned invalid JSON twice: Unterminated string starting at: line 1 column 540 (char 539); done_reason=length, output_tokens=4096, content_chars=9236, num_predict=4096"
+    },
+    {
+      "doi": "10.1101/2025.07.02.662782",
+      "error": "LLMError: router: model granite4.1:3b returned invalid JSON twice: Unterminated string starting at: line 1 column 99 (char 98); done_reason=length, output_tokens=4096, content_chars=4155, num_predict=4096"
+    },
+    {
+      "doi": "10.1038/s41564-025-01998-6",
+      "error": "LLMError: router: model granite4.1:3b returned invalid JSON twice: Unterminated string starting at: line 1 column 18701 (char 18700); done_reason=length, output_tokens=4096, content_chars=19326, num_predict=4096"
+    },
+    {
+      "doi": "10.1038/s41591-022-01780-9",
+      "error": "LLMError: router: model granite4.1:3b returned invalid JSON twice: Unterminated string starting at: line 8 column 27 (char 144); done_reason=length, output_tokens=4096, content_chars=7460, num_predict=4096"
+    },
+    {
+      "doi": "10.1101/700401",
+      "error": "LLMError: router: model granite4.1:3b returned invalid JSON twice: Unterminated string starting at: line 1 column 12427 (char 12426); done_reason=length, output_tokens=4096, content_chars=12436, num_predict=4096"
+    },
+    {
+      "doi": "10.3389/fimmu.2018.00323",
+      "error": "LLMError: router: model granite4.1:3b returned invalid JSON twice: Unterminated string starting at: line 166 column 11 (char 12616); done_reason=length, output_tokens=4096, content_chars=12629, num_predict=4096"
+    },
+    {
+      "doi": "10.1126/sciadv.abd5393",
+      "error": "LLMError: router: model granite4.1:3b returned invalid JSON twice: Unterminated string starting at: line 1 column 13655 (char 13654); done_reason=length, output_tokens=4096, content_chars=13655, num_predict=4096"
+    },
+    {
+      "doi": "10.3390/v9080197",
+      "error": "LLMError: router: model granite4.1:3b returned invalid JSON twice: Unterminated string starting at: line 8 column 17 (char 110); done_reason=length, output_tokens=4096, content_chars=4180, num_predict=4096"
+    },
+    {
+      "doi": "10.1016/j.jinf.2020.06.067",
+      "error": "LLMError: router: model granite4.1:3b returned invalid JSON twice: Unterminated string starting at: line 1 column 14251 (char 14250); done_reason=length, output_tokens=4096, content_chars=14251, num_predict=4096"
+    },
+    {
+      "doi": "10.3201/eid1510.091013",
+      "error": "LLMError: reader.step: model gemma4:12b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048"
+    },
+    {
+      "doi": "10.1371/journal.ppat.1003205",
+      "error": "LLMError: router: model granite4.1:3b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048"
+    },
+    {
+      "doi": "10.3201/eid1211.060426",
+      "error": "LLMError: router: model granite4.1:3b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048"
+    },
+    {
+      "doi": "10.1016/s2666-5247(21)00143-9",
+      "error": "LLMError: router: model granite4.1:3b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048"
+    },
+    {
+      "doi": "10.3390/v17101343",
+      "error": "LLMError: router: model granite4.1:3b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048"
+    },
+    {
+      "doi": "10.1371/journal.pbio.3001333",
+      "error": "LLMError: router: model granite4.1:3b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048"
+    },
+    {
+      "doi": "10.1056/nejmc2102507",
+      "error": "LLMError: router: model granite4.1:3b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048"
+    },
+    {
+      "doi": "10.1016/s1473-3099(21)00648-4",
+      "error": "LLMError: router: model granite4.1:3b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048"
+    },
+    {
+      "doi": "10.1371/journal.pcbi.0030240",
+      "error": "LLMError: router: model granite4.1:3b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048"
+    }
+  ],
+  "predictions": [
+    {
+      "doi": "10.1038/s41564-022-01105-z",
+      "status": "screened",
+      "reference": "DE",
+      "prediction": "DE-NEA",
+      "schema_valid": true,
+      "model_responses": 20,
+      "screening_tool_calls": 8
+    },
+    {
+      "doi": "10.1038/s41467-023-41941-z",
+      "status": "screened",
+      "reference": "DE",
+      "prediction": "DE-NEA",
+      "schema_valid": true,
+      "model_responses": 30,
+      "screening_tool_calls": 17
+    },
+    {
+      "doi": "10.1371/journal.pbio.3002463",
+      "status": "screened",
+      "reference": "DE",
+      "prediction": "DE",
+      "schema_valid": true,
+      "model_responses": 24,
+      "screening_tool_calls": 13
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00183-x",
+      "status": "screened",
+      "reference": "DE",
+      "prediction": "DE-NEA",
+      "schema_valid": true,
+      "model_responses": 31,
+      "screening_tool_calls": 13
+    },
+    {
+      "doi": "10.1016/s2213-2600(22)00226-0",
+      "status": "screened",
+      "reference": "DE",
+      "prediction": "DE-NEA",
+      "schema_valid": true,
+      "model_responses": 23,
+      "screening_tool_calls": 8
+    },
+    {
+      "doi": "10.1038/s41591-022-01816-0",
+      "status": "screened",
+      "reference": "DE",
+      "prediction": "DE-NEA",
+      "schema_valid": true,
+      "model_responses": 17,
+      "screening_tool_calls": 5
+    },
+    {
+      "doi": "10.1038/s41467-020-20568-4",
+      "status": "screened",
+      "reference": "DE",
+      "prediction": "DE-NEA",
+      "schema_valid": true,
+      "model_responses": 27,
+      "screening_tool_calls": 14
+    },
+    {
+      "doi": "10.1038/s41467-025-61553-z",
+      "status": "screened",
+      "reference": "DE",
+      "prediction": "DE-NEA",
+      "schema_valid": true,
+      "model_responses": 24,
+      "screening_tool_calls": 16
+    },
+    {
+      "doi": "10.1371/journal.ppat.1012171",
+      "status": "screened",
+      "reference": "DE",
+      "prediction": "NA",
+      "schema_valid": true,
+      "model_responses": 22,
+      "screening_tool_calls": 7
+    },
+    {
+      "doi": "10.1101/2020.03.06.20031856",
+      "status": "screened",
+      "reference": "DE",
+      "prediction": "MO",
+      "schema_valid": true,
+      "model_responses": 22,
+      "screening_tool_calls": 9
+    },
+    {
+      "doi": "10.1038/s41586-020-2196-x",
+      "status": "screened",
+      "reference": "DE",
+      "prediction": "DE-NEA",
+      "schema_valid": true,
+      "model_responses": 21,
+      "screening_tool_calls": 9
+    },
+    {
+      "doi": "10.1007/s40121-025-01235-x",
+      "status": "screened",
+      "reference": "DE-NEA",
+      "prediction": "DE-NEA",
+      "schema_valid": true,
+      "model_responses": 24,
+      "screening_tool_calls": 12
+    },
+    {
+      "doi": "10.1016/s2666-5247(20)30172-5",
+      "status": "screened",
+      "reference": "DE-NEA",
+      "prediction": "MO",
+      "schema_valid": true,
+      "model_responses": 18,
+      "screening_tool_calls": 8
+    },
+    {
+      "doi": "10.1098/rsif.2016.0289",
+      "status": "screened",
+      "reference": "DE-NEA",
+      "prediction": "MO",
+      "schema_valid": true,
+      "model_responses": 19,
+      "screening_tool_calls": 8
+    },
+    {
+      "doi": "10.1038/s44298-025-00132-x",
+      "status": "screened",
+      "reference": "DE-NEA",
+      "prediction": "DME",
+      "schema_valid": true,
+      "model_responses": 36,
+      "screening_tool_calls": 19
+    },
+    {
+      "doi": "10.1001/jamanetworkopen.2021.42796",
+      "status": "screened",
+      "reference": "DE-NEA",
+      "prediction": "DE-NEA",
+      "schema_valid": true,
+      "model_responses": 22,
+      "screening_tool_calls": 13
+    },
+    {
+      "doi": "10.1038/s41467-025-61737-7",
+      "status": "screened",
+      "reference": "DME",
+      "prediction": "MO",
+      "schema_valid": true,
+      "model_responses": 23,
+      "screening_tool_calls": 12
+    },
+    {
+      "doi": "10.1093/ofid/ofac192",
+      "status": "screened",
+      "reference": "DME",
+      "prediction": "DE-NEA",
+      "schema_valid": true,
+      "model_responses": 27,
+      "screening_tool_calls": 18
+    },
+    {
+      "doi": "10.21203/rs.3.rs-6900680/v1",
+      "status": "pending_review",
+      "reference": "DME",
+      "prediction": "DME",
+      "schema_valid": false,
+      "model_responses": 34,
+      "screening_tool_calls": 15
+    },
+    {
+      "doi": "10.1086/652241",
+      "status": "screened",
+      "reference": "DME",
+      "prediction": "DME",
+      "schema_valid": true,
+      "model_responses": 27,
+      "screening_tool_calls": 12
+    },
+    {
+      "doi": "10.1371/journal.pone.0051653",
+      "status": "screened",
+      "reference": "DME",
+      "prediction": "DME",
+      "schema_valid": true,
+      "model_responses": 26,
+      "screening_tool_calls": 12
+    },
+    {
+      "doi": "10.1111/irv.12216",
+      "status": "screened",
+      "reference": "DME",
+      "prediction": "NA",
+      "schema_valid": true,
+      "model_responses": 42,
+      "screening_tool_calls": 23
+    },
+    {
+      "doi": "10.1093/cid/ciaa1706",
+      "status": "pending_review",
+      "reference": "DME",
+      "prediction": "MO",
+      "schema_valid": true,
+      "model_responses": 27,
+      "screening_tool_calls": 15
+    },
+    {
+      "doi": "10.1016/j.cmi.2022.07.010",
+      "status": "screened",
+      "reference": "DME",
+      "prediction": "NA",
+      "schema_valid": true,
+      "model_responses": 21,
+      "screening_tool_calls": 11
+    },
+    {
+      "doi": "10.1016/s0140-6736(03)13412-5",
+      "status": "screened",
+      "reference": "DME",
+      "prediction": "DME",
+      "schema_valid": true,
+      "model_responses": 27,
+      "screening_tool_calls": 17
+    },
+    {
+      "doi": "10.1186/1746-6148-2-3",
+      "status": "screened",
+      "reference": "DME",
+      "prediction": "NA",
+      "schema_valid": true,
+      "model_responses": 25,
+      "screening_tool_calls": 10
+    },
+    {
+      "doi": "10.1016/s2666-5247(23)00005-8",
+      "status": "pending_review",
+      "reference": "IDED",
+      "prediction": "NA",
+      "schema_valid": true,
+      "model_responses": 30,
+      "screening_tool_calls": 18
+    },
+    {
+      "doi": "10.1016/s2666-5247(23)00101-5",
+      "status": "screened",
+      "reference": "IDED",
+      "prediction": "DE-NEA",
+      "schema_valid": true,
+      "model_responses": 30,
+      "screening_tool_calls": 15
+    },
+    {
+      "doi": "10.1371/journal.ppat.1012131",
+      "status": "screened",
+      "reference": "IDED",
+      "prediction": "DE",
+      "schema_valid": true,
+      "model_responses": 21,
+      "screening_tool_calls": 10
+    },
+    {
+      "doi": "10.1038/nature04153",
+      "status": "pending_review",
+      "reference": "MO",
+      "prediction": "MO",
+      "schema_valid": true,
+      "model_responses": 34,
+      "screening_tool_calls": 19
+    },
+    {
+      "doi": "10.1371/journal.pcbi.1002588",
+      "status": "screened",
+      "reference": "MO",
+      "prediction": "MO",
+      "schema_valid": true,
+      "model_responses": 24,
+      "screening_tool_calls": 14
+    },
+    {
+      "doi": "10.1038/nature04795",
+      "status": "screened",
+      "reference": "MO",
+      "prediction": "NA",
+      "schema_valid": true,
+      "model_responses": 27,
+      "screening_tool_calls": 10
+    },
+    {
+      "doi": "10.1001/jamanetworkopen.2021.10071",
+      "status": "screened",
+      "reference": "MO",
+      "prediction": "NA",
+      "schema_valid": true,
+      "model_responses": 19,
+      "screening_tool_calls": 7
+    },
+    {
+      "doi": "10.1016/j.idm.2024.10.008",
+      "status": "pending_review",
+      "reference": "MO",
+      "prediction": "MO",
+      "schema_valid": true,
+      "model_responses": 29,
+      "screening_tool_calls": 18
+    },
+    {
+      "doi": "10.1073/pnas.2011802117",
+      "status": "pending_review",
+      "reference": "MO",
+      "prediction": "MO",
+      "schema_valid": true,
+      "model_responses": 28,
+      "screening_tool_calls": 15
+    },
+    {
+      "doi": "10.32614/rj-2020-020",
+      "status": "screened",
+      "reference": "MO",
+      "prediction": "MO",
+      "schema_valid": true,
+      "model_responses": 18,
+      "screening_tool_calls": 9
+    },
+    {
+      "doi": "10.1038/nature04017",
+      "status": "pending_review",
+      "reference": "NA",
+      "prediction": "NA",
+      "schema_valid": true,
+      "model_responses": 24,
+      "screening_tool_calls": 11
+    }
+  ],
+  "reference_labels_sha256": "a7341b580f229c65605e48c4c811bc29d03f4b4996c5fb474d9a1bc2bcfaa15a",
+  "evaluation_scope": "Mapped OPKC status agreement; DIGESTED maps to DE, IDED and MA remain unmapped. Reference labels were loaded only after predictions were saved.",
+  "measurement_notes": [
+    "Model calls are recorded Ollama responses, including retries and empty responses, not all rejected HTTP attempts.",
+    "Screening tool calls count Reader/Locator/Librarian ToolBox invocations, including errors.",
+    "Preparation invocations and mandatory acquisition graph steps are reported separately; HTTP requests and internal acquisition functions are not counted as screening tools.",
+    "The raw runner scorer includes the one schema-invalid record; schema-valid agreement is additionally reported.",
+    "All produced-record paper hashes were rechecked against saved Markdown."
+  ],
+  "mandatory_acquisition_outcomes": {
+    "acquired": 3,
+    "resource_limited": 2,
+    "partial": 14
+  },
+  "preparation_issue_paper_counts": {
+    "FIDELITY": 17,
+    "R3": 19,
+    "VERSION": 7,
+    "route_fetch_or_conversion_error": 45,
+    "groups_overlap": true
+  },
+  "all_record_paper_hashes_verified": true,
+  "captured_input_hashes_unchanged": true
+}
