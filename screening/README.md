@@ -1,4 +1,95 @@
-# Screening demo
+# Screening-first workflow
+
+Start with a paper desk, prepare validated full text, then run the screening agents. Retrieval is
+called as a tool/subgraph; it does not decide which desk entries may be screened.
+
+```mermaid
+flowchart LR
+    desk[Label-free paper desk] --> prepare[Required paper-preparation tool]
+    prepare --> valid{Valid handoff?}
+    valid -->|yes| screen[Screening graph]
+    valid -->|no| failure[Preparation failure: retry or review]
+    screen -->|data-related prediction| acquire[Required data-acquisition subgraph]
+    screen -->|other prediction| save[Save result]
+    acquire --> save
+```
+
+The default desk has 134 OPKC DOI/title entries. Human statuses are stored separately in
+`fixtures/opkc/human_labels.json`; neither the models nor the retrieval tools receive that file.
+The desk snapshot includes seven `IDED` statuses and one `MA`: preserve them, but exclude them
+from label accuracy because this screener has no corresponding output label. `DIGESTED` maps
+to `DE` only in post-hoc evaluation.
+
+## Run the desk workflow
+
+From the repository root, install both stages in the same environment:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r retrieval/requirements.lock -r screening/requirements.txt
+
+# Prepare Markdown, metadata and papers.json without any model calls.
+python screening/run_desk.py --prepare-only
+
+# Screen prepared papers; requires the local Ollama models in screening/config.py.
+python screening/run_desk.py
+
+# Evaluate derived predictions after the run, without supplying reference labels to agents.
+python screening/run_desk.py --reference-labels screening/fixtures/opkc/human_labels.json
+```
+
+Use `--desk /path/to/desk.json` to provide a smaller or different desk. The input shape is
+`{"papers":[{"doi":"10.1126/science.abi5273","title":"Optional title"}]}`. Extra desk fields are
+ignored; only DOI and title enter the workflow. Duplicate or malformed DOIs are rejected.
+`--inbox`, `--output` and `--cache-dir` select storage locations. `--offline` requires cached
+network responses; it still uses Ollama unless combined with `--prepare-only`.
+
+Paper preparation resolves PMC/Europe PMC full text, preprint XML or open publisher PDFs using
+existing converters and checks. PubMed metadata alone is not full text. Valid cached papers are
+reused; altered content is revalidated. Failed preparation never becomes a screening rejection
+and never publishes acquisition-only, low-fidelity text as a screening handoff.
+
+The preparation inbox contains `papers.json`, `<paper_id>/paper.md` and
+`<paper_id>/<paper_id>.meta.json`. Screening checks the content hash and metadata schema before
+its first model call. Repository tooling uses real paper-linked acquisition and bounded CSV/TSV
+or read-only XLSX previews; it does not fall back to simulated repository fixtures. XLS, RDS, PDF
+and other acquired formats remain available for review, with an explicit unsupported-preview result.
+
+The Locator may call acquisition while gathering evidence. After screening, predictions `DE`,
+`DE-NEA`, `DME`, `DME*` and `DAI` require the data-acquisition subgraph even if the Router took a
+short path. Its report remains separate from the scientific prediction: a failed download does
+not automatically relabel the paper. Each paper has its own file/byte budget and data inbox.
+The legacy `list_repo_files` tool returns acquired files across the paper's linked sources, with
+that scope and per-file provenance stated explicitly.
+
+Human review stays **pending** unless `--interactive` supplies a new human answer. Real desk
+runs never use the synthetic demo's gold-answer curator. Optional `--kb-index` provides prior
+studies; the default is empty to avoid comparing each benchmark paper against itself. KB results
+omit human screening statuses.
+
+Each run saves `outputs/desk/<run>/000.json`, subsequent per-entry files, and `summary.json`.
+Each entry contains the preparation outcome, screening record, separate acquisition report and
+errors. `pending_review` is distinct from `screened`; acquisition errors do not erase predictions.
+The legacy demo's shared status index is not published by this new runner. Post-hoc evaluation
+uses `label.derived`, so curator corrections cannot inflate accuracy; preparation and screening
+failures remain in its end-to-end denominator.
+
+See [verification and limits](../docs/validation/2026-10-30-screening-first.md).
+
+## Tests
+
+Run the suites separately because the two existing stages use distinct top-level `core` packages:
+
+```sh
+.venv/bin/python -m pytest screening/tests -q
+.venv/bin/python -m pytest retrieval/tests -q
+```
+
+The JSON subprocess boundary in `retrieval/tool.py` keeps those packages separate during actual
+runs, too. It is a deterministic tool interface, not another model-driven agent.
+
+## Synthetic demo
 
 This demo screens papers for the Open Pathogen Kinetics Commons (OPKC) and records whether they contain useful individual-level pathogen kinetics data. It uses LangGraph to coordinate agents, with local Ollama models or scripted mock responses.
 

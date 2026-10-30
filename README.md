@@ -20,9 +20,12 @@ None of these are fixed by better ingestion. They need a maintenance cycle with 
 
 ```mermaid
 flowchart LR
-    M["Monitor"] --> R["Retrieval"]
-    R --> S["Screening"]
-    S --> A["Action<br/>recruit / revise / retire"]
+    M["Monitor or curated paper list"] --> D["Screening desk"]
+    D --> P["Prepare paper tool"]
+    P --> S["Screening agents"]
+    S --> R["Data-acquisition tool / subgraph"]
+    R --> A["Action<br/>recruit / revise / retire"]
+    S -. no data acquisition needed .-> A
     A --> H{"Human expert"}
     H -- approved --> P[("Published KB")]
     P --> M
@@ -34,8 +37,8 @@ flowchart LR
 | Agent | Triggered by | Takes | Produces |
 | --- | --- | --- | --- |
 | **Monitor** | Schedule, citation thresholds, upstream changes, or a person | The KB and its watch list | Candidate sources and change events |
-| **Retrieval** | A candidate or change event | Identifiers and links | A processed source: full text plus metadata and provenance |
-| **Screening** | A processed source | The source and a read-only index of the KB | A screening record: evidence-backed facts, an admission label, and the source's relation to existing records |
+| **Paper preparation / data acquisition** | Called by screening | Identifiers and paper-linked sources | Validated full text, metadata, original data files and provenance |
+| **Screening** | A screening desk entry | Paper identifiers, prepared source and a read-only index of the KB | A screening record: evidence-backed facts, an admission label, and the source's relation to existing records |
 | **Action** | A screening record | The record and the affected KB entries | A proposed change (recruit, revise or retire) with a diff, a reason and evidence |
 | **Human expert** | Escalated questions and proposed changes | The question or proposal, with its evidence | A decision, logged as feedback |
 | **Release** | Approved changes | The approved diffs | A versioned, citable dataset with a changelog |
@@ -87,8 +90,8 @@ These cannot be automated:
 | Component | State |
 | --- | --- |
 | Architecture and handoff conventions | Agreed draft |
-| Screening | Runnable LangGraph demo: local models, synthetic papers, tests, shared screening-status index |
-| Retrieval | Explicit LangGraph agent on `feature/retrieval-langgraph`: data-first acquisition from supplied papers, public repository/supplement downloads, validated screening handoff and OPKC evaluation; literature discovery remains a separate mode. Original Pydantic AI implementation remains on `retrieval_agent`. See [retrieval/README.md](retrieval/README.md). |
+| Screening | Screening-first LangGraph desk runner: required paper preparation, real data tools, separate human references and pending review; synthetic demo preserved. See [screening/README.md](screening/README.md). |
+| Retrieval | Reusable preparation and acquisition tools on `feature/retrieval-langgraph`: data-first acquisition from supplied papers, public repository/supplement downloads, validated screening handoff and OPKC evaluation; literature discovery remains a separate mode. Original Pydantic AI implementation remains on `retrieval_agent`. See [retrieval/README.md](retrieval/README.md). |
 | Monitor, Action, Release | Not started |
 
 ## First use case
