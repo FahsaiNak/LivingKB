@@ -1,0 +1,1592 @@
+{
+  "date": "2026-10-31",
+  "production_commit": "25e0172",
+  "trial_only": true,
+  "papers_targeted": 45,
+  "core": {
+    "searches_http200": 7,
+    "searches_rate_limited": 38,
+    "papers_with_verified_matches": 3,
+    "linked_output_lookups_http200": 4,
+    "api_key_used": false,
+    "fulltext_field_publicly_unavailable": true,
+    "rate_limit_evidence": {
+      "doi": "10.1128/iai.29.2.348-355.1980",
+      "status": 429,
+      "rate_headers": {
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-retry-after": "2026-10-31T18:28:57+0000"
+      },
+      "body": ""
+    }
+  },
+  "crossref": {
+    "lookups": 45,
+    "doi_verified": 45,
+    "papers_with_any_link": 43,
+    "links_total": 68,
+    "eligible_candidates": 34,
+    "papers_with_eligible_candidates": 21,
+    "additional_validated_handoffs": 0
+  },
+  "bioc": {
+    "target_pmcs": 15,
+    "http200_no_result": 14,
+    "rate_limited": 1,
+    "retry": {
+      "doi": "10.1001/jama.2020.3786",
+      "pmcid": "PMC7066521",
+      "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC7066521/unicode",
+      "status": 429,
+      "content_type": "text/html",
+      "bytes": 899,
+      "documents": 0,
+      "response_preview": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n <head>\r\n  <meta http-equiv=\"refresh\" content=\"\">\r\n  <title>Too Many Requests</title>"
+    },
+    "known_accessible_control_returned_fulltext": true
+  },
+  "trial_downloads": {
+    "candidate_records": 41,
+    "candidate_urls_attempted": 41,
+    "initial_outcomes": {
+      "html_not_fulltext": 3,
+      "http_failure": 24,
+      "request_or_conversion_failed": 4,
+      "fulltext_version_unverified": 2,
+      "unsupported_response_format": 8
+    },
+    "elsevier_explicit_full_view_401": 8,
+    "degruyter_xml_status": 202
+  },
+  "validated_trial_recoveries": 1,
+  "recovered_paper": {
+    "doi": "10.1093/aje/kwm375",
+    "source_url": "https://hal.inrae.fr/hal-02668741/document",
+    "source_sha256": "c4ae9b8b45429d0cb6bb9589d1fb87d560799f5ae9a365e2d6d84d776f0bf6dd",
+    "pages": 12,
+    "characters": 58332,
+    "fidelity": 1.0,
+    "issues": [
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      }
+    ],
+    "publisher_version_evidence": {
+      "pdf_page": 2,
+      "journal": "American Journal of Epidemiology",
+      "citation": "Am J Epidemiol 2008;167:775\u2013785",
+      "doi": "10.1093/aje/kwm375",
+      "publication_date": "January 29, 2008",
+      "format": "publisher typeset page with journal, volume, issue, pagination and DOI"
+    },
+    "delivered": true,
+    "trial_only": true,
+    "screening_loader_valid": true,
+    "content_hash": "sha256:e192240b030498983b736ef83b1da95ae72a0c8cd3be3e8bf8e18f7354248398"
+  },
+  "production_pipeline_coverage": {
+    "prepared": 74,
+    "unresolved": 60,
+    "total": 134,
+    "not_rerun": true
+  },
+  "accumulated_artifacts_including_trial": {
+    "prepared": 75,
+    "unresolved": 59,
+    "total": 134
+  },
+  "production_integration": false,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "new_screening_records": 0,
+  "evidence_directory": "retrieval/outputs/additional-api-20261031",
+  "baseline_sha256": "ad6336965ede4ccb98bdedc935350d7f19c5dee03b98c1145a8a6841251b792a",
+  "results": [
+    {
+      "doi": "10.1038/s41564-024-01668-z",
+      "title": "Low-dose dengue virus 3 human challenge model: a phase 1 open-label study",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1038/s41564-024-01668-z%22&limit=5",
+          "status": 200,
+          "content_type": "application/json",
+          "bytes": 95,
+          "response_file": "responses/1b9958cad998d6dfb5261b95.body"
+        },
+        "total_hits": 0,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 3
+      },
+      "bioc": null,
+      "candidate_count": 2,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://www.nature.com/articles/s41564-024-01668-z.pdf",
+          "status": 200,
+          "outcome": "html_not_fulltext"
+        },
+        {
+          "provider": "crossref",
+          "url": "https://www.nature.com/articles/s41564-024-01668-z",
+          "status": 200,
+          "outcome": "html_not_fulltext"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1093/cid/ciaa344",
+      "title": "Antibody Responses to SARS-CoV-2 in Patients With Novel Coronavirus Disease 2019",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1093/cid/ciaa344%22&limit=5",
+          "status": 200,
+          "content_type": "application/json",
+          "bytes": 1729,
+          "response_file": "responses/808a90d6ba1021bff35ea88f.body"
+        },
+        "total_hits": 1,
+        "verified_matches": 1
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 3
+      },
+      "bioc": {
+        "pmcid": "PMC7184337",
+        "request": {
+          "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC7184337/unicode",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 6140,
+          "response_file": "responses/180f8b6a232271b23ed10471.body"
+        },
+        "documents": 0,
+        "has_passages": false,
+        "response_preview": "[Error] : No result can be found. <BR><HR><B> - https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/[pmcoa|pubmed].cgi/"
+      },
+      "candidate_count": 2,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://academic.oup.com/cid/article-pdf/71/16/2027/34393358/ciaa344.pdf",
+          "status": 403,
+          "outcome": "http_failure"
+        },
+        {
+          "provider": "crossref",
+          "url": "https://academic.oup.com/cid/advance-article-pdf/doi/10.1093/cid/ciaa344/33707435/ciaa344.pdf",
+          "status": 403,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1093/cid/ciaa310",
+      "title": "Profiling Early Humoral Response to Diagnose Novel Coronavirus Disease (COVID-19)",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1093/cid/ciaa310%22&limit=5",
+          "status": 200,
+          "content_type": "application/json",
+          "bytes": 95,
+          "response_file": "responses/c7a7d217f53218bdf0a8d52e.body"
+        },
+        "total_hits": 0,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 3
+      },
+      "bioc": {
+        "pmcid": "PMC7184472",
+        "request": {
+          "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC7184472/unicode",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 6140,
+          "response_file": "responses/991780793f6cd361b41b7679.body"
+        },
+        "documents": 0,
+        "has_passages": false,
+        "response_preview": "[Error] : No result can be found. <BR><HR><B> - https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/[pmcoa|pubmed].cgi/"
+      },
+      "candidate_count": 2,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://academic.oup.com/cid/article-pdf/71/15/778/33538200/ciaa310.pdf",
+          "status": 403,
+          "outcome": "http_failure"
+        },
+        {
+          "provider": "crossref",
+          "url": "https://academic.oup.com/cid/advance-article-pdf/doi/10.1093/cid/ciaa310/33096254/ciaa310.pdf",
+          "status": 403,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1001/jama.2020.3786",
+      "title": "Detection of SARS-CoV-2 in Different Types of Clinical Specimens",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1001/jama.2020.3786%22&limit=5",
+          "status": 200,
+          "content_type": "application/json",
+          "bytes": 95,
+          "response_file": "responses/19d44a34ad0e53cc8b76ef8d.body"
+        },
+        "total_hits": 0,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": {
+        "pmcid": "PMC7066521",
+        "request": {
+          "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC7066521/unicode",
+          "status": 429,
+          "content_type": "text/html",
+          "bytes": 899,
+          "response_file": "responses/93105e86f6f7dfb71f663021.body"
+        },
+        "documents": 0,
+        "has_passages": false,
+        "response_preview": "<!DOCTYPE html>\n<html lang=\"en\">\n <head>\n  <meta http-equiv=\"refresh\" content=\"\">\n  <title>Too Many Requests</title>\n  <"
+      },
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1093/aje/kwm375",
+      "title": "Time lines of infection and disease in human influenza: a review of volunteer challenge studies",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1093/aje/kwm375%22&limit=5",
+          "status": 200,
+          "content_type": "application/json",
+          "bytes": 5961,
+          "response_file": "responses/b55d471f2866a4827135df2c.body"
+        },
+        "total_hits": 1,
+        "verified_matches": 1
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": null,
+      "candidate_count": 5,
+      "downloads": [
+        {
+          "provider": "core_output",
+          "url": "https://prodinra.inra.fr/ft/3E34C110-6EEA-4F92-A0FC-652AA55C0C29",
+          "outcome": "request_or_conversion_failed",
+          "error": "gaierror: [Errno 8] nodename nor servname provided, or not known"
+        },
+        {
+          "provider": "core_output",
+          "url": "https://prodinra.inra.fr/record/22553",
+          "outcome": "request_or_conversion_failed",
+          "error": "gaierror: [Errno 8] nodename nor servname provided, or not known"
+        },
+        {
+          "provider": "core_output",
+          "url": "https://hal.inrae.fr/hal-02668741/document",
+          "status": 200,
+          "outcome": "fulltext_version_unverified"
+        },
+        {
+          "provider": "core_output",
+          "url": "https://hal.inrae.fr/hal-02668741/file/carrat_1.pdf",
+          "status": 200,
+          "outcome": "fulltext_version_unverified"
+        },
+        {
+          "provider": "core_output",
+          "url": "https://hal.inrae.fr/hal-02668741",
+          "status": 200,
+          "outcome": "html_not_fulltext"
+        }
+      ],
+      "validated_trial_recovery": true
+    },
+    {
+      "doi": "10.7326/0003-4819-151-7-200910060-00142",
+      "title": "Facemasks and hand hygiene to prevent influenza transmission in households: a cluster randomized trial",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.7326/0003-4819-151-7-200910060-00142%22&limit=5",
+          "status": 200,
+          "content_type": "application/json",
+          "bytes": 4207,
+          "response_file": "responses/a820c7b42b4db154a5d0a975.body"
+        },
+        "total_hits": 1,
+        "verified_matches": 1
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 2
+      },
+      "bioc": null,
+      "candidate_count": 4,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://www.acpjournals.org/doi/pdf/10.7326/0003-4819-151-7-200910060-00142",
+          "status": 403,
+          "outcome": "http_failure"
+        },
+        {
+          "provider": "crossref",
+          "url": "https://www.acpjournals.org/doi/full-xml/10.7326/0003-4819-151-7-200910060-00142",
+          "status": 403,
+          "outcome": "http_failure"
+        },
+        {
+          "provider": "core_output",
+          "url": "https://library.hku.hk:4550/resserv?sid=HKU:IR&issn=0003-4819&volume=151&issue=7&spage=437&epage=446&date=2009&atitle=Facemasks+and+hand+hygiene+to+prevent+influenza+transmission+in+households:+a+cluster+randomized+trial",
+          "outcome": "request_or_conversion_failed",
+          "error": "ValueError: dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "provider": "core_output",
+          "url": "https://hub.hku.hk/handle/10722/86684",
+          "status": 403,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1016/j.antiviral.2004.04.005",
+      "title": "Experimental infection of humans with A2 respiratory syncytial virus",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1016/j.antiviral.2004.04.005%22&limit=5",
+          "status": 200,
+          "content_type": "application/json",
+          "bytes": 95,
+          "response_file": "responses/7119c3c503ee1c9fae8d4a7b.body"
+        },
+        "total_hits": 0,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 2
+      },
+      "bioc": null,
+      "candidate_count": 2,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://api.elsevier.com/content/article/PII:S0166354204000932?httpAccept=text/xml",
+          "status": 200,
+          "outcome": "unsupported_response_format"
+        },
+        {
+          "provider": "crossref",
+          "url": "https://api.elsevier.com/content/article/PII:S0166354204000932?httpAccept=text/plain",
+          "status": 400,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1128/iai.29.2.348-355.1980",
+      "title": "Evaluation of influenza A/Hong Kong/123/77 (H1N1) ts-1A2 and cold-adapted recombinant viruses in seronegative adult volunteers",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1128/iai.29.2.348-355.1980%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/ee05615f7f240a01aef50cc5.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 2
+      },
+      "bioc": {
+        "pmcid": "PMC551124",
+        "request": {
+          "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC551124/unicode",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 6140,
+          "response_file": "responses/f0e8078bf63569543b973b9a.body"
+        },
+        "documents": 0,
+        "has_passages": false,
+        "response_preview": "[Error] : No result can be found. <BR><HR><B> - https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/[pmcoa|pubmed].cgi/"
+      },
+      "candidate_count": 1,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://journals.asm.org/doi/pdf/10.1128/iai.29.2.348-355.1980",
+          "status": 403,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1016/j.antiviral.2020.104763",
+      "title": "Clinical and virological responses to a broad-spectrum human monoclonal antibody in an influenza virus challenge study",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1016/j.antiviral.2020.104763%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/e5a8f597226de9c68b725e7d.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 2
+      },
+      "bioc": null,
+      "candidate_count": 2,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://api.elsevier.com/content/article/PII:S0166354219307260?httpAccept=text/xml",
+          "status": 200,
+          "outcome": "unsupported_response_format"
+        },
+        {
+          "provider": "crossref",
+          "url": "https://api.elsevier.com/content/article/PII:S0166354219307260?httpAccept=text/plain",
+          "status": 400,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1056/nejmoa2116154",
+      "title": "Vaccine Efficacy in Adults in a Respiratory Syncytial Virus Challenge Study",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1056/nejmoa2116154%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/e46a010edc97fb5fb5eaf5d5.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": null,
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1093/cid/civ909",
+      "title": "The Dynamic Relationship Between Clinical Symptomatology and Viral Shedding in Naturally Acquired Seasonal and Pandemic Influenza Virus Infections",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1093/cid/civ909%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/e9221497d58eba621c58247d.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 2
+      },
+      "bioc": {
+        "pmcid": "PMC4725380",
+        "request": {
+          "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC4725380/unicode",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 6140,
+          "response_file": "responses/0b4775eaa33329d58cc50eba.body"
+        },
+        "documents": 0,
+        "has_passages": false,
+        "response_preview": "[Error] : No result can be found. <BR><HR><B> - https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/[pmcoa|pubmed].cgi/"
+      },
+      "candidate_count": 1,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://academic.oup.com/cid/article-pdf/62/4/431/16788146/civ909.pdf",
+          "status": 403,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1172/jci1355",
+      "title": "Local and systemic cytokine responses during experimental human influenza A virus infection. Relation to symptom formation and host defense",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1172/jci1355%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/c714919483d38b01bfd565a0.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": {
+        "pmcid": "PMC508608",
+        "request": {
+          "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC508608/unicode",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 6140,
+          "response_file": "responses/799c3a6ceb77326ee5c98541.body"
+        },
+        "documents": 0,
+        "has_passages": false,
+        "response_preview": "[Error] : No result can be found. <BR><HR><B> - https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/[pmcoa|pubmed].cgi/"
+      },
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.3851/imp2629",
+      "title": "Comparing influenza and RSV viral and disease dynamics in experimentally infected adults predicts clinical effectiveness of RSV antivirals",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.3851/imp2629%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/902d2e4ec57244c87a790b18.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 2
+      },
+      "bioc": null,
+      "candidate_count": 1,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://journals.sagepub.com/doi/pdf/10.3851/IMP2629",
+          "status": 403,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1111/j.1469-0691.2010.03399.x",
+      "title": "Prolonged viral shedding in pandemic influenza A(H1N1): clinical significance and viral load analysis in hospitalized patients",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1111/j.1469-0691.2010.03399.x%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/670b2b84ce449725efe4658b.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 2
+      },
+      "bioc": null,
+      "candidate_count": 2,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://api.elsevier.com/content/article/PII:S1198743X1462944X?httpAccept=text/xml",
+          "status": 200,
+          "outcome": "unsupported_response_format"
+        },
+        {
+          "provider": "crossref",
+          "url": "https://api.elsevier.com/content/article/PII:S1198743X1462944X?httpAccept=text/plain",
+          "status": 400,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1093/cid/ciaa638",
+      "title": "Predicting Infectious Severe Acute Respiratory Syndrome Coronavirus 2 From Diagnostic Samples",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1093/cid/ciaa638%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/be4cc97dc0d7d2ef0551a9e5.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 3
+      },
+      "bioc": {
+        "pmcid": "PMC7314198",
+        "request": {
+          "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC7314198/unicode",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 6140,
+          "response_file": "responses/a3b434f8df703d08611b3a20.body"
+        },
+        "documents": 0,
+        "has_passages": false,
+        "response_preview": "[Error] : No result can be found. <BR><HR><B> - https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/[pmcoa|pubmed].cgi/"
+      },
+      "candidate_count": 2,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://academic.oup.com/cid/article-pdf/71/10/2663/34933379/ciaa638.pdf",
+          "status": 403,
+          "outcome": "http_failure"
+        },
+        {
+          "provider": "crossref",
+          "url": "https://academic.oup.com/cid/advance-article-pdf/doi/10.1093/cid/ciaa638/33688879/ciaa638.pdf",
+          "status": 403,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1093/cid/ciq026",
+      "title": "Viral shedding duration of pandemic influenza A H1N1 virus during an elementary school outbreak--Pennsylvania, May-June 2009",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1093/cid/ciq026%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/adf19d5aa418a0db1ece6f8d.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": null,
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1086/656582",
+      "title": "Household transmission of the 2009 pandemic A/H1N1 influenza virus: elevated laboratory\u2010confirmed secondary attack rates and evidence of asymptomatic infections",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1086/656582%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/29e2a9bbdaf2281711270486.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": null,
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1093/infdis/jis450",
+      "title": "Longitudinal study of influenza molecular viral shedding in Hutterite communities",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1093/infdis/jis450%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/5a42e5de4b81731de0833c0d.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": null,
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1093/aje/kwq071",
+      "title": "Shedding and transmission of novel influenza virus A/H1N1 infection in households--Germany, 2009",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1093/aje/kwq071%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/cff9a30a83d243f2a900567e.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": null,
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1001/jamainternmed.2022.1827",
+      "title": "Comparison of Home Antigen Testing With RT-PCR and Viral Culture During the Course of SARS-CoV-2 Infection",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1001/jamainternmed.2022.1827%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/e5a39c489637aa59a460dbef.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": {
+        "pmcid": "PMC9055515",
+        "request": {
+          "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC9055515/unicode",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 6140,
+          "response_file": "responses/95ac9bcdafb09e8161f0e0ad.body"
+        },
+        "documents": 0,
+        "has_passages": false,
+        "response_preview": "[Error] : No result can be found. <BR><HR><B> - https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/[pmcoa|pubmed].cgi/"
+      },
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1007/978-1-4684-5239-6_7",
+      "title": "Influenza in Man",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1007/978-1-4684-5239-6_7%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/2d1a471268e91d94a6de3ab6.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": null,
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1177/003335490912400205",
+      "title": "Does influenza transmission occur from asymptomatic infection or prior to symptom onset?",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1177/003335490912400205%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/974562f29bfef49afafb0ded.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 2
+      },
+      "bioc": {
+        "pmcid": "PMC2646474",
+        "request": {
+          "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC2646474/unicode",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 6140,
+          "response_file": "responses/d0a2de644d5faab4ea159551.body"
+        },
+        "documents": 0,
+        "has_passages": false,
+        "response_preview": "[Error] : No result can be found. <BR><HR><B> - https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/[pmcoa|pubmed].cgi/"
+      },
+      "candidate_count": 1,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://journals.sagepub.com/doi/pdf/10.1177/003335490912400205",
+          "status": 403,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1093/cid/ciq028",
+      "title": "Serial intervals and the temporal distribution of secondary infections within households of 2009 pandemic influenza A (H1N1): implications for influenza control recommendations",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1093/cid/ciq028%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/7d32910c4414e84d4b96e96c.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": {
+        "pmcid": "PMC3106264",
+        "request": {
+          "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC3106264/unicode",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 6140,
+          "response_file": "responses/94030d7f1f0968744c3216ce.body"
+        },
+        "documents": 0,
+        "has_passages": false,
+        "response_preview": "[Error] : No result can be found. <BR><HR><B> - https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/[pmcoa|pubmed].cgi/"
+      },
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1002/jmv.21664",
+      "title": "Viral load in patients infected with pandemic H1N1 2009 influenza A virus",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1002/jmv.21664%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/eede398a054f01c64e76307f.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 2
+      },
+      "bioc": {
+        "pmcid": "PMC7167040",
+        "request": {
+          "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC7167040/unicode",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 6140,
+          "response_file": "responses/89aa626fe58aede1e5e65cfc.body"
+        },
+        "documents": 0,
+        "has_passages": false,
+        "response_preview": "[Error] : No result can be found. <BR><HR><B> - https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/[pmcoa|pubmed].cgi/"
+      },
+      "candidate_count": 1,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2Fjmv.21664",
+          "status": 400,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.3181/00379727-122-31255",
+      "title": "Human influenza resulting from aerosol inhalation",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.3181/00379727-122-31255%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/8172a9f8c876986c430eb656.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 0
+      },
+      "bioc": null,
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1001/jama.1996.03530280047035",
+      "title": "Safety and efficacy of the neuraminidase inhibitor GG167 in experimental human influenza",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1001/jama.1996.03530280047035%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/538381d3412bd1c6d295cf03.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": null,
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1016/s0140-6736(09)62126-7",
+      "title": "Incidence of 2009 pandemic influenza A H1N1 infection in England: a cross-sectional serological study",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1016/s0140-6736%2809%2962126-7%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/3a4713981267a196e3863e9d.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 2
+      },
+      "bioc": null,
+      "candidate_count": 2,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://api.elsevier.com/content/article/PII:S0140673609621267?httpAccept=text/xml",
+          "status": 200,
+          "outcome": "unsupported_response_format"
+        },
+        {
+          "provider": "crossref",
+          "url": "https://api.elsevier.com/content/article/PII:S0140673609621267?httpAccept=text/plain",
+          "status": 400,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1086/314938",
+      "title": "Nasal cytokine and chemokine responses in experimental influenza A virus infection: results of a placebo-controlled trial of intravenous zanamivir treatment",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1086/314938%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/3d684fda97932fbeaec25112.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": null,
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1126/science.1086478",
+      "title": "Transmission dynamics of the etiological agent of SARS in Hong Kong: impact of public health interventions",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1126/science.1086478%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/91607b80cf19a8a3ef16ce5c.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": null,
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1126/science.1086616",
+      "title": "Transmission dynamics and control of severe acute respiratory syndrome",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1126/science.1086616%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/4bc5ae5657deeb85d993533a.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": {
+        "pmcid": "PMC2760158",
+        "request": {
+          "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC2760158/unicode",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 6140,
+          "response_file": "responses/d40d9eef253b279d3bcf0a6f.body"
+        },
+        "documents": 0,
+        "has_passages": false,
+        "response_preview": "[Error] : No result can be found. <BR><HR><B> - https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/[pmcoa|pubmed].cgi/"
+      },
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1128/cvi.00229-08",
+      "title": "Kinetics of decline of maternal measles virus-neutralizing antibodies in sera of infants in France in 2006",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1128/cvi.00229-08%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/2dc7771a3d77e247f5ad3c52.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 2
+      },
+      "bioc": {
+        "pmcid": "PMC2593172",
+        "request": {
+          "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC2593172/unicode",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 6140,
+          "response_file": "responses/030c0140bc1a46477c49eb28.body"
+        },
+        "documents": 0,
+        "has_passages": false,
+        "response_preview": "[Error] : No result can be found. <BR><HR><B> - https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/[pmcoa|pubmed].cgi/"
+      },
+      "candidate_count": 1,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://journals.asm.org/doi/pdf/10.1128/CVI.00229-08",
+          "status": 403,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1515/ijb-2013-0026",
+      "title": "Latent conditional individual-level models for infectious disease modeling",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1515/ijb-2013-0026%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/e3c2f30432c9cf5bda81138c.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 2
+      },
+      "bioc": null,
+      "candidate_count": 1,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://www.degruyterbrill.com/document/doi/10.1515/ijb-2013-0026/xml",
+          "outcome": "request_or_conversion_failed",
+          "error": "ValueError: dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1126/science.1065973",
+      "title": "Dynamics of the 2001 UK foot and mouth epidemic: stochastic dispersal in a heterogeneous landscape",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1126/science.1065973%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/12d55ba009abaeb790e573b9.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": null,
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1007/82_2022_257",
+      "title": "Controlled Human Infection Challenge Studies with RSV",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1007/82_2022_257%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/1f8fe21baacf7b69d6f7ef7d.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": null,
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1016/j.epidem.2025.100843",
+      "title": "Modelling the dynamics of SARS-CoV-2 during the first 14 days of infection",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1016/j.epidem.2025.100843%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/3b29e196809840b9c3dc3dcf.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 2
+      },
+      "bioc": null,
+      "candidate_count": 2,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://api.elsevier.com/content/article/PII:S1755436525000313?httpAccept=text/xml",
+          "status": 200,
+          "outcome": "unsupported_response_format"
+        },
+        {
+          "provider": "crossref",
+          "url": "https://api.elsevier.com/content/article/PII:S1755436525000313?httpAccept=text/plain",
+          "status": 400,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1128/jvi.01623-05",
+      "title": "Kinetics of influenza A virus infection in humans",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1128/jvi.01623-05%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/834d623faf69f05d5fc29e71.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 2
+      },
+      "bioc": {
+        "pmcid": "PMC1563736",
+        "request": {
+          "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC1563736/unicode",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 6140,
+          "response_file": "responses/261b507a1b8b7bbb3ef7590a.body"
+        },
+        "documents": 0,
+        "has_passages": false,
+        "response_preview": "[Error] : No result can be found. <BR><HR><B> - https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/[pmcoa|pubmed].cgi/"
+      },
+      "candidate_count": 1,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://journals.asm.org/doi/pdf/10.1128/JVI.01623-05",
+          "status": 403,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1093/aje/kwh092",
+      "title": "Containing pandemic influenza with antiviral agents",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1093/aje/kwh092%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/bd1ad218beb06dde3d52997a.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": null,
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1073/pnas.0307506101",
+      "title": "Factors that make an infectious disease outbreak controllable",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1073/pnas.0307506101%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/960aaa0f78044cb101704828.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": {
+        "pmcid": "PMC395937",
+        "request": {
+          "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC395937/unicode",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 6140,
+          "response_file": "responses/7dd983a00f403f5817091ea9.body"
+        },
+        "documents": 0,
+        "has_passages": false,
+        "response_preview": "[Error] : No result can be found. <BR><HR><B> - https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/[pmcoa|pubmed].cgi/"
+      },
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1016/0025-5564(85)90064-1",
+      "title": "A mathematical model for the global spread of influenza",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1016/0025-5564%2885%2990064-1%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/082f3ac3eaf631df2a60599f.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 2
+      },
+      "bioc": null,
+      "candidate_count": 2,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://api.elsevier.com/content/article/PII:0025556485900641?httpAccept=text/xml",
+          "status": 200,
+          "outcome": "unsupported_response_format"
+        },
+        {
+          "provider": "crossref",
+          "url": "https://api.elsevier.com/content/article/PII:0025556485900641?httpAccept=text/plain",
+          "status": 400,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.18637/jss.v098.i10",
+      "title": "Continuous Time Individual-Level Models of Infectious Disease: Package EpiILMCT",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.18637/jss.v098.i10%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/f99c1a25bfcaff47de65934c.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 0
+      },
+      "bioc": null,
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.2217/fmb.13.9",
+      "title": "Rapid antigen-based testing for respiratory syncytial virus: moving diagnostics from bench to bedside?",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.2217/fmb.13.9%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/f7dfbaa2b141e5dc83c923ab.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": null,
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1056/nejmp2025631",
+      "title": "Rethinking Covid-19 Test Sensitivity - A Strategy for Containment",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1056/nejmp2025631%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/cec90f8094ca7a730f6ddbe1.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": null,
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1016/s0140-6736(00)02061-4",
+      "title": "Time from HIV-1 seroconversion to AIDS and death before widespread use of highly-active antiretroviral therapy: a collaborative re-analysis",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1016/s0140-6736%2800%2902061-4%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/0bc83154b395f68295a64bbb.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 2
+      },
+      "bioc": null,
+      "candidate_count": 2,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://api.elsevier.com/content/article/PII:S0140673600020614?httpAccept=text/xml",
+          "status": 200,
+          "outcome": "unsupported_response_format"
+        },
+        {
+          "provider": "crossref",
+          "url": "https://api.elsevier.com/content/article/PII:S0140673600020614?httpAccept=text/plain",
+          "status": 400,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00416-x",
+      "title": "Trends in infection incidence and antimicrobial resistance in the US Veterans Affairs Healthcare System: a nationwide retrospective cohort study (2007-22)",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1016/s1473-3099%2824%2900416-x%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/dfeaaae92872789d6d901b75.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 2
+      },
+      "bioc": null,
+      "candidate_count": 2,
+      "downloads": [
+        {
+          "provider": "crossref",
+          "url": "https://api.elsevier.com/content/article/PII:S147330992400416X?httpAccept=text/xml",
+          "status": 200,
+          "outcome": "unsupported_response_format"
+        },
+        {
+          "provider": "crossref",
+          "url": "https://api.elsevier.com/content/article/PII:S147330992400416X?httpAccept=text/plain",
+          "status": 400,
+          "outcome": "http_failure"
+        }
+      ],
+      "validated_trial_recovery": false
+    },
+    {
+      "doi": "10.1093/imammb/14.2.85",
+      "title": "Validating mathematical models of plant-disease progress in space and time",
+      "core": {
+        "request": {
+          "url": "https://api.core.ac.uk/v3/search/works/?q=doi%3A%2210.1093/imammb/14.2.85%22&limit=5",
+          "status": 429,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "response_file": "responses/737fcd4f871f70dcae15d284.body"
+        },
+        "total_hits": null,
+        "verified_matches": 0
+      },
+      "crossref": {
+        "doi_verified": true,
+        "links_total": 1
+      },
+      "bioc": null,
+      "candidate_count": 0,
+      "downloads": [],
+      "validated_trial_recovery": false
+    }
+  ]
+}
