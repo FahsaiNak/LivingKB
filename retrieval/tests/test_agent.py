@@ -64,6 +64,8 @@ def world(tmp_path, monkeypatch):
                         lambda http, q, n=10: (len(records), list(records.values())))
     monkeypatch.setattr(sources, "epmc_by_doi", lambda http, doi: records.get(sources.normalize_doi(doi)))
     monkeypatch.setattr(sources, "epmc_fulltext_xml", lambda http, pmcid: xml)
+    monkeypatch.setattr(sources, "pmc_oai_xml", lambda *a: None)
+    monkeypatch.setattr(sources, "pmc_by_title", lambda *a: None)
     monkeypatch.setattr(sources, "openalex_work", lambda http, doi: (None, None))
     monkeypatch.setattr(sources, "preprint_versions", lambda http, doi: [])
     kb = tmp_path / "kb.csv"

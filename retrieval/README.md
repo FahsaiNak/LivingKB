@@ -103,6 +103,15 @@ labeled `version: author_manuscript` with a warning. A failed PDF's validation d
 trying the next candidate. Failed preparations expose per-attempt `failure_type` and aggregate
 `failure_types`, distinguishing source, download, conversion, validation and version problems.
 
+When DOI metadata has no PMCID, preparation searches PMC by title through NCBI ESearch
+and ESummary (up to five candidates). Both the normalized title and DOI must match;
+title similarity alone never establishes identity. Successful title discovery is recorded
+in `retrieval.pmc_discovery`. Existing PMCIDs are reused without another title search.
+The `jats_pmc_oai` route retrieves JATS directly through PMC's OAI-PMH API, retaining
+the exact source URL and requiring an embedded matching DOI. Full-text format errors
+are recorded as unavailable sources. This route uses the supported API rather than
+scraping PMC article pages; appearing in PMC does not guarantee API full-text availability.
+
 Paper preparation resolves versions automatically. For bioRxiv/medRxiv and arXiv preprint
 inputs, it checks the site's publication link before retrieving. After a wrong-version failure,
 it checks the linked preprint or the bioRxiv/medRxiv publication index for a verified newer DOI.

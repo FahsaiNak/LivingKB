@@ -6,6 +6,7 @@ No API keys are needed.
 """
 import re
 import json
+import time
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import quote, urljoin
@@ -103,6 +104,69 @@ def epmc_search(http, query, limit=10):
 def epmc_by_doi(http, doi):
     hits = epmc_search(http, f'DOI:"{normalize_doi(doi)}"', limit=3)
     return next((h for h in hits if h["doi"] == normalize_doi(doi)), None)
+
+
+def pmc_by_title(http, title, doi):
+    """Search PMC by title; accept only an exact normalized title and DOI match."""
+    words = re.findall(r'\w+', _abstract_text(title).casefold())
+    if not words:
+        return None
+    base = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
+    query = quote('"' + ' '.join(words) + '"[Title]')
+    search_url = base + f'esearch.fcgi?db=pmc&term={query}&retmode=json&retmax=5'
+    time.sleep(0.4)  # E-utilities permits at most three unauthenticated requests/s.
+    data = http.get_json(search_url)
+    if not data or 'esearchresult' not in data:
+        raise ValueError('PMC title search failed; see HTTP log')
+    ids = [str(i) for i in data.get('esearchresult', {}).get('idlist', [])
+           if re.fullmatch(r'\d+', str(i))][:5]
+    if not ids:
+        return None
+    time.sleep(0.4)
+    data = http.get_json(base + f'esummary.fcgi?db=pmc&id={",".join(ids)}&retmode=json')
+    if not data or 'result' not in data:
+        raise ValueError('PMC title summary failed; see HTTP log')
+    for uid in ids:
+        record = data.get('result', {}).get(uid, {})
+        candidate = re.findall(r'\w+', _abstract_text(record.get('title', '')).casefold())
+        dois = {normalize_doi(a.get('value')) for a in record.get('articleids', [])
+                if a.get('idtype') == 'doi'}
+        if candidate == words and dois == {normalize_doi(doi)}:
+            return {'pmcid': 'PMC' + uid, 'method': 'title_search', 'evidence_url': search_url}
+    return None
+
+
+def pmc_oai_url(pmcid):
+    if not re.fullmatch(r'PMC\d+', pmcid):
+        raise ValueError('invalid PMCID')
+    return ('https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord'
+            f'&identifier=oai:pubmedcentral.nih.gov:{pmcid[3:]}&metadataPrefix=pmc')
+
+
+def pmc_oai_xml(http, pmcid):
+    """Retrieve permitted full-text JATS through PMC's direct OAI-PMH API."""
+    url = pmc_oai_url(pmcid)
+    status, _, body = http.get_public(url, max_bytes=16_000_000)
+    if status not in (200, 400):
+        raise ValueError(f'HTTP {status} from {url}')
+    try:
+        root = ET.fromstring(body)
+    except ET.ParseError:
+        if status != 200:
+            raise ValueError(f'HTTP {status} from {url}')
+        raise
+    error = next((e for e in root.iter() if e.tag.rsplit('}', 1)[-1] == 'error'), None)
+    if error is not None:
+        raise ValueError(f"PMC OAI {error.get('code', 'error')}: {''.join(error.itertext())}")
+    if status != 200:
+        raise ValueError(f'HTTP {status} from {url}')
+    article = next((e for e in root.iter() if e.tag.rsplit('}', 1)[-1] == 'article'), None)
+    if article is None or not any(e.tag.rsplit('}', 1)[-1] == 'body' for e in article.iter()):
+        return None
+    # OAI's default namespace may be inherited by JATS; retain xlink attributes.
+    for element in article.iter():
+        element.tag = element.tag.rsplit('}', 1)[-1]
+    return ET.tostring(article, encoding='utf-8')
 
 
 def epmc_fulltext_xml(http, pmcid):

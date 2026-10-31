@@ -21,7 +21,7 @@ import httpx
 from . import convert, sources, validate, versions as version_sources
 from .http import OfflineMiss
 
-ROUTES = ("jats_pmc", "jats_pmc_cloud", "jats_elife", "jats_preprint", "pdf", "publisher_pdf")
+ROUTES = ("jats_pmc", "jats_pmc_cloud", "jats_pmc_oai", "jats_elife", "jats_preprint", "pdf", "publisher_pdf")
 
 
 def paper_id_for(doi):
@@ -39,6 +39,7 @@ def available_routes(http, doi, rec):
     if rec and rec.get("pmcid"):
         out["jats_pmc"] = rec["pmcid"]
         out["jats_pmc_cloud"] = rec["pmcid"]
+        out["jats_pmc_oai"] = rec["pmcid"]
     if rec and rec.get('_elife_xml'):
         out['jats_elife'] = rec['_elife_xml']
     versions = sources.preprint_versions(http, doi)
@@ -75,6 +76,13 @@ def available_routes(http, doi, rec):
 
 
 def _convert(http, route, url, title, workdir, public_pdf=False):
+    if route == 'jats_pmc_oai':
+        body = sources.pmc_oai_xml(http, url)
+        if body is None:
+            return None, f'no PMC OAI full-text body for {url}'
+        conv = convert.jats_to_markdown(body)
+        conv.source_url = sources.pmc_oai_url(url)
+        return conv, None
     if route == "jats_pmc":  # Europe PMC, then NCBI
         body = sources.epmc_fulltext_xml(http, url)
         if body is None:
@@ -133,6 +141,20 @@ def retrieve(deps, doi, route="auto", related_versions=None, publisher_url=None)
                    'title':article.get('title') or (rec or {}).get('title'),
                    'abstract':version_sources.elife_abstract(article),
                    'pdf_urls':([article['pdf']] if article.get('pdf') else []) + (rec or {}).get('pdf_urls', [])}
+    discovery, discovery_error = None, None
+    if (not (rec or {}).get('pmcid') and not (rec or {}).get('_elife_current')
+            and not sources.is_rxiv(doi) and not doi.startswith('10.48550/arxiv.')):
+        try:
+            search_title = (rec or {}).get('title')
+            if not search_title:
+                oa_record, _ = sources.openalex_work(deps.http, doi)
+                search_title = (oa_record or {}).get('title')
+            if search_title:
+                discovery = sources.pmc_by_title(deps.http, search_title, doi)
+                if discovery:
+                    rec = {**(rec or {}), 'pmcid': discovery['pmcid']}
+        except Exception as exc:
+            discovery_error = f'{type(exc).__name__}: {exc}'
     routes, versions, oa = available_routes(deps.http, doi, rec)
     if (sources.is_rxiv(doi) or doi.startswith('10.48550/arxiv.')) and versions and versions[-1].get('abstract'):
         rec = {**(rec or {}), 'abstract':versions[-1]['abstract'],
@@ -143,6 +165,10 @@ def retrieve(deps, doi, route="auto", related_versions=None, publisher_url=None)
     title = (rec or {}).get("title") or (oa or {}).get("title") or doi
     report = {"doi": doi, "paper_id": pid, "title": title, "delivered": False,
               "routes_available": list(routes), "attempts": []}
+    if discovery:
+        report['pmc_discovery'] = discovery
+    if discovery_error:
+        report['pmc_discovery_error'] = discovery_error
     if not routes:
         report["reason"] = "no open full text found (no PMC XML, preprint XML or open PDF)"
         report["failure_types"] = ["no_source_found"]
@@ -189,6 +215,8 @@ def retrieve(deps, doi, route="auto", related_versions=None, publisher_url=None)
                 kind = 'unsupported_source'
             elif 'publisher DOI does not match' in str(exc):
                 kind = 'wrong_version'
+            elif 'PMC OAI ' in str(exc):
+                kind = 'no_source_found'
             report["attempts"].append({"route": r, "failure_type": kind,
                                        "error": f"{type(exc).__name__}: {exc}"})
             continue
@@ -202,8 +230,8 @@ def retrieve(deps, doi, route="auto", related_versions=None, publisher_url=None)
         if conv.source_version == 'author_manuscript':
             issues.append(validate.Issue('AUTHOR_MANUSCRIPT', 'warning',
                 'PMC supplied an author manuscript for this DOI, not publisher typeset full text'))
-        if r == 'jats_elife' and sources.normalize_doi(conv.source_doi) != doi:
-            issues.append(validate.Issue('VERSION','error','eLife XML DOI does not match resolved DOI'))
+        if r in ('jats_elife', 'jats_pmc_oai') and sources.normalize_doi(conv.source_doi) != doi:
+            issues.append(validate.Issue('VERSION','error','full-text XML DOI does not match resolved DOI'))
         used = getattr(conv, "source_url", None) or routes[r]
         m = re.search(r"(10\.(?:1101|64898)/[\d.]+)", used) or re.search(r"/(\d{4}\.\d{2}\.\d{2}\.\d+)", used)
         if (r.startswith('pdf') and not sources.is_rxiv(doi)
@@ -224,9 +252,9 @@ def retrieve(deps, doi, route="auto", related_versions=None, publisher_url=None)
         md_hash = "sha256:" + hashlib.sha256(conv.markdown.encode()).hexdigest()
         source_url = sources.pmc_xml_urls(routes[r])[0] if r == "jats_pmc" else used
         supplement_base = (f"https://pmc.ncbi.nlm.nih.gov/articles/{rec['pmcid']}/"
-                           if r == "jats_pmc" else source_url)
+                           if r in ("jats_pmc", "jats_pmc_oai") else source_url)
         supplements = list(dict.fromkeys(urljoin(supplement_base,
-            "bin/" + u if r == "jats_pmc" and "/" not in u else u) for u in conv.supplements
+            "bin/" + u if r in ("jats_pmc", "jats_pmc_oai") and "/" not in u else u) for u in conv.supplements
                                          if not u.startswith(("javascript:", "data:"))))
         meta = {
             "paper_id": pid,
@@ -248,6 +276,8 @@ def retrieve(deps, doi, route="auto", related_versions=None, publisher_url=None)
                           "related_versions": related_versions or [],
                           "reference_dois": conv.reference_dois[:200]},
         }
+        if discovery:
+            meta['retrieval']['pmc_discovery'] = discovery
         meta_issues = validate.check_meta(meta)
         if meta_issues:
             attempt["issues"] += [i.as_dict() for i in meta_issues]
