@@ -1,5 +1,6 @@
 """The five paper.md rules from the screening interface contract."""
 from pathlib import Path
+import pytest
 
 from core.convert import jats_to_markdown, tidy_pdf_markdown
 from core.validate import check_markdown, fidelity
@@ -123,3 +124,38 @@ def test_inline_link_in_custom_availability_keeps_surrounding_sentence():
         b'</meta-value></custom-meta></custom-meta-group></article-meta>')
     md = jats_to_markdown(xml).markdown
     assert "Original individual-level data are deposited at our repository (https://zenodo.org/records/42)." in md
+
+
+@pytest.mark.parametrize('label', ['FIG 1', 'TABLE 1 |', 'Extended Data Fig. 1',
+                                  'Appendix Table 1', 'Appendix 1—figure 1.'])
+def test_preserved_publisher_caption_labels_count_toward_completeness(label):
+    md = '# Study\n\n## Methods\n' + 'Original methods. ' * 150
+    md += f'\n\n## Results\n**{label}** Original caption.\n'
+    issues, _ = check_markdown(md, n_figures=1)
+    assert not any(i.code == 'R3' for i in issues)
+    # An unrelated bold label cannot substitute for a second missing caption.
+    issues, _ = check_markdown(md + '\n**Results.** More prose.\n', n_figures=2)
+    assert any(i.code == 'R3' and i.severity == 'error' for i in issues)
+
+
+def test_jats_preserves_float_groups_and_appendix_captions_once():
+    xml = b'''<article><front><article-meta><title-group><article-title>Study</article-title>
+      </title-group></article-meta></front><body><sec><title>Results</title><p>Results.</p>
+      <fig><label>Figure 1</label><caption><p>Main caption.</p></caption></fig></sec></body>
+      <back><app-group><app><title>Appendix</title><sec><title>Extra results</title>
+      <fig><label>Appendix Table 1</label><caption><p>Appendix caption.</p></caption></fig>
+      </sec></app></app-group></back><floats-group><fig><label>Figure 2</label>
+      <caption><p>Detached caption.</p></caption></fig></floats-group></article>'''
+    c = jats_to_markdown(xml)
+    assert c.n_figures == 3
+    for caption in ['Main caption.', 'Appendix caption.', 'Detached caption.']:
+        assert c.markdown.count(caption) == 1
+    issues, _ = check_markdown(c.markdown, n_figures=3)
+    assert not any(i.code == 'R3' for i in issues)
+
+
+def test_fidelity_normalizes_typographic_hyphens_without_accepting_word_damage():
+    reference = 'Individual non-household contacts were sampled daily for fourteen days.'
+    assert fidelity(reference.replace('-', '\u2010'), reference) == 1.0
+    assert fidelity(reference.replace('-', '\u2011'), reference) == 1.0
+    assert fidelity(reference.replace('contacts', 'con- tacts'), reference) == 0.0

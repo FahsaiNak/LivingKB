@@ -86,7 +86,7 @@ def prepare_for_screening(deps, doi=None, url=None):
             if url:
                 _save_publisher(clean, pid, url)
             return {'doi':doi, 'paper_id':pid, 'delivered':True, 'cached':True}
-    result = {**retrieve.retrieve(clean, doi), 'cached':False}
+    result = {**retrieve.retrieve(clean, doi, publisher_url=url), 'cached':False}
     if result.get('delivered') and url:
         _save_publisher(clean, pid, url)
     return result

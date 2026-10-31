@@ -83,7 +83,10 @@ outputs/inbox/
 ```
 
 - `paper.md`: title first, section headings, original availability statements, captions and plain
-  URLs. JATS is preferred; PDF is a fallback. No LLM rewrites the paper.
+  URLs. JATS is preferred; PDF is a fallback. PMC's current AWS dataset supplies additional
+  published-version XML/PDF sources after DOI and manuscript-status checks. Publisher HTML can
+  supply linked PDFs through exact-DOI metadata or OJS paper links; previews are not converted
+  into full text. New publisher/cloud downloads retain bounded public-host checks. No LLM rewrites the paper.
 - Metadata: `paper_id`, DOI, title, preprint flag, version, relative `paper_md`, source URL,
   UTC retrieval time, UTF-8 SHA-256, supplement URLs, authors/date and retrieval provenance.
 - `papers.json`: all metadata plus `file` relative to the inbox and the metadata file path.
@@ -93,6 +96,12 @@ Structural errors, detected caption loss, hidden Markdown URLs, wrong-version PD
 fidelity below 0.9 block delivery. Missing independent abstracts or unavailable source statements
 are explicit warnings; retrieval does not invent a data-availability statement. Abstract matching
 cannot prove fidelity of the entire paper, and PDF caption completeness remains uncertain.
+Detached XML floats and appendix captions are retained, and publisher capitalization/extended-data
+labels count toward the unchanged completeness requirement. Abstract cleanup preserves scientific
+inequalities and normalizes typographic hyphens. Same-DOI PMC author manuscripts are explicitly
+labeled `version: author_manuscript` with a warning. A failed PDF's validation does not prevent
+trying the next candidate. Failed preparations expose per-attempt `failure_type` and aggregate
+`failure_types`, distinguishing source, download, conversion, validation and version problems.
 
 On the screening branch, its existing loader can consume the inbox:
 

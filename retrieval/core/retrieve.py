@@ -13,12 +13,15 @@ Output, per the screening interface contract:
 import hashlib
 import json
 import re
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from urllib.parse import urljoin
+import httpx
 
 from . import convert, sources, validate
+from .http import OfflineMiss
 
-ROUTES = ("jats_pmc", "jats_preprint", "pdf")
+ROUTES = ("jats_pmc", "jats_pmc_cloud", "jats_preprint", "pdf", "publisher_pdf")
 
 
 def paper_id_for(doi):
@@ -35,6 +38,7 @@ def available_routes(http, doi, rec):
     out = {}
     if rec and rec.get("pmcid"):
         out["jats_pmc"] = rec["pmcid"]
+        out["jats_pmc_cloud"] = rec["pmcid"]
     versions = sources.preprint_versions(http, doi)
     if versions and versions[-1].get("jats_url"):
         out["jats_preprint"] = versions[-1]["jats_url"]
@@ -42,10 +46,13 @@ def available_routes(http, doi, rec):
     oa, _ = sources.openalex_work(http, doi)
     if oa and oa.get("pdf_url") and oa["pdf_url"] not in pdfs:
         pdfs.append(oa["pdf_url"])
+    pdfs.extend(u for u in (oa or {}).get('pdf_urls', []) if u not in pdfs)
     if rec and rec.get("pmcid"):  # Europe PMC renders a PDF for many PMC articles
         pdfs.append(f"https://europepmc.org/articles/{rec['pmcid']}?pdf=render")
     if pdfs:
         out["pdf"] = list(dict.fromkeys(pdfs))  # every candidate URL, tried in order
+    if oa and oa.get('publisher_url'):
+        out['publisher_pdf'] = oa['publisher_url']
     return out, versions, oa
 
 
@@ -55,11 +62,13 @@ def _convert(http, route, url, title, workdir):
         if body is None:
             return None, f"no PMC XML with a body for {url} (Europe PMC or NCBI)"
         return convert.jats_to_markdown(body), None
-    if route == "pdf":  # several candidate URLs; publishers often refuse scripted downloads
+    if route in ("pdf", "pdf_publisher"):  # publishers often refuse scripted downloads
         errors = []
         for u in url:
             try:
-                status, ctype, body = http.get(u)
+                status, ctype, body = (http.get_public(u, max_bytes=80_000_000)
+                    if route == 'pdf_publisher' or u.startswith('https://pmc-oa-opendata.s3.amazonaws.com/')
+                    else http.get(u))
             except Exception as e:  # timeouts, TLS errors: try the next URL
                 errors.append(f"{u}: {type(e).__name__}")
                 continue
@@ -73,49 +82,102 @@ def _convert(http, route, url, title, workdir):
             conv.source_url = u
             return conv, None
         return None, "; ".join(errors)
-    status, ctype, body = http.get(url)
+    status, ctype, body = (http.get_public(url, max_bytes=16_000_000)
+                           if route == "jats_pmc_cloud" else http.get(url))
     if status != 200:
         return None, f"HTTP {status} from {url}"
     if not body.lstrip().startswith(b"<"):
         return None, f"{url} did not return XML ({ctype})"
-    return convert.jats_to_markdown(body), None
+    if not any(e.tag.rsplit('}', 1)[-1] == 'body' for e in ET.fromstring(body).iter()):
+        return None, f"{url} contains no full-text body"
+    conv = convert.jats_to_markdown(body)
+    conv.source_url = url
+    return conv, None
 
 
-def retrieve(deps, doi, route="auto", related_versions=None):
+def retrieve(deps, doi, route="auto", related_versions=None, publisher_url=None):
     """Fetch, convert, validate and (if it passes) deliver one paper. Returns a report dict."""
     doi = sources.normalize_doi(doi)
     pid = paper_id_for(doi)
     rec = sources.epmc_by_doi(deps.http, doi)
     routes, versions, oa = available_routes(deps.http, doi, rec)
+    if publisher_url:
+        routes['publisher_pdf'] = publisher_url
     title = (rec or {}).get("title") or (oa or {}).get("title") or doi
     report = {"doi": doi, "paper_id": pid, "title": title, "delivered": False,
               "routes_available": list(routes), "attempts": []}
     if not routes:
         report["reason"] = "no open full text found (no PMC XML, preprint XML or open PDF)"
+        report["failure_types"] = ["no_source_found"]
         return report
 
     order = [r for r in ROUTES if r in routes] if route == "auto" else [route]
-    for r in order:
-        if r not in routes:
+    queue = [(r, None) for r in order]
+    while queue:
+        r, pdf_url = queue.pop(0)
+        if r not in routes and r != 'pdf_publisher':
             report["attempts"].append({"route": r, "error": "route not available for this paper"})
             continue
-        conv, err = _convert(deps.http, r, routes[r], title, deps.inbox / pid)
+        if r == 'pdf' and pdf_url is None:
+            queue[:0] = [('pdf', u) for u in routes[r]]
+            continue
+        try:
+            if r == 'publisher_pdf':
+                pdfs = sources.publisher_pdf_urls(deps.http, routes[r], doi)
+                if not pdfs:
+                    report['attempts'].append({'route': r, 'failure_type': 'no_source_found',
+                                               'error': 'no exact-DOI linked publisher PDF found'})
+                queue[:0] = [('pdf_publisher', u) for u in pdfs]
+                continue
+            if r == "jats_pmc_cloud":
+                files = sources.pmc_cloud_files(deps.http, routes[r], doi)
+                routes.setdefault('pdf', [])
+                routes['pdf'] += [f['pdf_url'] for f in files if f['pdf_url']
+                                  and f['pdf_url'] not in routes['pdf']]
+                xml_urls = [f['xml_url'] for f in files if f['xml_url']]
+                if not xml_urls:
+                    report['attempts'].append({'route': r, 'failure_type': 'no_source_found',
+                                               'error': 'no published-version PMC cloud XML found'})
+                    continue
+                routes[r] = xml_urls[0]
+            conv, err = _convert(deps.http, r, [pdf_url] if r.startswith('pdf') else routes[r],
+                                 title, deps.inbox / pid)
+        except Exception as exc:
+            kind = 'download_failed' if isinstance(exc, (httpx.HTTPError, OfflineMiss)) else 'conversion_failed'
+            if re.search(r'HTTP (?:401|403)\b', str(exc)):
+                kind = 'download_blocked'
+            elif re.search(r'HTTP \d{3}\b', str(exc)):
+                kind = 'download_failed'
+            elif 'dataset URL must use HTTPS' in str(exc) or 'dataset URL resolves to a non-public' in str(exc):
+                kind = 'unsupported_source'
+            elif 'publisher DOI does not match' in str(exc):
+                kind = 'wrong_version'
+            report["attempts"].append({"route": r, "failure_type": kind,
+                                       "error": f"{type(exc).__name__}: {exc}"})
+            continue
         if err:
-            report["attempts"].append({"route": r, "error": err})
+            kind = ("download_blocked" if re.search(r"HTTP (?:401|403)\b", err) else
+                    "download_failed" if r.startswith('pdf') or "HTTP " in err else "no_source_found")
+            report["attempts"].append({"route": r, "failure_type": kind, "error": err})
             continue
         issues, fid = validate.check_markdown(conv.markdown, conv.n_figures,
                                               reference_text=(rec or {}).get("abstract"))
+        if conv.source_version == 'author_manuscript':
+            issues.append(validate.Issue('AUTHOR_MANUSCRIPT', 'warning',
+                'PMC supplied an author manuscript for this DOI, not publisher typeset full text'))
         used = getattr(conv, "source_url", None) or routes[r]
         m = re.search(r"(10\.(?:1101|64898)/[\d.]+)", used) or re.search(r"/(\d{4}\.\d{2}\.\d{2}\.\d+)", used)
-        if r == "pdf" and not sources.is_rxiv(doi) and "rxiv.org" in used:
+        if r.startswith('pdf') and not sources.is_rxiv(doi) and "rxiv.org" in used:
             pre = (m.group(1) if sources.is_rxiv(m.group(1)) else "the preprint " + m.group(1)) if m else "unknown"
             issues.append(validate.Issue(
                 "VERSION", "error", f"the open PDF is the preprint ({pre}), not this journal "
                 f"version; retrieve the preprint DOI instead if that version is acceptable"))
         attempt = {"route": r, "fidelity": fid, "chars": len(conv.markdown),
-                   "issues": [i.as_dict() for i in issues]}
+                   "source_url": used, "issues": [i.as_dict() for i in issues]}
         report["attempts"].append(attempt)
         if validate.has_errors(issues):
+            attempt["failure_type"] = ("wrong_version" if any(i.code == "VERSION" for i in issues)
+                                       else "content_validation_failed")
             continue  # try the next route; the agent sees why this one failed
 
         is_preprint = bool((rec or {}).get("is_preprint") or sources.is_rxiv(doi))
@@ -131,7 +193,8 @@ def retrieve(deps, doi, route="auto", related_versions=None):
             "doi": doi,
             "title": conv.title if conv.title != "Untitled" else title,
             "is_preprint": is_preprint,
-            "version": versions[-1]["version"] if (is_preprint and versions) else "published",
+            "version": (versions[-1]["version"] if (is_preprint and versions)
+                        else conv.source_version or "published"),
             "paper_md": "paper.md",
             "source_url": source_url,
             "retrieved_at": _now(),
@@ -148,6 +211,7 @@ def retrieve(deps, doi, route="auto", related_versions=None):
         meta_issues = validate.check_meta(meta)
         if meta_issues:
             attempt["issues"] += [i.as_dict() for i in meta_issues]
+            attempt["failure_type"] = "metadata_validation_failed"
             continue
         _write(deps, pid, conv.markdown, meta)
         report.update(delivered=True, route=r, fidelity=fid,
@@ -155,7 +219,9 @@ def retrieve(deps, doi, route="auto", related_versions=None):
                       sections=[l[3:] for l in conv.markdown.splitlines() if l.startswith("## ")])
         return report
 
-    report["reason"] = "every available route failed validation; see attempts"
+    report["failure_types"] = sorted({a["failure_type"] for a in report["attempts"]
+                                      if "failure_type" in a})
+    report["reason"] = "available full-text routes exhausted; see attempts"
     return report
 
 

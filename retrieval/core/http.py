@@ -81,6 +81,10 @@ class Http:
             with self.client.stream("GET", current, follow_redirects=False) as response:
                 if response.is_redirect:
                     current = urljoin(current, response.headers["location"])
+                    # Some DOI records still advertise HTTP. Request the HTTPS
+                    # equivalent, then apply the same host/DNS/port checks.
+                    if current.startswith('http://'):
+                        current = 'https://' + current.removeprefix('http://')
                     continue
                 if int(response.headers.get("content-length", 0)) > max_bytes:
                     raise ValueError("download exceeds byte budget")
@@ -119,7 +123,8 @@ DATA_HOSTS = {"pmc-oa-opendata.s3.amazonaws.com", "github.com", "api.github.com"
               "elifesciences.org", "api.osf.io", "osf.io", "doi.org", "api.datacite.org",
               "s3-eu-west-1.amazonaws.com", "s3.amazonaws.com", "linkinghub.elsevier.com", "www.thelancet.com",
               "pubmed.ncbi.nlm.nih.gov", "www.ncbi.nlm.nih.gov", "www.pnas.org", "jamanetwork.com",
-              "onlinelibrary.wiley.com", "link.springer.com", "www.sciencedirect.com", "www.cell.com"}
+              "onlinelibrary.wiley.com", "link.springer.com", "www.sciencedirect.com", "www.cell.com",
+              "www.jstatsoft.org"}
 
 
 def check_public_url(url, resolve=True):

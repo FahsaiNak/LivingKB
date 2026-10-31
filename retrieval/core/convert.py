@@ -28,6 +28,7 @@ class Converted:
     supplements: list = field(default_factory=list)  # supplementary file hrefs
     reference_dois: list = field(default_factory=list)
     source_url: str = ""                         # the URL actually used (PDF route)
+    source_version: str = ""                     # explicit author-manuscript provenance
 
 
 def _local(tag):
@@ -107,6 +108,7 @@ class _JatsWriter:
         self.availability = []   # availability sections, emitted as their own '##' at the end
         self.n_figures = 0
         self.supplements = []
+        self.emitted_floats = set()
 
     def block(self, s):
         if s:
@@ -116,6 +118,10 @@ class _JatsWriter:
         """Figures, tables and supplements nested anywhere under `el` (not inside another float)."""
         for c in el:
             tag = _local(c.tag)
+            if tag in ("fig", "table-wrap", "supplementary-material"):
+                if c in self.emitted_floats:
+                    continue
+                self.emitted_floats.add(c)
             if tag in ("fig", "table-wrap"):
                 self.n_figures += 1
                 self.block(_caption(c))
@@ -224,6 +230,12 @@ def jats_to_markdown(xml_bytes):
             if _local(s.tag) == "supplementary-material":
                 w.floats(_wrap(s))
 
+    # JATS also permits detached floats and figures inside appendix wrappers.
+    # Preserve any not reached by the section traversal, once per source element.
+    for node in root.iter():
+        if _local(node.tag) in ("fig", "table-wrap", "supplementary-material"):
+            w.floats(_wrap(node))
+
     if meta is not None:
         for custom in meta.findall(".//custom-meta"):
             name = custom.find("meta-name")
@@ -266,8 +278,11 @@ def jats_to_markdown(xml_bytes):
                     ref_dois.append((pid.get(XLINK) or "").strip().lower())
 
     md = "\n\n".join(w.out) + "\n"
+    manuscript = meta is not None and any(e.get('pub-id-type') in
+        {'manuscript', 'manuscript-id', 'nihmsid'} for e in meta.findall('article-id'))
     return Converted(markdown=md, title=title, route="jats", n_figures=sum(_local(e.tag) in ("fig", "table-wrap") for e in root.iter()),
-                     supplements=w.supplements, reference_dois=ref_dois)
+                     supplements=w.supplements, reference_dois=ref_dois,
+                     source_version='author_manuscript' if manuscript else '')
 
 
 # ------------------------------------------------------------------ PDF route

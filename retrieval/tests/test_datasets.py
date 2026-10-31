@@ -353,3 +353,18 @@ def test_unsupported_html_file_link_does_not_hide_supported_supplement(data_worl
     listing = discover_data_sources(data_world, 'p1', publisher)
     assert [c['url'] for c in listing['candidates']] == [source]
     assert listing['source_errors'][0]['url'] == 'https://unsupported.example/raw.csv'
+def test_public_fetch_upgrades_publisher_redirect_without_sending_http(tmp_path, monkeypatch):
+    import httpx
+    from core.http import Http
+    monkeypatch.setattr('core.http.socket.getaddrinfo', lambda *a, **kw:
+        [(2, 1, 6, '', ('8.8.8.8', 443))])
+    requests = []
+    def respond(request):
+        requests.append(str(request.url))
+        if request.url.host == 'doi.org':
+            return httpx.Response(302, headers={'location': 'http://www.jstatsoft.org/article'})
+        return httpx.Response(200, content=b'Publisher content')
+    client = Http(tmp_path)
+    client.client = httpx.Client(transport=httpx.MockTransport(respond))
+    assert client.get_public('https://doi.org/10.18637/example')[2] == b'Publisher content'
+    assert requests == ['https://doi.org/10.18637/example', 'https://www.jstatsoft.org/article']

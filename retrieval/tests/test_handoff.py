@@ -76,3 +76,15 @@ def test_pmc_bare_attachment_name_resolves_under_bin(world, monkeypatch):
     assert rep["delivered"]
     meta = json.loads((world.inbox / rep["paper_id"] / f"{rep['paper_id']}.meta.json").read_text())
     assert "https://pmc.ncbi.nlm.nih.gov/articles/PMC0000001/bin/dataset.csv" in meta["supplement_urls"]
+
+
+def test_same_doi_author_manuscript_is_labeled_as_such(world, monkeypatch):
+    xml = (Path(__file__).parent/'data/mini_jats.xml').read_bytes().replace(
+        b'</article-meta>', b'<article-id pub-id-type="manuscript-id">NIHMS42</article-id></article-meta>')
+    xml = xml.replace(b'</body>', b'<sec><title>Discussion</title><p>' + b'Original text. '*200 + b'</p></sec></body>')
+    monkeypatch.setattr(sources, 'epmc_fulltext_xml', lambda *a: xml)
+    result = retrieve.retrieve(world, NEW_DOI)
+    assert result['delivered']
+    meta = json.loads((world.inbox/result['paper_id']/f"{result['paper_id']}.meta.json").read_text())
+    assert meta['version'] == 'author_manuscript'
+    assert any(w['code'] == 'AUTHOR_MANUSCRIPT' for w in meta['retrieval']['warnings'])

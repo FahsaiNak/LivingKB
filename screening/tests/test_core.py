@@ -100,3 +100,10 @@ def test_example_paper_meta_matches_schema():
     root = Path(__file__).resolve().parents[1]
     jsonschema.validate(json.loads((root / "fixtures" / "example_paper.meta.json").read_text()),
                         json.loads((root / "schemas" / "paper_meta.schema.json").read_text()))
+
+
+def test_quotes_accept_typographic_hyphens_but_reject_broken_words():
+    from core.paper import quote_in_paper
+    paper = {'text': 'Individual non\u2010household contacts were sampled daily.'}
+    assert quote_in_paper('Individual non-household contacts were sampled daily.', paper)
+    assert not quote_in_paper('Individual non-household con- tacts were sampled daily.', paper)
