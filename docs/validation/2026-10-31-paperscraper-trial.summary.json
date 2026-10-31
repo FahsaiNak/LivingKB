@@ -1,0 +1,252 @@
+{
+  "upstream_commit": "47399fbdf206bd74bf175481a5a2a979737882a1",
+  "baseline_sha256": "ad6336965ede4ccb98bdedc935350d7f19c5dee03b98c1145a8a6841251b792a",
+  "failed_total": 79,
+  "candidate_count": 12,
+  "unmodified_initialization": "TypeError: WebDriver.__init__() got multiple values for argument 'options'",
+  "browser_version": "156.0.8078.80",
+  "driver_version": "156.0.8078.80 (fb096c0011f9d50f0a264a9376420cdea9c421e3-refs/branch-heads/8078@{#1705})",
+  "trial_adapter": "Current Selenium creates driver; bypass upstream constructor only. Extraction code unchanged. Springer invoked directly because public dispatcher omits it.",
+  "registered_websites": [
+    "sciencedirect.com",
+    "pubs.acs.org",
+    "ncbi.nlm.nih.gov",
+    "pubs.rsc.org"
+  ],
+  "date": "2026-10-31",
+  "test_mode": "live anonymous headless browser; no institutional login",
+  "papers_attempted": 12,
+  "elsevier_attempted": 10,
+  "springer_direct_parser_attempted": 2,
+  "bodies_recovered": 0,
+  "screening_handoffs": 0,
+  "markdown_validation_attempted": 0,
+  "remaining_failures_not_tested": 67,
+  "raw_evidence_directory": "retrieval/outputs/paperscraper-trial-20261031",
+  "results": [
+    {
+      "doi": "10.1016/j.antiviral.2004.04.005",
+      "publisher_family": "Elsevier",
+      "body_recovered": false,
+      "attempts": [
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S0166354204000932",
+          "public_api_supported": true,
+          "error": "TypeError: 'NoneType' object is not subscriptable",
+          "page_title": "ScienceDirect",
+          "final_url": "https://www.sciencedirect.com/science/article/pii/S0166354204000932",
+          "html_file": "recheck-0.html",
+          "html_sha256": "87a0df140f937e13183a872fd489ddb6f608a3fc2e01d22b8e1a7b884447fe84",
+          "category": "publisher_access_error"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/j.antiviral.2020.104763",
+      "publisher_family": "Elsevier",
+      "body_recovered": false,
+      "attempts": [
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S0166354219307260",
+          "public_api_supported": true,
+          "error": "TypeError: 'NoneType' object is not subscriptable",
+          "page_title": "ScienceDirect",
+          "final_url": "https://www.sciencedirect.com/science/article/pii/S0166354219307260",
+          "html_file": "01-00.html",
+          "html_sha256": "43c73554468ae7552f1dbc95c3ef98f2bfaae258cd727d08d4ff2317810bcf70",
+          "category": "publisher_access_error"
+        }
+      ]
+    },
+    {
+      "doi": "10.1007/978-1-4684-5239-6_7",
+      "publisher_family": "Springer",
+      "body_recovered": false,
+      "attempts": [
+        {
+          "url": "https://link.springer.com/10.1007/978-1-4684-5239-6_7",
+          "public_api_supported": false,
+          "error": "TypeError: 'NoneType' object is not subscriptable",
+          "page_title": "Page Not Found",
+          "final_url": "https://link.springer.com/10.1007/978-1-4684-5239-6_7",
+          "html_file": "02-00.html",
+          "html_sha256": "b8c370e46c2112b3f892ee7dc7d98da0fcb6b9bf23f94b05484a1d642e9d2cb8",
+          "category": "publisher_unavailable_page"
+        },
+        {
+          "url": "https://link.springer.com/chapter/10.1007/978-1-4684-5239-6_7",
+          "public_api_supported": false,
+          "error": "TypeError: 'NoneType' object is not subscriptable",
+          "page_title": "Page Unavailable | Springer Nature Link",
+          "final_url": "https://link.springer.com/chapter/10.1007/978-1-4684-5239-6_7",
+          "html_file": "recheck-1.html",
+          "html_sha256": "75e298d4c641132c5dcc82da16424c5bb40ee7c918b85f17019de33eb3327564",
+          "category": "publisher_unavailable_page"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s0140-6736(09)62126-7",
+      "publisher_family": "Elsevier",
+      "body_recovered": false,
+      "attempts": [
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S0140673609621267",
+          "public_api_supported": true,
+          "error": "TypeError: 'NoneType' object is not subscriptable",
+          "page_title": "ScienceDirect",
+          "final_url": "https://www.sciencedirect.com/science/article/pii/S0140673609621267",
+          "html_file": "03-00.html",
+          "html_sha256": "89e637a991168155714401c2911f64aa78a17e9de1f40e0f37fc0ff5ef3c86e5",
+          "category": "publisher_access_error"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s0140-6736(03)13410-1",
+      "publisher_family": "Elsevier",
+      "body_recovered": false,
+      "attempts": [
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S0140673603134101",
+          "public_api_supported": true,
+          "error": "TypeError: 'NoneType' object is not subscriptable",
+          "page_title": "ScienceDirect",
+          "final_url": "https://www.sciencedirect.com/science/article/pii/S0140673603134101",
+          "html_file": "04-00.html",
+          "html_sha256": "aa714fe2bbb60a3ee424cad4da3e281de48e6b782877b884255824a0635bb3f4",
+          "category": "publisher_access_error"
+        }
+      ]
+    },
+    {
+      "doi": "10.1007/82_2022_257",
+      "publisher_family": "Springer",
+      "body_recovered": false,
+      "attempts": [
+        {
+          "url": "https://link.springer.com/10.1007/82_2022_257",
+          "public_api_supported": false,
+          "error": "TypeError: 'NoneType' object is not subscriptable",
+          "page_title": "Page Not Found",
+          "final_url": "https://link.springer.com/10.1007/82_2022_257",
+          "html_file": "05-00.html",
+          "html_sha256": "b8c370e46c2112b3f892ee7dc7d98da0fcb6b9bf23f94b05484a1d642e9d2cb8",
+          "category": "publisher_unavailable_page"
+        },
+        {
+          "url": "https://link.springer.com/chapter/10.1007/82_2022_257",
+          "public_api_supported": false,
+          "error": "TypeError: 'NoneType' object is not subscriptable",
+          "page_title": "Page Unavailable | Springer Nature Link",
+          "final_url": "https://link.springer.com/chapter/10.1007/82_2022_257",
+          "html_file": "recheck-2.html",
+          "html_sha256": "f1371a8ba248b3ff9bdabbbe16e4bcf7a62b7729cb4b82a94078037071b6e5f2",
+          "category": "publisher_unavailable_page"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/j.epidem.2025.100843",
+      "publisher_family": "Elsevier",
+      "body_recovered": false,
+      "attempts": [
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S1755436525000313",
+          "public_api_supported": true,
+          "error": "TypeError: 'NoneType' object is not subscriptable",
+          "page_title": "ScienceDirect",
+          "final_url": "https://www.sciencedirect.com/science/article/pii/S1755436525000313",
+          "html_file": "06-00.html",
+          "html_sha256": "9055f4a2c8f4f3f8bb4c959e3a66f9c8c199fd3da5b4bf7d43e2e75d8cd57f28",
+          "category": "publisher_access_error"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/0025-5564(85)90064-1",
+      "publisher_family": "Elsevier",
+      "body_recovered": false,
+      "attempts": [
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/0025556485900641",
+          "public_api_supported": true,
+          "error": "TypeError: 'NoneType' object is not subscriptable",
+          "page_title": "ScienceDirect",
+          "final_url": "https://www.sciencedirect.com/science/article/pii/0025556485900641",
+          "html_file": "07-00.html",
+          "html_sha256": "5ffe655dcf99bee53162fa9c1352936a62224b49fdf3840dcf18f085d828a36e",
+          "category": "publisher_access_error"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/j.sste.2024.100664",
+      "publisher_family": "Elsevier",
+      "body_recovered": false,
+      "attempts": [
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S1877584524000315",
+          "public_api_supported": true,
+          "error": "TypeError: 'NoneType' object is not subscriptable",
+          "page_title": "ScienceDirect",
+          "final_url": "https://www.sciencedirect.com/science/article/pii/S1877584524000315",
+          "html_file": "08-00.html",
+          "html_sha256": "bc504bf6cf7a82504e3d21f2e2d87b10ecdae9a17bffdd51a398597e75c18d2a",
+          "category": "publisher_access_error"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/j.sste.2022.100497",
+      "publisher_family": "Elsevier",
+      "body_recovered": false,
+      "attempts": [
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S1877584522000211",
+          "public_api_supported": true,
+          "error": "TypeError: 'NoneType' object is not subscriptable",
+          "page_title": "ScienceDirect",
+          "final_url": "https://www.sciencedirect.com/science/article/pii/S1877584522000211",
+          "html_file": "09-00.html",
+          "html_sha256": "4cdad8710be0978ce162e7d6c3693b29f4d9dcd2912a35171153c54f8914ca1a",
+          "category": "publisher_access_error"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s0140-6736(00)02061-4",
+      "publisher_family": "Elsevier",
+      "body_recovered": false,
+      "attempts": [
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S0140673600020614",
+          "public_api_supported": true,
+          "error": "TypeError: 'NoneType' object is not subscriptable",
+          "page_title": "ScienceDirect",
+          "final_url": "https://www.sciencedirect.com/science/article/pii/S0140673600020614",
+          "html_file": "10-00.html",
+          "html_sha256": "744d156f15d1f6a34291ed0ae6149749596c81a10282a399ad7154d522cedc66",
+          "category": "publisher_access_error"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00416-x",
+      "publisher_family": "Elsevier",
+      "body_recovered": false,
+      "attempts": [
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S147330992400416X",
+          "public_api_supported": true,
+          "error": "TypeError: 'NoneType' object is not subscriptable",
+          "page_title": "ScienceDirect",
+          "final_url": "https://www.sciencedirect.com/science/article/pii/S147330992400416X",
+          "html_file": "11-00.html",
+          "html_sha256": "15ce4a05ed347c7e3e4adb37b4db6f80f90b8eff71efc7845ae08c9f4c51bde7",
+          "category": "publisher_access_error"
+        }
+      ]
+    }
+  ]
+}
