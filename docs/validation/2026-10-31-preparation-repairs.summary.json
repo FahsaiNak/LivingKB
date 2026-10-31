@@ -1,0 +1,716 @@
+{
+  "date": "2026-10-31",
+  "baseline_sha256": "ad6336965ede4ccb98bdedc935350d7f19c5dee03b98c1145a8a6841251b792a",
+  "evidence_directory": "retrieval/outputs/preparation-repair-20261031",
+  "metrics": {
+    "baseline_prepared": 55,
+    "recovered": 18,
+    "prepared_total": 73,
+    "desk_total": 134,
+    "prepared_fraction": 0.5447761194029851,
+    "remaining_preparation_failures": 61,
+    "original_handoffs_rechecked": 55,
+    "recovered_handoffs_rechecked": 18,
+    "failure_types_overlapping": {
+      "content_validation_failed": 9,
+      "download_blocked": 40,
+      "wrong_version": 7,
+      "download_failed": 2,
+      "no_source_found": 33,
+      "unsupported_source": 21
+    },
+    "recovered_route_counts": {
+      "jats_pmc": 15,
+      "jats_preprint": 2,
+      "pdf": 1
+    },
+    "recovered_version_counts": {
+      "published": 13,
+      "v1": 2,
+      "author_manuscript": 3
+    },
+    "recovered_fidelity_unverified": 2,
+    "model_calls": 0,
+    "model_tokens": 0,
+    "new_screening_records": 0,
+    "retrieval_tests_passed": 119,
+    "screening_tests_passed": 66
+  },
+  "code_sha256": {
+    "retrieval/core/benchmark.py": "23fb2044f3d7bf478c7ffad0f2b9390c61aafbe9d2c80d4bc32c12b7eeb0ef10",
+    "retrieval/core/convert.py": "490c21ff0b5c57c7b03cf6875f285288831527dacd3b444a504b5c32a9dfba0d",
+    "retrieval/core/datasets.py": "5b88ce68a24be0547482040d11789742b62eec3b6589b326874c759922800b01",
+    "retrieval/core/data_links.py": "66df411b42815b1cb7a6d4efa9c1713055acf4abdd00db05ed94b63513cdc395",
+    "retrieval/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "retrieval/core/archives.py": "a8e1d2a633bba7f406e7a3f1d943287803939b108ab965254ba217220f42f642",
+    "retrieval/core/validate.py": "70e0eb530c861e1b1f7307b1aa5344d05c925ce77dd4becead2653894bea6e83",
+    "retrieval/core/sources.py": "f9b5b1db959948c9460a4abed05c74918f9acc44320f79d92f4a6dcc3292fec3",
+    "retrieval/core/http.py": "fcb539e26fe4944c6f3b686edb9fb17cc1fb2aa9066562db7b9de2554e0e3aaf",
+    "retrieval/core/retrieve.py": "6e1b8a18199409c71948a5a4c03bd1b2e163d1242669d89d43aee646f331a0de",
+    "retrieval/core/acquisition.py": "5804cd44ac3b39fbdfb50ce364ff316eed06539a80af4d2b0d372bbda10bd181",
+    "retrieval/core/data_providers.py": "c9eb1b88c6c614cfd887264a30f75f06f1317be1a3894ec4fab4c9d2dd978e90",
+    "retrieval/core/preparation.py": "ccc3e1f854c716df1f3263568bcf2f0f88b42ea066ea112ed834893516f827f9",
+    "retrieval/core/kb.py": "5887a58ae3c6adf16023ba2a334f6123e84aacff3caeb62abfc9a9b3ad929abc",
+    "screening/core/paper.py": "171e5286af77b84bc9cb86cac01296cd62f0b9cdeac18ce362ddcd70d176fa8b"
+  },
+  "recovered": [
+    {
+      "doi": "10.1128/jcm.01785-21",
+      "route": "jats_pmc",
+      "version": "published",
+      "fidelity": 1.0,
+      "source_figures_checked": 3,
+      "content_hash": "sha256:4cf0a748a38122468553a246a457846c4b2b3984f06e65fad4042e786e6b995d",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8849374/fullTextXML",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41586-024-07849-4",
+      "route": "jats_pmc",
+      "version": "published",
+      "fidelity": 1.0,
+      "source_figures_checked": 20,
+      "content_hash": "sha256:14a7fc6cc32732ad416c7dd494b0287bc9f05e29a07912ebc3794a2202d30722",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11485258/fullTextXML",
+      "warnings": []
+    },
+    {
+      "doi": "10.1038/s41586-024-08166-6",
+      "route": "jats_pmc",
+      "version": "published",
+      "fidelity": 1.0,
+      "source_figures_checked": 14,
+      "content_hash": "sha256:fecb0091c1d81173b3f3b1c7f04f1662dd445dcf4240334010cea32bd27db17b",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11754099/fullTextXML",
+      "warnings": []
+    },
+    {
+      "doi": "10.1038/s41586-024-08063-y",
+      "route": "jats_pmc",
+      "version": "published",
+      "fidelity": 1.0,
+      "source_figures_checked": 18,
+      "content_hash": "sha256:7578bcccf1a18cd6fa4c3c6548155d45c36470c623d992549f0409f19298f386",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11754106/fullTextXML",
+      "warnings": []
+    },
+    {
+      "doi": "10.1101/2020.03.09.20032896",
+      "route": "jats_preprint",
+      "version": "v1",
+      "fidelity": 1.0,
+      "source_figures_checked": 5,
+      "content_hash": "sha256:7ae1ad9c6161a3da1836986f5fe383eeb38a9a047f92e7e9d7cc2b021c1c942f",
+      "source_url": "https://www.medrxiv.org/content/early/2020/03/12/2020.03.09.20032896.source.xml",
+      "warnings": []
+    },
+    {
+      "doi": "10.1093/infdis/jiaf138",
+      "route": "jats_pmc",
+      "version": "author_manuscript",
+      "fidelity": 1.0,
+      "source_figures_checked": 5,
+      "content_hash": "sha256:a9ea2c711a2bf88aa948dfca3912c6f6bae59e8af96f9cba07bd76ea6611cc1c",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13358920/fullTextXML",
+      "warnings": []
+    },
+    {
+      "doi": "10.1056/nejmc2202092",
+      "route": "jats_pmc",
+      "version": "published",
+      "fidelity": null,
+      "source_figures_checked": 1,
+      "content_hash": "sha256:bfadd0758de6cfd5ce5369d2ae6d7546088939a3d6ba3656646b752480ba193d",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9258747/fullTextXML",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        },
+        {
+          "code": "FIDELITY_UNVERIFIED",
+          "severity": "warning",
+          "message": "no usable independent abstract; fidelity unverified"
+        }
+      ]
+    },
+    {
+      "doi": "10.3389/fmicb.2019.02342",
+      "route": "jats_pmc",
+      "version": "published",
+      "fidelity": 1.0,
+      "source_figures_checked": 4,
+      "content_hash": "sha256:d6e36fc88c404755bbc2d67e3479ce532cbee7573449fe0f40f806fc1b5ec6a5",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6797548/fullTextXML",
+      "warnings": []
+    },
+    {
+      "doi": "10.1111/jgs.19499",
+      "route": "jats_pmc",
+      "version": "author_manuscript",
+      "fidelity": 1.0,
+      "source_figures_checked": 5,
+      "content_hash": "sha256:ab1700c9c61733bf4a95a6aa90bdd6601f710e91b12296188a105156b40c5486",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12303745/fullTextXML",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ]
+    },
+    {
+      "doi": "10.1002/psp4.13022",
+      "route": "jats_pmc",
+      "version": "published",
+      "fidelity": 1.0,
+      "source_figures_checked": 7,
+      "content_hash": "sha256:fdd3ad328a5271047473c93e50919d5f068f7e119ea3cf2a1468d0a250da25bc",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10583246/fullTextXML",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41586-024-07575-x",
+      "route": "jats_pmc",
+      "version": "published",
+      "fidelity": 1.0,
+      "source_figures_checked": 14,
+      "content_hash": "sha256:d1c6bc3c5a2d1a01326ba61b9dad52d9cbb34a06e0c4579f74565060f3418bed",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11222146/fullTextXML",
+      "warnings": []
+    },
+    {
+      "doi": "10.1016/s0140-6736(03)13410-1",
+      "route": "pdf",
+      "version": "published",
+      "fidelity": 0.933,
+      "source_figures_checked": 0,
+      "content_hash": "sha256:f3947d289db6d87dc0a2abb961f45207f7c309c455fb213d7393b1f47fb14015",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7112380.1/PMC7112380.1.pdf?md5=0e34df60d32a10a2bd9296789eabfa95",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ]
+    },
+    {
+      "doi": "10.1056/nejmoa0905498",
+      "route": "jats_pmc",
+      "version": "author_manuscript",
+      "fidelity": 0.917,
+      "source_figures_checked": 6,
+      "content_hash": "sha256:2596440934cbbb1f1410422501ff923f51b92ee2b7aafad44a6a8705ce2781af",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3840270/fullTextXML",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ]
+    },
+    {
+      "doi": "10.1128/jcm.02881-20",
+      "route": "jats_pmc",
+      "version": "published",
+      "fidelity": 1.0,
+      "source_figures_checked": 6,
+      "content_hash": "sha256:4dd7a5f6f15acc7a969992a0c676b38bb034a857f6fbc26972a49d5b27bdc826",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8091856/fullTextXML",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ]
+    },
+    {
+      "doi": "10.3390/jcm10020328",
+      "route": "jats_pmc",
+      "version": "published",
+      "fidelity": 1.0,
+      "source_figures_checked": 7,
+      "content_hash": "sha256:080d04af8fa7786d234b4248854901a253368442234546ee02c73dcea0c7ac48",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7830733/fullTextXML",
+      "warnings": []
+    },
+    {
+      "doi": "10.1056/nejmcp2117115",
+      "route": "jats_pmc",
+      "version": "published",
+      "fidelity": null,
+      "source_figures_checked": 4,
+      "content_hash": "sha256:51c1e8bb18dda42978d2f2702a9415cefca026071632a3b5ce7349353c1c4d70",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8820190/fullTextXML",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        },
+        {
+          "code": "FIDELITY_UNVERIFIED",
+          "severity": "warning",
+          "message": "no usable independent abstract; fidelity unverified"
+        }
+      ]
+    },
+    {
+      "doi": "10.1101/2025.02.01.636082",
+      "route": "jats_preprint",
+      "version": "v1",
+      "fidelity": 1.0,
+      "source_figures_checked": 8,
+      "content_hash": "sha256:330e213b659d4baeb9ae965e14141f27137a6bad7eb658602fa0cb3a1ae85775",
+      "source_url": "https://www.biorxiv.org/content/early/2025/02/05/2025.02.01.636082.source.xml",
+      "warnings": []
+    },
+    {
+      "doi": "10.7554/elife.81849",
+      "route": "jats_pmc",
+      "version": "published",
+      "fidelity": 1.0,
+      "source_figures_checked": 33,
+      "content_hash": "sha256:fe58e35772980743ca9d2b341ed59ac3c663a38f4d365b771d937c6dbf7e7a9a",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9711520/fullTextXML",
+      "warnings": []
+    }
+  ],
+  "unresolved": [
+    {
+      "doi": "10.1126/sciimmunol.adj9285",
+      "failure_types": [
+        "content_validation_failed",
+        "download_blocked"
+      ]
+    },
+    {
+      "doi": "10.1126/scitranslmed.abo5019",
+      "failure_types": [
+        "download_blocked",
+        "wrong_version"
+      ]
+    },
+    {
+      "doi": "10.1038/s41564-024-01668-z",
+      "failure_types": [
+        "download_failed"
+      ]
+    },
+    {
+      "doi": "10.7554/elife.92606.3",
+      "failure_types": [
+        "wrong_version"
+      ]
+    },
+    {
+      "doi": "10.7326/m20-1495",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source",
+        "wrong_version"
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciaa344",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciaa310",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciaa424",
+      "failure_types": [
+        "content_validation_failed",
+        "download_blocked",
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.1001/jama.2020.3786",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.1093/aje/kwm375",
+      "failure_types": [
+        "download_blocked"
+      ]
+    },
+    {
+      "doi": "10.7326/0003-4819-151-7-200910060-00142",
+      "failure_types": [
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.1038/s41591-020-0869-5",
+      "failure_types": [
+        "content_validation_failed"
+      ]
+    },
+    {
+      "doi": "10.1016/j.antiviral.2004.04.005",
+      "failure_types": [
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.1093/biostatistics/kxaa009",
+      "failure_types": [
+        "download_blocked",
+        "wrong_version"
+      ]
+    },
+    {
+      "doi": "10.1128/iai.29.2.348-355.1980",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.1016/j.antiviral.2020.104763",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.1056/nejmoa2116154",
+      "failure_types": [
+        "download_blocked",
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.1093/cid/civ909",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.1172/jci1355",
+      "failure_types": [
+        "download_blocked",
+        "download_failed",
+        "no_source_found",
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.3851/imp2629",
+      "failure_types": [
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.1111/j.1469-0691.2010.03399.x",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciaa638",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciq026",
+      "failure_types": [
+        "download_blocked"
+      ]
+    },
+    {
+      "doi": "10.1086/656582",
+      "failure_types": [
+        "download_blocked"
+      ]
+    },
+    {
+      "doi": "10.1093/infdis/jis450",
+      "failure_types": [
+        "download_blocked"
+      ]
+    },
+    {
+      "doi": "10.1093/aje/kwq071",
+      "failure_types": [
+        "download_blocked"
+      ]
+    },
+    {
+      "doi": "10.1001/jamainternmed.2022.1827",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.1007/978-1-4684-5239-6_7",
+      "failure_types": [
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.1177/003335490912400205",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciq028",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.1002/jmv.21664",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.3181/00379727-122-31255",
+      "failure_types": [
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.1086/650458",
+      "failure_types": [
+        "content_validation_failed",
+        "download_blocked",
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.1093/infdis/jiab337",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "wrong_version"
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciac510",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "wrong_version"
+      ]
+    },
+    {
+      "doi": "10.1001/jama.1996.03530280047035",
+      "failure_types": [
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.1016/s0140-6736(09)62126-7",
+      "failure_types": [
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.1086/314938",
+      "failure_types": [
+        "download_blocked"
+      ]
+    },
+    {
+      "doi": "10.1126/science.1086478",
+      "failure_types": [
+        "download_blocked"
+      ]
+    },
+    {
+      "doi": "10.1126/science.1086616",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.1128/cvi.00229-08",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.1515/ijb-2013-0026",
+      "failure_types": [
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.1126/science.1065973",
+      "failure_types": [
+        "download_blocked"
+      ]
+    },
+    {
+      "doi": "10.1007/82_2022_257",
+      "failure_types": [
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.1097/qad.0000000000000953",
+      "failure_types": [
+        "content_validation_failed",
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.1101/2025.10.24.25338576",
+      "failure_types": [
+        "content_validation_failed",
+        "download_blocked"
+      ]
+    },
+    {
+      "doi": "10.1016/j.epidem.2025.100843",
+      "failure_types": [
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.1002/wsbm.129",
+      "failure_types": [
+        "content_validation_failed",
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.1128/jvi.01623-05",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.1093/aje/kwh092",
+      "failure_types": [
+        "download_blocked"
+      ]
+    },
+    {
+      "doi": "10.1073/pnas.0307506101",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.1016/0025-5564(85)90064-1",
+      "failure_types": [
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.18637/jss.v098.i10",
+      "failure_types": [
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.1016/j.sste.2024.100664",
+      "failure_types": [
+        "no_source_found",
+        "wrong_version"
+      ]
+    },
+    {
+      "doi": "10.1016/j.sste.2022.100497",
+      "failure_types": [
+        "content_validation_failed",
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.2217/fmb.13.9",
+      "failure_types": [
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.1056/nejmp2025631",
+      "failure_types": [
+        "unsupported_source"
+      ]
+    },
+    {
+      "doi": "10.1016/s0140-6736(00)02061-4",
+      "failure_types": [
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00416-x",
+      "failure_types": [
+        "no_source_found"
+      ]
+    },
+    {
+      "doi": "10.1093/imammb/14.2.85",
+      "failure_types": [
+        "download_blocked"
+      ]
+    },
+    {
+      "doi": "10.1017/s0950268813001672",
+      "failure_types": [
+        "content_validation_failed",
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ]
+    }
+  ],
+  "implementation_commit": "7c2121d"
+}
