@@ -1,0 +1,924 @@
+{
+  "date": "2026-10-31",
+  "implementation_commit": "9152441",
+  "papers_retried": 45,
+  "title_search_status": {
+    "no_verified_match": 30,
+    "matched": 15
+  },
+  "title_matches_with_preexisting_pmc_route": 15,
+  "oai_format_unavailable": 15,
+  "additional_handoffs": 0,
+  "unresolved_in_group": 45,
+  "accumulated_prepared": 74,
+  "accumulated_unresolved": 60,
+  "whole_corpus_rerun": false,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "new_screening_records": 0,
+  "failure_types_overlapping": {
+    "download_failed": 2,
+    "download_blocked": 28,
+    "no_source_found": 23,
+    "unsupported_source": 17
+  },
+  "evidence_directory": "retrieval/outputs/pmc-access45-20261031",
+  "baseline_sha256": "ad6336965ede4ccb98bdedc935350d7f19c5dee03b98c1145a8a6841251b792a",
+  "results": [
+    {
+      "doi": "10.1038/s41564-024-01668-z",
+      "resolved_doi": "10.1038/s41564-024-01668-z",
+      "title": "Low-dose dengue virus 3 human challenge model: a phase 1 open-label study",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "download_failed"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1093/cid/ciaa344",
+      "resolved_doi": "10.1093/cid/ciaa344",
+      "title": "Antibody Responses to SARS-CoV-2 in Patients With Novel Coronavirus Disease 2019",
+      "title_search": {
+        "status": "matched",
+        "record": {
+          "pmcid": "PMC7184337",
+          "method": "title_search",
+          "evidence_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pmc&term=%22antibody%20responses%20to%20sars%20cov%202%20in%20patients%20with%20novel%20coronavirus%20disease%202019%22%5BTitle%5D&retmode=json&retmax=5"
+        },
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": true,
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "oai_attempts": [
+        {
+          "route": "jats_pmc_oai",
+          "failure_type": "no_source_found",
+          "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciaa310",
+      "resolved_doi": "10.1093/cid/ciaa310",
+      "title": "Profiling Early Humoral Response to Diagnose Novel Coronavirus Disease (COVID-19)",
+      "title_search": {
+        "status": "matched",
+        "record": {
+          "pmcid": "PMC7184472",
+          "method": "title_search",
+          "evidence_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pmc&term=%22profiling%20early%20humoral%20response%20to%20diagnose%20novel%20coronavirus%20disease%20covid%2019%22%5BTitle%5D&retmode=json&retmax=5"
+        },
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": true,
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "oai_attempts": [
+        {
+          "route": "jats_pmc_oai",
+          "failure_type": "no_source_found",
+          "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+        }
+      ]
+    },
+    {
+      "doi": "10.1001/jama.2020.3786",
+      "resolved_doi": "10.1001/jama.2020.3786",
+      "title": "Detection of SARS-CoV-2 in Different Types of Clinical Specimens",
+      "title_search": {
+        "status": "matched",
+        "record": {
+          "pmcid": "PMC7066521",
+          "method": "title_search",
+          "evidence_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pmc&term=%22detection%20of%20sars%20cov%202%20in%20different%20types%20of%20clinical%20specimens%22%5BTitle%5D&retmode=json&retmax=5"
+        },
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": true,
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "oai_attempts": [
+        {
+          "route": "jats_pmc_oai",
+          "failure_type": "no_source_found",
+          "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/aje/kwm375",
+      "resolved_doi": "10.1093/aje/kwm375",
+      "title": "Time lines of infection and disease in human influenza: a review of volunteer challenge studies",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "download_blocked"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.7326/0003-4819-151-7-200910060-00142",
+      "resolved_doi": "10.7326/0003-4819-151-7-200910060-00142",
+      "title": "Facemasks and hand hygiene to prevent influenza transmission in households: a cluster randomized trial",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1016/j.antiviral.2004.04.005",
+      "resolved_doi": "10.1016/j.antiviral.2004.04.005",
+      "title": "Experimental infection of humans with A2 respiratory syncytial virus",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "no_source_found"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1128/iai.29.2.348-355.1980",
+      "resolved_doi": "10.1128/iai.29.2.348-355.1980",
+      "title": "Evaluation of influenza A/Hong Kong/123/77 (H1N1) ts-1A2 and cold-adapted recombinant viruses in seronegative adult volunteers",
+      "title_search": {
+        "status": "matched",
+        "record": {
+          "pmcid": "PMC551124",
+          "method": "title_search",
+          "evidence_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pmc&term=%22evaluation%20of%20influenza%20a%20hong%20kong%20123%2077%20h1n1%20ts%201a2%20and%20cold%20adapted%20recombinant%20viruses%20in%20seronegative%20adult%20volunteers%22%5BTitle%5D&retmode=json&retmax=5"
+        },
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": true,
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ],
+      "oai_attempts": [
+        {
+          "route": "jats_pmc_oai",
+          "failure_type": "no_source_found",
+          "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/j.antiviral.2020.104763",
+      "resolved_doi": "10.1016/j.antiviral.2020.104763",
+      "title": "Clinical and virological responses to a broad-spectrum human monoclonal antibody in an influenza virus challenge study",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1056/nejmoa2116154",
+      "resolved_doi": "10.1056/nejmoa2116154",
+      "title": "Vaccine Efficacy in Adults in a Respiratory Syncytial Virus Challenge Study",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "download_blocked",
+        "unsupported_source"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1093/cid/civ909",
+      "resolved_doi": "10.1093/cid/civ909",
+      "title": "The Dynamic Relationship Between Clinical Symptomatology and Viral Shedding in Naturally Acquired Seasonal and Pandemic Influenza Virus Infections",
+      "title_search": {
+        "status": "matched",
+        "record": {
+          "pmcid": "PMC4725380",
+          "method": "title_search",
+          "evidence_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pmc&term=%22the%20dynamic%20relationship%20between%20clinical%20symptomatology%20and%20viral%20shedding%20in%20naturally%20acquired%20seasonal%20and%20pandemic%20influenza%20virus%20infections%22%5BTitle%5D&retmode=json&retmax=5"
+        },
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": true,
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "oai_attempts": [
+        {
+          "route": "jats_pmc_oai",
+          "failure_type": "no_source_found",
+          "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+        }
+      ]
+    },
+    {
+      "doi": "10.1172/jci1355",
+      "resolved_doi": "10.1172/jci1355",
+      "title": "Local and systemic cytokine responses during experimental human influenza A virus infection. Relation to symptom formation and host defense",
+      "title_search": {
+        "status": "matched",
+        "record": {
+          "pmcid": "PMC508608",
+          "method": "title_search",
+          "evidence_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pmc&term=%22local%20and%20systemic%20cytokine%20responses%20during%20experimental%20human%20influenza%20a%20virus%20infection%20relation%20to%20symptom%20formation%20and%20host%20defense%22%5BTitle%5D&retmode=json&retmax=5"
+        },
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": true,
+      "failure_types": [
+        "download_blocked",
+        "download_failed",
+        "no_source_found",
+        "unsupported_source"
+      ],
+      "oai_attempts": [
+        {
+          "route": "jats_pmc_oai",
+          "failure_type": "no_source_found",
+          "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+        }
+      ]
+    },
+    {
+      "doi": "10.3851/imp2629",
+      "resolved_doi": "10.3851/imp2629",
+      "title": "Comparing influenza and RSV viral and disease dynamics in experimentally infected adults predicts clinical effectiveness of RSV antivirals",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1111/j.1469-0691.2010.03399.x",
+      "resolved_doi": "10.1111/j.1469-0691.2010.03399.x",
+      "title": "Prolonged viral shedding in pandemic influenza A(H1N1): clinical significance and viral load analysis in hospitalized patients",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1093/cid/ciaa638",
+      "resolved_doi": "10.1093/cid/ciaa638",
+      "title": "Predicting Infectious Severe Acute Respiratory Syndrome Coronavirus 2 From Diagnostic Samples",
+      "title_search": {
+        "status": "matched",
+        "record": {
+          "pmcid": "PMC7314198",
+          "method": "title_search",
+          "evidence_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pmc&term=%22predicting%20infectious%20severe%20acute%20respiratory%20syndrome%20coronavirus%202%20from%20diagnostic%20samples%22%5BTitle%5D&retmode=json&retmax=5"
+        },
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": true,
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "oai_attempts": [
+        {
+          "route": "jats_pmc_oai",
+          "failure_type": "no_source_found",
+          "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciq026",
+      "resolved_doi": "10.1093/cid/ciq026",
+      "title": "Viral shedding duration of pandemic influenza A H1N1 virus during an elementary school outbreak--Pennsylvania, May-June 2009",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "download_blocked"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1086/656582",
+      "resolved_doi": "10.1086/656582",
+      "title": "Household transmission of the 2009 pandemic A/H1N1 influenza virus: elevated laboratory\u2010confirmed secondary attack rates and evidence of asymptomatic infections",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "download_blocked"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1093/infdis/jis450",
+      "resolved_doi": "10.1093/infdis/jis450",
+      "title": "Longitudinal study of influenza molecular viral shedding in Hutterite communities",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "download_blocked"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1093/aje/kwq071",
+      "resolved_doi": "10.1093/aje/kwq071",
+      "title": "Shedding and transmission of novel influenza virus A/H1N1 infection in households--Germany, 2009",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "download_blocked"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1001/jamainternmed.2022.1827",
+      "resolved_doi": "10.1001/jamainternmed.2022.1827",
+      "title": "Comparison of Home Antigen Testing With RT-PCR and Viral Culture During the Course of SARS-CoV-2 Infection",
+      "title_search": {
+        "status": "matched",
+        "record": {
+          "pmcid": "PMC9055515",
+          "method": "title_search",
+          "evidence_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pmc&term=%22comparison%20of%20home%20antigen%20testing%20with%20rt%20pcr%20and%20viral%20culture%20during%20the%20course%20of%20sars%20cov%202%20infection%22%5BTitle%5D&retmode=json&retmax=5"
+        },
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": true,
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "oai_attempts": [
+        {
+          "route": "jats_pmc_oai",
+          "failure_type": "no_source_found",
+          "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+        }
+      ]
+    },
+    {
+      "doi": "10.1007/978-1-4684-5239-6_7",
+      "resolved_doi": "10.1007/978-1-4684-5239-6_7",
+      "title": "Influenza in Man",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1177/003335490912400205",
+      "resolved_doi": "10.1177/003335490912400205",
+      "title": "Does influenza transmission occur from asymptomatic infection or prior to symptom onset?",
+      "title_search": {
+        "status": "matched",
+        "record": {
+          "pmcid": "PMC2646474",
+          "method": "title_search",
+          "evidence_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pmc&term=%22does%20influenza%20transmission%20occur%20from%20asymptomatic%20infection%20or%20prior%20to%20symptom%20onset%22%5BTitle%5D&retmode=json&retmax=5"
+        },
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": true,
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ],
+      "oai_attempts": [
+        {
+          "route": "jats_pmc_oai",
+          "failure_type": "no_source_found",
+          "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciq028",
+      "resolved_doi": "10.1093/cid/ciq028",
+      "title": "Serial intervals and the temporal distribution of secondary infections within households of 2009 pandemic influenza A (H1N1): implications for influenza control recommendations",
+      "title_search": {
+        "status": "matched",
+        "record": {
+          "pmcid": "PMC3106264",
+          "method": "title_search",
+          "evidence_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pmc&term=%22serial%20intervals%20and%20the%20temporal%20distribution%20of%20secondary%20infections%20within%20households%20of%202009%20pandemic%20influenza%20a%20h1n1%20implications%20for%20influenza%20control%20recommendations%22%5BTitle%5D&retmode=json&retmax=5"
+        },
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": true,
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "oai_attempts": [
+        {
+          "route": "jats_pmc_oai",
+          "failure_type": "no_source_found",
+          "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+        }
+      ]
+    },
+    {
+      "doi": "10.1002/jmv.21664",
+      "resolved_doi": "10.1002/jmv.21664",
+      "title": "Viral load in patients infected with pandemic H1N1 2009 influenza A virus",
+      "title_search": {
+        "status": "matched",
+        "record": {
+          "pmcid": "PMC7167040",
+          "method": "title_search",
+          "evidence_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pmc&term=%22viral%20load%20in%20patients%20infected%20with%20pandemic%20h1n1%202009%20influenza%20a%20virus%22%5BTitle%5D&retmode=json&retmax=5"
+        },
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": true,
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "oai_attempts": [
+        {
+          "route": "jats_pmc_oai",
+          "failure_type": "no_source_found",
+          "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+        }
+      ]
+    },
+    {
+      "doi": "10.3181/00379727-122-31255",
+      "resolved_doi": "10.3181/00379727-122-31255",
+      "title": "Human influenza resulting from aerosol inhalation",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1001/jama.1996.03530280047035",
+      "resolved_doi": "10.1001/jama.1996.03530280047035",
+      "title": "Safety and efficacy of the neuraminidase inhibitor GG167 in experimental human influenza",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1016/s0140-6736(09)62126-7",
+      "resolved_doi": "10.1016/s0140-6736(09)62126-7",
+      "title": "Incidence of 2009 pandemic influenza A H1N1 infection in England: a cross-sectional serological study",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "no_source_found"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1086/314938",
+      "resolved_doi": "10.1086/314938",
+      "title": "Nasal cytokine and chemokine responses in experimental influenza A virus infection: results of a placebo-controlled trial of intravenous zanamivir treatment",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "download_blocked"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1126/science.1086478",
+      "resolved_doi": "10.1126/science.1086478",
+      "title": "Transmission dynamics of the etiological agent of SARS in Hong Kong: impact of public health interventions",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "download_blocked"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1126/science.1086616",
+      "resolved_doi": "10.1126/science.1086616",
+      "title": "Transmission dynamics and control of severe acute respiratory syndrome",
+      "title_search": {
+        "status": "matched",
+        "record": {
+          "pmcid": "PMC2760158",
+          "method": "title_search",
+          "evidence_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pmc&term=%22transmission%20dynamics%20and%20control%20of%20severe%20acute%20respiratory%20syndrome%22%5BTitle%5D&retmode=json&retmax=5"
+        },
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": true,
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "oai_attempts": [
+        {
+          "route": "jats_pmc_oai",
+          "failure_type": "no_source_found",
+          "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+        }
+      ]
+    },
+    {
+      "doi": "10.1128/cvi.00229-08",
+      "resolved_doi": "10.1128/cvi.00229-08",
+      "title": "Kinetics of decline of maternal measles virus-neutralizing antibodies in sera of infants in France in 2006",
+      "title_search": {
+        "status": "matched",
+        "record": {
+          "pmcid": "PMC2593172",
+          "method": "title_search",
+          "evidence_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pmc&term=%22kinetics%20of%20decline%20of%20maternal%20measles%20virus%20neutralizing%20antibodies%20in%20sera%20of%20infants%20in%20france%20in%202006%22%5BTitle%5D&retmode=json&retmax=5"
+        },
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": true,
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ],
+      "oai_attempts": [
+        {
+          "route": "jats_pmc_oai",
+          "failure_type": "no_source_found",
+          "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+        }
+      ]
+    },
+    {
+      "doi": "10.1515/ijb-2013-0026",
+      "resolved_doi": "10.1515/ijb-2013-0026",
+      "title": "Latent conditional individual-level models for infectious disease modeling",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1126/science.1065973",
+      "resolved_doi": "10.1126/science.1065973",
+      "title": "Dynamics of the 2001 UK foot and mouth epidemic: stochastic dispersal in a heterogeneous landscape",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "download_blocked"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1007/82_2022_257",
+      "resolved_doi": "10.1007/82_2022_257",
+      "title": "Controlled Human Infection Challenge Studies with RSV",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1016/j.epidem.2025.100843",
+      "resolved_doi": "10.1016/j.epidem.2025.100843",
+      "title": "Modelling the dynamics of SARS-CoV-2 during the first 14 days of infection",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "no_source_found"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1128/jvi.01623-05",
+      "resolved_doi": "10.1128/jvi.01623-05",
+      "title": "Kinetics of influenza A virus infection in humans",
+      "title_search": {
+        "status": "matched",
+        "record": {
+          "pmcid": "PMC1563736",
+          "method": "title_search",
+          "evidence_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pmc&term=%22kinetics%20of%20influenza%20a%20virus%20infection%20in%20humans%22%5BTitle%5D&retmode=json&retmax=5"
+        },
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": true,
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ],
+      "oai_attempts": [
+        {
+          "route": "jats_pmc_oai",
+          "failure_type": "no_source_found",
+          "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/aje/kwh092",
+      "resolved_doi": "10.1093/aje/kwh092",
+      "title": "Containing pandemic influenza with antiviral agents",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "download_blocked"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1073/pnas.0307506101",
+      "resolved_doi": "10.1073/pnas.0307506101",
+      "title": "Factors that make an infectious disease outbreak controllable",
+      "title_search": {
+        "status": "matched",
+        "record": {
+          "pmcid": "PMC395937",
+          "method": "title_search",
+          "evidence_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pmc&term=%22factors%20that%20make%20an%20infectious%20disease%20outbreak%20controllable%22%5BTitle%5D&retmode=json&retmax=5"
+        },
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": true,
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ],
+      "oai_attempts": [
+        {
+          "route": "jats_pmc_oai",
+          "failure_type": "no_source_found",
+          "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/0025-5564(85)90064-1",
+      "resolved_doi": "10.1016/0025-5564(85)90064-1",
+      "title": "A mathematical model for the global spread of influenza",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "no_source_found"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.18637/jss.v098.i10",
+      "resolved_doi": "10.18637/jss.v098.i10",
+      "title": "Continuous Time Individual-Level Models of Infectious Disease: Package EpiILMCT",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.2217/fmb.13.9",
+      "resolved_doi": "10.2217/fmb.13.9",
+      "title": "Rapid antigen-based testing for respiratory syncytial virus: moving diagnostics from bench to bedside?",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1056/nejmp2025631",
+      "resolved_doi": "10.1056/nejmp2025631",
+      "title": "Rethinking Covid-19 Test Sensitivity - A Strategy for Containment",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1016/s0140-6736(00)02061-4",
+      "resolved_doi": "10.1016/s0140-6736(00)02061-4",
+      "title": "Time from HIV-1 seroconversion to AIDS and death before widespread use of highly-active antiretroviral therapy: a collaborative re-analysis",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "no_source_found"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00416-x",
+      "resolved_doi": "10.1016/s1473-3099(24)00416-x",
+      "title": "Trends in infection incidence and antimicrobial resistance in the US Veterans Affairs Healthcare System: a nationwide retrospective cohort study (2007-22)",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "no_source_found"
+      ],
+      "oai_attempts": []
+    },
+    {
+      "doi": "10.1093/imammb/14.2.85",
+      "resolved_doi": "10.1093/imammb/14.2.85",
+      "title": "Validating mathematical models of plant-disease progress in space and time",
+      "title_search": {
+        "status": "no_verified_match",
+        "record": null,
+        "attempts": 1
+      },
+      "delivered": false,
+      "already_had_pmc_route": false,
+      "failure_types": [
+        "download_blocked"
+      ],
+      "oai_attempts": []
+    }
+  ]
+}
