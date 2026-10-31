@@ -19,14 +19,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--desk', type=Path, default=ROOT/'fixtures/opkc/desk.json')
     ap.add_argument('--inbox', type=Path, default=ROOT/'outputs/inbox')
-    ap.add_argument('--output', type=Path, default=ROOT/'outputs/desk'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'))
+    ap.add_argument('--output', type=Path)
     ap.add_argument('--cache-dir', type=Path, default=ROOT.parent/'retrieval/.cache/http')
     ap.add_argument('--kb-index', type=Path, help='optional KB; empty by default to avoid benchmark self-matches')
     ap.add_argument('--offline', action='store_true', help='network acquisition uses only cached responses; Ollama is still required for screening')
     ap.add_argument('--prepare-only', action='store_true', help='build the validated inbox without making model calls')
+    ap.add_argument('--resume', action='store_true', help='resume the specified output run; preserve completed screening results')
     ap.add_argument('--reference-labels', type=Path, help='post-hoc evaluation only; never given to screening or curator')
     ap.add_argument('--interactive', action='store_true', help='answer new curator questions; otherwise keep them pending')
     args = ap.parse_args()
+    if args.resume and args.output is None:
+        ap.error('--resume requires --output pointing to an existing run')
+    args.output = args.output or ROOT/'outputs/desk'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     tools = RetrievalTools(args.inbox, args.output/'data', args.cache_dir, args.offline, args.kb_index)
 
     backends = {}
@@ -48,13 +52,17 @@ def main():
     else:
         screen_fn = screen
     rows = run_desk(args.desk, args.inbox, args.output, tools.prepare, screen_fn,
-                    acquire_fn=None if args.prepare_only else lambda pid:data_for(pid).acquire())
+                    acquire_fn=None if args.prepare_only else lambda pid:data_for(pid).acquire(), resume=args.resume)
     if args.reference_labels:
         labels = json.loads(args.reference_labels.read_text())
         metrics = evaluate_predictions(rows, labels)
         (args.output/'evaluation.json').write_text(json.dumps(metrics, indent=2)+'\n')
         print(json.dumps(metrics))
     print(f"{len(rows)} desk entries processed. Results: {args.output}")
+    pending = sum(row['status'] == 'awaiting_full_text' for row in rows)
+    if pending:
+        print(f"{pending} papers need a human-supplied full-text PDF. "
+              f"List requests with: python retrieval/tool.py requests --inbox {args.inbox}")
 
 
 if __name__ == '__main__':

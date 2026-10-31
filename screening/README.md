@@ -8,7 +8,9 @@ flowchart LR
     desk[Label-free paper desk] --> prepare[Required paper-preparation tool]
     prepare --> valid{Valid handoff?}
     valid -->|yes| screen[Screening graph]
-    valid -->|no| failure[Preparation failure: retry or review]
+    valid -->|full text unavailable| pending[Awaiting human PDF]
+    pending --> upload[Validate supplied PDF]
+    upload --> valid
     screen -->|data-related prediction| acquire[Required data-acquisition subgraph]
     screen -->|other prediction| save[Save result]
     acquire --> save
@@ -63,6 +65,27 @@ Paper preparation resolves PMC/Europe PMC full text, preprint XML or open publis
 existing converters and checks. PubMed metadata alone is not full text. Valid cached papers are
 reused; altered content is revalidated. Failed preparation never becomes a screening rejection
 and never publishes acquisition-only, low-fidelity text as a screening handoff.
+
+Exhausted full-text retrieval is saved as `awaiting_full_text`, with `record: null`,
+a human question and a JSON request under `<inbox>/full_text_requests/`. The CLI
+reports the pending count. List the requests and submit the requested PDF with
+the retrieval tool:
+
+```sh
+python retrieval/tool.py requests --inbox /path/to/inbox
+python retrieval/tool.py submit-pdf --doi 10.1093/aje/kwm375 \
+  --pdf /path/to/paper.pdf --provided-by 'Your name' --version published \
+  --inbox /path/to/inbox --offline
+python screening/run_desk.py --desk /path/to/desk.json --inbox /path/to/inbox \
+  --output /path/to/existing-run --resume
+```
+
+`--resume` requires an existing run and the same ordered desk identifiers/URLs.
+It preserves completed screening and pending scientific-review records, retries
+unresolved preparation/screening entries, and can screen a previously prepare-only
+run. Add `--prepare-only` to validate resumption without model calls. Human PDFs
+must pass identity and content checks before screening; failed submissions stay
+pending. Technical preparation failures remain separate from PDF requests.
 
 The preparation inbox contains `papers.json`, `<paper_id>/paper.md` and
 `<paper_id>/<paper_id>.meta.json`. Screening checks the content hash and metadata schema before

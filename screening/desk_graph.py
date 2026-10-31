@@ -55,31 +55,47 @@ class DeskState(TypedDict, total=False):
     status: str
     error: str
     rows: list
+    skip: bool
 
 
-def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None):
+def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, resume=False):
     output, inbox = Path(output), Path(inbox)
     output.mkdir(parents=True, exist_ok=True)
+    entries = load_desk(desk_path)
+    if resume and not (output/'summary.json').exists():
+        raise ValueError('resume requires an existing run summary')
+    previous = json.loads((output/'summary.json').read_text()) if resume and (output/'summary.json').exists() else []
+    if len(previous) > len(entries) or any(
+            (entry['doi'] and row.get('doi') != entry['doi']) or row.get('url') != entry.get('url')
+            for row, entry in zip(previous, entries)):
+        raise ValueError('resume desk entries do not match the saved run')
 
     def load(state):
-        return {'entries':load_desk(desk_path), 'index':0, 'rows':[]}
+        return {'entries':entries, 'index':0, 'rows':[]}
 
     def prepare(state):
         entry = state['entries'][state['index']]
+        if state['index'] < len(previous):
+            old = previous[state['index']]
+            if old['status'] in {'screened', 'pending_review'} or (old['status'] == 'prepared' and screen_fn is None):
+                return {k:old[k] for k in ('preparation','record','data_acquisition','status','error')} | {'skip':True}
         report = {}
         try:
             report = prepare_fn(entry['doi'], **({'url':entry['url']} if entry.get('url') else {}))
             if not isinstance(report, dict):
                 raise ValueError('preparation response must be an object')
             if not report.get('delivered'):
+                if report.get('status') == 'awaiting_full_text':
+                    return {'preparation':report, 'record':None, 'data_acquisition':None,
+                            'status':'awaiting_full_text', 'error':report.get('reason'), 'skip':False}
                 raise ValueError(report.get('reason') or report.get('message') or 'paper preparation failed')
             paper = load_paper(report['paper_id'], fixtures=inbox, verify=True)
             if (entry['doi'] and paper['meta']['doi'] != entry['doi']
                     and not _verified_version_change(entry['doi'], paper['meta'], report)):
                 raise ValueError('prepared DOI does not match desk entry')
         except (ValueError, OSError, KeyError, TypeError) as exc:
-            return {'preparation':report, 'record':None, 'data_acquisition':None, 'status':'preparation_failed', 'error':str(exc)}
-        return {'preparation':{**report, 'doi':paper['meta']['doi']}, 'record':None, 'data_acquisition':None, 'status':'ready', 'error':None}
+            return {'preparation':report, 'record':None, 'data_acquisition':None, 'status':'preparation_failed', 'error':str(exc), 'skip':False}
+        return {'preparation':{**report, 'doi':paper['meta']['doi']}, 'record':None, 'data_acquisition':None, 'status':'ready', 'error':None, 'skip':False}
 
     def screen(state):
         try:
@@ -102,9 +118,12 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None):
         entry = state['entries'][state['index']]
         row = {'doi':entry['doi'] or state['preparation'].get('doi'), **({'url':entry['url']} if entry.get('url') else {}), 'status':state['status'], 'preparation':state['preparation'],
                'record':state['record'], 'data_acquisition':state['data_acquisition'], 'error':state['error']}
-        (output / f"{state['index']:03d}.json").write_text(json.dumps(row, indent=2) + '\n')
+        if state.get('skip'):
+            row = previous[state['index']]
+        else:
+            (output / f"{state['index']:03d}.json").write_text(json.dumps(row, indent=2) + '\n')
         rows = state['rows'] + [row]
-        (output / 'summary.json').write_text(json.dumps(rows, indent=2) + '\n')
+        (output / 'summary.json').write_text(json.dumps(rows + previous[len(rows):], indent=2) + '\n')
         return {'rows':rows, 'index':state['index'] + 1}
 
     graph = StateGraph(DeskState)

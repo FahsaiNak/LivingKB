@@ -28,6 +28,12 @@ def _cached(inbox, pid, row, doi, expected_version=None, expected_check=None):
         raise ValueError('cached metadata differs from index')
     if meta.get('content_hash') != 'sha256:' + hashlib.sha256(text.encode()).hexdigest():
         raise ValueError('cached content hash mismatch')
+    submission = meta.get('retrieval', {}).get('human_submission')
+    if submission:
+        source = (inbox/submission['source_pdf']).resolve()
+        if (not source.is_relative_to(inbox.resolve()) or
+                submission['source_hash'] != 'sha256:' + hashlib.sha256(source.read_bytes()).hexdigest()):
+            raise ValueError('cached human PDF hash or path mismatch')
     issues, _ = validate.check_markdown(text, 0)
     if validate.check_meta(meta) or validate.has_errors(issues):
         raise ValueError('cached handoff fails validation')
@@ -96,7 +102,7 @@ def _prepare_exact(deps, doi=None, url=None, expected_version=None, expected_che
     return result
 
 
-def prepare_for_screening(deps, doi=None, url=None):
+def _prepare_online(deps, doi=None, url=None):
     """Resolve verified newer versions, then validate the actual paper retrieved."""
     requested = sources.normalize_doi(doi) or (_publisher_doi(deps.http, url) if url else '')
     if not re.fullmatch(r'10\.\d{4,9}/\S+', requested or ''):
@@ -128,6 +134,7 @@ def prepare_for_screening(deps, doi=None, url=None):
                     checks.append({'requested_doi':current, 'status':'lookup_failed',
                                    'error':f'{type(exc).__name__}: {exc}'})
             if target == current:
+                result.setdefault('doi', current)
                 result.update(requested_doi=requested, version_checks=checks)
                 if steps:
                     proof = {'requested_doi':requested, 'resolved_doi':current, 'steps':steps}
@@ -161,3 +168,31 @@ def prepare_for_screening(deps, doi=None, url=None):
         current = target
     return {'doi':current, 'requested_doi':requested, 'delivered':False,
             'reason':'version-resolution limit reached', 'version_checks':checks}
+
+
+def prepare_for_screening(deps, doi=None, url=None):
+    """Prepare automatically, or leave a durable request for a human full-text PDF."""
+    from .human_fulltext import request_pdf, ready_submission, request_path, _save
+    requested = sources.normalize_doi(doi)
+    if not requested and url:
+        for path in (Path(deps.inbox)/'full_text_requests').glob('*.json'):
+            task = json.loads(path.read_text())
+            if task.get('publisher_url') == url and task.get('status') == 'resolved':
+                requested = task['requested_doi']
+                break
+    if requested:
+        ready = ready_submission(deps, requested)
+        if ready and (not url or ready.get('publisher_url') == url):
+            return ready
+    result = _prepare_online(deps, doi, url)
+    if not result.get('delivered') and result.get('paper_id'):
+        if url:
+            result['publisher_url'] = url
+        return request_pdf(deps, result)
+    if result.get('delivered'):
+        path = request_path(deps.inbox, result.get('requested_doi') or result['doi'])
+        if path.exists():
+            task = json.loads(path.read_text())
+            task.update(status='resolved', prepared=result, updated_at=retrieve._now())
+            _save(path, task)
+    return result

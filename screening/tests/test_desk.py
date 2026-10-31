@@ -176,3 +176,44 @@ def test_desk_still_rejects_an_unrelated_prepared_doi_without_version_proof(tmp_
     rows=run_desk(desk,inbox,tmp_path/'out',lambda doi:publish(inbox,doi='10.1000/unrelated'),None)
     assert rows[0]['status']=='preparation_failed'
     assert 'DOI does not match' in rows[0]['error']
+
+
+def test_awaiting_fulltext_is_pending_without_scientific_label(tmp_path):
+    desk=tmp_path/'desk.json';desk.write_text(json.dumps([{'doi':'10.1000/one'}]))
+    rows=run_desk(desk,tmp_path/'inbox',tmp_path/'out',
+        lambda doi:{'doi':doi,'delivered':False,'status':'awaiting_full_text',
+                    'human_request_file':'request.json','reason':'PDF needed'},
+        lambda pid:pytest.fail('screening must wait'))
+    assert rows[0]['status']=='awaiting_full_text' and rows[0]['record'] is None
+
+
+def test_resume_retries_pending_paper_and_preserves_completed_screening(tmp_path):
+    desk=tmp_path/'desk.json';desk.write_text(json.dumps([{'doi':'10.1000/one'},{'doi':'10.1000/two'}]))
+    inbox=tmp_path/'inbox';out=tmp_path/'out'
+    def first(doi):
+        if doi.endswith('one'):return publish(inbox,pid='p1',doi=doi)
+        return {'doi':doi,'delivered':False,'status':'awaiting_full_text','reason':'PDF needed'}
+    def screen(pid):return {'label':{'status':'NA','derived':'NA'},'review':{'required':False,'curator':None}}
+    initial=run_desk(desk,inbox,out,first,screen)
+    saved=(out/'000.json').read_bytes();events=[]
+    def ready(doi):
+        events.append(doi)
+        assert doi=='10.1000/two'
+        return publish(inbox,pid='p2',doi=doi)
+    rows=run_desk(desk,inbox,out,ready,screen,resume=True)
+    assert events==['10.1000/two'] and rows[0]==initial[0]
+    assert rows[1]['status']=='screened' and (out/'000.json').read_bytes()==saved
+
+
+def test_resume_cannot_silently_start_a_new_run(tmp_path):
+    desk=tmp_path/'desk.json';desk.write_text(json.dumps([{'doi':'10.1000/one'}]))
+    with pytest.raises(ValueError,match='existing'):
+        run_desk(desk,tmp_path/'inbox',tmp_path/'out',lambda doi:pytest.fail('must not prepare'),None,resume=True)
+
+
+def test_resume_preserves_url_only_entries(tmp_path):
+    desk=tmp_path/'desk.json';desk.write_text(json.dumps([{'url':'https://www.nature.com/example'}]))
+    inbox=tmp_path/'inbox';out=tmp_path/'out'
+    rows=run_desk(desk,inbox,out,lambda doi,**kw:publish(inbox,doi='10.1000/one'),None)
+    again=run_desk(desk,inbox,out,lambda *a,**kw:pytest.fail('completed preparation must remain'),None,resume=True)
+    assert rows==again

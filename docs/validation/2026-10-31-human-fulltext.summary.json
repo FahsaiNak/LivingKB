@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-31",
+  "tests": {
+    "retrieval": 166,
+    "screening": 73
+  },
+  "cli_smoke": {
+    "doi": "10.1093/aje/kwm375",
+    "initial_status": "awaiting_full_text",
+    "final_status": "prepared",
+    "request_status": "resolved",
+    "remaining_requests": 0,
+    "fidelity": 1.0,
+    "content_hash": "sha256:e192240b030498983b736ef83b1da95ae72a0c8cd3be3e8bf8e18f7354248398",
+    "source_hash": "sha256:c4ae9b8b45429d0cb6bb9589d1fb87d560799f5ae9a365e2d6d84d776f0bf6dd",
+    "provided_by": "Validation fixture (not a human upload)",
+    "screening_record": null,
+    "warnings": [
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      }
+    ]
+  },
+  "model_calls": 0,
+  "new_screening_records": 0,
+  "baseline_sha256": "ad6336965ede4ccb98bdedc935350d7f19c5dee03b98c1145a8a6841251b792a",
+  "evidence_directory": "retrieval/outputs/human-pdf-20261031",
+  "code_sha256": {
+    "retrieval/core/human_fulltext.py": "a7fd473f44f1b81f815395250049966c8c574063c3d9d8806d2ec13d892146ae",
+    "retrieval/core/preparation.py": "0f6868bdb8d7f20bf1275ddd8d2432e1c6b490bfddd37220a388eb98a8208855",
+    "retrieval/tool.py": "af3cfc811b538eb53abc2d9babd108b79be6a3fb6d4e4877bd3d7639e8990843",
+    "screening/desk_graph.py": "a0be18f749083ae4f274484bb3e7e4f0abd87663210ef5a51b095ebe97af20cd",
+    "screening/run_desk.py": "f5e3609c679c3a3b8fc143ddead0bd0c1eaf59249433996ac6585e5fed4322c8"
+  }
+}

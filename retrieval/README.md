@@ -41,6 +41,44 @@ uses the existing `pymupdf4llm` import. Follow the dependency lock for reproduci
 
 ## Run
 
+### Human full-text fallback
+
+When automatic paper preparation exhausts its sources, the tool returns
+`status: awaiting_full_text` and saves one request per original DOI under
+`<inbox>/full_text_requests/`. The JSON contains the requested/resolved DOI, title,
+failed routes, reason and a question asking a human for the PDF and its version.
+This is an acquisition task, not a scientific screening decision.
+
+From the repository root, list requests and submit a local PDF:
+
+```sh
+python retrieval/tool.py requests --inbox /path/to/inbox
+python retrieval/tool.py submit-pdf --doi 10.1093/aje/kwm375 \
+  --pdf /path/to/paper.pdf --provided-by 'Your name' --version published \
+  --inbox /path/to/inbox --offline
+```
+
+Submission requires an existing pending request. Use `author_manuscript` for an
+accepted manuscript, or `vN` for a requested preprint revision. The DOI and normalized
+title must be identifiable in the first two PDF pages. Journal requests reject
+explicit preprint banners; a declared preprint revision must match the current
+revision recorded in the request when one is available. The version is a human
+declaration, not independent proof of publication status. Scanned PDFs without
+extractable identity text remain pending; OCR is not added by this workflow.
+
+The existing converter, abstract-fidelity threshold and metadata checks apply.
+A rejected submission records its validation issues and stays pending. A successful
+submission preserves the original PDF bytes, SHA-256, filename, provider name,
+submission time and declared version. It creates `paper.md`, metadata and a
+`papers.json` entry with `retrieval.route: human_pdf`. Reference labels are excluded.
+PDF caption completeness remains an existing limitation.
+
+Later preparation calls can reuse a validated human submission offline, checking
+both the Markdown and retained PDF hashes. This uses the requested DOI/version
+snapshot and human declaration; it does not perform a new online publication check.
+The human submission command is not exposed as a screening/model tool.
+Resume the original desk run as described in `screening/README.md`.
+
 From `retrieval/`, acquire data from a supplied DOI or an existing inbox paper:
 
 ```sh
