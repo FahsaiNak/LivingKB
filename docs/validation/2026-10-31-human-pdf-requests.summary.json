@@ -1,0 +1,772 @@
+{
+  "date": "2026-10-31",
+  "papers": 59,
+  "pdf_folder": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/pdfs",
+  "inbox": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox",
+  "excluded_recovered": [
+    "10.7554/elife.92606.3",
+    "10.1093/aje/kwm375"
+  ],
+  "baseline_sha256": "ad6336965ede4ccb98bdedc935350d7f19c5dee03b98c1145a8a6841251b792a",
+  "requests": [
+    {
+      "number": 1,
+      "filename": "001.pdf",
+      "doi": "10.1126/sciimmunol.adj9285",
+      "title": "Mucosal and systemic immune correlates of viral control after SARS-CoV-2 infection challenge in seronegative adults",
+      "category": "Content validation",
+      "failure_types": [
+        "content_validation_failed",
+        "download_blocked"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1126_sciimmunol_adj9285.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 2,
+      "filename": "002.pdf",
+      "doi": "10.1126/scitranslmed.abo5019",
+      "title": "Evolution of inflammation and immunity in a dengue virus 1 human infection model",
+      "category": "Version mismatch",
+      "failure_types": [
+        "download_blocked",
+        "wrong_version"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1126_scitranslmed_abo5019.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 3,
+      "filename": "003.pdf",
+      "doi": "10.1038/s41564-024-01668-z",
+      "title": "Low-dose dengue virus 3 human challenge model: a phase 1 open-label study",
+      "category": "Access/source",
+      "failure_types": [
+        "download_failed"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1038_s41564_024_01668_z.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 4,
+      "filename": "004.pdf",
+      "doi": "10.7326/m20-1495",
+      "title": "Variation in False-Negative Rate of Reverse Transcriptase Polymerase Chain Reaction-Based SARS-CoV-2 Tests by Time Since Exposure",
+      "category": "Version mismatch",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source",
+        "wrong_version"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_7326_m20_1495.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 5,
+      "filename": "005.pdf",
+      "doi": "10.1093/cid/ciaa344",
+      "title": "Antibody Responses to SARS-CoV-2 in Patients With Novel Coronavirus Disease 2019",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1093_cid_ciaa344.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 6,
+      "filename": "006.pdf",
+      "doi": "10.1093/cid/ciaa310",
+      "title": "Profiling Early Humoral Response to Diagnose Novel Coronavirus Disease (COVID-19)",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1093_cid_ciaa310.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 7,
+      "filename": "007.pdf",
+      "doi": "10.1093/cid/ciaa424",
+      "title": "Cluster of Coronavirus Disease 2019 (COVID-19) in the French Alps, February 2020",
+      "category": "Content validation",
+      "failure_types": [
+        "content_validation_failed",
+        "download_blocked",
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1093_cid_ciaa424.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 8,
+      "filename": "008.pdf",
+      "doi": "10.1001/jama.2020.3786",
+      "title": "Detection of SARS-CoV-2 in Different Types of Clinical Specimens",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1001_jama_2020_3786.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 9,
+      "filename": "009.pdf",
+      "doi": "10.7326/0003-4819-151-7-200910060-00142",
+      "title": "Facemasks and hand hygiene to prevent influenza transmission in households: a cluster randomized trial",
+      "category": "Access/source",
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_7326_0003_4819_151_7_200910060_00142.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 10,
+      "filename": "010.pdf",
+      "doi": "10.1038/s41591-020-0869-5",
+      "title": "Temporal dynamics in viral shedding and transmissibility of COVID-19",
+      "category": "Content validation",
+      "failure_types": [
+        "content_validation_failed"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1038_s41591_020_0869_5.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 11,
+      "filename": "011.pdf",
+      "doi": "10.1016/j.antiviral.2004.04.005",
+      "title": "Experimental infection of humans with A2 respiratory syncytial virus",
+      "category": "Access/source",
+      "failure_types": [
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1016_j_antiviral_2004_04_005.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 12,
+      "filename": "012.pdf",
+      "doi": "10.1093/biostatistics/kxaa009",
+      "title": "Geographically dependent individual-level models for infectious diseases transmission",
+      "category": "Version mismatch",
+      "failure_types": [
+        "download_blocked",
+        "wrong_version"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1093_biostatistics_kxaa009.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 13,
+      "filename": "013.pdf",
+      "doi": "10.1128/iai.29.2.348-355.1980",
+      "title": "Evaluation of influenza A/Hong Kong/123/77 (H1N1) ts-1A2 and cold-adapted recombinant viruses in seronegative adult volunteers",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1128_iai_29_2_348_355_1980.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 14,
+      "filename": "014.pdf",
+      "doi": "10.1016/j.antiviral.2020.104763",
+      "title": "Clinical and virological responses to a broad-spectrum human monoclonal antibody in an influenza virus challenge study",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1016_j_antiviral_2020_104763.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 15,
+      "filename": "015.pdf",
+      "doi": "10.1056/nejmoa2116154",
+      "title": "Vaccine Efficacy in Adults in a Respiratory Syncytial Virus Challenge Study",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked",
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1056_nejmoa2116154.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 16,
+      "filename": "016.pdf",
+      "doi": "10.1093/cid/civ909",
+      "title": "The Dynamic Relationship Between Clinical Symptomatology and Viral Shedding in Naturally Acquired Seasonal and Pandemic Influenza Virus Infections",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1093_cid_civ909.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 17,
+      "filename": "017.pdf",
+      "doi": "10.1172/jci1355",
+      "title": "Local and systemic cytokine responses during experimental human influenza A virus infection. Relation to symptom formation and host defense",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked",
+        "download_failed",
+        "no_source_found",
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1172_jci1355.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 18,
+      "filename": "018.pdf",
+      "doi": "10.3851/imp2629",
+      "title": "Comparing influenza and RSV viral and disease dynamics in experimentally infected adults predicts clinical effectiveness of RSV antivirals",
+      "category": "Access/source",
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_3851_imp2629.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 19,
+      "filename": "019.pdf",
+      "doi": "10.1111/j.1469-0691.2010.03399.x",
+      "title": "Prolonged viral shedding in pandemic influenza A(H1N1): clinical significance and viral load analysis in hospitalized patients",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1111_j_1469_0691_2010_03399_x.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 20,
+      "filename": "020.pdf",
+      "doi": "10.1093/cid/ciaa638",
+      "title": "Predicting Infectious Severe Acute Respiratory Syndrome Coronavirus 2 From Diagnostic Samples",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1093_cid_ciaa638.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 21,
+      "filename": "021.pdf",
+      "doi": "10.1093/cid/ciq026",
+      "title": "Viral shedding duration of pandemic influenza A H1N1 virus during an elementary school outbreak--Pennsylvania, May-June 2009",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1093_cid_ciq026.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 22,
+      "filename": "022.pdf",
+      "doi": "10.1086/656582",
+      "title": "Household transmission of the 2009 pandemic A/H1N1 influenza virus: elevated laboratory\u2010confirmed secondary attack rates and evidence of asymptomatic infections",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1086_656582.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 23,
+      "filename": "023.pdf",
+      "doi": "10.1093/infdis/jis450",
+      "title": "Longitudinal study of influenza molecular viral shedding in Hutterite communities",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1093_infdis_jis450.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 24,
+      "filename": "024.pdf",
+      "doi": "10.1093/aje/kwq071",
+      "title": "Shedding and transmission of novel influenza virus A/H1N1 infection in households--Germany, 2009",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1093_aje_kwq071.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 25,
+      "filename": "025.pdf",
+      "doi": "10.1001/jamainternmed.2022.1827",
+      "title": "Comparison of Home Antigen Testing With RT-PCR and Viral Culture During the Course of SARS-CoV-2 Infection",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1001_jamainternmed_2022_1827.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 26,
+      "filename": "026.pdf",
+      "doi": "10.1007/978-1-4684-5239-6_7",
+      "title": "Influenza in Man",
+      "category": "Access/source",
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1007_978_1_4684_5239_6_7.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 27,
+      "filename": "027.pdf",
+      "doi": "10.1177/003335490912400205",
+      "title": "Does influenza transmission occur from asymptomatic infection or prior to symptom onset?",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1177_003335490912400205.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 28,
+      "filename": "028.pdf",
+      "doi": "10.1093/cid/ciq028",
+      "title": "Serial intervals and the temporal distribution of secondary infections within households of 2009 pandemic influenza A (H1N1): implications for influenza control recommendations",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1093_cid_ciq028.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 29,
+      "filename": "029.pdf",
+      "doi": "10.1002/jmv.21664",
+      "title": "Viral load in patients infected with pandemic H1N1 2009 influenza A virus",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1002_jmv_21664.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 30,
+      "filename": "030.pdf",
+      "doi": "10.3181/00379727-122-31255",
+      "title": "Human influenza resulting from aerosol inhalation",
+      "category": "Access/source",
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_3181_00379727_122_31255.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 31,
+      "filename": "031.pdf",
+      "doi": "10.1086/650458",
+      "title": "Effects of oseltamivir treatment on duration of clinical illness and viral shedding and household transmission of influenza virus",
+      "category": "Content validation",
+      "failure_types": [
+        "content_validation_failed",
+        "download_blocked",
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1086_650458.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 32,
+      "filename": "032.pdf",
+      "doi": "10.1093/infdis/jiab337",
+      "title": "Longitudinal Assessment of Diagnostic Test Performance Over the Course of Acute SARS-CoV-2 Infection",
+      "category": "Version mismatch",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "wrong_version"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1093_infdis_jiab337.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 33,
+      "filename": "033.pdf",
+      "doi": "10.1093/cid/ciac510",
+      "title": "Viral Dynamics of Omicron and Delta Severe Acute Respiratory Syndrome Coronavirus 2 (SARS-CoV-2) Variants With Implications for Timing of Release from Isolation: A Longitudinal Cohort Study",
+      "category": "Version mismatch",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "wrong_version"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1093_cid_ciac510.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 34,
+      "filename": "034.pdf",
+      "doi": "10.1001/jama.1996.03530280047035",
+      "title": "Safety and efficacy of the neuraminidase inhibitor GG167 in experimental human influenza",
+      "category": "Access/source",
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1001_jama_1996_03530280047035.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 35,
+      "filename": "035.pdf",
+      "doi": "10.1016/s0140-6736(09)62126-7",
+      "title": "Incidence of 2009 pandemic influenza A H1N1 infection in England: a cross-sectional serological study",
+      "category": "Access/source",
+      "failure_types": [
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1016_s0140_6736_09_62126_7.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 36,
+      "filename": "036.pdf",
+      "doi": "10.1086/314938",
+      "title": "Nasal cytokine and chemokine responses in experimental influenza A virus infection: results of a placebo-controlled trial of intravenous zanamivir treatment",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1086_314938.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 37,
+      "filename": "037.pdf",
+      "doi": "10.1126/science.1086478",
+      "title": "Transmission dynamics of the etiological agent of SARS in Hong Kong: impact of public health interventions",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1126_science_1086478.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 38,
+      "filename": "038.pdf",
+      "doi": "10.1126/science.1086616",
+      "title": "Transmission dynamics and control of severe acute respiratory syndrome",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1126_science_1086616.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 39,
+      "filename": "039.pdf",
+      "doi": "10.1128/cvi.00229-08",
+      "title": "Kinetics of decline of maternal measles virus-neutralizing antibodies in sera of infants in France in 2006",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1128_cvi_00229_08.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 40,
+      "filename": "040.pdf",
+      "doi": "10.1515/ijb-2013-0026",
+      "title": "Latent conditional individual-level models for infectious disease modeling",
+      "category": "Access/source",
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1515_ijb_2013_0026.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 41,
+      "filename": "041.pdf",
+      "doi": "10.1126/science.1065973",
+      "title": "Dynamics of the 2001 UK foot and mouth epidemic: stochastic dispersal in a heterogeneous landscape",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1126_science_1065973.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 42,
+      "filename": "042.pdf",
+      "doi": "10.1007/82_2022_257",
+      "title": "Controlled Human Infection Challenge Studies with RSV",
+      "category": "Access/source",
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1007_82_2022_257.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 43,
+      "filename": "043.pdf",
+      "doi": "10.1097/qad.0000000000000953",
+      "title": "The size of the expressed HIV reservoir predicts timing of viral rebound after treatment interruption",
+      "category": "Content validation",
+      "failure_types": [
+        "content_validation_failed",
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1097_qad_0000000000000953.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 44,
+      "filename": "044.pdf",
+      "doi": "10.1101/2025.10.24.25338576",
+      "title": "Multivariate Host-Pathogen Interactions Driving Heterogeneous Viral Shedding and CD8 + T cell Control of Influenza Virus Infection",
+      "category": "Content validation",
+      "failure_types": [
+        "content_validation_failed",
+        "download_blocked"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1101_2025_10_24_25338576.json",
+      "version_to_supply": "preprint revision vN"
+    },
+    {
+      "number": 45,
+      "filename": "045.pdf",
+      "doi": "10.1016/j.epidem.2025.100843",
+      "title": "Modelling the dynamics of SARS-CoV-2 during the first 14 days of infection",
+      "category": "Access/source",
+      "failure_types": [
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1016_j_epidem_2025_100843.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 46,
+      "filename": "046.pdf",
+      "doi": "10.1002/wsbm.129",
+      "title": "Influenza A virus infection kinetics: quantitative data and models",
+      "category": "Content validation",
+      "failure_types": [
+        "content_validation_failed",
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1002_wsbm_129.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 47,
+      "filename": "047.pdf",
+      "doi": "10.1128/jvi.01623-05",
+      "title": "Kinetics of influenza A virus infection in humans",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1128_jvi_01623_05.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 48,
+      "filename": "048.pdf",
+      "doi": "10.1093/aje/kwh092",
+      "title": "Containing pandemic influenza with antiviral agents",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1093_aje_kwh092.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 49,
+      "filename": "049.pdf",
+      "doi": "10.1073/pnas.0307506101",
+      "title": "Factors that make an infectious disease outbreak controllable",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1073_pnas_0307506101.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 50,
+      "filename": "050.pdf",
+      "doi": "10.1016/0025-5564(85)90064-1",
+      "title": "A mathematical model for the global spread of influenza",
+      "category": "Access/source",
+      "failure_types": [
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1016_0025_5564_85_90064_1.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 51,
+      "filename": "051.pdf",
+      "doi": "10.18637/jss.v098.i10",
+      "title": "Continuous Time Individual-Level Models of Infectious Disease: Package EpiILMCT",
+      "category": "Access/source",
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_18637_jss_v098_i10.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 52,
+      "filename": "052.pdf",
+      "doi": "10.1016/j.sste.2024.100664",
+      "title": "Individual-level models of disease transmission incorporating piecewise spatial risk functions",
+      "category": "Version mismatch",
+      "failure_types": [
+        "no_source_found",
+        "wrong_version"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1016_j_sste_2024_100664.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 53,
+      "filename": "053.pdf",
+      "doi": "10.1016/j.sste.2022.100497",
+      "title": "Computationally efficient parameter estimation for spatial individual-level models of infectious disease transmission",
+      "category": "Content validation",
+      "failure_types": [
+        "content_validation_failed",
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1016_j_sste_2022_100497.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 54,
+      "filename": "054.pdf",
+      "doi": "10.2217/fmb.13.9",
+      "title": "Rapid antigen-based testing for respiratory syncytial virus: moving diagnostics from bench to bedside?",
+      "category": "Access/source",
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_2217_fmb_13_9.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 55,
+      "filename": "055.pdf",
+      "doi": "10.1056/nejmp2025631",
+      "title": "Rethinking Covid-19 Test Sensitivity - A Strategy for Containment",
+      "category": "Access/source",
+      "failure_types": [
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1056_nejmp2025631.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 56,
+      "filename": "056.pdf",
+      "doi": "10.1016/s0140-6736(00)02061-4",
+      "title": "Time from HIV-1 seroconversion to AIDS and death before widespread use of highly-active antiretroviral therapy: a collaborative re-analysis",
+      "category": "Access/source",
+      "failure_types": [
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1016_s0140_6736_00_02061_4.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 57,
+      "filename": "057.pdf",
+      "doi": "10.1016/s1473-3099(24)00416-x",
+      "title": "Trends in infection incidence and antimicrobial resistance in the US Veterans Affairs Healthcare System: a nationwide retrospective cohort study (2007-22)",
+      "category": "Access/source",
+      "failure_types": [
+        "no_source_found"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1016_s1473_3099_24_00416_x.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 58,
+      "filename": "058.pdf",
+      "doi": "10.1093/imammb/14.2.85",
+      "title": "Validating mathematical models of plant-disease progress in space and time",
+      "category": "Access/source",
+      "failure_types": [
+        "download_blocked"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1093_imammb_14_2_85.json",
+      "version_to_supply": "published or author_manuscript"
+    },
+    {
+      "number": 59,
+      "filename": "059.pdf",
+      "doi": "10.1017/s0950268813001672",
+      "title": "Viral load dynamics in adult patients with A(H1N1)pdm09 influenza",
+      "category": "Content validation",
+      "failure_types": [
+        "content_validation_failed",
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ],
+      "request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox/full_text_requests/10_1017_s0950268813001672.json",
+      "version_to_supply": "published or author_manuscript"
+    }
+  ]
+}
