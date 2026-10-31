@@ -147,3 +147,32 @@ def test_verified_paper_preserves_publisher_url(tmp_path):
     rows['p1']['publisher_url'] = 'https://www.nature.com/articles/example'
     index.write_text(json.dumps(rows))
     assert load_paper('p1', fixtures=tmp_path, verify=True)['meta']['publisher_url'].startswith('https://')
+@pytest.mark.parametrize('verified,accepted', [(True,True),(False,False)])
+def test_desk_accepts_only_a_recorded_verified_version_change(tmp_path,verified,accepted):
+    old,new='10.1101/2022.02.10.479935','10.1000/published'
+    desk=tmp_path/'desk.json';desk.write_text(json.dumps([{'doi':old}]))
+    inbox=tmp_path/'inbox'
+    proof={'requested_doi':old,'resolved_doi':new,'steps':[
+        {'requested_doi':old,'resolved_doi':new,'verified':verified,'provider':'biorxiv',
+         'relation':'published_version','evidence_url':'https://api.biorxiv.org/details/biorxiv/'+old}]}
+    def prepare(doi):
+        result=publish(inbox,doi=new)
+        rows=json.loads((inbox/'papers.json').read_text())
+        rows['p1'].update(requested_doi=old,retrieval={'version_resolution':proof})
+        (inbox/'papers.json').write_text(json.dumps(rows))
+        meta={k:v for k,v in rows['p1'].items() if k not in ('file','meta')}
+        (inbox/'p1/p1.meta.json').write_text(json.dumps(meta))
+        return {**result,'doi':new,'requested_doi':old,'version_resolution':proof}
+    rows=run_desk(desk,inbox,tmp_path/'out',prepare,None)
+    assert rows[0]['status']==('prepared' if accepted else 'preparation_failed')
+    assert rows[0]['doi']==old
+    if accepted:
+        assert rows[0]['preparation']['doi']==new
+
+
+def test_desk_still_rejects_an_unrelated_prepared_doi_without_version_proof(tmp_path):
+    desk=tmp_path/'desk.json';desk.write_text(json.dumps([{'doi':'10.1000/requested'}]))
+    inbox=tmp_path/'inbox'
+    rows=run_desk(desk,inbox,tmp_path/'out',lambda doi:publish(inbox,doi='10.1000/unrelated'),None)
+    assert rows[0]['status']=='preparation_failed'
+    assert 'DOI does not match' in rows[0]['error']

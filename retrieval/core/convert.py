@@ -29,6 +29,7 @@ class Converted:
     reference_dois: list = field(default_factory=list)
     source_url: str = ""                         # the URL actually used (PDF route)
     source_version: str = ""                     # explicit author-manuscript provenance
+    source_doi: str = ""
 
 
 def _local(tag):
@@ -280,9 +281,11 @@ def jats_to_markdown(xml_bytes):
     md = "\n\n".join(w.out) + "\n"
     manuscript = meta is not None and any(e.get('pub-id-type') in
         {'manuscript', 'manuscript-id', 'nihmsid'} for e in meta.findall('article-id'))
+    source_doi = next((text_of(e).strip().lower() for e in meta.findall('article-id')
+                      if e.get('pub-id-type') == 'doi'), '') if meta is not None else ''
     return Converted(markdown=md, title=title, route="jats", n_figures=sum(_local(e.tag) in ("fig", "table-wrap") for e in root.iter()),
                      supplements=w.supplements, reference_dois=ref_dois,
-                     source_version='author_manuscript' if manuscript else '')
+                     source_version='author_manuscript' if manuscript else '', source_doi=source_doi)
 
 
 # ------------------------------------------------------------------ PDF route

@@ -234,3 +234,160 @@ def test_publisher_source_errors_are_not_conversion_failures(world, monkeypatch,
     report = prepare_for_screening(world, NEW_DOI)
     assert not report['delivered']
     assert report['failure_types'] == [kind]
+
+
+def test_preparation_uses_verified_updated_doi_and_preserves_request(world, monkeypatch):
+    from core import versions
+    requested = '10.1101/2022.02.10.479935'
+    proof = {'requested_doi':requested,'resolved_doi':NEW_DOI,'verified':True,
+             'provider':'biorxiv','relation':'published_version','revision':'v2',
+             'evidence_url':sources_url(requested)}
+    monkeypatch.setattr(versions, 'resolve_current', lambda http, doi, *a:
+        proof if doi == requested else None)
+    result = prepare_for_screening(world, requested)
+    assert result['delivered'] and result['doi'] == NEW_DOI
+    assert result['requested_doi'] == requested
+    assert result['version_resolution']['steps'] == [proof]
+    index = json.loads((world.inbox/'papers.json').read_text())
+    assert retrieve.paper_id_for(requested) not in index
+    row = index[result['paper_id']]
+    assert row['requested_doi'] == requested
+    assert row['retrieval']['version_resolution'] == result['version_resolution']
+    assert requested in row['retrieval']['related_versions']
+    assert 'gold_label' not in row
+
+
+def sources_url(doi):
+    return 'https://api.biorxiv.org/details/biorxiv/'+doi
+
+
+def test_version_resolution_cycles_do_not_publish_a_handoff(world, monkeypatch):
+    from core import versions
+    a,b='10.1101/2020.01.01.000001','10.1101/2020.01.02.000002'
+    monkeypatch.setattr(versions,'resolve_current',lambda http,doi,*args:
+        {'requested_doi':doi,'resolved_doi':b if doi==a else a,'verified':True,
+         'provider':'biorxiv','relation':'published_version','evidence_url':sources_url(doi)})
+    report = prepare_for_screening(world,a)
+    assert not report['delivered']
+    assert 'cycle' in report['reason']
+    assert not (world.inbox/'papers.json').exists()
+
+
+def test_cached_preprint_is_not_reused_after_a_new_revision(world, monkeypatch):
+    from core import sources
+    from test_agent import fake_record
+    doi='10.1101/2022.02.10.479935'
+    revision={'number':1}
+    xml = sources.epmc_fulltext_xml(world.http,'PMC0000001')
+    monkeypatch.setattr(world.http,'get',lambda *a,**kw:(200,'application/xml',xml))
+    monkeypatch.setattr(sources,'epmc_by_doi',lambda *a:fake_record(doi,'Study','PMC0000001'))
+    monkeypatch.setattr(sources,'preprint_versions',lambda *a,**kw:
+        [{'version':f"v{revision['number']}",'doi':doi,'server':'biorxiv','published_doi':None,
+          'jats_url':f"https://www.biorxiv.org/content/{doi}v{revision['number']}.source.xml"}])
+    first=prepare_for_screening(world,doi)
+    assert first['delivered']
+    revision['number']=2
+    report = prepare_for_screening(world, doi)
+    assert report['delivered'] and not report['cached']
+    meta=json.loads((world.inbox/report['paper_id']/f"{report['paper_id']}.meta.json").read_text())
+    assert meta['version']=='v2'
+    assert prepare_for_screening(world,doi)['cached']
+
+
+@pytest.mark.parametrize('source_doi,delivered',[('10.7554/elife.92606',True),('10.1000/unrelated',False)])
+def test_elife_updated_full_text_uses_current_metadata_and_embedded_doi(world, monkeypatch,source_doi,delivered):
+    from core import sources
+    from pathlib import Path
+    old,new='10.7554/elife.92606.3','10.7554/elife.92606'
+    api='https://api.elifesciences.org/articles/92606'
+    xml_url='https://cdn.elifesciences.org/articles/92606/elife-92606-v1.xml'
+    abstract='Household cohorts with daily sampling are rare and valuable for kinetics. We measured viral RNA daily in 40 participants for 14 days after enrolment.'
+    xml=(Path(__file__).parent/'data/mini_jats.xml').read_bytes().replace(
+        b'</article-meta>',f'<article-id pub-id-type="doi">{source_doi}</article-id></article-meta>'.encode())
+    xml=xml.replace(b'</body>',b'<sec><title>Discussion</title><p>'+b'Original methods. '*200+b'</p></sec></body>')
+    monkeypatch.setattr(world.http,'get_json',lambda url,**kw: {'id':'92606','status':'vor',
+        'doi':new,'doiVersion':old,'version':1,'xml':xml_url,'abstract':abstract} if url==api else None)
+    monkeypatch.setattr(sources,'epmc_by_doi',lambda *a:{'is_preprint':True,'abstract':'Stale abstract.'})
+    monkeypatch.setattr(world.http,'get_public',lambda url,**kw:(200,'application/xml',xml))
+    report=prepare_for_screening(world,old)
+    if not delivered:
+        assert not report['delivered']
+        assert 'wrong_version' in report['failure_types']
+        return
+    assert report['delivered'] and report['doi']==new
+    assert report['route']=='jats_elife'
+    assert report['fidelity']==1.0
+    meta=json.loads((world.inbox/report['paper_id']/f"{report['paper_id']}.meta.json").read_text())
+    assert meta['source_url']==xml_url
+    assert not meta['is_preprint'] and meta['version']=='published'
+    assert meta['retrieval']['version_resolution']['steps'][0]['revision']==old
+
+
+def test_preprint_latest_abstract_not_old_journal_abstract_is_used(world, monkeypatch):
+    from core import sources
+    doi='10.1101/2022.02.10.479935'
+    xml_abstract='Household cohorts with daily sampling are rare and valuable for kinetics. We measured viral RNA daily in 40 participants for 14 days after enrolment.'
+    monkeypatch.setattr(sources,'epmc_by_doi',lambda *a:{'doi':doi,'title':'Current paper',
+        'abstract':'A stale sentence that is not in the latest manuscript version.', 'pdf_urls':[]})
+    monkeypatch.setattr(sources,'preprint_versions',lambda *a,**kw:[{'doi':doi,'version':'v2',
+        'abstract':xml_abstract,'server':'biorxiv','published_doi':None,
+        'jats_url':'https://www.biorxiv.org/content/'+doi+'v2.source.xml'}])
+    from pathlib import Path
+    xml=(Path(__file__).parent/'data/mini_jats.xml').read_bytes().replace(
+        b'</body>',b'<sec><title>Discussion</title><p>'+b'Original methods. '*200+b'</p></sec></body>')
+    monkeypatch.setattr(world.http,'get',lambda *a,**kw:(200,'application/xml',xml))
+    report=prepare_for_screening(world,doi)
+    assert report['delivered'] and report['fidelity']==1.0
+    meta=json.loads((world.inbox/report['paper_id']/f"{report['paper_id']}.meta.json").read_text())
+    assert meta['version']=='v2' and meta['is_preprint']
+
+
+def test_acquisition_uses_the_same_automatic_version_resolution(world, monkeypatch):
+    from core import versions, acquisition
+    old='10.1101/2022.02.10.479935'
+    monkeypatch.setattr(versions,'resolve_current',lambda http,doi,*args:
+        {'requested_doi':old,'resolved_doi':NEW_DOI,'verified':True,'provider':'biorxiv',
+         'relation':'published_version','evidence_url':sources_url(old)} if doi==old else None)
+    monkeypatch.setattr(world.http,'get_public',lambda *a,**kw:(404,'text/plain',b''))
+    pid,ready=acquisition.prepare_paper(world,doi=old)
+    assert ready and pid==retrieve.paper_id_for(NEW_DOI)
+
+
+def test_latest_preprint_cannot_fall_back_to_unversioned_pmc_content(world,monkeypatch):
+    from core import sources
+    from test_agent import fake_record
+    doi='10.1101/2022.02.10.479935'
+    monkeypatch.setattr(sources,'epmc_by_doi',lambda *a:fake_record(doi,'Study','PMC0000001'))
+    monkeypatch.setattr(sources,'preprint_versions',lambda *a,**kw:[{
+        'doi':doi,'server':'biorxiv','published_doi':None,'version':'v2',
+        'jats_url':f'https://www.biorxiv.org/content/{doi}v2.source.xml',
+        'pdf_url':f'https://www.biorxiv.org/content/{doi}v2.full.pdf'}])
+    monkeypatch.setattr(world.http,'get',lambda *a,**kw:(403,'text/html',b'Denied'))
+    report=prepare_for_screening(world,doi)
+    assert not report['delivered']
+    assert 'jats_pmc' not in report['routes_available']
+    assert not (world.inbox/'papers.json').exists()
+
+
+def test_cached_elife_record_is_refreshed_when_current_publication_version_changes(world,monkeypatch):
+    from core import sources
+    from pathlib import Path
+    old,new='10.7554/elife.92606.3','10.7554/elife.92606'
+    state={'version':1}
+    api='https://api.elifesciences.org/articles/92606'
+    xml=(Path(__file__).parent/'data/mini_jats.xml').read_bytes().replace(b'</article-meta>',
+        f'<article-id pub-id-type="doi">{new}</article-id></article-meta>'.encode())
+    xml=xml.replace(b'</body>',b'<sec><title>Discussion</title><p>'+b'Original methods. '*200+b'</p></sec></body>')
+    monkeypatch.setattr(sources,'epmc_by_doi',lambda *a:None)
+    monkeypatch.setattr(world.http,'get_json',lambda url,**kw:{'id':'92606','status':'vor','doi':new,
+        'doiVersion':old,'version':state['version'],
+        'xml':f"https://cdn.elifesciences.org/articles/92606/elife-92606-v{state['version']}.xml"}
+        if url==api else None)
+    monkeypatch.setattr(world.http,'get_public',lambda *a,**kw:(200,'application/xml',xml))
+    assert prepare_for_screening(world,old)['delivered']
+    state['version']=2
+    report=prepare_for_screening(world,old)
+    assert report['delivered'] and not report['cached']
+    meta=json.loads((world.inbox/report['paper_id']/f"{report['paper_id']}.meta.json").read_text())
+    assert meta['source_url'].endswith('-v2.xml')
+    assert prepare_for_screening(world,old)['cached']

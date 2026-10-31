@@ -32,10 +32,10 @@ class Http:
     def _path(self, url):
         return self.cache_dir / (hashlib.sha256(url.encode()).hexdigest()[:24] + ".gz")
 
-    def get(self, url):
+    def get(self, url, refresh=False):
         """Return (status, content_type, body_bytes)."""
         path = self._path(url)
-        if path.exists():
+        if path.exists() and (not refresh or self.offline):
             head, body = gzip.decompress(path.read_bytes()).split(b"\n", 1)
             meta = json.loads(head)
             self.log.append((url, meta["status"], True))
@@ -53,19 +53,19 @@ class Http:
             tmp.replace(path)  # atomic, so parallel runs never read a half-written entry
         return status, ctype, resp.content
 
-    def get_json(self, url):
-        status, _, body = self.get(url)
+    def get_json(self, url, refresh=False):
+        status, _, body = self.get(url, refresh=True) if refresh else self.get(url)
         if status != 200:
             return None
         return json.loads(body)
 
-    def get_public(self, url, max_bytes=25_000_000):
+    def get_public(self, url, max_bytes=25_000_000, refresh=False):
         """Bounded data fetch; validate each redirect before following it, including DNS."""
         from urllib.parse import urljoin
 
         check_public_url(url, resolve=False)
         path = self._path("public:" + url)
-        if path.exists():
+        if path.exists() and (not refresh or self.offline):
             head, body = gzip.decompress(path.read_bytes()).split(b"\n", 1)
             if len(body) > max_bytes:
                 raise ValueError("download exceeds byte budget")
@@ -124,7 +124,7 @@ DATA_HOSTS = {"pmc-oa-opendata.s3.amazonaws.com", "github.com", "api.github.com"
               "s3-eu-west-1.amazonaws.com", "s3.amazonaws.com", "linkinghub.elsevier.com", "www.thelancet.com",
               "pubmed.ncbi.nlm.nih.gov", "www.ncbi.nlm.nih.gov", "www.pnas.org", "jamanetwork.com",
               "onlinelibrary.wiley.com", "link.springer.com", "www.sciencedirect.com", "www.cell.com",
-              "www.jstatsoft.org"}
+              "www.jstatsoft.org", "api.elifesciences.org", "cdn.elifesciences.org"}
 
 
 def check_public_url(url, resolve=True):

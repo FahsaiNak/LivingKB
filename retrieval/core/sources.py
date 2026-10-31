@@ -260,7 +260,7 @@ def openalex_references(http, doi, limit=25):
 
 # ---------------------------------------------------------------- bioRxiv / medRxiv
 
-def preprint_versions(http, doi):
+def preprint_versions(http, doi, refresh=False):
     """All posted versions of a bioRxiv/medRxiv preprint, oldest first.
 
     Each item: version, date, server, jats_url, published_doi (None until the
@@ -270,11 +270,17 @@ def preprint_versions(http, doi):
     if not is_rxiv(doi):
         return []
     for server in ("biorxiv", "medrxiv"):
-        data = http.get_json(f"{BIORXIV}/{server}/{doi}") or {}
+        url = f"{BIORXIV}/{server}/{doi}"
+        data = (http.get_json(url, refresh=True) if refresh else http.get_json(url)) or {}
         items = data.get("collection") or []
         if items:
-            return [{"version": f"v{c['version']}", "date": c["date"], "server": server,
+            versions = [{"version": f"v{int(c['version'])}", "date": c.get("date"), "server": server,
+                     "doi": doi, "title": c.get('title'), "abstract": _abstract_text(c.get('abstract')),
                      "jats_url": c.get("jatsxml"),
+                     "pdf_url": f"https://www.{server}.org/content/{doi}v{int(c['version'])}.full.pdf",
                      "published_doi": None if c.get("published") in (None, "", "NA")
-                     else normalize_doi(c["published"])} for c in items]
+                     else normalize_doi(c["published"])} for c in items
+                        if normalize_doi(c.get('doi')) == doi and str(c.get('version','')).isdigit()]
+            if versions:
+                return sorted(versions, key=lambda v:int(v['version'][1:]))
     return []

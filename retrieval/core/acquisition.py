@@ -32,19 +32,22 @@ def prepare_paper(deps, doi=None, paper_id=None):
     index_path = deps.inbox / "papers.json"
     index = json.loads(index_path.read_text()) if index_path.exists() else {}
     doi = sources.normalize_doi(doi) if doi else None
-    if paper_id is None:
-        paper_id = next((pid for pid, row in index.items() if row.get("doi") == doi), None)
+    # An explicit ID refers to the exact artifact already screened. DOI inputs
+    # go through current-version resolution and validated cache checks below.
     if paper_id in index:
         return paper_id, True
     if not doi:
         raise ValueError("provide a DOI or an existing paper_id")
     # Core retrieval has no novelty gate: known KB papers remain valid acquisition inputs.
     try:
-        report = retrieve.retrieve(deps, doi)
+        from .preparation import prepare_for_screening
+        report = prepare_for_screening(deps, doi)
     except (ValueError, OSError) as exc:
         report = {"delivered": False, "reason": str(exc)}
     if report["delivered"]:
         return report["paper_id"], True
+    if report.get('version_resolution'):
+        doi = report['doi']
     rec = sources.epmc_by_doi(deps.http, doi) or {}
     xml = sources.epmc_fulltext_xml(deps.http, rec["pmcid"]) if rec.get("pmcid") else None
     source_url = sources.pmc_xml_urls(rec["pmcid"])[0] if xml else None

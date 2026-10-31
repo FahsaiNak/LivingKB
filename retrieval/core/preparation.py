@@ -9,10 +9,10 @@ from pathlib import Path
 
 from .http import check_public_url
 
-from . import retrieve, sources, validate
+from . import retrieve, sources, validate, versions
 
 
-def _cached(inbox, pid, row, doi):
+def _cached(inbox, pid, row, doi, expected_version=None, expected_check=None):
     if row.get('doi') != doi or row.get('paper_id') != pid:
         raise ValueError('cached identifier mismatch')
     files = [(inbox / row[k]).resolve() for k in ('file', 'meta')]
@@ -20,6 +20,10 @@ def _cached(inbox, pid, row, doi):
         raise ValueError('cached path escapes inbox')
     text = files[0].read_text(encoding='utf-8')
     meta = json.loads(files[1].read_text())
+    if expected_version and meta.get('version') != expected_version:
+        raise ValueError('cached preprint revision is no longer current')
+    if expected_check and (meta.get('retrieval') or {}).get('version_check') != expected_check:
+        raise ValueError('cached publication revision is no longer current')
     if any(meta.get(k) != row.get(k) for k in meta):
         raise ValueError('cached metadata differs from index')
     if meta.get('content_hash') != 'sha256:' + hashlib.sha256(text.encode()).hexdigest():
@@ -58,7 +62,7 @@ def _save_publisher(deps, pid, url):
     retrieve._write(deps, pid, text, meta)
 
 
-def prepare_for_screening(deps, doi=None, url=None):
+def _prepare_exact(deps, doi=None, url=None, expected_version=None, expected_check=None):
     doi = sources.normalize_doi(doi)
     if url:
         page_doi = _publisher_doi(deps.http, url)
@@ -76,7 +80,7 @@ def prepare_for_screening(deps, doi=None, url=None):
     index = json.loads(path.read_text()) if path.exists() else {}
     if pid in index:
         try:
-            _cached(inbox, pid, index[pid], doi)
+            _cached(inbox, pid, index[pid], doi, expected_version, expected_check)
         except (ValueError, OSError, KeyError):
             del index[pid]
             temporary = path.with_suffix('.tmp')
@@ -90,3 +94,70 @@ def prepare_for_screening(deps, doi=None, url=None):
     if result.get('delivered') and url:
         _save_publisher(clean, pid, url)
     return result
+
+
+def prepare_for_screening(deps, doi=None, url=None):
+    """Resolve verified newer versions, then validate the actual paper retrieved."""
+    requested = sources.normalize_doi(doi) or (_publisher_doi(deps.http, url) if url else '')
+    if not re.fullmatch(r'10\.\d{4,9}/\S+', requested or ''):
+        raise ValueError('a valid DOI is required; URL-only input needs article DOI metadata')
+    current, seen, steps, checks = requested, {requested}, [], []
+    for _ in range(4):
+        try:
+            check = versions.resolve_current(deps.http, current)
+        except Exception as exc:
+            check = None
+            checks.append({'requested_doi':current, 'status':'lookup_failed',
+                           'error':f'{type(exc).__name__}: {exc}'})
+        if check:
+            checks.append(check)
+        expected = (check.get('revision') if check and check.get('relation') == 'latest_preprint_revision'
+                    and check.get('resolved_doi') == current else None)
+        target = check.get('resolved_doi') if check and check.get('verified') else current
+        if target == current:
+            expected_check = check if check and check.get('provider') == 'elife' and check.get('verified') else None
+            result = _prepare_exact(deps, current, url if current == requested else None, expected, expected_check)
+            if not result.get('delivered') and 'wrong_version' in result.get('failure_types', []):
+                hints = [a['source_url'] for a in result.get('attempts', []) if a.get('source_url')]
+                try:
+                    check = versions.resolve_current(deps.http, current, hints)
+                    if check:
+                        checks.append(check)
+                        target = check.get('resolved_doi') if check.get('verified') else current
+                except Exception as exc:
+                    checks.append({'requested_doi':current, 'status':'lookup_failed',
+                                   'error':f'{type(exc).__name__}: {exc}'})
+            if target == current:
+                result.update(requested_doi=requested, version_checks=checks)
+                if steps:
+                    proof = {'requested_doi':requested, 'resolved_doi':current, 'steps':steps}
+                    result['version_resolution'] = proof
+                if result.get('delivered') and (steps or check):
+                    index = json.loads((Path(deps.inbox)/'papers.json').read_text())
+                    row = index[result['paper_id']]
+                    meta = json.loads((Path(deps.inbox)/row['meta']).read_text())
+                    if steps:
+                        meta['requested_doi'] = requested
+                        meta['retrieval']['version_resolution'] = proof
+                        meta['retrieval']['related_versions'] = list(dict.fromkeys(
+                            meta['retrieval'].get('related_versions', []) +
+                            [step['requested_doi'] for step in steps]))
+                    if check and check.get('verified'):
+                        meta['retrieval']['version_check'] = check
+                    clean = copy.copy(deps)
+                    clean.gold_labels = {}
+                    retrieve._write(clean, result['paper_id'],
+                        (Path(deps.inbox)/row['file']).read_text(), meta)
+                return result
+        if (not check or check.get('requested_doi') != current
+                or not re.fullmatch(r'10\.\d{4,9}/\S+', target or '')):
+            return {'doi':current, 'requested_doi':requested, 'delivered':False,
+                    'reason':'invalid version-resolution relationship', 'version_checks':checks}
+        if target in seen:
+            return {'doi':current, 'requested_doi':requested, 'delivered':False,
+                    'reason':'version-resolution cycle detected', 'version_checks':checks}
+        steps.append(check)
+        seen.add(target)
+        current = target
+    return {'doi':current, 'requested_doi':requested, 'delivered':False,
+            'reason':'version-resolution limit reached', 'version_checks':checks}

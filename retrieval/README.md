@@ -103,6 +103,24 @@ labeled `version: author_manuscript` with a warning. A failed PDF's validation d
 trying the next candidate. Failed preparations expose per-attempt `failure_type` and aggregate
 `failure_types`, distinguishing source, download, conversion, validation and version problems.
 
+Paper preparation resolves versions automatically. For bioRxiv/medRxiv and arXiv preprint
+inputs, it checks the site's publication link before retrieving. After a wrong-version failure,
+it checks the linked preprint or the bioRxiv/medRxiv publication index for a verified newer DOI.
+eLife's official API verifies reviewed-revision DOIs and the current version of record.
+The tool follows bounded, cycle-checked relationships rather than guessing from similar titles.
+If the publication DOI is already the requested DOI, a blocked journal download remains a
+retrieval failure; preparation does not substitute an older preprint under that journal DOI.
+
+Online version lookups refresh metadata. A changed revision invalidates the prepared-paper
+cache; current-version source files are fetched for that revision instead of using unversioned
+archive copies. Offline runs use the latest cached metadata snapshot. A resolved handoff keeps
+`doi` and `paper_id` for the actual retrieved paper, plus `requested_doi` and
+`retrieval.version_resolution` with the verified relationship chain. `retrieval.version_check`
+records the checked revision/publication version; related DOIs remain in `related_versions`.
+The screening desk retains the original input DOI in its result row and accepts a changed
+paper DOI only when the preparation report and saved metadata contain the same verified chain.
+Acquisition by an explicit screened `paper_id` stays on that exact artifact.
+
 On the screening branch, its existing loader can consume the inbox:
 
 ```python

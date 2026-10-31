@@ -18,10 +18,10 @@ from datetime import datetime, timezone
 from urllib.parse import urljoin
 import httpx
 
-from . import convert, sources, validate
+from . import convert, sources, validate, versions as version_sources
 from .http import OfflineMiss
 
-ROUTES = ("jats_pmc", "jats_pmc_cloud", "jats_preprint", "pdf", "publisher_pdf")
+ROUTES = ("jats_pmc", "jats_pmc_cloud", "jats_elife", "jats_preprint", "pdf", "publisher_pdf")
 
 
 def paper_id_for(doi):
@@ -39,7 +39,13 @@ def available_routes(http, doi, rec):
     if rec and rec.get("pmcid"):
         out["jats_pmc"] = rec["pmcid"]
         out["jats_pmc_cloud"] = rec["pmcid"]
+    if rec and rec.get('_elife_xml'):
+        out['jats_elife'] = rec['_elife_xml']
     versions = sources.preprint_versions(http, doi)
+    if doi.startswith('10.48550/arxiv.'):
+        record = version_sources.arxiv_article(http, doi.removeprefix('10.48550/arxiv.'), refresh=False)
+        if record:
+            versions = [{**record, 'doi':doi, 'version':'v'+record['revision'].rsplit('v',1)[-1]}]
     if versions and versions[-1].get("jats_url"):
         out["jats_preprint"] = versions[-1]["jats_url"]
     pdfs = list((rec or {}).get("pdf_urls") or [])
@@ -51,12 +57,24 @@ def available_routes(http, doi, rec):
         pdfs.append(f"https://europepmc.org/articles/{rec['pmcid']}?pdf=render")
     if pdfs:
         out["pdf"] = list(dict.fromkeys(pdfs))  # every candidate URL, tried in order
+    if (sources.is_rxiv(doi) or doi.startswith('10.48550/arxiv.')) and versions and versions[-1].get('pdf_url'):
+        out['pdf'] = list(dict.fromkeys([versions[-1]['pdf_url']] + out.get('pdf', [])))
     if oa and oa.get('publisher_url'):
         out['publisher_pdf'] = oa['publisher_url']
+    # A source advertising a current revision is authoritative for its files.
+    # Matching abstracts do not prove that an unversioned archive copy is current.
+    if (sources.is_rxiv(doi) or doi.startswith('10.48550/arxiv.')) and versions:
+        out = {key:value for key,value in out.items() if key == 'jats_preprint'}
+        if versions[-1].get('pdf_url'):
+            out['pdf'] = [versions[-1]['pdf_url']]
+    if rec and rec.get('_elife_current'):
+        out = {key:value for key,value in out.items() if key == 'jats_elife'}
+        if rec.get('_elife_pdf'):
+            out['pdf'] = [rec['_elife_pdf']]
     return out, versions, oa
 
 
-def _convert(http, route, url, title, workdir):
+def _convert(http, route, url, title, workdir, public_pdf=False):
     if route == "jats_pmc":  # Europe PMC, then NCBI
         body = sources.epmc_fulltext_xml(http, url)
         if body is None:
@@ -66,8 +84,11 @@ def _convert(http, route, url, title, workdir):
         errors = []
         for u in url:
             try:
-                status, ctype, body = (http.get_public(u, max_bytes=80_000_000)
-                    if route == 'pdf_publisher' or u.startswith('https://pmc-oa-opendata.s3.amazonaws.com/')
+                options = {'max_bytes':80_000_000}
+                if public_pdf:
+                    options['refresh'] = True
+                status, ctype, body = (http.get_public(u, **options)
+                    if public_pdf or route == 'pdf_publisher' or u.startswith('https://pmc-oa-opendata.s3.amazonaws.com/')
                     else http.get(u))
             except Exception as e:  # timeouts, TLS errors: try the next URL
                 errors.append(f"{u}: {type(e).__name__}")
@@ -82,8 +103,11 @@ def _convert(http, route, url, title, workdir):
             conv.source_url = u
             return conv, None
         return None, "; ".join(errors)
-    status, ctype, body = (http.get_public(url, max_bytes=16_000_000)
-                           if route == "jats_pmc_cloud" else http.get(url))
+    options = {'max_bytes':16_000_000}
+    if route == 'jats_elife':
+        options['refresh'] = True
+    status, ctype, body = (http.get_public(url, **options)
+                           if route in ("jats_pmc_cloud", "jats_elife") else http.get(url))
     if status != 200:
         return None, f"HTTP {status} from {url}"
     if not body.lstrip().startswith(b"<"):
@@ -100,8 +124,21 @@ def retrieve(deps, doi, route="auto", related_versions=None, publisher_url=None)
     doi = sources.normalize_doi(doi)
     pid = paper_id_for(doi)
     rec = sources.epmc_by_doi(deps.http, doi)
+    if doi.startswith('10.7554/elife.'):
+        article = version_sources.elife_article(deps.http, doi)
+        if article:
+            rec = {**(rec or {}), '_elife_xml':article.get('xml'), '_elife_current':True,
+                   '_elife_pdf':article.get('pdf'),
+                   'is_preprint':article.get('status') not in {'vor','poa'},
+                   'title':article.get('title') or (rec or {}).get('title'),
+                   'abstract':version_sources.elife_abstract(article),
+                   'pdf_urls':([article['pdf']] if article.get('pdf') else []) + (rec or {}).get('pdf_urls', [])}
     routes, versions, oa = available_routes(deps.http, doi, rec)
-    if publisher_url:
+    if (sources.is_rxiv(doi) or doi.startswith('10.48550/arxiv.')) and versions and versions[-1].get('abstract'):
+        rec = {**(rec or {}), 'abstract':versions[-1]['abstract'],
+               'title':versions[-1].get('title') or (rec or {}).get('title')}
+    if publisher_url and not ((rec or {}).get('_elife_current') or
+            ((sources.is_rxiv(doi) or doi.startswith('10.48550/arxiv.')) and versions)):
         routes['publisher_pdf'] = publisher_url
     title = (rec or {}).get("title") or (oa or {}).get("title") or doi
     report = {"doi": doi, "paper_id": pid, "title": title, "delivered": False,
@@ -141,7 +178,7 @@ def retrieve(deps, doi, route="auto", related_versions=None, publisher_url=None)
                     continue
                 routes[r] = xml_urls[0]
             conv, err = _convert(deps.http, r, [pdf_url] if r.startswith('pdf') else routes[r],
-                                 title, deps.inbox / pid)
+                                 title, deps.inbox / pid, public_pdf=bool((rec or {}).get('_elife_current')))
         except Exception as exc:
             kind = 'download_failed' if isinstance(exc, (httpx.HTTPError, OfflineMiss)) else 'conversion_failed'
             if re.search(r'HTTP (?:401|403)\b', str(exc)):
@@ -165,9 +202,12 @@ def retrieve(deps, doi, route="auto", related_versions=None, publisher_url=None)
         if conv.source_version == 'author_manuscript':
             issues.append(validate.Issue('AUTHOR_MANUSCRIPT', 'warning',
                 'PMC supplied an author manuscript for this DOI, not publisher typeset full text'))
+        if r == 'jats_elife' and sources.normalize_doi(conv.source_doi) != doi:
+            issues.append(validate.Issue('VERSION','error','eLife XML DOI does not match resolved DOI'))
         used = getattr(conv, "source_url", None) or routes[r]
         m = re.search(r"(10\.(?:1101|64898)/[\d.]+)", used) or re.search(r"/(\d{4}\.\d{2}\.\d{2}\.\d+)", used)
-        if r.startswith('pdf') and not sources.is_rxiv(doi) and "rxiv.org" in used:
+        if (r.startswith('pdf') and not sources.is_rxiv(doi)
+                and not doi.startswith('10.48550/arxiv.') and "rxiv.org" in used):
             pre = (m.group(1) if sources.is_rxiv(m.group(1)) else "the preprint " + m.group(1)) if m else "unknown"
             issues.append(validate.Issue(
                 "VERSION", "error", f"the open PDF is the preprint ({pre}), not this journal "
@@ -180,7 +220,7 @@ def retrieve(deps, doi, route="auto", related_versions=None, publisher_url=None)
                                        else "content_validation_failed")
             continue  # try the next route; the agent sees why this one failed
 
-        is_preprint = bool((rec or {}).get("is_preprint") or sources.is_rxiv(doi))
+        is_preprint = bool((rec or {}).get("is_preprint") or sources.is_rxiv(doi) or doi.startswith('10.48550/arxiv.'))
         md_hash = "sha256:" + hashlib.sha256(conv.markdown.encode()).hexdigest()
         source_url = sources.pmc_xml_urls(routes[r])[0] if r == "jats_pmc" else used
         supplement_base = (f"https://pmc.ncbi.nlm.nih.gov/articles/{rec['pmcid']}/"
@@ -194,7 +234,7 @@ def retrieve(deps, doi, route="auto", related_versions=None, publisher_url=None)
             "title": conv.title if conv.title != "Untitled" else title,
             "is_preprint": is_preprint,
             "version": (versions[-1]["version"] if (is_preprint and versions)
-                        else conv.source_version or "published"),
+                        else 'unknown' if is_preprint else conv.source_version or "published"),
             "paper_md": "paper.md",
             "source_url": source_url,
             "retrieved_at": _now(),

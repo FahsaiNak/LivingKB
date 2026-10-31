@@ -2,11 +2,48 @@
 import json
 from pathlib import Path
 from typing import TypedDict
+from urllib.parse import urlsplit
 
 from langgraph.graph import StateGraph, START, END
 
 from core.paper import load_paper
 from desk import load_desk
+
+
+def _verified_version_change(requested, meta, report):
+    if not isinstance(meta.get('retrieval'), dict):
+        return False
+    proof = meta['retrieval'].get('version_resolution')
+    if (not isinstance(proof, dict) or proof != report.get('version_resolution')
+            or proof.get('requested_doi') != requested or report.get('requested_doi') != requested
+            or proof.get('resolved_doi') != meta['doi']):
+        return False
+    steps = proof.get('steps')
+    if not isinstance(steps, list) or not 1 <= len(steps) <= 4:
+        return False
+    current, seen = requested, {requested}
+    providers = {'biorxiv':('api.biorxiv.org','/details/biorxiv/'),
+                 'medrxiv':('api.biorxiv.org','/details/medrxiv/'),
+                 'elife':('api.elifesciences.org','/articles/'),
+                 'arxiv':('export.arxiv.org','/api/query')}
+    for step in steps:
+        if not isinstance(step, dict) or step.get('verified') is not True:
+            return False
+        if step.get('relation') not in {'published_version','version_of_record'}:
+            return False
+        if step.get('requested_doi') != current or step.get('provider') not in providers:
+            return False
+        if not isinstance(step.get('evidence_url'), str):
+            return False
+        evidence = urlsplit(step['evidence_url'])
+        host, path = providers[step['provider']]
+        if evidence.scheme != 'https' or evidence.hostname != host or not evidence.path.startswith(path):
+            return False
+        current = step.get('resolved_doi')
+        if not isinstance(current, str) or current in seen:
+            return False
+        seen.add(current)
+    return current == meta['doi']
 
 
 class DeskState(TypedDict, total=False):
@@ -37,7 +74,8 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None):
             if not report.get('delivered'):
                 raise ValueError(report.get('reason') or report.get('message') or 'paper preparation failed')
             paper = load_paper(report['paper_id'], fixtures=inbox, verify=True)
-            if entry['doi'] and paper['meta']['doi'] != entry['doi']:
+            if (entry['doi'] and paper['meta']['doi'] != entry['doi']
+                    and not _verified_version_change(entry['doi'], paper['meta'], report)):
                 raise ValueError('prepared DOI does not match desk entry')
         except (ValueError, OSError, KeyError, TypeError) as exc:
             return {'preparation':report, 'record':None, 'data_acquisition':None, 'status':'preparation_failed', 'error':str(exc)}
