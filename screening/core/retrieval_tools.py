@@ -1,6 +1,7 @@
 """Call the reusable retrieval capability without sharing either stage's core package."""
 import csv
 import itertools
+import hashlib
 import json
 import re
 import subprocess
@@ -80,6 +81,7 @@ class PaperDataTools:
         if result.get('error'):
             return {'error':result.get('message', result['error'])}
         leads = set(result.get('inspected_sources', []))
+        leads.update(a['source_url'] for a in result.get('artifacts', []) if a.get('source_url'))
         leads.update(re.findall(r'https?://[^\s)>\]]+', self.paper['text']))
         leads.update(self.paper['meta'].get('supplement_urls', []))
         if url.rstrip('.,/') not in {u.rstrip('.,/') for u in leads}:
@@ -89,14 +91,18 @@ class PaperDataTools:
                 'files':[a['file'] for a in artifacts], 'source_errors':result.get('source_errors', []),
                 'provenance':[{'file':a['file'], 'source_url':a.get('source_url')} for a in artifacts]}
 
-    def peek_table(self, url, file):
+    def peek_table(self, url, file, sheet=None):
         listing = self.list_repo_files(url)
         if listing.get('error'):
             return listing
         path = (self.data_inbox / file).resolve()
         if file not in listing['files'] or not path.is_relative_to(self.data_inbox.resolve()):
             return {'error':'file is not an acquired artifact for this paper'}
+        provenance = next((a for a in (self.result or {}).get('artifacts', []) if a.get('file') == file), {})
+        selected_sheet = None
         try:
+            if provenance.get('sha256') and hashlib.sha256(path.read_bytes()).hexdigest() != provenance['sha256']:
+                return {'error': 'acquired artifact hash mismatch'}
             if path.suffix.lower() in ('.csv', '.tsv'):
                 with path.open(encoding='utf-8-sig', newline='') as stream:
                     sample = stream.read(8192)
@@ -105,7 +111,7 @@ class PaperDataTools:
                         dialect = csv.Sniffer().sniff(sample, delimiters=',;\t')
                     except csv.Error:
                         dialect = csv.excel_tab if path.suffix.lower()=='.tsv' else csv.excel
-                    head = list(itertools.islice(csv.reader(stream, dialect), 6))
+                    head = list(itertools.islice(csv.reader(stream, dialect), 12))
             elif path.suffix.lower() == '.xlsx':
                 from openpyxl import load_workbook
                 with zipfile.ZipFile(path) as archive:
@@ -113,15 +119,19 @@ class PaperDataTools:
                         return {'error':'spreadsheet expansion exceeds preview budget'}
                 workbook = load_workbook(path, read_only=True, data_only=True, keep_links=False)
                 try:
-                    sheet = workbook.worksheets[0]
-                    head = list(sheet.iter_rows(max_row=min(6, sheet.max_row or 6),
-                        max_col=min(20, sheet.max_column or 20), values_only=True))
+                    if sheet and sheet not in workbook.sheetnames:
+                        return {'error': 'worksheet not found', 'sheets': workbook.sheetnames}
+                    selected = workbook[sheet] if sheet else workbook.worksheets[0]
+                    selected_sheet = selected.title
+                    head = list(selected.iter_rows(max_row=min(12, selected.max_row or 12),
+                        max_col=min(20, selected.max_column or 20), values_only=True))
                 finally:
                     workbook.close()
             else:
                 return {'error':'preview supports CSV, TSV and XLSX; file remains available for review'}
             return {'head':[[None if v is None else str(v)[:300] for v in row[:20]] for row in head],
-                    'file':file, 'preview_only':True}
+                    'file':file, 'preview_only':True, 'sheet':selected_sheet,
+                    'local_path':str(path), 'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
         except (OSError, ValueError, csv.Error, zipfile.BadZipFile) as exc:
             return {'error':f'table preview failed: {exc}'}
 

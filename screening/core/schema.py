@@ -7,11 +7,11 @@ core.rules derives the label.
 
 # Atomic facts and their allowed values (spec: "Atomic facts the agents must establish").
 FACT_VALUES = {
-    "in_domain": ["yes", "no"],
-    "empirical": ["new_data", "reuses_others", "model_only"],
+    "in_domain": ["yes", "no", "unknown"],
+    "empirical": ["new_data", "reuses_others", "model_only", "unknown"],
     "granularity": ["individual_longitudinal", "individual_single_timepoint", "aggregate", "unknown"],
     "data_exists": ["yes", "maybe", "no"],
-    "access": ["open_machine_readable", "extract_from_figure", "on_request", "unknown"],
+    "access": ["public", "on_request", "unknown"],
     "kb_relation": ["new", "same_doi", "same_cohort", "preprint_of", "sub_study_of"],
 }
 
@@ -47,7 +47,7 @@ NECESSARY_STATUS = ["present", "derivable", "missing"]
 STUDY_TYPES = ["cohort", "challenge", "trial", "animal", "vector_surveillance",
                "meta_analysis", "modeling", "other"]
 
-LABELS = ["DE", "DE-NEA", "DME", "DME*", "NA", "MO", "DAI"]
+LABELS = ["DE", "DE-NEA", "DME", "NA", "MO", "DAI"]
 
 # ---------------------------------------------------------------- JSON schemas
 # Kept flat (no oneOf) so small local models can follow them via Ollama `format`.

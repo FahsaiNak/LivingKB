@@ -27,7 +27,10 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1.0"
+      "enum": [
+        "1.0",
+        "1.1"
+      ]
     },
     "record_id": {
       "type": "string"
@@ -187,7 +190,8 @@
             "value": {
               "enum": [
                 "yes",
-                "no"
+                "no",
+                "unknown"
               ]
             },
             "evidence": {
@@ -230,7 +234,8 @@
               "enum": [
                 "new_data",
                 "reuses_others",
-                "model_only"
+                "model_only",
+                "unknown"
               ]
             },
             "evidence": {
@@ -361,7 +366,8 @@
                 "open_machine_readable",
                 "extract_from_figure",
                 "on_request",
-                "unknown"
+                "unknown",
+                "public"
               ]
             },
             "evidence": {
@@ -698,6 +704,182 @@
       "items": {
         "type": "string"
       }
+    },
+    "data_access": {
+      "type": "object",
+      "required": [
+        "access",
+        "status",
+        "sources",
+        "contact_basis",
+        "issues"
+      ],
+      "properties": {
+        "access": {
+          "enum": [
+            "public",
+            "on_request",
+            "unknown"
+          ]
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "source_verified",
+            "contact_required",
+            "unverified"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "location",
+              "extraction_method",
+              "method_status",
+              "evidence_tool_call_id",
+              "verification_scope"
+            ],
+            "properties": {
+              "location": {
+                "type": "object"
+              },
+              "extraction_method": {
+                "enum": [
+                  "read_csv",
+                  "read_spreadsheet",
+                  "parse_paper_table",
+                  "digitize_figure"
+                ]
+              },
+              "method_status": {
+                "enum": [
+                  "suggested",
+                  "preview_verified"
+                ]
+              },
+              "evidence_tool_call_id": {
+                "type": "string"
+              },
+              "verification_scope": {
+                "enum": [
+                  "preview_only",
+                  "caption_only"
+                ]
+              }
+            }
+          }
+        },
+        "contact_basis": {
+          "enum": [
+            null,
+            "explicit_author_statement",
+            "no_public_route_established"
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "human_tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "status",
+          "question"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "request_data",
+              "curator_review"
+            ]
+          },
+          "status": {
+            "const": "pending"
+          },
+          "question": {
+            "type": "string"
+          }
+        }
+      }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.1"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "data_access",
+          "human_tasks"
+        ],
+        "properties": {
+          "label": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "DE",
+                  "DE-NEA",
+                  "DME",
+                  "NA",
+                  "MO",
+                  "DAI"
+                ]
+              },
+              "derived": {
+                "enum": [
+                  "DE",
+                  "DE-NEA",
+                  "DME",
+                  "NA",
+                  "MO",
+                  "DAI"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.1"
+          },
+          "label": {
+            "properties": {
+              "derived": {
+                "const": "DME"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "properties": {
+              "required": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

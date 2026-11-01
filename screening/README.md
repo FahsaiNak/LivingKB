@@ -94,7 +94,7 @@ or read-only XLSX previews; it does not fall back to simulated repository fixtur
 and other acquired formats remain available for review, with an explicit unsupported-preview result.
 
 The Locator may call acquisition while gathering evidence. After screening, predictions `DE`,
-`DE-NEA`, `DME`, `DME*` and `DAI` require the data-acquisition subgraph. Its report remains separate from the scientific
+`DE-NEA`, `DME` and `DAI` require the data-acquisition subgraph. Its report remains separate from the scientific
 prediction: a failed download does not automatically relabel the paper. Each paper has its own file/byte budget and data inbox.
 The legacy `list_repo_files` tool returns acquired files across the paper's linked sources, with
 that scope and per-file provenance stated explicitly.
@@ -177,7 +177,43 @@ flowchart TD
 
 `finalize` builds the record. After the graph ends, `run_demo.py` saves it and updates the shared status index.
 
-Labels are `DE`, `DE-NEA`, `DME`, `DME*`, `DAI`, `NA`, and `MO`. Their rules live in [core/rules.py](core/rules.py). The complete execution graph is in [screener_graph.py](screener_graph.py).
+Labels are `DE`, `DE-NEA`, `DME`, `DAI`, `NA`, and `MO`. New records use
+schema version 1.1; historical 1.0 records remain readable without relabeling.
+`DME*` is retired. The rules live in [core/rules.py](core/rules.py).
+
+| Label | Policy |
+| --- | --- |
+| DE | Scientifically eligible data are public; parsing tables/spreadsheets or digitizing figures does not downgrade access. |
+| DE-NEA | Eligible data definitely exist; contacting authors/data holder is needed because no public route is established. |
+| DME | Eligibility, existence, required fields, or deciding evidence remains uncertain; always curator review. |
+| NA | Evidence confirms exclusion: outside domain, aggregate/single-timepoint only, or no usable data. |
+| MO | Modelling or secondary analysis without new empirical data, under the inclusion rules. |
+| DAI | Verified KB relationship; curator reconciliation required. |
+
+The Locator must call `verify_data_access` before claiming public access. For
+CSV/TSV/XLSX it maps exact individual-ID, time and measurement columns and checks
+a bounded preview for repeated measurements. XLSX previews support a named sheet.
+In-paper Markdown tables are scoped to their named caption. A file listing alone
+cannot verify public relevant data. Verified public sources contradicting an
+on-request claim trigger replanning; unresolved deciding evidence becomes DME.
+Missing fields become DME, never an access downgrade to DE-NEA.
+
+`data_access.sources` carries location, source hash/local path when available,
+column mapping, recommended extraction method, method status and evidence call ID
+for the next extraction agent. A figure caption verifies its paper location only:
+`method_status=suggested`, `verification_scope=caption_only`, with human visual
+confirmation requested. It does not pretend to inspect pixels, axes or points.
+Public figures can remain DE when eligibility is established, with the visual
+method review pending. CSV/XLSX/table previews use `preview_verified`; this does
+not establish complete extraction or independently validate every scientific field.
+Wide tables, formats without previews and inconclusive samples remain unverified.
+
+Contact tasks distinguish an explicit author statement from
+`no_public_route_established`; the latter does not claim authors promised access.
+New records contain `human_tasks`, and desk runs write checkable `human_tasks.md`
+for contact/review work, retaining checked items on resume. The existing full-text
+PDF collection checklist remains separate. No author messages are sent automatically.
+ The complete execution graph is in [screener_graph.py](screener_graph.py).
 
 ## Inputs and outputs
 

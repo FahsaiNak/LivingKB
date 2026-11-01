@@ -9,14 +9,14 @@ from core.tools import ToolBox
 ALL = {k: "present" for k in ["pathogen", "time_relative_to_day0", "pathogen_load", "units",
                                "assay_type", "study_identifier", "individual_id_and_species"]}
 BASE = {"in_domain": "yes", "empirical": "new_data", "granularity": "individual_longitudinal",
-        "data_exists": "yes", "access": "open_machine_readable", "kb_relation": "new"}
+        "data_exists": "yes", "access": "public", "kb_relation": "new"}
 
 
 @pytest.mark.parametrize("change,necessary,label,deciding", [
     ({}, ALL, "DE", ["data_exists", "access"]),
-    ({}, {**ALL, "units": "missing"}, "DE-NEA", ["data_exists", "access"]),
+    ({}, {**ALL, "units": "missing"}, "DME", ["data_exists", "access"]),
     ({"access": "on_request"}, ALL, "DE-NEA", ["data_exists", "access"]),
-    ({"data_exists": "maybe", "access": "unknown"}, ALL, "DME*", ["data_exists", "access"]),
+    ({"data_exists": "maybe", "access": "unknown"}, ALL, "DME", ["data_exists", "access"]),
     ({"granularity": "aggregate"}, ALL, "NA", ["granularity"]),
     ({"empirical": "model_only"}, ALL, "MO", ["empirical"]),
     ({"kb_relation": "preprint_of"}, ALL, "DAI", ["kb_relation"]),

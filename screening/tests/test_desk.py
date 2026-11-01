@@ -217,3 +217,20 @@ def test_resume_preserves_url_only_entries(tmp_path):
     rows=run_desk(desk,inbox,out,lambda doi,**kw:publish(inbox,doi='10.1000/one'),None)
     again=run_desk(desk,inbox,out,lambda *a,**kw:pytest.fail('completed preparation must remain'),None,resume=True)
     assert rows==again
+
+
+def test_desk_writes_checkable_contact_tasks_without_resetting_checks(tmp_path):
+    desk = tmp_path/'desk.json'; desk.write_text(json.dumps([{'doi': '10.1000/one'}]))
+    inbox = tmp_path/'inbox'; out = tmp_path/'out'
+    def prepare(doi):
+        return publish(inbox, doi=doi)
+    def screen(pid):
+        return {'label': {'status': 'DE-NEA', 'derived': 'DE-NEA'},
+                'review': {'required': False, 'curator': None},
+                'human_tasks': [{'type': 'request_data', 'question': 'Contact the authors.'}]}
+    run_desk(desk, inbox, out, prepare, screen)
+    tasks = out/'human_tasks.md'
+    assert '- [ ] `10.1000/one`' in tasks.read_text()
+    tasks.write_text(tasks.read_text().replace('- [ ]', '- [x]'))
+    run_desk(desk, inbox, out, prepare, screen, resume=True)
+    assert '- [x] `10.1000/one`' in tasks.read_text()

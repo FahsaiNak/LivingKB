@@ -37,6 +37,7 @@ class ScreenState(TypedDict, total=False):
     reflections: Annotated[list, operator.add]
     facts: Annotated[dict, _merge]
     necessary: dict
+    data_access: dict
     tool_log: Annotated[list, operator.add]
     unsupported: list
     label: str

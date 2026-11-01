@@ -2,10 +2,10 @@
  "_comment": "Scripted LLM answers for --mode mock. Each list is consumed in order per (paper, role).",
  "p1": {
   "router": [
-    {
-      "tier": "small",
-      "tier_reason": "single ferret experiment with an open repository"
-    }
+   {
+    "tier": "small",
+    "tier_reason": "single ferret experiment with an open repository"
+   }
   ],
   "planner": [
    {
@@ -84,6 +84,17 @@
     "args": {}
    },
    {
+    "thought": "Verify the relevant individual time-series preview",
+    "action": "verify_data_access",
+    "args": {
+     "url": "https://github.com/example-lab/ferret-shedding",
+     "file": "shedding_per_animal.csv",
+     "id_column": "animal_id",
+     "time_column": "day",
+     "value_column": "log10_copies_per_mL"
+    }
+   },
+   {
     "thought": "I have what I need",
     "action": "finish",
     "args": {}
@@ -96,17 +107,15 @@
       "value": "yes",
       "evidence": [
        {
-        "quote": "Figure 2 shows the viral load trajectory of each ferret over time.",
-        "section": "Results"
+        "tool_call_id": "locator-0-2"
        }
       ]
      },
      "access": {
-      "value": "extract_from_figure",
+      "value": "public",
       "evidence": [
        {
-        "quote": "Figure 2 shows the viral load trajectory of each ferret over time.",
-        "section": "Results"
+        "tool_call_id": "locator-0-2"
        }
       ]
      }
@@ -149,77 +158,14 @@
       "position": "agree",
       "proposed_value": "yes",
       "evidence": [],
-      "argument": "Figure 2 shows per-animal trajectories."
+      "argument": "The verified preview contains individual longitudinal data."
      },
      {
       "fact": "access",
-      "position": "challenge",
-      "proposed_value": "open_machine_readable",
-      "evidence": [
-       {
-        "quote": "Per-animal viral load data are available at https://github.com/example-lab/ferret-shedding.",
-        "section": "Data availability"
-       },
-       {
-        "tool_call_id": "locator-0-1"
-       }
-      ],
-      "argument": "The paper links a repository with per-animal data; the figure is not the only route."
-     }
-    ]
-   }
-  ],
-  "locator.defend.step": [
-   {
-    "thought": "call list_repo_files",
-    "action": "list_repo_files",
-    "args": {
-     "url": "https://github.com/example-lab/ferret-shedding"
-    }
-   },
-   {
-    "thought": "call peek_table",
-    "action": "peek_table",
-    "args": {
-     "url": "https://github.com/example-lab/ferret-shedding",
-     "file": "shedding_per_animal.csv"
-    }
-   },
-   {
-    "thought": "I have what I need",
-    "action": "finish",
-    "args": {}
-   }
-  ],
-  "locator.defend": [
-   {
-    "responses": [
-     {
-      "fact": "access",
-      "value": "open_machine_readable",
-      "changed": true,
-      "evidence": [
-       {
-        "tool_call_id": "locator-d-1"
-       },
-       {
-        "tool_call_id": "locator-d-2"
-       }
-      ],
-      "argument": "The repository holds shedding_per_animal.csv with animal_id, day and load columns."
-     }
-    ]
-   }
-  ],
-  "critic.final": [
-   {
-    "verdicts": [
-     {
-      "fact": "access",
       "position": "agree",
-      "proposed_value": "open_machine_readable",
+      "proposed_value": "public",
       "evidence": [],
-      "argument": "File listing and table head confirm it."
+      "argument": "The verified preview contains individual longitudinal data."
      }
     ]
    }
@@ -227,10 +173,10 @@
  },
  "p2": {
   "router": [
-    {
-      "tier": "large",
-      "tier_reason": "data only on request"
-    }
+   {
+    "tier": "large",
+    "tier_reason": "data only on request"
+   }
   ],
   "librarian.step": [
    {
@@ -386,10 +332,10 @@
  },
  "p3": {
   "router": [
-    {
-      "tier": "small",
-      "tier_reason": "single modeling paper"
-    }
+   {
+    "tier": "small",
+    "tier_reason": "single modeling paper"
+   }
   ],
   "librarian.step": [
    {
@@ -541,10 +487,10 @@
  },
  "p4": {
   "router": [
-    {
-      "tier": "large",
-      "tier_reason": "preprint of a cohort study"
-    }
+   {
+    "tier": "large",
+    "tier_reason": "preprint of a cohort study"
+   }
   ],
   "librarian.step": [
    {
@@ -662,6 +608,17 @@
     "args": {}
    },
    {
+    "thought": "Verify the relevant individual time-series preview",
+    "action": "verify_data_access",
+    "args": {
+     "url": "https://github.com/example-lab/fictcohort-vl",
+     "file": "fictcohort_daily_vl.csv",
+     "id_column": "participant_id",
+     "time_column": "day_since_onset",
+     "value_column": "log10_copies_per_mL"
+    }
+   },
+   {
     "thought": "I have what I need",
     "action": "finish",
     "args": {}
@@ -674,16 +631,15 @@
       "value": "yes",
       "evidence": [
        {
-        "quote": "Individual-level data are available at https://github.com/example-lab/fictcohort-vl.",
-        "section": "Data availability"
+        "tool_call_id": "locator-0-2"
        }
       ]
      },
      "access": {
-      "value": "open_machine_readable",
+      "value": "public",
       "evidence": [
        {
-        "tool_call_id": "locator-0-1"
+        "tool_call_id": "locator-0-2"
        }
       ]
      }
@@ -693,10 +649,10 @@
  },
  "p5": {
   "router": [
-    {
-      "tier": "large",
-      "tier_reason": "pooled vector surveillance samples"
-    }
+   {
+    "tier": "large",
+    "tier_reason": "pooled vector surveillance samples"
+   }
   ],
   "planner": [
    {
@@ -854,7 +810,7 @@
       ]
      },
      "access": {
-      "value": "open_machine_readable",
+      "value": "public",
       "evidence": [
        {
         "tool_call_id": "locator-0-1"

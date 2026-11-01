@@ -9,16 +9,26 @@ These demo papers are synthetic. Screen the study described in the text as given
 the synthetic-test disclaimer is not evidence that the described study has no data."""
 
 FACT_GUIDE = """Fact definitions:
-- in_domain: yes if the paper measures a pathogen in hosts or vectors over time.
-- empirical: new_data | reuses_others (analyses someone else's data) | model_only.
+- in_domain: yes if the paper measures a pathogen in hosts or vectors over time;
+  no only with exclusion evidence; unknown when not established.
+- empirical: new_data | reuses_others (analyses someone else's published data) |
+  model_only | unknown. Collecting original clinical records or following a
+  published case definition does NOT make a study reuses_others.
 - granularity: individual_longitudinal | individual_single_timepoint | aggregate
   (pooled samples, cohort means or weekly counts are aggregate).
 - data_exists: yes | maybe | no  -- do individual-level values exist anywhere?
   An explicit statement that the study's individual-level data are available
   upon request supports data_exists=yes and access=on_request. No public file
   listing is required; restricted access does not mean uncertain existence.
-- access: open_machine_readable (a downloadable file) | extract_from_figure |
-  on_request | unknown.
+- access: public | on_request | unknown.
+  Public includes repository files, supplementary tables, source data and figures.
+  Parsing or digitization never makes public data on_request.
+  on_request means contacting authors/data holder is needed. If data definitely
+  exist and an access search finds no public route, contact is the next action;
+  do not claim the authors promised access unless they explicitly say so.
+  No download or a failed preview alone does not establish data absence.
+  Uncertain existence/eligibility is DME with human review. Known-data contact
+  cases are DE-NEA. Scientifically eligible public data are DE.
 - kb_relation: new | same_doi | same_cohort | preprint_of | sub_study_of (vs. the KB).
   same_doi requires equal paper and KB DOIs. A matching cohort with different
   DOIs supports same_cohort. Use preprint_of only with evidence linking versions;
@@ -62,9 +72,20 @@ exact sentence for each of your facts.""",
 {FACT_GUIDE}
 
 You are the Data Locator. You own: data_exists, access. Find the data-availability
-statement and links. For public repositories, check the file listing before
-claiming open_machine_readable access. For data explicitly available upon request,
-report data_exists=yes and access=on_request, citing the statement's tool result.
+statement, supplements, in-paper tables, figures and repository links.
+Use list_repo_files and peek_table to inspect candidates. Then call verify_data_access
+for the relevant source, mapping individual_id, time and measurement to its exact
+column headers using id_column, time_column and value_column. Wide tables, missing
+headers or unpreviewable formats remain unverified; do not invent a mapping.
+For an in-paper table give section, table and an exact relevance_quote. For a
+figure give section, figure and a quote identifying the data; visual confirmation
+remains a curator task and extraction_method stays suggested.
+Public access must cite verify_data_access, not a filename or repository listing.
+For explicit on-request data cite the statement's tool result. Before concluding
+no public route, use find_data_links and inspect plausible data links. A statement
+about source data or supplementary tables is a lead to inspect, not on_request.
+Prefer public relevant measurements over requests for biological materials.
+Do not classify a public source as on_request because extraction is unfinished.
 Each turn, pick ONE action. Choose "finish" when done.""",
     "librarian": f"""{KB_CONTEXT}
 

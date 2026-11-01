@@ -4,9 +4,9 @@ Every call is logged with an id like "locator-0-2" (agent, attempt, n) so a
 fact can cite a tool result as evidence and the Verifier can check that the
 call really happened. Ids are per agent, so parallel runs stay deterministic.
 
-The Data Locator reads fixtures/repos.json instead of GitHub/Zenodo so the demo
-is reproducible offline. Swap `list_repo_files`/`peek_table` for real HTTP
-calls when you move past the demo.
+The demo reads fixtures/repos.json offline. Production uses the scoped retrieval
+backend to acquire and preview real files. verify_data_access checks those
+previews or a named source in the validated paper.
 """
 import csv
 import json
@@ -19,7 +19,7 @@ URL_RE = re.compile(r"https?://[^\s)>\]]+")
 # Which tools each role may call (AutoCodeRover-style section-aware search for the Reader).
 ROLE_TOOLS = {
     "reader": ["list_sections", "read_section", "search_paper"],
-    "locator": ["read_section", "find_data_links", "list_repo_files", "peek_table"],
+    "locator": ["read_section", "find_data_links", "list_repo_files", "peek_table", "verify_data_access"],
     "librarian": ["kb_lookup"],
 }
 
@@ -73,7 +73,11 @@ class ToolBox:
         for sec, body in self.paper["sections"].items():
             for url in URL_RE.findall(body):
                 out.append({"section": sec, "url": url.rstrip(".,")})
-        da = next((v for k, v in self.paper["sections"].items() if "availability" in k.lower()), None)
+        for url in self.paper.get('meta', {}).get('supplement_urls', []):
+            if not any(item['url'] == url for item in out):
+                out.append({'section': 'Supplementary material', 'url': url})
+        da = '\n\n'.join(v for k, v in self.paper['sections'].items()
+                         if 'availability' in k.lower() or 'data sharing' in k.lower()) or None
         return {"links": out, "data_availability_statement": da}
 
     # ------------------------------------------------------------ repo tools (offline fixture)
@@ -86,13 +90,19 @@ class ToolBox:
         repo = self._repos().get(url.rstrip("/"))
         return {"files": repo["files"]} if repo else {"error": "repository not found or not reachable"}
 
-    def _t_peek_table(self, url, file):
+    def _t_peek_table(self, url, file, sheet=None):
         if self.backend is not None:
-            return self.backend.peek_table(url, file)
+            return self.backend.peek_table(url, file, **({"sheet": sheet} if sheet else {}))
         repo = self._repos().get(url.rstrip("/"))
         if not repo or file not in repo.get("tables", {}):
             return {"error": "file not found or not a table"}
         return {"head": repo["tables"][file]}
+
+    def _t_verify_data_access(self, url='', file='', section='', table='', figure='',
+                              id_column='', time_column='', value_column='', relevance_quote='', sheet=''):
+        from .data_access import inspect_source
+        return inspect_source(self, url, file, section, table, figure,
+                              id_column, time_column, value_column, relevance_quote, sheet)
 
     # ------------------------------------------------------------ KB tools
     def _t_kb_lookup(self, query):

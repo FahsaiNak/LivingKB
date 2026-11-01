@@ -42,7 +42,7 @@ def test_react_documents_exact_tool_argument_names():
             assert 'read_section(name)' in system
             assert 'find_data_links()' in system
             assert 'list_repo_files(url)' in system
-            assert 'peek_table(url, file)' in system
+            assert 'peek_table(url, file, sheet=None)' in system
             return {'action': 'finish', 'args': {}}
 
     paper = load_paper('p1')

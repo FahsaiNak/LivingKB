@@ -41,3 +41,31 @@ def test_xlsx_preview_reads_values_without_running_formulas(tmp_path,monkeypatch
     result=data.peek_table('https://example.org/data','raw.xlsx')
     assert result['head'][1]==['a','0','10']
     assert result['head'][2][2] is None
+
+
+def test_xlsx_preview_selects_named_sheet(tmp_path, monkeypatch):
+    from openpyxl import Workbook
+    inbox = tmp_path/'inbox'; publish(inbox)
+    data = RetrievalTools(inbox, tmp_path/'data', tmp_path/'cache').for_paper('p1')
+    data.data_inbox.mkdir(parents=True)
+    book = Workbook(); book.active.title = 'Notes'; book.active.append(['README only'])
+    sheet = book.create_sheet('Viral loads')
+    sheet.append(['individual', 'day', 'load']); sheet.append(['A', 1, 100]); sheet.append(['A', 2, 10])
+    book.save(data.data_inbox/'raw.xlsx'); book.close()
+    monkeypatch.setattr(data, 'list_repo_files', lambda url: {'files': ['raw.xlsx']})
+    result = data.peek_table('https://example.org/data', 'raw.xlsx', sheet='Viral loads')
+    assert result['sheet'] == 'Viral loads'
+    assert result['head'][1] == ['A', '1', '100']
+    assert result['sha256']
+    assert data.peek_table('https://example.org/data', 'raw.xlsx', sheet='Missing')['error']
+
+
+def test_preview_accepts_provenance_url_of_already_acquired_artifact(tmp_path):
+    inbox = tmp_path/'inbox'; publish(inbox)
+    data = RetrievalTools(inbox, tmp_path/'data', tmp_path/'cache').for_paper('p1')
+    data.data_inbox.mkdir(parents=True)
+    (data.data_inbox/'raw.csv').write_text('subject,day,load\nA,1,100\nA,2,10\n')
+    data.result = {'status': 'acquired', 'inspected_sources': ['https://example.org/repository'],
+                   'artifacts': [{'file': 'raw.csv', 'source_url': 'https://example.org/repository/raw.csv'}]}
+    assert data.peek_table('https://example.org/repository/raw.csv', 'raw.csv')['head'][1] == ['A', '1', '100']
+    assert data.peek_table('https://unrelated.example/raw.csv', 'raw.csv').get('error')

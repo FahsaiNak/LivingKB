@@ -5,7 +5,7 @@ from run_demo import run
 
 EXPECT = {
     # paper: (final label, route, replans, escalated, critic debated)
-    "p1": ("DE", "full", 0, False, True),     # Critic challenge, owner revises with new evidence
+    "p1": ("DE", "full", 0, False, False),    # Public source preview verifies individual kinetics
     "p2": ("DE-NEA", "full", 0, False, False),  # full evidence path
     "p3": ("MO", "full", 0, False, False),     # rejection label accepted only with Critic agreement
     "p4": ("DAI", "full", 0, True, False),     # KB match -> always to the curator
@@ -30,9 +30,14 @@ def test_paths_and_labels(records, pid):
     assert any(d.get("round") == 1 for d in r["path"]["debate"]) == debated
 
 
-def test_p1_revision_is_backed_by_new_tool_evidence(records):
-    ev = records["p1"]["facts"]["access"]["evidence"]
-    assert {e.get("tool_call_id") for e in ev} == {"locator-d-1", "locator-d-2"}
+def test_public_preview_is_handed_to_extraction_agent(records):
+    access = records["p1"]["data_access"]
+    assert access["status"] == "verified"
+    source = access["sources"][0]
+    assert source["location"]["file"] == "shedding_per_animal.csv"
+    assert source["extraction_method"] == "read_csv"
+    assert source["method_status"] == "preview_verified"
+    assert source["evidence_tool_call_id"] == "locator-0-2"
 
 
 def test_p5_reflection_recorded(records):

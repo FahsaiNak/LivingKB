@@ -13,6 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import prompts
+from .data_access import assess_access
 from .paper import load_paper, quote_in_paper
 from .rules import derive_label
 from .schema import (DEFEND_SCHEMA, FACT_OWNER, FACT_VALUES, OWNERS, PLAN_SCHEMA,
@@ -24,7 +25,7 @@ def init_state(paper_id):
         "paper_id": paper_id, "route": None, "router_labels": [], "router_mode": None,
         "router_confidence": None, "tier": "small", "plan": {},
         "owners_to_run": [], "owners_ran": 0, "replans": 0, "reflections": [],
-        "facts": {}, "necessary": {}, "tool_log": [],
+        "facts": {}, "necessary": {}, "tool_log": [], "data_access": {},
         "unsupported": [], "label": None, "rule": None, "deciding": [],
         "debate_round": 0, "debate": [], "challenges": {}, "critic_agreed": None,
         "defended": [], "flips_without_evidence": [], "unresolved": [],
@@ -52,7 +53,19 @@ def _values(facts):
 
 
 def _fmt_tool(entry, limit=600):
-    res = json.dumps(entry["result"])
+    result = entry["result"]
+    if entry["tool"] == "verify_data_access" and isinstance(result, dict):
+        # Keep mapped values visible to the Critic instead of spending its preview
+        # on long artifact paths or unrelated spreadsheet columns.
+        result = {k: result[k] for k in ('status', 'columns', 'method_status', 'reason') if k in result}
+        raw = entry["result"].get('preview')
+        if isinstance(raw, list) and raw and isinstance(raw[0], list):
+            header = [str(x or '').strip() for x in raw[0]]
+            indices = {k: header.index(v) for k, v in result.get('columns', {}).items() if v in header}
+            result['sample'] = [{k: row[i] for k, i in indices.items() if i < len(row)} for row in raw[1:4]]
+        elif isinstance(raw, str):
+            result['preview'] = raw[:300]
+    res = json.dumps(result)
     return f"[{entry['id']}] {entry['tool']}({json.dumps(entry['args'])}) -> {res[:limit]}"
 
 
@@ -185,11 +198,18 @@ def verifier(state, ctx):
         ok, why = evidence_ok(d.get("evidence", []), p, state["tool_log"])
         if not ok:
             unsupported.append({"fact": f, "reason": why})
+    access_check = assess_access(state["facts"], state["tool_log"])
     label, rule, deciding = derive_label(_values(state["facts"]), state["necessary"])
+    if label not in {"NA", "MO", "DAI"} and not any(
+            u['fact'] in {'in_domain', 'empirical', 'granularity'} for u in unsupported):
+        unsupported.extend({"fact": "access", "reason": reason} for reason in access_check['issues'])
+    if (label in {"DE", "DE-NEA"} and unsupported) or any(u["fact"] in deciding for u in unsupported):
+        label, rule = "DME", "R0: evidence or access verification unresolved"
+        deciding = sorted({u['fact'] for u in unsupported})
     msg = f"label {label} ({rule})"
     if unsupported:
         msg += "; UNSUPPORTED " + "; ".join(f"{u['fact']}: {u['reason']}" for u in unsupported)
-    return {"unsupported": unsupported, "label": label, "rule": rule, "deciding": deciding,
+    return {"data_access": access_check, "unsupported": unsupported, "label": label, "rule": rule, "deciding": deciding,
             **_done("verifier", msg)}
 
 
@@ -309,11 +329,14 @@ def gate(state, ctx):
         reasons.append("changed without new evidence: " + ", ".join(state["flips_without_evidence"]))
     if state["label"] in ("NA", "MO") and not state["critic_agreed"]:
         reasons.append(f"rejection label {state['label']} without Critic agreement")
-    if (state["rule"] or "").startswith("R5b"):
-        missing = [k for k, v in state["necessary"].items() if v == "missing"]
-        reasons.append("Necessary field missing: " + ", ".join(missing))
-    if state["label"] == "DME*":
-        reasons.append("no access route found")
+    label, rule = state["label"], state["rule"]
+    if state["unresolved"] or state["flips_without_evidence"] or (
+            label in {"NA", "MO"} and not state["critic_agreed"]):
+        label, rule = "DME", "R0: unresolved evidence or exclusion; curator must decide"
+    if state.get('data_access', {}).get('status') == 'source_verified':
+        reasons.append("figure location verified; extraction method needs visual confirmation")
+    if label == "DME":
+        reasons.append("uncertain eligibility, data or access; curator review required")
 
     signals = {"router_unanimous": state["route"] == "fast", "replans": state["replans"],
                "critic_agreed": state["critic_agreed"], "unsupported_facts": len(state["unsupported"]),
@@ -322,10 +345,10 @@ def gate(state, ctx):
         - 0.3 * len(state["unsupported"]) - 0.2 * len(state["unresolved"])
     question = None
     if reasons:
-        question = (f"Proposed label {state['label']} ({state['rule']}). Reason for review: "
+        question = (f"Proposed label {label} ({rule}). Reason for review: "
                     f"{reasons[0]}. Accept {state['label']}, or give the correct label?\n"
                     f"Evidence:\n{_deciding_view(state)}")
-    return {"escalate_reasons": reasons, "question": question,
+    return {"label": label, "rule": rule, "escalate_reasons": reasons, "question": question,
             "confidence": {"score": round(max(0.0, min(1.0, score)), 2), "signals": signals},
             **_done("gate", ("ESCALATE: " + "; ".join(reasons)) if reasons else "auto-accept")}
 
@@ -335,12 +358,16 @@ def parse_curator_answer(answer, proposed):
     from .schema import LABELS
     if isinstance(answer, dict):
         label = answer.get("label") or proposed
+        if label not in LABELS:
+            raise ValueError(f"invalid or retired label {label!r}; use DME for uncertainty")
         return {"decision": "accept" if label == proposed else "override",
                 "label": label, "note": answer.get("note", "")}
     text = (answer or "").strip()
     first = text.split()[0].rstrip(".,:;") if text else ""
     if not text or first.lower() in ("accept", "yes", "y", "ok"):
         return {"decision": "accept", "label": proposed, "note": text}
+    if first.upper() == "DME*":
+        raise ValueError("DME* is retired; use DME for uncertainty")
     if first.upper() in LABELS:
         label = first.upper()
         return {"decision": "accept" if label == proposed else "override", "label": label,
@@ -348,7 +375,7 @@ def parse_curator_answer(answer, proposed):
     return {"decision": "accept", "label": proposed, "note": text}
 
 
-RECORD_SCHEMA_VERSION = "1.0"
+RECORD_SCHEMA_VERSION = "1.1"
 _CORE = Path(__file__).resolve().parent
 
 
@@ -413,6 +440,13 @@ def finalize(state, ctx):
         "kb_match": _kb_match(state),
         "facts": state["facts"],
         "necessary_fields": state["necessary"],
+        "data_access": state.get("data_access", {}),
+        "human_tasks": ([{"type": "request_data", "status": "pending",
+                          "question": "Contact the authors/data holder to request the individual longitudinal data.",
+                          "contact_basis": state.get("data_access", {}).get("contact_basis")}]
+                        if final_label == "DE-NEA" else [])
+                       + ([{"type": "curator_review", "status": "pending", "question": state["question"]}]
+                          if state["escalate_reasons"] and ans is None else []),
         "tags": [],
         "study_type": (state.get("plan") or {}).get("study_type"),
         "leads": _leads(state),

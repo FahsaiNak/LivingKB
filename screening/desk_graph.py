@@ -70,6 +70,8 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
             for row, entry in zip(previous, entries)):
         raise ValueError('resume desk entries do not match the saved run')
 
+    checked_tasks = set()
+
     def load(state):
         return {'entries':entries, 'index':0, 'rows':[]}
 
@@ -124,6 +126,18 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
             (output / f"{state['index']:03d}.json").write_text(json.dumps(row, indent=2) + '\n')
         rows = state['rows'] + [row]
         (output / 'summary.json').write_text(json.dumps(rows + previous[len(rows):], indent=2) + '\n')
+        task_path = output/'human_tasks.md'
+        checked_tasks.update(line.replace('- [x]', '- [ ]', 1) for line in
+                   (task_path.read_text().splitlines() if task_path.exists() else [])
+                   if line.startswith('- [x]'))
+        tasks = ["# Screening and data-access tasks", "",
+                 "PDF collection stays in the existing full-text request checklist.", ""]
+        for result in rows:
+            for task in (result.get('record') or {}).get('human_tasks', []):
+                question = ' '.join((task.get('question') or '').split())
+                line = f"- [ ] `{result['doi']}` — {task['type']}: {question}"
+                tasks.append(line.replace('- [ ]', '- [x]', 1) if line in checked_tasks else line)
+        task_path.write_text('\n'.join(tasks) + '\n')
         return {'rows':rows, 'index':state['index'] + 1}
 
     graph = StateGraph(DeskState)
@@ -136,7 +150,7 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
     graph.add_conditional_edges('load_desk', lambda s:'prepare_paper' if s['entries'] else END)
     graph.add_conditional_edges('prepare_paper', lambda s:'screen_paper' if s['status']=='ready' else 'persist_result')
     graph.add_conditional_edges('screen_paper', lambda s:'acquire_data'
-        if acquire_fn and s.get('record') and s['record']['label']['status'] in {'DE','DE-NEA','DME','DME*','DAI'}
+        if acquire_fn and s.get('record') and s['record']['label']['status'] in {'DE','DE-NEA','DME','DAI'}
         else 'persist_result')
     graph.add_edge('acquire_data', 'persist_result')
     graph.add_conditional_edges('persist_result', lambda s:'prepare_paper' if s['index']<len(s['entries']) else END)
