@@ -1,0 +1,641 @@
+{
+  "papers_attempted": 23,
+  "statuses": {
+    "screened": 10,
+    "pending_review": 11,
+    "screening_failed": 2
+  },
+  "records": 21,
+  "schema_valid_records": 21,
+  "invalid_records": [],
+  "pending_reviews": 11,
+  "labels": {
+    "DE-NEA": 2,
+    "NA": 16,
+    "MO": 3
+  },
+  "evaluation": {
+    "eligible": 20,
+    "predicted": 18,
+    "matched": 1,
+    "unmapped": 3,
+    "prediction_accuracy": 0.05555555555555555,
+    "end_to_end_accuracy": 0.05
+  },
+  "confusion": [
+    {
+      "reference": "DE",
+      "prediction": "DE-NEA",
+      "count": 1
+    },
+    {
+      "reference": "DE",
+      "prediction": "NA",
+      "count": 3
+    },
+    {
+      "reference": "DE-NEA",
+      "prediction": "NA",
+      "count": 1
+    },
+    {
+      "reference": "DME",
+      "prediction": "DE-NEA",
+      "count": 1
+    },
+    {
+      "reference": "DME",
+      "prediction": "MO",
+      "count": 1
+    },
+    {
+      "reference": "DME",
+      "prediction": "NA",
+      "count": 9
+    },
+    {
+      "reference": "IDED",
+      "prediction": "MO",
+      "count": 1
+    },
+    {
+      "reference": "IDED",
+      "prediction": "NA",
+      "count": 1
+    },
+    {
+      "reference": "MA",
+      "prediction": "NA",
+      "count": 1
+    },
+    {
+      "reference": "MO",
+      "prediction": "MO",
+      "count": 1
+    },
+    {
+      "reference": "MO",
+      "prediction": "NA",
+      "count": 1
+    }
+  ],
+  "model_usage": {
+    "responses": 596,
+    "prompt_tokens": 1035777,
+    "output_tokens": 87470,
+    "by_model": {
+      "granite4.1:3b": 168,
+      "qwen3:4b": 75,
+      "gemma4:12b": 184,
+      "qwen3:8b": 148,
+      "gpt-oss:20b": 21
+    }
+  },
+  "logical_model_invocations": 594,
+  "failed_model_invocations": 2,
+  "screening_tool_calls": 326,
+  "screening_tool_errors": 78,
+  "preparation_calls": 23,
+  "acquisitions": [
+    {
+      "doi": "10.1038/s41564-024-01668-z",
+      "status": "partial",
+      "data_files_downloaded": 6,
+      "source_artifacts_downloaded": 6,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.worldmosquitoprogram.org/sites/default/files/2020-11/WMP%20dengue_0.pdf",
+          "discovered_from": "https://doi.org/10.1038/s41564-024-01668-z",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "download",
+          "url": "https://www.nature.com/articles/s41564-024-01668-z.pdf",
+          "error": "HTML landing page is not a dataset"
+        }
+      ],
+      "artifacts": [
+        {
+          "file": "10_1038_s41564_024_01668_z/data/b63a15ba64d4c2a4-41564_2024_1668_MOESM1_ESM.pdf",
+          "sha256": "4beed16582085be1151cfb58f772d6cbfbb5491b915658873dec8c9bc3684b57",
+          "data_candidate": true,
+          "contents_verified": false
+        },
+        {
+          "file": "10_1038_s41564_024_01668_z/data/64760771f51c8a60-41564_2024_1668_MOESM2_ESM.pdf",
+          "sha256": "2bef1714fe33bca8f3b5f16741a13425cccb66fd41a7b0fc23350c16e22d138e",
+          "data_candidate": true,
+          "contents_verified": false
+        },
+        {
+          "file": "10_1038_s41564_024_01668_z/data/94b212a1e90f05b7-41564_2024_1668_MOESM3_ESM.pdf",
+          "sha256": "ee28c978d325276a81178cda1bc0870362741588953eb1256bca0e532b896b17",
+          "data_candidate": true,
+          "contents_verified": false
+        },
+        {
+          "file": "10_1038_s41564_024_01668_z/data/b5efd273e4c31ea8-41564_2024_1668_MOESM4_ESM.xlsx",
+          "sha256": "112273d22d242127d005099678991dad1f2314c59751d6c42a88f79692d5bec0",
+          "data_candidate": true,
+          "contents_verified": false
+        },
+        {
+          "file": "10_1038_s41564_024_01668_z/data/dfb372a9c598bce6-41564_2024_1668_MOESM5_ESM.docx",
+          "sha256": "002d2a772b2adc4611dde065b4ced9e68b74639b0790bbc9b8b4d7715ed1dffd",
+          "data_candidate": true,
+          "contents_verified": false
+        },
+        {
+          "file": "10_1038_s41564_024_01668_z/data/d2798502e68ae922-41564_2024_1668_MOESM6_ESM.xlsx",
+          "sha256": "3a2b0745bfee4f1becfef01e73ea9771017ab6f1b681ed9b91fa3f2c25a25d92",
+          "data_candidate": true,
+          "contents_verified": false
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciac510",
+      "status": "partial",
+      "data_files_downloaded": 0,
+      "source_artifacts_downloaded": 0,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1093/cid/ciac510",
+          "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciac510"
+        }
+      ],
+      "artifacts": []
+    }
+  ],
+  "wall_seconds": 2636.484503,
+  "provenance": {
+    "branch": "feature/retrieval-langgraph",
+    "commit": "ee6ca5aa0f07a8994aa7046c0054feedae890c5a",
+    "config": {
+      "models": {
+        "small": {
+          "router": "granite4.1:3b",
+          "planner": "granite4.1:3b",
+          "librarian": "granite4.1:3b",
+          "reader": "qwen3:4b",
+          "locator": "qwen3:4b",
+          "critic": "gemma4:12b"
+        },
+        "large": {
+          "router": "granite4.1:3b",
+          "planner": "granite4.1:3b",
+          "librarian": "granite4.1:3b",
+          "reader": "gemma4:12b",
+          "locator": "qwen3:8b",
+          "critic": "gpt-oss:20b"
+        }
+      },
+      "router_mode": "confidence",
+      "router_confidence": 0.8,
+      "router_samples": 3,
+      "router_temperature": 0.7,
+      "tiering": true,
+      "default_tier": "small",
+      "max_replans": 2,
+      "max_react_steps": 8,
+      "defend_steps": 3,
+      "num_ctx": 16384,
+      "num_predict": 2048
+    },
+    "paper_count": 23,
+    "reference_labels": "post-hoc only; omitted from runner arguments",
+    "source_inbox": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-human-fulltext-20261031/inbox",
+    "original_benchmark_summary_sha256": "ad6336965ede4ccb98bdedc935350d7f19c5dee03b98c1145a8a6841251b792a"
+  },
+  "summary_sha256": "fa17abaaf0686cdc0577872e063f741e51f2c586e8bf92b70e0bf16e0a01af51",
+  "original_benchmark_summary_sha256": "ad6336965ede4ccb98bdedc935350d7f19c5dee03b98c1145a8a6841251b792a",
+  "papers": [
+    {
+      "doi": "10.1038/s41564-024-01668-z",
+      "status": "screened",
+      "label": {
+        "status": "DE-NEA",
+        "derived": "DE-NEA",
+        "rule": "R5: exists, needs extraction or a request"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": false,
+        "reasons": [],
+        "question": null,
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": "partial"
+    },
+    {
+      "doi": "10.7326/m20-1495",
+      "status": "pending_review",
+      "label": {
+        "status": "NA",
+        "derived": "NA",
+        "rule": "R1b: aggregate data only (no individual kinetics)"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "unsupported after re-plans: granularity",
+          "rejection label NA without Critic agreement"
+        ],
+        "question": "Proposed label NA (R1b: aggregate data only (no individual kinetics)). Reason for review: unsupported after re-plans: granularity. Accept NA, or give the correct label?\nEvidence:\n- granularity = aggregate (owner: reader); evidence: quote: \"Over the 4 days of infection before the typical time of symptom onset (day 5), the probability of a false-negative result in an infected person decreases from 100% (95% CI, 100% to 100%) on day 1 to 67% (CI, 27% to 94%) on day 4, although there is considerable uncertainty in these numbers.\"",
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.1093/cid/ciaa344",
+      "status": "pending_review",
+      "label": {
+        "status": "NA",
+        "derived": "NA",
+        "rule": "R7: no usable data"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "unsupported after re-plans: kb_relation",
+          "rejection label NA without Critic agreement"
+        ],
+        "question": "Proposed label NA (R7: no usable data). Reason for review: unsupported after re-plans: kb_relation. Accept NA, or give the correct label?\nEvidence:\n- data_exists = no (owner: locator); evidence: [locator-0-1] read_section({\"name\": \"methods\"}) -> \"### Patients\\n\\nA confirmed COVID-19 case and the clinical classification were defined based on the _New Coronavirus Pneumonia Prevention and Control Program_ (4th edition) published by the National Health Commission of China. Briefly, patients with acute respiratory infection syndromes and/or abno | [locator-0-2] read_section({\"name\": \"results\"}) -> \"### Characterization of Patients\\n\\nOf a total of 368 patients with COVID-19 admitted to the hospital (before 9 February 2020), 173 (47%) were enrolled in the study (Table 1). The median age of the study patients was 48 years (IQR, 35\\u201361 years) and 51.4% were female. There were 116 (67%) patie",
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.1093/cid/ciaa310",
+      "status": "screened",
+      "label": {
+        "status": "NA",
+        "derived": "NA",
+        "rule": "R1: not in domain"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": false,
+        "reasons": [],
+        "question": null,
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.1093/cid/ciaa424",
+      "status": "pending_review",
+      "label": {
+        "status": "NA",
+        "derived": "NA",
+        "rule": "R1b: aggregate data only (no individual kinetics)"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "unsupported after re-plans: kb_relation",
+          "rejection label NA without Critic agreement"
+        ],
+        "question": "Proposed label NA (R1b: aggregate data only (no individual kinetics)). Reason for review: unsupported after re-plans: kb_relation. Accept NA, or give the correct label?\nEvidence:\n- granularity = aggregate (owner: reader); evidence: quote: \"Of these, 5 tested positive for SARS-CoV-2 in France, 6 were found positive in the UK (including the index case), and 1 in Spain, indicating an overall attack rate of 75% (12/16) among the tourists/residents in those apartments, 82% (9/11) in apartment 1, and 60% (3/5) in apartment 2) (Figures 1 and 2).\"",
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.1016/j.antiviral.2004.04.005",
+      "status": "pending_review",
+      "label": {
+        "status": "NA",
+        "derived": "NA",
+        "rule": "R7: no usable data"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "rejection label NA without Critic agreement"
+        ],
+        "question": "Proposed label NA (R7: no usable data). Reason for review: rejection label NA without Critic agreement. Accept NA, or give the correct label?\nEvidence:\n- data_exists = no (owner: locator); evidence: [locator-0-6] find_data_links({}) -> {\"links\": [], \"data_availability_statement\": null}",
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.1016/j.antiviral.2020.104763",
+      "status": "screening_failed",
+      "label": null,
+      "schema_valid": null,
+      "review": null,
+      "error": "LLMError: critic: model gpt-oss:20b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=stop, output_tokens=141, content_chars=0, num_predict=2048",
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.1056/nejmoa2116154",
+      "status": "pending_review",
+      "label": {
+        "status": "NA",
+        "derived": "NA",
+        "rule": "R7: no usable data"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "changed without new evidence: data_exists",
+          "rejection label NA without Critic agreement"
+        ],
+        "question": "Proposed label NA (R7: no usable data). Reason for review: changed without new evidence: data_exists. Accept NA, or give the correct label?\nEvidence:\n- data_exists = no (owner: locator); evidence: [locator-0-3] find_data_links({}) -> {\"links\": [{\"section\": \"References\", \"url\": \"https://www\"}], \"data_availability_statement\": null} | [locator-0-5] find_data_links({}) -> {\"links\": [{\"section\": \"References\", \"url\": \"https://www\"}], \"data_availability_statement\": null} | [locator-0-7] find_data_links({}) -> {\"links\": [{\"section\": \"References\", \"url\": \"https://www\"}], \"data_availability_statement\": null}",
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.1093/cid/civ909",
+      "status": "pending_review",
+      "label": {
+        "status": "NA",
+        "derived": "NA",
+        "rule": "R7: no usable data"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "rejection label NA without Critic agreement"
+        ],
+        "question": "Proposed label NA (R7: no usable data). Reason for review: rejection label NA without Critic agreement. Accept NA, or give the correct label?\nEvidence:\n- data_exists = no (owner: locator); evidence: [locator-0-4] read_section({\"name\": \"discussion\"}) -> \"This study described the clinical pattern of 224 cases of natural influenza virus infection, including seasonal and pandemic\\n\\ninfluenza cases, spanning 7 years, and examined the dynamic temporal relationship between clinical symptomatology and viral shedding in 127 cases having an ARI clinical pi",
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.3851/imp2629",
+      "status": "screened",
+      "label": {
+        "status": "NA",
+        "derived": "NA",
+        "rule": "R7: no usable data"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": false,
+        "reasons": [],
+        "question": null,
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.1111/j.1469-0691.2010.03399.x",
+      "status": "pending_review",
+      "label": {
+        "status": "NA",
+        "derived": "NA",
+        "rule": "R7: no usable data"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "rejection label NA without Critic agreement"
+        ],
+        "question": "Proposed label NA (R7: no usable data). Reason for review: rejection label NA without Critic agreement. Accept NA, or give the correct label?\nEvidence:\n- data_exists = no (owner: locator); evidence: [locator-0-4] read_section({\"name\": \"Results\"}) -> \"During the study period, 91 patients with laboratory-confirmed influenza A(H1N1) virus infection were hospitalized and followed up until discharge. Of these, 64 patients agreed to participate in the study.\\n\\nWe detected PVS at day 7 in 16 patients (25%), of whom six (9.3%) continued to present PVS | quote: \"During the study period, 91 patients with laboratory-confirmed influenza A(H1N1) virus infection were hospitalized and followed up until discharge. Of these, 64 patients agreed to participate in the study.\"",
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.1093/cid/ciaa638",
+      "status": "pending_review",
+      "label": {
+        "status": "NA",
+        "derived": "NA",
+        "rule": "R7: no usable data"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "rejection label NA without Critic agreement"
+        ],
+        "question": "Proposed label NA (R7: no usable data). Reason for review: rejection label NA without Critic agreement. Accept NA, or give the correct label?\nEvidence:\n- data_exists = no (owner: locator); evidence: [locator-0-3] read_section({\"name\": \"RESULTS\"}) -> \"A total of 90 samples were analyzed. Median age of the patients sampled was 45 (IQR, 30\\u201359) years. Almost half (49%) of our samples were from males. SARS-CoV-2 was successfully cultivated from 26 (28.9%) of the samples. The samples included in this study included those positive for SARS-CoV-2 ",
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.1093/cid/ciq028",
+      "status": "pending_review",
+      "label": {
+        "status": "NA",
+        "derived": "NA",
+        "rule": "R1b: aggregate data only (no individual kinetics)"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "rejection label NA without Critic agreement"
+        ],
+        "question": "Proposed label NA (R1b: aggregate data only (no individual kinetics)). Reason for review: rejection label NA without Critic agreement. Accept NA, or give the correct label?\nEvidence:\n- granularity = aggregate (owner: reader); evidence: quote: \"Combining data from the 7 studies, there were data on 277 clinically apparent ARI serial intervals, of which 261 were <7 days in length.\" | quote: \"Combining data from the 7 studies, there were data on 277 clinically apparent ARI serial intervals, of which 261 were <7 days in length.\"",
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.1002/jmv.21664",
+      "status": "screened",
+      "label": {
+        "status": "NA",
+        "derived": "NA",
+        "rule": "R7: no usable data"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": false,
+        "reasons": [],
+        "question": null,
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.1093/infdis/jiab337",
+      "status": "pending_review",
+      "label": {
+        "status": "NA",
+        "derived": "NA",
+        "rule": "R7: no usable data"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "rejection label NA without Critic agreement"
+        ],
+        "question": "Proposed label NA (R7: no usable data). Reason for review: rejection label NA without Critic agreement. Accept NA, or give the correct label?\nEvidence:\n- data_exists = no (owner: locator); evidence: [locator-0-3] find_data_links({}) -> {\"links\": [{\"section\": \"Title\", \"url\": \"https://doi.org/10.1093/infdis/jiab337\"}, {\"section\": \"METHODS\", \"url\": \"https://github.com/\"}], \"data_availability_statement\": null} | [locator-0-5] find_data_links({}) -> {\"links\": [{\"section\": \"Title\", \"url\": \"https://doi.org/10.1093/infdis/jiab337\"}, {\"section\": \"METHODS\", \"url\": \"https://github.com/\"}], \"data_availability_statement\": null} | [locator-0-7] find_data_links({}) -> {\"links\": [{\"section\": \"Title\", \"url\": \"https://doi.org/10.1093/infdis/jiab337\"}, {\"section\": \"METHODS\", \"url\": \"https://github.com/\"}], \"data_availability_statement\": null}",
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.1093/cid/ciac510",
+      "status": "screened",
+      "label": {
+        "status": "DE-NEA",
+        "derived": "DE-NEA",
+        "rule": "R5: exists, needs extraction or a request"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": false,
+        "reasons": [],
+        "question": null,
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": "partial"
+    },
+    {
+      "doi": "10.1016/s0140-6736(09)62126-7",
+      "status": "pending_review",
+      "label": {
+        "status": "NA",
+        "derived": "NA",
+        "rule": "R1: not in domain"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "unsupported after re-plans: kb_relation",
+          "rejection label NA without Critic agreement"
+        ],
+        "question": "Proposed label NA (R1: not in domain). Reason for review: unsupported after re-plans: kb_relation. Accept NA, or give the correct label?\nEvidence:\n- in_domain = no (owner: reader); evidence: quote: \"To establish the baseline prevalence of antibodies to 2009 pandemic H1N1 virus, we used serum samples taken in 2008 from individuals aged less than 1 year to 87 years in eight of the nine regions in England as part of the annual collection for the Health Protection Agency (HPA) seroepidemiology programme.\"",
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.1515/ijb-2013-0026",
+      "status": "screened",
+      "label": {
+        "status": "MO",
+        "derived": "MO",
+        "rule": "R2: no new empirical data"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": false,
+        "reasons": [],
+        "question": null,
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.1007/82_2022_257",
+      "status": "screened",
+      "label": {
+        "status": "NA",
+        "derived": "NA",
+        "rule": "R7: no usable data"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": false,
+        "reasons": [],
+        "question": null,
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.1101/2025.10.24.25338576",
+      "status": "screened",
+      "label": {
+        "status": "MO",
+        "derived": "MO",
+        "rule": "R2: no new empirical data"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": false,
+        "reasons": [],
+        "question": null,
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.1016/j.epidem.2025.100843",
+      "status": "screening_failed",
+      "label": null,
+      "schema_valid": null,
+      "review": null,
+      "error": "LLMError: router: model granite4.1:3b returned invalid JSON twice: Unterminated string starting at: line 216 column 20 (char 19659); done_reason=length, output_tokens=4096, content_chars=19665, num_predict=4096",
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.1002/wsbm.129",
+      "status": "screened",
+      "label": {
+        "status": "NA",
+        "derived": "NA",
+        "rule": "R7: no usable data"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": false,
+        "reasons": [],
+        "question": null,
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    },
+    {
+      "doi": "10.18637/jss.v098.i10",
+      "status": "screened",
+      "label": {
+        "status": "MO",
+        "derived": "MO",
+        "rule": "R2: no new empirical data"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": false,
+        "reasons": [],
+        "question": null,
+        "curator": null
+      },
+      "error": null,
+      "acquisition_status": null
+    }
+  ]
+}
