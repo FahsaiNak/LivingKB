@@ -81,7 +81,7 @@ def build_graph(ctx, checkpointer=None):
     g.add_node("finalize", lambda s: steps.finalize(s, ctx))
 
     g.add_edge(START, "router")
-    g.add_conditional_edges("router", steps.after_router, ["planner", "librarian"])
+    g.add_edge("router", "planner")
     g.add_conditional_edges("planner", steps.after_planner, ["reader", "locator", "librarian"])
     for owner in ("reader", "locator", "librarian"):
         # extract mode -> Verifier; defend mode (answering the Critic) -> Critic

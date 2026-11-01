@@ -19,14 +19,8 @@ class Config:
             "critic": "gpt-oss:20b",
         },
     })
-    # Router: "confidence" = one call, route on the model's own token probability
-    #         (cheap by default, the full loop on exception);
-    #         "vote" = 3 one-shot screens, unanimous -> fast path (ablation);
-    #         "off" = always the full loop (A/B baseline).
-    router_mode: str = "confidence"
-    router_confidence: float = 0.8   # tune on the development set
-    router_samples: int = 3          # vote mode only
-    router_temperature: float = 0.7  # vote mode only
+    # "tier" selects resources only; "off" uses default_tier. Both run the full loop.
+    router_mode: str = "tier"
     tiering: bool = True             # let the Router pick small/large models
     default_tier: str = "small"      # used when tiering is off
     max_replans: int = 2             # spec hard cap

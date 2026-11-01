@@ -1,8 +1,7 @@
 """A/B evaluation of routing strategies (after LangChain's "model router in the harness").
 
 Compares, on the same papers:
-  A  router: confidence (one screen + token-probability threshold) + model tiers   <- proposed
-  B  router: 3-screen vote + model tiers                                            <- ablation
+  A  tier-only router; every paper takes the full evidence loop                    <- proposed
   C  no router: always the full loop on the large models                            <- control
 
 Reports per configuration:
@@ -29,8 +28,7 @@ from core.paper import list_paper_ids, load_paper
 from run_demo import ROOT, run
 
 CONFIGS = {
-    "A_confidence_router": dict(router_mode="confidence", tiering=True),
-    "B_vote_router": dict(router_mode="vote", tiering=True),
+    "A_tier_router": dict(router_mode="tier", tiering=True),
     "C_full_loop_large": dict(router_mode="off", tiering=False, default_tier="large"),
 }
 CONTROL = "C_full_loop_large"

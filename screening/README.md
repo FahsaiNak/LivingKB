@@ -94,9 +94,8 @@ or read-only XLSX previews; it does not fall back to simulated repository fixtur
 and other acquired formats remain available for review, with an explicit unsupported-preview result.
 
 The Locator may call acquisition while gathering evidence. After screening, predictions `DE`,
-`DE-NEA`, `DME`, `DME*` and `DAI` require the data-acquisition subgraph even if the Router took a
-short path. Its report remains separate from the scientific prediction: a failed download does
-not automatically relabel the paper. Each paper has its own file/byte budget and data inbox.
+`DE-NEA`, `DME`, `DME*` and `DAI` require the data-acquisition subgraph. Its report remains separate from the scientific
+prediction: a failed download does not automatically relabel the paper. Each paper has its own file/byte budget and data inbox.
 The legacy `list_repo_files` tool returns acquired files across the paper's linked sources, with
 that scope and per-file provenance stated explicitly.
 
@@ -134,8 +133,8 @@ The first-demo goal is to exercise the complete screening process: gather eviden
 
 ## Screening process
 
-1. **Route and plan.** The Router makes an initial assessment. Confident assessments take a shorter path; otherwise, the Planner assigns evidence-gathering work.
-2. **Gather evidence.** The Reader checks the study and data granularity, the Locator checks data existence and access, and the Librarian checks relationships to existing KB studies. The shorter path still runs the Librarian.
+1. **Route and plan.** The Router selects only the small or large model tier. Every paper then goes through the Planner and the full evidence-agent workflow; the Router supplies no screening facts or labels. `--router off` or `--no-tiers` in the demo skips tier selection and uses the configured fixed tier. The former confidence/vote shortcut modes are removed; old saved records remain readable.
+2. **Gather evidence.** The Reader checks the study and data granularity, the Locator checks data existence and access, and the Librarian checks relationships to existing KB studies.
 3. **Verify.** Code checks quotes and tool references, then applies the label rules. Unsupported facts can send the paper back for another attempt.
 4. **Challenge.** The Critic reviews the label-deciding facts. Valid challenges return to their owners to defend or revise; invalid challenges remain unresolved for review.
 5. **Decide review.** The gate accepts the screening decision automatically or asks the curator to review it. KB matches and unresolved issues require review. Auto-accepting an exclusion label accepts the exclusion decision.
@@ -144,13 +143,12 @@ The first-demo goal is to exercise the complete screening process: gather eviden
 ```mermaid
 flowchart TD
     START([START]) --> router{router}
-    router -- full loop --> planner[planner]
-    router -- fast path --> librarian[librarian]
+    router -- model tier only --> planner[planner]
 
     subgraph evidence[Evidence agents — selected agents run in parallel]
         reader[reader]
         locator[locator]
-        librarian
+        librarian[librarian]
     end
 
     planner --> reader
@@ -215,7 +213,7 @@ ollama pull gemma4:12b
 python run_demo.py --mode ollama --no-tiers --verbose
 ```
 
-Use `--paper p2` to run one paper and `--interactive` to answer curator questions yourself. Model settings are in [config.py](config.py). `evaluate.py` compares routing strategies.
+Use `--paper p2` to run one paper and `--interactive` to answer curator questions yourself. Model settings are in [config.py](config.py). `evaluate.py` compares tier selection with fixed large models; both use the full path.
 
 ## Demo limits
 

@@ -133,9 +133,8 @@ if __name__ == "__main__":
     ap.add_argument("--paper", default="all", help="paper id (p1..p5) or 'all'")
     ap.add_argument("--interactive", action="store_true", help="you answer curator questions")
     ap.add_argument("--verbose", action="store_true", help="print each agent's step")
-    ap.add_argument("--router", choices=["confidence", "vote", "off"], default="confidence",
-                    help="confidence = one screen + token-probability threshold (default); "
-                         "vote = 3 screens; off = always the full loop")
+    ap.add_argument("--router", choices=["tier", "off"], default="tier",
+                    help="tier = select model tier only (default); off = fixed tier; both use the full loop")
     ap.add_argument("--no-tiers", action="store_true", help="always use the small models")
     a = ap.parse_args()
     ids = list_paper_ids() if a.paper == "all" else [a.paper]

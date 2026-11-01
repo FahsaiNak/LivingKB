@@ -31,22 +31,15 @@ evidence will be rejected. Repository filenames, table rows and KB lookup result
 are TOOL output, not paper quotes: cite their tool_call_id instead. Copy the id
 inside the transcript's brackets exactly, without the brackets."""
 
-ROUTER = f"""{KB_CONTEXT}
-
-{FACT_GUIDE}
-
-{EVIDENCE_RULE}
-
-Screen the whole paper below in one pass. Fill every fact, the Necessary-field
-statuses (present | derivable | missing).
-
-Then pick the model tier for the rest of the screening -- the least expensive
-tier likely to get this paper right:
+ROUTER = """You select the model tier for a paper-screening workflow.
+Choose the least expensive tier likely to handle the paper's complexity:
 - small: one cohort or one experiment, clear methods, a clear data-availability
   statement with a link or a plain "not available".
 - large: meta-analysis or several cohorts/sub-studies; a preprint; data only in
   figures or "on request"; pooled or vector samples; an unusual or unclear design.
-Give a one-line tier_reason."""
+Return only tier and a one-sentence tier_reason of at most 240 characters.
+Do not screen the paper, extract facts, quote evidence, or assign a label.
+Every paper will be screened by the full evidence-agent workflow."""
 
 PLANNER = f"""{KB_CONTEXT}
 

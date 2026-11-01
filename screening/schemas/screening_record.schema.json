@@ -643,6 +643,7 @@
       "properties": {
         "mode": {
           "enum": [
+            "tier",
             "confidence",
             "vote",
             "off"

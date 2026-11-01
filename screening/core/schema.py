@@ -105,14 +105,16 @@ def owner_schema(owner):
     return schema
 
 
-# Router: one-shot screen of every fact the paper text can support (kb_relation
-# needs the KB tools, so the fast path still runs the KB Librarian).
-ROUTER_FACTS = [f for f in FACT_VALUES if f != "kb_relation"]
-ROUTER_SCHEMA = facts_schema(ROUTER_FACTS, with_necessary=True)
-# The Router also picks the model tier once per paper (model router in the harness).
-ROUTER_SCHEMA["properties"]["tier"] = {"type": "string", "enum": ["small", "large"]}
-ROUTER_SCHEMA["properties"]["tier_reason"] = {"type": "string"}
-ROUTER_SCHEMA["required"] += ["tier", "tier_reason"]
+# Resource selection only: screening facts come from the evidence agents.
+ROUTER_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "tier": {"type": "string", "enum": ["small", "large"]},
+        "tier_reason": {"type": "string", "maxLength": 240},
+    },
+    "required": ["tier", "tier_reason"],
+    "additionalProperties": False,
+}
 
 PLAN_SCHEMA = {
     "type": "object",

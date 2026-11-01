@@ -75,65 +75,21 @@ def evidence_ok(items, paper, tool_log):
 # ===================================================================== steps
 
 def router(state, ctx):
-    """Cheap by default, the full loop on exception.
-
-    confidence: one screen; the token probability of the label-deciding facts
-                decides the route (Jev/Browserbase-style threshold).
-    vote:       ReAct's CoT-SC backoff, 3 screens, unanimous -> fast path.
-    off:        always the full loop (A/B baseline).
-    The Router also picks the model tier once per paper.
-    """
+    """Select a model tier only; all papers take the full evidence path."""
     cfg = ctx.cfg
-    if cfg.router_mode == "off":
+    if cfg.router_mode not in {"tier", "off"}:
+        raise ValueError("router_mode must be 'tier' or 'off'; all papers use the full path")
+    if cfg.router_mode == "off" or not cfg.tiering:
         return {"route": "full", "router_mode": "off", "tier": cfg.default_tier,
-                **_done("router", f"off -> full agent loop, tier={cfg.default_tier}")}
+                **_done("router", f"fixed tier={cfg.default_tier} -> full agent loop")}
     p = _paper(state["paper_id"], ctx)
-    vote = cfg.router_mode == "vote"
-    n = cfg.router_samples if vote else 1
-    samples, labels, decidings = [], [], []
-    for _ in range(n):
-        out = ctx.llm.complete("router", p["id"], prompts.ROUTER, p["text"], ROUTER_SCHEMA,
-                               temperature=cfg.router_temperature if vote else 0.0,
-                               tier="small", want_probs=not vote)
-        vals = {f: v["value"] for f, v in out["facts"].items()}
-        vals["kb_relation"] = "new"  # unknown until the KB Librarian checks
-        label, _, deciding = derive_label(vals, out.get("necessary", {}))
-        samples.append(out)
-        labels.append(label)
-        decidings.append(deciding)
-    s0 = samples[0]
-    s0.setdefault("_value_probs", None)
-    tier = s0.get("tier", "small") if cfg.tiering else cfg.default_tier
-    if vote:
-        conf = sum(l == labels[0] for l in labels) / len(labels)
-        fast = len(set(labels)) == 1
-        why = f"labels {labels}"
-    elif not s0.get("_value_probs"):
-        # This Ollama build/model returned no token log-probs: fall back to voting.
-        for _ in range(cfg.router_samples - 1):
-            out = ctx.llm.complete("router", p["id"], prompts.ROUTER, p["text"], ROUTER_SCHEMA,
-                                   temperature=cfg.router_temperature, tier="small")
-            vals = {f: v["value"] for f, v in out["facts"].items()}
-            vals["kb_relation"] = "new"
-            labels.append(derive_label(vals, out.get("necessary", {}))[0])
-        conf = sum(l == labels[0] for l in labels) / len(labels)
-        fast = len(set(labels)) == 1
-        why = f"no log-probs, fell back to vote: labels {labels}"
-    else:
-        probs = s0.pop("_value_probs", {}) or {}
-        conf = min((probs.get(f, 0.0) for f in decidings[0]), default=0.0)
-        fast = conf >= cfg.router_confidence
-        why = (f"label {labels[0]}, confidence {conf:.2f} on "
-               f"{decidings[0]} (threshold {cfg.router_confidence})")
-    upd = {"router_labels": labels, "router_mode": cfg.router_mode, "router_confidence": round(conf, 3),
-           "tier": tier, "route": "fast" if fast else "full",
-           **_done("router", f"{why} -> {'fast path' if fast else 'full agent loop'}; tier={tier}"
-                   + (f" ({s0.get('tier_reason', '')})" if cfg.tiering and s0.get("tier_reason") else ""))}
-    s0.pop("_value_probs", None)
-    if fast:
-        upd["facts"] = {f: {**v, "owner": FACT_OWNER[f]} for f, v in s0["facts"].items()}
-        upd["necessary"] = s0.get("necessary", {})
-    return upd
+    out = ctx.llm.complete("router", p["id"], prompts.ROUTER, p["text"], ROUTER_SCHEMA,
+                           temperature=0.0, tier="small")
+    tier = out["tier"]
+    if tier not in {"small", "large"}:
+        raise ValueError(f"invalid model tier: {tier!r}")
+    return {"router_mode": "tier", "tier": tier, "route": "full",
+            **_done("router", f"tier={tier} ({out['tier_reason']}) -> full agent loop")}
 
 
 def planner(state, ctx):
@@ -487,18 +443,12 @@ def finalize(state, ctx):
 # The transition graph from the spec's figure, as plain functions. LangGraph
 # uses them as conditional edges.
 
-def after_router(state):
-    return ["librarian"] if state["route"] == "fast" else ["planner"]
-
-
 def after_planner(state):
     return list(state["owners_to_run"])
 
 
 def after_verifier(state, cfg):
     if state["unsupported"] and state["debate_round"] == 0:
-        if state["route"] == "fast" and state["owners_ran"] == 0:
-            return "planner"  # fast path failed verification -> full loop
         if state["replans"] < cfg.max_replans:
             return "planner"  # Reflexion-style re-plan
         return "gate"
