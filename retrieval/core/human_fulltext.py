@@ -116,9 +116,12 @@ def submit_pdf(deps, requested_doi, pdf_path, provided_by, version):
         import pymupdf
         with pymupdf.open(snapshot) as pdf:
             first = '\n'.join(pdf[i].get_text() for i in range(min(2, len(pdf))))
-        doi_pattern = r'\s*'.join(re.escape(c) for c in doi)
-        if not re.search(r'(?<![\w.])' + doi_pattern + r'(?![\w./-])', unicodedata.normalize('NFKC', first), re.I):
-            raise ValueError('requested DOI is not identifiable on the first two PDF pages')
+            doi_pattern = r'(?<![\w.])' + r'\s*'.join(re.escape(c) for c in doi) + r'(?![\w./-])'
+            doi_pages = [i+1 for i in range(len(pdf)) if re.search(
+                doi_pattern, unicodedata.normalize('NFKC', pdf[i].get_text()), re.I)]
+        if not doi_pages:
+            raise ValueError('requested DOI is not identifiable in the PDF')
+        submission['doi_pdf_pages'] = doi_pages
         if (task['title'] == doi or _identity_text(task['title']) not in _identity_text(first)):
             raise ValueError('requested paper title is not identifiable on the first two PDF pages')
         if not is_preprint and re.search(r'(?:bioRxiv|medRxiv)\s+preprint|arXiv:\s*\d|not certified by peer review', first, re.I):

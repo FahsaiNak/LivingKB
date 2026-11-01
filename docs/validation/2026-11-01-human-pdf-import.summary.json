@@ -1,0 +1,733 @@
+{
+  "date": "2026-11-01",
+  "requested": 59,
+  "pdfs_supplied": 43,
+  "validated_imports": 23,
+  "supplied_pending_review": 20,
+  "missing_pdfs": 16,
+  "review_categories": {
+    "content_validation": 6,
+    "identity_review": 10,
+    "section_or_document_boundaries": 4
+  },
+  "cumulative_validated_artifacts_including_previous_trials": 98,
+  "cumulative_without_validated_artifacts": 36,
+  "screening_models_called": 0,
+  "new_screening_records": 0,
+  "baseline_sha256": "ad6336965ede4ccb98bdedc935350d7f19c5dee03b98c1145a8a6841251b792a",
+  "evidence_directory": "retrieval/outputs/human-import-20261101",
+  "inbox": "screening/outputs/opkc-human-fulltext-20261031/inbox",
+  "accepted": [
+    {
+      "filename": "003.pdf",
+      "doi": "10.1038/s41564-024-01668-z",
+      "title": "Low-dose dengue virus 3 human challenge model: a phase 1 open-label study",
+      "paper_id": "10_1038_s41564_024_01668_z",
+      "version": "published",
+      "fidelity": 1.0,
+      "content_hash": "sha256:c00af3dc4b7a56d0220bd0ace19fc619b7683775e47613512c81e892c23847de",
+      "source_hash": "sha256:d2131edd45485491e1f7ab09b18c7fd0a67f0da53b97f088232253e12cbb38cc",
+      "warnings": [],
+      "derived_chapter": null
+    },
+    {
+      "filename": "004.pdf",
+      "doi": "10.7326/m20-1495",
+      "title": "Variation in False-Negative Rate of Reverse Transcriptase Polymerase Chain Reaction-Based SARS-CoV-2 Tests by Time Since Exposure",
+      "paper_id": "10_7326_m20_1495",
+      "version": "published",
+      "fidelity": 0.933,
+      "content_hash": "sha256:88023ebeacfe6d7204d2edfb289a8ccf500f399140801eba162bbb2bb188d476",
+      "source_hash": "sha256:a893b95bfb75c0563d044ae63292f52bcec2ded69ea5fe0f4695cc69aae5b716",
+      "warnings": [],
+      "derived_chapter": null
+    },
+    {
+      "filename": "005.pdf",
+      "doi": "10.1093/cid/ciaa344",
+      "title": "Antibody Responses to SARS-CoV-2 in Patients With Novel Coronavirus Disease 2019",
+      "paper_id": "10_1093_cid_ciaa344",
+      "version": "published",
+      "fidelity": 1.0,
+      "content_hash": "sha256:01c70555a5c9c2705bc2115f6e6da5bb2a8c1abb8488c41cf5923dc79d8899d5",
+      "source_hash": "sha256:77b81946a90dffab149533fb6523f22a99f81b39eb076e41e5011224a628b8af",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "006.pdf",
+      "doi": "10.1093/cid/ciaa310",
+      "title": "Profiling Early Humoral Response to Diagnose Novel Coronavirus Disease (COVID-19)",
+      "paper_id": "10_1093_cid_ciaa310",
+      "version": "published",
+      "fidelity": 1.0,
+      "content_hash": "sha256:f05d58be136a6c60e79933a63e9433be513796b113f77934c451a9063ab8367b",
+      "source_hash": "sha256:1401f2e1f9385ddc756e6ea2756f32f3f8d9fcb12050dcec5cbe2e80d7151bcb",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "007.pdf",
+      "doi": "10.1093/cid/ciaa424",
+      "title": "Cluster of Coronavirus Disease 2019 (COVID-19) in the French Alps, February 2020",
+      "paper_id": "10_1093_cid_ciaa424",
+      "version": "published",
+      "fidelity": 1.0,
+      "content_hash": "sha256:791667d51d39f740c5d770d48ba723bf716506f7e7ae41d9e4a8b449fdac4c20",
+      "source_hash": "sha256:cedcbe467c93594d26532cec0d99dfaceedd059a879795ef3ed86c921641f334",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "011.pdf",
+      "doi": "10.1016/j.antiviral.2004.04.005",
+      "title": "Experimental infection of humans with A2 respiratory syncytial virus",
+      "paper_id": "10_1016_j_antiviral_2004_04_005",
+      "version": "published",
+      "fidelity": 1.0,
+      "content_hash": "sha256:845a69ebf8f1b0aaefbbc7096ad1486d52c45ed083d023f7bf2148c4c35dda9c",
+      "source_hash": "sha256:487b3af7f0b32e38c4be400d47a4240e32b5e3f441463856248796e9665d351c",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "014.pdf",
+      "doi": "10.1016/j.antiviral.2020.104763",
+      "title": "Clinical and virological responses to a broad-spectrum human monoclonal antibody in an influenza virus challenge study",
+      "paper_id": "10_1016_j_antiviral_2020_104763",
+      "version": "published",
+      "fidelity": 1.0,
+      "content_hash": "sha256:1ffef94a18ba3dbd8ff1a060302e69748255e57024e6be2d877ee8e72e9934c0",
+      "source_hash": "sha256:c69cde1e4525211cc70bc5f8ffa50c384c8c7cb931b8562227024201cee3c417",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "015.pdf",
+      "doi": "10.1056/nejmoa2116154",
+      "title": "Vaccine Efficacy in Adults in a Respiratory Syncytial Virus Challenge Study",
+      "paper_id": "10_1056_nejmoa2116154",
+      "version": "published",
+      "fidelity": 0.923,
+      "content_hash": "sha256:aa39e993236030fb907b6ccdc6240af5ebc5366b61ea277c52b1df9c4e5368ee",
+      "source_hash": "sha256:b9c79f77379289cb06f8c650418bea16b4cedaf26accc78bd6d5d493c882524f",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "016.pdf",
+      "doi": "10.1093/cid/civ909",
+      "title": "The Dynamic Relationship Between Clinical Symptomatology and Viral Shedding in Naturally Acquired Seasonal and Pandemic Influenza Virus Infections",
+      "paper_id": "10_1093_cid_civ909",
+      "version": "published",
+      "fidelity": 1.0,
+      "content_hash": "sha256:710f9d8a1115089dbcb9222be4be8b3c21dd9e5d3c2d6d173ac4c65b61cc0595",
+      "source_hash": "sha256:89d45ea754ee66e48db6e11e63e3a1912aff4b23c3b25bc8f4d59c1e8c1dccf7",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "018.pdf",
+      "doi": "10.3851/imp2629",
+      "title": "Comparing influenza and RSV viral and disease dynamics in experimentally infected adults predicts clinical effectiveness of RSV antivirals",
+      "paper_id": "10_3851_imp2629",
+      "version": "published",
+      "fidelity": 1.0,
+      "content_hash": "sha256:b95abba2726e0989452a173be59a72fd40b4aa2ebbf85da03834af2669292cab",
+      "source_hash": "sha256:5cc9338b07b7f9fe57592b4cb9e8474f44313221a9ad61c202114ce81e798a7f",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "019.pdf",
+      "doi": "10.1111/j.1469-0691.2010.03399.x",
+      "title": "Prolonged viral shedding in pandemic influenza A(H1N1): clinical significance and viral load analysis in hospitalized patients",
+      "paper_id": "10_1111_j_1469_0691_2010_03399_x",
+      "version": "published",
+      "fidelity": 1.0,
+      "content_hash": "sha256:62b83fe4c78e4e2b7baff8f0aac0cbdc994b0023bd802c58f4d88ac7d7228918",
+      "source_hash": "sha256:8f9e1976c320140bfb80dfd0e52a474de55fd24e6c8ec76f60bca69f4b6cd9f2",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "020.pdf",
+      "doi": "10.1093/cid/ciaa638",
+      "title": "Predicting Infectious Severe Acute Respiratory Syndrome Coronavirus 2 From Diagnostic Samples",
+      "paper_id": "10_1093_cid_ciaa638",
+      "version": "published",
+      "fidelity": 1.0,
+      "content_hash": "sha256:ed9b104a2e8eba6964cb016bbf2e7fa723ff16ccf2758f1ba6ee10fa96fe3889",
+      "source_hash": "sha256:27f343743c4d730d4363111e4a482719dbf823350675e1ad21bc2b18f0a301b2",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "028.pdf",
+      "doi": "10.1093/cid/ciq028",
+      "title": "Serial intervals and the temporal distribution of secondary infections within households of 2009 pandemic influenza A (H1N1): implications for influenza control recommendations",
+      "paper_id": "10_1093_cid_ciq028",
+      "version": "published",
+      "fidelity": 1.0,
+      "content_hash": "sha256:d16f572af50663629369300f05f83581670365393062789d7114ffe8ef63133a",
+      "source_hash": "sha256:34ec948c9eaa518166568d9f3d536fe818b4ebd94fe2736707cd3cf518c29dc1",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "029.pdf",
+      "doi": "10.1002/jmv.21664",
+      "title": "Viral load in patients infected with pandemic H1N1 2009 influenza A virus",
+      "paper_id": "10_1002_jmv_21664",
+      "version": "published",
+      "fidelity": 0.923,
+      "content_hash": "sha256:4e51bb508c7fe77c52cf9222f3602ceee27d7c98e9961780ed8987bc04539bcb",
+      "source_hash": "sha256:0fe457c25bf279b2a73368c298455812a2c8e2b57ae2f053e33cf8fb07f1b82a",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "032.pdf",
+      "doi": "10.1093/infdis/jiab337",
+      "title": "Longitudinal Assessment of Diagnostic Test Performance Over the Course of Acute SARS-CoV-2 Infection",
+      "paper_id": "10_1093_infdis_jiab337",
+      "version": "published",
+      "fidelity": 1.0,
+      "content_hash": "sha256:8bb6b56c5b5eff0dedba59d20a559b512fa59de0e56736ff401dbb8700a5b9c4",
+      "source_hash": "sha256:e9ef252bd0e949657c64cc965d8dc6111dc8ce54c8e8b722702984d450dca818",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "033.pdf",
+      "doi": "10.1093/cid/ciac510",
+      "title": "Viral Dynamics of Omicron and Delta Severe Acute Respiratory Syndrome Coronavirus 2 (SARS-CoV-2) Variants With Implications for Timing of Release from Isolation: A Longitudinal Cohort Study",
+      "paper_id": "10_1093_cid_ciac510",
+      "version": "published",
+      "fidelity": 0.909,
+      "content_hash": "sha256:def644370d9f32adfc36932fa3f9ff911b28e1cec15c8c021efa6d773540bc51",
+      "source_hash": "sha256:ed5add17161f71bf5e152d0eb5bafdf8280eb7c26e942633e98d1f0e851420f3",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "035.pdf",
+      "doi": "10.1016/s0140-6736(09)62126-7",
+      "title": "Incidence of 2009 pandemic influenza A H1N1 infection in England: a cross-sectional serological study",
+      "paper_id": "10_1016_s0140_6736_09_62126_7",
+      "version": "published",
+      "fidelity": 1.0,
+      "content_hash": "sha256:aac6e325ffd19845a2881a15a972011333816d976e97e75ab475bad21678d386",
+      "source_hash": "sha256:29ff1e0ab7dd3e1273ec00bad5763d244feea1ecb6d3b9a567ad810d8c3337f7",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "040.pdf",
+      "doi": "10.1515/ijb-2013-0026",
+      "title": "Latent conditional individual-level models for infectious disease modeling",
+      "paper_id": "10_1515_ijb_2013_0026",
+      "version": "published",
+      "fidelity": 1.0,
+      "content_hash": "sha256:81a8aee628779783b01c1f980b38060c534504f0a33b02725016968741cf0be7",
+      "source_hash": "sha256:641251d10382fad3d9de067f12efa9dfa5654c28f5136cc0e760e7dde821635d",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "042.pdf",
+      "doi": "10.1007/82_2022_257",
+      "title": "Controlled Human Infection Challenge Studies with RSV",
+      "paper_id": "10_1007_82_2022_257",
+      "version": "published",
+      "fidelity": 0.9,
+      "content_hash": "sha256:6cad58966655b615088b5baef7c388c3e6919cd7acf5338cb9ecc8201e9b82b3",
+      "source_hash": "sha256:6d319651d51c3a2e2c0cfa97a6cb350ff28e6c48b4aeca730844bd84137e20b0",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": {
+        "original_file": "042.pdf",
+        "parent_sha256": "52a8bbead06221d6ed556f565e629af84b5a3f001bc67b096cf38ed0e17fe354",
+        "pdf_pages": [
+          50,
+          77
+        ],
+        "derived_file": "retrieval/outputs/human-import-20261101/chapters/042.pdf"
+      }
+    },
+    {
+      "filename": "044.pdf",
+      "doi": "10.1101/2025.10.24.25338576",
+      "title": "Individualized Mechanistic Modeling Reveals Viral Infectivity and CD8+ T cell Expansion as Drivers of Heterogeneous Influenza Dynamics",
+      "paper_id": "10_1101_2025_10_24_25338576",
+      "version": "v3",
+      "fidelity": 1.0,
+      "content_hash": "sha256:e409a59833adbe5f4f8e98b1bc5b5fe7f2adff773e8e2531fb417bba341e3e69",
+      "source_hash": "sha256:34ee1ec7dfd910355fadf797549320eedb239fbef2202ef735f5b786bcae3361",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "045.pdf",
+      "doi": "10.1016/j.epidem.2025.100843",
+      "title": "Modelling the dynamics of SARS-CoV-2 during the first 14 days of infection",
+      "paper_id": "10_1016_j_epidem_2025_100843",
+      "version": "published",
+      "fidelity": 1.0,
+      "content_hash": "sha256:69628d749ee0cdeeb914ae92dd1f27849829f598acd1af6eb4749622d2e12a36",
+      "source_hash": "sha256:b2f35d334d4816987ead9bf72f7e91aa2df14e314d6901a97d212a5d6f365855",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "046.pdf",
+      "doi": "10.1002/wsbm.129",
+      "title": "Influenza A virus infection kinetics: quantitative data and models",
+      "paper_id": "10_1002_wsbm_129",
+      "version": "published",
+      "fidelity": 1.0,
+      "content_hash": "sha256:c45d932945b2ac4e5500bfd76cb457c6161afbf52f37b96a334e5aa9142b19bd",
+      "source_hash": "sha256:7d5952c0de8ee582cb80ad795939bb24d0c99c77c1485e3e572d3eb54c45ab48",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "051.pdf",
+      "doi": "10.18637/jss.v098.i10",
+      "title": "Continuous Time Individual-Level Models of Infectious Disease: Package EpiILMCT",
+      "paper_id": "10_18637_jss_v098_i10",
+      "version": "published",
+      "fidelity": null,
+      "content_hash": "sha256:b68e65c35a4c525b0b9424f9c823819566d0541431cc010ab02f8e2f2f5469f4",
+      "source_hash": "sha256:e0c81f7c7c36c82df78d00a9c6e99c0b96aae9392054773a9bdd5284ee000184",
+      "warnings": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        },
+        {
+          "code": "FIDELITY_UNVERIFIED",
+          "severity": "warning",
+          "message": "no usable independent abstract; fidelity unverified"
+        }
+      ],
+      "derived_chapter": null
+    }
+  ],
+  "pending_review": [
+    {
+      "filename": "001.pdf",
+      "doi": "10.1126/sciimmunol.adj9285",
+      "title": "Mucosal and systemic immune correlates of viral control after SARS-CoV-2 infection challenge in seronegative adults",
+      "review_category": "content_validation",
+      "errors": [
+        "only 83% of abstract sentences survive verbatim; the screener will reject quotes from damaged text"
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "002.pdf",
+      "doi": "10.1126/scitranslmed.abo5019",
+      "title": "Evolution of inflammation and immunity in a dengue virus 1 human infection model",
+      "review_category": "content_validation",
+      "errors": [
+        "only 88% of abstract sentences survive verbatim; the screener will reject quotes from damaged text"
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "010.pdf",
+      "doi": "10.1038/s41591-020-0869-5",
+      "title": "Temporal dynamics in viral shedding and transmissibility of COVID-19",
+      "review_category": "content_validation",
+      "errors": [
+        "only 75% of abstract sentences survive verbatim; the screener will reject quotes from damaged text"
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "013.pdf",
+      "doi": "10.1128/iai.29.2.348-355.1980",
+      "title": "Evaluation of influenza A/Hong Kong/123/77 (H1N1) ts-1A2 and cold-adapted recombinant viruses in seronegative adult volunteers",
+      "review_category": "identity_review",
+      "errors": [
+        "ValueError: requested DOI is not identifiable in the PDF"
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "017.pdf",
+      "doi": "10.1172/jci1355",
+      "title": "Local and systemic cytokine responses during experimental human influenza A virus infection. Relation to symptom formation and host defense",
+      "review_category": "identity_review",
+      "errors": [
+        "ValueError: requested DOI is not identifiable in the PDF"
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "026.pdf",
+      "doi": "10.1007/978-1-4684-5239-6_7",
+      "title": "Influenza in Man",
+      "review_category": "identity_review",
+      "errors": [
+        "ValueError: requested DOI is not identifiable in the PDF"
+      ],
+      "derived_chapter": {
+        "original_file": "026.pdf",
+        "parent_sha256": "2ffc91a959dd057e8b8322148822d7bb2b6d5985a9510333c20c3ab87d5bce89",
+        "pdf_pages": [
+          172,
+          233
+        ],
+        "derived_file": "retrieval/outputs/human-import-20261101/chapters/026.pdf"
+      }
+    },
+    {
+      "filename": "027.pdf",
+      "doi": "10.1177/003335490912400205",
+      "title": "Does influenza transmission occur from asymptomatic infection or prior to symptom onset?",
+      "review_category": "identity_review",
+      "errors": [
+        "ValueError: requested DOI is not identifiable in the PDF"
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "030.pdf",
+      "doi": "10.3181/00379727-122-31255",
+      "title": "Human influenza resulting from aerosol inhalation",
+      "review_category": "identity_review",
+      "errors": [
+        "ValueError: requested DOI is not identifiable in the PDF"
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "031.pdf",
+      "doi": "10.1086/650458",
+      "title": "Effects of oseltamivir treatment on duration of clinical illness and viral shedding and household transmission of influenza virus",
+      "review_category": "identity_review",
+      "errors": [
+        "ValueError: requested DOI is not identifiable in the PDF"
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "037.pdf",
+      "doi": "10.1126/science.1086478",
+      "title": "Transmission dynamics of the etiological agent of SARS in Hong Kong: impact of public health interventions",
+      "review_category": "section_or_document_boundaries",
+      "errors": [
+        "only 0 '## ' section headings"
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "038.pdf",
+      "doi": "10.1126/science.1086616",
+      "title": "Transmission dynamics and control of severe acute respiratory syndrome",
+      "review_category": "section_or_document_boundaries",
+      "errors": [
+        "only 0 '## ' section headings"
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "039.pdf",
+      "doi": "10.1128/cvi.00229-08",
+      "title": "Kinetics of decline of maternal measles virus-neutralizing antibodies in sera of infants in France in 2006",
+      "review_category": "content_validation",
+      "errors": [
+        "only 88% of abstract sentences survive verbatim; the screener will reject quotes from damaged text"
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "041.pdf",
+      "doi": "10.1126/science.1065973",
+      "title": "Dynamics of the 2001 UK foot and mouth epidemic: stochastic dispersal in a heterogeneous landscape",
+      "review_category": "section_or_document_boundaries",
+      "errors": [
+        "only 0 '## ' section headings"
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "043.pdf",
+      "doi": "10.1097/qad.0000000000000953",
+      "title": "The size of the expressed HIV reservoir predicts timing of viral rebound after treatment interruption",
+      "review_category": "identity_review",
+      "errors": [
+        "ValueError: requested DOI is not identifiable in the PDF"
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "047.pdf",
+      "doi": "10.1128/jvi.01623-05",
+      "title": "Kinetics of influenza A virus infection in humans",
+      "review_category": "content_validation",
+      "errors": [
+        "only 70% of abstract sentences survive verbatim; the screener will reject quotes from damaged text"
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "049.pdf",
+      "doi": "10.1073/pnas.0307506101",
+      "title": "Factors that make an infectious disease outbreak controllable",
+      "review_category": "identity_review",
+      "errors": [
+        "ValueError: requested DOI is not identifiable in the PDF"
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "050.pdf",
+      "doi": "10.1016/0025-5564(85)90064-1",
+      "title": "A mathematical model for the global spread of influenza",
+      "review_category": "identity_review",
+      "errors": [
+        "ValueError: requested DOI is not identifiable in the PDF"
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "055.pdf",
+      "doi": "10.1056/nejmp2025631",
+      "title": "Rethinking Covid-19 Test Sensitivity - A Strategy for Containment",
+      "review_category": "section_or_document_boundaries",
+      "errors": [
+        "only 0 '## ' section headings"
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "056.pdf",
+      "doi": "10.1016/s0140-6736(00)02061-4",
+      "title": "Time from HIV-1 seroconversion to AIDS and death before widespread use of highly-active antiretroviral therapy: a collaborative re-analysis",
+      "review_category": "identity_review",
+      "errors": [
+        "ValueError: requested DOI is not identifiable in the PDF"
+      ],
+      "derived_chapter": null
+    },
+    {
+      "filename": "059.pdf",
+      "doi": "10.1017/s0950268813001672",
+      "title": "Viral load dynamics in adult patients with A(H1N1)pdm09 influenza",
+      "review_category": "content_validation",
+      "errors": [
+        "only 89% of abstract sentences survive verbatim; the screener will reject quotes from damaged text"
+      ],
+      "derived_chapter": null
+    }
+  ],
+  "missing": [
+    {
+      "filename": "008.pdf",
+      "doi": "10.1001/jama.2020.3786",
+      "title": "Detection of SARS-CoV-2 in Different Types of Clinical Specimens"
+    },
+    {
+      "filename": "009.pdf",
+      "doi": "10.7326/0003-4819-151-7-200910060-00142",
+      "title": "Facemasks and hand hygiene to prevent influenza transmission in households: a cluster randomized trial"
+    },
+    {
+      "filename": "012.pdf",
+      "doi": "10.1093/biostatistics/kxaa009",
+      "title": "Geographically dependent individual-level models for infectious diseases transmission"
+    },
+    {
+      "filename": "021.pdf",
+      "doi": "10.1093/cid/ciq026",
+      "title": "Viral shedding duration of pandemic influenza A H1N1 virus during an elementary school outbreak--Pennsylvania, May-June 2009"
+    },
+    {
+      "filename": "022.pdf",
+      "doi": "10.1086/656582",
+      "title": "Household transmission of the 2009 pandemic A/H1N1 influenza virus: elevated laboratory\u2010confirmed secondary attack rates and evidence of asymptomatic infections"
+    },
+    {
+      "filename": "023.pdf",
+      "doi": "10.1093/infdis/jis450",
+      "title": "Longitudinal study of influenza molecular viral shedding in Hutterite communities"
+    },
+    {
+      "filename": "024.pdf",
+      "doi": "10.1093/aje/kwq071",
+      "title": "Shedding and transmission of novel influenza virus A/H1N1 infection in households--Germany, 2009"
+    },
+    {
+      "filename": "025.pdf",
+      "doi": "10.1001/jamainternmed.2022.1827",
+      "title": "Comparison of Home Antigen Testing With RT-PCR and Viral Culture During the Course of SARS-CoV-2 Infection"
+    },
+    {
+      "filename": "034.pdf",
+      "doi": "10.1001/jama.1996.03530280047035",
+      "title": "Safety and efficacy of the neuraminidase inhibitor GG167 in experimental human influenza"
+    },
+    {
+      "filename": "036.pdf",
+      "doi": "10.1086/314938",
+      "title": "Nasal cytokine and chemokine responses in experimental influenza A virus infection: results of a placebo-controlled trial of intravenous zanamivir treatment"
+    },
+    {
+      "filename": "048.pdf",
+      "doi": "10.1093/aje/kwh092",
+      "title": "Containing pandemic influenza with antiviral agents"
+    },
+    {
+      "filename": "052.pdf",
+      "doi": "10.1016/j.sste.2024.100664",
+      "title": "Individual-level models of disease transmission incorporating piecewise spatial risk functions"
+    },
+    {
+      "filename": "053.pdf",
+      "doi": "10.1016/j.sste.2022.100497",
+      "title": "Computationally efficient parameter estimation for spatial individual-level models of infectious disease transmission"
+    },
+    {
+      "filename": "054.pdf",
+      "doi": "10.2217/fmb.13.9",
+      "title": "Rapid antigen-based testing for respiratory syncytial virus: moving diagnostics from bench to bedside?"
+    },
+    {
+      "filename": "057.pdf",
+      "doi": "10.1016/s1473-3099(24)00416-x",
+      "title": "Trends in infection incidence and antimicrobial resistance in the US Veterans Affairs Healthcare System: a nationwide retrospective cohort study (2007-22)"
+    },
+    {
+      "filename": "058.pdf",
+      "doi": "10.1093/imammb/14.2.85",
+      "title": "Validating mathematical models of plant-disease progress in space and time"
+    }
+  ],
+  "tests": {
+    "retrieval": 167,
+    "screening": 73
+  }
+}

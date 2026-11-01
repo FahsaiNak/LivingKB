@@ -176,3 +176,19 @@ def test_doi_matching_rejects_a_longer_numeric_prefix(world,monkeypatch,tmp_path
     monkeypatch.setattr(convert,'pdf_to_markdown',valid_conversion)
     result=submit_pdf(world,NEW_DOI,pdf(tmp_path,doi='110.1000/new.paper'),'Rachel','published')
     assert not result['delivered']
+
+
+def test_publisher_doi_on_last_page_is_accepted_with_title_on_first(world,monkeypatch,tmp_path):
+    fail_retrieval(world,monkeypatch)
+    from core.human_fulltext import submit_pdf
+    path=tmp_path/'footer-doi.pdf'
+    with pymupdf.open() as doc:
+        doc.new_page().insert_text((40,50),'Daily viral load in a synthetic household cohort',fontsize=10)
+        doc.new_page().insert_text((40,50),'Methods and results',fontsize=10)
+        doc.new_page().insert_text((40,50),'DOI: '+NEW_DOI,fontsize=10)
+        doc.save(path)
+    monkeypatch.setattr(convert,'pdf_to_markdown',valid_conversion)
+    result=submit_pdf(world,NEW_DOI,path,'User','published')
+    assert result['delivered']
+    row=json.loads((world.inbox/'papers.json').read_text())[result['paper_id']]
+    assert row['retrieval']['human_submission']['doi_pdf_pages']==[3]

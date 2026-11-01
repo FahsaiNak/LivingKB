@@ -60,7 +60,9 @@ python retrieval/tool.py submit-pdf --doi 10.1093/aje/kwm375 \
 
 Submission requires an existing pending request. Use `author_manuscript` for an
 accepted manuscript, or `vN` for a requested preprint revision. The DOI and normalized
-title must be identifiable in the first two PDF pages. Journal requests reject
+title must be identifiable, with the title on the first two PDF pages and the DOI
+anywhere in the PDF (some publishers print it on the final page). Matching DOI page
+numbers are saved in submission provenance. Journal requests reject
 explicit preprint banners; a declared preprint revision must match the current
 revision recorded in the request when one is available. The version is a human
 declaration, not independent proof of publication status. Scanned PDFs without
