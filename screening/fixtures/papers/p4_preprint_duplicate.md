@@ -17,3 +17,6 @@ Figure 1 shows the daily viral load of each participant.
 ## Data availability
 
 Individual-level data are available at https://github.com/example-lab/fictcohort-vl.
+
+These observations are exactly the 85-participant daily nasal-swab dataset reported in 10.0000/synthetic.doe2025-journal.
+No additional participants, measurements or follow-up are included in this preprint.

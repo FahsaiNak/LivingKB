@@ -15,7 +15,7 @@ def necessary_ok(necessary):
 
 
 def assess_eligibility(values):
-    """Scientific/KB checks do not depend on field completeness or public access."""
+    """Scientific eligibility does not depend on compatibility, KB coverage or access."""
     v = values.get
     if v('in_domain') == 'no':
         label, rule, deciding = 'NA', 'R1: not in domain', ['in_domain']
@@ -23,22 +23,32 @@ def assess_eligibility(values):
         label, rule, deciding = 'NA', 'R1b: no individual longitudinal kinetics', ['granularity']
     elif v('empirical') == 'model_only':
         label, rule, deciding = 'MO', 'R2: modeling only', ['empirical']
-    elif v('kb_relation') not in (None, 'new'):
-        label, rule, deciding = 'DAI', f"R3: KB relation = {v('kb_relation')}", ['kb_relation']
-    elif v('in_domain') != 'yes' or v('empirical') != 'new_data' or v('granularity') != 'individual_longitudinal':
+    elif v('in_domain') != 'yes' or v('empirical') not in {'new_data', 'reuses_others'} or v('granularity') != 'individual_longitudinal':
         label, rule, deciding = 'DME', 'R0: scientific eligibility uncertain', ['in_domain', 'empirical', 'granularity']
     else:
         return {'status': 'eligible', 'label': None, 'rule': 'Scientific inclusion established', 'deciding': []}
-    return {'status': 'uncertain' if label == 'DME' else 'already_included' if label == 'DAI' else 'ineligible',
+    return {'status': 'uncertain' if label == 'DME' else 'ineligible',
             'label': label, 'rule': rule, 'deciding': deciding}
 
 
-def derive_label(values, necessary):
-    """Compose the separate checks without changing label precedence or DME review."""
+def derive_label(values, necessary, coverage=None):
+    """Compose scientific, coverage, compatibility and access checks."""
     eligibility = assess_eligibility(values)
     if eligibility['label']:
         return eligibility['label'], eligibility['rule'], eligibility['deciding']
     v = values.get
+    if coverage is not None:
+        status = coverage.get('status')
+        if not coverage.get('verified') or status not in {'all','partial','none'}:
+            return 'DME', 'R0: database coverage unresolved', ['kb_relation']
+        if status == 'all':
+            if coverage.get('critic_confirmed') and coverage.get('additional_data')=='no':
+                return 'DAI', 'R3: relevant data verified as already included', ['kb_relation']
+            return 'DME', 'R0: database coverage lacks Critic confirmation', ['kb_relation']
+        if status == 'partial' and coverage.get('additional_data') != 'yes':
+            return 'DME', 'R0: additional data after partial overlap unresolved', ['kb_relation']
+    elif v('kb_relation') not in (None, 'new') or v('empirical') == 'reuses_others':
+        return 'DME', 'R0: source-data coverage not assessed', ['kb_relation']
     if v('data_exists') == 'no':
         return 'NA', 'R7: confirmed no usable data', ['data_exists']
     if v('data_exists') != 'yes':

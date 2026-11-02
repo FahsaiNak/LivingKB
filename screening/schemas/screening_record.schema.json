@@ -32,7 +32,8 @@
         "1.1",
         "1.2",
         "1.3",
-        "1.4"
+        "1.4",
+        "1.5"
       ]
     },
     "record_id": {
@@ -168,7 +169,9 @@
                 "same_doi",
                 "same_cohort",
                 "preprint_of",
-                "sub_study_of"
+                "sub_study_of",
+                "new",
+                "unknown"
               ]
             },
             "found_by": {
@@ -415,7 +418,8 @@
                 "same_doi",
                 "same_cohort",
                 "preprint_of",
-                "sub_study_of"
+                "sub_study_of",
+                "unknown"
               ]
             },
             "evidence": {
@@ -1423,6 +1427,9 @@
             "contact_basis",
             "issues"
           ]
+        },
+        "database_coverage": {
+          "$ref": "#/properties/data_coverage"
         }
       },
       "required": [
@@ -1475,6 +1482,397 @@
           "last_replan"
         ]
       }
+    },
+    "data_provenance": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "enum": [
+            "primary",
+            "reused",
+            "mixed",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_id": {
+                "type": "string"
+              },
+              "source_doi": {
+                "type": "string"
+              },
+              "dataset_id": {
+                "type": "string"
+              },
+              "cohort": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "contribution": {
+                "enum": [
+                  "original",
+                  "reused",
+                  "unknown"
+                ]
+              },
+              "source_call_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "quote": {
+                      "type": "string"
+                    },
+                    "section": {
+                      "type": "string"
+                    },
+                    "tool_call_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "quote"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "source_id",
+              "source_doi",
+              "dataset_id",
+              "scope",
+              "contribution",
+              "source_call_ids",
+              "evidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "additional_data": {
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "additions_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "section": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "quote"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "basis_hash": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin",
+        "sources",
+        "additional_data",
+        "additions_evidence",
+        "issues"
+      ],
+      "additionalProperties": false
+    },
+    "data_coverage": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "all",
+            "partial",
+            "none",
+            "unknown"
+          ]
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "critic_confirmed": {
+          "type": "boolean"
+        },
+        "additional_data": {
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_id": {
+                "type": "string"
+              },
+              "kb_record_id": {
+                "type": "string"
+              },
+              "coverage": {
+                "enum": [
+                  "all",
+                  "partial",
+                  "none",
+                  "unknown"
+                ]
+              },
+              "source_quote": {
+                "type": "string"
+              },
+              "kb_quote": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source_id",
+              "kb_record_id",
+              "coverage",
+              "source_quote",
+              "kb_quote"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "snapshot_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lookup_tool_call_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "kb_records": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "librarian_assessment": {
+          "type": "object"
+        },
+        "critic_assessment": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "status",
+        "verified",
+        "critic_confirmed",
+        "additional_data",
+        "matches",
+        "issues"
+      ],
+      "additionalProperties": false
+    },
+    "schema_vocabulary": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "version",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "field_mappings": {
+      "type": "object",
+      "properties": {
+        "Pathogen": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/field_mapping"
+            },
+            {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "present",
+                    "derivable"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "TimeDays": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/field_mapping"
+            },
+            {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "present",
+                    "derivable"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "Biomarker": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/field_mapping"
+            },
+            {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "present",
+                    "derivable"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "BiomarkerQuantity": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/field_mapping"
+            },
+            {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "present",
+                    "derivable"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "AssayType": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/field_mapping"
+            },
+            {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "present",
+                    "derivable"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "Units": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/field_mapping"
+            },
+            {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "present",
+                    "derivable"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "DOI": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/field_mapping"
+            },
+            {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "present",
+                    "derivable"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "IndivID": {
+          "$ref": "#/$defs/field_mapping"
+        },
+        "IndivSpecies": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/field_mapping"
+            },
+            {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "present",
+                    "derivable"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
     }
   },
   "allOf": [
@@ -1486,7 +1884,8 @@
               "1.1",
               "1.2",
               "1.3",
-              "1.4"
+              "1.4",
+              "1.5"
             ]
           }
         }
@@ -1532,7 +1931,8 @@
               "1.1",
               "1.2",
               "1.3",
-              "1.4"
+              "1.4",
+              "1.5"
             ]
           },
           "label": {
@@ -1563,7 +1963,8 @@
             "enum": [
               "1.2",
               "1.3",
-              "1.4"
+              "1.4",
+              "1.5"
             ]
           }
         }
@@ -1582,7 +1983,8 @@
           "schema_version": {
             "enum": [
               "1.3",
-              "1.4"
+              "1.4",
+              "1.5"
             ]
           }
         }
@@ -1679,7 +2081,8 @@
           "schema_version": {
             "enum": [
               "1.3",
-              "1.4"
+              "1.4",
+              "1.5"
             ]
           },
           "necessary_fields": {
@@ -1705,7 +2108,10 @@
       "if": {
         "properties": {
           "schema_version": {
-            "const": "1.4"
+            "enum": [
+              "1.4",
+              "1.5"
+            ]
           }
         }
       },
@@ -1736,6 +2142,143 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.5"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "data_provenance",
+          "data_coverage",
+          "schema_vocabulary",
+          "field_mappings"
+        ],
+        "properties": {
+          "check_results": {
+            "required": [
+              "database_coverage"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.5"
+          },
+          "label": {
+            "properties": {
+              "derived": {
+                "const": "DAI"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data_coverage": {
+            "properties": {
+              "status": {
+                "const": "all"
+              },
+              "verified": {
+                "const": true
+              },
+              "critic_confirmed": {
+                "const": true
+              },
+              "matches": {
+                "minItems": 1
+              },
+              "additional_data": {
+                "const": "no"
+              },
+              "issues": {
+                "maxItems": 0
+              }
+            }
+          },
+          "review": {
+            "properties": {
+              "required": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
     }
-  ]
+  ],
+  "$defs": {
+    "field_mapping": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "present",
+            "derivable",
+            "assignable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "section": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "quote"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "source_columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tool_call_id": {
+                "type": "string"
+              },
+              "column": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "tool_call_id",
+              "column"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "vocabulary_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "evidence",
+        "source_columns",
+        "vocabulary_version"
+      ],
+      "additionalProperties": false
+    }
+  }
 }

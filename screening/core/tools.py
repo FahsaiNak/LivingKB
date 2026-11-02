@@ -20,7 +20,7 @@ URL_RE = re.compile(r"https?://[^\s)>\]]+")
 
 # Which tools each role may call (AutoCodeRover-style section-aware search for the Reader).
 ROLE_TOOLS = {
-    "reader": ["list_sections", "read_section", "search_paper", "read_required_context", "schema_vocabulary"],
+    "reader": ["list_sections", "read_section", "search_paper", "read_required_context", "read_data_provenance_context", "schema_vocabulary"],
     "locator": ["read_section", "find_data_links", "list_repo_files", "peek_table", "verify_data_access", "list_data_sources", "schema_vocabulary"],
     "librarian": ["kb_lookup", "schema_vocabulary"],
 }
@@ -55,6 +55,30 @@ class ToolBox:
     def _t_schema_vocabulary(self, fields=None):
         return {'version': VOCABULARY['version'], 'guidance_only': True,
                 'fields': {k:v for k,v in VOCABULARY['fields'].items() if not fields or k in fields}}
+
+    def _t_read_data_provenance_context(self):
+        sections = {k:v[:2000] for k,v in self.paper['sections'].items()
+                    if re.search(r'(?i)method|data|acknowledg|result',k)}
+        if not sections:sections = {k:v[:8000] for k,v in self.paper['sections'].items()}
+        passages = []
+        for name, body in sorted(self.paper['sections'].items(), key=lambda item:not re.search(r'(?i)method|population|data',item[0])):
+            if re.search(r'(?i)reference|bibliograph', name):continue
+            for match in re.finditer(r'(?i)(?:we used|we reused|obtained|published|previous|prospective|additional|no new).{0,70}(?:data|study|studies|cohort|participant|measurement)',body):
+                quote = body[max(0,match.start()-100):match.end()+900]
+                if quote not in passages:passages.append(quote)
+                if len(passages)>=4:break
+            if len(passages)>=4:break
+        references = '\n\n'.join(v for k,v in self.paper['sections'].items() if re.search(r'(?i)reference|bibliograph',k))
+        cited = ' '.join(passages)
+        authors = re.findall(r'([A-Z][A-Za-z-]+)\s+et\s+al[.,\s_*]*(\d{4})',cited)
+        numbers = set(re.findall(r'\[(\d+)\]',cited))
+        selected = [entry[:1200] for entry in references.split('\n\n')
+                    if any(author in entry and year in entry for author,year in authors)
+                    or any(re.match(r'^[\s*_-]*'+number+r'[.)\]\s]',entry) for number in numbers)][:6]
+        return {'paper':{k:self.paper['meta'][k] for k in ('doi','title')},
+                'sections':dict(list(sections.items())[:4]), 'source_passages':passages,
+                'source_references':selected,
+                'candidate_dois':list(dict.fromkeys(re.findall(r'10\.\d{4,9}/[^\s<>\]"\)]+',self.paper['text'])))[:20]}
 
     def _t_list_sections(self):
         return list(self.paper["sections"].keys())
@@ -151,14 +175,8 @@ class ToolBox:
     def _t_kb_lookup(self, query):
         if self.backend is not None:
             return self.backend.kb_lookup(query)
-        q = normalize(query)
-        rows = list(csv.DictReader((self.fixtures / "kb_index.csv").open()))
-        hits = []
-        for r in rows:
-            fields = [r["doi"], r["title"], r["cohort"]]
-            if any(f and (normalize(f) in q or q in normalize(f)) for f in fields):
-                hits.append(r)
-        return {"matches": hits}
+        from .kb import lookup
+        return lookup(self.fixtures / 'kb_index.csv', query)
 
 
 def valid_tool_ref(ref_id, tool_log):

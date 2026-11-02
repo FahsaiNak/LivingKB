@@ -9,7 +9,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-from .paper import load_paper, normalize
+from .paper import load_paper
 
 TOOL = Path(__file__).resolve().parents[2] / 'retrieval/tool.py'
 
@@ -150,12 +150,5 @@ class PaperDataTools:
             return {'error':f'table preview failed: {exc}'}
 
     def kb_lookup(self, query):
-        if not self.tools.kb_index:
-            return {'matches':[]}
-        q, hits = normalize(query), []
-        with Path(self.tools.kb_index).open(newline='') as stream:
-            for row in csv.DictReader(stream):
-                if any(v and (normalize(v) in q or q in normalize(v)) for v in
-                       (row.get('doi'), row.get('title'), row.get('cohort'))):
-                    hits.append({k:row.get(k, '') for k in ('study_id','doi','title','cohort')})
-        return {'matches':hits}
+        from .kb import lookup
+        return lookup(self.tools.kb_index, query)

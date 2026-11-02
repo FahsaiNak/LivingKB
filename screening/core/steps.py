@@ -14,6 +14,7 @@ from pathlib import Path
 
 from . import prompts
 from .data_access import assess_access
+from .vocabulary import VOCABULARY, accepted_mappings
 from .paper import load_paper, quote_in_paper
 from .rules import derive_label, assess_compatibility, assess_eligibility
 from .schema import (DEFEND_SCHEMA, FACT_OWNER, FACT_VALUES, OWNERS, PLAN_SCHEMA,
@@ -27,6 +28,7 @@ def init_state(paper_id):
         "owners_to_run": [], "owners_ran": 0, "replans": 0, "reflections": [],
         "facts": {}, "necessary": {}, "tool_log": [], "data_access": {}, "inspection": {}, "missing_fields": [], "necessary_evidence": {}, "reconciliation": {},
         "identifier_assignments": {}, "check_results": {}, "source_reviews": {},
+        "data_provenance": {}, "data_coverage": {},
         "unsupported": [], "label": None, "rule": None, "deciding": [],
         "debate_round": 0, "debate": [], "challenges": {}, "critic_agreed": None,
         "defended": [], "flips_without_evidence": [], "unresolved": [],
@@ -209,11 +211,16 @@ def verifier(state, ctx):
         if not ok:
             unsupported.append({"fact": f, "reason": why})
     access_check = assess_access(state["facts"], state["tool_log"], state.get("source_reviews", {}))
-    label, rule, deciding = derive_label(_values(state["facts"]), necessary)
+    from .provenance import remaining_access
+    coverage = state.get("data_coverage")
+    access_check = remaining_access(access_check, state.get("data_provenance", {}), coverage or {})
+    label, rule, deciding = derive_label(_values(state["facts"]), necessary, coverage)
     if label not in {"NA", "MO", "DAI"} and not any(
             u['fact'] in {'in_domain', 'empirical', 'granularity'} for u in unsupported):
         unsupported.extend({"fact": "access", "reason": reason} for reason in access_check['issues'])
-    if (label in {"DE", "DE-NEA"} and unsupported) or any(u["fact"] in deciding for u in unsupported):
+    dai_gaps = label == "DAI" and any(u["fact"] in {"in_domain", "empirical", "granularity", "kb_relation"}
+                                          for u in unsupported)
+    if (label in {"DE", "DE-NEA"} and unsupported) or dai_gaps or any(u["fact"] in deciding for u in unsupported):
         label, rule = "DME", "R0: evidence or access verification unresolved"
         deciding = sorted({u['fact'] for u in unsupported})
     compatibility = assess_compatibility(necessary)
@@ -226,6 +233,7 @@ def verifier(state, ctx):
                        "rule": "Scientific eligibility evidence unresolved", "deciding": scientific_gaps}
     checks = {"opkc_compatibility": compatibility,
               "screening_eligibility": eligibility,
+              "database_coverage": coverage or {"status":"unknown", "verified":False},
               "access_policy": {k: access_check[k] for k in ("access", "status", "contact_basis", "issues")}}
     if label in {"NA", "MO", "DAI"}:
         missing_fields = []
@@ -249,6 +257,8 @@ def _deciding_view(state):
             elif it.get("tool_call_id") in tl:
                 ev.append(_fmt_tool(tl[it["tool_call_id"]], 300))
         lines.append(f"- {f} = {d['value']} (owner: {d['owner']}); evidence: " + " | ".join(ev))
+    if state.get("data_coverage"):
+        lines.append("Verified data-coverage assessment: " + json.dumps(state["data_coverage"]))
     return "\n".join(lines)
 
 
@@ -347,8 +357,12 @@ def gate(state, ctx):
     if state["unsupported"]:
         reasons.append("unsupported after re-plans: " + ", ".join(u["fact"] for u in state["unsupported"]))
     rel = state["facts"].get("kb_relation", {}).get("value")
-    if rel and rel != "new":
+    if rel and rel not in {"new", "unknown"}:
         reasons.append(f"KB match (kb_relation={rel}); KB matches are always reviewed")
+    if state.get("data_coverage", {}).get("status") == "all":
+        reasons.append("Verified source-data inclusion; DAI requires curator review")
+    if state.get("data_coverage", {}).get("issues"):
+        reasons.extend(state["data_coverage"]["issues"])
     if state["unresolved"]:
         reasons.append("Unresolved Critic review on " + ", ".join(state["unresolved"]))
     if state["flips_without_evidence"]:
@@ -401,7 +415,7 @@ def parse_curator_answer(answer, proposed):
     return {"decision": "accept", "label": proposed, "note": text}
 
 
-RECORD_SCHEMA_VERSION = "1.4"
+RECORD_SCHEMA_VERSION = "1.5"
 _CORE = Path(__file__).resolve().parent
 
 
@@ -411,6 +425,15 @@ def _short_hash(text):
 
 def _kb_match(state):
     """The KB record behind kb_relation, read from the Librarian's cited kb_lookup results."""
+    coverage = state.get("data_coverage", {})
+    if coverage.get("matches"):
+        match = coverage["matches"][0]
+        row = next((r for r in coverage.get("kb_records",[]) if r["record_id"]==match["kb_record_id"]), {})
+        return {"study_id":row.get("study_id"), "doi":row.get("doi"), "title":row.get("title"),
+                "cohort":row.get("cohort") or None, "kb_status":None,
+                "relation":state["facts"].get("kb_relation",{}).get("value", "unknown"),
+                "found_by":next((c["id"] for c in state["tool_log"] if c["tool"]=="kb_lookup"
+                    and any(m.get("record_id")==match["kb_record_id"] for m in c["result"].get("matches",[]))), None)}
     fact = state["facts"].get("kb_relation") or {}
     if fact.get("value") in (None, "new"):
         return None
@@ -471,6 +494,10 @@ def finalize(state, ctx):
         "necessary_evidence": state.get("necessary_evidence", {}),
         "identifier_assignments": state.get("identifier_assignments", {}),
         "source_reviews": state.get("source_reviews", {}),
+        "data_provenance": state.get("data_provenance", {}),
+        "data_coverage": state.get("data_coverage", {}),
+        "schema_vocabulary": {"version":VOCABULARY["version"], "source":VOCABULARY["source"]},
+        "field_mappings": accepted_mappings(state["necessary"],state.get("necessary_evidence",{}),p,state["tool_log"]),
         "check_results": state.get("check_results", {}),
         "reconciliation": state.get("reconciliation", {}),
         "human_tasks": ([{"type": "request_data", "status": "pending",
@@ -492,6 +519,7 @@ def finalize(state, ctx):
             "framework": "langgraph",
             "prompts": _short_hash((_CORE / "prompts.py").read_text()),
             "rules": _short_hash((_CORE / "rules.py").read_text()),
+            "vocabulary": _short_hash((_CORE.parent / "vocabulary/opkc_fields.json").read_text()),
             "models": dict(ctx.cfg.models.get(state["tier"], {})),
         },
         "usage": json.loads(json.dumps(getattr(ctx.llm, "usage", {}))),
@@ -533,7 +561,7 @@ def after_verifier(state, cfg):
 def after_critic(state):
     if state["debate_round"] == 1:
         return sorted({FACT_OWNER[f] for f in state["challenges"]})  # fact owners defend
-    return ["reconcile_fields"]
+    return ["resolve_provenance"]
 
 
 def after_gate(state):

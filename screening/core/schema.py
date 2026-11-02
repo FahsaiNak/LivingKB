@@ -12,7 +12,7 @@ FACT_VALUES = {
     "granularity": ["individual_longitudinal", "individual_single_timepoint", "aggregate", "unknown"],
     "data_exists": ["yes", "maybe", "no"],
     "access": ["public", "on_request", "unknown"],
-    "kb_relation": ["new", "same_doi", "same_cohort", "preprint_of", "sub_study_of"],
+    "kb_relation": ["unknown", "new", "same_doi", "same_cohort", "preprint_of", "sub_study_of"],
 }
 
 # Which agent owns each fact (spec: "Who the Critic argues with").

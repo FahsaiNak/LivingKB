@@ -21,7 +21,7 @@ BASE = {"in_domain": "yes", "empirical": "new_data", "granularity": "individual_
     ({"data_exists": "maybe", "access": "unknown"}, ALL, "DME", ["data_exists", "access"]),
     ({"granularity": "aggregate"}, ALL, "NA", ["granularity"]),
     ({"empirical": "model_only"}, ALL, "MO", ["empirical"]),
-    ({"kb_relation": "preprint_of"}, ALL, "DAI", ["kb_relation"]),
+    ({"kb_relation": "preprint_of"}, ALL, "DME", ["kb_relation"]),
     ({"in_domain": "no", "kb_relation": "same_doi"}, ALL, "NA", ["in_domain"]),  # rule order
 ])
 def test_label_rules(change, necessary, label, deciding):

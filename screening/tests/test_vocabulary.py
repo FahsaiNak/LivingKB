@@ -27,3 +27,25 @@ def test_only_evidenced_fields_become_versioned_mappings():
     mapped=accepted_mappings(fields,ev,{'text':''},log)
     assert set(mapped)=={'IndivID'} and mapped['IndivID']['source_columns']==[{'tool_call_id':'source-1','column':'Code'}]
     assert accepted_mappings(fields,{'IndivID':[{'quote':'Ind','tool_call_id':'source-1'}]},{'text':''},log)=={}
+
+
+def test_day_of_illness_header_is_not_publication_doi_evidence():
+    from core.vocabulary import field_mapping_ok
+    paper={'text':'The DOI column records day of illness.','meta':{'doi':'10.1000/source'}}
+    log=[{'id':'table-1','tool':'verify_data_access','result':{'columns':{'time':'DOI'},'preview':[['Code','DOI','vir']]}}]
+    assert not field_mapping_ok('DOI',[{'quote':'DOI','tool_call_id':'table-1'}],paper,log)
+    log.append({'id':'metadata-1','tool':'read_required_context','result':{'paper':{'doi':'10.1000/source'}}})
+    assert field_mapping_ok('DOI',[{'quote':'10.1000/source','tool_call_id':'metadata-1'}],paper,log)
+
+
+def test_publication_doi_evidence_cannot_match_only_a_prefix():
+    from core.vocabulary import field_mapping_ok
+    paper={'text':'Publication DOI: 10.1000/a12','meta':{'doi':'10.1000/a1'}}
+    assert not field_mapping_ok('DOI',[{'quote':paper['text']}],paper,[])
+
+
+def test_publication_doi_accepts_equivalent_typographic_hyphen():
+    from core.vocabulary import field_mapping_ok
+    quote='Publication DOI: 10.1000/source\u2011paper'
+    paper={'text':quote,'meta':{'doi':'10.1000/source-paper'}}
+    assert field_mapping_ok('DOI',[{'quote':quote}],paper,[])

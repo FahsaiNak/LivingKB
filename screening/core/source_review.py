@@ -46,6 +46,9 @@ def review_sources(state, ctx):
     from .steps import _paper, _done
     if assess_eligibility({k: v['value'] for k, v in state['facts'].items()})['status'] in {'ineligible', 'already_included'}:
         return _done('review_sources', 'scientific exclusion/KB relation; no public-data handoff')
+    coverage = state.get('data_coverage', {})
+    if coverage.get('status') == 'all' and coverage.get('verified') and coverage.get('critic_confirmed'):
+        return _done('review_sources', 'verified complete KB coverage; no new extraction handoff')
     paper = _paper(state['paper_id'], ctx)
     reviews = dict(state.get('source_reviews', {}))
     candidates = [c for c in state['tool_log'] if c['tool'] == 'verify_data_access'

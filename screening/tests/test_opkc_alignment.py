@@ -83,9 +83,9 @@ def test_new_records_have_separate_checks_and_strict_opkc_fields(tmp_path):
     from run_demo import run
     record = run('mock', ['p1'], quiet=True, out_dir=tmp_path)[0]
     schema = json.loads((Path(__file__).resolve().parents[1] / 'schemas/screening_record.schema.json').read_text())
-    assert record['schema_version'] == '1.4'
+    assert record['schema_version'] == '1.5'
     assert set(record['necessary_fields']) == ESSENTIAL
-    assert set(record['check_results']) == {'opkc_compatibility', 'screening_eligibility', 'access_policy'}
+    assert set(record['check_results']) == {'opkc_compatibility', 'screening_eligibility', 'database_coverage', 'access_policy'}
     assert record['check_results']['opkc_compatibility']['status'] == 'ready'
     assert record['check_results']['screening_eligibility']['status'] == 'eligible'
     assert record['check_results']['access_policy']['status'] == 'verified'

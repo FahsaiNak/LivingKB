@@ -101,8 +101,10 @@ that scope and per-file provenance stated explicitly.
 
 Human review stays **pending** unless `--interactive` supplies a new human answer. Real desk
 runs never use the synthetic demo's gold-answer curator. Optional `--kb-index` provides prior
-studies; the default is empty to avoid comparing each benchmark paper against itself. KB results
-omit human screening statuses.
+studies through a versioned target-KB CSV. With no index configured, coverage is
+unavailable, not an empty database; eligible papers remain DME until coverage is
+established. An explicitly configured empty snapshot is appropriate only for an
+intentionally empty target/test KB. KB results omit human screening statuses.
 
 Each run saves `outputs/desk/<run>/000.json`, subsequent per-entry files, and `summary.json`.
 Each entry contains the preparation outcome, screening record, separate acquisition report and
@@ -135,7 +137,7 @@ The first-demo goal is to exercise the complete screening process: gather eviden
 
 1. **Route and plan.** The Router selects only the small or large model tier. Every paper then goes through the Planner and the full evidence-agent workflow; the Router supplies no screening facts or labels. `--router off` or `--no-tiers` in the demo skips tier selection and uses the configured fixed tier. The former confidence/vote shortcut modes are removed; old saved records remain readable.
 2. **Gather evidence.** The Reader checks the study and data granularity, the Locator checks data existence and access, and the Librarian checks relationships to existing KB studies.
-3. **Inspect, reconcile, and verify.** The harness inventories actual sources and previews them before verification. The Reader reconciles required fields against paper context and verified source headers. Code checks exact quotes and tool references, then applies label rules. Unsupported facts or missing fields trigger targeted retries, capped at two replans.
+3. **Inspect, reconcile, and verify.** The harness inventories actual sources and previews them before verification. Source-study provenance and target-KB observation coverage are assessed separately. The Reader reconciles required fields against paper context and verified source headers. Code checks exact quotes and tool references, then applies label rules. Unsupported facts or missing fields trigger targeted retries, capped at two replans.
 4. **Challenge.** The Critic reviews the label-deciding facts. Valid challenges return to their owners to defend or revise; invalid challenges remain unresolved for review.
 5. **Decide review.** The gate accepts the screening decision automatically or asks the curator to review it. KB matches and unresolved issues require review. Auto-accepting an exclusion label accepts the exclusion decision.
 6. **Save and hand off.** The final record is saved before its entry is updated in the shared paper-status index.
@@ -157,9 +159,11 @@ flowchart TD
     reader -- extract --> inspect_data[inspect actual data sources]
     locator -- extract --> inspect_data
     librarian -- extract --> inspect_data
-    inspect_data --> reconcile_fields[Reader: reconcile required fields]
+    inspect_data --> resolve_provenance[Trace sources and assess KB coverage]
+    resolve_provenance --> reconcile_fields[Reader: reconcile required fields]
     reconcile_fields --> review_sources[Reader and Critic: source relevance]
-    review_sources --> verifier[verifier]
+    review_sources --> refresh_provenance[Refresh changed provenance or coverage]
+    refresh_provenance --> verifier[verifier]
 
     verifier -- retry unsupported facts or missing fields --> planner
     verifier -- initial fact review --> critic[critic]
@@ -169,7 +173,7 @@ flowchart TD
     reader -. defend .-> critic
     locator -. defend .-> critic
     librarian -. defend .-> critic
-    critic -- review finished --> reconcile_fields
+    critic -- review finished --> resolve_provenance
 
     verifier -- review complete or retries exhausted --> gate{gate}
     gate -- auto-accept --> finalize[finalize]
@@ -181,7 +185,7 @@ flowchart TD
 `finalize` builds the record. After the graph ends, `run_demo.py` saves it and updates the shared status index.
 
 Labels are `DE`, `DE-NEA`, `DME`, `DAI`, `NA`, and `MO`. New records use
-schema version 1.4; historical 1.0–1.3 records remain readable without relabeling.
+schema version 1.5; historical 1.0–1.4 records remain readable without relabeling.
 `DME*` is retired. The rules live in [core/rules.py](core/rules.py).
 
 | Label | Policy |
@@ -191,11 +195,45 @@ schema version 1.4; historical 1.0–1.3 records remain readable without relabel
 | DME | Eligibility, existence, required fields, or deciding evidence remains uncertain; always curator review. |
 | NA | Evidence confirms exclusion: outside domain, aggregate/single-timepoint only, or no usable data. |
 | MO | Modeling only, including fitting models to published data. Secondary empirical analysis alone does not establish MO. |
-| DAI | Verified KB relationship; curator reconciliation required. |
+| DAI | Relevant observations verified as already included, with source/KB scope evidence and independent Critic confirmation; curator review required. |
 
-`reuses_others` no longer automatically produces MO. It remains DME under the
-existing uncertain-eligibility rule; this change does not broaden DE eligibility
-or change missing-field, access, or mandatory DME-review rules.
+`reuses_others` is data-origin information, not an automatic MO or DME rule.
+Empirical reused observations can proceed to DE/DE-NEA when scientific eligibility,
+fields, target-KB coverage and access are established. `kb_relation` describes a
+candidate relationship; it never establishes DAI by itself.
+
+The shared [OPKC vocabulary](vocabulary/opkc_fields.json) defines each field,
+alias candidates, allowed derivations, evidence requirements and counterexamples.
+Reader, Locator and Critic use this guidance. Vocabulary tool results cannot be
+cited as observational evidence. `Code`/`Ind` can identify individuals when linked
+to samples; a `DOI` table column meaning day of illness cannot establish the
+publication DOI. Accepted field mappings retain literal evidence, actual source
+columns and the vocabulary version/hash.
+
+After inspection, `resolve_provenance` traces at most four relevant original-study
+DOIs/dataset identifiers, including exact data-origin and additional-observation
+quotes. Context retrieval follows author/year or numbered citations around data-
+origin passages. The harness looks up current/source identifiers and cohort names
+against one target snapshot, then Librarian and Critic compare specific observation
+scopes. A second cached check after reconciliation/source review refreshes coverage
+if deciding facts, verified sources or the snapshot changed.
+
+`data_coverage` records `all`, `partial`, `none` or `unknown`, snapshot SHA256,
+actual KB record IDs, source/KB quotes and lookup tool IDs. Complete coverage
+requires every source covered and evidence of no additional observations. Partial
+overlap requires distinguishable additional observations; public extraction
+handoffs exclude fully included sources and retain the remaining observation
+scope. Related-but-distinct observations can have no coverage only with supported
+non-overlap comparisons. Missing scope metadata or unavailable/changed/truncated
+snapshots remain unresolved rather than becoming DAI or a no-match claim.
+
+Use `--kb-index /absolute/path/to/target_snapshot.csv`. The CSV must have `study_id`
+and `doi`; optional `source_doi`, `dataset_id`, `cohort`, `title` and `data_scope`
+permit richer matching. `data_scope` must describe actual included observations,
+not the paper's screening label. DOI-only legacy rows are candidates, not proof of
+complete inclusion. Do not construct this input from benchmark reference labels.
+New records keep four checks under `check_results`: `opkc_compatibility`,
+`screening_eligibility`, `database_coverage` and `access_policy`.
 
 The harness always runs `inspect_data` before the first verification, even when
 Locator makes no inspection calls. `list_data_sources` inventories acquired files

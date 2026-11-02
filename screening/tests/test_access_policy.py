@@ -30,7 +30,7 @@ BASE = dict(in_domain='yes', empirical='new_data', granularity='individual_longi
     ({'empirical': 'reuses_others'}, FIELDS, 'DME'),
     ({'empirical': 'reuses_others', 'access': 'on_request'}, FIELDS, 'DME'),
     ({'empirical': 'reuses_others', 'access': 'unknown'}, FIELDS, 'DME'),
-    ({'kb_relation': 'same_cohort'}, FIELDS, 'DAI'),
+    ({'kb_relation': 'same_cohort'}, FIELDS, 'DME'),
 ])
 def test_access_policy(changes, fields, label):
     assert derive_label({**BASE, **changes}, fields)[0] == label
@@ -200,10 +200,10 @@ def test_raw_data_explicitly_on_request_are_not_a_public_declaration():
     assert result['contact_basis'] == 'explicit_author_statement'
 
 
-def test_reused_empirical_data_is_not_modeling_only_and_still_requires_review():
+def test_reused_empirical_data_with_unassessed_coverage_still_requires_review():
     from core.schema import FACT_OWNER
     label, rule, deciding = derive_label({**BASE, 'empirical': 'reuses_others'}, FIELDS)
-    assert (label, rule) == ('DME', 'R0: scientific eligibility uncertain')
+    assert (label, rule) == ('DME', 'R0: source-data coverage not assessed')
     state = init_state('p1')
     state.update(label=label, rule=rule, deciding=deciding, critic_agreed=True,
                  facts={k: {'value': v, 'evidence': [], 'owner': FACT_OWNER[k]}

@@ -45,7 +45,9 @@ FACT_GUIDE = """Fact definitions:
 - kb_relation: new | same_doi | same_cohort | preprint_of | sub_study_of (vs. the KB).
   same_doi requires equal paper and KB DOIs. A matching cohort with different
   DOIs supports same_cohort. Use preprint_of only with evidence linking versions;
-  different DOIs or a preprint designation alone do not establish that link."""
+  different DOIs or a preprint designation alone do not establish that link.
+  Relationships are candidate provenance, never sufficient by themselves for DAI.
+  A KB result with status=unavailable means unknown, not new."""
 
 EVIDENCE_RULE = """EVIDENCE RULE: every fact needs evidence. Evidence is either an EXACT sentence
 copied from the paper (field "quote", plus its "section") or the id of a tool call from
@@ -109,7 +111,8 @@ Each turn, pick ONE action. Choose "finish" when done.""",
 
 You are the KB Librarian. You own: kb_relation. Look the paper up in the KB by
 DOI, title words and cohort or study name. Each turn, pick ONE action. Choose
-"finish" only after using kb_lookup. No matches means new. A KB relationship must
+"finish" only after using kb_lookup. No matches means new only for an available snapshot;
+unavailable KB means unknown. Do not decide whether all data are included here. A KB relationship must
 cite the kb_lookup tool_call_id; a paper quote alone cannot establish a KB match.""",
 }
 

@@ -16,7 +16,10 @@
       "counterexamples": [
         "A clinical syndrome or generic virus mention does not identify the measured pathogen."
       ],
-      "context_pattern": "(?i)SARS.CoV.2|influenza|H5N1|dengue|RSV|virus"
+      "context_pattern": "(?i)SARS.CoV.2|influenza|H5N1|dengue|RSV|virus",
+      "allowed_derivations": [
+        "Normalize an explicitly identified pathogen name without inferring an unspecified strain."
+      ]
     },
     "TimeDays": {
       "definition": "Sample time in days relative to a documented event, with a supported conversion if needed.",
@@ -33,7 +36,11 @@
       "counterexamples": [
         "A calendar date or undefined Time/DOI column alone does not establish event-relative days."
       ],
-      "context_pattern": "(?i)onset|inoculat|exposure|enrol|enroll|first positive|day 0|day.of.illness"
+      "context_pattern": "(?i)onset|inoculat|exposure|enrol|enroll|first positive|day 0|day.of.illness",
+      "allowed_derivations": [
+        "Convert documented hours to days by dividing by 24, preserving the documented reference event.",
+        "Derive day of illness from a DOI column only when Methods or a dictionary defines that meaning."
+      ]
     },
     "Biomarker": {
       "definition": "Identity of the measured marker, e.g. pathogen load, IgG titer or IFN-gamma; not the numeric value.",
@@ -48,7 +55,10 @@
       "counterexamples": [
         "Milk consistency, clinical scores, model output and cohort means are not pathogen-load observations."
       ],
-      "context_pattern": "(?i)viral load|viral RNA|pathogen load|IgG|IFN|biomarker"
+      "context_pattern": "(?i)viral load|viral RNA|pathogen load|IgG|IFN|biomarker",
+      "allowed_derivations": [
+        "Normalize an explicitly described measured quantity; keep other biomarkers distinct from pathogen load."
+      ]
     },
     "BiomarkerQuantity": {
       "definition": "Measured value of the identified biomarker, linked to its individual and sample time.",
@@ -64,7 +74,10 @@
       "counterexamples": [
         "Simulated trajectories and calibration controls do not establish observed host measurements."
       ],
-      "context_pattern": "(?i)viral load|viral RNA|copies|Ct values|titer|titre"
+      "context_pattern": "(?i)viral load|viral RNA|copies|Ct values|titer|titre",
+      "allowed_derivations": [
+        "Preserve observed values and reported censoring; do not generate values from simulated curves."
+      ]
     },
     "AssayType": {
       "definition": "Assay used for the selected biomarker measurement.",
@@ -79,7 +92,10 @@
       "counterexamples": [
         "A Ct column alone does not prove a particular PCR protocol or platform."
       ],
-      "context_pattern": "(?i)RT.{0,3}q?PCR|culture|plaque assay"
+      "context_pattern": "(?i)RT.{0,3}q?PCR|culture|plaque assay",
+      "allowed_derivations": [
+        "Normalize an explicitly named assay; keep assay type separate from targets and instruments."
+      ]
     },
     "Units": {
       "definition": "Units or measurement scale for that biomarker quantity, e.g. Ct or log10 copies/mL.",
@@ -95,7 +111,10 @@
       "counterexamples": [
         "Do not silently convert Ct into copies/mL or infer units from a nearby unrelated column."
       ],
-      "context_pattern": "(?i)copies.{0,15}m[lL]|log10|Ct values|PFU|TCID"
+      "context_pattern": "(?i)copies.{0,15}m[lL]|log10|Ct values|PFU|TCID",
+      "allowed_derivations": [
+        "Preserve the reported scale; convert only with explicit source-supported conversion parameters."
+      ]
     },
     "DOI": {
       "definition": "Source publication DOI; StudyID is separate encouraged metadata, not a substitute.",
@@ -107,7 +126,10 @@
       "counterexamples": [
         "A table DOI meaning day of illness is not a publication identifier."
       ],
-      "context_pattern": "(?i)doi.org/|10\\.\\d{4,9}/"
+      "context_pattern": "(?i)doi.org/|10\\.\\d{4,9}/",
+      "allowed_derivations": [
+        "Use the canonical DOI from validated publication metadata; never manufacture a DOI from a StudyID."
+      ]
     },
     "IndivID": {
       "definition": "Existing anonymized individual ID, or assignable with evidence that individuals remain distinguishable and a plan.",
@@ -124,7 +146,10 @@
       "counterexamples": [
         "Row order, sample IDs without patient linkage, and pooled groups do not establish individual identity."
       ],
-      "context_pattern": "(?i)participant|patient|individual|ear tag|study ID|animal|\\bCode\\b"
+      "context_pattern": "(?i)participant|patient|individual|ear tag|study ID|animal|\\bCode\\b",
+      "allowed_derivations": [
+        "Assign a stable anonymized identifier only from evidenced individual-level linkage; retain the assignment plan."
+      ]
     },
     "IndivSpecies": {
       "definition": "Species of the measured individual; separate from individual identity.",
@@ -141,7 +166,10 @@
       "counterexamples": [
         "Do not infer host species from author affiliations, geography or the pathogen alone."
       ],
-      "context_pattern": "(?i)human|patient|participant|ferret|cows?|cattle|macaque|mosquito|animal"
+      "context_pattern": "(?i)human|patient|participant|ferret|cows?|cattle|macaque|mosquito|animal",
+      "allowed_derivations": [
+        "Normalize an explicitly identified host species; never infer it solely from the pathogen."
+      ]
     }
   }
 }

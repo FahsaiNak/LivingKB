@@ -1917,6 +1917,57 @@
     },
     "identifier_assignments": {}
    }
+  ],
+  "reader.provenance": [
+   {
+    "origin": "reused",
+    "additional_data": "no",
+    "additions_evidence": [
+     {
+      "quote": "No additional participants, measurements or follow-up are included in this preprint.",
+      "section": "Data availability"
+     }
+    ],
+    "sources": [
+     {
+      "source_doi": "10.0000/synthetic.doe2025-journal",
+      "dataset_id": "",
+      "cohort": "FICTCOHORT",
+      "scope": "85 participants, daily nasal-swab viral loads over 14 days",
+      "contribution": "reused",
+      "source_call_ids": [
+       "locator-0-2"
+      ],
+      "evidence": [
+       {
+        "quote": "These observations are exactly the 85-participant daily nasal-swab dataset reported in 10.0000/synthetic.doe2025-journal.",
+        "section": "Data availability"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "librarian.coverage": [
+   {
+    "status": "all",
+    "matches": [
+     {
+      "source_id": "source-0",
+      "kb_record_id": "67c90b93019a:0",
+      "coverage": "all",
+      "source_quote": "These observations are exactly the 85-participant daily nasal-swab dataset reported in 10.0000/synthetic.doe2025-journal.",
+      "kb_quote": "All daily nasal-swab viral loads from 85 FICTCOHORT participants over 14 days."
+     }
+    ],
+    "reason": "Same observed cohort, sampling interval and measurements; no additional observations."
+   }
+  ],
+  "critic.coverage": [
+   {
+    "confirmed": true,
+    "reason": "Exact source DOI, complete matching scope and explicit absence of additional observations."
+   }
   ]
  },
  "p5": {

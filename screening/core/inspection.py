@@ -2,6 +2,7 @@
 import json
 import re
 from . import prompts
+from .vocabulary import field_mapping_ok
 
 from .data_access import inspect_source
 from .tools import ToolBox
@@ -215,7 +216,7 @@ def reconcile_fields(state, ctx):
     from .rules import derive_label
     from .steps import _paper, _done, _fmt_tool
     paper = _paper(state['paper_id'], ctx)
-    label = derive_label({k: v['value'] for k, v in state['facts'].items()}, state['necessary'])[0]
+    label = derive_label({k: v['value'] for k, v in state['facts'].items()}, state['necessary'], state.get('data_coverage'))[0]
     sources = [c for c in state['tool_log'] if c['tool'] == 'verify_data_access'
                and c['result'].get('status') in {'verified', 'source_verified'}]
     if label in {'NA', 'MO', 'DAI'} and not sources:
@@ -288,7 +289,7 @@ def reconcile_fields(state, ctx):
     for field in NECESSARY_FIELDS:
         status = out.get('necessary', {}).get(field, 'missing')
         items = out.get('necessary_evidence', {}).get(field, [])
-        if (status in {'present', 'derivable'} or field == 'IndivID' and status == 'assignable' and 'IndivID' in assignments) and field_evidence_ok(items, paper, log):
+        if (status in {'present', 'derivable'} or field == 'IndivID' and status == 'assignable' and 'IndivID' in assignments) and field_mapping_ok(field, items, paper, log):
             fields[field], evidence[field] = status, items
         else:
             fields[field] = 'missing'
