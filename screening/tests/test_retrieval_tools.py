@@ -69,3 +69,16 @@ def test_preview_accepts_provenance_url_of_already_acquired_artifact(tmp_path):
                    'artifacts': [{'file': 'raw.csv', 'source_url': 'https://example.org/repository/raw.csv'}]}
     assert data.peek_table('https://example.org/repository/raw.csv', 'raw.csv')['head'][1] == ['A', '1', '100']
     assert data.peek_table('https://unrelated.example/raw.csv', 'raw.csv').get('error')
+
+
+def test_followup_row_windows_preserve_header_and_enforce_bound(tmp_path, monkeypatch):
+    inbox = tmp_path/'inbox';publish(inbox)
+    data = RetrievalTools(inbox,tmp_path/'data',tmp_path/'cache').for_paper('p1')
+    data.data_inbox.mkdir(parents=True)
+    (data.data_inbox/'raw.csv').write_text('subject,day,load\n' + ''.join(f'A,{i},{100-i}\n' for i in range(30)))
+    monkeypatch.setattr(data,'list_repo_files',lambda url:{'files':['raw.csv']})
+    sample = data.peek_table('https://example.org/data','raw.csv',row_offset=11)
+    assert sample['head'][0] == ['subject','day','load']
+    assert sample['head'][1] == ['A','11','89']
+    assert len(sample['head']) == 12
+    assert data.peek_table('https://example.org/data','raw.csv',row_offset=501)['error']

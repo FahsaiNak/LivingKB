@@ -100,7 +100,9 @@ class PaperDataTools:
                 'files':[a['file'] for a in artifacts], 'source_errors':result.get('source_errors', []),
                 'provenance':[{'file':a['file'], 'source_url':a.get('source_url')} for a in artifacts]}
 
-    def peek_table(self, url, file, sheet=None):
+    def peek_table(self, url, file, sheet=None, row_offset=0):
+        if not isinstance(row_offset, int) or not 0 <= row_offset <= 500:
+            return {"error": "row_offset must be between 0 and 500"}
         listing = self.list_repo_files(url)
         if listing.get('error'):
             return listing
@@ -120,7 +122,8 @@ class PaperDataTools:
                         dialect = csv.Sniffer().sniff(sample, delimiters=',;\t')
                     except csv.Error:
                         dialect = csv.excel_tab if path.suffix.lower()=='.tsv' else csv.excel
-                    head = list(itertools.islice(csv.reader(stream, dialect), 12))
+                    reader = csv.reader(stream, dialect)
+                    head = [next(reader, [])] + list(itertools.islice(reader, row_offset, row_offset + 11))
             elif path.suffix.lower() == '.xlsx':
                 from openpyxl import load_workbook
                 with zipfile.ZipFile(path) as archive:
@@ -133,14 +136,15 @@ class PaperDataTools:
                     selected = workbook[sheet] if sheet else workbook.worksheets[0]
                     selected_sheet = selected.title
                     sheet_names = workbook.sheetnames
-                    head = list(selected.iter_rows(max_row=min(12, selected.max_row or 12),
-                        max_col=min(20, selected.max_column or 20), values_only=True))
+                    head = list(selected.iter_rows(max_row=1, max_col=min(20, selected.max_column or 20), values_only=True))
+                    head += list(selected.iter_rows(min_row=2+row_offset, max_row=min(12+row_offset, selected.max_row or 12),
+                        max_col=min(20, selected.max_column or 20), values_only=True)) if (selected.max_row or 0) >= 2+row_offset else []
                 finally:
                     workbook.close()
             else:
                 return {'error':'preview supports CSV, TSV and XLSX; file remains available for review'}
             return {'head':[[None if v is None else str(v)[:300] for v in row[:20]] for row in head],
-                    'file':file, 'preview_only':True, 'sheet':selected_sheet, 'sheets':sheet_names,
+                    'file':file, 'preview_only':True, 'sheet':selected_sheet, 'sheets':sheet_names, 'row_offset':row_offset,
                     'local_path':str(path), 'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
         except (OSError, ValueError, csv.Error, zipfile.BadZipFile) as exc:
             return {'error':f'table preview failed: {exc}'}

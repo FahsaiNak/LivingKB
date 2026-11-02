@@ -14,7 +14,7 @@ def verify_table(head, location, columns, method):
         head = list(csv.reader(io.StringIO(head)))
     result = {'status': 'unverified', 'location': location, 'preview': head,
               'extraction_method': method, 'method_status': 'suggested',
-              'columns': columns, 'verification_scope': 'preview_only'}
+              'columns': columns, 'verification_scope': 'structure_only'}
     if not isinstance(head, list) or len(head) < 3:
         return {**result, 'reason': 'preview needs a header and repeated measurements'}
     header = [str(x or '').strip() for x in head[0]]
@@ -39,20 +39,20 @@ def verify_table(head, location, columns, method):
 
 
 def inspect_source(box, url='', file='', section='', table='', figure='',
-                   id_column='', time_column='', value_column='', relevance_quote='', sheet=''):
+                   id_column='', time_column='', value_column='', relevance_quote='', sheet='', row_offset=0):
     columns = dict(individual_id=id_column, time=time_column, measurement=value_column)
     if file:
         if box.backend is None and url.rstrip('/') not in {
                 u.rstrip('.,/') for u in re.findall(r'https?://[^\s)>\]]+', box.paper.get('text', ''))}:
             return {'status': 'unverified', 'reason': 'source is not linked to this paper'}
-        preview = box._t_peek_table(url, file, **({'sheet': sheet} if sheet else {}))
+        preview = box._t_peek_table(url, file, **({'sheet': sheet} if sheet else {}), **({'row_offset': row_offset} if row_offset else {}))
         if preview.get('error'):
             return {'status': 'unverified', 'location': {'url': url, 'file': file},
                     'reason': preview['error'], 'method_status': 'suggested'}
         suffix = PurePosixPath(file).suffix.lower()
         method = 'read_spreadsheet' if suffix == '.xlsx' else 'read_csv'
         location = {'url': url, 'file': file}
-        for key in ('sheet', 'local_path', 'sha256'):
+        for key in ('sheet', 'local_path', 'sha256', 'row_offset'):
             if preview.get(key):
                 location[key] = preview[key]
         return verify_table(preview.get('head'), location, columns, method)
@@ -80,18 +80,23 @@ def inspect_source(box, url='', file='', section='', table='', figure='',
     return verify_table(rows[:12], location, columns, 'parse_paper_table')
 
 
-def assess_access(facts, tool_log):
+def assess_access(facts, tool_log, source_reviews=None):
     """Do not turn a filename or successful unrelated tool call into verified access."""
+    source_reviews = source_reviews or {}
     access = facts.get('access', {})
     value = access.get('value', 'unknown')
     existence = facts.get('data_exists', {}).get('value')
     cited = {e.get('tool_call_id') for e in access.get('evidence', [])}
     checked = [e for e in tool_log if e.get('tool') == 'verify_data_access'
-               and e.get('result', {}).get('status') == 'verified']
-    sources = [{**e['result'], 'evidence_tool_call_id': e['id']} for e in checked]
-    figure_sources = [{**e['result'], 'evidence_tool_call_id': e['id']} for e in tool_log
+               and e.get('result', {}).get('status') == 'verified'
+               and source_reviews.get(e['id'], {}).get('status') == 'relevant']
+    sources = [{**e['result'], 'evidence_tool_call_id': e['id'], 'scientific_relevance': 'relevant',
+                'source_review_id': source_reviews[e['id']]['representative_call_id']} for e in checked]
+    figure_sources = [{**e['result'], 'evidence_tool_call_id': e['id'], 'scientific_relevance': 'relevant',
+                       'source_review_id': source_reviews[e['id']]['representative_call_id']} for e in tool_log
                       if e.get('tool') == 'verify_data_access'
-                      and e.get('result', {}).get('status') == 'source_verified']
+                      and e.get('result', {}).get('status') == 'source_verified'
+                      and source_reviews.get(e['id'], {}).get('status') == 'relevant']
     issues = []
     result = {'access': value, 'status': 'unverified', 'sources': sources + figure_sources,
               'contact_basis': None, 'issues': issues}
@@ -99,7 +104,7 @@ def assess_access(facts, tool_log):
         issues.append('a public data source was verified; reconcile uncertain or absent data existence')
     if value == 'public':
         if not any(e['evidence_tool_call_id'] in cited for e in sources + figure_sources):
-            issues.append('public access requires a cited relevant-data preview from verify_data_access')
+            issues.append('public access requires a cited structural preview and supported Reader/Critic scientific relevance review')
         else:
             result['status'] = 'verified' if any(e['id'] in cited for e in checked) else 'source_verified'
     elif (checked or figure_sources) and value in ('on_request', 'unknown'):

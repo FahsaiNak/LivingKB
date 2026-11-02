@@ -24,6 +24,8 @@ class Config:
     tiering: bool = True             # let the Router pick small/large models
     default_tier: str = "small"      # used when tiering is off
     max_inspection_previews: int = 6
+    max_followup_previews: int = 4
+    max_source_reviews: int = 12
     max_mapping_attempts: int = 2
     max_replans: int = 2             # spec hard cap
     max_react_steps: int = 8         # ReAct tool steps per evidence agent

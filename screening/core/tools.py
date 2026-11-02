@@ -60,7 +60,7 @@ class ToolBox:
                 return v[:3000]
         return {"error": f"no section '{name}'", "sections": list(self.paper["sections"])}
 
-    def _t_read_required_context(self):
+    def _t_read_required_context(self, fields=None, offset=0):
         patterns = {
             'Pathogen': r'(?i)SARS.CoV.2|influenza|dengue|RSV|virus',
             'TimeDays': r'(?i)onset|inoculat|exposure|enrol|enroll|first positive|day 0',
@@ -72,6 +72,7 @@ class ToolBox:
             'IndivSpecies': r'(?i)human|patient|participant|ferret|cows?|cattle|macaque|mosquito|animal',
         }
         snippets = {}
+        offset = max(0, min(int(offset), 16))
         for field, pattern in patterns.items():
             hits = []
             for section, body in self.paper['sections'].items():
@@ -79,11 +80,12 @@ class ToolBox:
                     continue
                 for match in re.finditer(pattern, body):
                     hits.append({'section': section, 'quote': body[max(0, match.start()-80):match.end()+140]})
-                    if len(hits) >= 4:
+                    if len(hits) >= offset + 12:
                         break
-                if len(hits) >= 4:
-                    break
-            snippets[field] = hits
+            if fields and field in fields:
+                focused = sorted(hits, key=lambda h: not re.search(r'(?i)method|assay|supplement|data|measurement', h['section']))[:2]
+                hits = focused + [h for h in hits[offset:offset+4] if h not in focused]
+            snippets[field] = hits[:4]
         return {'paper': {k: self.paper['meta'][k] for k in ('doi', 'title')}, 'snippets': snippets}
 
     def _t_search_paper(self, query):
@@ -134,19 +136,20 @@ class ToolBox:
         repo = self._repos().get(url.rstrip("/"))
         return {"files": repo["files"]} if repo else {"error": "repository not found or not reachable"}
 
-    def _t_peek_table(self, url, file, sheet=None):
+    def _t_peek_table(self, url, file, sheet=None, row_offset=0):
         if self.backend is not None:
-            return self.backend.peek_table(url, file, **({"sheet": sheet} if sheet else {}))
+            return self.backend.peek_table(url, file, **({"sheet": sheet} if sheet else {}), **({"row_offset": row_offset} if row_offset else {}))
         repo = self._repos().get(url.rstrip("/"))
         if not repo or file not in repo.get("tables", {}):
             return {"error": "file not found or not a table"}
-        return {"head": list(csv.reader(io.StringIO(repo["tables"][file])))}
+        rows = list(csv.reader(io.StringIO(repo["tables"][file])))
+        return {"head": rows[:1] + rows[1+row_offset:12+row_offset], "row_offset": row_offset}
 
     def _t_verify_data_access(self, url='', file='', section='', table='', figure='',
-                              id_column='', time_column='', value_column='', relevance_quote='', sheet=''):
+                              id_column='', time_column='', value_column='', relevance_quote='', sheet='', row_offset=0):
         from .data_access import inspect_source
         return inspect_source(self, url, file, section, table, figure,
-                              id_column, time_column, value_column, relevance_quote, sheet)
+                              id_column, time_column, value_column, relevance_quote, sheet, row_offset)
 
     # ------------------------------------------------------------ KB tools
     def _t_kb_lookup(self, query):

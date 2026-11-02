@@ -31,7 +31,8 @@
         "1.0",
         "1.1",
         "1.2",
-        "1.3"
+        "1.3",
+        "1.4"
       ]
     },
     "record_id": {
@@ -849,7 +850,8 @@
               "verification_scope": {
                 "enum": [
                   "preview_only",
-                  "caption_only"
+                  "caption_only",
+                  "structure_only"
                 ]
               }
             }
@@ -1429,6 +1431,50 @@
         "access_policy"
       ],
       "additionalProperties": false
+    },
+    "source_reviews": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "relevant",
+              "irrelevant",
+              "uncertain"
+            ]
+          },
+          "representative_call_id": {
+            "type": "string"
+          },
+          "reader": {
+            "type": "object"
+          },
+          "critic": {
+            "type": "object"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "last_replan": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "representative_call_id",
+          "reader",
+          "critic",
+          "reason",
+          "attempts",
+          "last_replan"
+        ]
+      }
     }
   },
   "allOf": [
@@ -1439,7 +1485,8 @@
             "enum": [
               "1.1",
               "1.2",
-              "1.3"
+              "1.3",
+              "1.4"
             ]
           }
         }
@@ -1484,7 +1531,8 @@
             "enum": [
               "1.1",
               "1.2",
-              "1.3"
+              "1.3",
+              "1.4"
             ]
           },
           "label": {
@@ -1514,7 +1562,8 @@
           "schema_version": {
             "enum": [
               "1.2",
-              "1.3"
+              "1.3",
+              "1.4"
             ]
           }
         }
@@ -1531,7 +1580,10 @@
       "if": {
         "properties": {
           "schema_version": {
-            "const": "1.3"
+            "enum": [
+              "1.3",
+              "1.4"
+            ]
           }
         }
       },
@@ -1625,7 +1677,10 @@
       "if": {
         "properties": {
           "schema_version": {
-            "const": "1.3"
+            "enum": [
+              "1.3",
+              "1.4"
+            ]
           },
           "necessary_fields": {
             "properties": {
@@ -1642,6 +1697,42 @@
             "required": [
               "IndivID"
             ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.4"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "source_reviews"
+        ],
+        "properties": {
+          "data_access": {
+            "properties": {
+              "sources": {
+                "items": {
+                  "required": [
+                    "scientific_relevance",
+                    "source_review_id"
+                  ],
+                  "properties": {
+                    "scientific_relevance": {
+                      "const": "relevant"
+                    },
+                    "source_review_id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }

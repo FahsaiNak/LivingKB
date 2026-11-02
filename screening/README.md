@@ -158,7 +158,8 @@ flowchart TD
     locator -- extract --> inspect_data
     librarian -- extract --> inspect_data
     inspect_data --> reconcile_fields[Reader: reconcile required fields]
-    reconcile_fields --> verifier[verifier]
+    reconcile_fields --> review_sources[Reader and Critic: source relevance]
+    review_sources --> verifier[verifier]
 
     verifier -- retry unsupported facts or missing fields --> planner
     verifier -- initial fact review --> critic[critic]
@@ -168,7 +169,7 @@ flowchart TD
     reader -. defend .-> critic
     locator -. defend .-> critic
     librarian -. defend .-> critic
-    critic -- review finished --> verifier
+    critic -- review finished --> reconcile_fields
 
     verifier -- review complete or retries exhausted --> gate{gate}
     gate -- auto-accept --> finalize[finalize]
@@ -180,7 +181,7 @@ flowchart TD
 `finalize` builds the record. After the graph ends, `run_demo.py` saves it and updates the shared status index.
 
 Labels are `DE`, `DE-NEA`, `DME`, `DAI`, `NA`, and `MO`. New records use
-schema version 1.3; historical 1.0–1.2 records remain readable without relabeling.
+schema version 1.4; historical 1.0–1.3 records remain readable without relabeling.
 `DME*` is retired. The rules live in [core/rules.py](core/rules.py).
 
 | Label | Policy |
@@ -201,9 +202,12 @@ Locator makes no inspection calls. `list_data_sources` inventories acquired file
 and named paper tables/figures. Up to six previews are inspected, including up to
 three actual worksheets per workbook; duplicate source hashes are skipped. A
 bounded mapping call selects real source IDs and exact column names, with at most
-two mapping attempts. The harness invokes `verify_data_access`; the model cannot
-introduce a filename, URL, or worksheet through this mapping. Replans reuse this
-bounded inspection. Inventory statuses record unsupported, inaccessible, uncertain,
+two mapping attempts per inspection pass. The harness invokes `verify_data_access`;
+the model cannot introduce a filename, URL, or worksheet through this mapping.
+Retries can inspect up to four additional previews across the paper (two per
+retry), prioritizing unvisited relevant worksheets and files. Inconclusive
+longitudinal samples can use another 11-row window with the original header;
+row offsets are capped at 500. Visited source/sheet/window identities are retained. Inventory statuses record unsupported, inaccessible, uncertain,
 duplicate and budget-limited sources rather than implying exhaustive coverage.
 
 The Reader then receives verified previews plus literal paper snippets and
@@ -212,11 +216,35 @@ exact quote from the paper or a successful logged tool result in
 `necessary_evidence`. Headers can establish units/IDs; clinical time anchors,
 species and relevance still need interpretation. Rejected evidence leaves the
 field missing. Scientific exclusions without verified previews skip reconciliation.
-Missing fields trigger Reader retries even when no fact is otherwise unsupported;
-remaining gaps are named in the curator question. No field is promoted by a
+Missing fields trigger Reader retries even when no fact is otherwise unsupported.
+Targeted context searches prioritize Methods, assay, supplement and data sections
+for missing fields and inspect later keyword hits. After Critic review, fields
+are reconciled again without silently reversing the defended scientific facts.
+Newly exposed gaps can use remaining retries; each new extraction cycle resets
+Critic state and scopes defenses to that cycle. The existing two-replan cap stays
+in place. Recovery also stops when no new previews or paper-context hits are found.
+Remaining gaps are named in the curator question. No field is promoted by a
 header regex alone. Records retain `inspection` and `reconciliation` audits.
 
-Public access requires `verify_data_access` evidence. For
+`verify_data_access` establishes **structure only**, not scientific relevance.
+The mandatory `review_sources` step asks the Reader and the independent-family
+Critic to assess each exact source, selected measurement and time/individual
+linkage, including units and assay. Both select harness-supplied evidence IDs for all four dimensions. The harness
+attaches exact quotes and original references; models cannot create new citation
+text or redirect paper evidence to a spreadsheet call. Measurement evidence must
+identify that source and selected column. Unknown evidence IDs fail validation.
+Explicit milk colour/consistency, CMT and milk-weight fields are rejected as
+pathogen-load proxies even if the models agree. Other ambiguous quantities still
+require scientific interpretation; model agreement is not external adjudication.
+Only sources with supported relevance enter public-data extraction handoffs.
+Rejected or unsupported interpretations remain visible in `source_reviews`.
+
+Duplicate structural calls share a review. There are at most twelve source-review
+attempts per paper, in batches of up to three, using the existing model tiers.
+Uncertain interpretations may retry with field-specific quote errors on the next
+replan; exhausted or missing reviews cannot establish public relevant access.
+
+Public access requires both structural evidence and supported source review. For
 CSV/TSV/XLSX it maps exact individual-ID, time and measurement columns and checks
 a bounded preview for repeated measurements. XLSX previews support a named sheet.
 In-paper Markdown tables are scoped to their named caption. A file listing alone

@@ -19,7 +19,7 @@ def test_harness_verifies_real_source_when_locator_does_nothing():
     state = init_state('p1')
     result = inspect_data(state, SimpleNamespace(cfg=Config(), llm=LLM()))
     assert result['inspection']['status'] == 'complete'
-    assert result['facts']['access']['value'] == 'public'
+    assert not result.get('facts')  # Structure alone cannot establish relevant public data.
     assert any(c['tool'] == 'verify_data_access' and c['result']['status'] == 'verified'
                for c in result['tool_log'])
 

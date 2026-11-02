@@ -31,7 +31,7 @@ def test_kb_challenge_requires_tool_citation(valid):
         assert after_critic(state) == ["librarian"]
     else:
         assert state["unresolved"] == ["kb_relation"]
-        assert after_critic(state) == ["verifier"]
+        assert after_critic(state) == ["reconcile_fields"]
         state.update(gate(state, None))
         assert any("Unresolved Critic" in reason for reason in state["escalate_reasons"])
         assert after_gate(state) == "curator"

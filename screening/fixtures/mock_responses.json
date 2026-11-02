@@ -485,6 +485,66 @@
     },
     "identifier_assignments": {}
    }
+  ],
+  "reader.sources": [
+   {
+    "sources": [
+     {
+      "source_id": "locator-0-2",
+      "relevance": "relevant",
+      "measurement_kind": "pathogen_load",
+      "biomarker": "pathogen load",
+      "units": "log10 copies/mL",
+      "assay": "RT-qPCR",
+      "reason": "Source shows individual pathogen measurements over the documented time course.",
+      "evidence": {
+       "measurement": [
+        "locator-0-2/measurement/0"
+       ],
+       "units": [
+        "locator-0-2/units/0"
+       ],
+       "assay": [
+        "locator-0-2/assay/0"
+       ],
+       "individual_time": [
+        "locator-0-2/individual_time/0",
+        "locator-0-2/individual_time/1"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "critic.sources": [
+   {
+    "sources": [
+     {
+      "source_id": "locator-0-2",
+      "relevance": "relevant",
+      "measurement_kind": "pathogen_load",
+      "biomarker": "pathogen load",
+      "units": "log10 copies/mL",
+      "assay": "RT-qPCR",
+      "reason": "Source shows individual pathogen measurements over the documented time course.",
+      "evidence": {
+       "measurement": [
+        "locator-0-2/measurement/0"
+       ],
+       "units": [
+        "locator-0-2/units/0"
+       ],
+       "assay": [
+        "locator-0-2/assay/0"
+       ],
+       "individual_time": [
+        "locator-0-2/individual_time/0",
+        "locator-0-2/individual_time/1"
+       ]
+      }
+     }
+    ]
+   }
   ]
  },
  "p2": {
@@ -947,6 +1007,64 @@
      ]
     },
     "identifier_assignments": {}
+   }
+  ],
+  "reader.sources": [
+   {
+    "sources": [
+     {
+      "source_id": "locator-inspect-2",
+      "relevance": "relevant",
+      "measurement_kind": "pathogen_load",
+      "biomarker": "pathogen load",
+      "units": "Ct",
+      "assay": "RT-qPCR",
+      "reason": "Source shows individual pathogen measurements over the documented time course.",
+      "evidence": {
+       "measurement": [
+        "locator-inspect-2/measurement/0"
+       ],
+       "units": [
+        "locator-inspect-2/units/0"
+       ],
+       "assay": [
+        "locator-inspect-2/assay/0"
+       ],
+       "individual_time": [
+        "locator-inspect-2/individual_time/0"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "critic.sources": [
+   {
+    "sources": [
+     {
+      "source_id": "locator-inspect-2",
+      "relevance": "relevant",
+      "measurement_kind": "pathogen_load",
+      "biomarker": "pathogen load",
+      "units": "Ct",
+      "assay": "RT-qPCR",
+      "reason": "Source shows individual pathogen measurements over the documented time course.",
+      "evidence": {
+       "measurement": [
+        "locator-inspect-2/measurement/0"
+       ],
+       "units": [
+        "locator-inspect-2/units/0"
+       ],
+       "assay": [
+        "locator-inspect-2/assay/0"
+       ],
+       "individual_time": [
+        "locator-inspect-2/individual_time/0"
+       ]
+      }
+     }
+    ]
    }
   ]
  },

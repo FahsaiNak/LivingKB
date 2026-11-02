@@ -116,7 +116,8 @@ def test_figure_location_does_not_claim_visual_method_verification():
     assert call['result']['status'] == 'source_verified'
     assert call['result']['method_status'] == 'suggested'
     result = assess_access({'data_exists': {'value': 'yes'}, 'access': {'value': 'public',
-        'evidence': [{'tool_call_id': call['id']}]}}, box.calls)
+        'evidence': [{'tool_call_id': call['id']}]}}, box.calls,
+        {call['id']: {'status': 'relevant', 'representative_call_id': call['id']}})
     assert result['status'] == 'source_verified' and not result['issues']
 
 

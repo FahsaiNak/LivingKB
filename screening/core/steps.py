@@ -26,7 +26,7 @@ def init_state(paper_id):
         "router_confidence": None, "tier": "small", "plan": {},
         "owners_to_run": [], "owners_ran": 0, "replans": 0, "reflections": [],
         "facts": {}, "necessary": {}, "tool_log": [], "data_access": {}, "inspection": {}, "missing_fields": [], "necessary_evidence": {}, "reconciliation": {},
-        "identifier_assignments": {}, "check_results": {},
+        "identifier_assignments": {}, "check_results": {}, "source_reviews": {},
         "unsupported": [], "label": None, "rule": None, "deciding": [],
         "debate_round": 0, "debate": [], "challenges": {}, "critic_agreed": None,
         "defended": [], "flips_without_evidence": [], "unresolved": [],
@@ -126,6 +126,7 @@ def planner(state, ctx):
                    + (f"; reflection: {out['reflection']}" if replan else ""))}
     if replan:
         upd["replans"] = state["replans"] + 1
+        upd.update(debate_round=0, challenges={}, critic_agreed=None)
         upd["reflections"] = [out["reflection"]]
     return upd
 
@@ -207,7 +208,7 @@ def verifier(state, ctx):
         ok, why = evidence_ok(d.get("evidence", []), p, state["tool_log"])
         if not ok:
             unsupported.append({"fact": f, "reason": why})
-    access_check = assess_access(state["facts"], state["tool_log"])
+    access_check = assess_access(state["facts"], state["tool_log"], state.get("source_reviews", {}))
     label, rule, deciding = derive_label(_values(state["facts"]), necessary)
     if label not in {"NA", "MO", "DAI"} and not any(
             u['fact'] in {'in_domain', 'empirical', 'granularity'} for u in unsupported):
@@ -274,10 +275,10 @@ def critic(state, ctx):
         return {"challenges": challenges, "critic_agreed": not challenges and not dropped,
                 "unresolved": dropped,
                 "debate_round": 1 if challenges else 3,
-                "debate": [{"round": 0, "critic": out["verdicts"]}], **_done("critic", msg)}
+                "debate": [{"round": 0, "cycle": state["replans"], "critic": out["verdicts"]}], **_done("critic", msg)}
 
     # final round (debate_round == 2)
-    responses = [r for d in state["debate"] if d.get("round") == 1 for r in d["responses"]]
+    responses = [r for d in state["debate"] if d.get("round") == 1 and d.get("cycle", 0) == state["replans"] for r in d["responses"]]
     user = (f"PAPER:\n{p['text']}\n\nTOOL LOG:\n{tools}\n\nYOUR CHALLENGES:\n"
             + json.dumps(state["challenges"], indent=1)
             + "\n\nOWNER RESPONSES:\n" + json.dumps(responses, indent=1))
@@ -295,7 +296,7 @@ def critic(state, ctx):
                     or state["facts"][f]["value"] != v.get("proposed_value")):
                 unresolved.append(f)
     return {"unresolved": unresolved, "debate_round": 3,
-            "debate": [{"round": 2, "critic": out["verdicts"]}],
+            "debate": [{"round": 2, "cycle": state["replans"], "critic": out["verdicts"]}],
             **_done("critic", "final: " + (f"still disputes {unresolved}" if unresolved else "all challenges resolved"))}
 
 
@@ -334,7 +335,7 @@ def defend(state, ctx, owner):
             notes.append(f"{f}: kept {old['value']}")
     return {"facts": facts, "tool_log": box.calls, "flips_without_evidence": flips,
             "defended": [owner], "debate_round": 2,
-            "debate": [{"round": 1, "owner": owner, "responses": out["responses"]}],
+            "debate": [{"round": 1, "cycle": state["replans"], "owner": owner, "responses": out["responses"]}],
             **_done(f"{owner}(defend)", "; ".join(notes) or "no response")}
 
 
@@ -400,7 +401,7 @@ def parse_curator_answer(answer, proposed):
     return {"decision": "accept", "label": proposed, "note": text}
 
 
-RECORD_SCHEMA_VERSION = "1.3"
+RECORD_SCHEMA_VERSION = "1.4"
 _CORE = Path(__file__).resolve().parent
 
 
@@ -469,6 +470,7 @@ def finalize(state, ctx):
         "inspection": state.get("inspection", {}),
         "necessary_evidence": state.get("necessary_evidence", {}),
         "identifier_assignments": state.get("identifier_assignments", {}),
+        "source_reviews": state.get("source_reviews", {}),
         "check_results": state.get("check_results", {}),
         "reconciliation": state.get("reconciliation", {}),
         "human_tasks": ([{"type": "request_data", "status": "pending",
@@ -514,7 +516,12 @@ def after_planner(state):
 def after_verifier(state, cfg):
     if not state.get("inspection"):
         return "inspect_data"
-    if (state["unsupported"] or state.get("missing_fields")) and state["debate_round"] == 0:
+    if state["unsupported"] or state.get("missing_fields"):
+        no_new = (state["replans"] > 0 and state["inspection"].get("last_replan", -1) == state["replans"]
+                  and state["inspection"].get("last_new_previews") == 0
+                  and state.get("reconciliation", {}).get("new_context_hits") == 0)
+        if no_new:
+            return "gate"
         if state["replans"] < cfg.max_replans:
             return "planner"  # Reflexion-style re-plan
         return "gate"
@@ -526,7 +533,7 @@ def after_verifier(state, cfg):
 def after_critic(state):
     if state["debate_round"] == 1:
         return sorted({FACT_OWNER[f] for f in state["challenges"]})  # fact owners defend
-    return ["verifier"]
+    return ["reconcile_fields"]
 
 
 def after_gate(state):

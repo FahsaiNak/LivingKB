@@ -14,14 +14,16 @@ from langgraph.types import Command, interrupt
 
 from core import steps
 from core.inspection import inspect_data, reconcile_fields
+from core.source_review import review_sources
 
 
 def _merge(a, b):
     return {**(a or {}), **(b or {})}
 
 
-def _max(a, b):
-    return max(a or 0, b or 0)
+def _phase(a, b):
+    # Parallel defenders all write phase 2; the sequential Planner may start a new cycle at 0.
+    return b
 
 
 class ScreenState(TypedDict, total=False):
@@ -45,12 +47,13 @@ class ScreenState(TypedDict, total=False):
     missing_fields: list
     identifier_assignments: dict
     check_results: dict
+    source_reviews: dict
     tool_log: Annotated[list, operator.add]
     unsupported: list
     label: str
     rule: str
     deciding: list
-    debate_round: Annotated[int, _max]
+    debate_round: Annotated[int, _phase]
     debate: Annotated[list, operator.add]
     challenges: dict
     critic_agreed: Any
@@ -75,6 +78,7 @@ def build_graph(ctx, checkpointer=None):
         g.add_node(owner, lambda s, o=owner: steps.owner_step(s, ctx, o))
     g.add_node("inspect_data", lambda s: inspect_data(s, ctx))
     g.add_node("reconcile_fields", lambda s: reconcile_fields(s, ctx))
+    g.add_node("review_sources", lambda s: review_sources(s, ctx))
     g.add_node("verifier", lambda s: steps.verifier(s, ctx))
     g.add_node("critic", lambda s: steps.critic(s, ctx))
     g.add_node("gate", lambda s: steps.gate(s, ctx))
@@ -98,11 +102,12 @@ def build_graph(ctx, checkpointer=None):
         g.add_conditional_edges(owner, lambda s: "critic" if s.get("debate_round") == 2 else "inspect_data",
                                 ["inspect_data", "critic"])
     g.add_edge("inspect_data", "reconcile_fields")
-    g.add_edge("reconcile_fields", "verifier")
+    g.add_edge("reconcile_fields", "review_sources")
+    g.add_edge("review_sources", "verifier")
     g.add_conditional_edges("verifier", lambda s: steps.after_verifier(s, ctx.cfg),
                             ["planner", "critic", "gate", "inspect_data"])
     g.add_conditional_edges("critic", steps.after_critic,
-                            ["reader", "locator", "librarian", "verifier"])
+                            ["reader", "locator", "librarian", "reconcile_fields"])
     g.add_conditional_edges("gate", steps.after_gate, ["curator", "finalize"])
     g.add_edge("curator", "finalize")
     g.add_edge("finalize", END)

@@ -25,54 +25,93 @@ def _priority(source):
 
 def _preview_prompt(source):
     result = {k: v for k, v in source.items() if k != 'head'}
-    result['head'] = [[str(cell or '')[:80] for cell in row[:20]] for row in source.get('head', [])[:4]]
+    result['head'] = [[str('' if cell is None else cell)[:80] for cell in row[:20]] for row in source.get('head', [])[:4]]
     return result
 
 
+def _source_identity(source):
+    return source.get('sha256') or (source.get('url'), source.get('file'), source.get('section'), source.get('table'), source.get('figure'))
+
+
+def _recovery_priority(source):
+    name = (source.get('file', '') + ' ' + (source.get('sheet') or '')).lower()
+    return (not bool(re.search(r'viral|load|qpcr|pcr|kinetic|titre|titer|dictionary|readme|metadata', name)), _priority(source))
+
+
 def inspect_data(state, ctx):
+    from copy import deepcopy
     from .steps import _paper, _done
-    if state.get('inspection'):
+    prior = state.get('inspection') or {}
+    recovering = bool(prior) and state['replans'] > prior.get('last_replan', 0)
+    if prior and not recovering:
         return _done('inspect_data', 'reuse completed bounded inspection')
     paper = _paper(state['paper_id'], ctx)
-    box = ToolBox(paper, 'locator', 'inspect', backend=getattr(ctx, 'tool_backend', None))
-    catalog = box.call('list_data_sources', {})['result']
-    inventory, previews, seen = [], [], set()
-    budget = ctx.cfg.max_inspection_previews
-    for source in sorted(catalog.get('sources', []), key=_priority):
-        source = dict(source)
-        identity = source.get('sha256') or (source.get('url'), source.get('file'), source.get('section'), source.get('table'), source.get('figure'))
+    attempt = f"inspect-r{state['replans']}" if recovering else 'inspect'
+    box = ToolBox(paper, 'locator', attempt, backend=getattr(ctx, 'tool_backend', None))
+    catalog = prior['catalog'] if recovering else box.call('list_data_sources', {})['result']
+    inventory, previews = deepcopy(prior.get('inventory', [])), deepcopy(prior.get('previews', []))
+    start = len(previews)
+    budget = min(2, max(0, ctx.cfg.max_followup_previews - prior.get('followup_previews', 0))) if recovering else ctx.cfg.max_inspection_previews
+    representatives, seen = [], set()
+    for source in catalog.get('sources', []):
+        identity = _source_identity(source)
         if identity in seen:
-            inventory.append({**source, 'status': 'duplicate'})
-            continue
-        seen.add(identity)
+            if not recovering:inventory.append({**source, 'status': 'duplicate'})
+        else:
+            representatives.append(dict(source));seen.add(identity)
+    queue = []
+    visited = {(_source_identity(x), x.get('sheet'), x.get('row_offset', 0)) for x in previews}
+    for source in representatives:
+        old = [x for x in previews if _source_identity(x) == _source_identity(source)]
+        if recovering and old:
+            sheets = old[0].get('sheets', [])
+            queue += [{**source, 'sheet': sheet} for sheet in sheets
+                      if (_source_identity(source), sheet, 0) not in visited]
+            # Retry an inconclusive sampled trajectory with a new bounded row window.
+            ids = {x['source_id'] for x in old}
+            if any(e.get('source_id') in ids and 'repeated' in str(e.get('reason', ''))
+                   for e in prior.get('mapping_errors', []) if isinstance(e, dict)):
+                for sample in old:
+                    if sample.get('file'):
+                        queue.append({**source, 'sheet': sample.get('sheet'), 'row_offset': sample.get('row_offset', 0)+11})
+        elif not recovering or not old:
+            queue.append(source)
+    queue.sort(key=_recovery_priority if recovering else _priority)
+    while queue:
+        source = queue.pop(0)
         if source['format'] not in {'.csv', '.tsv', '.xlsx', 'table', 'figure'}:
-            inventory.append({**source, 'status': 'unsupported_format'})
+            if not recovering:inventory.append({**source, 'status': 'unsupported_format'})
             continue
-        if len(previews) >= budget:
-            inventory.append({**source, 'status': 'budget_limited'})
+        key = (_source_identity(source), source.get('sheet'), source.get('row_offset', 0))
+        if key in visited:continue
+        if len(previews)-start >= budget:
+            if not recovering:inventory.append({**source, 'status': 'budget_limited'})
             continue
         if source.get('file'):
-            result = box.call('peek_table', {'url': source['url'], 'file': source['file']})['result']
-            sheets = result.get('sheets', [])
-            selections = [None] + [s for s in sheets if s != result.get('sheet')][:2]
-            for sheet in selections:
-                if len(previews) >= budget:
-                    break
-                if sheet is not None:
-                    result = box.call('peek_table', {'url': source['url'], 'file': source['file'], 'sheet': sheet})['result']
-                sid = source['source_id'] + (f'-sheet-{sheets.index(sheet)}' if sheet is not None else '')
-                preview = {**source, 'source_id': sid, 'sheet': result.get('sheet'),
-                           'head': result.get('head', []), 'error': result.get('error')}
-                previews.append(preview)
-                inventory.append({k: v for k, v in {**preview, 'status': 'inaccessible' if preview['error'] else 'previewed'}.items() if k != 'head'})
+            args = {'url': source['url'], 'file': source['file']}
+            args.update({k: source[k] for k in ('sheet', 'row_offset') if source.get(k)})
+            result = box.call('peek_table', args)['result']
+            sheet, sheets = result.get('sheet'), result.get('sheets', [])
+            key = (_source_identity(source), sheet, source.get('row_offset', 0))
+            if key in visited:continue
+            sid = source['source_id']
+            if source.get('sheet') is not None:sid += f"-sheet-{sheets.index(sheet)}" if sheet in sheets else '-sheet-unknown'
+            if source.get('row_offset'):sid += f"-rows-{source['row_offset']}"
+            preview = {**source, 'source_id': sid, 'sheet': sheet, 'sheets': sheets,
+                       'row_offset': source.get('row_offset', 0), 'head': result.get('head', []), 'error': result.get('error')}
+            if not recovering and source.get('sheet') is None:
+                queue[:0] = [{**source, 'sheet': x} for x in sheets if x != sheet][:2]
+            status = 'inaccessible' if preview['error'] else 'previewed'
         elif source['format'] == 'table':
             result = inspect_source(box, section=source['section'], table=source['table'], relevance_quote=source['relevance_quote'])
-            previews.append({**source, 'head': result.get('preview', []), 'error': result.get('reason')})
-            inventory.append({**source, 'status': 'previewed' if result.get('preview') else 'unpreviewable', 'reason': result.get('reason')})
+            preview = {**source, 'head': result.get('preview', []), 'error': result.get('reason')}
+            status = 'previewed' if preview['head'] else 'unpreviewable'
         else:
-            previews.append({**source, 'head': [], 'error': None})
-            inventory.append({**source, 'status': 'caption_only'})
-    usable = {s['source_id']: s for s in previews if s.get('head') or s['format'] == 'figure'}
+            preview = {**source, 'head': [], 'error': None};status = 'caption_only'
+        visited.add(key);previews.append(preview)
+        inventory = [entry for entry in inventory if not (entry['source_id'] == preview['source_id'] and entry['status'] == 'budget_limited')]
+        inventory.append({k: v for k, v in {**preview, 'status': status}.items() if k != 'head'})
+    usable = {s['source_id']: s for s in previews[start:] if s.get('head') or s['format'] == 'figure'}
     errors, verified, decisions = [], [], []
     if usable:
         columns = sorted({str(cell).strip() for source in usable.values() for cell in (source.get('head') or [[]])[0] if cell})
@@ -105,7 +144,7 @@ def inspect_data(state, ctx):
                                  status='irrelevant' if mapping.get('relevance') == 'other' else 'uncertain')
                 if mapping.get('relevance') != 'individual_kinetics':
                     continue
-                args = {k: source[k] for k in ('url', 'file', 'section', 'table', 'figure', 'relevance_quote', 'sheet') if source.get(k)}
+                args = {k: source[k] for k in ('url', 'file', 'section', 'table', 'figure', 'relevance_quote', 'sheet', 'row_offset') if source.get(k)}
                 args.update({k: mapping.get(k, '') for k in ('id_column', 'time_column', 'value_column')})
                 call = box.call('verify_data_access', args)
                 for entry in entries:
@@ -118,19 +157,17 @@ def inspect_data(state, ctx):
             errors = new_errors
             if verified or not errors:
                 break
-    facts = {}
-    if verified:
-        evidence = [{'tool_call_id': c['id']} for c in verified]
-        facts = {'access': {'value': 'public', 'owner': 'locator', 'evidence': evidence},
-                 'data_exists': {'value': 'yes', 'owner': 'locator', 'evidence': evidence}}
     status = ('budget_limited' if any(s['status'] == 'budget_limited' for s in inventory) else
               'blocked' if catalog.get('error') else 'complete')
     return {'inspection': {'status': status, 'inventory': inventory, 'previews': previews,
-                           'mapping_errors': errors, 'mapping_decisions': decisions,
+                           'mapping_errors': prior.get('mapping_errors', []) + errors, 'mapping_decisions': prior.get('mapping_decisions', []) + decisions,
+                           'catalog': catalog, 'last_replan': state['replans'], 'last_new_previews': len(previews)-start,
+                           'followup_previews': prior.get('followup_previews', 0) + (len(previews)-start if recovering else 0),
+                           'recovery_attempts': prior.get('recovery_attempts', []) + ([{'replan': state['replans'], 'fields': state.get('missing_fields', []), 'new_previews': len(previews)-start}] if recovering else []),
                            'acquisition_status': catalog.get('status'),
                            'source_errors': catalog.get('source_errors', []) + ([catalog['error']] if catalog.get('error') else []),
-                           'verified_sources': len(verified)},
-            'facts': facts, 'tool_log': box.calls,
+                           'verified_sources': prior.get('verified_sources', 0) + len(verified)},
+            'tool_log': box.calls,
             **_done('inspect_data', f'{len(previews)} previews; {len(verified)} verified sources; {status}')}
 
 
@@ -183,8 +220,8 @@ def reconcile_fields(state, ctx):
     if label in {'NA', 'MO', 'DAI'} and not sources:
         return {'reconciliation': {'status': 'not_required', 'reason': 'scientific exclusion or KB relation; no verified data preview'},
                 **_done('reconcile_fields', 'no verified preview to reconcile for this exclusion/KB case')}
-    box = ToolBox(paper, 'reader', f"reconcile{state['replans']}", backend=getattr(ctx, 'tool_backend', None))
-    context = box.call('read_required_context', {})
+    box = ToolBox(paper, 'reader', f"reconcile{state['replans']}" + ("-post" if state.get("debate_round") == 3 else ""), backend=getattr(ctx, 'tool_backend', None))
+    context = box.call('read_required_context', {'fields': state.get('missing_fields', []), 'offset': state['replans']*4})
     log = state['tool_log'] + box.calls
     schema = deepcopy(owner_schema('reader'))
     item = deepcopy(EVIDENCE_ITEM)
@@ -256,11 +293,14 @@ def reconcile_fields(state, ctx):
             fields[field] = 'missing'
             if status != 'missing':
                 rejected.append(field)
+    old_quotes = {hit['quote'] for c in state['tool_log'] if c['tool'] == 'read_required_context'
+                  for hits in c['result'].get('snippets', {}).values() for hit in hits}
+    new_hits = sum(hit['quote'] not in old_quotes for hits in context['result']['snippets'].values() for hit in hits)
     facts = {k: {**v, 'owner': 'reader'} for k, v in out.get('facts', {}).items()
              if k in {'in_domain', 'empirical', 'granularity'}}
-    return {'facts': facts, 'necessary': fields, 'necessary_evidence': evidence,
+    return {'facts': facts if state.get('debate_round', 0) != 3 else {}, 'necessary': fields, 'necessary_evidence': evidence,
             'identifier_assignments': assignments,
-            'reconciliation': {'status': 'complete', 'rejected_fields': rejected,
+            'reconciliation': {'status': 'complete', 'new_context_hits': new_hits, 'rejected_fields': rejected,
                                'missing_reasons': {k: ('Supplied field evidence failed the exact-quote/tool-reference check' if k in rejected else
                                     out.get('missing_reasons', {}).get(k) or 'Field not established with valid evidence')
                                                    for k, v in fields.items() if v == 'missing'},
