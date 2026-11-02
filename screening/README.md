@@ -352,3 +352,19 @@ Use `--paper p2` to run one paper and `--interactive` to answer curator question
 Mock responses test workflow paths, not model accuracy. Real models can misinterpret evidence, and the verifier checks citation validity rather than proving every interpretation.
 
 Without `--interactive`, curator questions are answered automatically using the expected fixture label. These decisions are marked `demo_auto_curator` in the shared index. Use `label.derived` to assess the agents before curator correction; `label.status` is the final recorded decision.
+
+### Local model memory and service failures
+
+Local Ollama calls are serialized within the screening process and use
+`keep_alive=0`, unloading each model after its response. This avoids retaining
+several model/context caches between owner calls, at the cost of reload latency.
+It does not constrain other processes using Ollama or other local applications.
+Models, prompt/schema inputs and token budgets are unchanged.
+
+An empty response without completion metadata or an Ollama service error gets
+one explicit model unload and bounded retry. Only an explicit unsupported
+thinking-option error uses the compatibility fallback. If backend recovery fails,
+the client is quarantined and the desk saves the failed entry plus completed
+records, then stops before attempting more papers. A stopped summary can contain
+fewer rows than the desk; check its final error before resuming. Normal malformed
+JSON retains the existing bounded retry and truncation handling.

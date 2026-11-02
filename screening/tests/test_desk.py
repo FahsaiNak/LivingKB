@@ -234,3 +234,22 @@ def test_desk_writes_checkable_contact_tasks_without_resetting_checks(tmp_path):
     tasks.write_text(tasks.read_text().replace('- [ ]', '- [x]'))
     run_desk(desk, inbox, out, prepare, screen, resume=True)
     assert '- [x] `10.1000/one`' in tasks.read_text()
+
+
+def test_backend_failure_preserves_partial_and_stops_remaining_desk(tmp_path):
+    from core.llm import LLMBackendError
+
+    desk=tmp_path/'desk.json'
+    desk.write_text(json.dumps([{'doi':'10.1000/one'},{'doi':'10.1000/two'},{'doi':'10.1000/three'}]))
+    inbox=tmp_path/'inbox';prepared=[]
+    def prepare(doi):
+        prepared.append(doi)
+        return publish(inbox,pid='p1' if doi.endswith('one') else 'p2',doi=doi)
+    def screen(pid):
+        if pid=='p2':raise LLMBackendError('empty backend response after recovery')
+        return {'label':{'status':'NA','derived':'NA'},'review':{'required':False,'curator':None}}
+    rows=run_desk(desk,inbox,tmp_path/'out',prepare,screen)
+    assert prepared==['10.1000/one','10.1000/two']
+    assert len(rows)==2 and rows[0]['status']=='screened'
+    assert rows[1]['status']=='screening_failed' and 'LLMBackendError' in rows[1]['error']
+    assert json.loads((tmp_path/'out/summary.json').read_text())==rows

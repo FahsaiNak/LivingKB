@@ -161,3 +161,129 @@ def test_malformed_json_retry_stays_bounded_and_reports_diagnostics(monkeypatch)
     with pytest.raises(LLMError, match='done_reason=stop, output_tokens=25, content_chars=0'):
         llm.complete('critic', 'p5', 'system', 'user', {'type': 'object'})
     assert llm.usage['calls'] == 2
+
+
+def test_empty_backend_response_unloads_before_bounded_recovery(monkeypatch):
+    class Client:
+        def __init__(self, **kwargs):
+            self.calls = 0
+            self.recovered = False
+
+        def chat(self, **kwargs):
+            assert kwargs['keep_alive'] == 0
+            self.calls += 1
+            if self.calls == 1:
+                return SimpleNamespace(message=SimpleNamespace(content=''), done_reason=None,
+                                       prompt_eval_count=None, eval_count=None)
+            assert self.recovered
+            return SimpleNamespace(message=SimpleNamespace(content='{}'), done_reason='stop',
+                                   prompt_eval_count=1, eval_count=1)
+
+        def generate(self, **kwargs):
+            assert kwargs == {'model': 'qwen3:4b', 'keep_alive': 0}
+            self.recovered = True
+
+    monkeypatch.setattr('ollama.Client', Client)
+    llm = OllamaLLM(Config())
+    assert llm.complete('reader.step', 'p1', 'system', 'user', {'type': 'object'}) == {}
+    assert llm.client.calls == 2
+
+
+def test_repeated_backend_failure_quarantines_client(monkeypatch):
+    from core.llm import LLMBackendError
+
+    class Client:
+        def __init__(self, **kwargs):
+            self.calls = 0
+            self.unloads = 0
+
+        def chat(self, **kwargs):
+            self.calls += 1
+            return SimpleNamespace(message=SimpleNamespace(content=''), done_reason=None,
+                                   prompt_eval_count=None, eval_count=None)
+
+        def generate(self, **kwargs):
+            self.unloads += 1
+
+    monkeypatch.setattr('ollama.Client', Client)
+    llm = OllamaLLM(Config())
+    for role in ['reader.step', 'locator.step']:
+        with pytest.raises(LLMBackendError, match='empty backend response'):
+            llm.complete(role, 'p1', 'system', 'user', {'type': 'object'})
+    assert llm.client.calls == 2 and llm.client.unloads == 1
+
+
+def test_compute_error_does_not_use_thinking_fallback(monkeypatch):
+    import ollama
+    from core.llm import LLMBackendError
+
+    class Client:
+        def __init__(self, **kwargs):
+            self.calls = 0
+
+        def chat(self, **kwargs):
+            assert 'think' in kwargs
+            self.calls += 1
+            raise ollama.ResponseError('Compute error.', status_code=500)
+
+        def generate(self, **kwargs):
+            pass
+
+    monkeypatch.setattr('ollama.Client', Client)
+    llm = OllamaLLM(Config())
+    with pytest.raises(LLMBackendError, match='Compute error'):
+        llm.complete('reader.step', 'p1', 'system', 'user', {'type': 'object'})
+    assert llm.client.calls == 2
+
+
+def test_unsupported_thinking_option_still_falls_back(monkeypatch):
+    import ollama
+
+    class Client:
+        def __init__(self, **kwargs):
+            pass
+
+        def chat(self, **kwargs):
+            if 'think' in kwargs:
+                raise ollama.ResponseError('model does not support thinking', status_code=400)
+            return SimpleNamespace(message=SimpleNamespace(content='{}'),
+                                   prompt_eval_count=1, eval_count=1)
+
+    monkeypatch.setattr('ollama.Client', Client)
+    assert OllamaLLM(Config()).complete('planner', 'p1', 'system', 'user', {'type': 'object'}) == {}
+
+
+def test_model_calls_are_serialized_across_clients(monkeypatch):
+    import threading
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    active = 0
+    peak = 0
+    guard = threading.Lock()
+
+    class Client:
+        def __init__(self, **kwargs):
+            pass
+
+        def chat(self, **kwargs):
+            nonlocal active, peak
+            assert kwargs['keep_alive'] == 0
+            with guard:
+                active += 1
+                peak = max(peak, active)
+            time.sleep(0.02)
+            with guard:
+                active -= 1
+            return SimpleNamespace(message=SimpleNamespace(content='{}'),
+                                   prompt_eval_count=1, eval_count=1)
+
+    monkeypatch.setattr('ollama.Client', Client)
+    clients = [OllamaLLM(Config()), OllamaLLM(Config())]
+    start = threading.Barrier(2)
+    def run(client):
+        start.wait()
+        return client.complete('planner', 'p1', 'system', 'user', {'type': 'object'})
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        assert list(pool.map(run, clients)) == [{}, {}]
+    assert peak == 1

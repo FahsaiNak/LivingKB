@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 from langgraph.graph import StateGraph, START, END
 
 from core.paper import load_paper
+from core.llm import LLMBackendError
 from desk import load_desk
 
 
@@ -56,6 +57,7 @@ class DeskState(TypedDict, total=False):
     error: str
     rows: list
     skip: bool
+    backend_failed: bool
 
 
 def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, resume=False):
@@ -106,6 +108,8 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
             record = screen_fn(state['preparation']['paper_id'])
             status = 'pending_review' if record['review']['required'] and not record['review']['curator'] else 'screened'
             return {'record':record, 'status':status}
+        except LLMBackendError as exc:
+            return {'record':None, 'status':'screening_failed', 'error':f'{type(exc).__name__}: {exc}', 'backend_failed':True}
         except Exception as exc:
             return {'record':None, 'status':'screening_failed', 'error':f'{type(exc).__name__}: {exc}'}
 
@@ -153,7 +157,8 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
         if acquire_fn and s.get('record') and s['record']['label']['status'] in {'DE','DE-NEA','DME','DAI'}
         else 'persist_result')
     graph.add_edge('acquire_data', 'persist_result')
-    graph.add_conditional_edges('persist_result', lambda s:'prepare_paper' if s['index']<len(s['entries']) else END)
+    graph.add_conditional_edges('persist_result', lambda s:'prepare_paper'
+        if not s.get('backend_failed') and s['index']<len(s['entries']) else END)
     count = len(load_desk(desk_path))
     result = graph.compile().invoke({}, {'recursion_limit':max(10, count * 4 + 5)})
     if not count:

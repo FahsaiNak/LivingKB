@@ -22,6 +22,13 @@ class LLMError(RuntimeError):
     pass
 
 
+class LLMBackendError(LLMError):
+    """Inference service remains unhealthy after bounded recovery."""
+
+
+_inference_lock = threading.Lock()
+
+
 def _new_usage():
     return {"calls": 0, "by_model": {}, "prompt_tokens": 0, "output_tokens": 0, "seconds": 0.0}
 
@@ -59,12 +66,26 @@ class OllamaLLM:
         self.ResponseError = ollama.ResponseError
         self.usage = _new_usage()
         self.lock = threading.Lock()
+        self.backend_error = None
 
     def complete(self, role, paper_id, system, user, schema, temperature=0.0,
                  tier="small", want_probs=False):
+        # Owner agents may run concurrently; model residency must not.
+        with _inference_lock:
+            if self.backend_error:
+                raise LLMBackendError(self.backend_error)
+            try:
+                return self._complete(role, paper_id, system, user, schema,
+                                      temperature, tier, want_probs)
+            except LLMBackendError as exc:
+                self.backend_error = str(exc)
+                raise
+
+    def _complete(self, role, paper_id, system, user, schema, temperature,
+                  tier, want_probs):
         model = self.cfg.model_for(role, tier)
         system += "\n\nReturn one complete JSON object matching this schema:\n" + json.dumps(schema)
-        kwargs = dict(model=model, format=schema,
+        kwargs = dict(model=model, format=schema, keep_alive=0,
                       messages=[{"role": "system", "content": system},
                                 {"role": "user", "content": user}],
                       options={"temperature": temperature, "num_ctx": self.cfg.num_ctx,
@@ -76,10 +97,26 @@ class OllamaLLM:
         for attempt in range(2):  # one retry on malformed or truncated JSON
             t0 = time.time()
             try:
-                resp = self.client.chat(think=thinking, **kwargs)
-            except self.ResponseError:
-                resp = self.client.chat(**kwargs)  # model without a thinking switch
-            self._tally(model, resp, time.time() - t0)
+                try:
+                    resp = self.client.chat(think=thinking, **kwargs)
+                except self.ResponseError as exc:
+                    message = str(exc).lower()
+                    if 'think' not in message or not any(s in message for s in ('does not support', 'not supported', 'unsupported')):
+                        raise
+                    resp = self.client.chat(**kwargs)
+                self._tally(model, resp, time.time() - t0)
+                if getattr(resp, 'error', None):
+                    raise LLMBackendError(str(resp.error))
+                if not resp.message.content and not getattr(resp, 'done_reason', None) and resp.eval_count is None:
+                    raise LLMBackendError('empty backend response (no completion metadata)')
+            except (self.ResponseError, ConnectionError, LLMBackendError) as exc:
+                if attempt:
+                    raise LLMBackendError(f'{role}: model {model} backend failed after recovery: {exc}') from exc
+                try:
+                    self.client.generate(model=model, keep_alive=0)
+                except Exception as recovery_error:
+                    raise LLMBackendError(f'{role}: model {model} recovery failed: {recovery_error}; original: {exc}') from recovery_error
+                continue
             try:
                 out = json.loads(resp.message.content)
             except json.JSONDecodeError as e:
