@@ -1,0 +1,1664 @@
+{
+  "run": "screening/outputs/opkc-required-inspection-screening-20261101",
+  "commit": "eef0bc0d325d9740b3579386c10fbf697d98fb8e",
+  "targets": 29,
+  "prepared": 25,
+  "statuses": {
+    "screened": 9,
+    "pending_review": 16,
+    "awaiting_full_text": 4
+  },
+  "labels": {
+    "DE": 3,
+    "DME": 15,
+    "MO": 5,
+    "NA": 2
+  },
+  "valid_records": 25,
+  "pending_human_reviews": 16,
+  "finalized_human_reviews": 0,
+  "contact_tasks": 0,
+  "evaluation_post_hoc": {
+    "eligible": 29,
+    "predicted": 25,
+    "matched": 3,
+    "unmapped": 0,
+    "prediction_accuracy": 0.12,
+    "end_to_end_accuracy": 0.10344827586206896
+  },
+  "paired_changes": {
+    "DME -> DE": 3,
+    "DME -> DME": 15,
+    "DME -> MO": 3,
+    "MO -> MO": 2,
+    "NA -> NA": 1,
+    "MO -> NA": 1
+  },
+  "audit_passes": {
+    "schema_valid": 25,
+    "paper_hash_valid": 25,
+    "tier_full_path": 25,
+    "inspection_before_verifier": 25,
+    "preview_budget": 25,
+    "mapping_attempt_budget": 25,
+    "mapping_source_ids": 25,
+    "inventory_sources_real": 25,
+    "necessary_quote_checks": 25,
+    "dme_review": 25,
+    "no_curator_answers": 25,
+    "missing_retries": 22,
+    "verified_columns_actual": 25,
+    "worksheets_actual": 25,
+    "acquired_source_hashes": 25,
+    "handoff_source_hashes": 25
+  },
+  "audit_issues": [
+    {
+      "doi": "10.1101/2020.03.06.20031856",
+      "check": "missing_retries"
+    },
+    {
+      "doi": "10.1093/cid/ciaa424",
+      "check": "missing_retries"
+    },
+    {
+      "doi": "10.1101/2020.03.09.20032896",
+      "check": "missing_retries"
+    }
+  ],
+  "inspection_statuses": {
+    "budget_limited": 15,
+    "complete": 10
+  },
+  "inventory_statuses": {
+    "verified": 18,
+    "uncertain": 23,
+    "previewed": 13,
+    "budget_limited": 298,
+    "unsupported_format": 475,
+    "duplicate": 424,
+    "unverified": 23,
+    "irrelevant": 36,
+    "source_verified": 7,
+    "caption_only": 12,
+    "inaccessible": 7,
+    "unpreviewable": 2
+  },
+  "preview_count": 141,
+  "mapping_errors": 23,
+  "verification_calls": {
+    "verified": 24,
+    "unverified": 64,
+    "source_verified": 7
+  },
+  "papers_with_verification_calls": 25,
+  "papers_with_verified_sources": 13,
+  "extraction_methods": {
+    "read_spreadsheet": 9,
+    "read_csv": 15,
+    "digitize_figure": 7
+  },
+  "acquisition_statuses": {
+    "acquired": 2,
+    "resource_limited": 1,
+    "not_run": 11,
+    "partial": 15
+  },
+  "acquired_file_hashes_checked": 400,
+  "model_responses": 877,
+  "prompt_tokens": 1810907,
+  "output_tokens": 207719,
+  "models": {
+    "granite4.1:3b": 181,
+    "qwen3:4b": 679,
+    "gemma4:12b": 17
+  },
+  "model_roles_completed": {
+    "router": 25,
+    "planner": 56,
+    "librarian.step": 68,
+    "reader.step": 238,
+    "locator.step": 251,
+    "librarian.final": 32,
+    "reader.final": 52,
+    "locator.final": 35,
+    "locator.map_sources": 39,
+    "reader.reconcile": 52,
+    "critic": 14,
+    "reader.defend.step": 9,
+    "reader.defend": 3,
+    "critic.final": 3
+  },
+  "event_counts": {
+    "run_started": 1,
+    "model_started": 877,
+    "model_completed": 877,
+    "tool_started": 611,
+    "tool_completed": 611,
+    "run_completed": 1
+  },
+  "screening_tool_calls": {
+    "kb_lookup": 28,
+    "list_sections": 59,
+    "list_data_sources": 31,
+    "read_section": 139,
+    "find_data_links": 40,
+    "list_repo_files": 36,
+    "peek_table": 120,
+    "verify_data_access": 95,
+    "read_required_context": 54,
+    "search_paper": 9
+  },
+  "baseline_sha256": "ad6336965ede4ccb98bdedc935350d7f19c5dee03b98c1145a8a6841251b792a",
+  "papers": [
+    {
+      "doi": "10.1038/s41564-022-01105-z",
+      "status": "screened",
+      "previous_label": "DME",
+      "error": null,
+      "label": "DE",
+      "canonical_doi": "10.1038/s41564-022-01105-z",
+      "schema_valid": true,
+      "review_required": false,
+      "review_reasons": [],
+      "rule": "R4: eligible data publicly accessible; extraction permitted",
+      "missing_fields": [],
+      "missing_reasons": {},
+      "rejected_fields": [],
+      "replans": 0,
+      "inspection_status": "budget_limited",
+      "previews": 6,
+      "verification_calls": 1,
+      "verified_calls": 1,
+      "mapping_errors": [],
+      "access_issues": [],
+      "human_tasks": [],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1038/s41467-023-41941-z",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "label": "DME",
+      "canonical_doi": "10.1038/s41467-023-41941-z",
+      "schema_valid": true,
+      "review_required": true,
+      "review_reasons": [
+        "Required fields unresolved after targeted retries: time_relative_to_day0, pathogen_load, assay_type",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R6b: required information not established",
+      "missing_fields": [
+        "time_relative_to_day0",
+        "pathogen_load",
+        "assay_type"
+      ],
+      "missing_reasons": {
+        "time_relative_to_day0": "No explicit statement about day 0 onset or time relative to day 0 in the paper. The paper mentions 'TestDateIndex' but does not define what this index represents in relation to day 0.",
+        "pathogen_load": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "assay_type": "Supplied field evidence failed the exact-quote/tool-reference check"
+      },
+      "rejected_fields": [
+        "pathogen_load",
+        "assay_type"
+      ],
+      "replans": 2,
+      "inspection_status": "complete",
+      "previews": 5,
+      "verification_calls": 2,
+      "verified_calls": 1,
+      "mapping_errors": [
+        {
+          "source_id": "paper-1",
+          "reason": "map individual_id, time and measurement to exact preview headers"
+        }
+      ],
+      "access_issues": [],
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending"
+        }
+      ],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1371/journal.pbio.3002463",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "label": "MO",
+      "canonical_doi": "10.1371/journal.pbio.3002463",
+      "schema_valid": true,
+      "review_required": true,
+      "review_reasons": [
+        "figure location verified; extraction method needs visual confirmation"
+      ],
+      "rule": "R2: no new empirical data",
+      "missing_fields": [
+        "time_relative_to_day0",
+        "pathogen_load",
+        "individual_id_and_species"
+      ],
+      "missing_reasons": {
+        "time_relative_to_day0": "No explicit statement about day 0 onset/exposure in the paper; evidence only mentions 'exposure history' without defining day 0",
+        "pathogen_load": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "individual_id_and_species": "No explicit mention of individual IDs or species in the paper; only reference to 'participants' without identifiers"
+      },
+      "rejected_fields": [
+        "pathogen_load"
+      ],
+      "replans": 1,
+      "inspection_status": "complete",
+      "previews": 5,
+      "verification_calls": 1,
+      "verified_calls": 1,
+      "mapping_errors": [],
+      "access_issues": [],
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending"
+        }
+      ],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1126/sciimmunol.adj9285",
+      "status": "awaiting_full_text",
+      "previous_label": null,
+      "error": "available full-text routes exhausted; see attempts"
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00183-x",
+      "status": "screened",
+      "previous_label": "DME",
+      "error": null,
+      "label": "MO",
+      "canonical_doi": "10.1016/s1473-3099(24)00183-x",
+      "schema_valid": true,
+      "review_required": false,
+      "review_reasons": [],
+      "rule": "R2: no new empirical data",
+      "missing_fields": [
+        "time_relative_to_day0",
+        "assay_type"
+      ],
+      "missing_reasons": {
+        "time_relative_to_day0": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "assay_type": "Supplied field evidence failed the exact-quote/tool-reference check"
+      },
+      "rejected_fields": [
+        "time_relative_to_day0",
+        "assay_type"
+      ],
+      "replans": 0,
+      "inspection_status": "budget_limited",
+      "previews": 6,
+      "verification_calls": 10,
+      "verified_calls": 5,
+      "mapping_errors": [],
+      "access_issues": [],
+      "human_tasks": [],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1016/s2213-2600(22)00226-0",
+      "status": "screened",
+      "previous_label": "DME",
+      "error": null,
+      "label": "DE",
+      "canonical_doi": "10.1016/s2213-2600(22)00226-0",
+      "schema_valid": true,
+      "review_required": false,
+      "review_reasons": [],
+      "rule": "R4: eligible data publicly accessible; extraction permitted",
+      "missing_fields": [],
+      "missing_reasons": {},
+      "rejected_fields": [],
+      "replans": 2,
+      "inspection_status": "budget_limited",
+      "previews": 6,
+      "verification_calls": 4,
+      "verified_calls": 2,
+      "mapping_errors": [
+        {
+          "source_id": "paper-3",
+          "reason": "map individual_id, time and measurement to exact preview headers"
+        }
+      ],
+      "access_issues": [],
+      "human_tasks": [],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1128/jcm.01785-21",
+      "status": "screened",
+      "previous_label": "DME",
+      "error": null,
+      "label": "DE",
+      "canonical_doi": "10.1128/jcm.01785-21",
+      "schema_valid": true,
+      "review_required": false,
+      "review_reasons": [],
+      "rule": "R4: eligible data publicly accessible; extraction permitted",
+      "missing_fields": [],
+      "missing_reasons": {},
+      "rejected_fields": [],
+      "replans": 0,
+      "inspection_status": "budget_limited",
+      "previews": 6,
+      "verification_calls": 2,
+      "verified_calls": 2,
+      "mapping_errors": [],
+      "access_issues": [],
+      "human_tasks": [],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1126/scitranslmed.abo5019",
+      "status": "awaiting_full_text",
+      "previous_label": null,
+      "error": "available full-text routes exhausted; see attempts"
+    },
+    {
+      "doi": "10.1038/s41564-024-01668-z",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "label": "DME",
+      "canonical_doi": "10.1038/s41564-024-01668-z",
+      "schema_valid": true,
+      "review_required": true,
+      "review_reasons": [
+        "Required fields unresolved after targeted retries: pathogen, time_relative_to_day0, individual_id_and_species",
+        "unsupported after re-plans: access",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R0: evidence or access verification unresolved",
+      "missing_fields": [
+        "pathogen",
+        "time_relative_to_day0",
+        "individual_id_and_species"
+      ],
+      "missing_reasons": {
+        "pathogen": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "time_relative_to_day0": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "individual_id_and_species": "Supplied field evidence failed the exact-quote/tool-reference check"
+      },
+      "rejected_fields": [
+        "pathogen",
+        "time_relative_to_day0",
+        "individual_id_and_species"
+      ],
+      "replans": 2,
+      "inspection_status": "budget_limited",
+      "previews": 6,
+      "verification_calls": 2,
+      "verified_calls": 0,
+      "mapping_errors": [],
+      "access_issues": [
+        "public access requires a cited relevant-data preview from verify_data_access"
+      ],
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending"
+        }
+      ],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1038/s41591-022-01816-0",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "label": "DME",
+      "canonical_doi": "10.1038/s41591-022-01816-0",
+      "schema_valid": true,
+      "review_required": true,
+      "review_reasons": [
+        "Required fields unresolved after targeted retries: pathogen, pathogen_load",
+        "unsupported after re-plans: access",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R0: evidence or access verification unresolved",
+      "missing_fields": [
+        "pathogen",
+        "pathogen_load"
+      ],
+      "missing_reasons": {
+        "pathogen": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "pathogen_load": "Supplied field evidence failed the exact-quote/tool-reference check"
+      },
+      "rejected_fields": [
+        "pathogen",
+        "pathogen_load"
+      ],
+      "replans": 2,
+      "inspection_status": "complete",
+      "previews": 6,
+      "verification_calls": 5,
+      "verified_calls": 0,
+      "mapping_errors": [
+        {
+          "source_id": "file-3",
+          "reason": "preview does not demonstrate repeated measurements for an individual"
+        }
+      ],
+      "access_issues": [
+        "public access requires a cited relevant-data preview from verify_data_access"
+      ],
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending"
+        }
+      ],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1126/science.abi5273",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "label": "DME",
+      "canonical_doi": "10.1126/science.abi5273",
+      "schema_valid": true,
+      "review_required": true,
+      "review_reasons": [
+        "Required fields unresolved after targeted retries: time_relative_to_day0, pathogen_load, assay_type, individual_id_and_species",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R0: scientific eligibility uncertain",
+      "missing_fields": [
+        "time_relative_to_day0",
+        "pathogen_load",
+        "assay_type",
+        "individual_id_and_species"
+      ],
+      "missing_reasons": {
+        "time_relative_to_day0": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "pathogen_load": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "assay_type": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "individual_id_and_species": "Supplied field evidence failed the exact-quote/tool-reference check"
+      },
+      "rejected_fields": [
+        "time_relative_to_day0",
+        "pathogen_load",
+        "assay_type",
+        "individual_id_and_species"
+      ],
+      "replans": 2,
+      "inspection_status": "budget_limited",
+      "previews": 6,
+      "verification_calls": 3,
+      "verified_calls": 2,
+      "mapping_errors": [
+        {
+          "source_id": "paper-0",
+          "reason": "map individual_id, time and measurement to exact preview headers"
+        }
+      ],
+      "access_issues": [],
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending"
+        }
+      ],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1038/s41586-024-07849-4",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "label": "DME",
+      "canonical_doi": "10.1038/s41586-024-07849-4",
+      "schema_valid": true,
+      "review_required": true,
+      "review_reasons": [
+        "Required fields unresolved after targeted retries: time_relative_to_day0",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R0: scientific eligibility uncertain",
+      "missing_fields": [
+        "time_relative_to_day0"
+      ],
+      "missing_reasons": {
+        "time_relative_to_day0": "No explicit mention of day 0 or time relative to onset in the paper; the paper describes clinical signs and detection but does not specify time points relative to disease onset."
+      },
+      "rejected_fields": [],
+      "replans": 2,
+      "inspection_status": "budget_limited",
+      "previews": 6,
+      "verification_calls": 8,
+      "verified_calls": 0,
+      "mapping_errors": [
+        {
+          "source_id": "file-3",
+          "reason": "map individual_id, time and measurement to exact preview headers"
+        },
+        {
+          "source_id": "file-21",
+          "reason": "map individual_id, time and measurement to exact preview headers"
+        },
+        {
+          "source_id": "file-21-sheet-1",
+          "reason": "map individual_id, time and measurement to exact preview headers"
+        },
+        {
+          "source_id": "file-21-sheet-2",
+          "reason": "map individual_id, time and measurement to exact preview headers"
+        }
+      ],
+      "access_issues": [],
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending"
+        }
+      ],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1038/s41586-024-08166-6",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "label": "DME",
+      "canonical_doi": "10.1038/s41586-024-08166-6",
+      "schema_valid": true,
+      "review_required": true,
+      "review_reasons": [
+        "Required fields unresolved after targeted retries: units",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R6b: required information not established",
+      "missing_fields": [
+        "units"
+      ],
+      "missing_reasons": {
+        "units": "Supplied field evidence failed the exact-quote/tool-reference check"
+      },
+      "rejected_fields": [
+        "units"
+      ],
+      "replans": 2,
+      "inspection_status": "budget_limited",
+      "previews": 6,
+      "verification_calls": 6,
+      "verified_calls": 6,
+      "mapping_errors": [],
+      "access_issues": [],
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending"
+        }
+      ],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1038/s41586-024-08063-y",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "label": "DME",
+      "canonical_doi": "10.1038/s41586-024-08063-y",
+      "schema_valid": true,
+      "review_required": true,
+      "review_reasons": [
+        "unsupported after re-plans: access",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R0: evidence or access verification unresolved",
+      "missing_fields": [],
+      "missing_reasons": {},
+      "rejected_fields": [],
+      "replans": 2,
+      "inspection_status": "budget_limited",
+      "previews": 6,
+      "verification_calls": 2,
+      "verified_calls": 0,
+      "mapping_errors": [
+        {
+          "source_id": "paper-3",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      ],
+      "access_issues": [
+        "public access requires a cited relevant-data preview from verify_data_access"
+      ],
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending"
+        }
+      ],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.7554/elife.92606.3",
+      "status": "screened",
+      "previous_label": "MO",
+      "error": null,
+      "label": "MO",
+      "canonical_doi": "10.7554/elife.92606",
+      "schema_valid": true,
+      "review_required": false,
+      "review_reasons": [],
+      "rule": "R2: no new empirical data",
+      "missing_fields": [],
+      "missing_reasons": {},
+      "rejected_fields": [],
+      "replans": 0,
+      "inspection_status": "budget_limited",
+      "previews": 6,
+      "verification_calls": 4,
+      "verified_calls": 0,
+      "mapping_errors": [
+        {
+          "source_id": "paper-1",
+          "reason": "individual, time and measurement must be distinct columns"
+        },
+        {
+          "source_id": "file-3",
+          "reason": "preview does not demonstrate repeated measurements for an individual"
+        }
+      ],
+      "access_issues": [
+        "public access requires a cited relevant-data preview from verify_data_access"
+      ],
+      "human_tasks": [],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1038/s41467-020-20568-4",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "label": "DME",
+      "canonical_doi": "10.1038/s41467-020-20568-4",
+      "schema_valid": true,
+      "review_required": true,
+      "review_reasons": [
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R6: data existence uncertain",
+      "missing_fields": [],
+      "missing_reasons": {},
+      "rejected_fields": [],
+      "replans": 0,
+      "inspection_status": "complete",
+      "previews": 6,
+      "verification_calls": 2,
+      "verified_calls": 0,
+      "mapping_errors": [
+        {
+          "source_id": "file-7",
+          "reason": "preview does not demonstrate repeated measurements for an individual"
+        }
+      ],
+      "access_issues": [],
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending"
+        }
+      ],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1101/2025.07.02.662782",
+      "status": "screened",
+      "previous_label": "NA",
+      "error": null,
+      "label": "NA",
+      "canonical_doi": "10.1101/2025.07.02.662782",
+      "schema_valid": true,
+      "review_required": false,
+      "review_reasons": [],
+      "rule": "R1b: no individual longitudinal kinetics",
+      "missing_fields": [
+        "pathogen",
+        "time_relative_to_day0",
+        "pathogen_load",
+        "units",
+        "assay_type",
+        "study_identifier",
+        "individual_id_and_species"
+      ],
+      "missing_reasons": {},
+      "rejected_fields": [],
+      "replans": 0,
+      "inspection_status": "budget_limited",
+      "previews": 6,
+      "verification_calls": 5,
+      "verified_calls": 0,
+      "mapping_errors": [],
+      "access_issues": [
+        "public access requires a cited relevant-data preview from verify_data_access"
+      ],
+      "human_tasks": [],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1038/s41467-025-61553-z",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "label": "DME",
+      "canonical_doi": "10.1038/s41467-025-61553-z",
+      "schema_valid": true,
+      "review_required": true,
+      "review_reasons": [
+        "Required fields unresolved after targeted retries: pathogen, time_relative_to_day0, pathogen_load, units",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R6: data existence uncertain",
+      "missing_fields": [
+        "pathogen",
+        "time_relative_to_day0",
+        "pathogen_load",
+        "units"
+      ],
+      "missing_reasons": {
+        "pathogen": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "time_relative_to_day0": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "pathogen_load": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "units": "Supplied field evidence failed the exact-quote/tool-reference check"
+      },
+      "rejected_fields": [
+        "pathogen",
+        "time_relative_to_day0",
+        "pathogen_load",
+        "units"
+      ],
+      "replans": 2,
+      "inspection_status": "budget_limited",
+      "previews": 6,
+      "verification_calls": 4,
+      "verified_calls": 0,
+      "mapping_errors": [
+        {
+          "source_id": "paper-0",
+          "reason": "map individual_id, time and measurement to exact preview headers"
+        }
+      ],
+      "access_issues": [],
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending"
+        }
+      ],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1038/s41564-025-01998-6",
+      "status": "screened",
+      "previous_label": "DME",
+      "error": null,
+      "label": "MO",
+      "canonical_doi": "10.1038/s41564-025-01998-6",
+      "schema_valid": true,
+      "review_required": false,
+      "review_reasons": [],
+      "rule": "R2: no new empirical data",
+      "missing_fields": [
+        "pathogen_load"
+      ],
+      "missing_reasons": {
+        "pathogen_load": "Supplied field evidence failed the exact-quote/tool-reference check"
+      },
+      "rejected_fields": [
+        "pathogen_load"
+      ],
+      "replans": 2,
+      "inspection_status": "budget_limited",
+      "previews": 6,
+      "verification_calls": 8,
+      "verified_calls": 0,
+      "mapping_errors": [
+        {
+          "source_id": "file-4-sheet-1",
+          "reason": "map individual_id, time and measurement to exact preview headers"
+        },
+        {
+          "source_id": "file-4-sheet-2",
+          "reason": "individual, time and measurement must be distinct columns"
+        },
+        {
+          "source_id": "file-4",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      ],
+      "access_issues": [
+        "public access requires a cited relevant-data preview from verify_data_access"
+      ],
+      "human_tasks": [],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1371/journal.ppat.1012171",
+      "status": "screened",
+      "previous_label": "MO",
+      "error": null,
+      "label": "NA",
+      "canonical_doi": "10.1371/journal.ppat.1012171",
+      "schema_valid": true,
+      "review_required": false,
+      "review_reasons": [],
+      "rule": "R1b: no individual longitudinal kinetics",
+      "missing_fields": [],
+      "missing_reasons": {},
+      "rejected_fields": [],
+      "replans": 1,
+      "inspection_status": "budget_limited",
+      "previews": 6,
+      "verification_calls": 6,
+      "verified_calls": 5,
+      "mapping_errors": [
+        {
+          "source_id": "paper-0",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      ],
+      "access_issues": [],
+      "human_tasks": [],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1093/cid/ciaa344",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "label": "DME",
+      "canonical_doi": "10.1093/cid/ciaa344",
+      "schema_valid": true,
+      "review_required": true,
+      "review_reasons": [
+        "unsupported after re-plans: kb_relation",
+        "rejection label NA without Critic agreement",
+        "figure location verified; extraction method needs visual confirmation",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R0: unresolved evidence or exclusion; curator must decide",
+      "missing_fields": [
+        "pathogen_load",
+        "units",
+        "assay_type",
+        "individual_id_and_species"
+      ],
+      "missing_reasons": {
+        "pathogen_load": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "units": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "assay_type": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "individual_id_and_species": "Supplied field evidence failed the exact-quote/tool-reference check"
+      },
+      "rejected_fields": [
+        "pathogen_load",
+        "units",
+        "assay_type",
+        "individual_id_and_species"
+      ],
+      "replans": 2,
+      "inspection_status": "complete",
+      "previews": 4,
+      "verification_calls": 2,
+      "verified_calls": 1,
+      "mapping_errors": [
+        {
+          "source_id": "paper-0",
+          "reason": "map individual_id, time and measurement to exact preview headers"
+        }
+      ],
+      "access_issues": [],
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending"
+        }
+      ],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1101/2020.03.06.20031856",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "label": "DME",
+      "canonical_doi": "10.1016/j.micinf.2020.05.008",
+      "schema_valid": true,
+      "review_required": true,
+      "review_reasons": [
+        "rejection label MO without Critic agreement",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R0: unresolved evidence or exclusion; curator must decide",
+      "missing_fields": [
+        "time_relative_to_day0",
+        "pathogen_load",
+        "units",
+        "assay_type",
+        "individual_id_and_species"
+      ],
+      "missing_reasons": {},
+      "rejected_fields": [],
+      "replans": 1,
+      "inspection_status": "complete",
+      "previews": 6,
+      "verification_calls": 4,
+      "verified_calls": 0,
+      "mapping_errors": [
+        {
+          "source_id": "paper-2",
+          "reason": "individual, time and measurement must be distinct columns"
+        },
+        {
+          "source_id": "paper-3",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      ],
+      "access_issues": [],
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending"
+        }
+      ],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": false,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1093/cid/ciaa310",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "label": "DME",
+      "canonical_doi": "10.1093/cid/ciaa310",
+      "schema_valid": true,
+      "review_required": true,
+      "review_reasons": [
+        "Required fields unresolved after targeted retries: pathogen, units, assay_type, individual_id_and_species",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R0: scientific eligibility uncertain",
+      "missing_fields": [
+        "pathogen",
+        "units",
+        "assay_type",
+        "individual_id_and_species"
+      ],
+      "missing_reasons": {
+        "pathogen": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "units": "No explicit mention of units in the paper",
+        "assay_type": "No explicit mention of assay type in the paper",
+        "individual_id_and_species": "Supplied field evidence failed the exact-quote/tool-reference check"
+      },
+      "rejected_fields": [
+        "pathogen",
+        "individual_id_and_species"
+      ],
+      "replans": 2,
+      "inspection_status": "complete",
+      "previews": 5,
+      "verification_calls": 6,
+      "verified_calls": 0,
+      "mapping_errors": [
+        {
+          "source_id": "paper-4",
+          "reason": "map individual_id, time and measurement to exact preview headers"
+        }
+      ],
+      "access_issues": [],
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending"
+        }
+      ],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1038/s41586-020-2196-x",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "label": "DME",
+      "canonical_doi": "10.1038/s41586-020-2196-x",
+      "schema_valid": true,
+      "review_required": true,
+      "review_reasons": [
+        "Required fields unresolved after targeted retries: pathogen, time_relative_to_day0, pathogen_load",
+        "figure location verified; extraction method needs visual confirmation",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R6b: required information not established",
+      "missing_fields": [
+        "pathogen",
+        "time_relative_to_day0",
+        "pathogen_load"
+      ],
+      "missing_reasons": {
+        "pathogen": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "time_relative_to_day0": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "pathogen_load": "Supplied field evidence failed the exact-quote/tool-reference check"
+      },
+      "rejected_fields": [
+        "pathogen",
+        "time_relative_to_day0",
+        "pathogen_load"
+      ],
+      "replans": 2,
+      "inspection_status": "complete",
+      "previews": 5,
+      "verification_calls": 2,
+      "verified_calls": 1,
+      "mapping_errors": [
+        {
+          "source_id": "paper-4",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      ],
+      "access_issues": [],
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending"
+        }
+      ],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1093/cid/ciaa424",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "label": "DME",
+      "canonical_doi": "10.1093/cid/ciaa424",
+      "schema_valid": true,
+      "review_required": true,
+      "review_reasons": [
+        "rejection label MO without Critic agreement",
+        "figure location verified; extraction method needs visual confirmation",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R0: unresolved evidence or exclusion; curator must decide",
+      "missing_fields": [
+        "time_relative_to_day0",
+        "pathogen_load",
+        "units",
+        "assay_type",
+        "individual_id_and_species"
+      ],
+      "missing_reasons": {
+        "time_relative_to_day0": "No explicit statement about time relative to day 0 in the paper; the paper describes symptom onset dates but does not define day 0 for the study.",
+        "pathogen_load": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "units": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "assay_type": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "individual_id_and_species": "No explicit mention of individual IDs or species in the paper; the paper focuses on aggregate data and does not provide individual-level identifiers."
+      },
+      "rejected_fields": [
+        "pathogen_load",
+        "units",
+        "assay_type"
+      ],
+      "replans": 1,
+      "inspection_status": "complete",
+      "previews": 4,
+      "verification_calls": 1,
+      "verified_calls": 1,
+      "mapping_errors": [],
+      "access_issues": [],
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending"
+        }
+      ],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": false,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1101/2020.03.09.20032896",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "label": "DME",
+      "canonical_doi": "10.1101/2020.03.09.20032896",
+      "schema_valid": true,
+      "review_required": true,
+      "review_reasons": [
+        "Required fields unresolved after targeted retries: pathogen, time_relative_to_day0, pathogen_load, units, assay_type, individual_id_and_species",
+        "figure location verified; extraction method needs visual confirmation",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R6b: required information not established",
+      "missing_fields": [
+        "pathogen",
+        "time_relative_to_day0",
+        "pathogen_load",
+        "units",
+        "assay_type",
+        "individual_id_and_species"
+      ],
+      "missing_reasons": {
+        "pathogen": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "time_relative_to_day0": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "pathogen_load": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "units": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "assay_type": "Supplied field evidence failed the exact-quote/tool-reference check",
+        "individual_id_and_species": "Supplied field evidence failed the exact-quote/tool-reference check"
+      },
+      "rejected_fields": [
+        "pathogen",
+        "time_relative_to_day0",
+        "pathogen_load",
+        "units",
+        "assay_type",
+        "individual_id_and_species"
+      ],
+      "replans": 1,
+      "inspection_status": "complete",
+      "previews": 5,
+      "verification_calls": 3,
+      "verified_calls": 3,
+      "mapping_errors": [],
+      "access_issues": [],
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending"
+        }
+      ],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": false,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1001/jama.2020.3786",
+      "status": "awaiting_full_text",
+      "previous_label": null,
+      "error": "available full-text routes exhausted; see attempts"
+    },
+    {
+      "doi": "10.1093/infdis/jiaf138",
+      "status": "screened",
+      "previous_label": "MO",
+      "error": null,
+      "label": "MO",
+      "canonical_doi": "10.1093/infdis/jiaf138",
+      "schema_valid": true,
+      "review_required": false,
+      "review_reasons": [],
+      "rule": "R2: no new empirical data",
+      "missing_fields": [
+        "pathogen",
+        "time_relative_to_day0",
+        "pathogen_load",
+        "units",
+        "assay_type",
+        "study_identifier",
+        "individual_id_and_species"
+      ],
+      "missing_reasons": {},
+      "rejected_fields": [],
+      "replans": 0,
+      "inspection_status": "budget_limited",
+      "previews": 6,
+      "verification_calls": 2,
+      "verified_calls": 0,
+      "mapping_errors": [
+        {
+          "source_id": "paper-4",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      ],
+      "access_issues": [
+        "public access requires a cited relevant-data preview from verify_data_access"
+      ],
+      "human_tasks": [],
+      "checks": {
+        "schema_valid": true,
+        "paper_hash_valid": true,
+        "tier_full_path": true,
+        "inspection_before_verifier": true,
+        "preview_budget": true,
+        "mapping_attempt_budget": true,
+        "mapping_source_ids": true,
+        "inventory_sources_real": true,
+        "necessary_quote_checks": true,
+        "dme_review": true,
+        "no_curator_answers": true,
+        "missing_retries": true,
+        "verified_columns_actual": true,
+        "worksheets_actual": true,
+        "acquired_source_hashes": true,
+        "handoff_source_hashes": true
+      }
+    },
+    {
+      "doi": "10.1073/pnas.0307506101",
+      "status": "awaiting_full_text",
+      "previous_label": null,
+      "error": "available full-text routes exhausted; see attempts"
+    }
+  ],
+  "preview_and_handoff_file_hashes_checked": 57,
+  "preview_and_handoff_file_hash_errors": [],
+  "mandatory_catalog_acquisition_statuses": {
+    "acquired": 4,
+    "resource_limited": 4,
+    "partial": 17
+  },
+  "comparison_note": "All 25 predictions paired. Missing-retry audit flags include two cases changed from scientific exclusion to gated DME and one post-Critic required-field gap; no code or outputs modified.",
+  "record_summary_sha256": "7615063e3a218aedd83eb1f6e294acf97468977972d834b85211945881c4ba85"
+}
