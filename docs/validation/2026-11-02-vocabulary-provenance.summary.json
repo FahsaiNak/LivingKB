@@ -1,0 +1,607 @@
+{
+  "kind": "saved-artifact component validation; not a full screening run",
+  "schema_version_tested": "1.5",
+  "implementation_commit": "40afc9f",
+  "production_kb": "Unavailable: user has not generated LivingKB snapshot yet.",
+  "test_kb": {
+    "path": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-vocabulary-provenance-validation-20261102/explicit-empty-test-kb.csv",
+    "sha256": "c620523f65a753f3892c358df474d15cc3f6be44adf34e42af61ce28eed01b22",
+    "scope": "Explicit empty test snapshot only; no production membership claims."
+  },
+  "regressions": {
+    "screening_passed": 187,
+    "retrieval_passed": 167,
+    "historical_1_4_records_valid_with_formats": 25
+  },
+  "reference_labels_used": false,
+  "full_benchmark_rerun": false,
+  "curator_approvals_supplied": false,
+  "original_134_summary_sha256": "ad6336965ede4ccb98bdedc935350d7f19c5dee03b98c1145a8a6841251b792a",
+  "source_29_summary_sha256": "3193996a2abc68a3e1fc131f5656c2df4428857599dfdd167b5828a0173c31b9",
+  "usage": {
+    "calls": 5,
+    "prompt_tokens": 35141,
+    "output_tokens": 7078,
+    "seconds": 152.0540370941162
+  },
+  "new_tool_calls": {
+    "10.1016/s2213-2600(22)00226-0": 4,
+    "10.7554/elife.92606": 4
+  },
+  "papers": [
+    {
+      "doi": "10.1016/s2213-2600(22)00226-0",
+      "title": "Onset and window of SARS-CoV-2 infectiousness and temporal correlation with symptom onset: a prospective, longitudinal, community cohort study",
+      "baseline_record_sha256": "248424d95641faf68268ccbd534f396fdccd92b94529be8e67fc6ec5d34c3251",
+      "paper_content_hash": "sha256:ba1ca3989e6c0374396b4f4de51f52e4e38f1cb1344ccbfdabc6f8e5113c243d",
+      "baseline_label": "DME",
+      "component_label": "DME",
+      "rule": "R0: database coverage unresolved",
+      "necessary_fields": {
+        "Pathogen": "present",
+        "TimeDays": "present",
+        "Biomarker": "present",
+        "BiomarkerQuantity": "present",
+        "AssayType": "present",
+        "Units": "present",
+        "DOI": "present",
+        "IndivID": "present",
+        "IndivSpecies": "present"
+      },
+      "reconciliation": {
+        "status": "complete",
+        "new_context_hits": 0,
+        "rejected_fields": [],
+        "missing_reasons": {},
+        "context_tool_call_id": "reader-reconcile0-1",
+        "source_tool_call_ids": [
+          "baseline-locator-0-5",
+          "baseline-locator-inspect-5"
+        ]
+      },
+      "data_provenance": {
+        "origin": "reused",
+        "sources": [],
+        "additional_data": "unknown",
+        "additions_evidence": [
+          {
+            "quote": "ATACCC enrolment spanned two separate time periods: ATACCC1 enrolled contacts from Sept 13, 2020, to March 31, 2021, during the SARS-CoV-2 pre-alpha and alpha variant waves; and ATACCC2 enrolled contacts from May 24, 2021, to Oct 28, 2021, ",
+            "section": "Methods",
+            "tool_call_id": "baseline-reader-0-1"
+          }
+        ],
+        "issues": [
+          "Source identifier, scope, evidence or artifact binding is not established.",
+          "Additional/no-additional observations claim lacks exact evidence."
+        ],
+        "basis_hash": "c7b7ce6a1eb2dbe86ae7ef0ee3acda9c37ded0de127aec9da092789380566f6f"
+      },
+      "data_coverage": {
+        "status": "unknown",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": [
+          "Relevant source-data origins are not fully established.",
+          "Source identifier, scope, evidence or artifact binding is not established.",
+          "Additional/no-additional observations claim lacks exact evidence."
+        ],
+        "snapshot_sha256": "c620523f65a753f3892c358df474d15cc3f6be44adf34e42af61ce28eed01b22",
+        "lookup_tool_call_ids": [
+          "librarian-provenance-0-16-1"
+        ],
+        "kb_records": []
+      },
+      "check_results": {
+        "opkc_compatibility": {
+          "status": "ready",
+          "missing_fields": [],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "eligible",
+          "label": null,
+          "rule": "Scientific inclusion established",
+          "deciding": []
+        },
+        "database_coverage": {
+          "status": "unknown",
+          "verified": false,
+          "critic_confirmed": false,
+          "additional_data": "unknown",
+          "matches": [],
+          "issues": [
+            "Relevant source-data origins are not fully established.",
+            "Source identifier, scope, evidence or artifact binding is not established.",
+            "Additional/no-additional observations claim lacks exact evidence."
+          ],
+          "snapshot_sha256": "c620523f65a753f3892c358df474d15cc3f6be44adf34e42af61ce28eed01b22",
+          "lookup_tool_call_ids": [
+            "librarian-provenance-0-16-1"
+          ],
+          "kb_records": []
+        },
+        "access_policy": {
+          "access": "public",
+          "status": "verified",
+          "contact_basis": null,
+          "issues": []
+        }
+      },
+      "unsupported": [],
+      "field_mappings": {
+        "Pathogen": {
+          "status": "present",
+          "evidence": [
+            {
+              "quote": "**Background.** Knowledge of the window of SARS-CoV-2 infectiousness is crucial in developing policies to curb transmission. Mathematical modelling based on scarce empirical evidence and key as",
+              "section": "Methods",
+              "tool_call_id": "reader-reconcile0-1"
+            },
+            {
+              "quote": "e, longitudinal, community cohort of contacts of newly diagnosed, PCR-confirmed SARS-CoV-2 index cases. Household and non-household exposed contacts aged 5 years or older were eligible for recruitment if they could provide informe",
+              "section": "Methods",
+              "tool_call_id": "reader-reconcile0-1"
+            }
+          ],
+          "source_columns": [],
+          "vocabulary_version": "1.0.0"
+        },
+        "TimeDays": {
+          "status": "present",
+          "evidence": [
+            {
+              "quote": "day",
+              "section": "baseline-locator-inspect-5",
+              "tool_call_id": "baseline-locator-inspect-5"
+            },
+            {
+              "quote": "days_since_peak",
+              "section": "baseline-locator-0-5",
+              "tool_call_id": "baseline-locator-0-5"
+            }
+          ],
+          "source_columns": [
+            {
+              "tool_call_id": "baseline-locator-inspect-5",
+              "column": "day"
+            },
+            {
+              "tool_call_id": "baseline-locator-0-5",
+              "column": "days_since_peak"
+            }
+          ],
+          "vocabulary_version": "1.0.0"
+        },
+        "Biomarker": {
+          "status": "present",
+          "evidence": [
+            {
+              "quote": "2 infectiousness and its temporal correlation with symptom onset. We quantified viral RNA load by RT-PCR and infectious viral shedding by enumerating cultivable virus daily across the course of infection.",
+              "section": "Abstract",
+              "tool_call_id": "reader-reconcile0-1"
+            },
+            {
+              "quote": "virus presymptomatically. Symptom onset was a median of 3 days before both peak viral RNA and peak infectious viral load (viral RNA IQR 3\u20135 days, n=38; plaque-forming units IQR 3\u20136 days, n=35). Notably, 22 (65%) of 34 cases and e",
+              "section": "Abstract",
+              "tool_call_id": "reader-reconcile0-1"
+            }
+          ],
+          "source_columns": [],
+          "vocabulary_version": "1.0.0"
+        },
+        "BiomarkerQuantity": {
+          "status": "present",
+          "evidence": [
+            {
+              "quote": "copy",
+              "section": "baseline-locator-inspect-5",
+              "tool_call_id": "baseline-locator-inspect-5"
+            },
+            {
+              "quote": "copy",
+              "section": "baseline-locator-0-5",
+              "tool_call_id": "baseline-locator-0-5"
+            }
+          ],
+          "source_columns": [
+            {
+              "tool_call_id": "baseline-locator-inspect-5",
+              "column": "copy"
+            },
+            {
+              "tool_call_id": "baseline-locator-0-5",
+              "column": "copy"
+            }
+          ],
+          "vocabulary_version": "1.0.0"
+        },
+        "AssayType": {
+          "status": "present",
+          "evidence": [
+            {
+              "quote": "nd its temporal correlation with symptom onset. We quantified viral RNA load by RT-PCR and infectious viral shedding by enumerating cultivable virus daily across the course of infection. Participants completed a daily diary to",
+              "section": "Abstract",
+              "tool_call_id": "reader-reconcile0-1"
+            },
+            {
+              "quote": ".1, 2 Cross-sectional data have been extrapolated to impute infectiousness from RT-PCR viral load and antigen-detecting lateral flow device (LFD) results, with the assumption that these relationships stay the same throughout t",
+              "section": "Introduction",
+              "tool_call_id": "reader-reconcile0-1"
+            }
+          ],
+          "source_columns": [],
+          "vocabulary_version": "1.0.0"
+        },
+        "Units": {
+          "status": "present",
+          "evidence": [
+            {
+              "quote": "pfu_exist",
+              "section": "baseline-locator-inspect-5",
+              "tool_call_id": "baseline-locator-inspect-5"
+            },
+            {
+              "quote": "pfu",
+              "section": "baseline-locator-inspect-5",
+              "tool_call_id": "baseline-locator-inspect-5"
+            }
+          ],
+          "source_columns": [],
+          "vocabulary_version": "1.0.0"
+        },
+        "DOI": {
+          "status": "present",
+          "evidence": [
+            {
+              "quote": "10.1016/s2213-2600(22)00226-0",
+              "section": "reader-reconcile0-1",
+              "tool_call_id": "reader-reconcile0-1"
+            }
+          ],
+          "source_columns": [],
+          "vocabulary_version": "1.0.0"
+        },
+        "IndivID": {
+          "status": "present",
+          "evidence": [
+            {
+              "quote": "participant",
+              "section": "baseline-locator-inspect-5",
+              "tool_call_id": "baseline-locator-inspect-5"
+            },
+            {
+              "quote": "participant",
+              "section": "baseline-locator-0-5",
+              "tool_call_id": "baseline-locator-0-5"
+            }
+          ],
+          "source_columns": [
+            {
+              "tool_call_id": "baseline-locator-inspect-5",
+              "column": "participant"
+            },
+            {
+              "tool_call_id": "baseline-locator-0-5",
+              "column": "participant"
+            }
+          ],
+          "vocabulary_version": "1.0.0"
+        },
+        "IndivSpecies": {
+          "status": "present",
+          "evidence": [
+            {
+              "quote": " shedding by enumerating cultivable virus daily across the course of infection. Participants completed a daily diary to track the emergence of symptoms. Outcomes were assessed with empirical data and a phenomenological Bayesian hie",
+              "section": "Abstract",
+              "tool_call_id": "reader-reconcile0-1"
+            },
+            {
+              "quote": "luated, with ten deemed to be relevant on the basis that they were longitudinal human studies of COVID-19. Of these, six studies analysed the viral RNA trajectories in participants who were PCR positive from study onset (ie, ",
+              "section": "Introduction",
+              "tool_call_id": "reader-reconcile0-1"
+            }
+          ],
+          "source_columns": [],
+          "vocabulary_version": "1.0.0"
+        }
+      },
+      "usage": {
+        "calls": 2,
+        "by_model": {
+          "qwen3:4b": 2
+        },
+        "prompt_tokens": 12566,
+        "output_tokens": 2271,
+        "seconds": 47.9139142036438
+      },
+      "limitations": [
+        "Explicit empty TEST KB, not production membership.",
+        "Reuses saved inspection and source reviews; no fresh full-agent/Critic/curator cycle.",
+        "No reference labels or human approvals supplied."
+      ]
+    },
+    {
+      "doi": "10.7554/elife.92606",
+      "title": "Dengue viremia kinetics and effects on platelet count and clinical outcomes: An analysis of 2340 patients from Vietnam",
+      "baseline_record_sha256": "80b76c0877367cc49a787ce419c58dc0085576d04f1ccade7f983b63e8ce51c1",
+      "paper_content_hash": "sha256:6f8c0c8ab3965ab52d394285049d59ec7f662f4b46d52fc0c9283a2b631be04e",
+      "baseline_label": "DME",
+      "component_label": "DME",
+      "rule": "R0: database coverage unresolved",
+      "necessary_fields": {
+        "Pathogen": "present",
+        "TimeDays": "present",
+        "Biomarker": "present",
+        "BiomarkerQuantity": "present",
+        "AssayType": "present",
+        "Units": "present",
+        "DOI": "present",
+        "IndivID": "missing",
+        "IndivSpecies": "present"
+      },
+      "reconciliation": {
+        "status": "complete",
+        "new_context_hits": 4,
+        "rejected_fields": [
+          "IndivID"
+        ],
+        "missing_reasons": {
+          "IndivID": "Supplied field evidence failed the exact-quote/tool-reference check"
+        },
+        "context_tool_call_id": "reader-reconcile0-1",
+        "source_tool_call_ids": [
+          "baseline-locator-inspect-r1-2",
+          "baseline-locator-inspect-r2-2"
+        ]
+      },
+      "data_provenance": {
+        "origin": "reused",
+        "sources": [],
+        "additional_data": "unknown",
+        "additions_evidence": [
+          {
+            "quote": "Higher plasma viremia levels increase the risk of worse clinical outcomes, as demonstrated in our previous study that only utilized viremia at enrollment during the febrile phase (Vuong et al., 2021).",
+            "section": "Results",
+            "tool_call_id": "baseline-reader-2-1"
+          }
+        ],
+        "issues": [
+          "Source identifier, scope, evidence or artifact binding is not established.",
+          "Additional/no-additional observations claim lacks exact evidence."
+        ],
+        "basis_hash": "1afad27937103c15b3bbca2432a796a8b63fc9888bb2a2bddf151a711d090271"
+      },
+      "data_coverage": {
+        "status": "unknown",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": [
+          "Relevant source-data origins are not fully established.",
+          "Source identifier, scope, evidence or artifact binding is not established.",
+          "Additional/no-additional observations claim lacks exact evidence."
+        ],
+        "snapshot_sha256": "c620523f65a753f3892c358df474d15cc3f6be44adf34e42af61ce28eed01b22",
+        "lookup_tool_call_ids": [
+          "librarian-provenance-0-37-1"
+        ],
+        "kb_records": []
+      },
+      "check_results": {
+        "opkc_compatibility": {
+          "status": "incomplete",
+          "missing_fields": [
+            "IndivID"
+          ],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "eligible",
+          "label": null,
+          "rule": "Scientific inclusion established",
+          "deciding": []
+        },
+        "database_coverage": {
+          "status": "unknown",
+          "verified": false,
+          "critic_confirmed": false,
+          "additional_data": "unknown",
+          "matches": [],
+          "issues": [
+            "Relevant source-data origins are not fully established.",
+            "Source identifier, scope, evidence or artifact binding is not established.",
+            "Additional/no-additional observations claim lacks exact evidence."
+          ],
+          "snapshot_sha256": "c620523f65a753f3892c358df474d15cc3f6be44adf34e42af61ce28eed01b22",
+          "lookup_tool_call_ids": [
+            "librarian-provenance-0-37-1"
+          ],
+          "kb_records": []
+        },
+        "access_policy": {
+          "access": "public",
+          "status": "verified",
+          "contact_basis": null,
+          "issues": []
+        }
+      },
+      "unsupported": [],
+      "field_mappings": {
+        "Pathogen": {
+          "status": "present",
+          "evidence": [
+            {
+              "quote": "Background:** Viremia is a critical factor in understanding the pathogenesis of dengue infection, but limited data exist on viremia kinetics. This study aimed to investigate the kinetics of viremia and its effects on subsequen",
+              "section": "Methods",
+              "tool_call_id": "reader-reconcile0-1"
+            },
+            {
+              "quote": "te the kinetics of viremia and its effects on subsequent platelet count, severe dengue, and plasma leakage.\n\n**Methods:** We pooled data from three studies conducted in Vietnam between 2000 and 2016, involving 2340 dengue pati",
+              "section": "Methods",
+              "tool_call_id": "reader-reconcile0-1"
+            }
+          ],
+          "source_columns": [],
+          "vocabulary_version": "1.0.0"
+        },
+        "TimeDays": {
+          "status": "present",
+          "evidence": [
+            {
+              "quote": "DOI",
+              "section": "baseline-locator-inspect-r2-2",
+              "tool_call_id": "baseline-locator-inspect-r2-2"
+            },
+            {
+              "quote": "DOI",
+              "section": "baseline-locator-inspect-r1-2",
+              "tool_call_id": "baseline-locator-inspect-r1-2"
+            },
+            {
+              "quote": "ngue patients with daily viremia measurements and platelet counts after symptom onset. Viremia kinetics were assessed using a random effects model that accounted for left- censored data. The effects of viremia on subsequent p",
+              "section": "reader-reconcile0-1"
+            },
+            {
+              "quote": "ression models. **Results:** Viremia levels rapidly decreased following symptom onset, with variations observed depending on the infecting serotype. DENV- 1 exhibited the highest mean viremia levels during the first 5\u20136 days,",
+              "section": "reader-reconcile0-1"
+            }
+          ],
+          "source_columns": [
+            {
+              "tool_call_id": "baseline-locator-inspect-r2-2",
+              "column": "DOI"
+            },
+            {
+              "tool_call_id": "baseline-locator-inspect-r1-2",
+              "column": "DOI"
+            }
+          ],
+          "vocabulary_version": "1.0.0"
+        },
+        "Biomarker": {
+          "status": "present",
+          "evidence": [
+            {
+              "quote": " first) or probable secondary (i.e., a second or subsequent) infection based on IgG results on paired samples. A probable primary infection was defined by two negative/equivocal IgG results on separate samples taken at leas",
+              "section": "Methods",
+              "tool_call_id": "reader-reconcile0-1"
+            },
+            {
+              "quote": "red samples. A probable primary infection was defined by two negative/equivocal IgG results on separate samples taken at least 2 days apart within the first 10 days of symptom onset, with at least one sample during the conv",
+              "section": "Methods",
+              "tool_call_id": "reader-reconcile0-1"
+            }
+          ],
+          "source_columns": [],
+          "vocabulary_version": "1.0.0"
+        },
+        "BiomarkerQuantity": {
+          "status": "present",
+          "evidence": [
+            {
+              "quote": "vir",
+              "section": "baseline-locator-inspect-r2-2",
+              "tool_call_id": "baseline-locator-inspect-r2-2"
+            },
+            {
+              "quote": "vir",
+              "section": "baseline-locator-inspect-r1-2",
+              "tool_call_id": "baseline-locator-inspect-r1-2"
+            },
+            {
+              "quote": "it for viremia for the two- step PCR used in studies A and B; we set it at 1000 copies/ml. In the one- step PCR used in study C, the detection limit was 300 copies/ml for DENV- 1 and DENV- 3, 60 copies/ml for DENV- 2, and 600",
+              "section": "reader-reconcile0-1"
+            },
+            {
+              "quote": "00 copies/ml. In the one- step PCR used in study C, the detection limit was 300 copies/ml for DENV- 1 and DENV- 3, 60 copies/ml for DENV- 2, and 600 copies/ml for DENV- 4 ( **_Hue et al., 2011_** ).\n\nPatients were classified i",
+              "section": "reader-reconcile0-1"
+            }
+          ],
+          "source_columns": [
+            {
+              "tool_call_id": "baseline-locator-inspect-r2-2",
+              "column": "vir"
+            },
+            {
+              "tool_call_id": "baseline-locator-inspect-r1-2",
+              "column": "vir"
+            }
+          ],
+          "vocabulary_version": "1.0.0"
+        },
+        "AssayType": {
+          "status": "present",
+          "evidence": [
+            {
+              "quote": "iremia levels were measured by reverse transcription polymerase chain reaction (RT- PCR), which was an internally controlled, serotype- specific, real- time, two- step assay in studies A and B ( **_Simmons et al., 2007b_** ), a",
+              "section": "Methods",
+              "tool_call_id": "reader-reconcile0-1"
+            }
+          ],
+          "source_columns": [],
+          "vocabulary_version": "1.0.0"
+        },
+        "Units": {
+          "status": "present",
+          "evidence": [
+            {
+              "quote": "it for viremia for the two- step PCR used in studies A and B; we set it at 1000 copies/ml. In the one- step PCR used in study C, the detection limit was 300 copies/ml for DENV- 1 and DENV- 3, 60 copies/ml for DENV- 2, and 600",
+              "section": "reader-reconcile0-1"
+            },
+            {
+              "quote": "00 copies/ml. In the one- step PCR used in study C, the detection limit was 300 copies/ml for DENV- 1 and DENV- 3, 60 copies/ml for DENV- 2, and 600 copies/ml for DENV- 4 ( **_Hue et al., 2011_** ).\n\nPatients were classified into",
+              "section": "reader-reconcile0-1"
+            }
+          ],
+          "source_columns": [],
+          "vocabulary_version": "1.0.0"
+        },
+        "DOI": {
+          "status": "present",
+          "evidence": [
+            {
+              "quote": "10.7554/elife.92606",
+              "section": "reader-reconcile0-1"
+            }
+          ],
+          "source_columns": [],
+          "vocabulary_version": "1.0.0"
+        },
+        "IndivSpecies": {
+          "status": "present",
+          "evidence": [
+            {
+              "quote": "three studies conducted in Vietnam between 2000 and 2016, involving 2340 dengue patients with daily viremia measurements and platelet counts after symptom onset. Viremia kinetics were assessed using a random effects model that",
+              "section": "reader-reconcile0-1"
+            },
+            {
+              "quote": "ics and its effect on subsequent platelet count and clinical outcomes in dengue patients. Our findings underscore the importance of measuring viremia levels during the early febrile phase for dengue studies and support the use",
+              "section": "reader-reconcile0-1"
+            }
+          ],
+          "source_columns": [],
+          "vocabulary_version": "1.0.0"
+        }
+      },
+      "usage": {
+        "calls": 3,
+        "by_model": {
+          "qwen3:4b": 3
+        },
+        "prompt_tokens": 22575,
+        "output_tokens": 4807,
+        "seconds": 104.14012289047241
+      },
+      "limitations": [
+        "Explicit empty TEST KB, not production membership.",
+        "Reuses saved inspection and source reviews; no fresh full-agent/Critic/curator cycle.",
+        "No reference labels or human approvals supplied."
+      ]
+    }
+  ]
+}
