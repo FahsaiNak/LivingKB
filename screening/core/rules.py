@@ -13,8 +13,8 @@ def derive_label(values, necessary):
         return "NA", "R1: not in domain", ["in_domain"]
     if v("granularity") in ("aggregate", "individual_single_timepoint"):
         return "NA", "R1b: no individual longitudinal kinetics", ["granularity"]
-    if v("empirical") in ("model_only", "reuses_others"):
-        return "MO", "R2: no new empirical data", ["empirical"]
+    if v("empirical") == "model_only":
+        return "MO", "R2: modeling only", ["empirical"]
     if v("kb_relation") not in (None, "new"):
         return "DAI", f"R3: KB relation = {v('kb_relation')}", ["kb_relation"]
     if v("in_domain") != "yes" or v("empirical") != "new_data" or v("granularity") != "individual_longitudinal":

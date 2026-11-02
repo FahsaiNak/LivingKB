@@ -25,6 +25,9 @@ BASE = dict(in_domain='yes', empirical='new_data', granularity='individual_longi
     ({'granularity': 'individual_single_timepoint'}, FIELDS, 'NA'),
     ({'granularity': 'aggregate'}, FIELDS, 'NA'),
     ({'empirical': 'model_only'}, FIELDS, 'MO'),
+    ({'empirical': 'reuses_others'}, FIELDS, 'DME'),
+    ({'empirical': 'reuses_others', 'access': 'on_request'}, FIELDS, 'DME'),
+    ({'empirical': 'reuses_others', 'access': 'unknown'}, FIELDS, 'DME'),
     ({'kb_relation': 'same_cohort'}, FIELDS, 'DAI'),
 ])
 def test_access_policy(changes, fields, label):
@@ -192,3 +195,16 @@ def test_raw_data_explicitly_on_request_are_not_a_public_declaration():
     result = assess_access(facts, calls)
     assert not result['issues']
     assert result['contact_basis'] == 'explicit_author_statement'
+
+
+def test_reused_empirical_data_is_not_modeling_only_and_still_requires_review():
+    from core.schema import FACT_OWNER
+    label, rule, deciding = derive_label({**BASE, 'empirical': 'reuses_others'}, FIELDS)
+    assert (label, rule) == ('DME', 'R0: scientific eligibility uncertain')
+    state = init_state('p1')
+    state.update(label=label, rule=rule, deciding=deciding, critic_agreed=True,
+                 facts={k: {'value': v, 'evidence': [], 'owner': FACT_OWNER[k]}
+                        for k, v in {**BASE, 'empirical': 'reuses_others'}.items()})
+    update = gate(state, SimpleNamespace(cfg=Config()))
+    assert update['label'] == 'DME'
+    assert 'uncertain eligibility, data or access; curator review required' in update['escalate_reasons']

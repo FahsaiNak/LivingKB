@@ -189,8 +189,12 @@ schema version 1.2; historical 1.0 and 1.1 records remain readable without relab
 | DE-NEA | Eligible data definitely exist; contacting authors/data holder is needed because no public route is established. |
 | DME | Eligibility, existence, required fields, or deciding evidence remains uncertain; always curator review. |
 | NA | Evidence confirms exclusion: outside domain, aggregate/single-timepoint only, or no usable data. |
-| MO | Modelling or secondary analysis without new empirical data, under the inclusion rules. |
+| MO | Modeling only, including fitting models to published data. Secondary empirical analysis alone does not establish MO. |
 | DAI | Verified KB relationship; curator reconciliation required. |
+
+`reuses_others` no longer automatically produces MO. It remains DME under the
+existing uncertain-eligibility rule; this change does not broaden DE eligibility
+or change missing-field, access, or mandatory DME-review rules.
 
 The harness always runs `inspect_data` before the first verification, even when
 Locator makes no inspection calls. `list_data_sources` inventories acquired files

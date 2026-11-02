@@ -11,9 +11,14 @@ the synthetic-test disclaimer is not evidence that the described study has no da
 FACT_GUIDE = """Fact definitions:
 - in_domain: yes if the paper measures a pathogen in hosts or vectors over time;
   no only with exclusion evidence; unknown when not established.
-- empirical: new_data | reuses_others (analyses someone else's published data) |
-  model_only | unknown. Collecting original clinical records or following a
-  published case definition does NOT make a study reuses_others.
+- empirical: new_data | reuses_others | model_only | unknown.
+  model_only means the contribution is exclusively modeling/simulation, including
+  fitting models to published empirical data; this is the only empirical status
+  that triggers MO. reuses_others means a secondary empirical analysis that is
+  not modeling only. Reuse or lack of new samples alone does not establish MO.
+  reuses_others remains subject to the existing uncertain-eligibility DME rule.
+  Collecting original clinical records or following a published case definition
+  does NOT make a study reuses_others.
 - granularity: individual_longitudinal | individual_single_timepoint | aggregate
   (pooled samples, cohort means or weekly counts are aggregate).
 - data_exists: yes | maybe | no  -- do individual-level values exist anywhere?
