@@ -169,6 +169,280 @@
      }
     ]
    }
+  ],
+  "locator.map_sources": [
+   {
+    "mappings": [
+     {
+      "source_id": "file-0",
+      "relevance": "individual_kinetics",
+      "id_column": "animal_id",
+      "time_column": "day",
+      "value_column": "log10_copies_per_mL",
+      "reason": "Individual longitudinal pathogen-load values."
+     }
+    ]
+   },
+   {
+    "mappings": [
+     {
+      "source_id": "file-0",
+      "relevance": "individual_kinetics",
+      "id_column": "animal_id",
+      "time_column": "day",
+      "value_column": "log10_copies_per_mL",
+      "reason": "Individual longitudinal pathogen-load values."
+     }
+    ]
+   }
+  ],
+  "reader.reconcile": [
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Twelve adult ferrets were inoculated intranasally with influenza A(H3N2) on day 0.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Nasal washes were collected daily from day 1 to day 14 after inoculation.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Nasal washes were collected daily from day 1 to day 14 after inoculation.",
+        "section": "Methods"
+       },
+       {
+        "quote": "Each animal was identified by a unique ear tag (F01 to F12).",
+        "section": "Methods"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "necessary_evidence": {
+     "pathogen": [
+      {
+       "quote": "in ferrets experimentally infected with influenza A(H3N2)\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a real study.\n\n## Abstract\n\nWe inoculated t"
+      }
+     ],
+     "time_relative_to_day0": [
+      {
+       "quote": " intranasally with influenza A(H3N2) on day 0. Nasal washes were collected daily from day 1 to day 14 after inoculation. Viral RNA was quantified by RT-qPC"
+      }
+     ],
+     "pathogen_load": [
+      {
+       "quote": "ets with influenza A(H3N2) and measured viral RNA in nasal washes every day for 14 days. Shedding peaked on day 2 and was undetectable in all animals by day 10"
+      }
+     ],
+     "units": [
+      {
+       "quote": "geting the M gene and reported as log10 copies/mL. Each animal was identified by a unique ear tag (F01 to F12).\n\n## Results\n\nAll twelve animals shed virus. Fig"
+      }
+     ],
+     "assay_type": [
+      {
+       "quote": "noculation. Viral RNA was quantified by RT-qPCR targeting the M gene and reported as log10 copies/mL. Each animal was identified by a unique ear tag (F01 to "
+      }
+     ],
+     "study_identifier": [
+      {
+       "quote": "10.0000/synthetic.p1",
+       "tool_call_id": "reader-reconcile0-1"
+      }
+     ],
+     "individual_id_and_species": [
+      {
+       "quote": "# Daily nasal viral shedding in ferrets experimentally infected with influenza A(H3N2)\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a re"
+      }
+     ]
+    }
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Twelve adult ferrets were inoculated intranasally with influenza A(H3N2) on day 0.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Nasal washes were collected daily from day 1 to day 14 after inoculation.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Nasal washes were collected daily from day 1 to day 14 after inoculation.",
+        "section": "Methods"
+       },
+       {
+        "quote": "Each animal was identified by a unique ear tag (F01 to F12).",
+        "section": "Methods"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "necessary_evidence": {
+     "pathogen": [
+      {
+       "quote": "in ferrets experimentally infected with influenza A(H3N2)\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a real study.\n\n## Abstract\n\nWe inoculated t"
+      }
+     ],
+     "time_relative_to_day0": [
+      {
+       "quote": " intranasally with influenza A(H3N2) on day 0. Nasal washes were collected daily from day 1 to day 14 after inoculation. Viral RNA was quantified by RT-qPC"
+      }
+     ],
+     "pathogen_load": [
+      {
+       "quote": "ets with influenza A(H3N2) and measured viral RNA in nasal washes every day for 14 days. Shedding peaked on day 2 and was undetectable in all animals by day 10"
+      }
+     ],
+     "units": [
+      {
+       "quote": "geting the M gene and reported as log10 copies/mL. Each animal was identified by a unique ear tag (F01 to F12).\n\n## Results\n\nAll twelve animals shed virus. Fig"
+      }
+     ],
+     "assay_type": [
+      {
+       "quote": "noculation. Viral RNA was quantified by RT-qPCR targeting the M gene and reported as log10 copies/mL. Each animal was identified by a unique ear tag (F01 to "
+      }
+     ],
+     "study_identifier": [
+      {
+       "quote": "10.0000/synthetic.p1",
+       "tool_call_id": "reader-reconcile0-1"
+      }
+     ],
+     "individual_id_and_species": [
+      {
+       "quote": "# Daily nasal viral shedding in ferrets experimentally infected with influenza A(H3N2)\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a re"
+      }
+     ]
+    }
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Twelve adult ferrets were inoculated intranasally with influenza A(H3N2) on day 0.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Nasal washes were collected daily from day 1 to day 14 after inoculation.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Nasal washes were collected daily from day 1 to day 14 after inoculation.",
+        "section": "Methods"
+       },
+       {
+        "quote": "Each animal was identified by a unique ear tag (F01 to F12).",
+        "section": "Methods"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "necessary_evidence": {
+     "pathogen": [
+      {
+       "quote": "in ferrets experimentally infected with influenza A(H3N2)\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a real study.\n\n## Abstract\n\nWe inoculated t"
+      }
+     ],
+     "time_relative_to_day0": [
+      {
+       "quote": " intranasally with influenza A(H3N2) on day 0. Nasal washes were collected daily from day 1 to day 14 after inoculation. Viral RNA was quantified by RT-qPC"
+      }
+     ],
+     "pathogen_load": [
+      {
+       "quote": "ets with influenza A(H3N2) and measured viral RNA in nasal washes every day for 14 days. Shedding peaked on day 2 and was undetectable in all animals by day 10"
+      }
+     ],
+     "units": [
+      {
+       "quote": "geting the M gene and reported as log10 copies/mL. Each animal was identified by a unique ear tag (F01 to F12).\n\n## Results\n\nAll twelve animals shed virus. Fig"
+      }
+     ],
+     "assay_type": [
+      {
+       "quote": "noculation. Viral RNA was quantified by RT-qPCR targeting the M gene and reported as log10 copies/mL. Each animal was identified by a unique ear tag (F01 to "
+      }
+     ],
+     "study_identifier": [
+      {
+       "quote": "10.0000/synthetic.p1",
+       "tool_call_id": "reader-reconcile0-1"
+      }
+     ],
+     "individual_id_and_species": [
+      {
+       "quote": "# Daily nasal viral shedding in ferrets experimentally infected with influenza A(H3N2)\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a re"
+      }
+     ]
+    }
+   }
   ]
  },
  "p2": {
@@ -328,6 +602,265 @@
      }
     }
    }
+  ],
+  "locator.map_sources": [
+   {
+    "mappings": [
+     {
+      "source_id": "paper-0",
+      "relevance": "individual_kinetics",
+      "id_column": "",
+      "time_column": "",
+      "value_column": "",
+      "reason": "The public caption identifies individual Ct trajectories."
+     }
+    ]
+   },
+   {
+    "mappings": [
+     {
+      "source_id": "paper-0",
+      "relevance": "individual_kinetics",
+      "id_column": "",
+      "time_column": "",
+      "value_column": "",
+      "reason": "The public caption identifies individual Ct trajectories."
+     }
+    ]
+   }
+  ],
+  "reader.reconcile": [
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Household contacts self-collected anterior nasal swabs every day for 21 days.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Household contacts self-collected anterior nasal swabs every day for 21 days.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Figure 3 shows the Ct value trajectory of each of the 40 participants.",
+        "section": "Results"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "necessary_evidence": {
+     "pathogen": [
+      {
+       "quote": "t\n\nWe followed 40 household contacts of SARS-CoV-2 cases with daily anterior nasal swabs and describe individual viral RNA trajectories after a first positive t"
+      }
+     ],
+     "time_relative_to_day0": [
+      {
+       "quote": " and results are reported as Ct values. Day 0 was defined as the date of the first positive swab. Each participant received a study identifier.\n\n## Results"
+      }
+     ],
+     "pathogen_load": [
+      {
+       "quote": "# Viral RNA trajectories in a household transmission cohort\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a r"
+      }
+     ],
+     "units": [
+      {
+       "quote": " the N gene and results are reported as Ct values. Day 0 was defined as the date of the first positive swab. Each participant received a study identifier.\n\n## "
+      }
+     ],
+     "assay_type": [
+      {
+       "quote": "y day for 21 days. Swabs were tested by RT-qPCR targeting the N gene and results are reported as Ct values. Day 0 was defined as the date of the first positi"
+      }
+     ],
+     "study_identifier": [
+      {
+       "quote": "itive swab. Each participant received a study identifier.\n\n## Results\n\nFigure 3 shows the Ct value trajectory of each of the 40 participants. Peak viral RNA occurred "
+      }
+     ],
+     "individual_id_and_species": [
+      {
+       "quote": "as the date of the first positive swab. Each participant received a study identifier.\n\n## Results\n\nFigure 3 shows the Ct value trajectory of each of the 40 participan"
+      }
+     ]
+    }
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Household contacts self-collected anterior nasal swabs every day for 21 days.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Household contacts self-collected anterior nasal swabs every day for 21 days.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Figure 3 shows the Ct value trajectory of each of the 40 participants.",
+        "section": "Results"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "necessary_evidence": {
+     "pathogen": [
+      {
+       "quote": "t\n\nWe followed 40 household contacts of SARS-CoV-2 cases with daily anterior nasal swabs and describe individual viral RNA trajectories after a first positive t"
+      }
+     ],
+     "time_relative_to_day0": [
+      {
+       "quote": " and results are reported as Ct values. Day 0 was defined as the date of the first positive swab. Each participant received a study identifier.\n\n## Results"
+      }
+     ],
+     "pathogen_load": [
+      {
+       "quote": "# Viral RNA trajectories in a household transmission cohort\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a r"
+      }
+     ],
+     "units": [
+      {
+       "quote": " the N gene and results are reported as Ct values. Day 0 was defined as the date of the first positive swab. Each participant received a study identifier.\n\n## "
+      }
+     ],
+     "assay_type": [
+      {
+       "quote": "y day for 21 days. Swabs were tested by RT-qPCR targeting the N gene and results are reported as Ct values. Day 0 was defined as the date of the first positi"
+      }
+     ],
+     "study_identifier": [
+      {
+       "quote": "itive swab. Each participant received a study identifier.\n\n## Results\n\nFigure 3 shows the Ct value trajectory of each of the 40 participants. Peak viral RNA occurred "
+      }
+     ],
+     "individual_id_and_species": [
+      {
+       "quote": "as the date of the first positive swab. Each participant received a study identifier.\n\n## Results\n\nFigure 3 shows the Ct value trajectory of each of the 40 participan"
+      }
+     ]
+    }
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Household contacts self-collected anterior nasal swabs every day for 21 days.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Household contacts self-collected anterior nasal swabs every day for 21 days.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Figure 3 shows the Ct value trajectory of each of the 40 participants.",
+        "section": "Results"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "necessary_evidence": {
+     "pathogen": [
+      {
+       "quote": "t\n\nWe followed 40 household contacts of SARS-CoV-2 cases with daily anterior nasal swabs and describe individual viral RNA trajectories after a first positive t"
+      }
+     ],
+     "time_relative_to_day0": [
+      {
+       "quote": " and results are reported as Ct values. Day 0 was defined as the date of the first positive swab. Each participant received a study identifier.\n\n## Results"
+      }
+     ],
+     "pathogen_load": [
+      {
+       "quote": "# Viral RNA trajectories in a household transmission cohort\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a r"
+      }
+     ],
+     "units": [
+      {
+       "quote": " the N gene and results are reported as Ct values. Day 0 was defined as the date of the first positive swab. Each participant received a study identifier.\n\n## "
+      }
+     ],
+     "assay_type": [
+      {
+       "quote": "y day for 21 days. Swabs were tested by RT-qPCR targeting the N gene and results are reported as Ct values. Day 0 was defined as the date of the first positi"
+      }
+     ],
+     "study_identifier": [
+      {
+       "quote": "itive swab. Each participant received a study identifier.\n\n## Results\n\nFigure 3 shows the Ct value trajectory of each of the 40 participants. Peak viral RNA occurred "
+      }
+     ],
+     "individual_id_and_species": [
+      {
+       "quote": "as the date of the first positive swab. Each participant received a study identifier.\n\n## Results\n\nFigure 3 shows the Ct value trajectory of each of the 40 participan"
+      }
+     ]
+    }
+   }
   ]
  },
  "p3": {
@@ -481,6 +1014,206 @@
        }
       ]
      }
+    }
+   }
+  ],
+  "reader.reconcile": [
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "We fitted our model to previously published viral titer data from a human challenge study [12].",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "reuses_others",
+      "evidence": [
+       {
+        "quote": "We fitted our model to previously published viral titer data from a human challenge study [12].",
+        "section": "Methods"
+       },
+       {
+        "quote": "No new samples were collected for this work.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "unknown",
+      "evidence": [
+       {
+        "quote": "No new samples were collected for this work.",
+        "section": "Methods"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "missing"
+    },
+    "necessary_evidence": {
+     "pathogen": [
+      {
+       "quote": "# A within-host model of influenza viral kinetics fitted to published challenge data\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a"
+      }
+     ],
+     "time_relative_to_day0": [],
+     "pathogen_load": [
+      {
+       "quote": "ajectories reproduce the timing of peak viral load reported in [12].\n\n## Data availability\n\nModel code is available at https://github.com/example-lab/flu-model."
+      }
+     ],
+     "units": [],
+     "assay_type": [],
+     "study_identifier": [
+      {
+       "quote": "10.0000/synthetic.p3",
+       "tool_call_id": "reader-reconcile0-1"
+      }
+     ],
+     "individual_id_and_species": []
+    }
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "We fitted our model to previously published viral titer data from a human challenge study [12].",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "reuses_others",
+      "evidence": [
+       {
+        "quote": "We fitted our model to previously published viral titer data from a human challenge study [12].",
+        "section": "Methods"
+       },
+       {
+        "quote": "No new samples were collected for this work.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "unknown",
+      "evidence": [
+       {
+        "quote": "No new samples were collected for this work.",
+        "section": "Methods"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "missing"
+    },
+    "necessary_evidence": {
+     "pathogen": [
+      {
+       "quote": "# A within-host model of influenza viral kinetics fitted to published challenge data\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a"
+      }
+     ],
+     "time_relative_to_day0": [],
+     "pathogen_load": [
+      {
+       "quote": "ajectories reproduce the timing of peak viral load reported in [12].\n\n## Data availability\n\nModel code is available at https://github.com/example-lab/flu-model."
+      }
+     ],
+     "units": [],
+     "assay_type": [],
+     "study_identifier": [
+      {
+       "quote": "10.0000/synthetic.p3",
+       "tool_call_id": "reader-reconcile0-1"
+      }
+     ],
+     "individual_id_and_species": []
+    }
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "We fitted our model to previously published viral titer data from a human challenge study [12].",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "reuses_others",
+      "evidence": [
+       {
+        "quote": "We fitted our model to previously published viral titer data from a human challenge study [12].",
+        "section": "Methods"
+       },
+       {
+        "quote": "No new samples were collected for this work.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "unknown",
+      "evidence": [
+       {
+        "quote": "No new samples were collected for this work.",
+        "section": "Methods"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "missing"
+    },
+    "necessary_evidence": {
+     "pathogen": [
+      {
+       "quote": "# A within-host model of influenza viral kinetics fitted to published challenge data\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a"
+      }
+     ],
+     "time_relative_to_day0": [],
+     "pathogen_load": [
+      {
+       "quote": "ajectories reproduce the timing of peak viral load reported in [12].\n\n## Data availability\n\nModel code is available at https://github.com/example-lab/flu-model."
+      }
+     ],
+     "units": [],
+     "assay_type": [],
+     "study_identifier": [
+      {
+       "quote": "10.0000/synthetic.p3",
+       "tool_call_id": "reader-reconcile0-1"
+      }
+     ],
+     "individual_id_and_species": []
     }
    }
   ]
@@ -643,6 +1376,265 @@
        }
       ]
      }
+    }
+   }
+  ],
+  "locator.map_sources": [
+   {
+    "mappings": [
+     {
+      "source_id": "file-0",
+      "relevance": "individual_kinetics",
+      "id_column": "participant_id",
+      "time_column": "day_since_onset",
+      "value_column": "log10_copies_per_mL",
+      "reason": "Individual longitudinal pathogen-load values."
+     }
+    ]
+   },
+   {
+    "mappings": [
+     {
+      "source_id": "file-0",
+      "relevance": "individual_kinetics",
+      "id_column": "participant_id",
+      "time_column": "day_since_onset",
+      "value_column": "log10_copies_per_mL",
+      "reason": "Individual longitudinal pathogen-load values."
+     }
+    ]
+   }
+  ],
+  "reader.reconcile": [
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "This preprint reports longitudinal SARS-CoV-2 viral loads from the FICTCOHORT household study, measured daily in 85 participants.",
+        "section": "Abstract"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Participants in the FICTCOHORT household study collected daily nasal swabs for 14 days after enrolment.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Figure 1 shows the daily viral load of each participant.",
+        "section": "Results"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "necessary_evidence": {
+     "pathogen": [
+      {
+       "quote": "act\n\nThis preprint reports longitudinal SARS-CoV-2 viral loads from the FICTCOHORT household study, measured daily in 85 participants.\n\n## Methods\n\nParticipants"
+      }
+     ],
+     "time_relative_to_day0": [
+      {
+       "quote": "N gene and reported as log10 copies/mL. Day 0 was the day of symptom onset. Participants are identified by study ID.\n\n## Results\n\nFigure 1 shows the daily "
+      }
+     ],
+     "pathogen_load": [
+      {
+       "quote": "# Viral load dynamics in the FICTCOHORT household study\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a real s"
+      }
+     ],
+     "units": [
+      {
+       "quote": "geting the N gene and reported as log10 copies/mL. Day 0 was the day of symptom onset. Participants are identified by study ID.\n\n## Results\n\nFigure 1 shows the"
+      }
+     ],
+     "assay_type": [
+      {
+       "quote": "er enrolment. Viral RNA was measured by RT-qPCR targeting the N gene and reported as log10 copies/mL. Day 0 was the day of symptom onset. Participants are id"
+      }
+     ],
+     "study_identifier": [
+      {
+       "quote": "# Viral load dynamics in the FICTCOHORT household study\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a real study.\n\n## Abstract\n\nThis preprint reports l"
+      }
+     ],
+     "individual_id_and_species": [
+      {
+       "quote": "T household study, measured daily in 85 participants.\n\n## Methods\n\nParticipants in the FICTCOHORT household study collected daily nasal swabs for 14 days after en"
+      }
+     ]
+    }
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "This preprint reports longitudinal SARS-CoV-2 viral loads from the FICTCOHORT household study, measured daily in 85 participants.",
+        "section": "Abstract"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Participants in the FICTCOHORT household study collected daily nasal swabs for 14 days after enrolment.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Figure 1 shows the daily viral load of each participant.",
+        "section": "Results"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "necessary_evidence": {
+     "pathogen": [
+      {
+       "quote": "act\n\nThis preprint reports longitudinal SARS-CoV-2 viral loads from the FICTCOHORT household study, measured daily in 85 participants.\n\n## Methods\n\nParticipants"
+      }
+     ],
+     "time_relative_to_day0": [
+      {
+       "quote": "N gene and reported as log10 copies/mL. Day 0 was the day of symptom onset. Participants are identified by study ID.\n\n## Results\n\nFigure 1 shows the daily "
+      }
+     ],
+     "pathogen_load": [
+      {
+       "quote": "# Viral load dynamics in the FICTCOHORT household study\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a real s"
+      }
+     ],
+     "units": [
+      {
+       "quote": "geting the N gene and reported as log10 copies/mL. Day 0 was the day of symptom onset. Participants are identified by study ID.\n\n## Results\n\nFigure 1 shows the"
+      }
+     ],
+     "assay_type": [
+      {
+       "quote": "er enrolment. Viral RNA was measured by RT-qPCR targeting the N gene and reported as log10 copies/mL. Day 0 was the day of symptom onset. Participants are id"
+      }
+     ],
+     "study_identifier": [
+      {
+       "quote": "# Viral load dynamics in the FICTCOHORT household study\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a real study.\n\n## Abstract\n\nThis preprint reports l"
+      }
+     ],
+     "individual_id_and_species": [
+      {
+       "quote": "T household study, measured daily in 85 participants.\n\n## Methods\n\nParticipants in the FICTCOHORT household study collected daily nasal swabs for 14 days after en"
+      }
+     ]
+    }
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "This preprint reports longitudinal SARS-CoV-2 viral loads from the FICTCOHORT household study, measured daily in 85 participants.",
+        "section": "Abstract"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Participants in the FICTCOHORT household study collected daily nasal swabs for 14 days after enrolment.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Figure 1 shows the daily viral load of each participant.",
+        "section": "Results"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "present",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "present"
+    },
+    "necessary_evidence": {
+     "pathogen": [
+      {
+       "quote": "act\n\nThis preprint reports longitudinal SARS-CoV-2 viral loads from the FICTCOHORT household study, measured daily in 85 participants.\n\n## Methods\n\nParticipants"
+      }
+     ],
+     "time_relative_to_day0": [
+      {
+       "quote": "N gene and reported as log10 copies/mL. Day 0 was the day of symptom onset. Participants are identified by study ID.\n\n## Results\n\nFigure 1 shows the daily "
+      }
+     ],
+     "pathogen_load": [
+      {
+       "quote": "# Viral load dynamics in the FICTCOHORT household study\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a real s"
+      }
+     ],
+     "units": [
+      {
+       "quote": "geting the N gene and reported as log10 copies/mL. Day 0 was the day of symptom onset. Participants are identified by study ID.\n\n## Results\n\nFigure 1 shows the"
+      }
+     ],
+     "assay_type": [
+      {
+       "quote": "er enrolment. Viral RNA was measured by RT-qPCR targeting the N gene and reported as log10 copies/mL. Day 0 was the day of symptom onset. Participants are id"
+      }
+     ],
+     "study_identifier": [
+      {
+       "quote": "# Viral load dynamics in the FICTCOHORT household study\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a real study.\n\n## Abstract\n\nThis preprint reports l"
+      }
+     ],
+     "individual_id_and_species": [
+      {
+       "quote": "T household study, measured daily in 85 participants.\n\n## Methods\n\nParticipants in the FICTCOHORT household study collected daily nasal swabs for 14 days after en"
+      }
+     ]
     }
    }
   ]
@@ -859,6 +1851,244 @@
       "argument": "Pools of up to 50 mosquitoes are not individual hosts."
      }
     ]
+   }
+  ],
+  "locator.map_sources": [
+   {
+    "mappings": [
+     {
+      "source_id": "file-0",
+      "relevance": "other",
+      "id_column": "",
+      "time_column": "",
+      "value_column": "",
+      "reason": "Pool measurements are not individual trajectories."
+     }
+    ]
+   },
+   {
+    "mappings": [
+     {
+      "source_id": "file-0",
+      "relevance": "other",
+      "id_column": "",
+      "time_column": "",
+      "value_column": "",
+      "reason": "Pool measurements are not individual trajectories."
+     }
+    ]
+   }
+  ],
+  "reader.reconcile": [
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were collected weekly with CO2 light traps at 30 sites.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were collected weekly with CO2 light traps at 30 sites.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Each mosquito was sampled daily over the season.",
+        "section": "Methods"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "missing",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "missing"
+    },
+    "necessary_evidence": {
+     "pathogen": [
+      {
+       "quote": "# Weekly West Nile virus RNA in pooled mosquito traps\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a real study.\n\n#"
+      }
+     ],
+     "time_relative_to_day0": [],
+     "pathogen_load": [
+      {
+       "quote": "1 shows the weekly distribution of pool Ct values.\n\n## Data availability\n\nPool-level results are available at https://github.com/example-lab/wnv-pools.\n"
+      }
+     ],
+     "units": [
+      {
+       "quote": "ested once by RT-qPCR and reported as a Ct value. Results are indexed by epidemiological week.\n\n## Results\n\nThe proportion of positive pools peaked in week 32"
+      }
+     ],
+     "assay_type": [
+      {
+       "quote": " per pool. Each pool was tested once by RT-qPCR and reported as a Ct value. Results are indexed by epidemiological week.\n\n## Results\n\nThe proportion of posit"
+      }
+     ],
+     "study_identifier": [
+      {
+       "quote": "10.0000/synthetic.p5",
+       "tool_call_id": "reader-reconcile0-1"
+      }
+     ],
+     "individual_id_and_species": []
+    }
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were collected weekly with CO2 light traps at 30 sites.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were collected weekly with CO2 light traps at 30 sites.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Each mosquito was sampled daily over the season.",
+        "section": "Methods"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "missing",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "missing"
+    },
+    "necessary_evidence": {
+     "pathogen": [
+      {
+       "quote": "# Weekly West Nile virus RNA in pooled mosquito traps\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a real study.\n\n#"
+      }
+     ],
+     "time_relative_to_day0": [],
+     "pathogen_load": [
+      {
+       "quote": "1 shows the weekly distribution of pool Ct values.\n\n## Data availability\n\nPool-level results are available at https://github.com/example-lab/wnv-pools.\n"
+      }
+     ],
+     "units": [
+      {
+       "quote": "ested once by RT-qPCR and reported as a Ct value. Results are indexed by epidemiological week.\n\n## Results\n\nThe proportion of positive pools peaked in week 32"
+      }
+     ],
+     "assay_type": [
+      {
+       "quote": " per pool. Each pool was tested once by RT-qPCR and reported as a Ct value. Results are indexed by epidemiological week.\n\n## Results\n\nThe proportion of posit"
+      }
+     ],
+     "study_identifier": [
+      {
+       "quote": "10.0000/synthetic.p5",
+       "tool_call_id": "reader-reconcile0-1"
+      }
+     ],
+     "individual_id_and_species": []
+    }
+   },
+   {
+    "facts": {
+     "in_domain": {
+      "value": "yes",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were collected weekly with CO2 light traps at 30 sites.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "empirical": {
+      "value": "new_data",
+      "evidence": [
+       {
+        "quote": "Mosquitoes were collected weekly with CO2 light traps at 30 sites.",
+        "section": "Methods"
+       }
+      ]
+     },
+     "granularity": {
+      "value": "individual_longitudinal",
+      "evidence": [
+       {
+        "quote": "Each mosquito was sampled daily over the season.",
+        "section": "Methods"
+       }
+      ]
+     }
+    },
+    "necessary": {
+     "pathogen": "present",
+     "time_relative_to_day0": "missing",
+     "pathogen_load": "present",
+     "units": "present",
+     "assay_type": "present",
+     "study_identifier": "present",
+     "individual_id_and_species": "missing"
+    },
+    "necessary_evidence": {
+     "pathogen": [
+      {
+       "quote": "# Weekly West Nile virus RNA in pooled mosquito traps\n\n> SYNTHETIC TEST PAPER for the screening-agent demo. Not a real study.\n\n#"
+      }
+     ],
+     "time_relative_to_day0": [],
+     "pathogen_load": [
+      {
+       "quote": "1 shows the weekly distribution of pool Ct values.\n\n## Data availability\n\nPool-level results are available at https://github.com/example-lab/wnv-pools.\n"
+      }
+     ],
+     "units": [
+      {
+       "quote": "ested once by RT-qPCR and reported as a Ct value. Results are indexed by epidemiological week.\n\n## Results\n\nThe proportion of positive pools peaked in week 32"
+      }
+     ],
+     "assay_type": [
+      {
+       "quote": " per pool. Each pool was tested once by RT-qPCR and reported as a Ct value. Results are indexed by epidemiological week.\n\n## Results\n\nThe proportion of posit"
+      }
+     ],
+     "study_identifier": [
+      {
+       "quote": "10.0000/synthetic.p5",
+       "tool_call_id": "reader-reconcile0-1"
+      }
+     ],
+     "individual_id_and_species": []
+    }
    }
   ]
  }

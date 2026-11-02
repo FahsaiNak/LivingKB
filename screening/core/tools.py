@@ -9,6 +9,7 @@ backend to acquire and preview real files. verify_data_access checks those
 previews or a named source in the validated paper.
 """
 import csv
+import io
 import json
 import re
 
@@ -18,8 +19,8 @@ URL_RE = re.compile(r"https?://[^\s)>\]]+")
 
 # Which tools each role may call (AutoCodeRover-style section-aware search for the Reader).
 ROLE_TOOLS = {
-    "reader": ["list_sections", "read_section", "search_paper"],
-    "locator": ["read_section", "find_data_links", "list_repo_files", "peek_table", "verify_data_access"],
+    "reader": ["list_sections", "read_section", "search_paper", "read_required_context"],
+    "locator": ["read_section", "find_data_links", "list_repo_files", "peek_table", "verify_data_access", "list_data_sources"],
     "librarian": ["kb_lookup"],
 }
 
@@ -59,6 +60,30 @@ class ToolBox:
                 return v[:3000]
         return {"error": f"no section '{name}'", "sections": list(self.paper["sections"])}
 
+    def _t_read_required_context(self):
+        patterns = {
+            'pathogen': r'(?i)SARS.CoV.2|influenza|dengue|RSV|virus',
+            'time_relative_to_day0': r'(?i)onset|inoculat|exposure|enrol|enroll|first positive|day 0',
+            'pathogen_load': r'(?i)viral load|viral RNA|copies|Ct values',
+            'units': r'(?i)copies.{0,15}m[lL]|log10|Ct values|PFU|TCID',
+            'assay_type': r'(?i)RT.{0,3}q?PCR|culture|plaque assay',
+            'individual_id_and_species': r'(?i)participant|patient|ferret|cows?|macaque|study ID|animal',
+        }
+        snippets = {}
+        for field, pattern in patterns.items():
+            hits = []
+            for section, body in self.paper['sections'].items():
+                if section.lower() in {'references', 'title'}:
+                    continue
+                for match in re.finditer(pattern, body):
+                    hits.append({'section': section, 'quote': body[max(0, match.start()-80):match.end()+140]})
+                    if len(hits) >= 4:
+                        break
+                if len(hits) >= 4:
+                    break
+            snippets[field] = hits
+        return {'paper': {k: self.paper['meta'][k] for k in ('doi', 'title')}, 'snippets': snippets}
+
     def _t_search_paper(self, query):
         words = [w for w in normalize(query).split() if len(w) > 2]
         hits = []
@@ -84,6 +109,23 @@ class ToolBox:
     def _repos(self):
         return json.loads((self.fixtures / "repos.json").read_text())
 
+    def _t_list_data_sources(self):
+        from .inspection import paper_sources
+        if self.backend is not None:
+            result = self.backend.data_sources()
+        else:
+            repos = self._repos()
+            sources = []
+            for url in dict.fromkeys(u.rstrip('.,/') for u in URL_RE.findall(self.paper['text'])):
+                for file in repos.get(url, {}).get('files', []):
+                    if file.lower().endswith(('.csv', '.tsv', '.xlsx', '.pdf', '.docx')):
+                        sources.append({'url': url, 'file': file, 'format': '.' + file.rsplit('.', 1)[-1].lower()})
+            result = {'status': 'complete', 'sources': sources, 'source_errors': []}
+        result = {**result, 'sources': [{**source, 'source_id': f'file-{i}'}
+                                      for i, source in enumerate(result.get('sources', []))]}
+        result['sources'] += paper_sources(self.paper)
+        return result
+
     def _t_list_repo_files(self, url):
         if self.backend is not None:
             return self.backend.list_repo_files(url)
@@ -96,7 +138,7 @@ class ToolBox:
         repo = self._repos().get(url.rstrip("/"))
         if not repo or file not in repo.get("tables", {}):
             return {"error": "file not found or not a table"}
-        return {"head": repo["tables"][file]}
+        return {"head": list(csv.reader(io.StringIO(repo["tables"][file])))}
 
     def _t_verify_data_access(self, url='', file='', section='', table='', figure='',
                               id_column='', time_column='', value_column='', relevance_quote='', sheet=''):

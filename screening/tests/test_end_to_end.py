@@ -6,7 +6,7 @@ from run_demo import run
 EXPECT = {
     # paper: (final label, route, replans, escalated, critic debated)
     "p1": ("DE", "full", 0, False, False),    # Public source preview verifies individual kinetics
-    "p2": ("DE-NEA", "full", 0, False, False),  # full evidence path
+    "p2": ("DE", "full", 0, True, False),      # public figure; visual method review
     "p3": ("MO", "full", 0, False, False),     # rejection label accepted only with Critic agreement
     "p4": ("DAI", "full", 0, True, False),     # KB match -> always to the curator
     "p5": ("NA", "full", 1, False, False),     # fabricated quote -> re-plan -> NA

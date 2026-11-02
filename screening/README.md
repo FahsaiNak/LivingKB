@@ -135,7 +135,7 @@ The first-demo goal is to exercise the complete screening process: gather eviden
 
 1. **Route and plan.** The Router selects only the small or large model tier. Every paper then goes through the Planner and the full evidence-agent workflow; the Router supplies no screening facts or labels. `--router off` or `--no-tiers` in the demo skips tier selection and uses the configured fixed tier. The former confidence/vote shortcut modes are removed; old saved records remain readable.
 2. **Gather evidence.** The Reader checks the study and data granularity, the Locator checks data existence and access, and the Librarian checks relationships to existing KB studies.
-3. **Verify.** Code checks quotes and tool references, then applies the label rules. Unsupported facts can send the paper back for another attempt.
+3. **Inspect, reconcile, and verify.** The harness inventories actual sources and previews them before verification. The Reader reconciles required fields against paper context and verified source headers. Code checks exact quotes and tool references, then applies label rules. Unsupported facts or missing fields trigger targeted retries, capped at two replans.
 4. **Challenge.** The Critic reviews the label-deciding facts. Valid challenges return to their owners to defend or revise; invalid challenges remain unresolved for review.
 5. **Decide review.** The gate accepts the screening decision automatically or asks the curator to review it. KB matches and unresolved issues require review. Auto-accepting an exclusion label accepts the exclusion decision.
 6. **Save and hand off.** The final record is saved before its entry is updated in the shared paper-status index.
@@ -154,11 +154,13 @@ flowchart TD
     planner --> reader
     planner --> locator
     planner --> librarian
-    reader -- extract --> verifier[verifier]
-    locator -- extract --> verifier
-    librarian -- extract --> verifier
+    reader -- extract --> inspect_data[inspect actual data sources]
+    locator -- extract --> inspect_data
+    librarian -- extract --> inspect_data
+    inspect_data --> reconcile_fields[Reader: reconcile required fields]
+    reconcile_fields --> verifier[verifier]
 
-    verifier -- retry unsupported facts --> planner
+    verifier -- retry unsupported facts or missing fields --> planner
     verifier -- initial fact review --> critic[critic]
     critic -- challenge Reader --> reader
     critic -- challenge Locator --> locator
@@ -178,7 +180,7 @@ flowchart TD
 `finalize` builds the record. After the graph ends, `run_demo.py` saves it and updates the shared status index.
 
 Labels are `DE`, `DE-NEA`, `DME`, `DAI`, `NA`, and `MO`. New records use
-schema version 1.1; historical 1.0 records remain readable without relabeling.
+schema version 1.2; historical 1.0 and 1.1 records remain readable without relabeling.
 `DME*` is retired. The rules live in [core/rules.py](core/rules.py).
 
 | Label | Policy |
@@ -190,7 +192,27 @@ schema version 1.1; historical 1.0 records remain readable without relabeling.
 | MO | Modelling or secondary analysis without new empirical data, under the inclusion rules. |
 | DAI | Verified KB relationship; curator reconciliation required. |
 
-The Locator must call `verify_data_access` before claiming public access. For
+The harness always runs `inspect_data` before the first verification, even when
+Locator makes no inspection calls. `list_data_sources` inventories acquired files
+and named paper tables/figures. Up to six previews are inspected, including up to
+three actual worksheets per workbook; duplicate source hashes are skipped. A
+bounded mapping call selects real source IDs and exact column names, with at most
+two mapping attempts. The harness invokes `verify_data_access`; the model cannot
+introduce a filename, URL, or worksheet through this mapping. Replans reuse this
+bounded inspection. Inventory statuses record unsupported, inaccessible, uncertain,
+duplicate and budget-limited sources rather than implying exhaustive coverage.
+
+The Reader then receives verified previews plus literal paper snippets and
+reconsiders all seven required fields. Each present/derivable field must carry an
+exact quote from the paper or a successful logged tool result in
+`necessary_evidence`. Headers can establish units/IDs; clinical time anchors,
+species and relevance still need interpretation. Rejected evidence leaves the
+field missing. Scientific exclusions without verified previews skip reconciliation.
+Missing fields trigger Reader retries even when no fact is otherwise unsupported;
+remaining gaps are named in the curator question. No field is promoted by a
+header regex alone. Records retain `inspection` and `reconciliation` audits.
+
+Public access requires `verify_data_access` evidence. For
 CSV/TSV/XLSX it maps exact individual-ID, time and measurement columns and checks
 a bounded preview for repeated measurements. XLSX previews support a named sheet.
 In-paper Markdown tables are scoped to their named caption. A file listing alone

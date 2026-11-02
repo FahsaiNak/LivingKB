@@ -16,7 +16,7 @@ from . import prompts
 from .data_access import assess_access
 from .paper import load_paper, quote_in_paper
 from .rules import derive_label
-from .schema import (DEFEND_SCHEMA, FACT_OWNER, FACT_VALUES, OWNERS, PLAN_SCHEMA,
+from .schema import (NECESSARY_FIELDS, DEFEND_SCHEMA, FACT_OWNER, FACT_VALUES, OWNERS, PLAN_SCHEMA,
                      ROUTER_SCHEMA, VERDICTS_SCHEMA, facts_of, owner_schema, step_schema)
 from .tools import ROLE_TOOLS, ToolBox, valid_tool_ref
 
@@ -25,7 +25,7 @@ def init_state(paper_id):
         "paper_id": paper_id, "route": None, "router_labels": [], "router_mode": None,
         "router_confidence": None, "tier": "small", "plan": {},
         "owners_to_run": [], "owners_ran": 0, "replans": 0, "reflections": [],
-        "facts": {}, "necessary": {}, "tool_log": [], "data_access": {},
+        "facts": {}, "necessary": {}, "tool_log": [], "data_access": {}, "inspection": {}, "missing_fields": [], "necessary_evidence": {}, "reconciliation": {},
         "unsupported": [], "label": None, "rule": None, "deciding": [],
         "debate_round": 0, "debate": [], "challenges": {}, "critic_agreed": None,
         "defended": [], "flips_without_evidence": [], "unresolved": [],
@@ -111,10 +111,12 @@ def planner(state, ctx):
     user = f"Title: {p['meta']['title']}\n\nAbstract:\n{p['sections'].get('Abstract', '')}"
     if replan:
         reasons = "; ".join(f"{u['fact']}: {u['reason']}" for u in state["unsupported"])
+        reasons += "; required fields: " + ", ".join(state.get("missing_fields", []))
         user += f"\n\nThe previous attempt failed verification: {reasons}"
     out = ctx.llm.complete("planner", p["id"], prompts.PLANNER, user, PLAN_SCHEMA, tier=state["tier"])
     if replan:
-        owners = sorted({FACT_OWNER[u["fact"]] for u in state["unsupported"]})
+        owners = sorted({FACT_OWNER[u["fact"]] for u in state["unsupported"]}
+                        | ({"reader"} if state.get("missing_fields") else set()))
     else:
         owners = list(OWNERS)
     upd = {"plan": out, "owners_to_run": owners, "owners_ran": state["owners_ran"] + 1,
@@ -206,10 +208,13 @@ def verifier(state, ctx):
     if (label in {"DE", "DE-NEA"} and unsupported) or any(u["fact"] in deciding for u in unsupported):
         label, rule = "DME", "R0: evidence or access verification unresolved"
         deciding = sorted({u['fact'] for u in unsupported})
+    missing_fields = [k for k in NECESSARY_FIELDS if state["necessary"].get(k) not in {"present", "derivable"}]
+    if label in {"NA", "MO", "DAI"}:
+        missing_fields = []
     msg = f"label {label} ({rule})"
     if unsupported:
         msg += "; UNSUPPORTED " + "; ".join(f"{u['fact']}: {u['reason']}" for u in unsupported)
-    return {"data_access": access_check, "unsupported": unsupported, "label": label, "rule": rule, "deciding": deciding,
+    return {"missing_fields": missing_fields, "data_access": access_check, "unsupported": unsupported, "label": label, "rule": rule, "deciding": deciding,
             **_done("verifier", msg)}
 
 
@@ -318,6 +323,8 @@ def defend(state, ctx, owner):
 def gate(state, ctx):
     """Decide: auto-accept the record, or send one question to the curator."""
     reasons = []
+    if state.get("missing_fields"):
+        reasons.append("Required fields unresolved after targeted retries: " + ", ".join(state["missing_fields"]))
     if state["unsupported"]:
         reasons.append("unsupported after re-plans: " + ", ".join(u["fact"] for u in state["unsupported"]))
     rel = state["facts"].get("kb_relation", {}).get("value")
@@ -346,7 +353,7 @@ def gate(state, ctx):
     question = None
     if reasons:
         question = (f"Proposed label {label} ({rule}). Reason for review: "
-                    f"{reasons[0]}. Accept {state['label']}, or give the correct label?\n"
+                    f"{'; '.join(reasons)}. Accept {label}, or give the correct label?\n"
                     f"Evidence:\n{_deciding_view(state)}")
     return {"label": label, "rule": rule, "escalate_reasons": reasons, "question": question,
             "confidence": {"score": round(max(0.0, min(1.0, score)), 2), "signals": signals},
@@ -375,7 +382,7 @@ def parse_curator_answer(answer, proposed):
     return {"decision": "accept", "label": proposed, "note": text}
 
 
-RECORD_SCHEMA_VERSION = "1.1"
+RECORD_SCHEMA_VERSION = "1.2"
 _CORE = Path(__file__).resolve().parent
 
 
@@ -441,6 +448,9 @@ def finalize(state, ctx):
         "facts": state["facts"],
         "necessary_fields": state["necessary"],
         "data_access": state.get("data_access", {}),
+        "inspection": state.get("inspection", {}),
+        "necessary_evidence": state.get("necessary_evidence", {}),
+        "reconciliation": state.get("reconciliation", {}),
         "human_tasks": ([{"type": "request_data", "status": "pending",
                           "question": "Contact the authors/data holder to request the individual longitudinal data.",
                           "contact_basis": state.get("data_access", {}).get("contact_basis")}]
@@ -482,7 +492,9 @@ def after_planner(state):
 
 
 def after_verifier(state, cfg):
-    if state["unsupported"] and state["debate_round"] == 0:
+    if not state.get("inspection"):
+        return "inspect_data"
+    if (state["unsupported"] or state.get("missing_fields")) and state["debate_round"] == 0:
         if state["replans"] < cfg.max_replans:
             return "planner"  # Reflexion-style re-plan
         return "gate"

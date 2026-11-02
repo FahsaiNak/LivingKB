@@ -76,6 +76,15 @@ class PaperDataTools:
             self.result = self._call('acquire', paper_id=self.paper_id)
         return self.result
 
+    def data_sources(self):
+        result = self.acquire()
+        return {'status': result.get('status', 'failed'),
+                'source_errors': result.get('source_errors', []),
+                'sources': [{'url': a.get('source_url'), 'file': a['file'],
+                             'sha256': a.get('sha256'), 'format': Path(a['file']).suffix.lower()}
+                            for a in result.get('artifacts', []) if a.get('data_candidate', True)],
+                **({'error': result['error']} if result.get('error') else {})}
+
     def list_repo_files(self, url):
         result = self.acquire()
         if result.get('error'):
@@ -99,7 +108,7 @@ class PaperDataTools:
         if file not in listing['files'] or not path.is_relative_to(self.data_inbox.resolve()):
             return {'error':'file is not an acquired artifact for this paper'}
         provenance = next((a for a in (self.result or {}).get('artifacts', []) if a.get('file') == file), {})
-        selected_sheet = None
+        selected_sheet, sheet_names = None, []
         try:
             if provenance.get('sha256') and hashlib.sha256(path.read_bytes()).hexdigest() != provenance['sha256']:
                 return {'error': 'acquired artifact hash mismatch'}
@@ -123,6 +132,7 @@ class PaperDataTools:
                         return {'error': 'worksheet not found', 'sheets': workbook.sheetnames}
                     selected = workbook[sheet] if sheet else workbook.worksheets[0]
                     selected_sheet = selected.title
+                    sheet_names = workbook.sheetnames
                     head = list(selected.iter_rows(max_row=min(12, selected.max_row or 12),
                         max_col=min(20, selected.max_column or 20), values_only=True))
                 finally:
@@ -130,7 +140,7 @@ class PaperDataTools:
             else:
                 return {'error':'preview supports CSV, TSV and XLSX; file remains available for review'}
             return {'head':[[None if v is None else str(v)[:300] for v in row[:20]] for row in head],
-                    'file':file, 'preview_only':True, 'sheet':selected_sheet,
+                    'file':file, 'preview_only':True, 'sheet':selected_sheet, 'sheets':sheet_names,
                     'local_path':str(path), 'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
         except (OSError, ValueError, csv.Error, zipfile.BadZipFile) as exc:
             return {'error':f'table preview failed: {exc}'}

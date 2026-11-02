@@ -29,7 +29,8 @@
     "schema_version": {
       "enum": [
         "1.0",
-        "1.1"
+        "1.1",
+        "1.2"
       ]
     },
     "record_id": {
@@ -810,6 +811,152 @@
           }
         }
       }
+    },
+    "inspection": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "reconciliation": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "necessary_evidence": {
+      "type": "object",
+      "properties": {
+        "pathogen": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "quote"
+            ],
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "time_relative_to_day0": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "quote"
+            ],
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "pathogen_load": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "quote"
+            ],
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "quote"
+            ],
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "assay_type": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "quote"
+            ],
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "individual_id_and_species": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "quote"
+            ],
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "study_identifier": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "quote"
+            ],
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "allOf": [
@@ -817,7 +964,10 @@
       "if": {
         "properties": {
           "schema_version": {
-            "const": "1.1"
+            "enum": [
+              "1.1",
+              "1.2"
+            ]
           }
         }
       },
@@ -858,7 +1008,10 @@
       "if": {
         "properties": {
           "schema_version": {
-            "const": "1.1"
+            "enum": [
+              "1.1",
+              "1.2"
+            ]
           },
           "label": {
             "properties": {
@@ -879,6 +1032,22 @@
             }
           }
         }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.2"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "inspection",
+          "reconciliation",
+          "necessary_evidence"
+        ]
       }
     }
   ]
