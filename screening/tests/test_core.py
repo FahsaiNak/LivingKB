@@ -6,15 +6,17 @@ from core.rules import derive_label
 from core.steps import evidence_ok, parse_curator_answer
 from core.tools import ToolBox
 
-ALL = {k: "present" for k in ["pathogen", "time_relative_to_day0", "pathogen_load", "units",
-                               "assay_type", "study_identifier", "individual_id_and_species"]}
+from core.schema import NECESSARY_FIELDS
+
+ALL = {k: 'present' for k in NECESSARY_FIELDS}
+
 BASE = {"in_domain": "yes", "empirical": "new_data", "granularity": "individual_longitudinal",
         "data_exists": "yes", "access": "public", "kb_relation": "new"}
 
 
 @pytest.mark.parametrize("change,necessary,label,deciding", [
     ({}, ALL, "DE", ["data_exists", "access"]),
-    ({}, {**ALL, "units": "missing"}, "DME", ["data_exists", "access"]),
+    ({}, {**ALL, "Units": "missing"}, "DME", ["data_exists", "access"]),
     ({"access": "on_request"}, ALL, "DE-NEA", ["data_exists", "access"]),
     ({"data_exists": "maybe", "access": "unknown"}, ALL, "DME", ["data_exists", "access"]),
     ({"granularity": "aggregate"}, ALL, "NA", ["granularity"]),

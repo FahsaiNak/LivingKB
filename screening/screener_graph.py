@@ -43,6 +43,8 @@ class ScreenState(TypedDict, total=False):
     reconciliation: dict
     necessary_evidence: dict
     missing_fields: list
+    identifier_assignments: dict
+    check_results: dict
     tool_log: Annotated[list, operator.add]
     unsupported: list
     label: str

@@ -91,5 +91,5 @@ def test_kb_match_leads_and_open_questions(records):
     assert records["p4"]["kb_match"]["relation"] == "same_cohort"
     assert records["p1"]["kb_match"] is None
     assert records["p3"]["leads"][0]["citation"] == "[12]"
-    assert any("time_relative_to_day0" in q for q in records["p5"]["open_questions"])
+    assert any("TimeDays" in q for q in records["p5"]["open_questions"])
     assert records["p1"]["agent_versions"]["framework"] == "langgraph"

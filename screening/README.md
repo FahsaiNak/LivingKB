@@ -180,7 +180,7 @@ flowchart TD
 `finalize` builds the record. After the graph ends, `run_demo.py` saves it and updates the shared status index.
 
 Labels are `DE`, `DE-NEA`, `DME`, `DAI`, `NA`, and `MO`. New records use
-schema version 1.2; historical 1.0 and 1.1 records remain readable without relabeling.
+schema version 1.3; historical 1.0–1.2 records remain readable without relabeling.
 `DME*` is retired. The rules live in [core/rules.py](core/rules.py).
 
 | Label | Policy |
@@ -207,7 +207,7 @@ bounded inspection. Inventory statuses record unsupported, inaccessible, uncerta
 duplicate and budget-limited sources rather than implying exhaustive coverage.
 
 The Reader then receives verified previews plus literal paper snippets and
-reconsiders all seven required fields. Each present/derivable field must carry an
+reconsiders all nine OPKC essential fields. Each supported field must carry an
 exact quote from the paper or a successful logged tool result in
 `necessary_evidence`. Headers can establish units/IDs; clinical time anchors,
 species and relevance still need interpretation. Rejected evidence leaves the
@@ -223,6 +223,48 @@ In-paper Markdown tables are scoped to their named caption. A file listing alone
 cannot verify public relevant data. Verified public sources contradicting an
 on-request claim trigger replanning; unresolved deciding evidence becomes DME.
 Missing fields become DME, never an access downgrade to DE-NEA.
+
+New records use the exact essential column names from the
+[OPKC data standard](https://openpkcommons.org/charts/data_standard/) and
+[ingestion schema](https://github.com/OpenPKCommons/OPKC/blob/main/code/ingest_studies/schema.py):
+
+| Screening field | Meaning |
+| --- | --- |
+| `Pathogen` | Specific pathogen measured. |
+| `TimeDays` | Sample time in days relative to a documented event; supported conversion is allowed. |
+| `Biomarker` | What is measured, separate from the value. |
+| `BiomarkerQuantity` | Value of that biomarker linked to individual and time. |
+| `AssayType` | Assay used for that measurement. |
+| `Units` | Units or scale, including Ct. |
+| `DOI` | Source publication DOI. |
+| `IndivID` | Individual identity or a supported identity-assignment plan. |
+| `IndivSpecies` | Species, assessed separately from identity. |
+
+Each status is `present`, `derivable` or `missing`. Only `IndivID` may also be
+`assignable`: the paper must reliably distinguish individuals, and
+`identifier_assignments.IndivID` must give an evidence-backed plan. Row order or
+pooled samples cannot establish individual linkage. Ingestion assigns the final
+IDs; screening does not fabricate them. `StudyID` is encouraged, not essential,
+and may have an optional separate assignment plan. It never substitutes for DOI.
+Metadata may be supported by paper text rather than raw-file columns.
+
+`check_results` records three separate assessments:
+
+- `opkc_compatibility`: essential-field readiness, missing fields and assignable
+  IDs, at screening-evidence scope. This is not validation of an extracted OPKC
+  measurement table.
+- `screening_eligibility`: the existing scientific/KB inclusion rules, with
+  unsupported scientific facts reported as uncertain. A compatible table may
+  still be ineligible for this workflow's pathogen-kinetics scope.
+- `access_policy`: public-access verification, contact basis and unresolved
+  access evidence. An eligible, compatible dataset may still require contact.
+
+The label policy composes these checks: MO remains modeling only; uncertainty
+remains DME with curator review; eligible public data can be DE even when
+extraction is needed. Non-pathogen biomarkers are represented in the field
+contract without automatically broadening this workflow's inclusion policy.
+Version 1.3 rejects legacy combined field names in new records; old records are
+read without guessing species or biomarker identity from their combined statuses.
 
 `data_access.sources` carries location, source hash/local path when available,
 column mapping, recommended extraction method, method status and evidence call ID

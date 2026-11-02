@@ -3,8 +3,14 @@
 KB_CONTEXT = """You help screen papers for OPKC, a database of individual-level pathogen kinetics:
 pathogen load measured repeatedly in the same host (or vector) over time.
 A paper is useful only if it has NEW empirical, individual-level, longitudinal data
-with: pathogen, time relative to a day 0 (onset/exposure/inoculation/first positive),
-measured load, units, assay type, a study identifier, and individual IDs + species.
+with OPKC essential fields: Pathogen, TimeDays (days relative to a documented
+reference event), Biomarker (what is measured), BiomarkerQuantity (the value),
+Units, AssayType, DOI, IndivID and IndivSpecies. StudyID is encouraged, not essential.
+IndivID may be assignable when the source reliably distinguishes individuals;
+provide a supported identifier assignment plan, never invent individual linkage.
+A missing pre-existing ID is different from inability to distinguish individuals.
+Field compatibility does not broaden this workflow's pathogen-kinetics scope;
+a repeated clinical score alone does not establish pathogen-load eligibility.
 These demo papers are synthetic. Screen the study described in the text as given;
 the synthetic-test disclaimer is not evidence that the described study has no data."""
 

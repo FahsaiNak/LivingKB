@@ -62,12 +62,14 @@ class ToolBox:
 
     def _t_read_required_context(self):
         patterns = {
-            'pathogen': r'(?i)SARS.CoV.2|influenza|dengue|RSV|virus',
-            'time_relative_to_day0': r'(?i)onset|inoculat|exposure|enrol|enroll|first positive|day 0',
-            'pathogen_load': r'(?i)viral load|viral RNA|copies|Ct values',
-            'units': r'(?i)copies.{0,15}m[lL]|log10|Ct values|PFU|TCID',
-            'assay_type': r'(?i)RT.{0,3}q?PCR|culture|plaque assay',
-            'individual_id_and_species': r'(?i)participant|patient|ferret|cows?|macaque|study ID|animal',
+            'Pathogen': r'(?i)SARS.CoV.2|influenza|dengue|RSV|virus',
+            'TimeDays': r'(?i)onset|inoculat|exposure|enrol|enroll|first positive|day 0',
+            'Biomarker': r'(?i)viral load|viral RNA|pathogen load|IgG|IFN|biomarker',
+            'BiomarkerQuantity': r'(?i)viral load|viral RNA|copies|Ct values|titer|titre',
+            'Units': r'(?i)copies.{0,15}m[lL]|log10|Ct values|PFU|TCID',
+            'AssayType': r'(?i)RT.{0,3}q?PCR|culture|plaque assay',
+            'IndivID': r'(?i)participant|patient|individual|ear tag|study ID|animal',
+            'IndivSpecies': r'(?i)human|patient|participant|ferret|cows?|cattle|macaque|mosquito|animal',
         }
         snippets = {}
         for field, pattern in patterns.items():

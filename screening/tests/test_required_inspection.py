@@ -40,11 +40,11 @@ def test_mapping_cannot_introduce_an_unknown_file():
 def test_missing_fields_trigger_reader_retry_without_unsupported_facts():
     from core.steps import init_state, after_verifier, planner
     state = init_state('p1')
-    state.update(owners_ran=1, missing_fields=['units'], unsupported=[], inspection={'status': 'complete'})
+    state.update(owners_ran=1, missing_fields=['Units'], unsupported=[], inspection={'status': 'complete'})
     assert after_verifier(state, Config()) == 'planner'
     class LLM:
         def complete(self, role, pid, system, user, schema, **kwargs):
-            assert 'units' in user
+            assert 'Units' in user
             return {'study_type': 'animal', 'focus': 'Review the units header.', 'reflection': 'Check source preview.'}
     result = planner(state, SimpleNamespace(cfg=Config(), llm=LLM()))
     assert result['owners_to_run'] == ['reader']
@@ -62,12 +62,12 @@ def test_reader_reconciles_units_from_real_header_with_field_evidence():
         def complete(self, role, pid, system, user, schema, **kwargs):
             assert role == 'reader.reconcile'
             assert 'log10_copies_per_mL' in user
-            return {'facts': {}, 'necessary': {k: 'present' if k == 'units' else 'missing' for k in NECESSARY_FIELDS},
-                'necessary_evidence': {'units': [{'quote': 'log10_copies_per_mL', 'tool_call_id': call['id']}]}}
-    state = init_state('p1');state.update(tool_log=box.calls, necessary={'units': 'missing'}, inspection={'status': 'complete'})
+            return {'facts': {}, 'necessary': {k: 'present' if k == 'Units' else 'missing' for k in NECESSARY_FIELDS},
+                'necessary_evidence': {'Units': [{'quote': 'log10_copies_per_mL', 'tool_call_id': call['id']}]}}
+    state = init_state('p1');state.update(tool_log=box.calls, necessary={'Units': 'missing'}, inspection={'status': 'complete'})
     result = reconcile_fields(state, SimpleNamespace(cfg=Config(), llm=LLM()))
-    assert result['necessary']['units'] == 'present'
-    assert result['necessary_evidence']['units'][0]['tool_call_id'] == call['id']
+    assert result['necessary']['Units'] == 'present'
+    assert result['necessary_evidence']['Units'][0]['tool_call_id'] == call['id']
 
 
 def test_reader_cannot_reconcile_units_with_invented_header():
@@ -79,17 +79,17 @@ def test_reader_cannot_reconcile_units_with_invented_header():
             return {'facts': {}, 'necessary': {k: 'present' for k in NECESSARY_FIELDS},
                 'necessary_evidence': {k: [{'quote': 'Imaginary units header never supplied',
                                           'tool_call_id': 'missing-tool'}] for k in NECESSARY_FIELDS}}
-    state = init_state('p1');state.update(necessary={'units': 'missing'}, inspection={'status': 'complete'})
+    state = init_state('p1');state.update(necessary={'Units': 'missing'}, inspection={'status': 'complete'})
     result = reconcile_fields(state, SimpleNamespace(cfg=Config(), llm=LLM()))
-    assert result['necessary']['units'] == 'missing'
-    assert 'units' in result['reconciliation']['rejected_fields']
-    assert 'failed' in result['reconciliation']['missing_reasons']['units']
+    assert result['necessary']['Units'] == 'missing'
+    assert 'Units' in result['reconciliation']['rejected_fields']
+    assert 'failed' in result['reconciliation']['missing_reasons']['Units']
 
 
 def test_missing_field_retry_is_bounded():
     from core.steps import init_state, after_verifier
     state = init_state('p1')
-    state.update(inspection={'status': 'budget_limited'}, missing_fields=['units'], replans=Config().max_replans)
+    state.update(inspection={'status': 'budget_limited'}, missing_fields=['Units'], replans=Config().max_replans)
     assert after_verifier(state, Config()) == 'gate'
 
 
@@ -101,10 +101,10 @@ def test_verifier_cannot_skip_required_inspection():
 def test_required_retries_name_missing_fields_in_curator_question():
     from core.steps import init_state, gate
     state = init_state('p1')
-    state.update(label='DME', rule='R6b', missing_fields=['units'], critic_agreed=True,
+    state.update(label='DME', rule='R6b', missing_fields=['Units'], critic_agreed=True,
                  inspection={'status': 'complete'})
     update = gate(state, SimpleNamespace(cfg=Config()))
-    assert 'units' in update['question']
+    assert 'Units' in update['question']
     assert 'Accept DME' in update['question']
 
 

@@ -15,8 +15,8 @@ from pathlib import Path
 from . import prompts
 from .data_access import assess_access
 from .paper import load_paper, quote_in_paper
-from .rules import derive_label
-from .schema import (NECESSARY_FIELDS, DEFEND_SCHEMA, FACT_OWNER, FACT_VALUES, OWNERS, PLAN_SCHEMA,
+from .rules import derive_label, assess_compatibility, assess_eligibility
+from .schema import (DEFEND_SCHEMA, FACT_OWNER, FACT_VALUES, OWNERS, PLAN_SCHEMA,
                      ROUTER_SCHEMA, VERDICTS_SCHEMA, facts_of, owner_schema, step_schema)
 from .tools import ROLE_TOOLS, ToolBox, valid_tool_ref
 
@@ -26,6 +26,7 @@ def init_state(paper_id):
         "router_confidence": None, "tier": "small", "plan": {},
         "owners_to_run": [], "owners_ran": 0, "replans": 0, "reflections": [],
         "facts": {}, "necessary": {}, "tool_log": [], "data_access": {}, "inspection": {}, "missing_fields": [], "necessary_evidence": {}, "reconciliation": {},
+        "identifier_assignments": {}, "check_results": {},
         "unsupported": [], "label": None, "rule": None, "deciding": [],
         "debate_round": 0, "debate": [], "challenges": {}, "critic_agreed": None,
         "defended": [], "flips_without_evidence": [], "unresolved": [],
@@ -182,12 +183,18 @@ def owner_step(state, ctx, owner):
                    + ", ".join(f"{f}={v['value']}" for f, v in facts.items()))}
     if owner == "reader":
         upd["necessary"] = final.get("necessary", {})
+        upd["identifier_assignments"] = final.get("identifier_assignments", {})
     return upd
 
 
 def verifier(state, ctx):
     """No LLM: check every piece of evidence, then derive the label by rules."""
     p = _paper(state["paper_id"], ctx)
+    from .inspection import validated_identifier_assignments
+    assignments = validated_identifier_assignments(state.get("identifier_assignments", {}), p, state["tool_log"])
+    necessary = dict(state["necessary"])
+    if necessary.get("IndivID") == "assignable" and "IndivID" not in assignments:
+        necessary["IndivID"] = "missing"
     unsupported = []
     for f, allowed in FACT_VALUES.items():
         d = state["facts"].get(f)
@@ -201,20 +208,31 @@ def verifier(state, ctx):
         if not ok:
             unsupported.append({"fact": f, "reason": why})
     access_check = assess_access(state["facts"], state["tool_log"])
-    label, rule, deciding = derive_label(_values(state["facts"]), state["necessary"])
+    label, rule, deciding = derive_label(_values(state["facts"]), necessary)
     if label not in {"NA", "MO", "DAI"} and not any(
             u['fact'] in {'in_domain', 'empirical', 'granularity'} for u in unsupported):
         unsupported.extend({"fact": "access", "reason": reason} for reason in access_check['issues'])
     if (label in {"DE", "DE-NEA"} and unsupported) or any(u["fact"] in deciding for u in unsupported):
         label, rule = "DME", "R0: evidence or access verification unresolved"
         deciding = sorted({u['fact'] for u in unsupported})
-    missing_fields = [k for k in NECESSARY_FIELDS if state["necessary"].get(k) not in {"present", "derivable"}]
+    compatibility = assess_compatibility(necessary)
+    missing_fields = compatibility["missing_fields"]
+    eligibility = assess_eligibility(_values(state["facts"]))
+    scientific_gaps = sorted({u["fact"] for u in unsupported
+                              if u["fact"] in {"in_domain", "empirical", "granularity"}})
+    if scientific_gaps:
+        eligibility = {"status": "uncertain", "label": "DME",
+                       "rule": "Scientific eligibility evidence unresolved", "deciding": scientific_gaps}
+    checks = {"opkc_compatibility": compatibility,
+              "screening_eligibility": eligibility,
+              "access_policy": {k: access_check[k] for k in ("access", "status", "contact_basis", "issues")}}
     if label in {"NA", "MO", "DAI"}:
         missing_fields = []
     msg = f"label {label} ({rule})"
     if unsupported:
         msg += "; UNSUPPORTED " + "; ".join(f"{u['fact']}: {u['reason']}" for u in unsupported)
-    return {"missing_fields": missing_fields, "data_access": access_check, "unsupported": unsupported, "label": label, "rule": rule, "deciding": deciding,
+    return {"necessary": necessary, "identifier_assignments": assignments,
+            "check_results": checks, "missing_fields": missing_fields, "data_access": access_check, "unsupported": unsupported, "label": label, "rule": rule, "deciding": deciding,
             **_done("verifier", msg)}
 
 
@@ -382,7 +400,7 @@ def parse_curator_answer(answer, proposed):
     return {"decision": "accept", "label": proposed, "note": text}
 
 
-RECORD_SCHEMA_VERSION = "1.2"
+RECORD_SCHEMA_VERSION = "1.3"
 _CORE = Path(__file__).resolve().parent
 
 
@@ -450,6 +468,8 @@ def finalize(state, ctx):
         "data_access": state.get("data_access", {}),
         "inspection": state.get("inspection", {}),
         "necessary_evidence": state.get("necessary_evidence", {}),
+        "identifier_assignments": state.get("identifier_assignments", {}),
+        "check_results": state.get("check_results", {}),
         "reconciliation": state.get("reconciliation", {}),
         "human_tasks": ([{"type": "request_data", "status": "pending",
                           "question": "Contact the authors/data holder to request the individual longitudinal data.",

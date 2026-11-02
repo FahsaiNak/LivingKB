@@ -134,6 +134,17 @@ def inspect_data(state, ctx):
             **_done('inspect_data', f'{len(previews)} previews; {len(verified)} verified sources; {status}')}
 
 
+def _evidence_text(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for item in value.values():
+            yield from _evidence_text(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from _evidence_text(item)
+
+
 def field_evidence_ok(items, paper, log):
     from .paper import normalize, quote_in_paper
     from .tools import valid_tool_ref
@@ -146,11 +157,17 @@ def field_evidence_ok(items, paper, log):
             if not valid_tool_ref(ref, log) or len(quote.strip()) < 2:
                 return False
             result = next(c['result'] for c in log if c['id'] == ref)
-            if normalize(quote) not in normalize(json.dumps(result, ensure_ascii=False)):
+            if not any(normalize(quote) in normalize(text) for text in _evidence_text(result)):
                 return False
         elif not quote_in_paper(quote, paper):
             return False
     return True
+
+
+def validated_identifier_assignments(plans, paper, log):
+    return {key: plan for key, plan in plans.items()
+            if key in {'IndivID', 'StudyID'} and plan.get('basis')
+            and field_evidence_ok(plan.get('evidence', []), paper, log)}
 
 
 def reconcile_fields(state, ctx):
@@ -180,24 +197,24 @@ def reconcile_fields(state, ctx):
     for field, snippets in context['result']['snippets'].items():
         candidates[field] += [{'quote': hit['quote'][:240], 'tool_call_id': context['id']}
                               for hit in snippets[:2]]
-    candidates['study_identifier'] = [{'quote': paper['meta']['doi'], 'tool_call_id': context['id']}]
+    candidates['DOI'] = [{'quote': paper['meta']['doi'], 'tool_call_id': context['id']}]
     for source in sources:
         result = source['result']
         columns = result.get('columns', {})
-        for field, key in [('individual_id_and_species', 'individual_id'),
-                           ('time_relative_to_day0', 'time'), ('pathogen_load', 'measurement')]:
+        for field, key in [('IndivID', 'individual_id'),
+                           ('TimeDays', 'time'), ('BiomarkerQuantity', 'measurement')]:
             if columns.get(key):
                 candidates[field].insert(0, {'quote': columns[key], 'tool_call_id': source['id']})
         headers = (result.get('preview') or [[]])[0] if isinstance(result.get('preview'), list) else []
         for header in headers:
             text = str(header or '')
-            for field, pattern in [('units', r'(?i)copies|/m[lL]|log10|Ct|Cq|PFU|TCID'),
-                                   ('assay_type', r'(?i)RT.{0,3}q?PCR|culture|plaque')]:
+            for field, pattern in [('Units', r'(?i)copies|/m[lL]|log10|Ct|Cq|PFU|TCID'),
+                                   ('AssayType', r'(?i)RT.{0,3}q?PCR|culture|plaque')]:
                 if re.search(pattern, text):
                     candidates[field].insert(0, {'quote': text, 'tool_call_id': source['id']})
         measurement = columns.get('measurement', '')
         if re.search(r'(?i)copies|/m[lL]|log10|Ct|Cq|PFU|TCID', measurement):
-            candidates['units'].insert(0, {'quote': measurement, 'tool_call_id': source['id']})
+            candidates['Units'].insert(0, {'quote': measurement, 'tool_call_id': source['id']})
     schema['properties']['missing_reasons'] = {'type': 'object', 'properties': {
         k: {'type': 'string', 'maxLength': 200} for k in NECESSARY_FIELDS}, 'required': NECESSARY_FIELDS}
     schema['required'].append('missing_reasons')
@@ -212,21 +229,28 @@ def reconcile_fields(state, ctx):
         'Reconcile your eligibility facts and every required field using the paper AND verified previews. '
         'A file with calibration or sample-storage data is not necessarily clinical kinetics. '
         'Do not infer day 0 onset/exposure from an undefined day or enrollment header alone. '
-        'Units may be established by a measured-load column header; IDs/time may be in the file, '
+        'Units may be established by a measured-biomarker column header; IDs/time may be in the file, '
         'while species/assay/pathogen may be in the paper. New clinical record collection is not secondary reuse. '
         'Keep missing when uncertain. Every present/derivable field MUST cite an exact quote from the paper '
         'or a source/context tool result; for tool quotes include its actual tool_call_id. '
-        'Study identifier may use this paper DOI; do not invent a cohort identifier. '
+        'DOI is the source publication DOI, not StudyID. StudyID is encouraged, not essential. '
+        'Biomarker names what is measured; BiomarkerQuantity is its numeric measurement. '
+        'IndivSpecies is separate from IndivID. IndivID may be assignable only if evidence shows '
+        'how individuals can be reliably distinguished and identifier_assignments.IndivID explains the plan. '
+        'Never assign identity from row order, pooled samples, or invented patient linkage. '
+        'Use documented event-relative TimeDays, including first positive, enrollment or inoculation '
+        'when explicitly defined; do not require symptom onset specifically. '
         'For every missing field explain the specific remaining gap in missing_reasons; '
         'explicitly reconsider supplied header evidence instead of repeating an earlier missing status. '
         'Missing reasons are empty for supported fields. '
         'Do not invent evidence, files, species, units or anchors. Keep quotes under 240 characters.',
         user, schema, tier=state.get('tier', 'small'))
     fields, evidence, rejected = {}, {}, []
+    assignments = validated_identifier_assignments(out.get('identifier_assignments', {}), paper, log)
     for field in NECESSARY_FIELDS:
         status = out.get('necessary', {}).get(field, 'missing')
         items = out.get('necessary_evidence', {}).get(field, [])
-        if status in {'present', 'derivable'} and field_evidence_ok(items, paper, log):
+        if (status in {'present', 'derivable'} or field == 'IndivID' and status == 'assignable' and 'IndivID' in assignments) and field_evidence_ok(items, paper, log):
             fields[field], evidence[field] = status, items
         else:
             fields[field] = 'missing'
@@ -235,6 +259,7 @@ def reconcile_fields(state, ctx):
     facts = {k: {**v, 'owner': 'reader'} for k, v in out.get('facts', {}).items()
              if k in {'in_domain', 'empirical', 'granularity'}}
     return {'facts': facts, 'necessary': fields, 'necessary_evidence': evidence,
+            'identifier_assignments': assignments,
             'reconciliation': {'status': 'complete', 'rejected_fields': rejected,
                                'missing_reasons': {k: ('Supplied field evidence failed the exact-quote/tool-reference check' if k in rejected else
                                     out.get('missing_reasons', {}).get(k) or 'Field not established with valid evidence')

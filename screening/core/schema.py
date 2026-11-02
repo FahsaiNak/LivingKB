@@ -31,17 +31,37 @@ def facts_of(owner):
     return [f for f, o in FACT_OWNER.items() if o == owner]
 
 
-# Necessary fields from OPKC data/README.md (simplified: status only in the demo).
-NECESSARY_FIELDS = [
-    "pathogen",
-    "time_relative_to_day0",
-    "pathogen_load",
-    "units",
-    "assay_type",
-    "study_identifier",
-    "individual_id_and_species",
-]
+# OPKC Essential fields; keys match code/ingest_studies/schema.py columns.
+ESSENTIAL_DEFINITIONS = {
+    "Pathogen": "Specific pathogen measured; may be established from the paper.",
+    "TimeDays": "Sample time in days relative to a documented event, with a supported conversion if needed.",
+    "Biomarker": "Identity of the measured marker, e.g. pathogen load, IgG titer or IFN-gamma; not the numeric value.",
+    "BiomarkerQuantity": "Measured value of the identified biomarker, linked to its individual and sample time.",
+    "AssayType": "Assay used for the selected biomarker measurement.",
+    "Units": "Units or measurement scale for that biomarker quantity, e.g. Ct or log10 copies/mL.",
+    "DOI": "Source publication DOI; StudyID is separate encouraged metadata, not a substitute.",
+    "IndivID": "Existing anonymized individual ID, or assignable with evidence that individuals remain distinguishable and a plan.",
+    "IndivSpecies": "Species of the measured individual; separate from individual identity.",
+}
+NECESSARY_FIELDS = list(ESSENTIAL_DEFINITIONS)
 NECESSARY_STATUS = ["present", "derivable", "missing"]
+
+
+def field_status_schema(name):
+    return {"type": "string", "enum": NECESSARY_STATUS + (["assignable"] if name == "IndivID" else []),
+            "description": ESSENTIAL_DEFINITIONS[name]}
+
+
+IDENTIFIER_ASSIGNMENTS = {
+    "type": "object",
+    "properties": {key: {"type": "object", "properties": {
+        "basis": {"type": "string", "minLength": 1, "maxLength": 240},
+        "evidence": {"type": "array", "minItems": 1, "items": {"type": "object", "properties": {
+            "quote": {"type": "string"}, "section": {"type": "string"}, "tool_call_id": {"type": "string"}},
+            "required": ["quote"]}},
+    }, "required": ["basis", "evidence"], "additionalProperties": False} for key in ("IndivID", "StudyID")},
+    "additionalProperties": False,
+}
 
 
 STUDY_TYPES = ["cohort", "challenge", "trial", "animal", "vector_surveillance",
@@ -89,10 +109,11 @@ def facts_schema(fact_names, with_necessary=False):
     if with_necessary:
         props["necessary"] = {
             "type": "object",
-            "properties": {k: {"type": "string", "enum": NECESSARY_STATUS} for k in NECESSARY_FIELDS},
+            "properties": {k: field_status_schema(k) for k in NECESSARY_FIELDS},
             "required": NECESSARY_FIELDS,
         }
-        required.append("necessary")
+        props["identifier_assignments"] = IDENTIFIER_ASSIGNMENTS
+        required.extend(["necessary", "identifier_assignments"])
     return {"type": "object", "properties": props, "required": required}
 
 

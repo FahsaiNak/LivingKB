@@ -9,8 +9,10 @@ from core.steps import gate, init_state
 from core.tools import ToolBox
 from core.paper import load_paper
 
-FIELDS = {k: 'present' for k in ('pathogen', 'time_relative_to_day0', 'pathogen_load',
-    'units', 'assay_type', 'study_identifier', 'individual_id_and_species')}
+from core.schema import NECESSARY_FIELDS
+
+FIELDS = {k: 'present' for k in NECESSARY_FIELDS}
+
 BASE = dict(in_domain='yes', empirical='new_data', granularity='individual_longitudinal',
             data_exists='yes', access='public', kb_relation='new')
 
@@ -21,7 +23,7 @@ BASE = dict(in_domain='yes', empirical='new_data', granularity='individual_longi
     ({'access': 'unknown'}, FIELDS, 'DE-NEA'),
     ({'data_exists': 'maybe', 'access': 'unknown'}, FIELDS, 'DME'),
     ({'granularity': 'unknown'}, FIELDS, 'DME'),
-    ({}, {**FIELDS, 'units': 'missing'}, 'DME'),
+    ({}, {**FIELDS, 'Units': 'missing'}, 'DME'),
     ({'granularity': 'individual_single_timepoint'}, FIELDS, 'NA'),
     ({'granularity': 'aggregate'}, FIELDS, 'NA'),
     ({'empirical': 'model_only'}, FIELDS, 'MO'),
@@ -103,7 +105,7 @@ def test_contact_fallback_does_not_invent_author_promise():
 
 
 def test_missing_required_fields_are_uncertain_even_if_dictionary_is_partial():
-    assert derive_label(BASE, {'pathogen': 'present'})[0] == 'DME'
+    assert derive_label(BASE, {'Pathogen': 'present'})[0] == 'DME'
 
 
 def test_figure_location_does_not_claim_visual_method_verification():
