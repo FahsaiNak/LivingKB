@@ -1,0 +1,3327 @@
+{
+  "papers_attempted": 29,
+  "prepared": 25,
+  "statuses": {
+    "pending_review": 21,
+    "awaiting_full_text": 4,
+    "screened": 4
+  },
+  "records": 25,
+  "schema_valid_records": 25,
+  "invalid_records": [],
+  "pending_reviews": 21,
+  "labels": {
+    "DME": 21,
+    "MO": 3,
+    "NA": 1
+  },
+  "tiers": {
+    "small": 25
+  },
+  "evaluation_all_records": {
+    "eligible": 29,
+    "predicted": 25,
+    "matched": 0,
+    "unmapped": 0,
+    "prediction_accuracy": 0.0,
+    "end_to_end_accuracy": 0.0
+  },
+  "evaluation_valid_records": {
+    "eligible": 29,
+    "predicted": 25,
+    "matched": 0,
+    "unmapped": 0,
+    "prediction_accuracy": 0.0,
+    "end_to_end_accuracy": 0.0
+  },
+  "paired_previous_predictions": {
+    "papers": 24,
+    "previous_DE": 4,
+    "current_DE": 0
+  },
+  "model_usage": {
+    "responses": 748,
+    "prompt_tokens": 1348795,
+    "output_tokens": 99236,
+    "by_model": {
+      "granite4.1:3b": 186,
+      "qwen3:4b": 551,
+      "gemma4:12b": 11
+    }
+  },
+  "logical_model_invocations": 748,
+  "failed_model_invocations": 0,
+  "router_invocations": 25,
+  "router_failures": 0,
+  "screening_tool_calls": 377,
+  "screening_tool_errors": 82,
+  "preparation_calls": 29,
+  "acquisitions": [
+    {
+      "doi": "10.1038/s41564-022-01105-z",
+      "status": "acquired",
+      "data_files_downloaded": 78,
+      "source_artifacts_downloaded": 79,
+      "empirical_eligibility_verified": false,
+      "source_errors": []
+    },
+    {
+      "doi": "10.1038/s41467-023-41941-z",
+      "status": "resource_limited",
+      "data_files_downloaded": 9,
+      "source_artifacts_downloaded": 9,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "download",
+          "url": "https://zenodo.org/api/records/8247724/files/skissler/Ct_SequentialInfections-V1.0.zip/content",
+          "error": "download exceeds byte budget"
+        }
+      ]
+    },
+    {
+      "doi": "10.1371/journal.pbio.3002463",
+      "status": "resource_limited",
+      "data_files_downloaded": 48,
+      "source_artifacts_downloaded": 48,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1371/journal.pbio.3002463",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/thimotei/legacy_ct_modelling/23b4d94f4bcc5492fb86fff76b643dd52511db76/.devcontainer/devcontainer.json",
+          "error": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "stage": "download",
+          "url": "https://zenodo.org/api/records/10223409/files/no_covariates.rds/content",
+          "error": "download exceeds byte budget"
+        },
+        {
+          "stage": "download",
+          "url": "https://zenodo.org/api/records/10223409/files/inf_lkj_prior.rds/content",
+          "error": "download exceeds byte budget"
+        },
+        {
+          "stage": "download",
+          "url": "https://zenodo.org/api/records/10223409/files/exposures.rds/content",
+          "error": "download exceeds byte budget"
+        },
+        {
+          "stage": "download",
+          "url": "https://zenodo.org/api/records/10223409/files/uninformative.rds/content",
+          "error": "download exceeds byte budget"
+        },
+        {
+          "stage": "download",
+          "url": "https://zenodo.org/api/records/10223409/files/symptoms.rds/content",
+          "error": "download exceeds byte budget"
+        },
+        {
+          "stage": "download",
+          "url": "https://zenodo.org/api/records/10223409/files/age.rds/content",
+          "error": "download exceeds byte budget"
+        },
+        {
+          "stage": "download",
+          "url": "https://zenodo.org/api/records/10223409/files/voc.rds/content",
+          "error": "download exceeds byte budget"
+        },
+        {
+          "stage": "download",
+          "url": "https://zenodo.org/api/records/10223409/files/high_ind_var.rds/content",
+          "error": "download exceeds byte budget"
+        },
+        {
+          "stage": "download",
+          "url": "https://zenodo.org/api/records/10223409/files/main.rds/content",
+          "error": "download exceeds byte budget"
+        },
+        {
+          "stage": "download",
+          "url": "https://zenodo.org/api/records/10223409/files/no_voc.rds/content",
+          "error": "download exceeds byte budget"
+        },
+        {
+          "stage": "download",
+          "url": "https://zenodo.org/api/records/10223409/files/no_onsets.rds/content",
+          "error": "download exceeds byte budget"
+        },
+        {
+          "stage": "download",
+          "url": "https://zenodo.org/api/records/10223418/files/thimotei/legacy_ct_modelling-publish.zip/content",
+          "error": "download exceeds byte budget"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/thimotei/legacy_ct_modelling/ffd69f909ff0e948d3f0c15acd59426b44c1dff0/.devcontainer/devcontainer.json",
+          "error": "Expecting value: line 1 column 1 (char 0)"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00183-x",
+      "status": "partial",
+      "data_files_downloaded": 144,
+      "source_artifacts_downloaded": 144,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+          "discovered_from": "https://doi.org/10.1016/s1473-3099(24)00183-x",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s2213-2600(22)00226-0",
+      "status": "partial",
+      "data_files_downloaded": 5,
+      "source_artifacts_downloaded": 5,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+          "discovered_from": "https://doi.org/10.1016/s2213-2600(22)00226-0",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1128/jcm.01785-21",
+      "status": "partial",
+      "data_files_downloaded": 91,
+      "source_artifacts_downloaded": 91,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1128/jcm.01785-21",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/iiif/record:bv2tf-aap55:Data_Annotation.pdf",
+          "error": "file signature does not match PDF"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/iiif/record:bv2tf-aap55/canvas/Data_Annotation.pdf",
+          "error": "file signature does not match PDF"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/Data_Annotation.pdf",
+          "error": "file signature does not match PDF"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/Fig_1_panelA_Participant_Swab_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/Fig_1_panelA_Swab_CalibrationCurvedata.csv",
+          "error": "data file lacks a tabular header and records"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/Fig_1_panelB_Saliva_CalibrationCurve_Data.csv",
+          "error": "data file lacks a tabular header and records"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/Fig_1_panelB_Saliva_Participant_Data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/Fig_2A_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/Fig_2B_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/Fig_2C_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/Fig_2D_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/Fig_2E_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/Fig_2F_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/Fig_2G_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/Fig_2_SequencingVariant_GISAID_Table.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/Fig_3A_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/Fig_3B_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/Fig_3C_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/Fig_3D_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/SI_Fig_1A_saliva_LOD.csv",
+          "error": "data file lacks a tabular header and records"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/SI_Fig_1B_swab_LOD.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/SI_Fig_2_CalibrationCurve_data_plots.csv",
+          "error": "data file lacks a tabular header and records"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/SI_Fig_3A_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/SI_Fig_3B_data_saliva.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/SI_Fig_3B_data_swab.csv",
+          "error": "data file lacks a tabular header and records"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/SI_Fig_4A_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/SI_Fig_4B_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/SI_Fig_4C_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/SI_Fig_4D_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/SI_Fig_4E_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/SI_Fig_4F_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/api/records/bv2tf-aap55/files/SI_Fig_4G_data.xlsx",
+          "error": "file signature does not match ZIP/XLSX"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/records/bv2tf-aap55/preview/Data_Annotation.pdf?include_deleted=0",
+          "error": "HTML landing page is not a dataset"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/records/bv2tf-aap55/preview/Fig_1_panelA_Swab_CalibrationCurvedata.csv?include_deleted=0",
+          "error": "HTML landing page is not a dataset"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/records/bv2tf-aap55/preview/Fig_1_panelB_Saliva_CalibrationCurve_Data.csv?include_deleted=0",
+          "error": "HTML landing page is not a dataset"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/records/bv2tf-aap55/preview/SI_Fig_1A_saliva_LOD.csv?include_deleted=0",
+          "error": "HTML landing page is not a dataset"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/records/bv2tf-aap55/preview/SI_Fig_2_CalibrationCurve_data_plots.csv?include_deleted=0",
+          "error": "HTML landing page is not a dataset"
+        },
+        {
+          "stage": "download",
+          "url": "https://data.caltech.edu/records/bv2tf-aap55/preview/SI_Fig_3B_data_swab.csv?include_deleted=0",
+          "error": "HTML landing page is not a dataset"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41564-024-01668-z",
+      "status": "partial",
+      "data_files_downloaded": 6,
+      "source_artifacts_downloaded": 6,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.worldmosquitoprogram.org/sites/default/files/2020-11/WMP%20dengue_0.pdf",
+          "discovered_from": "https://doi.org/10.1038/s41564-024-01668-z",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "download",
+          "url": "https://www.nature.com/articles/s41564-024-01668-z.pdf",
+          "error": "HTML landing page is not a dataset"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41591-022-01816-0",
+      "status": "acquired",
+      "data_files_downloaded": 4,
+      "source_artifacts_downloaded": 4,
+      "empirical_eligibility_verified": false,
+      "source_errors": []
+    },
+    {
+      "doi": "10.1126/science.abi5273",
+      "status": "partial",
+      "data_files_downloaded": 21,
+      "source_artifacts_downloaded": 22,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1126/science.abi5273",
+          "error": "source page HTTP 403: https://doi.org/10.1126/science.abi5273"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41586-024-07849-4",
+      "status": "partial",
+      "data_files_downloaded": 46,
+      "source_artifacts_downloaded": 46,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/majority_vote_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r103_fast_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r103_fast_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r103_fast_snp_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r103_fast_snp_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r103_fast_variant_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r103_fast_variant_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r103_hac_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r103_hac_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r103_hac_snp_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r103_hac_snp_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r103_hac_variant_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r103_hac_variant_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r103_sup_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r103_sup_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r103_sup_snp_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r103_sup_snp_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r103_sup_variant_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r103_sup_variant_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_fast_g632_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_fast_g632_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_fast_variant_g632_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_fast_variant_g632_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_hac_g632_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_hac_g632_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_hac_v4.0.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_hac_v4.0.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_hac_v4.1.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_hac_v4.1.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_hac_variant_g632_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_hac_variant_g632_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_hac_variant_v4.1.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_hac_variant_v4.1.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_joint_apk_ulk_v5.0.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_joint_apk_ulk_v5.0.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_sup_g632_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_sup_g632_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_sup_v4.0.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_sup_v4.0.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_sup_v4.1.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_sup_v4.1.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_sup_variant_g632_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_sup_variant_g632_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_sup_variant_v4.1.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_260bps_sup_variant_v4.1.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_bacterial_methylation_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_bacterial_methylation_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_fast_g615_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_fast_g615_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_fast_g632_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_fast_g632_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_fast_variant_g615_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_fast_variant_g615_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_fast_variant_g632_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_fast_variant_g632_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_g615_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_g615_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_g632_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_g632_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_v4.0.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_v4.0.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_v4.1.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_v4.1.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_v4.2.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_v4.2.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_v4.3.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_v4.3.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_v5.0.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_v5.0.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_v5.0.0_rl_lstm384_dwells_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_v5.0.0_rl_lstm384_no_dwells_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_v5.2.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_v5.2.0_rl_lstm384_dwells_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_v5.2.0_rl_lstm384_no_dwells_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_v6.0.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_v6.0.0_rl_lstm384_dwells_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_v6.0.0_rl_lstm384_no_dwells_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_variant_g615_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_variant_g615_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_variant_g632_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_variant_g632_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_variant_v4.1.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_variant_v4.1.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_variant_v4.2.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_variant_v4.2.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_variant_v4.3.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_variant_v4.3.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_variant_v5.0.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_hac_variant_v5.0.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_g615_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_g615_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_v4.0.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_v4.0.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_v4.1.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_v4.1.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_v4.2.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_v4.2.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_v4.3.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_v4.3.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_v5.0.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_v5.0.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_v5.0.0_rl_lstm384_dwells_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_v5.0.0_rl_lstm384_no_dwells_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_v5.2.0_rl_lstm384_dwells_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_v5.2.0_rl_lstm384_no_dwells_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_variant_g615_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_variant_g615_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_variant_v4.1.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_variant_v4.1.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_variant_v4.2.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_variant_v4.2.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_variant_v4.3.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_variant_v4.3.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_variant_v5.0.0_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r1041_e82_400bps_sup_variant_v5.0.0_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r104_e81_fast_g5015_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r104_e81_fast_g5015_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r104_e81_fast_variant_g5015_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r104_e81_fast_variant_g5015_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r104_e81_hac_g5015_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r104_e81_hac_g5015_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r104_e81_hac_variant_g5015_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r104_e81_hac_variant_g5015_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r104_e81_sup_g5015_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r104_e81_sup_g5015_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r104_e81_sup_g610_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r104_e81_sup_g610_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r104_e81_sup_variant_g610_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r104_e81_sup_variant_g610_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_e81_fast_g514_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_e81_fast_g514_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_e81_fast_variant_g514_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_e81_fast_variant_g514_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_e81_hac_g514_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_e81_hac_g514_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_e81_hac_variant_g514_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_e81_hac_variant_g514_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_e81_sup_g514_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_e81_sup_g514_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_e81_sup_variant_g514_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_e81_sup_variant_g514_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_min_fast_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_min_fast_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_min_fast_snp_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_min_fast_snp_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_min_fast_variant_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_min_fast_variant_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_min_hac_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_min_hac_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_min_hac_snp_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_min_hac_snp_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_min_hac_variant_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_min_hac_variant_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_min_sup_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_min_sup_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_min_sup_snp_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_min_sup_snp_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_min_sup_variant_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_min_sup_variant_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_prom_fast_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_prom_fast_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_prom_fast_snp_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_prom_fast_snp_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_prom_fast_variant_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_prom_fast_variant_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_prom_hac_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_prom_hac_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_prom_hac_snp_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_prom_hac_snp_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_prom_hac_variant_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_prom_hac_variant_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_prom_sup_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_prom_sup_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_prom_sup_snp_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_prom_sup_snp_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_prom_sup_variant_g507_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_prom_sup_variant_g507_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_sup_plant_g610_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_sup_plant_g610_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_sup_plant_variant_g610_model.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/data/r941_sup_plant_variant_g610_model_pt.tar.gz",
+          "error": "file signature does not match gzip"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/test/data/tandem/truth/decompose/unphased_region_metrics.txt",
+          "error": "empty data file"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/test/data/tandem/truth/replace/unphased_region_metrics.txt",
+          "error": "empty data file"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/test/data/tandem/truth/unphased/abpoa_region_metrics.txt",
+          "error": "empty data file"
+        },
+        {
+          "stage": "download",
+          "url": "https://raw.githubusercontent.com/nanoporetech/medaka/293b33dbf168935aee4d5b2f3e1a92f4a54e409f/medaka/test/data/tandem/truth/unphased/prephased_region_metrics.txt",
+          "error": "empty data file"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41586-024-08166-6",
+      "status": "partial",
+      "data_files_downloaded": 81,
+      "source_artifacts_downloaded": 81,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.aphis.usda.gov/sites/default/files/hpai-dairy-national-epi-brief.pdf",
+          "discovered_from": "https://doi.org/10.1038/s41586-024-08166-6",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "candidate",
+          "url": "https://www.cdc.gov/labs/pdf/SF__19_308133-A_BMBL6_00-BOOK-WEB-final-3.pdf",
+          "discovered_from": "https://doi.org/10.1038/s41586-024-08166-6",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41586-024-08063-y",
+      "status": "partial",
+      "data_files_downloaded": 19,
+      "source_artifacts_downloaded": 21,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.izsvenezie.com/documents/reference-laboratories/avian-influenza/diagnostic-protocols/sop-vir-018.pdf",
+          "discovered_from": "https://doi.org/10.1038/s41586-024-08063-y",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-020-20568-4",
+      "status": "partial",
+      "data_files_downloaded": 8,
+      "source_artifacts_downloaded": 8,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.ecdc.europa.eu/sites/default/files/documents/covid-19-guidance-discharge-and-ending-isolation-first%20update.pdf",
+          "discovered_from": "https://doi.org/10.1038/s41467-020-20568-4",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-025-61553-z",
+      "status": "partial",
+      "data_files_downloaded": 25,
+      "source_artifacts_downloaded": 25,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.aphis.usda.gov/sites/default/files/hpai-dairy-national-epi-brief.pdf",
+          "discovered_from": "https://doi.org/10.1038/s41467-025-61553-z",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        },
+        {
+          "stage": "candidate",
+          "url": "https://cran.r-project.org/web/packages/survival/vignettes/survival.pdf",
+          "discovered_from": "https://doi.org/10.1038/s41467-025-61553-z",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41564-025-01998-6",
+      "status": "acquired",
+      "data_files_downloaded": 9,
+      "source_artifacts_downloaded": 9,
+      "empirical_eligibility_verified": false,
+      "source_errors": []
+    },
+    {
+      "doi": "10.1093/cid/ciaa344",
+      "status": "partial",
+      "data_files_downloaded": 0,
+      "source_artifacts_downloaded": 0,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1093/cid/ciaa344",
+          "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciaa344"
+        }
+      ]
+    },
+    {
+      "doi": "10.1101/2020.03.06.20031856",
+      "status": "partial",
+      "data_files_downloaded": 0,
+      "source_artifacts_downloaded": 0,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+          "discovered_from": "https://doi.org/10.1016/j.micinf.2020.05.008",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciaa310",
+      "status": "partial",
+      "data_files_downloaded": 0,
+      "source_artifacts_downloaded": 0,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1093/cid/ciaa310",
+          "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciaa310"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41586-020-2196-x",
+      "status": "partial",
+      "data_files_downloaded": 3,
+      "source_artifacts_downloaded": 3,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.who.int/docs/default-source/coronaviruse/who-china-joint-mission-on-covid-19-final-report.pdf",
+          "discovered_from": "https://doi.org/10.1038/s41586-020-2196-x",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciaa424",
+      "status": "partial",
+      "data_files_downloaded": 0,
+      "source_artifacts_downloaded": 0,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1093/cid/ciaa424",
+          "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciaa424"
+        }
+      ]
+    },
+    {
+      "doi": "10.1101/2020.03.09.20032896",
+      "status": "partial",
+      "data_files_downloaded": 0,
+      "source_artifacts_downloaded": 0,
+      "empirical_eligibility_verified": false,
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1101/2020.03.09.20032896",
+          "error": "source page HTTP 403: https://doi.org/10.1101/2020.03.09.20032896"
+        }
+      ]
+    }
+  ],
+  "wall_seconds": 2139.632864,
+  "verification_calls_started": 7,
+  "human_task_counts": {
+    "curator_review": 21
+  },
+  "verification_outcomes_in_emitted_records": {
+    "unverified": 6,
+    "verified": 1
+  },
+  "source_hash_checks": 1,
+  "provenance": {
+    "branch": "feature/retrieval-langgraph",
+    "commit": "c53d42b1d6745dc6c2ca43996eacfa38e00793e9",
+    "config": {
+      "models": {
+        "small": {
+          "router": "granite4.1:3b",
+          "planner": "granite4.1:3b",
+          "librarian": "granite4.1:3b",
+          "reader": "qwen3:4b",
+          "locator": "qwen3:4b",
+          "critic": "gemma4:12b"
+        },
+        "large": {
+          "router": "granite4.1:3b",
+          "planner": "granite4.1:3b",
+          "librarian": "granite4.1:3b",
+          "reader": "gemma4:12b",
+          "locator": "qwen3:8b",
+          "critic": "gpt-oss:20b"
+        }
+      },
+      "router_mode": "tier",
+      "tiering": true,
+      "default_tier": "small",
+      "max_replans": 2,
+      "max_react_steps": 8,
+      "defend_steps": 3,
+      "num_ctx": 16384,
+      "num_predict": 2048
+    },
+    "papers_attempted": 29,
+    "seeded_artifacts": 26,
+    "previous_prepared_targets": 25,
+    "seed_note": "26 retained artifacts include a publication-version artifact added during prior version resolution; all were loader-verified before models started. Initial setup expected exactly 25 artifacts and stopped before writing provenance; this count assumption was corrected without restarting the running benchmark.",
+    "source_run": "screening/outputs/opkc-de-screening-20261101",
+    "reference_labels": "not passed to runner; same label-free 29-paper cohort; evaluation post-hoc only",
+    "policy": "public extraction DE; confirmed data requiring contact DE-NEA; uncertainty DME with curator review; DME* retired",
+    "schema_version": "1.1",
+    "original_benchmark_summary_sha256": "ad6336965ede4ccb98bdedc935350d7f19c5dee03b98c1145a8a6841251b792a"
+  },
+  "summary_sha256": "4a2212a98d8e01dbe2bb06329b7b30de81b7777dc2762520a6feb26b818db3ed",
+  "original_benchmark_summary_sha256": "ad6336965ede4ccb98bdedc935350d7f19c5dee03b98c1145a8a6841251b792a",
+  "papers": [
+    {
+      "doi": "10.1038/s41564-022-01105-z",
+      "title": "Daily longitudinal sampling of SARS-CoV-2 infection reveals substantial heterogeneity in infectiousness",
+      "reference_label": "DIGESTED",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R0: evidence or access verification unresolved"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "unsupported after re-plans: access",
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = public (owner: locator); evidence: [locator-2-1] find_data_links({}) -> {\"links\": [{\"section\": \"Title\", \"url\": \"https://doi.org/10.1038/s41564-022-01105-z**\"}, {\"section\": \"Methods\", \"url\": \"https://www.fda.gov/media/137579/download\"}, {\"section\": \"Methods\", \"url\": \"https://nf-co.re/viralrecon/1.1.0\"}, {\"section\": \"Methods\", \"url\": \"https://doi.org/10.1186/s13059018-161",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "screened",
+      "previous_prediction": "DE-NEA",
+      "acquisition_status": "acquired",
+      "data_access": {
+        "access": "public",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": [
+          "public access requires a cited relevant-data preview from verify_data_access"
+        ]
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "present",
+        "pathogen_load": "present",
+        "units": "present",
+        "assay_type": "present",
+        "study_identifier": "present",
+        "individual_id_and_species": "present"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = public (owner: locator); evidence: [locator-2-1] find_data_links({}) -> {\"links\": [{\"section\": \"Title\", \"url\": \"https://doi.org/10.1038/s41564-022-01105-z**\"}, {\"section\": \"Methods\", \"url\": \"https://www.fda.gov/media/137579/download\"}, {\"section\": \"Methods\", \"url\": \"https://nf-co.re/viralrecon/1.1.0\"}, {\"section\": \"Methods\", \"url\": \"https://doi.org/10.1186/s13059018-161"
+        }
+      ],
+      "access_verification_calls": [
+        {
+          "id": "locator-0-6",
+          "args": {
+            "url": "https://www.fda.gov/media/137579/download",
+            "file": "10_1038_s41564_022_01105_z/data/005f53297cb9d71d-41564_2022_1105_MOESM4_ESM.xlsx",
+            "section": "Data availability",
+            "table": "Supplementary Table 4",
+            "id_column": "Ind",
+            "time_column": "Time",
+            "value_column": "Saliva_Ct",
+            "relevance_quote": "This table contains individual-level longitudinal measurements of SARS-CoV-2 viral load in saliva (as Ct values) relative to day 0 (onset) for human subjects.",
+            "sheet": "Sheet1"
+          },
+          "status": "unverified",
+          "reason": "worksheet not found",
+          "method_status": "suggested"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-023-41941-z",
+      "title": "Viral kinetics of sequential SARS-CoV-2 infections",
+      "reference_label": "DIGESTED",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R0: evidence or access verification unresolved"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "unsupported after re-plans: access",
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = public (owner: locator); evidence: [locator-2-2] list_repo_files({\"url\": \"https://github.com/skissler/Ct_SequentialInfections\"}) -> {\"scope\": \"all acquired sources linked to this paper\", \"status\": \"resource_limited\", \"files\": [\"10_1038_s41467_023_41941_z/data/75a57c3a32a9719a-41467_2023_41941_MOESM1_ESM.pdf\", \"10_1038_s41467_023_41941_z/data/a2f60c89eaa88d8f-41467_2023_41941_MOESM2_ESM.pdf\", \"10_1038_s41467_023_41941_z/data/3618",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "pending_review",
+      "previous_prediction": "DE-NEA",
+      "acquisition_status": "resource_limited",
+      "data_access": {
+        "access": "public",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": [
+          "public access requires a cited relevant-data preview from verify_data_access"
+        ]
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "present",
+        "pathogen_load": "present",
+        "units": "missing",
+        "assay_type": "present",
+        "study_identifier": "present",
+        "individual_id_and_species": "missing"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = public (owner: locator); evidence: [locator-2-2] list_repo_files({\"url\": \"https://github.com/skissler/Ct_SequentialInfections\"}) -> {\"scope\": \"all acquired sources linked to this paper\", \"status\": \"resource_limited\", \"files\": [\"10_1038_s41467_023_41941_z/data/75a57c3a32a9719a-41467_2023_41941_MOESM1_ESM.pdf\", \"10_1038_s41467_023_41941_z/data/a2f60c89eaa88d8f-41467_2023_41941_MOESM2_ESM.pdf\", \"10_1038_s41467_023_41941_z/data/3618"
+        }
+      ],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1371/journal.pbio.3002463",
+      "title": "Combined analyses of within-host SARS-CoV-2 viral kinetics and information on past exposures to the virus in a human cohort identifies intrinsic differences of Omicron and Delta variants",
+      "reference_label": "DIGESTED",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R0: evidence or access verification unresolved"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "unsupported after re-plans: access",
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = public (owner: locator); evidence: [locator-2-2] read_section({\"name\": \"Data Availability\"}) -> \"The dataset containing the Ct values at the three gene targets considered for the 157 infection episodes, symptom onset times and covariate data, along with the code to re-run the analysis can be found at this publicly available repository: https://github.com/thimotei/legacy_ct_modelling. We have a",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "screened",
+      "previous_prediction": "DE",
+      "acquisition_status": "resource_limited",
+      "data_access": {
+        "access": "public",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": [
+          "public access requires a cited relevant-data preview from verify_data_access"
+        ]
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "present",
+        "pathogen_load": "present",
+        "units": "present",
+        "assay_type": "present",
+        "study_identifier": "present",
+        "individual_id_and_species": "present"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = public (owner: locator); evidence: [locator-2-2] read_section({\"name\": \"Data Availability\"}) -> \"The dataset containing the Ct values at the three gene targets considered for the 157 infection episodes, symptom onset times and covariate data, along with the code to re-run the analysis can be found at this publicly available repository: https://github.com/thimotei/legacy_ct_modelling. We have a"
+        }
+      ],
+      "access_verification_calls": [
+        {
+          "id": "locator-1-4",
+          "args": {
+            "url": "https://github.com/thimotei/legacy_ct_modelling",
+            "file": "data.csv",
+            "section": "Data Availability",
+            "table": "Ct values and metadata",
+            "id_column": "participant_id",
+            "time_column": "onset_time",
+            "value_column": "ct_value",
+            "relevance_quote": "The dataset containing the Ct values at the three gene targets considered for the 157 infection episodes, symptom onset times and covariate data"
+          },
+          "status": "unverified",
+          "reason": "file is not an acquired artifact for this paper",
+          "method_status": "suggested"
+        },
+        {
+          "id": "locator-2-3",
+          "args": {
+            "url": "https://github.com/thimotei/legacy_ct_modelling",
+            "file": "legacy_ct_modelling/data/ct_values.csv",
+            "section": "Data Availability",
+            "table": "ct_values",
+            "id_column": "participant_id",
+            "time_column": "onset_time",
+            "value_column": "ct_value",
+            "relevance_quote": "The dataset containing the Ct values at the three gene targets considered for the 157 infection episodes, symptom onset times and covariate data"
+          },
+          "status": "unverified",
+          "reason": "file is not an acquired artifact for this paper",
+          "method_status": "suggested"
+        }
+      ]
+    },
+    {
+      "doi": "10.1126/sciimmunol.adj9285",
+      "title": null,
+      "reference_label": "DIGESTED",
+      "status": "awaiting_full_text",
+      "label": null,
+      "schema_valid": null,
+      "review": null,
+      "error": "available full-text routes exhausted; see attempts",
+      "failure_types": [
+        "content_validation_failed",
+        "download_blocked"
+      ],
+      "previous_status": "awaiting_full_text",
+      "previous_prediction": null,
+      "acquisition_status": null,
+      "data_access": null,
+      "necessary_fields": null,
+      "human_tasks": null,
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00183-x",
+      "title": "Temporal changes in SARS-CoV-2 clearance kinetics and the optimal design of antiviral pharmacodynamic studies: an individual patient data meta-analysis of a randomised, controlled, adaptive platform study (PLATCOV)",
+      "reference_label": "DIGESTED",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R0: evidence or access verification unresolved"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "unsupported after re-plans: access",
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = on_request (owner: locator); evidence: [locator-2-2] find_data_links({}) -> {\"links\": [{\"section\": \"Abstract\", \"url\": \"http://ClinicalTrials.gov\"}, {\"section\": \"Abstract\", \"url\": \"https://clinicaltrials.gov/ct2/show/NCT05041907\"}, {\"section\": \"Introduction\", \"url\": \"https://clinicaltrials.gov/ct2/show/NCT05041907\"}, {\"section\": \"Methods\", \"url\": \"https://github.com/milkha/S",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "screening_failed",
+      "previous_prediction": null,
+      "acquisition_status": "partial",
+      "data_access": {
+        "access": "on_request",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": [
+          "cited evidence describes public data; inspect that location before declaring contact required"
+        ]
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "present",
+        "pathogen_load": "present",
+        "units": "present",
+        "assay_type": "present",
+        "study_identifier": "present",
+        "individual_id_and_species": "missing"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = on_request (owner: locator); evidence: [locator-2-2] find_data_links({}) -> {\"links\": [{\"section\": \"Abstract\", \"url\": \"http://ClinicalTrials.gov\"}, {\"section\": \"Abstract\", \"url\": \"https://clinicaltrials.gov/ct2/show/NCT05041907\"}, {\"section\": \"Introduction\", \"url\": \"https://clinicaltrials.gov/ct2/show/NCT05041907\"}, {\"section\": \"Methods\", \"url\": \"https://github.com/milkha/S"
+        }
+      ],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1016/s2213-2600(22)00226-0",
+      "title": "Onset and window of SARS-CoV-2 infectiousness and temporal correlation with symptom onset: a prospective, longitudinal, community cohort study",
+      "reference_label": "DIGESTED",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R6: data existence uncertain"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R6: data existence uncertain). Reason for review: uncertain eligibility, data or access; curator review required. Accept DME, or give the correct label?\nEvidence:\n- data_exists = maybe (owner: locator); evidence: [locator-1-2] find_data_links({}) -> {\"links\": [{\"section\": \"Data sharing\", \"url\": \"https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics\"}, {\"section\": \"Data Availability Statement\", \"url\": \"https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics\"}, {\"section\": \"Supplementary material\", \"url\": \"https://pmc.ncbi.n | [locator-1-3] list_repo_files({\"url\": \"https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics\"}) -> {\"scope\": \"all acquired sources linked to this paper\", \"status\": \"partial\", \"files\": [\"10_1016_s2213_2600_22_00226_0/data/299365f51ba9bb2e-mmc1.pdf\", \"10_1016_s2213_2600_22_00226_0/data/034f2abbe0e2a2bf-part_order.xlsx\", \"10_1016_s2213_2600_22_00226_0/data/b201693936c34608-symptoms.RDS\", \"10_1016_s2\n- access = on_request (owner: locator); evidence: [locator-1-2] find_data_links({}) -> {\"links\": [{\"section\": \"Data sharing\", \"url\": \"https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics\"}, {\"section\": \"Data Availability Statement\", \"url\": \"https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics\"}, {\"section\": \"Supplementary material\", \"url\": \"https://pmc.ncbi.n",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "screened",
+      "previous_prediction": "DE-NEA",
+      "acquisition_status": "partial",
+      "data_access": {
+        "access": "on_request",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": []
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "present",
+        "pathogen_load": "present",
+        "units": "present",
+        "assay_type": "present",
+        "study_identifier": "present",
+        "individual_id_and_species": "present"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R6: data existence uncertain). Reason for review: uncertain eligibility, data or access; curator review required. Accept DME, or give the correct label?\nEvidence:\n- data_exists = maybe (owner: locator); evidence: [locator-1-2] find_data_links({}) -> {\"links\": [{\"section\": \"Data sharing\", \"url\": \"https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics\"}, {\"section\": \"Data Availability Statement\", \"url\": \"https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics\"}, {\"section\": \"Supplementary material\", \"url\": \"https://pmc.ncbi.n | [locator-1-3] list_repo_files({\"url\": \"https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics\"}) -> {\"scope\": \"all acquired sources linked to this paper\", \"status\": \"partial\", \"files\": [\"10_1016_s2213_2600_22_00226_0/data/299365f51ba9bb2e-mmc1.pdf\", \"10_1016_s2213_2600_22_00226_0/data/034f2abbe0e2a2bf-part_order.xlsx\", \"10_1016_s2213_2600_22_00226_0/data/b201693936c34608-symptoms.RDS\", \"10_1016_s2\n- access = on_request (owner: locator); evidence: [locator-1-2] find_data_links({}) -> {\"links\": [{\"section\": \"Data sharing\", \"url\": \"https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics\"}, {\"section\": \"Data Availability Statement\", \"url\": \"https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics\"}, {\"section\": \"Supplementary material\", \"url\": \"https://pmc.ncbi.n"
+        }
+      ],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1128/jcm.01785-21",
+      "title": "Quantitative SARS-CoV-2 Viral-Load Curves in Paired Saliva Samples and Nasal Swabs Inform Appropriate Respiratory Sampling Site and Analytical Test Sensitivity Required for Earliest Viral Detection",
+      "reference_label": "DIGESTED",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R6b: required information not established"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R6b: required information not established). Reason for review: uncertain eligibility, data or access; curator review required. Accept DME, or give the correct label?\nEvidence:\n- data_exists = yes (owner: locator); evidence: [locator-1-7] verify_data_access({\"url\": \"https://data.caltech.edu/records/1942\", \"file\": \"10_1128_jcm_01785_21/data/aa737558de9ce8bb-SI_Fig_4A_data.xlsx\", \"section\": \"Supplementary Materials\", \"table\": \"SI Fig 4A\", \"id_column\": \"Participant\", \"time_column\": \"Days Post-Enrollment\", \"value_column\": \"Viral Load N1 (copies/mL)\", \"relevance_quote\": \"This table contains viral load measurements from paired nasal-swab and saliva samples for seven unvaccinated participants, with day 0 onset (Days Post-Enrollment) and measured load (Viral Load N1).\", \"sheet\": \"Sheet1\"}) -> {\"status\": \"verified\", \"columns\": {\"individual_id\": \"Participant\", \"time\": \"Days Post-Enrollment\", \"measurement\": \"Viral Load N1 (copies/mL)\"}, \"method_status\": \"preview_verified\", \"sample\": [{\"individual_id\": \"Fig 2A, SI Fig 4A\", \"time\": \"0.94375\", \"measurement\": \"Not Detected\"}, {\"individual_id\": \n- access = public (owner: locator); evidence: [locator-1-7] verify_data_access({\"url\": \"https://data.caltech.edu/records/1942\", \"file\": \"10_1128_jcm_01785_21/data/aa737558de9ce8bb-SI_Fig_4A_data.xlsx\", \"section\": \"Supplementary Materials\", \"table\": \"SI Fig 4A\", \"id_column\": \"Participant\", \"time_column\": \"Days Post-Enrollment\", \"value_column\": \"Viral Load N1 (copies/mL)\", \"relevance_quote\": \"This table contains viral load measurements from paired nasal-swab and saliva samples for seven unvaccinated participants, with day 0 onset (Days Post-Enrollment) and measured load (Viral Load N1).\", \"sheet\": \"Sheet1\"}) -> {\"status\": \"verified\", \"columns\": {\"individual_id\": \"Participant\", \"time\": \"Days Post-Enrollment\", \"measurement\": \"Viral Load N1 (copies/mL)\"}, \"method_status\": \"preview_verified\", \"sample\": [{\"individual_id\": \"Fig 2A, SI Fig 4A\", \"time\": \"0.94375\", \"measurement\": \"Not Detected\"}, {\"individual_id\": ",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "screened",
+      "previous_prediction": "DE-NEA",
+      "acquisition_status": "partial",
+      "data_access": {
+        "access": "public",
+        "status": "verified",
+        "sources": [
+          {
+            "status": "verified",
+            "location": {
+              "url": "https://data.caltech.edu/records/1942",
+              "file": "10_1128_jcm_01785_21/data/aa737558de9ce8bb-SI_Fig_4A_data.xlsx",
+              "sheet": "Sheet1",
+              "local_path": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-access-policy-screening-20261101/run/data/10_1128_jcm_01785_21/10_1128_jcm_01785_21/data/aa737558de9ce8bb-SI_Fig_4A_data.xlsx",
+              "sha256": "573b47258f12b5bad515e6df333aad7833b904c69eccd5d5588fc5bd35c8af9d"
+            },
+            "preview": [
+              [
+                "Participant",
+                "Days Post-Enrollment",
+                "Sample Type",
+                "Viral Load N1 (copies/mL)",
+                "Viral Load N2 (copies/mL)",
+                "Adjusted Viral Load N1 (copies/mL)",
+                "Adjusted Viral Load N2 (copies/mL)",
+                "Storage time at 4\u00b0C [days]",
+                "RTqPCR (N1) mean Cq",
+                "RTqPCR (N2) mean Cq",
+                "RTqPCR (RNaseP) mean Cq",
+                "RTqPCR (N1) Cq Replicate 1",
+                "RTqPCR (N1) Cq Replicate 2",
+                "RTqPCR (N2) Cq Replicate 1",
+                "RTqPCR (N2) Cq Replicate 2",
+                "RTqPCR (RNaseP) Cq Replicate 1",
+                "RTqPCR (RNaseP) Cq Replicate 2",
+                "Cough",
+                "Shortness of Breath",
+                "Congestion"
+              ],
+              [
+                "Fig 2A, SI Fig 4A",
+                "0.94375",
+                "saliva",
+                "Not Detected",
+                "Not Detected",
+                "Not Detected",
+                "Not Detected",
+                "15.05625",
+                "45",
+                "45",
+                "23.7468345238621",
+                "45",
+                "45",
+                "45",
+                "45",
+                "23.746346613046",
+                "23.7473224346782",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom"
+              ],
+              [
+                "Fig 2A, SI Fig 4A",
+                "1.350694444444444",
+                "saliva",
+                "Not Detected",
+                "Not Detected",
+                "Not Detected",
+                "Not Detected",
+                "14.64930555555556",
+                "45",
+                "45",
+                "23.2377652417884",
+                "45",
+                "45",
+                "45",
+                "45",
+                "23.303581585216",
+                "23.1719488983608",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom"
+              ],
+              [
+                "Fig 2A, SI Fig 4A",
+                "1.913194444444444",
+                "saliva",
+                "1339.452496048988",
+                "3398.180572698634",
+                "1622.091598852477",
+                "4115.233779934335",
+                "14.08680555555556",
+                "35.59074112978315",
+                "33.75310469656056",
+                "25.60333953782885",
+                "35.76250942461679",
+                "35.4189728349495",
+                "33.3916115733373",
+                "34.1145978197838",
+                "25.6744316504227",
+                "25.532247425235",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom"
+              ],
+              [
+                "Fig 2A, SI Fig 4A",
+                "2.385416666666667",
+                "saliva",
+                "4602.885627521475",
+                "4947.612311394255",
+                "5538.484288261734",
+                "5953.281325789266",
+                "13.61458333333333",
+                "33.74626799360836",
+                "33.16999923765075",
+                "27.37384855589395",
+                "33.37608963066531",
+                "34.1164463565514",
+                "32.9397417324687",
+                "33.4002567428328",
+                "27.3755003127902",
+                "27.3721967989977",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom"
+              ],
+              [
+                "Fig 2A, SI Fig 4A",
+                "2.90625",
+                "saliva",
+                "17314.18041481427",
+                "17002.13951137725",
+                "20686.56769371501",
+                "20313.74870271992",
+                "13.09375",
+                "31.76668942957091",
+                "31.25391608010285",
+                "22.23052426426815",
+                "31.5924138881123",
+                "31.9409649710295",
+                "31.1585538552054",
+                "31.3492783050003",
+                "22.2012280062285",
+                "22.2598205223078",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom"
+              ],
+              [
+                "Fig 2A, SI Fig 4A",
+                "3.397916666666667",
+                "saliva",
+                "179761.6253583579",
+                "152961.5381037928",
+                "183718.6990720335",
+                "156328.6643212336",
+                "1.602083333333333",
+                "28.2701050493113",
+                "27.8439793558326",
+                "24.638210281137",
+                "28.3473927096818",
+                "28.19281738894081",
+                "27.81125607341",
+                "27.8767026382552",
+                "24.7104367839962",
+                "24.5659837782778",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom"
+              ],
+              [
+                "Fig 2A, SI Fig 4A",
+                "3.832638888888889",
+                "saliva",
+                "566329.175401087",
+                "820116.110825643",
+                "668170.6269749121",
+                "967595.3840352766",
+                "12.16736111111111",
+                "26.5554459275121",
+                "25.23744027596035",
+                "23.36992634606695",
+                "26.5498585624374",
+                "26.5610332925868",
+                "25.2138586650927",
+                "25.261021886828",
+                "23.3594451667351",
+                "23.3804075253988",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom"
+              ],
+              [
+                "Fig 2A, SI Fig 4A",
+                "4.411111111111111",
+                "saliva",
+                "90796.54432116487",
+                "131589.7994795646",
+                "106285.3246732986",
+                "154037.4104096779",
+                "11.58888888888889",
+                "29.29065874348509",
+                "28.0775801370145",
+                "25.01510295377",
+                "29.28520420859689",
+                "29.29611327837329",
+                "28.014874276269",
+                "28.14028599776",
+                "25.044588619291",
+                "24.98561728824901",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom"
+              ],
+              [
+                "Fig 2A, SI Fig 4A",
+                "4.897916666666666",
+                "saliva",
+                "8649.996520331853",
+                "10052.23740056937",
+                "10058.80810160232",
+                "11689.42978952757",
+                "11.10208333333333",
+                "32.80361428996425",
+                "32.06966308881375",
+                "23.27381116659585",
+                "32.8769529396409",
+                "32.7302756402876",
+                "32.03463177993",
+                "32.1046943976975",
+                "23.33107676062631",
+                "23.2165455725654",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom"
+              ],
+              [
+                "Fig 2A, SI Fig 4A",
+                "5.415277777777778",
+                "saliva",
+                "1192732.044622607",
+                "802384.2841081133",
+                "1186019.118897128",
+                "797868.3107788198",
+                "0",
+                "25.44252702671975",
+                "25.27136859947774",
+                "26.0299009168834",
+                "25.4078041738312",
+                "25.4772498796083",
+                "25.1488354714694",
+                "25.3939017274861",
+                "26.0238228011931",
+                "26.0359790325737",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom"
+              ],
+              [
+                "Fig 2A, SI Fig 4A",
+                "5.914583333333334",
+                "saliva",
+                "34133.11528069516",
+                "48124.13672631397",
+                "39147.6406322104",
+                "55194.09508345142",
+                "10.08541666666667",
+                "30.75251335161235",
+                "29.63894245548325",
+                "23.71458369634155",
+                "30.8467480831915",
+                "30.6582786200332",
+                "29.6932230967826",
+                "29.5846618141839",
+                "23.75127023023689",
+                "23.6778971624462",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom",
+                "I have not experienced this symptom"
+              ]
+            ],
+            "extraction_method": "read_spreadsheet",
+            "method_status": "preview_verified",
+            "columns": {
+              "individual_id": "Participant",
+              "time": "Days Post-Enrollment",
+              "measurement": "Viral Load N1 (copies/mL)"
+            },
+            "verification_scope": "preview_only",
+            "access": "public",
+            "evidence_tool_call_id": "locator-1-7"
+          }
+        ],
+        "contact_basis": null,
+        "issues": []
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "missing",
+        "pathogen_load": "present",
+        "units": "missing",
+        "assay_type": "missing",
+        "study_identifier": "missing",
+        "individual_id_and_species": "missing"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R6b: required information not established). Reason for review: uncertain eligibility, data or access; curator review required. Accept DME, or give the correct label?\nEvidence:\n- data_exists = yes (owner: locator); evidence: [locator-1-7] verify_data_access({\"url\": \"https://data.caltech.edu/records/1942\", \"file\": \"10_1128_jcm_01785_21/data/aa737558de9ce8bb-SI_Fig_4A_data.xlsx\", \"section\": \"Supplementary Materials\", \"table\": \"SI Fig 4A\", \"id_column\": \"Participant\", \"time_column\": \"Days Post-Enrollment\", \"value_column\": \"Viral Load N1 (copies/mL)\", \"relevance_quote\": \"This table contains viral load measurements from paired nasal-swab and saliva samples for seven unvaccinated participants, with day 0 onset (Days Post-Enrollment) and measured load (Viral Load N1).\", \"sheet\": \"Sheet1\"}) -> {\"status\": \"verified\", \"columns\": {\"individual_id\": \"Participant\", \"time\": \"Days Post-Enrollment\", \"measurement\": \"Viral Load N1 (copies/mL)\"}, \"method_status\": \"preview_verified\", \"sample\": [{\"individual_id\": \"Fig 2A, SI Fig 4A\", \"time\": \"0.94375\", \"measurement\": \"Not Detected\"}, {\"individual_id\": \n- access = public (owner: locator); evidence: [locator-1-7] verify_data_access({\"url\": \"https://data.caltech.edu/records/1942\", \"file\": \"10_1128_jcm_01785_21/data/aa737558de9ce8bb-SI_Fig_4A_data.xlsx\", \"section\": \"Supplementary Materials\", \"table\": \"SI Fig 4A\", \"id_column\": \"Participant\", \"time_column\": \"Days Post-Enrollment\", \"value_column\": \"Viral Load N1 (copies/mL)\", \"relevance_quote\": \"This table contains viral load measurements from paired nasal-swab and saliva samples for seven unvaccinated participants, with day 0 onset (Days Post-Enrollment) and measured load (Viral Load N1).\", \"sheet\": \"Sheet1\"}) -> {\"status\": \"verified\", \"columns\": {\"individual_id\": \"Participant\", \"time\": \"Days Post-Enrollment\", \"measurement\": \"Viral Load N1 (copies/mL)\"}, \"method_status\": \"preview_verified\", \"sample\": [{\"individual_id\": \"Fig 2A, SI Fig 4A\", \"time\": \"0.94375\", \"measurement\": \"Not Detected\"}, {\"individual_id\": "
+        }
+      ],
+      "access_verification_calls": [
+        {
+          "id": "locator-1-7",
+          "args": {
+            "url": "https://data.caltech.edu/records/1942",
+            "file": "10_1128_jcm_01785_21/data/aa737558de9ce8bb-SI_Fig_4A_data.xlsx",
+            "section": "Supplementary Materials",
+            "table": "SI Fig 4A",
+            "id_column": "Participant",
+            "time_column": "Days Post-Enrollment",
+            "value_column": "Viral Load N1 (copies/mL)",
+            "relevance_quote": "This table contains viral load measurements from paired nasal-swab and saliva samples for seven unvaccinated participants, with day 0 onset (Days Post-Enrollment) and measured load (Viral Load N1).",
+            "sheet": "Sheet1"
+          },
+          "status": "verified",
+          "reason": null,
+          "method_status": "preview_verified"
+        }
+      ]
+    },
+    {
+      "doi": "10.1126/scitranslmed.abo5019",
+      "title": null,
+      "reference_label": "DIGESTED",
+      "status": "awaiting_full_text",
+      "label": null,
+      "schema_valid": null,
+      "review": null,
+      "error": "available full-text routes exhausted; see attempts",
+      "failure_types": [
+        "download_blocked",
+        "wrong_version"
+      ],
+      "previous_status": "awaiting_full_text",
+      "previous_prediction": null,
+      "acquisition_status": null,
+      "data_access": null,
+      "necessary_fields": null,
+      "human_tasks": null,
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1038/s41564-024-01668-z",
+      "title": "Low-dose dengue virus 3 human challenge model: a phase 1 open-label study",
+      "reference_label": "DIGESTED",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R0: evidence or access verification unresolved"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "unsupported after re-plans: access",
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = public (owner: locator); evidence: [locator-2-5] list_repo_files({\"url\": \"https://doi.org/10.1038/s41564-024-01668-z\"}) -> {\"scope\": \"all acquired sources linked to this paper\", \"status\": \"partial\", \"files\": [\"10_1038_s41564_024_01668_z/data/b63a15ba64d4c2a4-41564_2024_1668_MOESM1_ESM.pdf\", \"10_1038_s41564_024_01668_z/data/64760771f51c8a60-41564_2024_1668_MOESM2_ESM.pdf\", \"10_1038_s41564_024_01668_z/data/94b212a1e90f05b",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "screened",
+      "previous_prediction": "DE-NEA",
+      "acquisition_status": "partial",
+      "data_access": {
+        "access": "public",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": [
+          "public access requires a cited relevant-data preview from verify_data_access"
+        ]
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "present",
+        "pathogen_load": "present",
+        "units": "present",
+        "assay_type": "present",
+        "study_identifier": "present",
+        "individual_id_and_species": "present"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = public (owner: locator); evidence: [locator-2-5] list_repo_files({\"url\": \"https://doi.org/10.1038/s41564-024-01668-z\"}) -> {\"scope\": \"all acquired sources linked to this paper\", \"status\": \"partial\", \"files\": [\"10_1038_s41564_024_01668_z/data/b63a15ba64d4c2a4-41564_2024_1668_MOESM1_ESM.pdf\", \"10_1038_s41564_024_01668_z/data/64760771f51c8a60-41564_2024_1668_MOESM2_ESM.pdf\", \"10_1038_s41564_024_01668_z/data/94b212a1e90f05b"
+        }
+      ],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1038/s41591-022-01816-0",
+      "title": "Infectious viral load in unvaccinated and vaccinated individuals infected with ancestral, Delta or Omicron SARS-CoV-2",
+      "reference_label": "DIGESTED",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R0: evidence or access verification unresolved"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "unsupported after re-plans: access",
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = public (owner: locator); evidence: [locator-2-3] peek_table({\"url\": \"https://doi.org/10.1038/s41591-022-01816-0\", \"file\": \"10_1038_s41591_022_01816_0/data/eff18a099671bb6c-41591_2022_1816_MOESM3_ESM.xlsx\"}) -> {\"head\": [[\"sample number\", \"Age\", \"Sex\", \"DPOS\", \"Vaccination status\", \"Number of doses\", \"Days post vac (2nd/3rd dose)\", \"Name of Vaccine Manufacturer\", \"RNA load/ml\", \"FFU/ml\", \"FFU titrated on\", \"Isolation success\", \"Variant\", null, null, null, null, null, null, null], [\"1\", \"52\", \"M\", \"3\", \"0\",",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "screened",
+      "previous_prediction": "DE-NEA",
+      "acquisition_status": "acquired",
+      "data_access": {
+        "access": "public",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": [
+          "public access requires a cited relevant-data preview from verify_data_access"
+        ]
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "present",
+        "pathogen_load": "present",
+        "units": "present",
+        "assay_type": "present",
+        "study_identifier": "present",
+        "individual_id_and_species": "present"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = public (owner: locator); evidence: [locator-2-3] peek_table({\"url\": \"https://doi.org/10.1038/s41591-022-01816-0\", \"file\": \"10_1038_s41591_022_01816_0/data/eff18a099671bb6c-41591_2022_1816_MOESM3_ESM.xlsx\"}) -> {\"head\": [[\"sample number\", \"Age\", \"Sex\", \"DPOS\", \"Vaccination status\", \"Number of doses\", \"Days post vac (2nd/3rd dose)\", \"Name of Vaccine Manufacturer\", \"RNA load/ml\", \"FFU/ml\", \"FFU titrated on\", \"Isolation success\", \"Variant\", null, null, null, null, null, null, null], [\"1\", \"52\", \"M\", \"3\", \"0\","
+        }
+      ],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1126/science.abi5273",
+      "title": "Estimating infectiousness throughout SARS-CoV-2 infection course",
+      "reference_label": "DIGESTED",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R0: evidence or access verification unresolved"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "unsupported after re-plans: access",
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = on_request (owner: locator); evidence: [locator-0-2] list_repo_files({\"url\": \"https://science.sciencemag.org/content/373/6551/eabi5273/suppl/DC1\"}) -> {\"scope\": \"all acquired sources linked to this paper\", \"status\": \"partial\", \"files\": [\"10_1126_science_abi5273/data/a1fcfd27881e266d-SARS-CoV-2-VL-paper-20210614.zip\", \"10_1126_science_abi5273/data/a1fcfd27881e266d-SARS-CoV-2-VL-paper-20210614.zip_members/VirologyCharite-SARS-CoV-2-VL-paper-c351fce/",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "screened",
+      "previous_prediction": "NA",
+      "acquisition_status": "partial",
+      "data_access": {
+        "access": "on_request",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": [
+          "cited evidence describes public data; inspect that location before declaring contact required"
+        ]
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "present",
+        "pathogen_load": "present",
+        "units": "present",
+        "assay_type": "present",
+        "study_identifier": "present",
+        "individual_id_and_species": "present"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = on_request (owner: locator); evidence: [locator-0-2] list_repo_files({\"url\": \"https://science.sciencemag.org/content/373/6551/eabi5273/suppl/DC1\"}) -> {\"scope\": \"all acquired sources linked to this paper\", \"status\": \"partial\", \"files\": [\"10_1126_science_abi5273/data/a1fcfd27881e266d-SARS-CoV-2-VL-paper-20210614.zip\", \"10_1126_science_abi5273/data/a1fcfd27881e266d-SARS-CoV-2-VL-paper-20210614.zip_members/VirologyCharite-SARS-CoV-2-VL-paper-c351fce/"
+        }
+      ],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1038/s41586-024-07849-4",
+      "title": "Spillover of highly pathogenic avian influenza H5N1 virus to dairy cattle",
+      "reference_label": "DIGESTED",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R0: scientific eligibility uncertain"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R0: scientific eligibility uncertain). Reason for review: uncertain eligibility, data or access; curator review required. Accept DME, or give the correct label?\nEvidence:\n- in_domain = yes (owner: reader); evidence: quote: \"Spillover of highly pathogenic avian influenza H5N1 virus to dairy cattle\"\n- empirical = unknown (owner: reader); evidence: quote: \"Clinical samples used in the present study were collected as part of routine diagnostic procedures and the data used for research.\"\n- granularity = unknown (owner: reader); evidence: quote: \"Clinical samples used in the present study were collected by field veterinarians from nine\"",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "screened",
+      "previous_prediction": "DE-NEA",
+      "acquisition_status": "partial",
+      "data_access": {
+        "access": "unknown",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": []
+      },
+      "necessary_fields": {
+        "pathogen": "missing",
+        "time_relative_to_day0": "missing",
+        "pathogen_load": "missing",
+        "units": "missing",
+        "assay_type": "missing",
+        "study_identifier": "missing",
+        "individual_id_and_species": "missing"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R0: scientific eligibility uncertain). Reason for review: uncertain eligibility, data or access; curator review required. Accept DME, or give the correct label?\nEvidence:\n- in_domain = yes (owner: reader); evidence: quote: \"Spillover of highly pathogenic avian influenza H5N1 virus to dairy cattle\"\n- empirical = unknown (owner: reader); evidence: quote: \"Clinical samples used in the present study were collected as part of routine diagnostic procedures and the data used for research.\"\n- granularity = unknown (owner: reader); evidence: quote: \"Clinical samples used in the present study were collected by field veterinarians from nine\""
+        }
+      ],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1038/s41586-024-08166-6",
+      "title": "Dairy cows inoculated with highly pathogenic avian influenza virus H5N1",
+      "reference_label": "DIGESTED",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R0: evidence or access verification unresolved"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "unsupported after re-plans: access",
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = public (owner: locator); evidence: [locator-2-2] list_repo_files({\"url\": \"https://zenodo.org/doi/10.5281/zenodo.13126628\"}) -> {\"scope\": \"all acquired sources linked to this paper\", \"status\": \"partial\", \"files\": [\"10_1038_s41586_024_08166_6/data/b5e972d247da9230-41586_2024_8166_MOESM1_ESM.pdf\", \"10_1038_s41586_024_08166_6/data/f583dff5e41a5d0f-s41586-024-08166-6.pdf\", \"10_1038_s41586_024_08166_6/data/7c9195a0a5fa6452-41586_",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "screened",
+      "previous_prediction": "DE",
+      "acquisition_status": "partial",
+      "data_access": {
+        "access": "public",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": [
+          "public access requires a cited relevant-data preview from verify_data_access"
+        ]
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "missing",
+        "pathogen_load": "missing",
+        "units": "missing",
+        "assay_type": "missing",
+        "study_identifier": "present",
+        "individual_id_and_species": "missing"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = public (owner: locator); evidence: [locator-2-2] list_repo_files({\"url\": \"https://zenodo.org/doi/10.5281/zenodo.13126628\"}) -> {\"scope\": \"all acquired sources linked to this paper\", \"status\": \"partial\", \"files\": [\"10_1038_s41586_024_08166_6/data/b5e972d247da9230-41586_2024_8166_MOESM1_ESM.pdf\", \"10_1038_s41586_024_08166_6/data/f583dff5e41a5d0f-s41586-024-08166-6.pdf\", \"10_1038_s41586_024_08166_6/data/7c9195a0a5fa6452-41586_"
+        }
+      ],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1038/s41586-024-08063-y",
+      "title": "H5N1 clade 2.3.4.4b dynamics in experimentally infected calves and cows",
+      "reference_label": "DIGESTED",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R0: evidence or access verification unresolved"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "unsupported after re-plans: access",
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = public (owner: locator); evidence: [locator-2-5] list_repo_files({\"url\": \"http://www.ncbi.nlm.nih.gov/sra?term=PRJNA1141392\"}) -> {\"scope\": \"all acquired sources linked to this paper\", \"status\": \"partial\", \"files\": [\"10_1038_s41586_024_08063_y/data/1112b59b4475fe96-41586_2024_8063_MOESM1_ESM.pdf\", \"10_1038_s41586_024_08063_y/data/9b9260a93eee20cd-41586_2024_8063_MOESM2_ESM.pdf\", \"10_1038_s41586_024_08063_y/data/bda281532186e7c | [locator-2-7] peek_table({\"url\": \"http://www.ncbi.nlm.nih.gov/sra?term=PRJNA1141392\", \"file\": \"10_1038_s41586_024_08063_y/data/6b3880cfb151e7c6-41586_2024_8063_MOESM5_ESM.xlsx\", \"sheet\": \"Supplementary Table 2\"}) -> {\"head\": [[null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, \" Not collected / Not tested\", null, null, null, null, null, null, null, null, null, null, null], [null, null, \" Cq > 38\", null, null, null, null, null, null, null, null, null, null, null], [",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "screened",
+      "previous_prediction": "DE",
+      "acquisition_status": "partial",
+      "data_access": {
+        "access": "public",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": [
+          "public access requires a cited relevant-data preview from verify_data_access"
+        ]
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "present",
+        "pathogen_load": "present",
+        "units": "present",
+        "assay_type": "present",
+        "study_identifier": "present",
+        "individual_id_and_species": "present"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = public (owner: locator); evidence: [locator-2-5] list_repo_files({\"url\": \"http://www.ncbi.nlm.nih.gov/sra?term=PRJNA1141392\"}) -> {\"scope\": \"all acquired sources linked to this paper\", \"status\": \"partial\", \"files\": [\"10_1038_s41586_024_08063_y/data/1112b59b4475fe96-41586_2024_8063_MOESM1_ESM.pdf\", \"10_1038_s41586_024_08063_y/data/9b9260a93eee20cd-41586_2024_8063_MOESM2_ESM.pdf\", \"10_1038_s41586_024_08063_y/data/bda281532186e7c | [locator-2-7] peek_table({\"url\": \"http://www.ncbi.nlm.nih.gov/sra?term=PRJNA1141392\", \"file\": \"10_1038_s41586_024_08063_y/data/6b3880cfb151e7c6-41586_2024_8063_MOESM5_ESM.xlsx\", \"sheet\": \"Supplementary Table 2\"}) -> {\"head\": [[null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, \" Not collected / Not tested\", null, null, null, null, null, null, null, null, null, null, null], [null, null, \" Cq > 38\", null, null, null, null, null, null, null, null, null, null, null], ["
+        }
+      ],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.7554/elife.92606.3",
+      "title": "Dengue viremia kinetics and effects on platelet count and clinical outcomes: An analysis of 2340 patients from Vietnam",
+      "reference_label": "DIGESTED",
+      "status": "screened",
+      "label": {
+        "status": "MO",
+        "derived": "MO",
+        "rule": "R2: no new empirical data"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": false,
+        "reasons": [],
+        "question": null,
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "screened",
+      "previous_prediction": "NA",
+      "acquisition_status": null,
+      "data_access": {
+        "access": "unknown",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": []
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "present",
+        "pathogen_load": "present",
+        "units": "present",
+        "assay_type": "present",
+        "study_identifier": "present",
+        "individual_id_and_species": "present"
+      },
+      "human_tasks": [],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1038/s41467-020-20568-4",
+      "title": "Duration and key determinants of infectious virus shedding in hospitalized patients with coronavirus disease-2019 (COVID-19)",
+      "reference_label": "DE",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R6: data existence uncertain"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R6: data existence uncertain). Reason for review: uncertain eligibility, data or access; curator review required. Accept DME, or give the correct label?\nEvidence:\n- data_exists = maybe (owner: locator); evidence: [locator-1-3] find_data_links({}) -> {\"links\": [{\"section\": \"Results\", \"url\": \"https://www.covid19treatmentguidelines.nih.gov/overview/management-of-covid-19/\"}, {\"section\": \"Methods\", \"url\": \"https://www.covid19treatmentguidelines.nih.gov/overview/management-of-covid-19/\"}, {\"section\": \"References\", \"url\": \"https://www.cdc.gov/coronav\n- access = unknown (owner: locator); evidence: [locator-1-3] find_data_links({}) -> {\"links\": [{\"section\": \"Results\", \"url\": \"https://www.covid19treatmentguidelines.nih.gov/overview/management-of-covid-19/\"}, {\"section\": \"Methods\", \"url\": \"https://www.covid19treatmentguidelines.nih.gov/overview/management-of-covid-19/\"}, {\"section\": \"References\", \"url\": \"https://www.cdc.gov/coronav",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "pending_review",
+      "previous_prediction": "DME*",
+      "acquisition_status": "partial",
+      "data_access": {
+        "access": "unknown",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": []
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "missing",
+        "pathogen_load": "missing",
+        "units": "missing",
+        "assay_type": "missing",
+        "study_identifier": "missing",
+        "individual_id_and_species": "missing"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R6: data existence uncertain). Reason for review: uncertain eligibility, data or access; curator review required. Accept DME, or give the correct label?\nEvidence:\n- data_exists = maybe (owner: locator); evidence: [locator-1-3] find_data_links({}) -> {\"links\": [{\"section\": \"Results\", \"url\": \"https://www.covid19treatmentguidelines.nih.gov/overview/management-of-covid-19/\"}, {\"section\": \"Methods\", \"url\": \"https://www.covid19treatmentguidelines.nih.gov/overview/management-of-covid-19/\"}, {\"section\": \"References\", \"url\": \"https://www.cdc.gov/coronav\n- access = unknown (owner: locator); evidence: [locator-1-3] find_data_links({}) -> {\"links\": [{\"section\": \"Results\", \"url\": \"https://www.covid19treatmentguidelines.nih.gov/overview/management-of-covid-19/\"}, {\"section\": \"Methods\", \"url\": \"https://www.covid19treatmentguidelines.nih.gov/overview/management-of-covid-19/\"}, {\"section\": \"References\", \"url\": \"https://www.cdc.gov/coronav"
+        }
+      ],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1101/2025.07.02.662782",
+      "title": "Tracking West Nile virus dynamics using viral loads from trapped mosquitoes",
+      "reference_label": "DIGESTED",
+      "status": "screened",
+      "label": {
+        "status": "NA",
+        "derived": "NA",
+        "rule": "R1b: no individual longitudinal kinetics"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": false,
+        "reasons": [],
+        "question": null,
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "screened",
+      "previous_prediction": "NA",
+      "acquisition_status": null,
+      "data_access": {
+        "access": "public",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": [
+          "public access requires a cited relevant-data preview from verify_data_access"
+        ]
+      },
+      "necessary_fields": {
+        "pathogen": "missing",
+        "time_relative_to_day0": "missing",
+        "pathogen_load": "missing",
+        "units": "missing",
+        "assay_type": "missing",
+        "study_identifier": "missing",
+        "individual_id_and_species": "missing"
+      },
+      "human_tasks": [],
+      "access_verification_calls": [
+        {
+          "id": "locator-0-6",
+          "args": {
+            "url": "https://github.com/PunyaAlahakoon/west_nile_virus_abm.git",
+            "file": "10_1101_2025_07_02_662782/data/ce5decec463b160f-Colorado_Mosquito_Pool_Data_22_23_24.csv",
+            "id_column": "csu_id",
+            "time_column": "trap_date",
+            "value_column": "test_code",
+            "relevance_quote": "This file contains mosquito pool data with trap dates and test codes that likely represent viral load measurements (Ct values) for West Nile virus."
+          },
+          "status": "unverified",
+          "reason": "preview does not demonstrate repeated measurements for an individual",
+          "method_status": "suggested"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-025-61553-z",
+      "title": "The impact of highly pathogenic avian influenza H5N1 virus infection on dairy cows",
+      "reference_label": "DIGESTED",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R6: data existence uncertain"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R6: data existence uncertain). Reason for review: uncertain eligibility, data or access; curator review required. Accept DME, or give the correct label?\nEvidence:\n- data_exists = maybe (owner: locator); evidence: [locator-1-3] find_data_links({}) -> {\"links\": [{\"section\": \"Data availability\", \"url\": \"https://fepenamosca.github.io/hpai_impact_dairies/\"}, {\"section\": \"Code availability\", \"url\": \"https://fepenamosca.github.io/hpai_impact_dairies/\"}, {\"section\": \"References\", \"url\": \"https://www.cdc.gov/bird-flu/situation-summary/data-map-commercia\n- access = on_request (owner: locator); evidence: [locator-1-3] find_data_links({}) -> {\"links\": [{\"section\": \"Data availability\", \"url\": \"https://fepenamosca.github.io/hpai_impact_dairies/\"}, {\"section\": \"Code availability\", \"url\": \"https://fepenamosca.github.io/hpai_impact_dairies/\"}, {\"section\": \"References\", \"url\": \"https://www.cdc.gov/bird-flu/situation-summary/data-map-commercia",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "screened",
+      "previous_prediction": "DE-NEA",
+      "acquisition_status": "partial",
+      "data_access": {
+        "access": "on_request",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": []
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "present",
+        "pathogen_load": "present",
+        "units": "present",
+        "assay_type": "present",
+        "study_identifier": "present",
+        "individual_id_and_species": "present"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R6: data existence uncertain). Reason for review: uncertain eligibility, data or access; curator review required. Accept DME, or give the correct label?\nEvidence:\n- data_exists = maybe (owner: locator); evidence: [locator-1-3] find_data_links({}) -> {\"links\": [{\"section\": \"Data availability\", \"url\": \"https://fepenamosca.github.io/hpai_impact_dairies/\"}, {\"section\": \"Code availability\", \"url\": \"https://fepenamosca.github.io/hpai_impact_dairies/\"}, {\"section\": \"References\", \"url\": \"https://www.cdc.gov/bird-flu/situation-summary/data-map-commercia\n- access = on_request (owner: locator); evidence: [locator-1-3] find_data_links({}) -> {\"links\": [{\"section\": \"Data availability\", \"url\": \"https://fepenamosca.github.io/hpai_impact_dairies/\"}, {\"section\": \"Code availability\", \"url\": \"https://fepenamosca.github.io/hpai_impact_dairies/\"}, {\"section\": \"References\", \"url\": \"https://www.cdc.gov/bird-flu/situation-summary/data-map-commercia"
+        }
+      ],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1038/s41564-025-01998-6",
+      "title": "Dairy cows develop protective immunity against reinfection with bovine H5N1 influenza virus",
+      "reference_label": "DIGESTED",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R0: evidence or access verification unresolved"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "unsupported after re-plans: access",
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = public (owner: locator); evidence: [locator-2-2] read_section({\"name\": \"Data availability\"}) -> \"All data supporting the findings of this study are reported in the paper and are available in the online version. Source data are provided with this paper.\\n\\n16. Hobson, D., Curry, R. L., Beare, A. S. & Ward-Gardner, A. The role of serum haemagglutination-inhibiting antibody in protection against  | [locator-2-7] find_data_links({}) -> {\"links\": [{\"section\": \"Title\", \"url\": \"https://www.cdc\"}, {\"section\": \"Title\", \"url\": \"https://www.cdc.gov/bird-flu/index.html\"}, {\"section\": \"References\", \"url\": \"https://virological.org/t/\"}, {\"section\": \"Competing interests\", \"url\": \"https://doi.org/10.1038/\"}, {\"section\": \"Competing interests\",",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "screened",
+      "previous_prediction": "DE",
+      "acquisition_status": "acquired",
+      "data_access": {
+        "access": "public",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": [
+          "public access requires a cited relevant-data preview from verify_data_access"
+        ]
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "present",
+        "pathogen_load": "present",
+        "units": "present",
+        "assay_type": "present",
+        "study_identifier": "present",
+        "individual_id_and_species": "present"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R0: evidence or access verification unresolved). Reason for review: unsupported after re-plans: access. Accept DME, or give the correct label?\nEvidence:\n- access = public (owner: locator); evidence: [locator-2-2] read_section({\"name\": \"Data availability\"}) -> \"All data supporting the findings of this study are reported in the paper and are available in the online version. Source data are provided with this paper.\\n\\n16. Hobson, D., Curry, R. L., Beare, A. S. & Ward-Gardner, A. The role of serum haemagglutination-inhibiting antibody in protection against  | [locator-2-7] find_data_links({}) -> {\"links\": [{\"section\": \"Title\", \"url\": \"https://www.cdc\"}, {\"section\": \"Title\", \"url\": \"https://www.cdc.gov/bird-flu/index.html\"}, {\"section\": \"References\", \"url\": \"https://virological.org/t/\"}, {\"section\": \"Competing interests\", \"url\": \"https://doi.org/10.1038/\"}, {\"section\": \"Competing interests\","
+        }
+      ],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1371/journal.ppat.1012171",
+      "title": "Predicting the presence of infectious virus from PCR data: A meta-analysis of SARS-CoV-2 in non-human primates",
+      "reference_label": "DE",
+      "status": "screened",
+      "label": {
+        "status": "MO",
+        "derived": "MO",
+        "rule": "R2: no new empirical data"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": false,
+        "reasons": [],
+        "question": null,
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "screened",
+      "previous_prediction": "NA",
+      "acquisition_status": null,
+      "data_access": {
+        "access": "unknown",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": []
+      },
+      "necessary_fields": {
+        "pathogen": "missing",
+        "time_relative_to_day0": "missing",
+        "pathogen_load": "missing",
+        "units": "missing",
+        "assay_type": "missing",
+        "study_identifier": "missing",
+        "individual_id_and_species": "missing"
+      },
+      "human_tasks": [],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1093/cid/ciaa344",
+      "title": "Antibody Responses to SARS-CoV-2 in Patients With Novel Coronavirus Disease 2019",
+      "reference_label": "DE",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R0: unresolved evidence or exclusion; curator must decide"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "unsupported after re-plans: kb_relation",
+          "rejection label NA without Critic agreement",
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R0: unresolved evidence or exclusion; curator must decide). Reason for review: unsupported after re-plans: kb_relation. Accept NA, or give the correct label?\nEvidence:\n- granularity = individual_single_timepoint (owner: reader); evidence: quote: \"A confirmed COVID-19 case and the clinical classification were defined based on the _New Coronavirus Pneumonia Prevention and Control Program_ (4th edition) published by the National Health Commission of China. Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case.\"",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "pending_review",
+      "previous_prediction": "MO",
+      "acquisition_status": "partial",
+      "data_access": {
+        "access": "unknown",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": []
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "present",
+        "pathogen_load": "present",
+        "units": "present",
+        "assay_type": "present",
+        "study_identifier": "present",
+        "individual_id_and_species": "present"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R0: unresolved evidence or exclusion; curator must decide). Reason for review: unsupported after re-plans: kb_relation. Accept NA, or give the correct label?\nEvidence:\n- granularity = individual_single_timepoint (owner: reader); evidence: quote: \"A confirmed COVID-19 case and the clinical classification were defined based on the _New Coronavirus Pneumonia Prevention and Control Program_ (4th edition) published by the National Health Commission of China. Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case.\""
+        }
+      ],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1101/2020.03.06.20031856",
+      "title": "A preliminary study on serological assay for severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in 238 admitted hospital patients",
+      "reference_label": "DE",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R6: data existence uncertain"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "unsupported after re-plans: kb_relation",
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R6: data existence uncertain). Reason for review: unsupported after re-plans: kb_relation. Accept DME, or give the correct label?\nEvidence:\n- data_exists = maybe (owner: locator); evidence: [locator-0-6] read_section({\"name\": \"Results\"}) -> \"### Demographics and patient characteristics\\n\\nSerum samples were collected from 238 admitted hospital patients with confirmed or suspected SARS-CoV-2 infection in General Hospital of Central Theater Command of PLA between February 6 to February 14, 2020. The clinical characteristics of the patien\n- access = unknown (owner: locator); evidence: [locator-0-1] find_data_links({}) -> {\"links\": [{\"section\": \"References\", \"url\": \"http://bgs.satcm.gov.cn/zhengcewenjian/2020-02-09/12930.html\"}], \"data_availability_statement\": null}",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "pending_review",
+      "previous_prediction": "MO",
+      "acquisition_status": "partial",
+      "data_access": {
+        "access": "unknown",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": []
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "present",
+        "pathogen_load": "present",
+        "units": "present",
+        "assay_type": "present",
+        "study_identifier": "present",
+        "individual_id_and_species": "present"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R6: data existence uncertain). Reason for review: unsupported after re-plans: kb_relation. Accept DME, or give the correct label?\nEvidence:\n- data_exists = maybe (owner: locator); evidence: [locator-0-6] read_section({\"name\": \"Results\"}) -> \"### Demographics and patient characteristics\\n\\nSerum samples were collected from 238 admitted hospital patients with confirmed or suspected SARS-CoV-2 infection in General Hospital of Central Theater Command of PLA between February 6 to February 14, 2020. The clinical characteristics of the patien\n- access = unknown (owner: locator); evidence: [locator-0-1] find_data_links({}) -> {\"links\": [{\"section\": \"References\", \"url\": \"http://bgs.satcm.gov.cn/zhengcewenjian/2020-02-09/12930.html\"}], \"data_availability_statement\": null}"
+        }
+      ],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1093/cid/ciaa310",
+      "title": "Profiling Early Humoral Response to Diagnose Novel Coronavirus Disease (COVID-19)",
+      "reference_label": "DE",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R0: unresolved evidence or exclusion; curator must decide"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "unsupported after re-plans: kb_relation",
+          "rejection label NA without Critic agreement",
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R0: unresolved evidence or exclusion; curator must decide). Reason for review: unsupported after re-plans: kb_relation. Accept NA, or give the correct label?\nEvidence:\n- in_domain = no (owner: reader); evidence: quote: \"The full-length nucleocapsid (N) genes of SARS-CoV-2 were amplified from a bronchoalveolar lavage fluid (BALF) specimen of a patient infected with SARS-CoV-2 and cloned into prokaryotic expression vector pET30a (+) (Novagen, San Diego, CA, USA).\"",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "pending_review",
+      "previous_prediction": "NA",
+      "acquisition_status": "partial",
+      "data_access": {
+        "access": "unknown",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": []
+      },
+      "necessary_fields": {
+        "pathogen": "missing",
+        "time_relative_to_day0": "missing",
+        "pathogen_load": "missing",
+        "units": "missing",
+        "assay_type": "missing",
+        "study_identifier": "missing",
+        "individual_id_and_species": "missing"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R0: unresolved evidence or exclusion; curator must decide). Reason for review: unsupported after re-plans: kb_relation. Accept NA, or give the correct label?\nEvidence:\n- in_domain = no (owner: reader); evidence: quote: \"The full-length nucleocapsid (N) genes of SARS-CoV-2 were amplified from a bronchoalveolar lavage fluid (BALF) specimen of a patient infected with SARS-CoV-2 and cloned into prokaryotic expression vector pET30a (+) (Novagen, San Diego, CA, USA).\""
+        }
+      ],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1038/s41586-020-2196-x",
+      "title": "Virological assessment of hospitalized patients with COVID-2019",
+      "reference_label": "DE",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R6: data existence uncertain"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R6: data existence uncertain). Reason for review: uncertain eligibility, data or access; curator review required. Accept DME, or give the correct label?\nEvidence:\n- data_exists = maybe (owner: locator); evidence: [locator-0-2] read_section({\"name\": \"Data availability\"}) -> \"Sequence data are available in Gisaid under accession number EPI_ ISL_406862. All other data are available from C.D. upon reasonable request.\\n\\n28. Corman, V. M. et al. Assays for laboratory confirmation of novel human coronavirus (hCoV-EMC) infections. _Euro Surveill_ . **17** , 20334 (2012).\\n\\n | [locator-0-7] verify_data_access({\"url\": \"https://doi.org/10.1038/s41586-020-2196-x\", \"file\": \"10_1038_s41586_020_2196_x/data/500c68d0e7a9134a-41586_2020_2196_MOESM1_ESM.pdf\", \"section\": \"Supplementary Materials\", \"table\": \"MOESM1\", \"id_column\": \"\", \"time_column\": \"\", \"value_column\": \"\", \"relevance_quote\": \"All other data are available from C.D. upon reasonable request. The supplementary materials may contain individual-level longitudinal data for viral load measurements.\", \"sheet\": \"Sheet1\"}) -> {\"status\": \"unverified\", \"method_status\": \"suggested\", \"reason\": \"preview supports CSV, TSV and XLSX; file remains available for review\"}\n- access = on_request (owner: locator); evidence: [locator-0-2] read_section({\"name\": \"Data availability\"}) -> \"Sequence data are available in Gisaid under accession number EPI_ ISL_406862. All other data are available from C.D. upon reasonable request.\\n\\n28. Corman, V. M. et al. Assays for laboratory confirmation of novel human coronavirus (hCoV-EMC) infections. _Euro Surveill_ . **17** , 20334 (2012).\\n\\n",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "pending_review",
+      "previous_prediction": "DE-NEA",
+      "acquisition_status": "partial",
+      "data_access": {
+        "access": "on_request",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": []
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "present",
+        "pathogen_load": "present",
+        "units": "present",
+        "assay_type": "present",
+        "study_identifier": "present",
+        "individual_id_and_species": "present"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R6: data existence uncertain). Reason for review: uncertain eligibility, data or access; curator review required. Accept DME, or give the correct label?\nEvidence:\n- data_exists = maybe (owner: locator); evidence: [locator-0-2] read_section({\"name\": \"Data availability\"}) -> \"Sequence data are available in Gisaid under accession number EPI_ ISL_406862. All other data are available from C.D. upon reasonable request.\\n\\n28. Corman, V. M. et al. Assays for laboratory confirmation of novel human coronavirus (hCoV-EMC) infections. _Euro Surveill_ . **17** , 20334 (2012).\\n\\n | [locator-0-7] verify_data_access({\"url\": \"https://doi.org/10.1038/s41586-020-2196-x\", \"file\": \"10_1038_s41586_020_2196_x/data/500c68d0e7a9134a-41586_2020_2196_MOESM1_ESM.pdf\", \"section\": \"Supplementary Materials\", \"table\": \"MOESM1\", \"id_column\": \"\", \"time_column\": \"\", \"value_column\": \"\", \"relevance_quote\": \"All other data are available from C.D. upon reasonable request. The supplementary materials may contain individual-level longitudinal data for viral load measurements.\", \"sheet\": \"Sheet1\"}) -> {\"status\": \"unverified\", \"method_status\": \"suggested\", \"reason\": \"preview supports CSV, TSV and XLSX; file remains available for review\"}\n- access = on_request (owner: locator); evidence: [locator-0-2] read_section({\"name\": \"Data availability\"}) -> \"Sequence data are available in Gisaid under accession number EPI_ ISL_406862. All other data are available from C.D. upon reasonable request.\\n\\n28. Corman, V. M. et al. Assays for laboratory confirmation of novel human coronavirus (hCoV-EMC) infections. _Euro Surveill_ . **17** , 20334 (2012).\\n\\n"
+        }
+      ],
+      "access_verification_calls": [
+        {
+          "id": "locator-0-3",
+          "args": {
+            "url": "https://doi.org/10.1038/s41586-020-2196-x",
+            "file": "",
+            "section": "Data availability",
+            "table": "",
+            "figure": "",
+            "id_column": "",
+            "time_column": "",
+            "value_column": "",
+            "relevance_quote": "Sequence data are available in Gisaid under accession number EPI_ISL_406862. All other data are available from C.D. upon reasonable request."
+          },
+          "status": "unverified",
+          "reason": "named table/figure caption not found in the validated paper",
+          "method_status": null
+        },
+        {
+          "id": "locator-0-7",
+          "args": {
+            "url": "https://doi.org/10.1038/s41586-020-2196-x",
+            "file": "10_1038_s41586_020_2196_x/data/500c68d0e7a9134a-41586_2020_2196_MOESM1_ESM.pdf",
+            "section": "Supplementary Materials",
+            "table": "MOESM1",
+            "id_column": "",
+            "time_column": "",
+            "value_column": "",
+            "relevance_quote": "All other data are available from C.D. upon reasonable request. The supplementary materials may contain individual-level longitudinal data for viral load measurements.",
+            "sheet": "Sheet1"
+          },
+          "status": "unverified",
+          "reason": "preview supports CSV, TSV and XLSX; file remains available for review",
+          "method_status": "suggested"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciaa424",
+      "title": "Cluster of Coronavirus Disease 2019 (COVID-19) in the French Alps, February 2020",
+      "reference_label": "DE",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R0: scientific eligibility uncertain"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "unsupported after re-plans: kb_relation",
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R0: scientific eligibility uncertain). Reason for review: unsupported after re-plans: kb_relation. Accept DME, or give the correct label?\nEvidence:\n- in_domain = yes (owner: reader); evidence: quote: \"In accordance with the 7 February 2020 surveillance case definition [10], we defined as a confirmed case a person with a positive SARS-CoV-2 reverse-transcription polymerase chain reaction (RT-PCR) result on respiratory samples and a direct or indirect epidemiological link with the chalet in Contamines-Montjoie.\"\n- empirical = unknown (owner: reader); evidence: quote: \"Confirmed cases were interviewed using bes\"\n- granularity = unknown (owner: reader); evidence: quote: \"During 25\u201328 January 2020, the index case stayed in the chalet with 10 other adult British tourists (apartment 1) and a British family of 2 adults and 3 children, residents in France (apartment 2) (Figure 1).\"",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "pending_review",
+      "previous_prediction": "MO",
+      "acquisition_status": "partial",
+      "data_access": {
+        "access": "unknown",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": []
+      },
+      "necessary_fields": {
+        "pathogen": "missing",
+        "time_relative_to_day0": "missing",
+        "pathogen_load": "missing",
+        "units": "missing",
+        "assay_type": "missing",
+        "study_identifier": "missing",
+        "individual_id_and_species": "missing"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R0: scientific eligibility uncertain). Reason for review: unsupported after re-plans: kb_relation. Accept DME, or give the correct label?\nEvidence:\n- in_domain = yes (owner: reader); evidence: quote: \"In accordance with the 7 February 2020 surveillance case definition [10], we defined as a confirmed case a person with a positive SARS-CoV-2 reverse-transcription polymerase chain reaction (RT-PCR) result on respiratory samples and a direct or indirect epidemiological link with the chalet in Contamines-Montjoie.\"\n- empirical = unknown (owner: reader); evidence: quote: \"Confirmed cases were interviewed using bes\"\n- granularity = unknown (owner: reader); evidence: quote: \"During 25\u201328 January 2020, the index case stayed in the chalet with 10 other adult British tourists (apartment 1) and a British family of 2 adults and 3 children, residents in France (apartment 2) (Figure 1).\""
+        }
+      ],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1101/2020.03.09.20032896",
+      "title": "First 12 patients with coronavirus disease 2019 (COVID-19) in the United States",
+      "reference_label": "DE",
+      "status": "pending_review",
+      "label": {
+        "status": "DME",
+        "derived": "DME",
+        "rule": "R6: data existence uncertain"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": true,
+        "reasons": [
+          "uncertain eligibility, data or access; curator review required"
+        ],
+        "question": "Proposed label DME (R6: data existence uncertain). Reason for review: uncertain eligibility, data or access; curator review required. Accept DME, or give the correct label?\nEvidence:\n- data_exists = maybe (owner: locator); evidence: [locator-0-3] read_section({\"name\": \"Results\"}) -> \"### Epidemiologic and clinical characteristics\\n\\nTwelve patients with confirmed COVID-19 were identified in six states. Five patients received only outpatient care and were isolated at home (Patients 1\\u20135), and seven were hospitalized (Patients 6\\u201312) (Figure 1). Median patient age was 53 \n- access = unknown (owner: locator); evidence: [locator-0-7] list_repo_files({\"url\": \"http://www.nejm.org/doi/10.1056/NEJMoa2001191\"}) -> {\"scope\": \"all acquired sources linked to this paper\", \"status\": \"partial\", \"files\": [], \"source_errors\": [{\"stage\": \"inspect\", \"url\": \"https://doi.org/10.1101/2020.03.09.20032896\", \"error\": \"source page HTTP 403: https://doi.org/10.1101/2020.03.09.20032896\"}], \"provenance\": []}",
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "screened",
+      "previous_prediction": "DME",
+      "acquisition_status": "partial",
+      "data_access": {
+        "access": "unknown",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": []
+      },
+      "necessary_fields": {
+        "pathogen": "present",
+        "time_relative_to_day0": "present",
+        "pathogen_load": "present",
+        "units": "present",
+        "assay_type": "present",
+        "study_identifier": "present",
+        "individual_id_and_species": "present"
+      },
+      "human_tasks": [
+        {
+          "type": "curator_review",
+          "status": "pending",
+          "question": "Proposed label DME (R6: data existence uncertain). Reason for review: uncertain eligibility, data or access; curator review required. Accept DME, or give the correct label?\nEvidence:\n- data_exists = maybe (owner: locator); evidence: [locator-0-3] read_section({\"name\": \"Results\"}) -> \"### Epidemiologic and clinical characteristics\\n\\nTwelve patients with confirmed COVID-19 were identified in six states. Five patients received only outpatient care and were isolated at home (Patients 1\\u20135), and seven were hospitalized (Patients 6\\u201312) (Figure 1). Median patient age was 53 \n- access = unknown (owner: locator); evidence: [locator-0-7] list_repo_files({\"url\": \"http://www.nejm.org/doi/10.1056/NEJMoa2001191\"}) -> {\"scope\": \"all acquired sources linked to this paper\", \"status\": \"partial\", \"files\": [], \"source_errors\": [{\"stage\": \"inspect\", \"url\": \"https://doi.org/10.1101/2020.03.09.20032896\", \"error\": \"source page HTTP 403: https://doi.org/10.1101/2020.03.09.20032896\"}], \"provenance\": []}"
+        }
+      ],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1001/jama.2020.3786",
+      "title": null,
+      "reference_label": "DE",
+      "status": "awaiting_full_text",
+      "label": null,
+      "schema_valid": null,
+      "review": null,
+      "error": "available full-text routes exhausted; see attempts",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found"
+      ],
+      "previous_status": "awaiting_full_text",
+      "previous_prediction": null,
+      "acquisition_status": null,
+      "data_access": null,
+      "necessary_fields": null,
+      "human_tasks": null,
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1093/infdis/jiaf138",
+      "title": "Relating In Vivo Respiratory Syncytial Virus Infection Kinetics to Host Infectiousness in Different Age Groups",
+      "reference_label": "DE",
+      "status": "screened",
+      "label": {
+        "status": "MO",
+        "derived": "MO",
+        "rule": "R2: no new empirical data"
+      },
+      "schema_valid": true,
+      "review": {
+        "required": false,
+        "reasons": [],
+        "question": null,
+        "curator": null
+      },
+      "error": null,
+      "failure_types": [],
+      "previous_status": "pending_review",
+      "previous_prediction": "MO",
+      "acquisition_status": null,
+      "data_access": {
+        "access": "public",
+        "status": "unverified",
+        "sources": [],
+        "contact_basis": null,
+        "issues": [
+          "public access requires a cited relevant-data preview from verify_data_access"
+        ]
+      },
+      "necessary_fields": {
+        "pathogen": "missing",
+        "time_relative_to_day0": "missing",
+        "pathogen_load": "missing",
+        "units": "missing",
+        "assay_type": "missing",
+        "study_identifier": "missing",
+        "individual_id_and_species": "missing"
+      },
+      "human_tasks": [],
+      "access_verification_calls": []
+    },
+    {
+      "doi": "10.1073/pnas.0307506101",
+      "title": null,
+      "reference_label": "DE",
+      "status": "awaiting_full_text",
+      "label": null,
+      "schema_valid": null,
+      "review": null,
+      "error": "available full-text routes exhausted; see attempts",
+      "failure_types": [
+        "download_blocked",
+        "no_source_found",
+        "unsupported_source"
+      ],
+      "previous_status": "awaiting_full_text",
+      "previous_prediction": null,
+      "acquisition_status": null,
+      "data_access": null,
+      "necessary_fields": null,
+      "human_tasks": null,
+      "access_verification_calls": []
+    }
+  ]
+}
