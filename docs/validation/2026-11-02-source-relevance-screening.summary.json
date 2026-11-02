@@ -1,0 +1,1828 @@
+{
+  "run": "screening/outputs/opkc-source-relevance-screening-20261102",
+  "implementation_commit": "656f65815850760ea039540ced6555609929b6be",
+  "completed_at": "2026-11-02T19:27:25.063322+00:00",
+  "targets": 29,
+  "prepared": 25,
+  "records": 15,
+  "statuses": {
+    "screened": 5,
+    "pending_review": 10,
+    "awaiting_full_text": 4,
+    "screening_failed": 10
+  },
+  "counts": {
+    "checks": {
+      "schema_formats": 15,
+      "paper_content_hash": 15,
+      "tier_full_path": 15,
+      "unique_tool_ids": 15,
+      "mandatory_inspection": 15,
+      "preview_budget": 15,
+      "replans_budget": 15,
+      "row_offset_bound": 15,
+      "mapping_sources": 15,
+      "mapping_budget": 15,
+      "necessary_quotes": 15,
+      "assignment_evidence": 15,
+      "assignable_plan": 15,
+      "dme_pending": 15,
+      "no_human_approval": 15,
+      "review_ids_and_quotes": 14,
+      "relevant_two_models": 15,
+      "selected_measurement": 15,
+      "no_clinical_handoff": 15,
+      "source_review_budget": 15,
+      "handoff_review": 15,
+      "handoff_hash": 15,
+      "actual_columns_sheets": 15,
+      "post_critic_reconcile": 15,
+      "fresh_critic_cycles": 15,
+      "fresh_defense_cycles": 15
+    },
+    "labels": {
+      "DE": 4,
+      "DME": 9,
+      "MO": 1,
+      "NA": 1
+    },
+    "pairs": {
+      "DE -> DE": 2,
+      "DME -> DE": 1,
+      "MO -> DE": 1,
+      "MO -> DME": 2,
+      "DE -> DME": 1,
+      "DME -> MO": 1,
+      "DME -> DME": 6,
+      "NA -> NA": 1
+    },
+    "inventory": {
+      "duplicate": 414,
+      "verified": 15,
+      "irrelevant": 29,
+      "uncertain": 19,
+      "budget_limited": 170,
+      "unsupported_format": 444,
+      "unverified": 24,
+      "source_verified": 4,
+      "caption_only": 11,
+      "previewed": 10
+    },
+    "reviews": {
+      "relevant": 13,
+      "irrelevant": 7
+    },
+    "reader_critic": {
+      "relevant / relevant": 13,
+      "irrelevant / irrelevant": 5,
+      "relevant / irrelevant": 2
+    },
+    "verification": {
+      "verified": 16,
+      "unverified": 49,
+      "source_verified": 4
+    },
+    "methods": {
+      "read_spreadsheet": 2,
+      "read_csv": 7,
+      "digitize_figure": 4
+    },
+    "acquisition": {
+      "acquired": 3,
+      "resource_limited": 2,
+      "not_run": 16,
+      "partial": 8
+    },
+    "tools": {
+      "kb_lookup": 46,
+      "find_data_links": 28,
+      "list_sections": 27,
+      "read_section": 62,
+      "peek_table": 104,
+      "list_data_sources": 20,
+      "verify_data_access": 69,
+      "read_required_context": 52,
+      "list_repo_files": 24,
+      "search_paper": 3
+    },
+    "roles": {
+      "router": 25,
+      "planner": 38,
+      "librarian.step": 87,
+      "locator.step": 151,
+      "reader.step": 119,
+      "librarian.final": 25,
+      "reader.final": 25,
+      "locator.final": 22,
+      "locator.map_sources": 39,
+      "reader.reconcile": 34,
+      "reader.sources": 14,
+      "critic.sources": 14,
+      "critic": 10,
+      "locator.defend.step": 1,
+      "locator.defend": 1,
+      "critic.final": 1
+    },
+    "recovery_stops": {
+      "no_retry_needed": 8,
+      "max_replans": 6,
+      "no_new_previews_or_context": 1
+    }
+  },
+  "audit_issues": [
+    {
+      "doi": "10.1016/s1473-3099(24)00183-x",
+      "check": "review_ids_and_quotes",
+      "schema_errors": []
+    }
+  ],
+  "pending_human_reviews": 10,
+  "finalized_human_reviews": 0,
+  "contact_tasks": 0,
+  "evaluation_post_hoc": {
+    "eligible": 29,
+    "predicted": 15,
+    "matched": 4,
+    "unmapped": 0,
+    "prediction_accuracy": 0.26666666666666666,
+    "end_to_end_accuracy": 0.13793103448275862
+  },
+  "paired_predictions": 15,
+  "prepared_hashes_checked": 25,
+  "acquired_hashes_checked": 578,
+  "source_hash_paths_checked": 12,
+  "necessary_quotes_checked": 188,
+  "source_evidence_ids_checked": 167,
+  "recovery_attempts": [
+    {
+      "doi": "10.1016/s1473-3099(24)00183-x",
+      "replan": 1,
+      "fields": [
+        "TimeDays",
+        "AssayType",
+        "Units"
+      ],
+      "new_previews": 2
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00183-x",
+      "replan": 2,
+      "fields": [
+        "AssayType",
+        "DOI",
+        "IndivID"
+      ],
+      "new_previews": 2
+    },
+    {
+      "doi": "10.1038/s41591-022-01816-0",
+      "replan": 1,
+      "fields": [],
+      "new_previews": 2
+    },
+    {
+      "doi": "10.1038/s41591-022-01816-0",
+      "replan": 2,
+      "fields": [],
+      "new_previews": 2
+    },
+    {
+      "doi": "10.1126/science.abi5273",
+      "replan": 1,
+      "fields": [],
+      "new_previews": 2
+    },
+    {
+      "doi": "10.1126/science.abi5273",
+      "replan": 2,
+      "fields": [],
+      "new_previews": 2
+    },
+    {
+      "doi": "10.1038/s41586-024-07849-4",
+      "replan": 1,
+      "fields": [
+        "TimeDays",
+        "BiomarkerQuantity",
+        "IndivID"
+      ],
+      "new_previews": 2
+    },
+    {
+      "doi": "10.1038/s41586-024-07849-4",
+      "replan": 2,
+      "fields": [
+        "TimeDays",
+        "IndivID"
+      ],
+      "new_previews": 2
+    },
+    {
+      "doi": "10.1038/s41586-024-08063-y",
+      "replan": 1,
+      "fields": [],
+      "new_previews": 2
+    },
+    {
+      "doi": "10.1038/s41586-024-08063-y",
+      "replan": 2,
+      "fields": [],
+      "new_previews": 2
+    },
+    {
+      "doi": "10.7554/elife.92606.3",
+      "replan": 1,
+      "fields": [
+        "IndivID"
+      ],
+      "new_previews": 2
+    },
+    {
+      "doi": "10.7554/elife.92606.3",
+      "replan": 2,
+      "fields": [],
+      "new_previews": 1
+    },
+    {
+      "doi": "10.1038/s41467-020-20568-4",
+      "replan": 1,
+      "fields": [
+        "IndivID"
+      ],
+      "new_previews": 0
+    }
+  ],
+  "model_responses": 661,
+  "prompt_tokens": 1640246,
+  "output_tokens": 192537,
+  "models": {
+    "granite4.1:3b": 175,
+    "qwen3:4b": 461,
+    "gemma4:12b": 25
+  },
+  "event_counts": {
+    "run_started": 1,
+    "model_started": 626,
+    "model_completed": 606,
+    "tool_started": 435,
+    "tool_completed": 435,
+    "model_failed": 20,
+    "run_completed": 1
+  },
+  "baseline_sha256": "ad6336965ede4ccb98bdedc935350d7f19c5dee03b98c1145a8a6841251b792a",
+  "papers": [
+    {
+      "doi": "10.1038/s41564-022-01105-z",
+      "status": "screened",
+      "previous_label": "DE",
+      "error": null,
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1038/s41564-022-01105-z",
+      "title": "Daily longitudinal sampling of SARS-CoV-2 infection reveals substantial heterogeneity in infectiousness",
+      "label": "DE",
+      "review_required": false,
+      "review_reasons": [],
+      "rule": "R4: eligible data publicly accessible; extraction permitted",
+      "missing_fields": [],
+      "replans": 0,
+      "previews": 6,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "last_new_context_hits": 0,
+      "recovery_stop": "no_retry_needed",
+      "source_reviews": [
+        {
+          "call_id": "locator-inspect-8",
+          "status": "relevant",
+          "attempts": 1,
+          "reader": "relevant",
+          "critic": "relevant",
+          "reason": "Reader and Critic evidence supports this selected source"
+        },
+        {
+          "call_id": "locator-inspect-9",
+          "status": "relevant",
+          "attempts": 1,
+          "reader": "relevant",
+          "critic": "relevant",
+          "reason": "Reader and Critic evidence supports this selected source"
+        }
+      ],
+      "extraction_sources": [
+        {
+          "review_id": "locator-inspect-8",
+          "location": {
+            "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-022-01105-z/MediaObjects/41564_2022_1105_MOESM4_ESM.xlsx",
+            "file": "10_1038_s41564_022_01105_z/data/005f53297cb9d71d-41564_2022_1105_MOESM4_ESM.xlsx",
+            "sheet": "data_samples",
+            "sha256": "a1a19d906f4f65b9a6fa8a1bed4a4e4ce93029008cad59abdd51607fe59a17b3"
+          },
+          "columns": {
+            "individual_id": "Ind",
+            "time": "Time",
+            "measurement": "Saliva_Ct"
+          },
+          "method": "read_spreadsheet"
+        },
+        {
+          "review_id": "locator-inspect-9",
+          "location": {
+            "url": "https://raw.githubusercontent.com/BROOKELAB/Viral-dynamics-modeling/8d71ca82ac453a4b3c3c13d61a7174fbed4bdf8d/Data/data_samples.csv",
+            "file": "10_1038_s41564_022_01105_z/data/541312bce8a7bcb2-data_samples.csv",
+            "sha256": "f41b67cc52102928d544320bbb35ec1953f1f015c11886340f64211e274ea4f6"
+          },
+          "columns": {
+            "individual_id": "Ind",
+            "time": "Time",
+            "measurement": "Saliva_Ct"
+          },
+          "method": "read_csv"
+        }
+      ],
+      "check_results": {
+        "opkc_compatibility": {
+          "status": "ready",
+          "missing_fields": [],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "eligible",
+          "label": null,
+          "rule": "Scientific inclusion established",
+          "deciding": []
+        },
+        "access_policy": {
+          "access": "public",
+          "status": "verified",
+          "contact_basis": null,
+          "issues": []
+        }
+      },
+      "human_task_types": [],
+      "identifier_assignment_plans": {
+        "IndivID": "Individuals are identified by a unique ID column 'Ind' in the data samples file, which is used to track longitudinal measurements of viral RNA in saliva.",
+        "StudyID": "The study's DOI (10.1038/s41564-022-01105-z) is used as the StudyID for this paper."
+      },
+      "failed_audit_checks": []
+    },
+    {
+      "doi": "10.1038/s41467-023-41941-z",
+      "status": "screened",
+      "previous_label": "DME",
+      "error": null,
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1038/s41467-023-41941-z",
+      "title": "Viral kinetics of sequential SARS-CoV-2 infections",
+      "label": "DE",
+      "review_required": false,
+      "review_reasons": [],
+      "rule": "R4: eligible data publicly accessible; extraction permitted",
+      "missing_fields": [],
+      "replans": 0,
+      "previews": 5,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "last_new_context_hits": 0,
+      "recovery_stop": "no_retry_needed",
+      "source_reviews": [
+        {
+          "call_id": "locator-inspect-4",
+          "status": "relevant",
+          "attempts": 1,
+          "reader": "relevant",
+          "critic": "relevant",
+          "reason": "Reader and Critic evidence supports this selected source"
+        }
+      ],
+      "extraction_sources": [
+        {
+          "review_id": "locator-inspect-4",
+          "location": {
+            "url": "https://raw.githubusercontent.com/skissler/Ct_SequentialInfections/60ae23b22c7dc4d99b3780bb404c2fae5c804fea/data/ct_dat_refined.csv",
+            "file": "10_1038_s41467_023_41941_z/data/c50aee74fe1e6fdb-ct_dat_refined.csv",
+            "sha256": "3a3d0858059bc5e0d4e8309cb5f8e306757dd009f8dee3d08ce06565e9fbd318"
+          },
+          "columns": {
+            "individual_id": "PersonID",
+            "time": "TestDateIndex",
+            "measurement": "CtT1"
+          },
+          "method": "read_csv"
+        }
+      ],
+      "check_results": {
+        "opkc_compatibility": {
+          "status": "ready",
+          "missing_fields": [],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "eligible",
+          "label": null,
+          "rule": "Scientific inclusion established",
+          "deciding": []
+        },
+        "access_policy": {
+          "access": "public",
+          "status": "verified",
+          "contact_basis": null,
+          "issues": []
+        }
+      },
+      "human_task_types": [],
+      "identifier_assignment_plans": {
+        "IndivID": "PersonID column in the dataset",
+        "StudyID": "DOI 10.1038/s41467-023-41941-z"
+      },
+      "failed_audit_checks": []
+    },
+    {
+      "doi": "10.1371/journal.pbio.3002463",
+      "status": "pending_review",
+      "previous_label": "MO",
+      "error": null,
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1371/journal.pbio.3002463",
+      "title": "Combined analyses of within-host SARS-CoV-2 viral kinetics and information on past exposures to the virus in a human cohort identifies intrinsic differences of Omicron and Delta variants",
+      "label": "DE",
+      "review_required": true,
+      "review_reasons": [
+        "figure location verified; extraction method needs visual confirmation"
+      ],
+      "rule": "R4: eligible data publicly accessible; extraction permitted",
+      "missing_fields": [],
+      "replans": 0,
+      "previews": 5,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "last_new_context_hits": 0,
+      "recovery_stop": "no_retry_needed",
+      "source_reviews": [
+        {
+          "call_id": "locator-inspect-2",
+          "status": "relevant",
+          "attempts": 1,
+          "reader": "relevant",
+          "critic": "relevant",
+          "reason": "Reader and Critic evidence supports this selected source"
+        }
+      ],
+      "extraction_sources": [
+        {
+          "review_id": "locator-inspect-2",
+          "location": {
+            "paper_id": "10_1371_journal_pbio_3002463",
+            "section": "Results",
+            "figure": "Fig 3"
+          },
+          "columns": null,
+          "method": "digitize_figure"
+        }
+      ],
+      "check_results": {
+        "opkc_compatibility": {
+          "status": "ready",
+          "missing_fields": [],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "eligible",
+          "label": null,
+          "rule": "Scientific inclusion established",
+          "deciding": []
+        },
+        "access_policy": {
+          "access": "public",
+          "status": "source_verified",
+          "contact_basis": null,
+          "issues": []
+        }
+      },
+      "human_task_types": [
+        "curator_review"
+      ],
+      "identifier_assignment_plans": {
+        "IndivID": "The study uses individual-level viral kinetics measured by PCR cycle threshold (Ct) values over time, which implies individual-level data with time-series measurements.",
+        "StudyID": "The Legacy study is a prospective observational cohort study with NCT04750356 registration number."
+      },
+      "failed_audit_checks": []
+    },
+    {
+      "doi": "10.1126/sciimmunol.adj9285",
+      "status": "awaiting_full_text",
+      "previous_label": null,
+      "error": "available full-text routes exhausted; see attempts"
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00183-x",
+      "status": "pending_review",
+      "previous_label": "MO",
+      "error": null,
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1016/s1473-3099(24)00183-x",
+      "title": "Temporal changes in SARS-CoV-2 clearance kinetics and the optimal design of antiviral pharmacodynamic studies: an individual patient data meta-analysis of a randomised, controlled, adaptive platform study (PLATCOV)",
+      "label": "DME",
+      "review_required": true,
+      "review_reasons": [
+        "Required fields unresolved after targeted retries: BiomarkerQuantity, DOI, IndivID",
+        "unsupported after re-plans: access",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R0: scientific eligibility uncertain",
+      "missing_fields": [
+        "BiomarkerQuantity",
+        "DOI",
+        "IndivID"
+      ],
+      "replans": 2,
+      "previews": 10,
+      "followup_previews": 4,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [
+            "TimeDays",
+            "AssayType",
+            "Units"
+          ],
+          "new_previews": 2
+        },
+        {
+          "replan": 2,
+          "fields": [
+            "AssayType",
+            "DOI",
+            "IndivID"
+          ],
+          "new_previews": 2
+        }
+      ],
+      "last_new_context_hits": 2,
+      "recovery_stop": "max_replans",
+      "source_reviews": [
+        {
+          "call_id": "locator-inspect-11",
+          "status": "irrelevant",
+          "attempts": 1,
+          "reader": "irrelevant",
+          "critic": "irrelevant",
+          "reason": "Reader: unrecognized evidence IDs; selected quantity not established as relevant pathogen load; assay evidence missing or not an exact quote with a valid reference | Critic: unrecognized evidence IDs; selected quantity not established as relevant pathogen load; assay evidence missing or not an exact quote with a valid reference"
+        },
+        {
+          "call_id": "locator-inspect-r1-3",
+          "status": "irrelevant",
+          "attempts": 1,
+          "reader": "relevant",
+          "critic": "irrelevant",
+          "reason": "Reader: unrecognized evidence IDs; assay evidence missing or not an exact quote with a valid reference | Critic: unrecognized evidence IDs; selected quantity not established as relevant pathogen load; measurement evidence missing or not an exact quote with a valid reference; units evidence missing or not an exact quote with a valid reference; assay evidence missing or not an exact quote with a valid reference; individual_time evidence missing or not an exact quote with a valid reference; measurement evidence must cite this exact source and selected column"
+        },
+        {
+          "call_id": "locator-inspect-r2-3",
+          "status": "irrelevant",
+          "attempts": 1,
+          "reader": "relevant",
+          "critic": "irrelevant",
+          "reason": "Reader: unrecognized evidence IDs; assay evidence missing or not an exact quote with a valid reference | Critic: unrecognized evidence IDs; selected quantity not established as relevant pathogen load; assay evidence missing or not an exact quote with a valid reference"
+        }
+      ],
+      "extraction_sources": [],
+      "check_results": {
+        "opkc_compatibility": {
+          "status": "incomplete",
+          "missing_fields": [
+            "BiomarkerQuantity",
+            "DOI",
+            "IndivID"
+          ],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "uncertain",
+          "label": "DME",
+          "rule": "R0: scientific eligibility uncertain",
+          "deciding": [
+            "in_domain",
+            "empirical",
+            "granularity"
+          ]
+        },
+        "access_policy": {
+          "access": "on_request",
+          "status": "unverified",
+          "contact_basis": null,
+          "issues": [
+            "cited evidence describes public data; inspect that location before declaring contact required"
+          ]
+        }
+      },
+      "human_task_types": [
+        "curator_review"
+      ],
+      "identifier_assignment_plans": {
+        "IndivID": "Individuals are identified by a unique ID in the data files (e.g., 'ID' column in the CSV files)."
+      },
+      "failed_audit_checks": [
+        "review_ids_and_quotes"
+      ]
+    },
+    {
+      "doi": "10.1016/s2213-2600(22)00226-0",
+      "status": "pending_review",
+      "previous_label": "DE",
+      "error": null,
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1016/s2213-2600(22)00226-0",
+      "title": "Onset and window of SARS-CoV-2 infectiousness and temporal correlation with symptom onset: a prospective, longitudinal, community cohort study",
+      "label": "DME",
+      "review_required": true,
+      "review_reasons": [
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R0: scientific eligibility uncertain",
+      "missing_fields": [],
+      "replans": 0,
+      "previews": 6,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "last_new_context_hits": 0,
+      "recovery_stop": "no_retry_needed",
+      "source_reviews": [
+        {
+          "call_id": "locator-0-5",
+          "status": "relevant",
+          "attempts": 1,
+          "reader": "relevant",
+          "critic": "relevant",
+          "reason": "Reader and Critic evidence supports this selected source"
+        },
+        {
+          "call_id": "locator-inspect-5",
+          "status": "irrelevant",
+          "attempts": 1,
+          "reader": "irrelevant",
+          "critic": "irrelevant",
+          "reason": "Reader: selected quantity not established as relevant pathogen load | Critic: selected quantity not established as relevant pathogen load"
+        }
+      ],
+      "extraction_sources": [
+        {
+          "review_id": "locator-0-5",
+          "location": {
+            "url": "https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics",
+            "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+            "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1"
+          },
+          "columns": {
+            "individual_id": "participant",
+            "time": "days_since_peak",
+            "measurement": "copy"
+          },
+          "method": "read_csv"
+        }
+      ],
+      "check_results": {
+        "opkc_compatibility": {
+          "status": "ready",
+          "missing_fields": [],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "uncertain",
+          "label": "DME",
+          "rule": "R0: scientific eligibility uncertain",
+          "deciding": [
+            "in_domain",
+            "empirical",
+            "granularity"
+          ]
+        },
+        "access_policy": {
+          "access": "public",
+          "status": "verified",
+          "contact_basis": null,
+          "issues": []
+        }
+      },
+      "human_task_types": [
+        "curator_review"
+      ],
+      "identifier_assignment_plans": {
+        "IndivID": "The study uses participant IDs to track individuals over time, with each participant having a unique identifier in the dataset.",
+        "StudyID": "The study's DOI is 10.1016/s2213-2600(22)00226-0, which serves as the unique identifier for the study."
+      },
+      "failed_audit_checks": []
+    },
+    {
+      "doi": "10.1128/jcm.01785-21",
+      "status": "screened",
+      "previous_label": "DE",
+      "error": null,
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1128/jcm.01785-21",
+      "title": "Quantitative SARS-CoV-2 Viral-Load Curves in Paired Saliva Samples and Nasal Swabs Inform Appropriate Respiratory Sampling Site and Analytical Test Sensitivity Required for Earliest Viral Detection",
+      "label": "DE",
+      "review_required": false,
+      "review_reasons": [],
+      "rule": "R4: eligible data publicly accessible; extraction permitted",
+      "missing_fields": [],
+      "replans": 0,
+      "previews": 6,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "last_new_context_hits": 0,
+      "recovery_stop": "no_retry_needed",
+      "source_reviews": [
+        {
+          "call_id": "locator-inspect-8",
+          "status": "relevant",
+          "attempts": 1,
+          "reader": "relevant",
+          "critic": "relevant",
+          "reason": "Reader and Critic evidence supports this selected source"
+        }
+      ],
+      "extraction_sources": [
+        {
+          "review_id": "locator-inspect-8",
+          "location": {
+            "url": "https://data.caltech.edu/records/bv2tf-aap55/files/SI_Fig_4E_data.xlsx",
+            "file": "10_1128_jcm_01785_21/data/0048e88a3591a575-SI_Fig_4E_data.xlsx",
+            "sheet": "Sheet1",
+            "sha256": "d9a20affa0e7126955d8e6fd45910210a0a8e32664e7fda3d3577714aacd661d"
+          },
+          "columns": {
+            "individual_id": "Participant",
+            "time": "Days Post-Enrollment",
+            "measurement": "Adjusted Viral Load N1 (copies/mL)"
+          },
+          "method": "read_spreadsheet"
+        }
+      ],
+      "check_results": {
+        "opkc_compatibility": {
+          "status": "ready",
+          "missing_fields": [],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "eligible",
+          "label": null,
+          "rule": "Scientific inclusion established",
+          "deciding": []
+        },
+        "access_policy": {
+          "access": "public",
+          "status": "verified",
+          "contact_basis": null,
+          "issues": []
+        }
+      },
+      "human_task_types": [],
+      "identifier_assignment_plans": {
+        "IndivID": "Participant ID from the data file (Sheet1) as per the verified preview",
+        "StudyID": "DOI 10.1128/jcm.01785-21"
+      },
+      "failed_audit_checks": []
+    },
+    {
+      "doi": "10.1126/scitranslmed.abo5019",
+      "status": "awaiting_full_text",
+      "previous_label": null,
+      "error": "available full-text routes exhausted; see attempts"
+    },
+    {
+      "doi": "10.1038/s41564-024-01668-z",
+      "status": "screened",
+      "previous_label": "DME",
+      "error": null,
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1038/s41564-024-01668-z",
+      "title": "Low-dose dengue virus 3 human challenge model: a phase 1 open-label study",
+      "label": "MO",
+      "review_required": false,
+      "review_reasons": [],
+      "rule": "R2: modeling only",
+      "missing_fields": [
+        "IndivID"
+      ],
+      "replans": 0,
+      "previews": 6,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "last_new_context_hits": null,
+      "recovery_stop": "no_retry_needed",
+      "source_reviews": [],
+      "extraction_sources": [],
+      "check_results": {
+        "opkc_compatibility": {
+          "status": "incomplete",
+          "missing_fields": [
+            "IndivID"
+          ],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "ineligible",
+          "label": "MO",
+          "rule": "R2: modeling only",
+          "deciding": [
+            "empirical"
+          ]
+        },
+        "access_policy": {
+          "access": "public",
+          "status": "unverified",
+          "contact_basis": null,
+          "issues": [
+            "public access requires a cited structural preview and supported Reader/Critic scientific relevance review"
+          ]
+        }
+      },
+      "human_task_types": [],
+      "identifier_assignment_plans": {
+        "IndivID": "The study describes a human challenge model with healthy male participants; individual IDs are not explicitly mentioned in the provided text, so no assignable ID exists based on the given information."
+      },
+      "failed_audit_checks": []
+    },
+    {
+      "doi": "10.1038/s41591-022-01816-0",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1038/s41591-022-01816-0",
+      "title": "Infectious viral load in unvaccinated and vaccinated individuals infected with ancestral, Delta or Omicron SARS-CoV-2",
+      "label": "DME",
+      "review_required": true,
+      "review_reasons": [
+        "unsupported after re-plans: access",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R0: evidence or access verification unresolved",
+      "missing_fields": [],
+      "replans": 2,
+      "previews": 10,
+      "followup_previews": 4,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [],
+          "new_previews": 2
+        },
+        {
+          "replan": 2,
+          "fields": [],
+          "new_previews": 2
+        }
+      ],
+      "last_new_context_hits": 0,
+      "recovery_stop": "max_replans",
+      "source_reviews": [],
+      "extraction_sources": [],
+      "check_results": {
+        "opkc_compatibility": {
+          "status": "ready",
+          "missing_fields": [],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "eligible",
+          "label": null,
+          "rule": "Scientific inclusion established",
+          "deciding": []
+        },
+        "access_policy": {
+          "access": "public",
+          "status": "unverified",
+          "contact_basis": null,
+          "issues": [
+            "public access requires a cited structural preview and supported Reader/Critic scientific relevance review"
+          ]
+        }
+      },
+      "human_task_types": [
+        "curator_review"
+      ],
+      "identifier_assignment_plans": {
+        "IndivID": "Individuals are distinguished by their unique sample ID (NPS) and the time of collection (DPOS). The study includes 565 samples from individuals infected with pre-VOC, Delta, or Omicron BA.1, with each sample having a unique identifier and ",
+        "StudyID": "The study's DOI (10.1038/s41591-022-01816-0) is used as the StudyID for this analysis."
+      },
+      "failed_audit_checks": []
+    },
+    {
+      "doi": "10.1126/science.abi5273",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1126/science.abi5273",
+      "title": "Estimating infectiousness throughout SARS-CoV-2 infection course",
+      "label": "DME",
+      "review_required": true,
+      "review_reasons": [
+        "Required fields unresolved after targeted retries: Biomarker",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R0: scientific eligibility uncertain",
+      "missing_fields": [
+        "Biomarker"
+      ],
+      "replans": 2,
+      "previews": 10,
+      "followup_previews": 4,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [],
+          "new_previews": 2
+        },
+        {
+          "replan": 2,
+          "fields": [],
+          "new_previews": 2
+        }
+      ],
+      "last_new_context_hits": 0,
+      "recovery_stop": "max_replans",
+      "source_reviews": [
+        {
+          "call_id": "locator-inspect-7",
+          "status": "relevant",
+          "attempts": 1,
+          "reader": "relevant",
+          "critic": "relevant",
+          "reason": "Reader and Critic evidence supports this selected source"
+        },
+        {
+          "call_id": "locator-inspect-9",
+          "status": "relevant",
+          "attempts": 1,
+          "reader": "relevant",
+          "critic": "relevant",
+          "reason": "Reader and Critic evidence supports this selected source"
+        },
+        {
+          "call_id": "locator-inspect-r1-1",
+          "status": "relevant",
+          "attempts": 1,
+          "reader": "relevant",
+          "critic": "relevant",
+          "reason": "Reader and Critic evidence supports this selected source"
+        },
+        {
+          "call_id": "locator-inspect-r1-2",
+          "status": "relevant",
+          "attempts": 1,
+          "reader": "relevant",
+          "critic": "relevant",
+          "reason": "Reader and Critic evidence supports this selected source"
+        },
+        {
+          "call_id": "locator-inspect-r2-1",
+          "status": "relevant",
+          "attempts": 1,
+          "reader": "relevant",
+          "critic": "relevant",
+          "reason": "Reader and Critic evidence supports this selected source"
+        }
+      ],
+      "extraction_sources": [
+        {
+          "review_id": "locator-inspect-7",
+          "location": {
+            "url": "https://raw.githubusercontent.com/VirologyCharite/SARS-CoV-2-VL-paper/097035f2ce2be0c09bc721265a9a0bdc2f8d1094/data/viral-load-with-negatives.tsv.bz2",
+            "file": "10_1126_science_abi5273/data/10451e6abe352fd7-viral-load-with-negatives.tsv.bz2_members/viral-load-with-negatives.tsv",
+            "sha256": "bc534122b01b3115275e2a2e3a860aa69b6ad0b48051ab081603f9e2b0821a83"
+          },
+          "columns": {
+            "individual_id": "personHash",
+            "time": "Date",
+            "measurement": "log10Load"
+          },
+          "method": "read_csv"
+        },
+        {
+          "review_id": "locator-inspect-9",
+          "location": {
+            "url": "https://zenodo.org/api/records/4945655/files/VirologyCharite/SARS-CoV-2-VL-paper-20210614.zip/content",
+            "file": "10_1126_science_abi5273/data/a1fcfd27881e266d-SARS-CoV-2-VL-paper-20210614.zip_members/VirologyCharite-SARS-CoV-2-VL-paper-c351fce/data/Culture_probability_data_wild_type_woelfel.csv",
+            "sha256": "8cd5dfb066a2510bdada550a0ea9bc4fdd3b332cdbab8378d30496034cefc612"
+          },
+          "columns": {
+            "individual_id": "patient",
+            "time": "days_since_symptom",
+            "measurement": "log10_viral_load"
+          },
+          "method": "read_csv"
+        },
+        {
+          "review_id": "locator-inspect-r1-1",
+          "location": {
+            "paper_id": "10_1126_science_abi5273",
+            "section": "Study composition",
+            "figure": "Fig. 1"
+          },
+          "columns": null,
+          "method": "digitize_figure"
+        },
+        {
+          "review_id": "locator-inspect-r1-2",
+          "location": {
+            "paper_id": "10_1126_science_abi5273",
+            "section": "First-positive viral load",
+            "figure": "Fig. 2"
+          },
+          "columns": null,
+          "method": "digitize_figure"
+        },
+        {
+          "review_id": "locator-inspect-r2-1",
+          "location": {
+            "paper_id": "10_1126_science_abi5273",
+            "section": "Estimating B.1.1.7 infectiousness at first-positive test",
+            "figure": "Fig. 3"
+          },
+          "columns": null,
+          "method": "digitize_figure"
+        }
+      ],
+      "check_results": {
+        "opkc_compatibility": {
+          "status": "incomplete",
+          "missing_fields": [
+            "Biomarker"
+          ],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "uncertain",
+          "label": "DME",
+          "rule": "R0: scientific eligibility uncertain",
+          "deciding": [
+            "in_domain",
+            "empirical",
+            "granularity"
+          ]
+        },
+        "access_policy": {
+          "access": "public",
+          "status": "verified",
+          "contact_basis": null,
+          "issues": []
+        }
+      },
+      "human_task_types": [
+        "curator_review"
+      ],
+      "identifier_assignment_plans": {
+        "IndivID": "The paper analyzes viral load data from 25,381 German cases, including 9519 hospitalized patients, 6110 PAMS cases from walk-in test centers, 1533 B.1.1.7 variant infections, and the viral load time series of 4434 (mainly hospitalized) [10_",
+        "StudyID": "DOI 10.1126/science.abi5273"
+      },
+      "failed_audit_checks": []
+    },
+    {
+      "doi": "10.1038/s41586-024-07849-4",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1038/s41586-024-07849-4",
+      "title": "Spillover of highly pathogenic avian influenza H5N1 virus to dairy cattle",
+      "label": "DME",
+      "review_required": true,
+      "review_reasons": [
+        "Required fields unresolved after targeted retries: Pathogen, TimeDays, IndivID",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R0: scientific eligibility uncertain",
+      "missing_fields": [
+        "Pathogen",
+        "TimeDays",
+        "IndivID"
+      ],
+      "replans": 2,
+      "previews": 10,
+      "followup_previews": 4,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [
+            "TimeDays",
+            "BiomarkerQuantity",
+            "IndivID"
+          ],
+          "new_previews": 2
+        },
+        {
+          "replan": 2,
+          "fields": [
+            "TimeDays",
+            "IndivID"
+          ],
+          "new_previews": 2
+        }
+      ],
+      "last_new_context_hits": 2,
+      "recovery_stop": "max_replans",
+      "source_reviews": [],
+      "extraction_sources": [],
+      "check_results": {
+        "opkc_compatibility": {
+          "status": "incomplete",
+          "missing_fields": [
+            "Pathogen",
+            "TimeDays",
+            "IndivID"
+          ],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "uncertain",
+          "label": "DME",
+          "rule": "R0: scientific eligibility uncertain",
+          "deciding": [
+            "in_domain",
+            "empirical",
+            "granularity"
+          ]
+        },
+        "access_policy": {
+          "access": "on_request",
+          "status": "unverified",
+          "contact_basis": null,
+          "issues": []
+        }
+      },
+      "human_task_types": [
+        "curator_review"
+      ],
+      "identifier_assignment_plans": {
+        "IndivID": "Individuals are distinguished by farm, date of sample collection, and laboratory submission records (Cornell AHDC, Texas A&M TVMDL, Ohio ADL).",
+        "StudyID": "DOI 10.1038/s41586-024-07849-4"
+      },
+      "failed_audit_checks": []
+    },
+    {
+      "doi": "10.1038/s41586-024-08166-6",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1038/s41586-024-08166-6",
+      "title": "Dairy cows inoculated with highly pathogenic avian influenza virus H5N1",
+      "label": "DME",
+      "review_required": true,
+      "review_reasons": [
+        "Unresolved Critic review on data_exists",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R0: unresolved evidence or exclusion; curator must decide",
+      "missing_fields": [],
+      "replans": 0,
+      "previews": 6,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "last_new_context_hits": 0,
+      "recovery_stop": "no_retry_needed",
+      "source_reviews": [
+        {
+          "call_id": "locator-inspect-8",
+          "status": "irrelevant",
+          "attempts": 1,
+          "reader": "irrelevant",
+          "critic": "irrelevant",
+          "reason": "clinical score cannot establish pathogen load"
+        },
+        {
+          "call_id": "locator-inspect-9",
+          "status": "irrelevant",
+          "attempts": 1,
+          "reader": "irrelevant",
+          "critic": "irrelevant",
+          "reason": "Reader: selected quantity not established as relevant pathogen load | Critic: selected quantity not established as relevant pathogen load"
+        },
+        {
+          "call_id": "locator-inspect-10",
+          "status": "irrelevant",
+          "attempts": 1,
+          "reader": "irrelevant",
+          "critic": "irrelevant",
+          "reason": "Reader: selected quantity not established as relevant pathogen load | Critic: selected quantity not established as relevant pathogen load"
+        }
+      ],
+      "extraction_sources": [],
+      "check_results": {
+        "opkc_compatibility": {
+          "status": "ready",
+          "missing_fields": [],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "eligible",
+          "label": null,
+          "rule": "Scientific inclusion established",
+          "deciding": []
+        },
+        "access_policy": {
+          "access": "on_request",
+          "status": "unverified",
+          "contact_basis": null,
+          "issues": []
+        }
+      },
+      "human_task_types": [
+        "curator_review"
+      ],
+      "identifier_assignment_plans": {
+        "IndivID": "Animal ID is used as the individual identifier in the clinical challenge study data, with each animal having a unique ID (e.g., 2112) that tracks their measurements over time.",
+        "StudyID": "The study's DOI (10.1038/s41586-024-08166-6) is used as the StudyID for this clinical challenge study."
+      },
+      "failed_audit_checks": []
+    },
+    {
+      "doi": "10.1038/s41586-024-08063-y",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1038/s41586-024-08063-y",
+      "title": "H5N1 clade 2.3.4.4b dynamics in experimentally infected calves and cows",
+      "label": "DME",
+      "review_required": true,
+      "review_reasons": [
+        "Unresolved Critic review on data_exists, access",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R0: unresolved evidence or exclusion; curator must decide",
+      "missing_fields": [],
+      "replans": 2,
+      "previews": 10,
+      "followup_previews": 4,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [],
+          "new_previews": 2
+        },
+        {
+          "replan": 2,
+          "fields": [],
+          "new_previews": 2
+        }
+      ],
+      "last_new_context_hits": 0,
+      "recovery_stop": "max_replans",
+      "source_reviews": [],
+      "extraction_sources": [],
+      "check_results": {
+        "opkc_compatibility": {
+          "status": "ready",
+          "missing_fields": [],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "eligible",
+          "label": null,
+          "rule": "Scientific inclusion established",
+          "deciding": []
+        },
+        "access_policy": {
+          "access": "on_request",
+          "status": "unverified",
+          "contact_basis": null,
+          "issues": []
+        }
+      },
+      "human_task_types": [
+        "curator_review"
+      ],
+      "identifier_assignment_plans": {
+        "IndivID": "Individual cattle were tracked with specific identifiers (e.g., 'no. 87 US', 'no. 92 US', etc.) and timepoints (dpi) as documented in the paper.",
+        "StudyID": "The study's DOI (10.1038/s41586-024-08063-y) is provided as the source publication identifier."
+      },
+      "failed_audit_checks": []
+    },
+    {
+      "doi": "10.7554/elife.92606.3",
+      "status": "pending_review",
+      "previous_label": "MO",
+      "error": null,
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.7554/elife.92606",
+      "version_checks": [
+        {
+          "requested_doi": "10.7554/elife.92606.3",
+          "resolved_doi": "10.7554/elife.92606",
+          "provider": "elife",
+          "relation": "version_of_record",
+          "revision": "10.7554/elife.92606.3",
+          "publication_version": 1,
+          "version_date": "2024-06-21T00:00:00Z",
+          "verified": true,
+          "evidence_url": "https://api.elifesciences.org/articles/92606"
+        },
+        {
+          "requested_doi": "10.7554/elife.92606",
+          "resolved_doi": "10.7554/elife.92606",
+          "provider": "elife",
+          "relation": "version_of_record",
+          "revision": "10.7554/elife.92606.3",
+          "publication_version": 1,
+          "version_date": "2024-06-21T00:00:00Z",
+          "verified": true,
+          "evidence_url": "https://api.elifesciences.org/articles/92606"
+        }
+      ],
+      "title": "Dengue viremia kinetics and effects on platelet count and clinical outcomes: An analysis of 2340 patients from Vietnam",
+      "label": "DME",
+      "review_required": true,
+      "review_reasons": [
+        "Required fields unresolved after targeted retries: IndivID",
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R0: scientific eligibility uncertain",
+      "missing_fields": [
+        "IndivID"
+      ],
+      "replans": 2,
+      "previews": 9,
+      "followup_previews": 3,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [
+            "IndivID"
+          ],
+          "new_previews": 2
+        },
+        {
+          "replan": 2,
+          "fields": [],
+          "new_previews": 1
+        }
+      ],
+      "last_new_context_hits": 0,
+      "recovery_stop": "max_replans",
+      "source_reviews": [
+        {
+          "call_id": "locator-inspect-r1-2",
+          "status": "relevant",
+          "attempts": 1,
+          "reader": "relevant",
+          "critic": "relevant",
+          "reason": "Reader and Critic evidence supports this selected source"
+        },
+        {
+          "call_id": "locator-inspect-r2-2",
+          "status": "relevant",
+          "attempts": 1,
+          "reader": "relevant",
+          "critic": "relevant",
+          "reason": "Reader and Critic evidence supports this selected source"
+        }
+      ],
+      "extraction_sources": [
+        {
+          "review_id": "locator-inspect-r1-2",
+          "location": {
+            "url": "https://raw.githubusercontent.com/Nguyenlamvuong/Dengue_Viremia_Kinetics_eLife_2024/07701a4cba5cb88b15d3def4ed08ece651e7bcd6/Longitudinal%20viremia%20and%20platelet%2022May2024.csv",
+            "file": "10_7554_elife_92606/data/29d767942fd1db3c-Longitudinal_viremia_and_platelet_22May2024.csv",
+            "sha256": "f25c88ab603c0e16d9d724d4524f6a631f726ac4155b28612e583565f4d13494",
+            "row_offset": 11
+          },
+          "columns": {
+            "individual_id": "Code",
+            "time": "DOI",
+            "measurement": "vir"
+          },
+          "method": "read_csv"
+        },
+        {
+          "review_id": "locator-inspect-r2-2",
+          "location": {
+            "url": "https://raw.githubusercontent.com/Nguyenlamvuong/Dengue_Viremia_Kinetics_eLife_2024/07701a4cba5cb88b15d3def4ed08ece651e7bcd6/Longitudinal%20viremia%20and%20platelet%2022May2024.csv",
+            "file": "10_7554_elife_92606/data/29d767942fd1db3c-Longitudinal_viremia_and_platelet_22May2024.csv",
+            "sha256": "f25c88ab603c0e16d9d724d4524f6a631f726ac4155b28612e583565f4d13494",
+            "row_offset": 22
+          },
+          "columns": {
+            "individual_id": "Code",
+            "time": "DOI",
+            "measurement": "vir"
+          },
+          "method": "read_csv"
+        }
+      ],
+      "check_results": {
+        "opkc_compatibility": {
+          "status": "incomplete",
+          "missing_fields": [
+            "IndivID"
+          ],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "uncertain",
+          "label": "DME",
+          "rule": "R0: scientific eligibility uncertain",
+          "deciding": [
+            "in_domain",
+            "empirical",
+            "granularity"
+          ]
+        },
+        "access_policy": {
+          "access": "public",
+          "status": "verified",
+          "contact_basis": null,
+          "issues": []
+        }
+      },
+      "human_task_types": [
+        "curator_review"
+      ],
+      "identifier_assignment_plans": {
+        "StudyID": "The DOI of the paper (10.7554/elife.92606) serves as the StudyID for this analysis, as it is the primary identifier for the publication."
+      },
+      "failed_audit_checks": []
+    },
+    {
+      "doi": "10.1038/s41467-020-20568-4",
+      "status": "pending_review",
+      "previous_label": "DME",
+      "error": null,
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1038/s41467-020-20568-4",
+      "title": "Duration and key determinants of infectious virus shedding in hospitalized patients with coronavirus disease-2019 (COVID-19)",
+      "label": "DME",
+      "review_required": true,
+      "review_reasons": [
+        "uncertain eligibility, data or access; curator review required"
+      ],
+      "rule": "R0: scientific eligibility uncertain",
+      "missing_fields": [],
+      "replans": 1,
+      "previews": 6,
+      "followup_previews": 0,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [
+            "IndivID"
+          ],
+          "new_previews": 0
+        }
+      ],
+      "last_new_context_hits": 0,
+      "recovery_stop": "no_new_previews_or_context",
+      "source_reviews": [],
+      "extraction_sources": [],
+      "check_results": {
+        "opkc_compatibility": {
+          "status": "ready",
+          "missing_fields": [],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "uncertain",
+          "label": "DME",
+          "rule": "R0: scientific eligibility uncertain",
+          "deciding": [
+            "in_domain",
+            "empirical",
+            "granularity"
+          ]
+        },
+        "access_policy": {
+          "access": "unknown",
+          "status": "unverified",
+          "contact_basis": null,
+          "issues": []
+        }
+      },
+      "human_task_types": [
+        "curator_review"
+      ],
+      "identifier_assignment_plans": {
+        "IndivID": "Individuals are distinguished by their electronic patient files (HiX) and laboratory information management system (LabTrain) records, with unique identifiers for each patient.",
+        "StudyID": "The study's DOI (10.1038/s41467-020-20568-4) serves as the unique identifier for the study."
+      },
+      "failed_audit_checks": []
+    },
+    {
+      "doi": "10.1101/2025.07.02.662782",
+      "status": "screened",
+      "previous_label": "NA",
+      "error": null,
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1101/2025.07.02.662782",
+      "version_checks": [
+        {
+          "requested_doi": "10.1101/2025.07.02.662782",
+          "resolved_doi": "10.1101/2025.07.02.662782",
+          "provider": "biorxiv",
+          "relation": "latest_preprint_revision",
+          "revision": "v4",
+          "preprint_doi": "10.1101/2025.07.02.662782",
+          "verified": true,
+          "evidence_url": "https://api.biorxiv.org/details/biorxiv/10.1101/2025.07.02.662782"
+        }
+      ],
+      "title": "Tracking West Nile virus dynamics using viral loads from trapped mosquitoes",
+      "label": "NA",
+      "review_required": false,
+      "review_reasons": [],
+      "rule": "R1b: no individual longitudinal kinetics",
+      "missing_fields": [
+        "TimeDays",
+        "BiomarkerQuantity",
+        "Units",
+        "IndivID"
+      ],
+      "replans": 0,
+      "previews": 6,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "last_new_context_hits": null,
+      "recovery_stop": "no_retry_needed",
+      "source_reviews": [],
+      "extraction_sources": [],
+      "check_results": {
+        "opkc_compatibility": {
+          "status": "incomplete",
+          "missing_fields": [
+            "TimeDays",
+            "BiomarkerQuantity",
+            "Units",
+            "IndivID"
+          ],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "ineligible",
+          "label": "NA",
+          "rule": "R1b: no individual longitudinal kinetics",
+          "deciding": [
+            "granularity"
+          ]
+        },
+        "access_policy": {
+          "access": "on_request",
+          "status": "unverified",
+          "contact_basis": null,
+          "issues": []
+        }
+      },
+      "human_task_types": [],
+      "identifier_assignment_plans": {
+        "IndivID": "The paper does not provide individual mosquito IDs; mosquitoes are pooled into groups of up to 50, so individual IDs are not available."
+      },
+      "failed_audit_checks": []
+    },
+    {
+      "doi": "10.1038/s41467-025-61553-z",
+      "status": "screening_failed",
+      "previous_label": "DME",
+      "error": "LLMError: reader.step: model qwen3:4b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048",
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1038/s41467-025-61553-z"
+    },
+    {
+      "doi": "10.1038/s41564-025-01998-6",
+      "status": "screening_failed",
+      "previous_label": "MO",
+      "error": "LLMError: reader.step: model qwen3:4b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048",
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1038/s41564-025-01998-6"
+    },
+    {
+      "doi": "10.1371/journal.ppat.1012171",
+      "status": "screening_failed",
+      "previous_label": "NA",
+      "error": "LLMError: locator.step: model qwen3:4b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048",
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1371/journal.ppat.1012171"
+    },
+    {
+      "doi": "10.1093/cid/ciaa344",
+      "status": "screening_failed",
+      "previous_label": "DME",
+      "error": "LLMError: reader.step: model qwen3:4b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048",
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1093/cid/ciaa344"
+    },
+    {
+      "doi": "10.1101/2020.03.06.20031856",
+      "status": "screening_failed",
+      "previous_label": "DME",
+      "error": "LLMError: reader.step: model qwen3:4b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048",
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1016/j.micinf.2020.05.008",
+      "version_checks": [
+        {
+          "requested_doi": "10.1101/2020.03.06.20031856",
+          "resolved_doi": "10.1016/j.micinf.2020.05.008",
+          "provider": "medrxiv",
+          "relation": "published_version",
+          "revision": "v1",
+          "preprint_doi": "10.1101/2020.03.06.20031856",
+          "verified": true,
+          "evidence_url": "https://api.biorxiv.org/details/medrxiv/10.1101/2020.03.06.20031856"
+        }
+      ]
+    },
+    {
+      "doi": "10.1093/cid/ciaa310",
+      "status": "screening_failed",
+      "previous_label": "DME",
+      "error": "LLMError: reader.step: model qwen3:4b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048",
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1093/cid/ciaa310"
+    },
+    {
+      "doi": "10.1038/s41586-020-2196-x",
+      "status": "screening_failed",
+      "previous_label": "DME",
+      "error": "LLMError: reader.step: model qwen3:4b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048",
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1038/s41586-020-2196-x"
+    },
+    {
+      "doi": "10.1093/cid/ciaa424",
+      "status": "screening_failed",
+      "previous_label": "DME",
+      "error": "LLMError: reader.step: model qwen3:4b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048",
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1093/cid/ciaa424"
+    },
+    {
+      "doi": "10.1101/2020.03.09.20032896",
+      "status": "screening_failed",
+      "previous_label": "DME",
+      "error": "LLMError: locator.step: model qwen3:4b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048",
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1101/2020.03.09.20032896",
+      "version_checks": [
+        {
+          "requested_doi": "10.1101/2020.03.09.20032896",
+          "resolved_doi": "10.1101/2020.03.09.20032896",
+          "provider": "medrxiv",
+          "relation": "latest_preprint_revision",
+          "revision": "v1",
+          "preprint_doi": "10.1101/2020.03.09.20032896",
+          "verified": true,
+          "evidence_url": "https://api.biorxiv.org/details/medrxiv/10.1101/2020.03.09.20032896"
+        }
+      ]
+    },
+    {
+      "doi": "10.1001/jama.2020.3786",
+      "status": "awaiting_full_text",
+      "previous_label": null,
+      "error": "available full-text routes exhausted; see attempts"
+    },
+    {
+      "doi": "10.1093/infdis/jiaf138",
+      "status": "screening_failed",
+      "previous_label": "MO",
+      "error": "LLMError: reader.step: model qwen3:4b returned invalid JSON twice: Expecting value: line 1 column 1 (char 0); done_reason=None, output_tokens=None, content_chars=0, num_predict=2048",
+      "prepared_content_hash_valid": true,
+      "canonical_doi": "10.1093/infdis/jiaf138"
+    },
+    {
+      "doi": "10.1073/pnas.0307506101",
+      "status": "awaiting_full_text",
+      "previous_label": null,
+      "error": "available full-text routes exhausted; see attempts"
+    }
+  ],
+  "mapping_error_count": 24,
+  "recovery_context_calls": 15,
+  "recovery_new_context_hits": 26,
+  "source_review_invalid_ids": [
+    {
+      "doi": "10.1016/s1473-3099(24)00183-x",
+      "review_id": "locator-inspect-11",
+      "role": "reader",
+      "ids": [
+        "__no_evidence_available__"
+      ],
+      "status": "irrelevant"
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00183-x",
+      "review_id": "locator-inspect-11",
+      "role": "critic",
+      "ids": [
+        "__no_evidence_available__"
+      ],
+      "status": "irrelevant"
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00183-x",
+      "review_id": "locator-inspect-r1-3",
+      "role": "reader",
+      "ids": [
+        "__no_evidence_available__"
+      ],
+      "status": "irrelevant"
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00183-x",
+      "review_id": "locator-inspect-r1-3",
+      "role": "critic",
+      "ids": [
+        "__no_evidence_available__"
+      ],
+      "status": "irrelevant"
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00183-x",
+      "review_id": "locator-inspect-r2-3",
+      "role": "reader",
+      "ids": [
+        "__no_evidence_available__"
+      ],
+      "status": "irrelevant"
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00183-x",
+      "review_id": "locator-inspect-r2-3",
+      "role": "critic",
+      "ids": [
+        "__no_evidence_available__"
+      ],
+      "status": "irrelevant"
+    }
+  ],
+  "independent_scientific_findings": [
+    {
+      "doi": "10.1371/journal.pbio.3002463",
+      "label": "DE",
+      "review_id": "locator-inspect-2",
+      "figure": "Fig 3",
+      "finding": "Caption describes fitted/simulated covariate trajectories",
+      "independent_individual_kinetics_support": false
+    },
+    {
+      "doi": "10.1126/science.abi5273",
+      "label": "DME",
+      "review_id": "locator-inspect-r1-1",
+      "figure": "Fig. 1",
+      "finding": "Caption describes first-positive aggregate distributions or posterior estimates, not observed individual longitudinal trajectories",
+      "independent_individual_kinetics_support": false
+    },
+    {
+      "doi": "10.1126/science.abi5273",
+      "label": "DME",
+      "review_id": "locator-inspect-r1-2",
+      "figure": "Fig. 2",
+      "finding": "Caption describes first-positive aggregate distributions or posterior estimates, not observed individual longitudinal trajectories",
+      "independent_individual_kinetics_support": false
+    },
+    {
+      "doi": "10.1126/science.abi5273",
+      "label": "DME",
+      "review_id": "locator-inspect-r2-1",
+      "figure": "Fig. 3",
+      "finding": "Caption describes first-positive aggregate distributions or posterior estimates, not observed individual longitudinal trajectories",
+      "independent_individual_kinetics_support": false
+    }
+  ],
+  "tabular_DE_papers_with_supported_selected_sources": [
+    "10.1038/s41564-022-01105-z",
+    "10.1038/s41467-023-41941-z",
+    "10.1128/jcm.01785-21"
+  ],
+  "limitations": [
+    "The 29 targets are reference-DE/DIGESTED positives, not the full 134-paper benchmark.",
+    "Mapped agreement includes model-provisional labels, including a DE proposal with an unsupported simulated-figure handoff; zero human decisions finalized.",
+    "Exact evidence-ID/quote validity and structural preview validity do not prove scientific relevance; four caption-only handoffs failed independent empirical-individual-trajectory assessment.",
+    "Comparison includes nine-field/schema and modeling-only MO definition changes, so it is not a pure source-review ablation.",
+    "Ten prepared papers failed screening after empty local model output; runtime/service root cause is not established. No automatic rerun occurred.",
+    "Twenty-five full-text handoffs were hash-checked, including ten without a final screening record. Runtime audit of final records covers fifteen records only."
+  ],
+  "independent_scientific_audit": {
+    "figure_handoffs_checked": 4,
+    "figure_handoffs_supported_as_observed_individual_trajectories": 0,
+    "tabular_DE_papers_supported": 3,
+    "clinical_milk_score_handoffs": 0,
+    "note": "PBIO proposed DE is not independently confirmed by the selected Fig 3; OPKC agreement cannot validate this route."
+  },
+  "independent_artifact_header_checks": 16
+}
