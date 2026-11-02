@@ -14,14 +14,15 @@ import json
 import re
 
 from .paper import FIXTURES, normalize
+from .vocabulary import VOCABULARY
 
 URL_RE = re.compile(r"https?://[^\s)>\]]+")
 
 # Which tools each role may call (AutoCodeRover-style section-aware search for the Reader).
 ROLE_TOOLS = {
-    "reader": ["list_sections", "read_section", "search_paper", "read_required_context"],
-    "locator": ["read_section", "find_data_links", "list_repo_files", "peek_table", "verify_data_access", "list_data_sources"],
-    "librarian": ["kb_lookup"],
+    "reader": ["list_sections", "read_section", "search_paper", "read_required_context", "schema_vocabulary"],
+    "locator": ["read_section", "find_data_links", "list_repo_files", "peek_table", "verify_data_access", "list_data_sources", "schema_vocabulary"],
+    "librarian": ["kb_lookup", "schema_vocabulary"],
 }
 
 
@@ -51,6 +52,10 @@ class ToolBox:
         return entry
 
     # ------------------------------------------------------------ paper tools
+    def _t_schema_vocabulary(self, fields=None):
+        return {'version': VOCABULARY['version'], 'guidance_only': True,
+                'fields': {k:v for k,v in VOCABULARY['fields'].items() if not fields or k in fields}}
+
     def _t_list_sections(self):
         return list(self.paper["sections"].keys())
 
@@ -61,16 +66,7 @@ class ToolBox:
         return {"error": f"no section '{name}'", "sections": list(self.paper["sections"])}
 
     def _t_read_required_context(self, fields=None, offset=0):
-        patterns = {
-            'Pathogen': r'(?i)SARS.CoV.2|influenza|dengue|RSV|virus',
-            'TimeDays': r'(?i)onset|inoculat|exposure|enrol|enroll|first positive|day 0',
-            'Biomarker': r'(?i)viral load|viral RNA|pathogen load|IgG|IFN|biomarker',
-            'BiomarkerQuantity': r'(?i)viral load|viral RNA|copies|Ct values|titer|titre',
-            'Units': r'(?i)copies.{0,15}m[lL]|log10|Ct values|PFU|TCID',
-            'AssayType': r'(?i)RT.{0,3}q?PCR|culture|plaque assay',
-            'IndivID': r'(?i)participant|patient|individual|ear tag|study ID|animal',
-            'IndivSpecies': r'(?i)human|patient|participant|ferret|cows?|cattle|macaque|mosquito|animal',
-        }
+        patterns = {k:v['context_pattern'] for k,v in VOCABULARY['fields'].items()}
         snippets = {}
         offset = max(0, min(int(offset), 16))
         for field, pattern in patterns.items():
@@ -170,5 +166,5 @@ def valid_tool_ref(ref_id, tool_log):
     for e in tool_log:
         if e["id"] == ref_id:
             res = e["result"]
-            return not (isinstance(res, dict) and "error" in res)
+            return e["tool"] != "schema_vocabulary" and not (isinstance(res, dict) and "error" in res)
     return False

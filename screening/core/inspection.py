@@ -1,6 +1,7 @@
 """Mandatory bounded data inspection, using file identities supplied by tools."""
 import json
 import re
+from . import prompts
 
 from .data_access import inspect_source
 from .tools import ToolBox
@@ -129,7 +130,7 @@ def inspect_data(state, ctx):
                 'Use only supplied source IDs and exact headers. Map the individual identifier, time and pathogen '
                 'measurement columns. Calibration/assay-storage experiments, model code and aggregate/pool data '
                 'are not individual-host kinetics. Do not infer clinical day 0 from storage time. '
-                'Use other or uncertain when appropriate. For figures use empty column names.',
+                'Use other or uncertain when appropriate. For figures use empty column names.' + prompts.FIELD_GUIDE,
                 user + ('\nPrevious mapping errors: ' + json.dumps(errors) if attempt else ''), schema, tier=state.get('tier', 'small'))
             decisions.extend(out.get('mappings', []))
             new_errors = []
@@ -262,7 +263,7 @@ def reconcile_fields(state, ctx):
             + '\nFIELD_EVIDENCE (candidate quotes; evaluate, do not blindly copy):\n' + json.dumps({k: v[:4] for k, v in candidates.items()})
             + '\nVerified source previews:\n' + '\n'.join(evidence)
             + f"\nPaper context [{context['id']}]:\n" + json.dumps(context['result'], ensure_ascii=False))
-    out = ctx.llm.complete('reader.reconcile', paper['id'], prompts.FACT_GUIDE + '\n'
+    out = ctx.llm.complete('reader.reconcile', paper['id'], prompts.FACT_GUIDE + prompts.FIELD_GUIDE + '\n'
         'Reconcile your eligibility facts and every required field using the paper AND verified previews. '
         'A file with calibration or sample-storage data is not necessarily clinical kinetics. '
         'Do not infer day 0 onset/exposure from an undefined day or enrollment header alone. '

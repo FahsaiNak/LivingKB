@@ -32,17 +32,9 @@ def facts_of(owner):
 
 
 # OPKC Essential fields; keys match code/ingest_studies/schema.py columns.
-ESSENTIAL_DEFINITIONS = {
-    "Pathogen": "Specific pathogen measured; may be established from the paper.",
-    "TimeDays": "Sample time in days relative to a documented event, with a supported conversion if needed.",
-    "Biomarker": "Identity of the measured marker, e.g. pathogen load, IgG titer or IFN-gamma; not the numeric value.",
-    "BiomarkerQuantity": "Measured value of the identified biomarker, linked to its individual and sample time.",
-    "AssayType": "Assay used for the selected biomarker measurement.",
-    "Units": "Units or measurement scale for that biomarker quantity, e.g. Ct or log10 copies/mL.",
-    "DOI": "Source publication DOI; StudyID is separate encouraged metadata, not a substitute.",
-    "IndivID": "Existing anonymized individual ID, or assignable with evidence that individuals remain distinguishable and a plan.",
-    "IndivSpecies": "Species of the measured individual; separate from individual identity.",
-}
+from .vocabulary import VOCABULARY
+
+ESSENTIAL_DEFINITIONS = {k: v['definition'] for k, v in VOCABULARY['fields'].items()}
 NECESSARY_FIELDS = list(ESSENTIAL_DEFINITIONS)
 NECESSARY_STATUS = ["present", "derivable", "missing"]
 

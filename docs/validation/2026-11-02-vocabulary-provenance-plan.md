@@ -1,0 +1,9 @@
+# Vocabulary and data-provenance implementation plan
+
+Approved scope: reuse is provenance, not an automatic DME; DAI requires source-data coverage evidence against a versioned target KB. Shared OPKC vocabulary supplies definitions, aliases, ambiguities and evidence requirements, never unsupported automatic field assignment. Scientific eligibility, compatibility, database coverage and access remain distinct. Original benchmarks, PDFs and the sole PDF checklist remain unchanged.
+
+1. Add a versioned nine-field vocabulary; generate definitions/context guidance from it and persist evidence-backed accepted field mappings. Verify Code/Ind IDs, event-relative time, publication DOI versus day-of-illness ambiguity and no mapping from aliases alone.
+2. Permit empirical reuse; remove relation-only DAI. Trace bounded original-study/dataset provenance after evidence extraction, query current/source identifiers against a versioned KB, and independently assess complete/partial/no/unresolved coverage. Explicitly distinguish unavailable KB from an available empty snapshot. Verify candidate matches never imply full coverage, new observations prevent whole-paper DAI, and Critic must confirm coverage.
+3. Add schema 1.5 output with vocabulary/mappings/provenance/coverage, retaining schemas 1.0–1.4. Add synthetic coverage and negative controls; run complete screening/retrieval regression suites. Validate representative existing real artifacts without reference labels, using a declared test KB snapshot if no authoritative target snapshot is configured. Do not fabricate database membership or curator approvals, and do not launch another full benchmark without reporting the representative validation first.
+
+Implementation uses the current managed checkout, branch feature/retrieval-langgraph; unrelated .DS_Store files are left untouched. Changes will be committed locally, not pushed. Test failures must be fixed without weakening evidence checks.

@@ -1,8 +1,10 @@
 """Prompts. Short on purpose: small local models follow short, concrete instructions best."""
 
+from .vocabulary import guidance
+
 KB_CONTEXT = """You help screen papers for OPKC, a database of individual-level pathogen kinetics:
 pathogen load measured repeatedly in the same host (or vector) over time.
-A paper is useful only if it has NEW empirical, individual-level, longitudinal data
+A paper is useful only if it has empirical, individual-level, longitudinal data
 with OPKC essential fields: Pathogen, TimeDays (days relative to a documented
 reference event), Biomarker (what is measured), BiomarkerQuantity (the value),
 Units, AssayType, DOI, IndivID and IndivSpecies. StudyID is encouraged, not essential.
@@ -22,7 +24,7 @@ FACT_GUIDE = """Fact definitions:
   fitting models to published empirical data; this is the only empirical status
   that triggers MO. reuses_others means a secondary empirical analysis that is
   not modeling only. Reuse or lack of new samples alone does not establish MO.
-  reuses_others remains subject to the existing uncertain-eligibility DME rule.
+  Reused empirical data can be eligible. Trace the source study/dataset; reuse alone is not uncertainty.
   Collecting original clinical records or following a published case definition
   does NOT make a study reuses_others.
 - granularity: individual_longitudinal | individual_single_timepoint | aggregate
@@ -69,10 +71,13 @@ look for first (one or two sentences). If you are given reasons a previous attem
 failed, write a one-sentence reflection on what to do differently; otherwise
 write "first attempt"."""
 
+FIELD_GUIDE = "\nSCHEMA VOCABULARY (guidance, not evidence):\n" + guidance()
+
 OWNER_STEP = {
     "reader": f"""{KB_CONTEXT}
 
 {FACT_GUIDE}
+{FIELD_GUIDE}
 
 You are the Reader-Extractor. You own: in_domain, empirical, granularity, the
 Necessary fields. Use the tools to read the paper section by section
@@ -115,6 +120,7 @@ OWNER_FINAL = f"""Now report your facts as JSON.
 CRITIC = f"""{KB_CONTEXT}
 
 {FACT_GUIDE}
+{FIELD_GUIDE}
 
 {EVIDENCE_RULE}
 
