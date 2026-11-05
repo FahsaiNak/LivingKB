@@ -71,14 +71,21 @@ class ToolBox:
         references = '\n\n'.join(v for k,v in self.paper['sections'].items() if re.search(r'(?i)reference|bibliograph',k))
         cited = ' '.join(passages)
         authors = re.findall(r'([A-Z][A-Za-z-]+)\s+et\s+al[.,\s_*]*(\d{4})',cited)
-        numbers = set(re.findall(r'\[(\d+)\]',cited))
-        selected = [entry[:1200] for entry in references.split('\n\n')
+        groups = re.findall(r'[\[(]([\d, \u2013-]+)[\])]|(?<=\.)(\d{1,3})\b',cited)
+        numbers = {n for group in groups for text in group for n in re.findall(r'\d+',text)}
+        numbers.update(x.translate(str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹','0123456789')) for x in re.findall(r'[⁰¹²³⁴⁵⁶⁷⁸⁹]+',cited))
+        selected = [entry[:1200] for entry in re.split(r'\n\s*\n|\n(?=\s*(?:\[\d+\]|\d+[.)])\s)',references)
                     if any(author in entry and year in entry for author,year in authors)
-                    or any(re.match(r'^[\s*_-]*'+number+r'[.)\]\s]',entry) for number in numbers)][:6]
+                    or any(re.match(r'^[\s*_-]*\[?'+number+r'[.)\]\s]',entry) for number in numbers)][:6]
+        dois = []
+        for doi in re.findall(r'10\.\d{4,9}/[^\s<>\]"]+',self.paper['text']):
+            doi=doi.rstrip('.,;:*')
+            while doi.endswith(')') and doi.count(')')>doi.count('('):doi=doi[:-1]
+            if doi not in dois:dois.append(doi)
         return {'paper':{k:self.paper['meta'][k] for k in ('doi','title')},
                 'sections':dict(list(sections.items())[:4]), 'source_passages':passages,
                 'source_references':selected,
-                'candidate_dois':list(dict.fromkeys(re.findall(r'10\.\d{4,9}/[^\s<>\]"\)]+',self.paper['text'])))[:20]}
+                'candidate_dois':dois[:20]}
 
     def _t_list_sections(self):
         return list(self.paper["sections"].keys())

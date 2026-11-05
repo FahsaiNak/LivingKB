@@ -1921,28 +1921,22 @@
   "reader.provenance": [
    {
     "origin": "reused",
+    "origin_evidence_ids": [
+     "e8"
+    ],
     "additional_data": "no",
-    "additions_evidence": [
-     {
-      "quote": "No additional participants, measurements or follow-up are included in this preprint.",
-      "section": "Data availability"
-     }
+    "additions_evidence_ids": [
+     "e1"
     ],
     "sources": [
      {
-      "source_doi": "10.0000/synthetic.doe2025-journal",
-      "dataset_id": "",
+      "source_key": "doi-1",
       "cohort": "FICTCOHORT",
-      "scope": "85 participants, daily nasal-swab viral loads over 14 days",
+      "scope": "All daily nasal-swab viral loads from 85 FICTCOHORT participants over 14 days.",
       "contribution": "reused",
-      "source_call_ids": [
-       "locator-0-2"
-      ],
-      "evidence": [
-       {
-        "quote": "These observations are exactly the 85-participant daily nasal-swab dataset reported in 10.0000/synthetic.doe2025-journal.",
-        "section": "Data availability"
-       }
+      "source_call_ids": [],
+      "evidence_ids": [
+       "e8"
       ]
      }
     ]
@@ -1967,6 +1961,16 @@
    {
     "confirmed": true,
     "reason": "Exact source DOI, complete matching scope and explicit absence of additional observations."
+   }
+  ],
+  "critic.provenance": [
+   {
+    "origin_confirmed": true,
+    "additional_data_confirmed": true,
+    "confirmed_source_ids": [
+     "source-0"
+    ],
+    "reason": "Exact original dataset statement and explicit no-additions statement support this trace."
    }
   ]
  },

@@ -71,7 +71,7 @@ def test_real_graph_uses_external_inbox_and_leaves_review_pending(tmp_path):
     from screener_graph import screen_paper
     from core.tools import ToolBox
     publish(tmp_path,'p4')
-    ctx=SimpleNamespace(cfg=Config(),llm=MockLLM(Config()),papers_dir=tmp_path)
+    ctx=SimpleNamespace(kb_enabled=True,cfg=Config(),llm=MockLLM(Config()),papers_dir=tmp_path)
     record=screen_paper('p4',ctx)
     assert record['review']['required'] and record['review']['curator'] is None
     assert record['label']['derived']=='DAI'

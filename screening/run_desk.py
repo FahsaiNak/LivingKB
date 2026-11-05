@@ -2,6 +2,7 @@
 import argparse
 import json
 from datetime import datetime, timezone
+from dataclasses import asdict
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -21,16 +22,30 @@ def main():
     ap.add_argument('--inbox', type=Path, default=ROOT/'outputs/inbox')
     ap.add_argument('--output', type=Path)
     ap.add_argument('--cache-dir', type=Path, default=ROOT.parent/'retrieval/.cache/http')
-    ap.add_argument('--kb-index', type=Path, help='optional KB; empty by default to avoid benchmark self-matches')
+    ap.add_argument('--kb-index', type=Path, help='existing KB snapshot; omit to create a KB without duplicate checks or DAI')
     ap.add_argument('--offline', action='store_true', help='network acquisition uses only cached responses; Ollama is still required for screening')
     ap.add_argument('--prepare-only', action='store_true', help='build the validated inbox without making model calls')
     ap.add_argument('--resume', action='store_true', help='resume the specified output run; preserve completed screening results')
     ap.add_argument('--reference-labels', type=Path, help='post-hoc evaluation only; never given to screening or curator')
     ap.add_argument('--interactive', action='store_true', help='answer new curator questions; otherwise keep them pending')
     args = ap.parse_args()
+    if args.kb_index is not None:
+        from core.kb import lookup
+        result = lookup(args.kb_index, '')
+        if result['status'] != 'available':ap.error(result['reason'])
     if args.resume and args.output is None:
         ap.error('--resume requires --output pointing to an existing run')
     args.output = args.output or ROOT/'outputs/desk'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    configuration = {'screening':asdict(Config()),'kb_mode':'snapshot' if args.kb_index is not None else 'creation',
+                     'kb_index':str(args.kb_index.resolve()) if args.kb_index is not None else None,
+                     'kb_snapshot_sha256':result['snapshot_sha256'] if args.kb_index is not None else None}
+    args.output.mkdir(parents=True,exist_ok=True)
+    config_path = args.output/'run_configuration.json'
+    if args.resume and not config_path.exists():
+        ap.error('historical run has no saved configuration; use a new output directory')
+    if args.resume and config_path.exists() and json.loads(config_path.read_text())!=configuration:
+        ap.error('resume configuration or KB snapshot differs from the saved run')
+    config_path.write_text(json.dumps(configuration,indent=2)+'\n')
     tools = RetrievalTools(args.inbox, args.output/'data', args.cache_dir, args.offline, args.kb_index)
 
     backends = {}
@@ -42,7 +57,7 @@ def main():
     def screen(pid):
         cfg = Config()
         ctx = SimpleNamespace(cfg=cfg, llm=OllamaLLM(cfg), papers_dir=args.inbox,
-                              tool_backend=data_for(pid))
+                              tool_backend=data_for(pid), kb_enabled=args.kb_index is not None)
         curator = (lambda payload: input(payload['question'] + '\nAnswer: ')) if args.interactive else None
         return screen_paper(pid, ctx, curator)
 

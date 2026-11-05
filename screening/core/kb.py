@@ -13,7 +13,7 @@ def _doi(value):
 
 def lookup(path, query):
     if path is None:
-        return {'status':'unavailable', 'matches':[], 'reason':'No target-KB snapshot configured.'}
+        return {'status':'skipped', 'matches':[], 'reason':'no_kb_index_provided'}
     try:
         raw = Path(path).read_bytes()
         table = csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))
@@ -38,4 +38,18 @@ def lookup(path, query):
             hit.update(record_id=f'{snapshot[:12]}:{i}', match_type='identifier' if exact else 'candidate')
             hits.append(hit)
     return {'status':'available', 'snapshot_sha256':snapshot, 'query':query, 'matches':hits[:20],
-            'truncated':len(hits)>20}
+            'truncated':len(hits)>20, 'record_count':len(rows)}
+
+
+def enabled(ctx):
+    """Only an explicitly configured target enables duplicate assessment."""
+    configured = getattr(ctx, 'kb_enabled', None)
+    if configured is not None:return configured
+    backend = getattr(ctx, 'tool_backend', None)
+    return getattr(getattr(backend, 'tools', None), 'kb_index', None) is not None
+
+
+def creation_coverage():
+    return {'mode':'creation', 'status':'not_assessed', 'kb_check':'skipped',
+            'reason':'no_kb_index_provided', 'verified':False, 'critic_confirmed':False,
+            'additional_data':'unknown', 'matches':[], 'issues':[]}

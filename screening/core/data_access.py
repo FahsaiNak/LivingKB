@@ -21,6 +21,8 @@ def verify_table(head, location, columns, method):
     if set(columns) != {'individual_id', 'time', 'measurement'} or any(
             not value or value not in header for value in columns.values()):
         return {**result, 'reason': 'map individual_id, time and measurement to exact preview headers'}
+    if re.fullmatch(r'(?i)(?:original|source)[_ ]study',columns['individual_id']):
+        return {**result,'reason':'original/source study identifies a study, not an individual'}
     indices = {k: header.index(v) for k, v in columns.items()}
     if len(set(indices.values())) != 3:
         return {**result, 'reason': 'individual, time and measurement must be distinct columns'}

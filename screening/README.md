@@ -101,10 +101,19 @@ that scope and per-file provenance stated explicitly.
 
 Human review stays **pending** unless `--interactive` supplies a new human answer. Real desk
 runs never use the synthetic demo's gold-answer curator. Optional `--kb-index` provides prior
-studies through a versioned target-KB CSV. With no index configured, coverage is
-unavailable, not an empty database; eligible papers remain DME until coverage is
-established. An explicitly configured empty snapshot is appropriate only for an
-intentionally empty target/test KB. KB results omit human screening statuses.
+studies through a versioned target-KB CSV. Omitting the index means **creation mode**:
+KB lookup and the Librarian are skipped, DAI is disabled, and coverage is saved as
+`not_assessed`, `kb_check=skipped`, `reason=no_kb_index_provided`. This does not assert
+that observations are globally unique. Scientific eligibility, patient linkage,
+source relevance, required fields and access evidence are still checked.
+
+Providing an index enables **snapshot mode**. An invalid/unreadable supplied index
+fails before preparation or model calls; it never falls back to creation mode.
+A verified zero-row snapshot resolves coverage to `none` without requiring source
+ancestry first. A no-match lookup in a nonempty snapshot does not prove it is empty.
+Run configuration and the snapshot hash are saved in `run_configuration.json`;
+resume requires that configuration to match. Historical runs without saved
+configuration require a new output directory. KB results omit human screening statuses.
 
 Each run saves `outputs/desk/<run>/000.json`, subsequent per-entry files, and `summary.json`.
 Each entry contains the preparation outcome, screening record, separate acquisition report and
@@ -185,7 +194,7 @@ flowchart TD
 `finalize` builds the record. After the graph ends, `run_demo.py` saves it and updates the shared status index.
 
 Labels are `DE`, `DE-NEA`, `DME`, `DAI`, `NA`, and `MO`. New records use
-schema version 1.5; historical 1.0–1.4 records remain readable without relabeling.
+schema version 1.6; historical 1.0–1.5 records remain readable without relabeling.
 `DME*` is retired. The rules live in [core/rules.py](core/rules.py).
 
 | Label | Policy |
@@ -211,9 +220,18 @@ publication DOI. Accepted field mappings retain literal evidence, actual source
 columns and the vocabulary version/hash.
 
 After inspection, `resolve_provenance` traces at most four relevant original-study
-DOIs/dataset identifiers, including exact data-origin and additional-observation
-quotes. Context retrieval follows author/year or numbered citations around data-
-origin passages. The harness looks up current/source identifiers and cohort names
+DOIs/dataset identifiers. The model selects source keys and bounded evidence IDs;
+the harness attaches exact source quotations and tool references. The Critic checks
+whether the selected evidence actually supports source relationships, origin and
+additional/no-additional observations. A real quote about assay development is
+not sufficient evidence of no new observations. Conflicts with the Reader origin
+fact are surfaced for semantic review. Rejected candidates retain specific
+identifier/evidence/artifact/semantic reasons.
+
+Context retrieval follows author/year, bracketed, parenthesized, inline and
+superscript numeric citations around data-origin passages. Current-publication
+metadata is a source candidate for primary observations; an earlier cohort or
+assay citation alone does not establish reuse. The harness looks up current/source identifiers and cohort names
 against one target snapshot, then Librarian and Critic compare specific observation
 scopes. A second cached check after reconciliation/source review refreshes coverage
 if deciding facts, verified sources or the snapshot changed.
@@ -225,7 +243,12 @@ overlap requires distinguishable additional observations; public extraction
 handoffs exclude fully included sources and retain the remaining observation
 scope. Related-but-distinct observations can have no coverage only with supported
 non-overlap comparisons. Missing scope metadata or unavailable/changed/truncated
-snapshots remain unresolved rather than becoming DAI or a no-match claim.
+snapshots remain unresolved rather than becoming DAI or a no-match claim in
+snapshot mode. Creation mode never performs this duplicate assessment. Descriptive
+provenance warnings alone do not escalate a creation-mode paper: consequential
+measurement relevance and individual linkage remain enforced by source/access
+verification. An invalid descriptive model response is retained as a warning;
+a terminal inference-backend failure still stops execution.
 
 Use `--kb-index /absolute/path/to/target_snapshot.csv`. The CSV must have `study_id`
 and `doi`; optional `source_doi`, `dataset_id`, `cohort`, `title` and `data_scope`
@@ -234,6 +257,21 @@ not the paper's screening label. DOI-only legacy rows are candidates, not proof 
 complete inclusion. Do not construct this input from benchmark reference labels.
 New records keep four checks under `check_results`: `opkc_compatibility`,
 `screening_eligibility`, `database_coverage` and `access_policy`.
+
+Schema 1.6 separates `proposed_label`, nullable `final_label`, `review_status`
+(`pending`, `resolved`, `not_required`) and structured `review_reasons` with codes,
+deciding facts and details. A supported proposed DE can still have pending visual
+review; a decision with insufficient evidence has no forced proposed label.
+`label.status`/`label.derived` retain the legacy DME view for existing consumers;
+new consumers should use the separate decision/review fields. Accepting DME does
+not create a finalized scientific label. Unsupported nondeciding access facts do
+not escalate an otherwise supported NA/MO exclusion.
+
+Confidence remains a diagnostic heuristic, explicitly `calibrated=false` and
+`used_for_review=false`. No numerical confidence threshold was introduced without
+calibration. Missing deciding evidence, consequential disagreement and visual
+confirmation still trigger review. Source/study labels such as `original_study`
+are rejected as individual identifiers.
 
 The harness always runs `inspect_data` before the first verification, even when
 Locator makes no inspection calls. `list_data_sources` inventories acquired files

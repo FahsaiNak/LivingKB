@@ -77,7 +77,7 @@ def test_owner_final_can_only_cite_observed_tool_ids():
             jsonschema.validate(result, schema)
             return result
 
-    update = owner_step(init_state('p2'), SimpleNamespace(llm=LLM(), cfg=Config()), 'librarian')
+    update = owner_step(init_state('p2'), SimpleNamespace(kb_enabled=True,llm=LLM(), cfg=Config()), 'librarian')
     assert update['facts']['kb_relation']['evidence'][0]['tool_call_id'] == update['tool_log'][0]['id']
 
 
@@ -100,7 +100,7 @@ def test_owner_final_excludes_failed_tool_ids():
             jsonschema.validate(result, schema)
             return result
 
-    owner_step(init_state('p3'), SimpleNamespace(llm=LLM(), cfg=Config()), 'librarian')
+    owner_step(init_state('p3'), SimpleNamespace(kb_enabled=True,llm=LLM(), cfg=Config()), 'librarian')
 
 
 def test_gpt_oss_requests_low_thinking(monkeypatch):

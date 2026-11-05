@@ -37,7 +37,8 @@ def derive_label(values, necessary, coverage=None):
     if eligibility['label']:
         return eligibility['label'], eligibility['rule'], eligibility['deciding']
     v = values.get
-    if coverage is not None:
+    creation = coverage is not None and coverage.get('mode')=='creation' and coverage.get('status')=='not_assessed' and coverage.get('reason')=='no_kb_index_provided'
+    if coverage is not None and not creation:
         status = coverage.get('status')
         if not coverage.get('verified') or status not in {'all','partial','none'}:
             return 'DME', 'R0: database coverage unresolved', ['kb_relation']
@@ -47,7 +48,7 @@ def derive_label(values, necessary, coverage=None):
             return 'DME', 'R0: database coverage lacks Critic confirmation', ['kb_relation']
         if status == 'partial' and coverage.get('additional_data') != 'yes':
             return 'DME', 'R0: additional data after partial overlap unresolved', ['kb_relation']
-    elif v('kb_relation') not in (None, 'new') or v('empirical') == 'reuses_others':
+    elif coverage is None and (v('kb_relation') not in (None, 'new') or v('empirical') == 'reuses_others'):
         return 'DME', 'R0: source-data coverage not assessed', ['kb_relation']
     if v('data_exists') == 'no':
         return 'NA', 'R7: confirmed no usable data', ['data_exists']

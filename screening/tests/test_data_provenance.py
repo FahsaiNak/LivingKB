@@ -31,7 +31,7 @@ def test_coverage_is_separate_from_reuse_and_access(coverage,expected):
 
 def test_kb_unavailable_is_distinct_from_an_empty_available_snapshot(tmp_path):
     from core.kb import lookup
-    assert lookup(None,'10.1000/a')['status']=='unavailable'
+    assert lookup(None,'10.1000/a')['status']=='skipped'
     kb=tmp_path/'kb.csv';kb.write_text('study_id,doi,title,cohort,dataset_id,data_scope\n')
     result=lookup(kb,'10.1000/a')
     assert result['status']=='available' and result['matches']==[] and result['snapshot_sha256']
@@ -113,12 +113,13 @@ def test_source_trace_queries_original_study_before_allowing_reuse_to_de(tmp_pat
             queries.append(query);return lookup(kb,query)
     class LLM:
         def complete(self,role,*args,**kwargs):
+            if role=='critic.provenance':return {'origin_confirmed':True,'additional_data_confirmed':True,'confirmed_source_ids':['source-0'],'reason':'Synthetic evidence supports this trace.'}
             assert role=='reader.provenance'
-            return {'origin':'reused','additional_data':'no','additions_evidence':[{'quote':'No additional participants, measurements or follow-up are included in this preprint.'}],
+            return selected_trace({'origin':'reused','additional_data':'no','additions_evidence':[{'quote':'No additional participants, measurements or follow-up are included in this preprint.'}],
                 'sources':[{'source_doi':'10.0000/synthetic.doe2025-journal','dataset_id':'','cohort':'FICTCOHORT','scope':'85 participants, daily swabs for 14 days','contribution':'reused','source_call_ids':[],
-                'evidence':[{'quote':'These observations are exactly the 85-participant daily nasal-swab dataset reported in 10.0000/synthetic.doe2025-journal.'}]}]}
+                'evidence':[{'quote':'These observations are exactly the 85-participant daily nasal-swab dataset reported in 10.0000/synthetic.doe2025-journal.'}]}]},args[2])
     state=init_state('p4');state.update(facts={k:{'value':v} for k,v in VALUES.items()})
-    result=resolve_provenance(state,SimpleNamespace(llm=LLM(),cfg=Config(),tool_backend=Backend()))
+    result=resolve_provenance(state,SimpleNamespace(kb_enabled=True,llm=LLM(),cfg=Config(),tool_backend=Backend()))
     assert '10.0000/synthetic.doe2025-journal' in queries and 'FICTCOHORT' in queries
     assert result['data_coverage']['status']=='none' and result['data_coverage']['verified']
     assert derive_label(VALUES,FIELDS,result['data_coverage'])[0]=='DE'
@@ -133,7 +134,7 @@ def test_unconfigured_target_kb_never_becomes_a_no_match_claim():
     class LLM:
         def complete(self,*args,**kwargs):pytest.fail('No model needed to declare a target KB unavailable for primary data.')
     state=init_state('p1');state.update(facts={k:{'value':v} for k,v in {**VALUES,'empirical':'new_data'}.items()})
-    result=resolve_provenance(state,SimpleNamespace(llm=LLM(),cfg=Config(),tool_backend=Backend()))
+    result=resolve_provenance(state,SimpleNamespace(kb_enabled=True,llm=LLM(),cfg=Config(),tool_backend=Backend()))
     assert result['data_coverage']['status']=='unknown' and not result['data_coverage']['verified']
     assert derive_label({**VALUES,'empirical':'new_data'},FIELDS,result['data_coverage'])[0]=='DME'
 
@@ -175,15 +176,16 @@ def test_partial_overlap_trace_keeps_new_observations_out_of_dai(tmp_path,monkey
         def kb_lookup(self,query):return lookup(kb,query)
     class LLM:
         def complete(self,role,*args,**kwargs):
-            if role=='reader.provenance':return {'origin':'mixed','additional_data':'yes','additions_evidence':[{'quote':added}],
+            if role=='critic.provenance':return {'origin_confirmed':True,'additional_data_confirmed':True,'confirmed_source_ids':['source-0','source-1'],'reason':'Synthetic old/new observations are distinct.'}
+            if role=='reader.provenance':return selected_trace({'origin':'mixed','additional_data':'yes','additions_evidence':[{'quote':added}],
                 'sources':[{'source_doi':'10.1000/original','dataset_id':'','cohort':'C','scope':'Original patients daily measurements','contribution':'reused','source_call_ids':['old'],'evidence':[{'quote':reused}]},
-                           {'source_doi':'10.1000/current','dataset_id':'','cohort':'C','scope':'Ten additional patients sampled daily','contribution':'original','source_call_ids':['new'],'evidence':[{'quote':added}]}]}
+                           {'source_doi':'10.1000/current','dataset_id':'','cohort':'C','scope':'Ten additional patients sampled daily','contribution':'original','source_call_ids':['new'],'evidence':[{'quote':added}]}]},args[2])
             if role=='librarian.coverage':return {'status':'partial','matches':[{'source_id':'source-0','kb_record_id':hit['record_id'],'coverage':'all','source_quote':reused,'kb_quote':hit['data_scope']}],'reason':'Current study adds ten patients.'}
             assert role=='critic.coverage'
             return {'confirmed':True,'reason':'Old observations included; ten new patients are distinct.'}
     state=init_state('case');state.update(facts={k:{'value':v} for k,v in VALUES.items()},
         tool_log=[{'id':k,'tool':'verify_data_access','result':{'status':'verified'}} for k in ['old','new']])
-    result=resolve_provenance(state,SimpleNamespace(llm=LLM(),cfg=Config(),tool_backend=Backend()))
+    result=resolve_provenance(state,SimpleNamespace(kb_enabled=True,llm=LLM(),cfg=Config(),tool_backend=Backend()))
     assert result['data_coverage']['status']=='partial'
     assert derive_label(VALUES,FIELDS,result['data_coverage'])[0]=='DE'
     access={'access':'public','status':'verified','issues':[],'sources':[{'evidence_tool_call_id':'old'},{'evidence_tool_call_id':'new'}]}
@@ -213,7 +215,7 @@ def test_dai_still_requires_supported_scientific_eligibility(tmp_path):
     state=init_state('p4');state.update(facts=record['facts'],necessary=record['necessary_fields'],
         tool_log=record['tool_log'],data_provenance=record['data_provenance'],data_coverage=record['data_coverage'])
     state['facts']['in_domain']['evidence']=[{'quote':'Invented claim that this paper measures pathogen kinetics.'}]
-    result=verifier(state,None)
+    result=verifier(state,SimpleNamespace(kb_enabled=True))
     assert result['check_results']['screening_eligibility']['status']=='uncertain'
     assert result['label']=='DME'
 
@@ -255,3 +257,14 @@ def test_partial_coverage_requires_positive_overlap_not_only_negative_comparison
         {'sources':[source],'additional_data':'yes','issues':[]},
         {'kb1':{'doi':'10.1000/b','data_scope':'Different observations'}},True)
     assert result['status']=='unknown' and not result['verified']
+
+
+def selected_trace(raw, user):
+    payload=json.loads(user);choices=payload['evidence_choices'];candidates=payload['source_candidates']
+    def select(proof):
+        return [next(k for k,v in choices.items() if v['quote']==e['quote']) for e in proof]
+    return {'origin':raw['origin'],'origin_evidence_ids':select(raw['sources'][0]['evidence']),
+        'additional_data':raw['additional_data'],'additions_evidence_ids':select(raw['additions_evidence']),
+        'sources':[{**{k:s[k] for k in ('cohort','scope','contribution','source_call_ids')},
+            'source_key':next(k for k,v in candidates.items() if v['source_doi']==s['source_doi']),
+            'evidence_ids':select(s['evidence'])} for s in raw['sources']]}

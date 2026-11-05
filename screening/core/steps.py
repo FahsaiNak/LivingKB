@@ -13,6 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import prompts
+from .kb import enabled as kb_enabled, creation_coverage
 from .data_access import assess_access
 from .vocabulary import VOCABULARY, accepted_mappings
 from .paper import load_paper, quote_in_paper
@@ -161,6 +162,9 @@ def _react(ctx, p, owner, role, system, task, box, max_steps, tier):
 
 def owner_step(state, ctx, owner):
     """Reader-Extractor / Data Locator / KB Librarian. In debate, answers the Critic."""
+    if owner == 'librarian' and not kb_enabled(ctx):
+        return {'facts':{'kb_relation':{'value':'unknown','owner':'librarian','evidence':[]}},
+                **_done('librarian','KB duplicate assessment skipped: no index provided')}
     if state["debate_round"] == 1:
         return defend(state, ctx, owner)
     p = _paper(state["paper_id"], ctx)
@@ -200,6 +204,7 @@ def verifier(state, ctx):
         necessary["IndivID"] = "missing"
     unsupported = []
     for f, allowed in FACT_VALUES.items():
+        if f == "kb_relation" and not kb_enabled(ctx):continue
         d = state["facts"].get(f)
         if d is None:
             unsupported.append({"fact": f, "reason": "not reported"})
@@ -212,7 +217,7 @@ def verifier(state, ctx):
             unsupported.append({"fact": f, "reason": why})
     access_check = assess_access(state["facts"], state["tool_log"], state.get("source_reviews", {}))
     from .provenance import remaining_access
-    coverage = state.get("data_coverage")
+    coverage = state.get("data_coverage") if kb_enabled(ctx) else creation_coverage()
     access_check = remaining_access(access_check, state.get("data_provenance", {}), coverage or {})
     label, rule, deciding = derive_label(_values(state["facts"]), necessary, coverage)
     if label not in {"NA", "MO", "DAI"} and not any(
@@ -241,7 +246,7 @@ def verifier(state, ctx):
     if unsupported:
         msg += "; UNSUPPORTED " + "; ".join(f"{u['fact']}: {u['reason']}" for u in unsupported)
     return {"necessary": necessary, "identifier_assignments": assignments,
-            "check_results": checks, "missing_fields": missing_fields, "data_access": access_check, "unsupported": unsupported, "label": label, "rule": rule, "deciding": deciding,
+            "check_results": checks, "data_coverage":coverage, "missing_fields": missing_fields, "data_access": access_check, "unsupported": unsupported, "label": label, "rule": rule, "deciding": deciding,
             **_done("verifier", msg)}
 
 
@@ -354,10 +359,11 @@ def gate(state, ctx):
     reasons = []
     if state.get("missing_fields"):
         reasons.append("Required fields unresolved after targeted retries: " + ", ".join(state["missing_fields"]))
-    if state["unsupported"]:
-        reasons.append("unsupported after re-plans: " + ", ".join(u["fact"] for u in state["unsupported"]))
+    relevant_unsupported = [u for u in state["unsupported"] if state["label"] not in {"NA","MO"} or u["fact"] in state["deciding"]]
+    if relevant_unsupported:
+        reasons.append("unsupported after re-plans: " + ", ".join(u["fact"] for u in relevant_unsupported))
     rel = state["facts"].get("kb_relation", {}).get("value")
-    if rel and rel not in {"new", "unknown"}:
+    if state["label"] not in {"NA","MO"} and kb_enabled(ctx) and rel and rel not in {"new", "unknown"}:
         reasons.append(f"KB match (kb_relation={rel}); KB matches are always reviewed")
     if state.get("data_coverage", {}).get("status") == "all":
         reasons.append("Verified source-data inclusion; DAI requires curator review")
@@ -369,6 +375,7 @@ def gate(state, ctx):
         reasons.append("changed without new evidence: " + ", ".join(state["flips_without_evidence"]))
     if state["label"] in ("NA", "MO") and not state["critic_agreed"]:
         reasons.append(f"rejection label {state['label']} without Critic agreement")
+    proposed = state["label"] if state["label"] != "DME" else None
     label, rule = state["label"], state["rule"]
     if state["unresolved"] or state["flips_without_evidence"] or (
             label in {"NA", "MO"} and not state["critic_agreed"]):
@@ -388,8 +395,21 @@ def gate(state, ctx):
         question = (f"Proposed label {label} ({rule}). Reason for review: "
                     f"{'; '.join(reasons)}. Accept {label}, or give the correct label?\n"
                     f"Evidence:\n{_deciding_view(state)}")
-    return {"label": label, "rule": rule, "escalate_reasons": reasons, "question": question,
-            "confidence": {"score": round(max(0.0, min(1.0, score)), 2), "signals": signals},
+    structured = []
+    for reason in reasons:
+        code, facts = ('review_required', list(state['deciding']))
+        if reason.startswith('Required fields'):code, facts = 'required_fields', list(state.get('missing_fields',[]))
+        elif reason.startswith('unsupported'):code, facts = 'unsupported_facts', sorted({u['fact'] for u in relevant_unsupported})
+        elif reason in state.get('data_coverage',{}).get('issues',[]):code, facts = 'kb_coverage', ['kb_relation']
+        elif reason.startswith('KB match') or reason.startswith('Verified source-data'):code, facts = 'kb_match', ['kb_relation']
+        elif reason.startswith('figure'):code, facts = 'visual_confirmation', ['access']
+        elif 'Critic' in reason:code = 'critic_disagreement'
+        elif reason.startswith('changed'):code = 'changed_without_evidence'
+        structured.append({'code':code,'facts':facts,'detail':reason})
+    return {"label": label, "proposed_label":proposed, "review_reasons":structured,
+            "rule": rule, "escalate_reasons": reasons, "question": question,
+            "confidence": {"score": round(max(0.0, min(1.0, score)), 2), "signals": signals,
+                           "kind":"heuristic", "calibrated":False, "used_for_review":False},
             **_done("gate", ("ESCALATE: " + "; ".join(reasons)) if reasons else "auto-accept")}
 
 
@@ -415,7 +435,7 @@ def parse_curator_answer(answer, proposed):
     return {"decision": "accept", "label": proposed, "note": text}
 
 
-RECORD_SCHEMA_VERSION = "1.5"
+RECORD_SCHEMA_VERSION = "1.6"
 _CORE = Path(__file__).resolve().parent
 
 
@@ -426,6 +446,7 @@ def _short_hash(text):
 def _kb_match(state):
     """The KB record behind kb_relation, read from the Librarian's cited kb_lookup results."""
     coverage = state.get("data_coverage", {})
+    if coverage.get("mode") == "creation":return None
     if coverage.get("matches"):
         match = coverage["matches"][0]
         row = next((r for r in coverage.get("kb_records",[]) if r["record_id"]==match["kb_record_id"]), {})
@@ -475,7 +496,11 @@ def finalize(state, ctx):
     p = _paper(state["paper_id"], ctx)
     ans = state["curator_answer"]
     final_label = ans["label"] if ans else state["label"]
+    if final_label == "DAI" and not kb_enabled(ctx):
+        raise ValueError("DAI requires an explicitly configured KB index and verified coverage.")
     meta = p["meta"]
+    proposed = state.get('proposed_label',state['label'] if state['label']!='DME' else None)
+    pending = bool(state['escalate_reasons']) and ans is None or final_label=='DME'
     record = {
         "schema_version": RECORD_SCHEMA_VERSION,
         "record_id": f"scr-{p['id']}-{uuid.uuid4().hex[:8]}",
@@ -486,6 +511,10 @@ def finalize(state, ctx):
                   "retrieved_at": meta.get("retrieved_at"),
                   "content_hash": "sha256:" + hashlib.sha256(p["text"].encode()).hexdigest()},
         "label": {"status": final_label, "derived": state["label"], "rule": state["rule"]},
+        "proposed_label":proposed,
+        "final_label":None if pending else final_label,
+        "review_status":"pending" if pending else "resolved" if ans else "not_required",
+        "review_reasons":state.get('review_reasons',[]),
         "kb_match": _kb_match(state),
         "facts": state["facts"],
         "necessary_fields": state["necessary"],
@@ -505,7 +534,7 @@ def finalize(state, ctx):
                           "contact_basis": state.get("data_access", {}).get("contact_basis")}]
                         if final_label == "DE-NEA" else [])
                        + ([{"type": "curator_review", "status": "pending", "question": state["question"]}]
-                          if state["escalate_reasons"] and ans is None else []),
+                          if pending else []),
         "tags": [],
         "study_type": (state.get("plan") or {}).get("study_type"),
         "leads": _leads(state),

@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent
 class Ctx:
     llm: object
     cfg: Config
+    kb_enabled: bool = True  # This demo explicitly uses fixtures/kb_index.csv.
 
 
 def make_curator(paper_id, interactive):

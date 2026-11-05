@@ -54,6 +54,8 @@ class ScreenState(TypedDict, total=False):
     tool_log: Annotated[list, operator.add]
     unsupported: list
     label: str
+    proposed_label: Any
+    review_reasons: list
     rule: str
     deciding: list
     debate_round: Annotated[int, _phase]
