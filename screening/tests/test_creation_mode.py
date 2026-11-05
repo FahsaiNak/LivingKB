@@ -122,3 +122,12 @@ def test_snapshot_mode_still_requires_actual_kb_evidence(tmp_path):
     for version in ('1.5','1.6'):
         bad=copy.deepcopy(record);bad['schema_version']=version;bad['facts']['kb_relation']['evidence']=[]
         with pytest.raises(jsonschema.ValidationError):jsonschema.validate(bad,schema)
+
+
+def test_unresolved_review_does_not_ask_human_to_accept_dme():
+    from core.steps import gate
+    state=init_state('p1');state.update(label='DME',rule='Required information unresolved',route='full',critic_agreed=True)
+    result=gate(state,SimpleNamespace())
+    assert result['proposed_label'] is None
+    assert 'Accept DME' not in result['question']
+    assert 'No supported label yet' in result['question']

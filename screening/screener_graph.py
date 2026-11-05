@@ -92,7 +92,8 @@ def build_graph(ctx, checkpointer=None):
 
     def curator(s):
         # Pauses the graph. Resume with graph.invoke(Command(resume=answer), config).
-        answer = interrupt({"question": s["question"], "proposed_label": s["label"],
+        answer = interrupt({"question": s["question"], "proposed_label": s.get("proposed_label"),
+                            "legacy_label": s["label"],
                             "reasons": s["escalate_reasons"]})
         parsed = steps.parse_curator_answer(answer, s["label"])
         return {"curator_answer": parsed, "steps_done": ["curator"],

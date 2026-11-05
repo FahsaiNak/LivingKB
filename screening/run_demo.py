@@ -60,7 +60,9 @@ def update_shared_index(record, record_path, out_dir, interactive):
     index = json.loads(index_path.read_text()) if index_path.exists() else {}
     review = record["review"]
     review_status = "auto_accepted"
-    if review["curator"]:
+    if record.get('review_status') == 'pending':
+        review_status = 'pending_review'
+    elif review["curator"]:
         review_status = "curator_reviewed" if interactive else "demo_auto_curator"
     elif review["required"]:
         review_status = "pending_review"

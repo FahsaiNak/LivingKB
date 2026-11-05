@@ -106,7 +106,8 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
             if screen_fn is None:
                 return {'record':None, 'status':'prepared'}
             record = screen_fn(state['preparation']['paper_id'])
-            status = 'pending_review' if record['review']['required'] and not record['review']['curator'] else 'screened'
+            pending = record.get('review_status') == 'pending' if 'review_status' in record else record['review']['required'] and not record['review']['curator']
+            status = 'pending_review' if pending else 'screened'
             return {'record':record, 'status':status}
         except LLMBackendError as exc:
             return {'record':None, 'status':'screening_failed', 'error':f'{type(exc).__name__}: {exc}', 'backend_failed':True}

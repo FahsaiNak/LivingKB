@@ -105,7 +105,8 @@ def test_required_retries_name_missing_fields_in_curator_question():
                  inspection={'status': 'complete'})
     update = gate(state, SimpleNamespace(cfg=Config()))
     assert 'Units' in update['question']
-    assert 'Accept DME' in update['question']
+    assert 'No supported label yet' in update['question']
+    assert 'leave review pending' in update['question']
 
 
 def test_inspection_uses_actual_named_worksheet_after_notes_sheet():

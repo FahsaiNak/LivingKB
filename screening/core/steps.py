@@ -392,8 +392,10 @@ def gate(state, ctx):
         - 0.3 * len(state["unsupported"]) - 0.2 * len(state["unresolved"])
     question = None
     if reasons:
-        question = (f"Proposed label {label} ({rule}). Reason for review: "
-                    f"{'; '.join(reasons)}. Accept {label}, or give the correct label?\n"
+        heading = f"Proposed label {proposed}" if proposed else "No supported label yet"
+        action = f"Accept {proposed}, or give the correct label?" if proposed else "Provide a supported label, or leave review pending."
+        question = (f"{heading} ({rule}). Reason for review: "
+                    f"{'; '.join(reasons)}. {action}\n"
                     f"Evidence:\n{_deciding_view(state)}")
     structured = []
     for reason in reasons:
