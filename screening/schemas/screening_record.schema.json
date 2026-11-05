@@ -425,7 +425,7 @@
             },
             "evidence": {
               "type": "array",
-              "minItems": 1,
+              "minItems": 0,
               "items": {
                 "type": "object",
                 "properties": {
@@ -2488,6 +2488,63 @@
           "final_label": {
             "not": {
               "const": "DAI"
+            }
+          },
+          "facts": {
+            "properties": {
+              "kb_relation": {
+                "properties": {
+                  "value": {
+                    "const": "unknown"
+                  },
+                  "evidence": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "schema_version": {
+                "not": {
+                  "const": "1.6"
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "data_coverage": {
+                "properties": {
+                  "mode": {
+                    "not": {
+                      "const": "creation"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "facts": {
+            "properties": {
+              "kb_relation": {
+                "properties": {
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              }
             }
           }
         }

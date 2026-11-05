@@ -70,6 +70,10 @@ def test_full_creation_graph_has_no_kb_calls_or_dai_and_separate_decision_fields
     assert record['proposed_label']=='DE' and record['final_label']=='DE'
     assert record['review_status']=='not_required'
     assert record['confidence']['calibrated'] is False and record['confidence']['used_for_review'] is False
+    import json,jsonschema
+    from pathlib import Path
+    schema=json.loads((Path(__file__).resolve().parents[1]/'schemas/screening_record.schema.json').read_text())
+    jsonschema.validate(record,schema)
 
 
 def test_review_can_keep_proposed_de_without_finalizing_it():
@@ -107,3 +111,14 @@ def test_runner_persists_creation_mode_without_starting_models(tmp_path,monkeypa
     run_desk.main()
     config=json.loads((tmp_path/'run/run_configuration.json').read_text())
     assert config['kb_mode']=='creation' and config['kb_index'] is None
+
+
+def test_snapshot_mode_still_requires_actual_kb_evidence(tmp_path):
+    import json,copy,jsonschema
+    from pathlib import Path
+    from run_demo import run
+    record=run('mock',['p4'],quiet=True,out_dir=tmp_path)[0]
+    schema=json.loads((Path(__file__).resolve().parents[1]/'schemas/screening_record.schema.json').read_text())
+    for version in ('1.5','1.6'):
+        bad=copy.deepcopy(record);bad['schema_version']=version;bad['facts']['kb_relation']['evidence']=[]
+        with pytest.raises(jsonschema.ValidationError):jsonschema.validate(bad,schema)
