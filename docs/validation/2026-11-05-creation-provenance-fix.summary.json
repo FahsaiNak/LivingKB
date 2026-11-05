@@ -1,0 +1,469 @@
+{
+  "run": "screening/outputs/opkc-creation-pilot-20261105",
+  "implementation_commit": "fa7db2d70cef86c822de362c0ea19f8b8f38eddb",
+  "stage": {
+    "time": "2026-11-05T21:02:22.231921+00:00",
+    "status": "completed",
+    "records": 2,
+    "pilot_preserved": true
+  },
+  "schema_version": "1.6",
+  "tests": {
+    "screening": 207,
+    "retrieval": 167,
+    "historical_records_schema_valid": 49
+  },
+  "audit_counts": {
+    "paper_hash": 2,
+    "creation_skipped_coverage": 2,
+    "no_kb_tool_calls": 2,
+    "no_DAI": 2,
+    "separate_review_fields": 2,
+    "no_curator_answers": 2,
+    "tier_full_route": 2,
+    "no_confidence_threshold": 2,
+    "field_evidence": 18,
+    "provenance_evidence": 2,
+    "source_hash": 7,
+    "actual_source_columns": 6,
+    "pilot_preserved": 1,
+    "original134_preserved": 1,
+    "source_run_preserved": 1
+  },
+  "audit_failures": [],
+  "pilot_preserved_sha256": "b5592d0b3cc1c5afff81e523dcfc4d9bc15faee76c0f1fd388a9763bb6eeb0d8",
+  "deduplicated_usage": {
+    "calls": 65,
+    "prompt_tokens": 272203,
+    "output_tokens": 26406,
+    "seconds": 890.0761392116547
+  },
+  "papers": [
+    {
+      "doi": "10.1016/s2213-2600(22)00226-0",
+      "status": "screened",
+      "legacy_label": {
+        "status": "DE",
+        "derived": "DE",
+        "rule": "R4: eligible data publicly accessible; extraction permitted"
+      },
+      "proposed_label": "DE",
+      "final_label": "DE",
+      "review_status": "not_required",
+      "review_reasons": [],
+      "missing_fields": [],
+      "checks": {
+        "opkc_compatibility": {
+          "status": "ready",
+          "missing_fields": [],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "eligible",
+          "label": null,
+          "rule": "Scientific inclusion established",
+          "deciding": []
+        },
+        "database_coverage": {
+          "mode": "creation",
+          "status": "not_assessed",
+          "kb_check": "skipped",
+          "reason": "no_kb_index_provided",
+          "verified": false,
+          "critic_confirmed": false,
+          "additional_data": "unknown",
+          "matches": [],
+          "issues": []
+        },
+        "access_policy": {
+          "access": "public",
+          "status": "verified",
+          "contact_basis": null,
+          "issues": []
+        }
+      },
+      "data_provenance": {
+        "origin": "reused",
+        "origin_evidence": [
+          {
+            "quote": "ATACCC1 enrolled 393 contacts from 327 households from Sept 13, 2020, to March 31, 2021, during the SARS-CoV-2 pre-alpha and alpha variant waves; and ATACCC2 enrolled 345 contacts from 215 households from May 24, 2021, to Oct 28, 2021, duri",
+            "tool_call_id": "reader-provenance-0-11-1"
+          }
+        ],
+        "sources": [
+          {
+            "source_key": "current",
+            "cohort": "ATACCC1 enrolled 393 contacts from 327 households from Sept 13, 2020, to March 31, 2021, during the SARS-CoV-2 pre-alpha and alpha variant waves; and ATACCC2 enrolled 345 contacts from 215 households from May 24, 2021, to Oct 28, 2021,",
+            "scope": "ATACCC1 enrolled contacts from Sept 13, 2020, to March 31, 2021, during the SARS-CoV-2 pre-alpha and alpha variant waves; and ATACCC2 enrolled contacts from May 24, 2021, to Oct 28, 2021, during the delta variant wave",
+            "contribution": "reused",
+            "source_call_ids": [
+              "locator-0-4"
+            ],
+            "evidence_ids": [
+              "e25"
+            ],
+            "source_doi": "10.1016/s2213-2600(22)00226-0",
+            "dataset_id": "",
+            "evidence": [
+              {
+                "quote": "ATACCC1 enrolled 393 contacts from 327 households from Sept 13, 2020, to March 31, 2021, during the SARS-CoV-2 pre-alpha and alpha variant waves; and ATACCC2 enrolled 345 contacts from 215 households from May 24, 2021, to Oct 28, 2021, duri",
+                "tool_call_id": "reader-provenance-0-11-1"
+              }
+            ],
+            "source_id": "source-0"
+          }
+        ],
+        "additional_data": "unknown",
+        "additions_evidence": [
+          {
+            "quote": "738 contacts provided at least one URT swab, of whom 173 (23%) were PCR positive for more than one timepoint, referred to here as cases.",
+            "tool_call_id": "reader-provenance-0-11-1"
+          },
+          {
+            "quote": "40 (23%) of 173 cases tested PCR negative at enrolment and subsequently became PCR positive, denoted as incident cases.",
+            "tool_call_id": "reader-provenance-0-11-1"
+          },
+          {
+            "quote": "A further 17 cases were PCR positive at enrolment, but met all the following criteria for being captured within the viral growth phase, and are denoted as early prevalent cases: first, low viral load on the day of enrolment (an ORF1ab Ct of",
+            "tool_call_id": "reader-provenance-0-11-1"
+          }
+        ],
+        "rejected_candidates": [],
+        "issues": [],
+        "semantic_review": {
+          "origin_confirmed": true,
+          "additional_data_confirmed": true,
+          "confirmed_source_ids": [
+            "source-0"
+          ],
+          "reason": "The source confirms the enrollment periods and participant counts for ATACCC1 and ATACCC2. It also confirms the additional data regarding the number of URT swabs, PCR-positive cases, incident cases, and early prevalent cases."
+        },
+        "basis_hash": "583b1b5345c5aff202b78ffce897833b717f29089440d1405553e69335996072"
+      },
+      "source_summaries": [
+        {
+          "location": {
+            "url": "https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics",
+            "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+            "local_path": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-creation-pilot-20261105/run/data/10_1016_s2213_2600_22_00226_0/10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+            "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1"
+          },
+          "columns": {
+            "individual_id": "participant",
+            "time": "days_since_peak",
+            "measurement": "copy"
+          },
+          "method": "read_csv",
+          "method_status": "preview_verified"
+        },
+        {
+          "location": {
+            "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.csv",
+            "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+            "local_path": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-creation-pilot-20261105/run/data/10_1016_s2213_2600_22_00226_0/10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+            "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1"
+          },
+          "columns": {
+            "individual_id": "participant",
+            "time": "day",
+            "measurement": "copy"
+          },
+          "method": "read_csv",
+          "method_status": "preview_verified"
+        }
+      ],
+      "inspection": {
+        "previews": 6,
+        "followup_previews": 0
+      },
+      "usage": {
+        "calls": 21,
+        "by_model": {
+          "granite4.1:3b": 2,
+          "qwen3:4b": 16,
+          "gemma4:12b": 3
+        },
+        "prompt_tokens": 91941,
+        "output_tokens": 7744,
+        "seconds": 265.8772072792053
+      }
+    },
+    {
+      "doi": "10.1128/jcm.01785-21",
+      "status": "screened",
+      "legacy_label": {
+        "status": "DE",
+        "derived": "DE",
+        "rule": "R4: eligible data publicly accessible; extraction permitted"
+      },
+      "proposed_label": "DE",
+      "final_label": "DE",
+      "review_status": "not_required",
+      "review_reasons": [],
+      "missing_fields": [],
+      "checks": {
+        "opkc_compatibility": {
+          "status": "ready",
+          "missing_fields": [],
+          "assignable_fields": [],
+          "scope": "screening_evidence_only"
+        },
+        "screening_eligibility": {
+          "status": "eligible",
+          "label": null,
+          "rule": "Scientific inclusion established",
+          "deciding": []
+        },
+        "database_coverage": {
+          "mode": "creation",
+          "status": "not_assessed",
+          "kb_check": "skipped",
+          "reason": "no_kb_index_provided",
+          "verified": false,
+          "critic_confirmed": false,
+          "additional_data": "unknown",
+          "matches": [],
+          "issues": []
+        },
+        "access_policy": {
+          "access": "public",
+          "status": "verified",
+          "contact_basis": null,
+          "issues": []
+        }
+      },
+      "data_provenance": {
+        "origin": "primary",
+        "additional_data": "yes",
+        "additions_evidence": [
+          {
+            "quote": "We first established and validated two independent quantitative assays to measure SARS-CoV-2 viral load",
+            "section": "RESULTS",
+            "tool_call_id": "reader-1-5"
+          }
+        ],
+        "issues": [],
+        "sources": [
+          {
+            "source_id": "source-0",
+            "source_doi": "10.1128/jcm.01785-21",
+            "dataset_id": "",
+            "cohort": "",
+            "scope": "Current-study empirical observations",
+            "contribution": "original",
+            "source_call_ids": [
+              "locator-inspect-8",
+              "locator-inspect-9",
+              "locator-inspect-10",
+              "locator-inspect-r1-3"
+            ],
+            "evidence": [
+              {
+                "quote": "We first established and validated two independent quantitative assays to measure SARS-CoV-2 viral load",
+                "section": "RESULTS",
+                "tool_call_id": "reader-1-5"
+              }
+            ]
+          }
+        ],
+        "basis_hash": "040157e80b7e8c03e5b3675967302fe948b31d6e66e7eb275938857f0da3d963"
+      },
+      "source_summaries": [
+        {
+          "location": {
+            "url": "https://data.caltech.edu/records/bv2tf-aap55/files/SI_Fig_4E_data.xlsx",
+            "file": "10_1128_jcm_01785_21/data/0048e88a3591a575-SI_Fig_4E_data.xlsx",
+            "sheet": "Sheet1",
+            "local_path": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-creation-pilot-20261105/run/data/10_1128_jcm_01785_21/10_1128_jcm_01785_21/data/0048e88a3591a575-SI_Fig_4E_data.xlsx",
+            "sha256": "d9a20affa0e7126955d8e6fd45910210a0a8e32664e7fda3d3577714aacd661d"
+          },
+          "columns": {
+            "individual_id": "Participant",
+            "time": "Days Post-Enrollment",
+            "measurement": "Adjusted Viral Load N1 (copies/mL)"
+          },
+          "method": "read_spreadsheet",
+          "method_status": "preview_verified"
+        },
+        {
+          "location": {
+            "url": "https://data.caltech.edu/records/bv2tf-aap55/files/SI_Fig_4E_data.xlsx",
+            "file": "10_1128_jcm_01785_21/data/0048e88a3591a575-SI_Fig_4E_data.xlsx",
+            "sheet": "Sheet1",
+            "local_path": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-creation-pilot-20261105/run/data/10_1128_jcm_01785_21/10_1128_jcm_01785_21/data/0048e88a3591a575-SI_Fig_4E_data.xlsx",
+            "sha256": "d9a20affa0e7126955d8e6fd45910210a0a8e32664e7fda3d3577714aacd661d"
+          },
+          "columns": {
+            "individual_id": "Participant",
+            "time": "Days Post-Enrollment",
+            "measurement": "Adjusted Viral Load N2 (copies/mL)"
+          },
+          "method": "read_spreadsheet",
+          "method_status": "preview_verified"
+        },
+        {
+          "location": {
+            "url": "https://data.caltech.edu/records/bv2tf-aap55/files/Fig_2C_data.xlsx",
+            "file": "10_1128_jcm_01785_21/data/0b7858f0f513f586-Fig_2C_data.xlsx",
+            "sheet": "Sheet1",
+            "local_path": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-creation-pilot-20261105/run/data/10_1128_jcm_01785_21/10_1128_jcm_01785_21/data/0b7858f0f513f586-Fig_2C_data.xlsx",
+            "sha256": "7a9b957b40aebee10678c96f3fd7aa01ddcebc794fc5cf21358f390d45f81bd0"
+          },
+          "columns": {
+            "individual_id": "Participant",
+            "time": "Days Post-Enrollment",
+            "measurement": "Viral Load N1 (copies/mL)"
+          },
+          "method": "read_spreadsheet",
+          "method_status": "preview_verified"
+        },
+        {
+          "location": {
+            "url": "https://data.caltech.edu/records/bv2tf-aap55/files/Fig_2E_data.xlsx",
+            "file": "10_1128_jcm_01785_21/data/464f92eedbc39508-Fig_2E_data.xlsx",
+            "sheet": "Sheet1",
+            "local_path": "/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain/screening/outputs/opkc-creation-pilot-20261105/run/data/10_1128_jcm_01785_21/10_1128_jcm_01785_21/data/464f92eedbc39508-Fig_2E_data.xlsx",
+            "sha256": "b25335d641fc1c75391c430eef48f4fff7d6da2648298271ddb5527f7191ea6c"
+          },
+          "columns": {
+            "individual_id": "Participant",
+            "time": "Days Post-Enrollment",
+            "measurement": "Viral Load N1 (copies/mL)"
+          },
+          "method": "read_spreadsheet",
+          "method_status": "preview_verified"
+        }
+      ],
+      "inspection": {
+        "previews": 8,
+        "followup_previews": 2
+      },
+      "usage": {
+        "calls": 44,
+        "by_model": {
+          "granite4.1:3b": 3,
+          "qwen3:4b": 37,
+          "gemma4:12b": 4
+        },
+        "prompt_tokens": 180262,
+        "output_tokens": 18662,
+        "seconds": 624.1989319324493
+      }
+    }
+  ],
+  "scope": "Fresh focused two-paper engineering pilot; no reference labels or curator answers, no KB index, not29/134 accuracy or proof of full extraction.",
+  "model_events": {
+    "model_started": 63,
+    "model_completed": 63
+  },
+  "screening_tools": {
+    "list_sections": 3,
+    "find_data_links": 4,
+    "read_section": 9,
+    "list_repo_files": 1,
+    "peek_table": 13,
+    "verify_data_access": 8,
+    "list_data_sources": 3,
+    "read_data_provenance_context": 3,
+    "read_required_context": 10,
+    "search_paper": 2
+  },
+  "schema_validation_commit": "961be33",
+  "review_presentation_commit": "99cbff3",
+  "component_checks": [
+    {
+      "doi": "10.1016/s2213-2600(22)00226-0",
+      "component_label": "DE",
+      "rule": "R4: eligible data publicly accessible; extraction permitted",
+      "necessary_fields": {
+        "Pathogen": "present",
+        "TimeDays": "present",
+        "Biomarker": "present",
+        "BiomarkerQuantity": "present",
+        "AssayType": "present",
+        "Units": "present",
+        "DOI": "present",
+        "IndivID": "present",
+        "IndivSpecies": "present"
+      },
+      "data_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "usage": {
+        "calls": 3,
+        "by_model": {
+          "qwen3:4b": 2,
+          "gemma4:12b": 1
+        },
+        "prompt_tokens": 21451,
+        "output_tokens": 2201,
+        "seconds": 64.48219776153564
+      },
+      "limitations": [
+        "Creation mode: no KB index, duplicate checks or DAI; not a claim of globally unique data.",
+        "Reuses saved inspection and source reviews; no fresh full-agent/Critic/curator cycle.",
+        "No reference labels or human approvals supplied."
+      ]
+    },
+    {
+      "doi": "10.1128/jcm.01785-21",
+      "component_label": "DME",
+      "rule": "R6b: required information not established",
+      "necessary_fields": {
+        "Pathogen": "present",
+        "TimeDays": "missing",
+        "Biomarker": "present",
+        "BiomarkerQuantity": "missing",
+        "AssayType": "missing",
+        "Units": "missing",
+        "DOI": "missing",
+        "IndivID": "missing",
+        "IndivSpecies": "present"
+      },
+      "data_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "usage": {
+        "calls": 1,
+        "by_model": {
+          "qwen3:4b": 1
+        },
+        "prompt_tokens": 7975,
+        "output_tokens": 2029,
+        "seconds": 40.57707405090332
+      },
+      "limitations": [
+        "Creation mode: no KB index, duplicate checks or DAI; not a claim of globally unique data.",
+        "Reuses saved inspection and source reviews; no fresh full-agent/Critic/curator cycle.",
+        "No reference labels or human approvals supplied."
+      ]
+    }
+  ],
+  "interpretation": {
+    "reference_labels_supplied": false,
+    "curator_answers_supplied": false,
+    "accuracy_estimate": false,
+    "kb_scope": "Creation mode, no supplied index; duplicate checking is intentionally deferred, not verified absent.",
+    "legacy_compatibility": "label.status/derived retain DME for old consumers; proposed_label/final_label/review_status are authoritative for new decision handling.",
+    "scientific_limit": "Exact quotations, hashes, source structure and model agreement are not independent scientific ground truth. No full data extraction or KB ingestion was performed.",
+    "remaining_reliability_gap": "Savela saved-artifact component rejected six field citations, while its fresh run recovered all fields after two replans. Required-field evidence generation remains a separate reliability/cost issue."
+  },
+  "original134_summary_sha256": "ad6336965ede4ccb98bdedc935350d7f19c5dee03b98c1145a8a6841251b792a"
+}
