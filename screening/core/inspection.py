@@ -1,0 +1,327 @@
+"""Mandatory bounded data inspection, using file identities supplied by tools."""
+import json
+import re
+from . import prompts
+from .vocabulary import field_mapping_ok
+
+from .data_access import inspect_source
+from .tools import ToolBox
+
+
+def paper_sources(paper):
+    sources = []
+    for section, body in paper['sections'].items():
+        for match in re.finditer(r'(?im)^[#* \t]*((?:table|fig(?:ure)?\.?)\s+[sS]?\d+[a-z]?)\b[^\n]*', body):
+            marker = match.group(1)
+            kind = 'table' if marker.lower().startswith('table') else 'figure'
+            sources.append({'source_id': f'paper-{len(sources)}', 'format': kind,
+                            'section': section, kind: marker, 'relevance_quote': match.group(0).strip('#* ')[:400]})
+    return sources
+
+
+def _priority(source):
+    name = source.get('file', '').lower()
+    return (source['format'] not in {'.csv', '.tsv', '.xlsx', 'table'},
+            any(word in name for word in ('calibrat', 'readme', '_lod', 'code')), name)
+
+
+def _preview_prompt(source):
+    result = {k: v for k, v in source.items() if k != 'head'}
+    result['head'] = [[str('' if cell is None else cell)[:80] for cell in row[:20]] for row in source.get('head', [])[:4]]
+    return result
+
+
+def _source_identity(source):
+    return source.get('sha256') or (source.get('url'), source.get('file'), source.get('section'), source.get('table'), source.get('figure'))
+
+
+def _recovery_priority(source):
+    name = (source.get('file', '') + ' ' + (source.get('sheet') or '')).lower()
+    return (not bool(re.search(r'viral|load|qpcr|pcr|kinetic|titre|titer|dictionary|readme|metadata', name)), _priority(source))
+
+
+def inspect_data(state, ctx):
+    from copy import deepcopy
+    from .steps import _paper, _done
+    prior = state.get('inspection') or {}
+    recovering = bool(prior) and state['replans'] > prior.get('last_replan', 0)
+    if prior and not recovering:
+        return _done('inspect_data', 'reuse completed bounded inspection')
+    paper = _paper(state['paper_id'], ctx)
+    attempt = f"inspect-r{state['replans']}" if recovering else 'inspect'
+    box = ToolBox(paper, 'locator', attempt, backend=getattr(ctx, 'tool_backend', None))
+    catalog = prior['catalog'] if recovering else box.call('list_data_sources', {})['result']
+    inventory, previews = deepcopy(prior.get('inventory', [])), deepcopy(prior.get('previews', []))
+    start = len(previews)
+    budget = min(2, max(0, ctx.cfg.max_followup_previews - prior.get('followup_previews', 0))) if recovering else ctx.cfg.max_inspection_previews
+    representatives, seen = [], set()
+    for source in catalog.get('sources', []):
+        identity = _source_identity(source)
+        if identity in seen:
+            if not recovering:inventory.append({**source, 'status': 'duplicate'})
+        else:
+            representatives.append(dict(source));seen.add(identity)
+    queue = []
+    visited = {(_source_identity(x), x.get('sheet'), x.get('row_offset', 0)) for x in previews}
+    for source in representatives:
+        old = [x for x in previews if _source_identity(x) == _source_identity(source)]
+        if recovering and old:
+            sheets = old[0].get('sheets', [])
+            queue += [{**source, 'sheet': sheet} for sheet in sheets
+                      if (_source_identity(source), sheet, 0) not in visited]
+            # Retry an inconclusive sampled trajectory with a new bounded row window.
+            ids = {x['source_id'] for x in old}
+            if any(e.get('source_id') in ids and 'repeated' in str(e.get('reason', ''))
+                   for e in prior.get('mapping_errors', []) if isinstance(e, dict)):
+                for sample in old:
+                    if sample.get('file'):
+                        queue.append({**source, 'sheet': sample.get('sheet'), 'row_offset': sample.get('row_offset', 0)+11})
+        elif not recovering or not old:
+            queue.append(source)
+    queue.sort(key=_recovery_priority if recovering else _priority)
+    while queue:
+        source = queue.pop(0)
+        if source['format'] not in {'.csv', '.tsv', '.xlsx', 'table', 'figure'}:
+            if not recovering:inventory.append({**source, 'status': 'unsupported_format'})
+            continue
+        key = (_source_identity(source), source.get('sheet'), source.get('row_offset', 0))
+        if key in visited:continue
+        if len(previews)-start >= budget:
+            if not recovering:inventory.append({**source, 'status': 'budget_limited'})
+            continue
+        if source.get('file'):
+            args = {'url': source['url'], 'file': source['file']}
+            args.update({k: source[k] for k in ('sheet', 'row_offset') if source.get(k)})
+            result = box.call('peek_table', args)['result']
+            sheet, sheets = result.get('sheet'), result.get('sheets', [])
+            key = (_source_identity(source), sheet, source.get('row_offset', 0))
+            if key in visited:continue
+            sid = source['source_id']
+            if source.get('sheet') is not None:sid += f"-sheet-{sheets.index(sheet)}" if sheet in sheets else '-sheet-unknown'
+            if source.get('row_offset'):sid += f"-rows-{source['row_offset']}"
+            preview = {**source, 'source_id': sid, 'sheet': sheet, 'sheets': sheets,
+                       'row_offset': source.get('row_offset', 0), 'head': result.get('head', []), 'error': result.get('error')}
+            if not recovering and source.get('sheet') is None:
+                queue[:0] = [{**source, 'sheet': x} for x in sheets if x != sheet][:2]
+            status = 'inaccessible' if preview['error'] else 'previewed'
+        elif source['format'] == 'table':
+            result = inspect_source(box, section=source['section'], table=source['table'], relevance_quote=source['relevance_quote'])
+            preview = {**source, 'head': result.get('preview', []), 'error': result.get('reason')}
+            status = 'previewed' if preview['head'] else 'unpreviewable'
+        else:
+            preview = {**source, 'head': [], 'error': None};status = 'caption_only'
+        visited.add(key);previews.append(preview)
+        inventory = [entry for entry in inventory if not (entry['source_id'] == preview['source_id'] and entry['status'] == 'budget_limited')]
+        inventory.append({k: v for k, v in {**preview, 'status': status}.items() if k != 'head'})
+    usable = {s['source_id']: s for s in previews[start:] if s.get('head') or s['format'] == 'figure'}
+    errors, verified, decisions = [], [], []
+    if usable:
+        columns = sorted({str(cell).strip() for source in usable.values() for cell in (source.get('head') or [[]])[0] if cell})
+        schema = {'type': 'object', 'properties': {'mappings': {'type': 'array', 'maxItems': budget,
+            'items': {'type': 'object', 'properties': {
+                'source_id': {'enum': list(usable)}, 'relevance': {'enum': ['individual_kinetics', 'other', 'uncertain']},
+                **{k: {'enum': [''] + columns} for k in ('id_column', 'time_column', 'value_column')},
+                'reason': {'type': 'string', 'maxLength': 240}},
+                'required': ['source_id', 'relevance', 'id_column', 'time_column', 'value_column', 'reason'],
+                'additionalProperties': False}}}, 'required': ['mappings']}
+        user = f"Paper: {paper['meta']['title']}\nSOURCES:\n" + json.dumps([_preview_prompt(s) for s in usable.values()])
+        for attempt in range(ctx.cfg.max_mapping_attempts):
+            out = ctx.llm.complete('locator.map_sources', paper['id'],
+                'Select relevant individual-level pathogen kinetics sources from the actual previews. '
+                'Use only supplied source IDs and exact headers. Map the individual identifier, time and pathogen '
+                'measurement columns. Calibration/assay-storage experiments, model code and aggregate/pool data '
+                'are not individual-host kinetics. Do not infer clinical day 0 from storage time. '
+                'Use other or uncertain when appropriate. For figures use empty column names.' + prompts.FIELD_GUIDE,
+                user + ('\nPrevious mapping errors: ' + json.dumps(errors) if attempt else ''), schema, tier=state.get('tier', 'small'))
+            decisions.extend(out.get('mappings', []))
+            new_errors = []
+            for mapping in out.get('mappings', []):
+                source = usable.get(mapping.get('source_id'))
+                if source is None:
+                    new_errors.append('unknown source_id; choose only a supplied source')
+                    continue
+                entries = [e for e in inventory if e['source_id'] == source['source_id']]
+                for entry in entries:
+                    entry.update(relevance=mapping.get('relevance'), reason=mapping.get('reason'),
+                                 status='irrelevant' if mapping.get('relevance') == 'other' else 'uncertain')
+                if mapping.get('relevance') != 'individual_kinetics':
+                    continue
+                args = {k: source[k] for k in ('url', 'file', 'section', 'table', 'figure', 'relevance_quote', 'sheet', 'row_offset') if source.get(k)}
+                args.update({k: mapping.get(k, '') for k in ('id_column', 'time_column', 'value_column')})
+                call = box.call('verify_data_access', args)
+                for entry in entries:
+                    entry['status'] = call['result'].get('status', 'unverified')
+                    entry['reason'] = call['result'].get('reason', mapping.get('reason'))
+                if call['result'].get('status') in {'verified', 'source_verified'}:
+                    verified.append(call)
+                else:
+                    new_errors.append({'source_id': source['source_id'], 'reason': call['result'].get('reason', call['result'].get('error'))})
+            errors = new_errors
+            if verified or not errors:
+                break
+    status = ('budget_limited' if any(s['status'] == 'budget_limited' for s in inventory) else
+              'blocked' if catalog.get('error') else 'complete')
+    return {'inspection': {'status': status, 'inventory': inventory, 'previews': previews,
+                           'mapping_errors': prior.get('mapping_errors', []) + errors, 'mapping_decisions': prior.get('mapping_decisions', []) + decisions,
+                           'catalog': catalog, 'last_replan': state['replans'], 'last_new_previews': len(previews)-start,
+                           'followup_previews': prior.get('followup_previews', 0) + (len(previews)-start if recovering else 0),
+                           'recovery_attempts': prior.get('recovery_attempts', []) + ([{'replan': state['replans'], 'fields': state.get('missing_fields', []), 'new_previews': len(previews)-start}] if recovering else []),
+                           'acquisition_status': catalog.get('status'),
+                           'source_errors': catalog.get('source_errors', []) + ([catalog['error']] if catalog.get('error') else []),
+                           'verified_sources': prior.get('verified_sources', 0) + len(verified)},
+            'tool_log': box.calls,
+            **_done('inspect_data', f'{len(previews)} previews; {len(verified)} verified sources; {status}')}
+
+
+def _evidence_text(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for item in value.values():
+            yield from _evidence_text(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from _evidence_text(item)
+
+
+def field_evidence_ok(items, paper, log):
+    from .paper import normalize, quote_in_paper
+    from .tools import valid_tool_ref
+    if not items:
+        return False
+    for item in items:
+        quote = item.get('quote', '')
+        ref = item.get('tool_call_id')
+        if ref:
+            if not valid_tool_ref(ref, log) or len(quote.strip()) < 2:
+                return False
+            result = next(c['result'] for c in log if c['id'] == ref)
+            if not any(normalize(quote) in normalize(text) for text in _evidence_text(result)):
+                return False
+        elif not quote_in_paper(quote, paper):
+            return False
+    return True
+
+
+def validated_identifier_assignments(plans, paper, log):
+    return {key: plan for key, plan in plans.items()
+            if key in {'IndivID', 'StudyID'} and plan.get('basis')
+            and field_evidence_ok(plan.get('evidence', []), paper, log)}
+
+
+def reconcile_fields(state, ctx):
+    from copy import deepcopy
+    from . import prompts
+    from .schema import NECESSARY_FIELDS, owner_schema
+    from .rules import derive_label
+    from .steps import _paper, _done, _fmt_tool
+    paper = _paper(state['paper_id'], ctx)
+    label = derive_label({k: v['value'] for k, v in state['facts'].items()}, state['necessary'], state.get('data_coverage'))[0]
+    sources = [c for c in state['tool_log'] if c['tool'] == 'verify_data_access'
+               and c['result'].get('status') in {'verified', 'source_verified'}]
+    if label in {'NA', 'MO', 'DAI'} and not sources:
+        return {'reconciliation': {'status': 'not_required', 'reason': 'scientific exclusion or KB relation; no verified data preview'},
+                **_done('reconcile_fields', 'no verified preview to reconcile for this exclusion/KB case')}
+    box = ToolBox(paper, 'reader', f"reconcile{state['replans']}" + ("-post" if state.get("debate_round") == 3 else ""), backend=getattr(ctx, 'tool_backend', None))
+    context = box.call('read_required_context', {'fields': state.get('missing_fields', []), 'offset': state['replans']*4})
+    log = state['tool_log'] + box.calls
+    schema = deepcopy(owner_schema('reader'))
+    item = {'type': 'object', 'properties': {'evidence_id': {'type': 'string'}},
+            'required': ['evidence_id'], 'additionalProperties': False}
+    schema['properties']['necessary_evidence'] = {'type': 'object', 'properties': {
+        k: {'type': 'array', 'items': item} for k in NECESSARY_FIELDS}, 'required': NECESSARY_FIELDS}
+    schema['required'].append('necessary_evidence')
+    candidates = {k: [] for k in NECESSARY_FIELDS}
+    for field, snippets in context['result']['snippets'].items():
+        candidates[field] += [{'quote': hit['quote'][:240], 'tool_call_id': context['id']}
+                              for hit in snippets[:2]]
+    candidates['DOI'] = [{'quote': paper['meta']['doi'], 'tool_call_id': context['id']}]
+    for source in sources:
+        result = source['result']
+        columns = result.get('columns', {})
+        for field, key in [('IndivID', 'individual_id'),
+                           ('TimeDays', 'time'), ('BiomarkerQuantity', 'measurement')]:
+            if columns.get(key):
+                candidates[field].insert(0, {'quote': columns[key], 'tool_call_id': source['id']})
+        headers = (result.get('preview') or [[]])[0] if isinstance(result.get('preview'), list) else []
+        for header in headers:
+            text = str(header or '')
+            for field, pattern in [('Units', r'(?i)copies|/m[lL]|log10|Ct|Cq|PFU|TCID'),
+                                   ('AssayType', r'(?i)RT.{0,3}q?PCR|culture|plaque')]:
+                if re.search(pattern, text):
+                    candidates[field].insert(0, {'quote': text, 'tool_call_id': source['id']})
+        measurement = columns.get('measurement', '')
+        if re.search(r'(?i)copies|/m[lL]|log10|Ct|Cq|PFU|TCID', measurement):
+            candidates['Units'].insert(0, {'quote': measurement, 'tool_call_id': source['id']})
+    choices = {field: [{**proof, 'evidence_id': f'{field}:{i}'}
+                       for i, proof in enumerate(items[:4])] for field, items in candidates.items()}
+    for field, options in choices.items():
+        field_schema = schema['properties']['necessary_evidence']['properties'][field]
+        if options:
+            field_schema['items'] = deepcopy(item)
+            field_schema['items']['properties']['evidence_id']['enum'] = [option['evidence_id'] for option in options]
+        else:
+            field_schema['maxItems'] = 0
+    schema['properties']['missing_reasons'] = {'type': 'object', 'properties': {
+        k: {'type': 'string', 'maxLength': 200} for k in NECESSARY_FIELDS}, 'required': NECESSARY_FIELDS}
+    schema['required'].append('missing_reasons')
+    evidence = [_fmt_tool(c, 1200) for c in sources]
+    user = (f"Paper: {paper['meta']['title']} (DOI {paper['meta']['doi']})\n"
+            + 'Current reader facts: ' + json.dumps({k: v for k, v in state['facts'].items() if v.get('owner') == 'reader'})
+            + '\nFields previously unresolved: ' + json.dumps([k for k in NECESSARY_FIELDS if state['necessary'].get(k) == 'missing'])
+            + '\nFIELD_EVIDENCE_CHOICES:\n' + json.dumps(choices)
+            + '\nVerified source previews:\n' + '\n'.join(evidence)
+            + f"\nPaper context [{context['id']}]:\n" + json.dumps(context['result'], ensure_ascii=False))
+    out = ctx.llm.complete('reader.reconcile', paper['id'], prompts.FACT_GUIDE + prompts.FIELD_GUIDE + '\n'
+        'Reconcile your eligibility facts and every required field using the paper AND verified previews. '
+        'A file with calibration or sample-storage data is not necessarily clinical kinetics. '
+        'Do not infer day 0 onset/exposure from an undefined day or enrollment header alone. '
+        'Units may be established by a measured-biomarker column header; IDs/time may be in the file, '
+        'while species/assay/pathogen may be in the paper. New clinical record collection is not secondary reuse. '
+        'Keep missing when uncertain. For every supported field select evidence_id values from that field in '
+        'FIELD_EVIDENCE_CHOICES. The harness attaches original quotes and tool references. '
+        'Do not generate quotes or tool IDs for necessary_evidence, or select IDs from another field. '
+        'Exact text establishes provenance, not scientific sufficiency; select only evidence that supports the field. '
+        'DOI is the source publication DOI, not StudyID. StudyID is encouraged, not essential. '
+        'Biomarker names what is measured; BiomarkerQuantity is its numeric measurement. '
+        'IndivSpecies is separate from IndivID. IndivID may be assignable only if evidence shows '
+        'how individuals can be reliably distinguished and identifier_assignments.IndivID explains the plan. '
+        'Never assign identity from row order, pooled samples, or invented patient linkage. '
+        'Use documented event-relative TimeDays, including first positive, enrollment or inoculation '
+        'when explicitly defined; do not require symptom onset specifically. '
+        'For every missing field explain the specific remaining gap in missing_reasons; '
+        'explicitly reconsider supplied header evidence instead of repeating an earlier missing status. '
+        'Missing reasons are empty for supported fields. '
+        'Do not invent evidence, files, species, units or anchors. Keep quotes under 240 characters.',
+        user, schema, tier=state.get('tier', 'small'))
+    fields, evidence, rejected = {}, {}, []
+    assignments = validated_identifier_assignments(out.get('identifier_assignments', {}), paper, log)
+    for field in NECESSARY_FIELDS:
+        status = out.get('necessary', {}).get(field, 'missing')
+        selected = out.get('necessary_evidence', {}).get(field, [])
+        available = {item['evidence_id']: item for item in choices[field]}
+        items = [{k: v for k, v in available[item['evidence_id']].items() if k != 'evidence_id'}
+                 for item in selected if item.get('evidence_id') in available]
+        if len(items) != len(selected):
+            items = []
+        if (status in {'present', 'derivable'} or field == 'IndivID' and status == 'assignable' and 'IndivID' in assignments) and field_mapping_ok(field, items, paper, log):
+            fields[field], evidence[field] = status, items
+        else:
+            fields[field] = 'missing'
+            if status != 'missing':
+                rejected.append(field)
+    old_quotes = {hit['quote'] for c in state['tool_log'] if c['tool'] == 'read_required_context'
+                  for hits in c['result'].get('snippets', {}).values() for hit in hits}
+    new_hits = sum(hit['quote'] not in old_quotes for hits in context['result']['snippets'].values() for hit in hits)
+    facts = {k: {**v, 'owner': 'reader'} for k, v in out.get('facts', {}).items()
+             if k in {'in_domain', 'empirical', 'granularity'}}
+    return {'facts': facts if state.get('debate_round', 0) != 3 else {}, 'necessary': fields, 'necessary_evidence': evidence,
+            'identifier_assignments': assignments,
+            'reconciliation': {'status': 'complete', 'new_context_hits': new_hits, 'rejected_fields': rejected,
+                               'missing_reasons': {k: ('Selected field evidence failed the evidence-ID, exact-quote or field-mapping check' if k in rejected else
+                                    out.get('missing_reasons', {}).get(k) or 'Field not established with valid evidence')
+                                                   for k, v in fields.items() if v == 'missing'},
+                               'context_tool_call_id': context['id'], 'source_tool_call_ids': [c['id'] for c in sources],
+                               'evidence_choices': choices},
+            'tool_log': box.calls, **_done('reconcile_fields',
+                f"{sum(v != 'missing' for v in fields.values())}/{len(fields)} fields supported; rejected {rejected}")}

@@ -1,0 +1,57 @@
+{
+  "p1": {
+    "file": "papers/p1_ferret_open_data.md",
+    "doi": "10.0000/synthetic.p1",
+    "title": "Daily nasal viral shedding in ferrets experimentally infected with influenza A(H3N2)",
+    "is_preprint": false,
+    "version": "v1",
+    "gold_label": "DE",
+    "tests": "Critic challenges access; Data Locator revises with new tool evidence",
+    "source_url": "https://example.org/synthetic/p1",
+    "retrieved_at": "2026-10-03T00:00:00Z"
+  },
+  "p2": {
+    "file": "papers/p2_household_on_request.md",
+    "doi": "10.0000/synthetic.p2",
+    "title": "Viral RNA trajectories in a household transmission cohort",
+    "is_preprint": false,
+    "version": "v1",
+    "gold_label": "DE",
+    "tests": "Public individual-trajectory figure remains DE, with visual method review.",
+    "source_url": "https://example.org/synthetic/p2",
+    "retrieved_at": "2026-10-03T00:00:00Z"
+  },
+  "p3": {
+    "file": "papers/p3_model_only.md",
+    "doi": "10.0000/synthetic.p3",
+    "title": "A within-host model of influenza viral kinetics fitted to published challenge data",
+    "is_preprint": false,
+    "version": "v1",
+    "gold_label": "MO",
+    "tests": "Router fast path; MO accepted only because the Critic agrees",
+    "source_url": "https://example.org/synthetic/p3",
+    "retrieved_at": "2026-10-03T00:00:00Z"
+  },
+  "p4": {
+    "file": "papers/p4_preprint_duplicate.md",
+    "doi": "10.0000/synthetic.p4-preprint",
+    "title": "Viral load dynamics in the FICTCOHORT household study",
+    "is_preprint": true,
+    "version": "v1",
+    "gold_label": "DAI",
+    "tests": "KB Librarian finds the same cohort already in the KB; always escalated to the curator",
+    "source_url": "https://example.org/synthetic/p4",
+    "retrieved_at": "2026-10-03T00:00:00Z"
+  },
+  "p5": {
+    "file": "papers/p5_pooled_mosquito.md",
+    "doi": "10.0000/synthetic.p5",
+    "title": "Weekly West Nile virus RNA in pooled mosquito traps",
+    "is_preprint": false,
+    "version": "v1",
+    "gold_label": "NA",
+    "tests": "Verifier rejects a fabricated quote; Reflexion-style re-plan; pooled vector data labelled NA (the Alahakoon failure mode)",
+    "source_url": "https://example.org/synthetic/p5",
+    "retrieved_at": "2026-10-03T00:00:00Z"
+  }
+}
