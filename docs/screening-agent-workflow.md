@@ -1,6 +1,6 @@
 # Current screening-agent workflow
 
-As of November 6, 2026. Describes the implementation at commit `1b03a28`, including required-field evidence selection and recovery routing. This is the implemented workflow, rather than a proposed future pipeline.
+As of November 6, 2026. Includes required-field evidence selection, integrated Critic/verifier recovery and pending-work routing. This is the implemented workflow, rather than a proposed future pipeline.
 
 The system prepares each paper, gathers scientific and data-access evidence, checks individual longitudinal measurements, and derives a screening decision with deterministic rules. It records unsupported decisions as pending. Screening produces an evidence-backed assessment and follow-up tasks; full data extraction and ingestion are later stages.
 
@@ -30,7 +30,7 @@ flowchart TD
     Q --> R[Persist response or unresolved record]
 ```
 
-The diagram groups graph nodes for readability. Every paper takes the full evidence path; the Router does not assign a scientific label or bypass screening. Replanning reruns the owners associated with failed facts and missing fields. Critic review is scoped to the current cycle; defended facts pass back through provenance, field reconciliation, source review and verification.
+The diagram groups graph nodes for readability. Every paper takes the full evidence path; the Router does not assign a scientific label or bypass screening. Replanning reruns the existing owners associated with failed facts, missing fields and unresolved Critic disputes. Each request carries the target, specific reason, responsible owner and relevant tool choices. Critic review is scoped to the current cycle; defended facts pass back through provenance, field reconciliation, source review and verification. Old disputes remain pending until a fresh review resolves them.
 
 ## Preparation and operating mode
 
@@ -103,7 +103,9 @@ The latest implementation adds `verification_resolution`:
 
 Mixed cases can have recovery tasks while retaining human routing. Technical tasks name missing fields or unsupported deciding facts; figure tasks request axes, units, empirical-data and individual/time-linkage checks. A DE-NEA contact task is separate from curator adjudication. The workflow does not email authors.
 
-**The recovery queue is implemented; its worker is not.** Writing `recovery_tasks.md` does not execute a repair. Automated visual figure inspection and additional targeted Critic adjudication are also not implemented. Existing bounded recovery inside the screening loop does execute; the new post-screening queue is a separate handoff. Heuristic confidence is explicitly uncalibrated and does not determine review routing.
+**Recovery executes inside the existing screening loop, without a separate recovery agent or budget.** Critic/verifier gaps return to the Planner and relevant owners; existing inspection, field reconciliation, source review and verification run again. A signature of successful tool content detects progress: new call IDs, failed calls and repeated results do not count. Retries stop when no new tool content appears or the shared replan budget is exhausted. New content is a progress signal, not proof of scientific sufficiency. The last allowed attempt still gets a fresh Critic review when it recovers evidence for a disputed fact.
+
+The post-screening `recovery_tasks.md` remains a handoff for unresolved work; it does not execute another loop or silently resume old runs. Automated figure viewing is not implemented. Records retain recovery requests, cycle numbers, starting evidence signatures and the stop reason. Heuristic confidence remains explicitly uncalibrated and does not determine review routing.
 
 ## Bounds, failures and persistence
 
@@ -136,6 +138,7 @@ Repository root: `/Users/fana6609/Cowork/agentic-workflow/LivingKB-langchain`.
 - Per-paper LangGraph: `screening/screener_graph.py`.
 - Owners, verifier, Critic, gate and finalization: `screening/core/steps.py`.
 - Inspection and field evidence choices: `screening/core/inspection.py`.
+- Targeted requests and tool-content progress checks: `screening/core/recovery.py`.
 - Scientific source review: `screening/core/source_review.py`.
 - Source-data provenance and coverage: `screening/core/provenance.py`.
 - Access verification: `screening/core/data_access.py`.

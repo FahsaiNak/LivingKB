@@ -13,6 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import prompts
+from . import recovery
 from .kb import enabled as kb_enabled, creation_coverage
 from .data_access import assess_access
 from .vocabulary import VOCABULARY, accepted_mappings
@@ -29,7 +30,7 @@ def init_state(paper_id):
         "owners_to_run": [], "owners_ran": 0, "replans": 0, "reflections": [],
         "facts": {}, "necessary": {}, "tool_log": [], "data_access": {}, "inspection": {}, "missing_fields": [], "necessary_evidence": {}, "reconciliation": {},
         "identifier_assignments": {}, "check_results": {}, "source_reviews": {},
-        "data_provenance": {}, "data_coverage": {},
+        "data_provenance": {}, "data_coverage": {}, "recovery": {"attempts": []},
         "unsupported": [], "label": None, "rule": None, "deciding": [],
         "debate_round": 0, "debate": [], "challenges": {}, "critic_agreed": None,
         "defended": [], "flips_without_evidence": [], "unresolved": [],
@@ -113,14 +114,15 @@ def planner(state, ctx):
     p = _paper(state["paper_id"], ctx)
     replan = state["owners_ran"] > 0
     user = f"Title: {p['meta']['title']}\n\nAbstract:\n{p['sections'].get('Abstract', '')}"
+    targeted = recovery.requests(state) if replan else []
     if replan:
+        user += "\nTARGETED RECOVERY (existing owners/tools; no new budget):\n" + json.dumps(targeted)
         reasons = "; ".join(f"{u['fact']}: {u['reason']}" for u in state["unsupported"])
         reasons += "; required fields: " + ", ".join(state.get("missing_fields", []))
         user += f"\n\nThe previous attempt failed verification: {reasons}"
     out = ctx.llm.complete("planner", p["id"], prompts.PLANNER, user, PLAN_SCHEMA, tier=state["tier"])
     if replan:
-        owners = sorted({FACT_OWNER[u["fact"]] for u in state["unsupported"]}
-                        | ({"reader"} if state.get("missing_fields") else set()))
+        owners = sorted({request["owner"] for request in targeted})
     else:
         owners = list(OWNERS)
     upd = {"plan": out, "owners_to_run": owners, "owners_ran": state["owners_ran"] + 1,
@@ -130,6 +132,8 @@ def planner(state, ctx):
     if replan:
         upd["replans"] = state["replans"] + 1
         upd.update(debate_round=0, challenges={}, critic_agreed=None)
+        upd["recovery"] = {"attempts": state.get("recovery", {}).get("attempts", []) + [
+            {"cycle": state["replans"] + 1, "requests": targeted, "evidence_before": recovery.evidence_signature(state)}]}
         upd["reflections"] = [out["reflection"]]
     return upd
 
@@ -172,6 +176,11 @@ def owner_step(state, ctx, owner):
     plan = state.get("plan") or {}
     task = (f"Paper: {p['meta']['title']} (DOI {p['meta']['doi']})\n"
             f"Study type: {plan.get('study_type', 'unknown')}\nFocus: {plan.get('focus', '')}")
+    attempts = state.get("recovery", {}).get("attempts", [])
+    if attempts:
+        mine = [request for request in attempts[-1]["requests"] if request["owner"] == owner]
+        task += "\nTARGETED RECOVERY: " + json.dumps(mine)
+        task += "\nUse a targeted tool action to resolve each gap. Reuse existing evidence when sufficient; do not repeat broad searches."
     if state["reflections"]:
         task += "\nLessons from earlier attempts: " + " | ".join(state["reflections"][-3:])
     transcript = _react(ctx, p, owner, owner, prompts.OWNER_STEP[owner], task, box,
@@ -319,7 +328,7 @@ def defend(state, ctx, owner):
     """An owner answers the Critic, optionally re-checking with its tools."""
     p = _paper(state["paper_id"], ctx)
     mine = {f: c for f, c in state["challenges"].items() if FACT_OWNER[f] == owner}
-    box = ToolBox(p, owner, "d", backend=getattr(ctx, "tool_backend", None))
+    box = ToolBox(p, owner, "d" if state["replans"] == 0 else f"d{state['replans']}", backend=getattr(ctx, "tool_backend", None))
     task = ("CHALLENGES TO YOUR FACTS:\n" + json.dumps(mine, indent=1)
             + "\n\nYOUR CURRENT FACTS:\n"
             + json.dumps({f: state["facts"][f] for f in mine}, indent=1))
@@ -557,6 +566,7 @@ def finalize(state, ctx):
         "field_mappings": accepted_mappings(state["necessary"],state.get("necessary_evidence",{}),p,state["tool_log"]),
         "check_results": state.get("check_results", {}),
         "reconciliation": state.get("reconciliation", {}),
+        "recovery": {**state.get("recovery", {"attempts": []}), "stop_reason": recovery.stop_reason(state, ctx.cfg)},
         "human_tasks": ([{"type": "request_data", "status": "pending",
                           "question": "Contact the authors/data holder to request the individual longitudinal data.",
                           "contact_basis": state.get("data_access", {}).get("contact_basis")}]
@@ -601,11 +611,19 @@ def after_planner(state):
 def after_verifier(state, cfg):
     if not state.get("inspection"):
         return "inspect_data"
-    if state["unsupported"] or state.get("missing_fields"):
+    if recovery.requests(state):
+        attempts = state.get("recovery", {}).get("attempts", [])
+        if (attempts and attempts[-1]["cycle"] == state["replans"]
+                and state["unresolved"] and state["debate_round"] == 0
+                and not state["unsupported"] and not state.get("missing_fields")
+                and attempts[-1]["evidence_before"] != recovery.evidence_signature(state)):
+            return "critic"  # Review the last allowed recovery too; this does not spend another replan.
+        if recovery.stop_reason(state, cfg) in {"no_new_evidence", "replan_budget_exhausted"}:
+            return "gate"
         no_new = (state["replans"] > 0 and state["inspection"].get("last_replan", -1) == state["replans"]
                   and state["inspection"].get("last_new_previews") == 0
                   and state.get("reconciliation", {}).get("new_context_hits") == 0)
-        if no_new:
+        if no_new and not state.get("recovery", {}).get("attempts"):
             return "gate"
         if state["replans"] < cfg.max_replans:
             return "planner"  # Reflexion-style re-plan

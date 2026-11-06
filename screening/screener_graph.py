@@ -51,6 +51,7 @@ class ScreenState(TypedDict, total=False):
     source_reviews: dict
     data_provenance: dict
     data_coverage: dict
+    recovery: dict
     tool_log: Annotated[list, operator.add]
     unsupported: list
     label: str

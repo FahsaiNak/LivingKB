@@ -455,3 +455,12 @@ queued work in `recovery_tasks.md`. Conflicts/KB-review cases remain in
 `human_tasks.md`; mixed cases may also have recovery tasks. This queue does not
 execute recovery. Resume preserves pending recovery records. Use `final_label`
 and resolution status for reporting; legacy `label.status` is compatibility data.
+
+Critic/verifier recovery now uses the existing Planner and evidence owners.
+Unresolved Critic facts join missing-field/unsupported-fact requests, with exact
+reasons and relevant tools. Attempts share the existing two-replan and inspection
+budgets. Successful tool-content signatures stop retries without new evidence;
+new call IDs and failed calls do not count as progress. Outstanding disputes
+remain pending until a fresh Critic review resolves them. Records include
+`recovery.attempts` and `recovery.stop_reason`. The post-screening queue remains
+a handoff; there is no separate recovery worker or automated figure viewer.

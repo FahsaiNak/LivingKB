@@ -1,0 +1,19 @@
+# Integrated Critic/verifier recovery
+
+Recovery now uses the existing Planner, evidence owners, mandatory inspection, reconciliation and verification path. There is no new agent, inference family, queue worker, or separate retry budget. Label/access policy, model configuration and preview/mapping/source-review limits are unchanged.
+
+Previously, unresolved general-Critic facts could reach the gate without using remaining replans. They now become structured requests alongside unsupported verifier facts and missing essential fields. Each request contains a target, reason, responsible owner and relevant existing tools. Current-cycle Critic arguments and field-specific reconciliation reasons are passed to the Planner and selected owners. Owners choose actions through their existing bounded tool loop; inspection/reconciliation still execute through the harness.
+
+The shared `max_replans` remains two. Each attempt records the cycle, requests and starting successful-tool-content signature. Repeated payloads with different call IDs, failed calls and vocabulary-only results do not count as new evidence. Metadata tool references/retrieval timestamps are excluded from the signature. New tool content is a bounded progress indicator, not independently proven scientific relevance. Source review and deterministic evidence checks remain mandatory.
+
+An outstanding Critic dispute is retained until a fresh cycle-scoped Critic review resolves it. If recovery produces no new tool content, the gate preserves the unresolved decision. New evidence from the last permitted replan still receives Critic review; that review does not spend another replan. Defense tool IDs are cycle-specific so citations cannot collide across these reviews.
+
+Records add optional `recovery.attempts` and `recovery.stop_reason` under the backward-compatible schema 1.6 extension. Stop reasons distinguish no remaining targeted gap, exhausted replans and no new evidence; null means no such stopping condition was identified. A missing targeted gap does not by itself establish a scientific label. Existing final/proposed label and pending-resolution fields remain authoritative.
+
+The post-screening recovery queue remains a handoff for work not completed by this loop. Resume does not silently re-screen those rows. Automated figure viewing remains unavailable, so caption-only cases can still require queued inspection. Curator obligations are retained, and no human responses are fabricated.
+
+Validation: nine added regressions cover Critic-gap routing and exact owner context, shared limits, content-based progress/stopping, repeated/failed calls, persistence of an unresolved dispute, fresh Critic review in the actual synthetic graph, last-attempt review, and unique defense citations. The synthetic graph example performs an actual fixture-backed Data Availability section read, re-verifies, obtains a fresh Critic verdict and finalizes DE in one replan. It is a workflow regression, not evidence of OPKC accuracy improvement.
+
+Complete configured suites: 223 screening tests and 167 retrieval tests pass. Forty-nine historical records validate with formats. The two pilot record hashes, source summary, remaining23 summary and original134 summary are unchanged. Original134 SHA256 remains `ad6336965ede4ccb98bdedc935350d7f19c5dee03b98c1145a8a6841251b792a`; remaining23 summary SHA256 remains `59bbcbe52835ede224349d1246afcf5ff19eb09fd86f481bfb7108f9898c3b93`.
+
+No live model calls, OPKC re-screening, downloads, author contact, benchmark relabeling or changes to old outputs were performed. Whether the integrated recovery improves scientific decisions still requires the planned paired evaluation on fixed OPKC artifacts. The current workflow document was updated to distinguish in-run recovery execution from the leftover queue.

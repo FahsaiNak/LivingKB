@@ -2082,6 +2082,87 @@
         }
       },
       "additionalProperties": false
+    },
+    "recovery": {
+      "type": "object",
+      "required": [
+        "attempts",
+        "stop_reason"
+      ],
+      "properties": {
+        "attempts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "cycle",
+              "requests",
+              "evidence_before"
+            ],
+            "properties": {
+              "cycle": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "requests": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "target",
+                    "owner",
+                    "reason",
+                    "tools"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "fact",
+                        "field"
+                      ]
+                    },
+                    "target": {
+                      "type": "string"
+                    },
+                    "owner": {
+                      "enum": [
+                        "reader",
+                        "locator",
+                        "librarian"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "tools": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "evidence_before": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "stop_reason": {
+          "enum": [
+            "no_remaining_targeted_gap",
+            "replan_budget_exhausted",
+            "no_new_evidence",
+            null
+          ]
+        }
+      },
+      "additionalProperties": false
     }
   },
   "allOf": [
