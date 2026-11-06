@@ -28,6 +28,8 @@ class Converted:
     supplements: list = field(default_factory=list)  # supplementary file hrefs
     reference_dois: list = field(default_factory=list)
     source_url: str = ""                         # the URL actually used (PDF route)
+    source_version: str = ""                     # explicit author-manuscript provenance
+    source_doi: str = ""
 
 
 def _local(tag):
@@ -107,6 +109,7 @@ class _JatsWriter:
         self.availability = []   # availability sections, emitted as their own '##' at the end
         self.n_figures = 0
         self.supplements = []
+        self.emitted_floats = set()
 
     def block(self, s):
         if s:
@@ -116,6 +119,10 @@ class _JatsWriter:
         """Figures, tables and supplements nested anywhere under `el` (not inside another float)."""
         for c in el:
             tag = _local(c.tag)
+            if tag in ("fig", "table-wrap", "supplementary-material"):
+                if c in self.emitted_floats:
+                    continue
+                self.emitted_floats.add(c)
             if tag in ("fig", "table-wrap"):
                 self.n_figures += 1
                 self.block(_caption(c))
@@ -126,7 +133,7 @@ class _JatsWriter:
                     self.supplements.append(href)
                 cap = text_of(c, skip=set(), sep=" ")
                 self.block(f"**Supplementary material.** {cap}" + (f" (file: {href})" if href else ""))
-            elif tag in ("p", "fig-group", "table-wrap-group", "list", "list-item", "boxed-text"):
+            elif tag in ("p", "sec", "fig-group", "table-wrap-group", "list", "list-item", "boxed-text"):
                 self.floats(c)
 
     def section(self, sec, level):
@@ -177,16 +184,17 @@ def jats_to_markdown(xml_bytes):
     w.block(f"# {title}")
 
     abstracts = [a for a in (meta.findall("abstract") if meta is not None else [])
-                 if a.get("abstract-type") in (None, "", "summary", "structured")]
+                 if a.get("abstract-type") in (None, "", "abstract", "summary", "structured")]
     if abstracts:
         w.block("## Abstract")
-        for a in abstracts[:1]:
+        for a in abstracts:
             for c in a:
                 if _local(c.tag) == "sec":
                     label = f"**{_title(c)}.** " if _title(c) else ""
                     w.block(label + " ".join(text_of(p) for p in c.findall("p")))
                 elif _local(c.tag) == "p":
                     w.block(text_of(c))
+            w.floats(a)
 
     body = root.find("body")
     if body is not None:
@@ -223,6 +231,22 @@ def jats_to_markdown(xml_bytes):
             if _local(s.tag) == "supplementary-material":
                 w.floats(_wrap(s))
 
+    # JATS also permits detached floats and figures inside appendix wrappers.
+    # Preserve any not reached by the section traversal, once per source element.
+    for node in root.iter():
+        if _local(node.tag) in ("fig", "table-wrap", "supplementary-material"):
+            w.floats(_wrap(node))
+
+    if meta is not None:
+        for custom in meta.findall(".//custom-meta"):
+            name = custom.find("meta-name")
+            value = custom.find("meta-value")
+            if name is not None and value is not None and "availab" in text_of(name).lower():
+                section = ET.Element("sec")
+                ET.SubElement(section, "title").text = text_of(name)
+                ET.SubElement(section, "p").text = text_of(value)
+                w.availability.append(section)
+
     seen = set()
     for sec in w.availability:
         paras = [p for p in sec.iter() if _local(p.tag) == "p"]
@@ -255,8 +279,13 @@ def jats_to_markdown(xml_bytes):
                     ref_dois.append((pid.get(XLINK) or "").strip().lower())
 
     md = "\n\n".join(w.out) + "\n"
-    return Converted(markdown=md, title=title, route="jats", n_figures=w.n_figures,
-                     supplements=w.supplements, reference_dois=ref_dois)
+    manuscript = meta is not None and any(e.get('pub-id-type') in
+        {'manuscript', 'manuscript-id', 'nihmsid'} for e in meta.findall('article-id'))
+    source_doi = next((text_of(e).strip().lower() for e in meta.findall('article-id')
+                      if e.get('pub-id-type') == 'doi'), '') if meta is not None else ''
+    return Converted(markdown=md, title=title, route="jats", n_figures=sum(_local(e.tag) in ("fig", "table-wrap") for e in root.iter()),
+                     supplements=w.supplements, reference_dois=ref_dois,
+                     source_version='author_manuscript' if manuscript else '', source_doi=source_doi)
 
 
 # ------------------------------------------------------------------ PDF route

@@ -1,0 +1,25 @@
+{
+  "_comment": "Offline stand-in for GitHub/Zenodo. The Data Locator's tools read this file instead of the network so runs are reproducible.",
+  "https://github.com/example-lab/ferret-shedding": {
+    "files": ["README.md", "shedding_per_animal.csv"],
+    "tables": {
+      "shedding_per_animal.csv": "animal_id,day,log10_copies_per_mL\nF01,1,5.2\nF01,2,6.8\nF01,3,6.1\nF02,1,4.9\nF02,2,6.5"
+    }
+  },
+  "https://github.com/example-lab/flu-model": {
+    "files": ["README.md", "model.stan", "fit.R"],
+    "tables": {}
+  },
+  "https://github.com/example-lab/fictcohort-vl": {
+    "files": ["README.md", "fictcohort_daily_vl.csv"],
+    "tables": {
+      "fictcohort_daily_vl.csv": "participant_id,day_since_onset,log10_copies_per_mL\nFC001,0,6.4\nFC001,1,7.0\nFC002,0,5.1"
+    }
+  },
+  "https://github.com/example-lab/wnv-pools": {
+    "files": ["README.md", "pools_by_week.csv"],
+    "tables": {
+      "pools_by_week.csv": "epi_week,site,species,pool_size,ct\n28,S01,Culex pipiens,50,31.2\n29,S04,Culex tarsalis,42,28.7"
+    }
+  }
+}

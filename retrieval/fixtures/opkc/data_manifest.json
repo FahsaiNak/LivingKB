@@ -1,0 +1,244 @@
+{
+  "schema_version": "1.0",
+  "opkc_commit": "1bf152ff24919fa46ece7b9bbaf1978ad8a34484",
+  "note": "Evaluator-only references. No OPKC data bytes or expected source links are supplied to agent. File hashes freeze local source copies, not harmonized output.",
+  "cases": [
+    {
+      "doi": "10.1126/science.abi5273",
+      "reference_status": "verified",
+      "expected_repository": "https://zenodo.org/records/4774226",
+      "provenance": "Verified chain: PMC9267347 reference 97 -> Zenodo 4774226 -> latest record 4945655 -> GitHub tree/20210614; all five raw source files match OPKC SHA-256. Original v0.1 archive contains code/HTML only.",
+      "artifacts": [
+        {
+          "filename": "Culture_probability_data_B.1.1.7.csv",
+          "match": "sha256",
+          "sha256": "3bcd84a0ea0ac9fe3fc818e3bfc2de3b0807db22a267d6753e1cb09792b05e59",
+          "reference_file": "data/jones2021_rawfiles/Culture_probability_data_B.1.1.7.csv"
+        },
+        {
+          "filename": "Culture_probability_data_wild_type.csv",
+          "match": "sha256",
+          "sha256": "37381020d5aa19d896a5b36ce72473c7028f4fc56574a1ca3715a14be54d5f00",
+          "reference_file": "data/jones2021_rawfiles/Culture_probability_data_wild_type.csv"
+        },
+        {
+          "filename": "Culture_probability_data_wild_type_woelfel.csv",
+          "match": "sha256",
+          "sha256": "8cd5dfb066a2510bdada550a0ea9bc4fdd3b332cdbab8378d30496034cefc612",
+          "reference_file": "data/jones2021_rawfiles/Culture_probability_data_wild_type_woelfel.csv"
+        },
+        {
+          "filename": "min-3-timeseries.json",
+          "match": "sha256",
+          "sha256": "ee4b73b6baf4087e39d40fa8e6c72d85de27fb807503db57c0771a4b39ae12b5",
+          "reference_file": "data/jones2021_rawfiles/min-3-timeseries.json"
+        },
+        {
+          "filename": "viral-load-with-negatives.tsv",
+          "match": "sha256",
+          "sha256": "bc534122b01b3115275e2a2e3a860aa69b6ad0b48051ab081603f9e2b0821a83",
+          "reference_file": "data/jones2021_rawfiles/viral-load-with-negatives.tsv"
+        }
+      ],
+      "related_repository": "https://github.com/VirologyCharite/SARS-CoV-2-VL-paper/tree/20210614",
+      "repository_revision": "c351fcebbcca8a4171751698aa6f2113ab5e43c4"
+    },
+    {
+      "doi": "10.1101/2025.07.02.662782",
+      "reference_status": "verified",
+      "expected_repository": "https://github.com/PunyaAlahakoon/west_nile_virus_abm",
+      "provenance": "Paper JATS availability statement explicitly links PunyaAlahakoon/west_nile_virus_abm.git; raw observation CSVs are in 3_figure_generation/data. OPKC stores unchanged source copies. Simulation outputs are not reference data.",
+      "artifacts": [
+        {
+          "filename": "Colorado_Mosquito_Pool_Data_22_23_24.csv",
+          "match": "sha256",
+          "sha256": "b150ab0a4446758328ea5ca35d589a4c5efc1e1ae3106e5a6a6f1a4bc9d8f2aa",
+          "reference_file": "data/alahakoon2025_rawfiles/Colorado_Mosquito_Pool_Data_22_23_24.csv"
+        },
+        {
+          "filename": "NE_WNV_Positive_22_23_24.csv",
+          "match": "sha256",
+          "sha256": "bb987686c65764dbd2ed4800c8518d1810c661ed629e1b7baa243f8bbb49b4db",
+          "reference_file": "data/alahakoon2025_rawfiles/NE_WNV_Positive_22_23_24.csv"
+        },
+        {
+          "filename": "Nebraska_Mosquito_Pool_Data_22_23_24.csv",
+          "match": "sha256",
+          "sha256": "7b8f03b7630a4c1a57786c400445257e9e286b19d512e6f1f52a815c1be69dfa",
+          "reference_file": "data/alahakoon2025_rawfiles/Nebraska_Mosquito_Pool_Data_22_23_24.csv"
+        },
+        {
+          "filename": "colorado_data.csv",
+          "match": "sha256",
+          "sha256": "2fcf9d466db846e84b7e4ceee1c3b371b10508c8f962a18d368ab29681f17d13",
+          "reference_file": "data/alahakoon2025_rawfiles/colorado_data.csv"
+        },
+        {
+          "filename": "human_cases.csv",
+          "match": "sha256",
+          "sha256": "2d01636084b29d65378e6b55dca70b3b849e8689eef780863c01273981357b2a",
+          "reference_file": "data/alahakoon2025_rawfiles/human_cases.csv"
+        },
+        {
+          "filename": "human_cases_99_24.csv",
+          "match": "sha256",
+          "sha256": "9701036e3ff53e89f1d64f14c60e334dbfa238e8048b48790b934cf8a897f2b6",
+          "reference_file": "data/alahakoon2025_rawfiles/human_cases_99_24.csv"
+        },
+        {
+          "filename": "sample_sizes_by_surevil_calc.csv",
+          "match": "sha256",
+          "sha256": "b8dc79baf40fe6173d6c0a80b1e6c0939f19ece4b612176f5d1516304b0b8d2b",
+          "reference_file": "data/alahakoon2025_rawfiles/sample_sizes_by_surevil_calc.csv"
+        }
+      ]
+    },
+    {
+      "doi": "10.1371/journal.pbio.3002463",
+      "reference_status": "verified",
+      "provenance": "Paper-linked public source verified in source_audit.json; original file bytes independently match the frozen OPKC source copy. This inventory checks OPKC reference artifacts, not all data the paper may expose.",
+      "artifacts": [
+        {
+          "filename": "processed-data.rds",
+          "match": "sha256",
+          "sha256": "09ae88db5df910cfae3b1793bc82477095c586cec04c6b9527c17e7c07bc3608",
+          "reference_file": "data/russell2024.rds"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-023-41941-z",
+      "reference_status": "verified",
+      "provenance": "Paper-linked public source verified in source_audit.json; original file bytes independently match the frozen OPKC source copy. This inventory checks OPKC reference artifacts, not all data the paper may expose.",
+      "artifacts": [
+        {
+          "filename": "ct_dat_refined.csv",
+          "match": "sha256",
+          "sha256": "3a3d0858059bc5e0d4e8309cb5f8e306757dd009f8dee3d08ce06565e9fbd318",
+          "reference_file": "data/kissler2023.csv"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s2213-2600(22)00226-0",
+      "reference_status": "verified",
+      "provenance": "Paper-linked public source verified in source_audit.json; original file bytes independently match the frozen OPKC source copy. This inventory checks OPKC reference artifacts, not all data the paper may expose.",
+      "artifacts": [
+        {
+          "filename": "trajectories.csv",
+          "match": "sha256",
+          "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1",
+          "reference_file": "data/hakki2022.csv"
+        }
+      ]
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00183-x",
+      "reference_status": "verified",
+      "provenance": "Paper-linked public source verified in source_audit.json; original file bytes independently match the frozen OPKC source copy. This inventory checks OPKC reference artifacts, not all data the paper may expose.",
+      "artifacts": [
+        {
+          "filename": "Unblinded_all_analysis.csv",
+          "match": "sha256",
+          "sha256": "b02d02ea5927867ff4af902a3cc4bddf69a8138857f68e65ac0e23c68b58d458",
+          "reference_file": "data/wongnak2024.csv"
+        }
+      ]
+    },
+    {
+      "doi": "10.7554/elife.92606.3",
+      "reference_status": "verified",
+      "provenance": "Paper-linked public source verified in source_audit.json; original file bytes independently match the frozen OPKC source copy. This inventory checks OPKC reference artifacts, not all data the paper may expose.",
+      "artifacts": [
+        {
+          "filename": "Longitudinal viremia and platelet 22May2024.csv",
+          "match": "sha256",
+          "sha256": "f25c88ab603c0e16d9d724d4524f6a631f726ac4155b28612e583565f4d13494",
+          "reference_file": "data/vuong2024.csv"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-025-61553-z",
+      "reference_status": "verified",
+      "provenance": "Paper-linked public source verified in source_audit.json; original file bytes independently match the frozen OPKC source copy. This inventory checks OPKC reference artifacts, not all data the paper may expose.",
+      "artifacts": [
+        {
+          "filename": "extended_data_table_1.xlsx",
+          "match": "sha256",
+          "sha256": "91db43a427479635d0027f3e91cd9fa21ace9d2ea53f5335ab6b64af9ed0ddf8",
+          "reference_file": "data/penamosca2025.xlsx"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41564-025-01998-6",
+      "reference_status": "verified",
+      "provenance": "Paper-linked public source verified in source_audit.json; original file bytes independently match the frozen OPKC source copy. This inventory checks OPKC reference artifacts, not all data the paper may expose.",
+      "artifacts": [
+        {
+          "filename": "41564_2025_1998_moesm4_esm.xlsx",
+          "match": "sha256",
+          "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27",
+          "reference_file": "data/facciuolo2025.xlsx"
+        }
+      ]
+    },
+    {
+      "doi": "10.1128/jcm.01785-21",
+      "reference_status": "verified",
+      "expected_repository": "https://data.caltech.edu/records/1942",
+      "provenance": "Paper availability statement links Caltech record 1942, now redirected to bv2tf-aap55. Original file hashes match OPKC raw-source copies; annotation PDF is supporting documentation.",
+      "artifacts": [
+        {
+          "filename": "Fig_2B_data.xlsx",
+          "match": "sha256",
+          "sha256": "15e8dde923a49fecd37551d5e57310ddf4e15d77fc23c828ec6be398951f91a0",
+          "reference_file": "data/savela2022_fig2B_paired.xlsx"
+        },
+        {
+          "filename": "Fig_2G_data.xlsx",
+          "match": "sha256",
+          "sha256": "91b9e766fc4d0a516f24877c1662f5c8f760d9f38147d179c7dab1375158e4e5",
+          "reference_file": "data/savela2022_fig2G_paired.xlsx"
+        },
+        {
+          "filename": "SI_Fig_3B_data_swab.csv",
+          "match": "sha256",
+          "sha256": "7598e347eb1f7a868ba758267747ff9e81334754605988c26568f2f2931fdec3",
+          "reference_file": "data/savela2022_swab_SI.csv"
+        },
+        {
+          "filename": "Fig_2A_data.xlsx",
+          "match": "sha256",
+          "sha256": "5c1d9f654ff7441d120349feead7ef514d099f60431de10bc7db90ba0649cdc1",
+          "reference_file": "data/savela2022_fig2A_paired.xlsx"
+        },
+        {
+          "filename": "Fig_1_panelA_Participant_Swab_data.xlsx",
+          "match": "sha256",
+          "sha256": "004625c2bc5f5981a99dee7f0963a3a72aed3b18143470df38f4fd24039ad2c4",
+          "reference_file": "data/savela2022_swab.xlsx"
+        },
+        {
+          "filename": "Fig_2C_data.xlsx",
+          "match": "sha256",
+          "sha256": "7a9b957b40aebee10678c96f3fd7aa01ddcebc794fc5cf21358f390d45f81bd0",
+          "reference_file": "data/savela2022_fig2C_paired.xlsx"
+        },
+        {
+          "filename": "Fig_1_panelB_Saliva_Participant_Data.xlsx",
+          "match": "sha256",
+          "sha256": "5c4372434890d24b1da2b5dbf76bcbf2c641c3e89dfb2ca3006b09a34bda1ad5",
+          "reference_file": "data/savela2022_saliva.xlsx"
+        },
+        {
+          "filename": "SI_Fig_3B_data_saliva.xlsx",
+          "match": "sha256",
+          "sha256": "9f0f771e912c40ef345d9039e550c5956cd655a93e17f46701d39fcc024c8947",
+          "reference_file": "data/savela2022_saliva_SI.xlsx"
+        }
+      ]
+    }
+  ]
+}

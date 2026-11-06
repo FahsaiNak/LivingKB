@@ -1,0 +1,142 @@
+"""Source previews and deterministic access checks; extraction is a later stage."""
+import csv
+import io
+import json
+import re
+from pathlib import PurePosixPath
+
+from .paper import normalize
+
+
+def verify_table(head, location, columns, method):
+    """Verify mapped columns and repeated individual measurements in a small preview."""
+    if isinstance(head, str):
+        head = list(csv.reader(io.StringIO(head)))
+    result = {'status': 'unverified', 'location': location, 'preview': head,
+              'extraction_method': method, 'method_status': 'suggested',
+              'columns': columns, 'verification_scope': 'structure_only'}
+    if not isinstance(head, list) or len(head) < 3:
+        return {**result, 'reason': 'preview needs a header and repeated measurements'}
+    header = [str(x or '').strip() for x in head[0]]
+    if set(columns) != {'individual_id', 'time', 'measurement'} or any(
+            not value or value not in header for value in columns.values()):
+        return {**result, 'reason': 'map individual_id, time and measurement to exact preview headers'}
+    if re.fullmatch(r'(?i)(?:original|source)[_ ]study',columns['individual_id']):
+        return {**result,'reason':'original/source study identifies a study, not an individual'}
+    indices = {k: header.index(v) for k, v in columns.items()}
+    if len(set(indices.values())) != 3:
+        return {**result, 'reason': 'individual, time and measurement must be distinct columns'}
+    seen = {}
+    for row in head[1:]:
+        if len(row) <= max(indices.values()):
+            continue
+        ident, time, value = (row[indices[k]] for k in ('individual_id', 'time', 'measurement'))
+        if ident in (None, '') or time in (None, '') or value in (None, ''):
+            continue
+        seen.setdefault(str(ident), set()).add(str(time))
+    if not any(len(times) >= 2 for times in seen.values()):
+        return {**result, 'reason': 'preview does not demonstrate repeated measurements for an individual'}
+    return {**result, 'status': 'verified', 'access': 'public',
+            'method_status': 'preview_verified'}
+
+
+def inspect_source(box, url='', file='', section='', table='', figure='',
+                   id_column='', time_column='', value_column='', relevance_quote='', sheet='', row_offset=0):
+    columns = dict(individual_id=id_column, time=time_column, measurement=value_column)
+    if file:
+        if box.backend is None and url.rstrip('/') not in {
+                u.rstrip('.,/') for u in re.findall(r'https?://[^\s)>\]]+', box.paper.get('text', ''))}:
+            return {'status': 'unverified', 'reason': 'source is not linked to this paper'}
+        preview = box._t_peek_table(url, file, **({'sheet': sheet} if sheet else {}), **({'row_offset': row_offset} if row_offset else {}))
+        if preview.get('error'):
+            return {'status': 'unverified', 'location': {'url': url, 'file': file},
+                    'reason': preview['error'], 'method_status': 'suggested'}
+        suffix = PurePosixPath(file).suffix.lower()
+        method = 'read_spreadsheet' if suffix == '.xlsx' else 'read_csv'
+        location = {'url': url, 'file': file}
+        for key in ('sheet', 'local_path', 'sha256', 'row_offset'):
+            if preview.get(key):
+                location[key] = preview[key]
+        return verify_table(preview.get('head'), location, columns, method)
+    body = next((v for k, v in box.paper['sections'].items() if normalize(k) == normalize(section)), '')
+    marker = table or figure
+    match = re.search(r'(?im)^[#* \t]*' + re.escape(marker) + r'(?![\w])', body) if marker else None
+    if not body or not match:
+        return {'status': 'unverified', 'reason': 'named table/figure caption not found in the validated paper'}
+    rest = body[match.end():]
+    boundary = re.search(r'(?im)^[#* \t]*(?:table|fig(?:ure)?\.?)\s+[sS]?\d+|^## ', rest)
+    body = body[match.start():match.end() + boundary.start()] if boundary else body[match.start():]
+    if not relevance_quote or len(relevance_quote) < 30 or normalize(relevance_quote) not in normalize(body):
+        return {'status': 'unverified', 'reason': 'provide an exact source quote identifying the relevant data'}
+    location = {'paper_id': box.paper['id'], 'section': section,
+                'table' if table else 'figure': marker}
+    if figure:
+        # Caption access is not visual inspection of axes, scales or plotted points.
+        return {'status': 'source_verified', 'access': 'public', 'location': location,
+                'preview': relevance_quote, 'extraction_method': 'digitize_figure',
+                'method_status': 'suggested', 'verification_scope': 'caption_only',
+                'reason': 'figure location found; visual confirmation of individual trajectories and axes required'}
+    lines = [line.strip() for line in body.splitlines() if '|' in line]
+    rows = [[cell.strip() for cell in line.strip('|').split('|')] for line in lines
+            if not all(c in '|:- \t' for c in line)]
+    return verify_table(rows[:12], location, columns, 'parse_paper_table')
+
+
+def assess_access(facts, tool_log, source_reviews=None):
+    """Do not turn a filename or successful unrelated tool call into verified access."""
+    source_reviews = source_reviews or {}
+    access = facts.get('access', {})
+    value = access.get('value', 'unknown')
+    existence = facts.get('data_exists', {}).get('value')
+    cited = {e.get('tool_call_id') for e in access.get('evidence', [])}
+    checked = [e for e in tool_log if e.get('tool') == 'verify_data_access'
+               and e.get('result', {}).get('status') == 'verified'
+               and source_reviews.get(e['id'], {}).get('status') == 'relevant']
+    sources = [{**e['result'], 'evidence_tool_call_id': e['id'], 'scientific_relevance': 'relevant',
+                'source_review_id': source_reviews[e['id']]['representative_call_id']} for e in checked]
+    figure_sources = [{**e['result'], 'evidence_tool_call_id': e['id'], 'scientific_relevance': 'relevant',
+                       'source_review_id': source_reviews[e['id']]['representative_call_id']} for e in tool_log
+                      if e.get('tool') == 'verify_data_access'
+                      and e.get('result', {}).get('status') == 'source_verified'
+                      and source_reviews.get(e['id'], {}).get('status') == 'relevant']
+    issues = []
+    result = {'access': value, 'status': 'unverified', 'sources': sources + figure_sources,
+              'contact_basis': None, 'issues': issues}
+    if (checked or figure_sources) and existence != 'yes':
+        issues.append('a public data source was verified; reconcile uncertain or absent data existence')
+    if value == 'public':
+        if not any(e['evidence_tool_call_id'] in cited for e in sources + figure_sources):
+            issues.append('public access requires a cited structural preview and supported Reader/Critic scientific relevance review')
+        else:
+            result['status'] = 'verified' if any(e['id'] in cited for e in checked) else 'source_verified'
+    elif (checked or figure_sources) and value in ('on_request', 'unknown'):
+        issues.append('verified public individual-level data contradict non-public access; recheck the source')
+    elif existence == 'yes' and value in ('on_request', 'unknown'):
+        entries = [e for e in tool_log if e['id'] in cited]
+        explicit = any('request' in json.dumps(e.get('result', '')).lower() for e in entries)
+        discovery = any(e.get('tool') == 'find_data_links' and not (
+            isinstance(e.get('result'), dict) and e['result'].get('error')) for e in tool_log)
+        # A declaration of public data is a lead to investigate, not proof of access.
+        public_lead = any(re.search(
+            r'\b(?:all|raw|source|participant.level)\s+data\b.{0,700}'
+            r'\b(?:included|publicly|online|supplementary|supplemental|https?)\b'
+            r'|\bsupplementary\s+table\b|\bsource\s+data.{0,100}\.(?:csv|tsv|xlsx)\b',
+            json.dumps(e.get('result', '')).lower()) for e in entries)
+        public_lead = public_lead or any(
+            e.get('tool') == 'list_repo_files' and isinstance(e.get('result'), dict)
+            and any(str(file).lower().endswith(('.csv', '.tsv', '.xlsx', '.pdf'))
+                    for file in e['result'].get('files', [])) for e in entries)
+        public_lead = public_lead or any(
+            isinstance(e.get('result'), dict) and any(
+                'code' not in link.get('section', '').lower() and
+                any(word in link.get('section', '').lower() for word in ('availability', 'data sharing', 'supplement'))
+                for link in e['result'].get('links', []))
+            for e in tool_log if e.get('tool') == 'find_data_links')
+        if public_lead:
+            issues.append('cited evidence describes public data; inspect that location before declaring contact required')
+        elif not explicit and not discovery:
+            issues.append('contact required needs an explicit request statement or a completed access search')
+        else:
+            result.update(access='on_request', status='contact_required',
+                          contact_basis='explicit_author_statement' if explicit else 'no_public_route_established')
+    return result

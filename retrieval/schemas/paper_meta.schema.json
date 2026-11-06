@@ -35,6 +35,11 @@
       "type": "string",
       "description": "Path to the converted markdown, relative to this file"
     },
+    "publisher_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Publisher article HTML used as an additional source for data and supplement links"
+    },
     "source_url": {
       "type": "string",
       "description": "Where the full text was fetched from"

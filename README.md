@@ -20,9 +20,12 @@ None of these are fixed by better ingestion. They need a maintenance cycle with 
 
 ```mermaid
 flowchart LR
-    M["Monitor"] --> R["Retrieval"]
-    R --> S["Screening"]
-    S --> A["Action<br/>recruit / revise / retire"]
+    M["Monitor or curated paper list"] --> D["Screening desk"]
+    D --> P["Prepare paper tool"]
+    P --> S["Screening agents"]
+    S --> R["Data-acquisition tool / subgraph"]
+    R --> A["Action<br/>recruit / revise / retire"]
+    S -. no data acquisition needed .-> A
     A --> H{"Human expert"}
     H -- approved --> P[("Published KB")]
     P --> M
@@ -34,8 +37,8 @@ flowchart LR
 | Agent | Triggered by | Takes | Produces |
 | --- | --- | --- | --- |
 | **Monitor** | Schedule, citation thresholds, upstream changes, or a person | The KB and its watch list | Candidate sources and change events |
-| **Retrieval** | A candidate or change event | Identifiers and links | A processed source: full text plus metadata and provenance |
-| **Screening** | A processed source | The source and a read-only index of the KB | A screening record: evidence-backed facts, an admission label, and the source's relation to existing records |
+| **Paper preparation / data acquisition** | Called by screening | Identifiers and paper-linked sources | Validated full text, metadata, original data files and provenance |
+| **Screening** | A screening desk entry | Paper identifiers, prepared source and a read-only index of the KB | A screening record: evidence-backed facts, an admission label, and the source's relation to existing records |
 | **Action** | A screening record | The record and the affected KB entries | A proposed change (recruit, revise or retire) with a diff, a reason and evidence |
 | **Human expert** | Escalated questions and proposed changes | The question or proposal, with its evidence | A decision, logged as feedback |
 | **Release** | Approved changes | The approved diffs | A versioned, citable dataset with a changelog |
@@ -87,8 +90,8 @@ These cannot be automated:
 | Component | State |
 | --- | --- |
 | Architecture and handoff conventions | Agreed draft |
-| Screening | Runnable LangGraph demo: local models, synthetic papers, tests, shared screening-status index |
-| Retrieval | Runnable Pydantic AI agent on the `retrieval_agent` branch: literature search, preprint/journal version linking, JATS/PDF to screener markdown, OPKC evaluation (see [retrieval/README.md](retrieval/README.md)) |
+| Screening | Screening-first LangGraph desk runner: required paper preparation, real data tools, separate human references and pending review; synthetic demo preserved. See [screening/README.md](screening/README.md). |
+| Retrieval | Reusable LangGraph preparation and acquisition tools: data-first acquisition from supplied papers, public repository/supplement downloads, validated screening handoff and OPKC evaluation; literature discovery remains a separate mode. The earlier Pydantic AI implementation is preserved in Git history at `9ec049b`. See [retrieval/README.md](retrieval/README.md). |
 | Monitor, Action, Release | Not started |
 
 ## First use case
@@ -98,3 +101,16 @@ LivingKB is being designed against the [Open Pathogen Kinetics Commons](https://
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Integration and fresh experiments
+
+This code-and-harness integration includes agent code, schemas, dependencies,
+synthetic regression fixtures, frozen OPKC reference inputs and operational
+documentation. Previous screening reports, generated acquisition audits and
+presentation material are kept on the separate experiment branch.
+
+After review and merge into `retrieval_agent`, freeze the merged commit and run
+the full screening workflow with a new output directory. Submit newly generated
+reports separately with their configuration and provenance. Raw papers, downloads,
+run outputs and caches remain outside Git. Unit-test success is separate from
+scientific agreement with OPKC reference judgments.

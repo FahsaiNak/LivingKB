@@ -1,185 +1,247 @@
-# Retrieval agent
+# LangGraph retrieval agent
 
-The Retrieval agent is the first stage of LivingKB. It finds papers worth screening, fetches their
-full text, and hands the Screening agent the two files the
-[screening interface contract](../screening/README.md) asks for: `paper.md` and `<paper_id>.meta.json`.
+This branch implements LivingKB's retrieval stage with explicit LangGraph `StateGraph` workflows.
+**The default task is acquiring original data from a supplied paper.** Literature discovery is a
+separate mode. No chat model is needed for acquisition: Python owns source traversal, downloads,
+archive extraction, budgets and completion reporting.
 
 ```mermaid
 flowchart LR
-    G([goal or trigger]) --> A{agent}
-    A -- kb_overview --> KB
-    A -- search_literature / read_abstracts --> EPMC[(Europe PMC)]
-    A -- citation_neighbors --> OA[(OpenAlex)]
-    A -- check_known --> KB[(KB index + screening index)]
-    A -- find_other_versions --> V[(bioRxiv/medRxiv + Europe PMC)]
-    A -- retrieve_paper --> R[fetch → convert → validate]
-    R -- passes --> I[/inbox/paper_id/paper.md + meta.json/]
-    R -- fails: issues --> A
-    I --> S[Screening agent]
-    A --> REP[/report: delivered, skipped, version links, curator questions/]
+    START --> prepare_paper --> discover_sources --> inspect_source
+    inspect_source -->|more sources| inspect_source
+    inspect_source --> download_files
+    download_files -->|archive documentation links| inspect_source
+    download_files --> finalize_acquisition --> END
 ```
 
-## What is agentic here, and what is not
+The agent follows data-availability links, supplementary files, exact-DOI DataCite relations,
+publisher pages, repository READMEs and related/latest deposits. Downloading code alone does not
+satisfy data acquisition. It preserves original bytes and provenance and never runs repository code
+or modifies OPKC. The earlier Pydantic AI implementation is preserved in Git history at commit `9ec049b`.
 
-The agent gets a goal ("find new papers in scope since 2024", "handle this DOI", "follow the
-citations of this KB paper") and decides how to reach it:
+## Install and test
 
-| The model decides | Code does (deterministic, tested) |
-| --- | --- |
-| which searches to run, and how to refine them when results are off-topic or already known | calls Europe PMC, OpenAlex, bioRxiv/medRxiv; caches every response |
-| which of the skimmed titles deserve a closer look (read_abstracts), and whether a candidate is in scope (leans toward recall) | lists search hits one line each and hides papers already in the KB, screening's index or the inbox |
-| whether a preprint and a journal article are the same study | computes title similarity and shared authors as evidence |
-| which version to fetch, and whether to retry another route after a failure | fetches JATS XML or PDF, converts, checks the five `paper.md` rules, validates `meta.json` |
-| when to stop, and what to ask the curator | enforces the KB (never re-fetches known papers), a minimum survey before the first delivery, and the per-run budgets |
-
-Code owns the hand-off: the model never writes files and cannot deliver a paper that fails
-validation or is already in the KB. This follows the LivingKB design principles ("code owns the
-workflow; models make narrow decisions").
-
-## Quick start
+Python 3.11+; from the repository root:
 
 ```sh
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r retrieval/requirements.lock
 cd retrieval
-python3 -m venv .venv && source .venv/bin/activate     # Python 3.11+
-pip install -r requirements.txt
-python -m pytest -q                                    # offline: no network, no model
-
-python scripts/import_opkc.py                          # OPKC list -> fixtures/opkc/ (already committed)
-python run.py --doi 10.1101/2020.03.09.20032896        # one paper (a preprint with a journal version)
-python run.py --goal "Find human challenge studies with daily viral load published since 2024"
-python run.py --seed-doi 10.1038/s41467-023-41941-z    # follow the citations of a KB paper
+python -m pytest -q
 ```
 
-Each run prints every tool call as it happens and writes `outputs/runs/<time>/`:
-`report.json` (the agent's answer), `trace.json` (every tool call with arguments and timing) and
-`usage.json` (model calls, tokens, cost, time).
+The offline tests use scripted LangChain chat models through the actual graph, fake network
+responses at the HTTP boundary, and a frozen copy of screening's loader/schema from `cf071e4`.
+They test handoff fidelity, serial budgets, retries, hallucinated deliveries and linked-data
+acquisition. They do not measure a real model's scientific judgment.
 
-### Models
+PyMuPDF4LLM is constrained to 1.x because 2.0 is a metadata-only migration package; the converter
+uses the existing `pymupdf4llm` import. Follow the dependency lock for reproducible evaluation.
 
-| `--model` | Needs | Notes |
-| --- | --- | --- |
-| `claude-cli:sonnet` (default), `claude-cli:opus`, `claude-cli:haiku` | a Claude subscription and the `claude` CLI logged in | [claude_cli_model.py](claude_cli_model.py) runs each model step as one headless `claude -p` call with Claude Code's own tools, MCP servers, skills and settings switched off |
-| `anthropic:claude-opus-5-5` | `ANTHROPIC_API_KEY`, `pip install "pydantic-ai-slim[anthropic]"` | standard Pydantic AI |
-| `ollama:qwen3:8b` | an Ollama server, local or on the cluster (`OLLAMA_BASE_URL`, default `http://localhost:11434/v1`), and the model pulled | the team's local-model option. Start the server with `OLLAMA_CONTEXT_LENGTH=32768 ollama serve`: the agent's prompts reach tens of thousands of tokens, and Ollama silently truncates beyond its default window |
+## Run
 
-The tests use a scripted model, so they need none of these.
+### Human full-text fallback
 
-## Output: what the screener receives
+When automatic paper preparation exhausts its sources, the tool returns
+`status: awaiting_full_text` and saves one request per original DOI under
+`<inbox>/full_text_requests/`. The JSON contains the requested/resolved DOI, title,
+failed routes, reason and a question asking a human for the PDF and its version.
+This is an acquisition task, not a scientific screening decision.
 
+From the repository root, list requests and submit a local PDF:
+
+```sh
+python retrieval/tool.py requests --inbox /path/to/inbox
+python retrieval/tool.py submit-pdf --doi 10.1093/aje/kwm375 \
+  --pdf /path/to/paper.pdf --provided-by 'Your name' --version published \
+  --inbox /path/to/inbox --offline
 ```
+
+Submission requires an existing pending request. Use `author_manuscript` for an
+accepted manuscript, or `vN` for a requested preprint revision. The DOI and normalized
+title must be identifiable, with the title on the first two PDF pages and the DOI
+anywhere in the PDF (some publishers print it on the final page). Matching DOI page
+numbers are saved in submission provenance. Journal requests reject
+explicit preprint banners; a declared preprint revision must match the current
+revision recorded in the request when one is available. The version is a human
+declaration, not independent proof of publication status. Scanned PDFs without
+extractable identity text remain pending; OCR is not added by this workflow.
+
+The existing converter, abstract-fidelity threshold and metadata checks apply.
+A rejected submission records its validation issues and stays pending. A successful
+submission preserves the original PDF bytes, SHA-256, filename, provider name,
+submission time and declared version. It creates `paper.md`, metadata and a
+`papers.json` entry with `retrieval.route: human_pdf`. Reference labels are excluded.
+PDF caption completeness remains an existing limitation.
+
+Later preparation calls can reuse a validated human submission offline, checking
+both the Markdown and retained PDF hashes. This uses the requested DOI/version
+snapshot and human declaration; it does not perform a new online publication check.
+The human submission command is not exposed as a screening/model tool.
+Resume the original desk run as described in `screening/README.md`.
+
+From `retrieval/`, acquire data from a supplied DOI or an existing inbox paper:
+
+```sh
+python run.py --doi 10.1126/science.abi5273
+python run.py --paper-id 10_1126_science_abi5273
+```
+
+Known OPKC papers remain valid acquisition inputs; this mode bypasses the literature novelty gate.
+It attempts a screening-compatible paper handoff, but a conversion failure can still provide
+acquisition-only source text. Such text is excluded from `papers.json` and the report marks
+`screening_handoff_ready: false`.
+
+Literature discovery uses the model/tool LangGraph workflow and requires a tool-calling model:
+
+```sh
+ollama pull qwen3:8b
+python run.py --mode literature --goal 'Find recent within-host pathogen kinetics studies since 2024'
+python run.py --mode literature --seed-doi 10.1038/s41467-023-41941-z
+```
+
+The default literature model is `ollama:qwen3:8b`; `--model` and `OLLAMA_BASE_URL` override it.
+`--with-data` enables dataset tools in literature mode. `domains/opkc.toml` configures scope,
+read-only KB/status indexes and budgets. `--offline` requires cached network responses.
+
+Each run saves `outputs/runs/<UTC-time>/report.json`, `trace.json` and `usage.json`.
+Failures save `error.json`, trace and usage; unknown token costs remain null. The final report
+cannot claim undelivered papers, and successful deliveries omitted by the model are reconciled
+from deterministic tool results.
+
+## Screening handoff
+
+```text
 outputs/inbox/
-  papers.json                         # index, in the shape screening/core/paper.py reads
-  10_1038_s41591_020_0877_5/
-    paper.md                          # '# Title', '## Sections', availability section, captions, plain URLs, verbatim text
-    10_1038_s41591_020_0877_5.meta.json
-    source.pdf                        # only when the PDF route was used
+  papers.json
+  <paper_id>/
+    paper.md
+    <paper_id>.meta.json
+    datasets.json           # optional, only after a successful dataset download
+    data/<original-file>    # optional, original bytes; name includes a URL-derived prefix
 ```
 
-`meta.json` has every field of `schemas/paper_meta.schema.json` (a copy of the screening schema at
-commit `070c548`), plus a `retrieval` block the schema allows: the route used, the fidelity score,
-validation warnings, related versions (e.g. the preprint of a journal paper) and the paper's
-reference DOIs (leads for later searches).
+- `paper.md`: title first, section headings, original availability statements, captions and plain
+  URLs. JATS is preferred; PDF is a fallback. PMC's current AWS dataset supplies additional
+  published-version XML/PDF sources after DOI and manuscript-status checks. Publisher HTML can
+  supply linked PDFs through exact-DOI metadata or OJS paper links; previews are not converted
+  into full text. New publisher/cloud downloads retain bounded public-host checks. No LLM rewrites the paper.
+- Metadata: `paper_id`, DOI, title, preprint flag, version, relative `paper_md`, source URL,
+  UTC retrieval time, UTF-8 SHA-256, supplement URLs, authors/date and retrieval provenance.
+- `papers.json`: all metadata plus `file` relative to the inbox and the metadata file path.
+  This matters because screening's loader reads the index, not the separate metadata file.
 
-**Plugging into the screener.** `load_paper()` in `screening/core/paper.py` already takes a
-`fixtures` folder, so the screener reads the inbox unchanged:
+Structural errors, detected caption loss, hidden Markdown URLs, wrong-version PDFs and abstract
+fidelity below 0.9 block delivery. Missing independent abstracts or unavailable source statements
+are explicit warnings; retrieval does not invent a data-availability statement. Abstract matching
+cannot prove fidelity of the entire paper, and PDF caption completeness remains uncertain.
+Detached XML floats and appendix captions are retained, and publisher capitalization/extended-data
+labels count toward the unchanged completeness requirement. Abstract cleanup preserves scientific
+inequalities and normalizes typographic hyphens. Same-DOI PMC author manuscripts are explicitly
+labeled `version: author_manuscript` with a warning. A failed PDF's validation does not prevent
+trying the next candidate. Failed preparations expose per-attempt `failure_type` and aggregate
+`failure_types`, distinguishing source, download, conversion, validation and version problems.
+
+When DOI metadata has no PMCID, preparation searches PMC by title through NCBI ESearch
+and ESummary (up to five candidates). Both the normalized title and DOI must match;
+title similarity alone never establishes identity. Successful title discovery is recorded
+in `retrieval.pmc_discovery`. Existing PMCIDs are reused without another title search.
+The `jats_pmc_oai` route retrieves JATS directly through PMC's OAI-PMH API, retaining
+the exact source URL and requiring an embedded matching DOI. Full-text format errors
+are recorded as unavailable sources. This route uses the supported API rather than
+scraping PMC article pages; appearing in PMC does not guarantee API full-text availability.
+
+Paper preparation resolves versions automatically. For bioRxiv/medRxiv and arXiv preprint
+inputs, it checks the site's publication link before retrieving. After a wrong-version failure,
+it checks the linked preprint or the bioRxiv/medRxiv publication index for a verified newer DOI.
+eLife's official API verifies reviewed-revision DOIs and the current version of record.
+The tool follows bounded, cycle-checked relationships rather than guessing from similar titles.
+If the publication DOI is already the requested DOI, a blocked journal download remains a
+retrieval failure; preparation does not substitute an older preprint under that journal DOI.
+
+Online version lookups refresh metadata. A changed revision invalidates the prepared-paper
+cache; current-version source files are fetched for that revision instead of using unversioned
+archive copies. Offline runs use the latest cached metadata snapshot. A resolved handoff keeps
+`doi` and `paper_id` for the actual retrieved paper, plus `requested_doi` and
+`retrieval.version_resolution` with the verified relationship chain. `retrieval.version_check`
+records the checked revision/publication version; related DOIs remain in `related_versions`.
+The screening desk retains the original input DOI in its result row and accepts a changed
+paper DOI only when the preparation report and saved metadata contain the same verified chain.
+Acquisition by an explicit screened `paper_id` stays on that exact artifact.
+
+On the screening branch, its existing loader can consume the inbox:
 
 ```python
-from core.paper import load_paper, list_paper_ids
-inbox = Path("../retrieval/outputs/inbox")
-for pid in list_paper_ids(inbox):
-    paper = load_paper(pid, fixtures=inbox)
+from pathlib import Path
+from core.paper import list_paper_ids, load_paper
+inbox = Path('/absolute/path/to/retrieval/outputs/inbox')
+for paper_id in list_paper_ids(inbox):
+    paper = load_paper(paper_id, fixtures=inbox)
 ```
 
-`papers.json` also carries `gold_label` when the paper is in the OPKC list, so the screening demo's
-auto-curator works on real papers too.
+The screening demo CLI and mock curator still assume synthetic fixtures. This branch guarantees
+loader/contract compatibility, not a production screening CLI integration. It produces no
+screening labels, admission decisions or harmonized OPKC records.
 
-### How a paper is converted
+## Data acquisition outputs and boundaries
 
-| Route (tried in this order) | Source | Quality |
-| --- | --- | --- |
-| `jats_pmc` | structured XML from Europe PMC, falling back to NCBI | exact text, real section structure, tables kept |
-| `jats_preprint` | structured XML from bioRxiv/medRxiv (latest version) | same |
-| `pdf` | open-access PDF via Europe PMC or OpenAlex, converted with pymupdf4llm and then cleaned up | headings guessed, line numbers and running headers stripped, hyphenation re-joined |
+Each paper receives `acquisition.json` and, after downloads, `datasets.json` plus `data/` files.
+Reports distinguish source artifacts from possible data files and retain source URLs, actual
+download URLs, revisions, byte counts, timestamps, SHA-256 hashes and archive member paths.
+A file-format check does not establish that a file contains relevant empirical observations;
+`contents_verified` and `empirical_eligibility_verified` remain false pending scientific screening.
 
-Every result is checked before delivery ([core/validate.py](core/validate.py)): the five `paper.md`
-rules, the `meta.json` schema, and **fidelity**, the share of the paper's abstract sentences (from
-Europe PMC metadata, independent of the file) found word for word in the markdown. Fidelity
-predicts whether the screener's quote check will work on the text. A PDF that turns out to be a
-different version of the paper (e.g. the preprint behind a journal DOI) is rejected with the
-preprint's DOI, so the agent can decide what to do.
+GitHub uses immutable commit URLs when the API is available, with public codeload fallback when
+rate limited. Repository plot/output directories and metadata are excluded. Zenodo, Figshare,
+Caltech Data, linked publisher files and PMC supplementary files are supported; failed PMC web
+files are resolved against the exact DOI and filename in official NCBI public-cloud metadata.
+ZIP, tar, gzip and bzip2 extraction is bounded, rejects unsafe paths/symlinks and reads README
+links without executing code. Original downloads remain intact.
 
-## Using it for another field
+Default caps: 256 downloads, 200 MB per file, 1 GB downloaded per inbox, 128 source pages,
+512 candidates per listing, 500 MB expanded per archive and 5,000 archive members. HTTPS,
+public-host/DNS/redirect checks, streaming byte limits and a 90-second transfer budget apply.
+Truncated listings and exhausted budgets remain incomplete. Existing downloads count toward
+budgets and are reused. Unsupported hosts, controlled access, unresolved paper sources and
+unverified references remain visible; none are silently counted as successful acquisition.
 
-Everything domain-specific is in one file, [domains/opkc.toml](domains/opkc.toml): a description,
-what is in and out of scope, starting queries, the KB index to check against, and the budgets.
-Copy it, edit it, and pass `--domain domains/yours.toml`. The KB index is a CSV with the screening
-contract's columns (`study_id, doi, title, cohort, status`); only `doi` is required.
+## OPKC evaluation harness
 
-## Evaluation against OPKC
-
-OPKC curators found and labeled about 130 papers by hand. `scripts/import_opkc.py` turns their list
-into `fixtures/opkc/opkc_papers.csv`, and [evaluate.py](evaluate.py) uses it as ground truth:
+The frozen discovery fixture contains 133 unique DOIs. The separate
+`fixtures/opkc/corpus.json` contains the 134-DOI full-corpus input with DOI/title
+only. This file contains no agent predictions, acquisition outcomes or reference
+labels. Expected source-file hashes and provenance in `data_manifest.json` are
+held on the evaluator side; agents do not receive them. Run from `retrieval/`:
 
 ```sh
-python evaluate.py conversion          # no model: fetch + convert + validate every OPKC paper; XML vs PDF
-python evaluate.py versions            # preprints with known journal versions (and one false-link trap)
-python evaluate.py rediscovery         # KB = OPKC before 2024; does the agent find OPKC's 2024+ papers?
+python evaluate.py conversion                    # all papers, no LLM; paired JATS/PDF checks
+python evaluate.py conversion --limit 3          # quick live smoke test
+python evaluate.py rediscovery --cutoff 2024-01-01
+python evaluate.py versions                     # four curated linking/false-link cases
+python evaluate.py datasets --manifest fixtures/opkc/data_manifest.json --opkc-root /path/to/OPKC
+python evaluate.py datasets --corpus --opkc-root /path/to/OPKC
+python evaluate.py report
 ```
 
-Results land in `outputs/eval/<experiment>/summary.md`; `python evaluate.py report` combines
-them into [RESULTS.md](RESULTS.md).
+Every evaluation uses an isolated inbox and KB, never the default full KB. Rediscovery exposes
+only pre-cutoff titles/DOIs, hides held-out targets and curator labels, and reports seen/read/
+attempted/delivered recall separately. DME is uncertain and reported separately. Papers absent
+from the curated list are unjudged; precision requires curator review of new candidates.
 
-### Results at a glance (2026-10-11)
+`fixtures/opkc/data_manifest.json` is evaluator-only. It freezes OPKC commit/file hashes and
+expected provenance. Confirm paper-to-repository links before marking a case `verified`;
+provisional cases stay unresolved; confirmed public failures remain in the recall denominator.
+The full-corpus goal cannot pass while any case remains unresolved. File acquisition and
+content matching are separate measurements. Immutable source files use hashes; explicitly
+configured `table_rows` cases compare CSV/TSV rows independent of serialization/order and need
+`--opkc-root /path/to/OPKC`. A downloaded ZIP can be checked for a reference member without
+extracting or running its contents. Curated/figure-derived OPKC tables are not raw-download
+oracles; reproducing their transformations is a downstream extraction benchmark.
 
-- **Conversion.** Of OPKC's 133 papers, 84 (63%) can be delivered automatically. 26 (20%) have
-  no open full text anywhere, and 23 are blocked by publishers (HTTP 403) or exist only as
-  scanned PMC copies. On the 67 papers available both ways, structured XML always passed
-  validation, while the PDF route passed 51/67. PDF also lowered abstract fidelity
-  (0.97 → 0.90), found fewer availability sections (31 → 21) and fewer section headings
-  (11.4 → 5.1). That is why XML is tried first.
-- **Version linking.** 4/4 correct with both Haiku and Sonnet. The cases are: a preprint whose
-  journal version has a different title and no recorded link; a preprint with a recorded
-  link; a preprint whose journal version is already in the KB, so it is skipped; and a
-  look-alike that must not be linked. Haiku costs $0.014 for all four; Sonnet costs $0.18.
-- **Rediscovery and efficiency.** The KB holds OPKC's 105 pre-2024 papers. Per run, every model
-  surveys about 220 candidates and delivers 7–8 papers, never re-fetching a KB paper.
-  - Cost per run: Haiku $0.03, Sonnet $0.44, Opus $3.95.
-  - OPKC data-bearing 2024+ papers seen (of 19): Haiku 1, Sonnet 2.3, Opus 3. The fixed seed
-    queries alone see 1.
-  - Recall against OPKC's own list is low. 13 of the 19 missed targets were matched by the
-    agent's queries but ranked below what it read (Europe PMC returns thousands of hits), 4
-    used vocabulary no query covered, and 1 is not indexed.
-  - Most delivered papers are new in-scope candidates OPKC has not listed, for example
-    experimental H5N1 infection of dairy cows and household influenza shedding studies. Their
-    precision still needs the screener or a curator.
-
-Token use is recorded for every model call (`usage.json`, `per_call`), including retries.
-The `claude -p` adapter keeps the fixed overhead per call at about 1k tokens by running bare
-sessions. The first version, which loaded the user's MCP servers and skills, used 378k tokens
-for a 2-call run; the same run now takes 17k.
-
-## Files
-
-| File | What it does |
-| --- | --- |
-| [agent.py](agent.py) | the agent: instructions, seven tools, the report it returns |
-| [run.py](run.py) | command line entry point; writes report, trace and usage |
-| [claude_cli_model.py](claude_cli_model.py) | Pydantic AI model backed by `claude -p` (subscription) |
-| [core/sources.py](core/sources.py) | Europe PMC, OpenAlex, bioRxiv/medRxiv clients |
-| [core/convert.py](core/convert.py) | JATS XML and PDF to contract markdown |
-| [core/validate.py](core/validate.py) | contract checks and fidelity |
-| [core/retrieve.py](core/retrieve.py) | fetch → convert → validate → write, one paper |
-| [core/kb.py](core/kb.py) | what is already known (KB index, screening index, inbox) |
-| [core/http.py](core/http.py) | cached HTTP, so runs can be replayed offline (`--offline`) |
-| [evaluate.py](evaluate.py) | the three OPKC experiments |
-
-## Open points for the team
-
-- **Delivery.** The inbox folder implements the shared-folder option in the contract. If we pick a
-  queue or table instead, only `core/retrieve.py::_write` changes.
-- **paper_id.** Here it is the DOI with punctuation replaced (`10_1038_s41591_020_0877_5`): stable,
-  readable, and unique across reruns. The screening fixtures use `p1`…`p5`.
-- **meta.json loader.** `load_paper()` reads `papers.json`; reading each `<paper_id>.meta.json`
-  directly would let the screener use the extra `retrieval` fields.
-- **Supplements.** `supplement_urls` points to the PMC supplementary-file bundle or the preprint
-  landing page; supplementary data files themselves are not converted.
+Runs save per-item results, provenance and summaries under `outputs/eval/`. Model experiments
+also save prompts, trace and usage, including failed attempts. Repeat runs with the same model,
+budgets, cache and frozen corpus when comparing against the original Pydantic AI branch.
+Previous experimental reports and generated acquisition audits are excluded from this integration.
+Run a fresh workflow after merge at a fixed commit, and publish its reports separately.
+Offline regression tests do not establish full-corpus screening accuracy.
