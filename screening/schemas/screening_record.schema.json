@@ -2031,6 +2031,57 @@
         ],
         "additionalProperties": false
       }
+    },
+    "verification_resolution": {
+      "type": "object",
+      "required": [
+        "route",
+        "tasks"
+      ],
+      "properties": {
+        "route": {
+          "enum": [
+            "resolved",
+            "recovery_needed",
+            "human_review"
+          ]
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "fields",
+              "status",
+              "question"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "recover_field_evidence",
+                  "recover_deciding_evidence",
+                  "inspect_figure"
+                ]
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "status": {
+                "const": "queued"
+              },
+              "question": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
     }
   },
   "allOf": [

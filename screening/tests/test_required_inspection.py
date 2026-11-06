@@ -63,7 +63,7 @@ def test_reader_reconciles_units_from_real_header_with_field_evidence():
             assert role == 'reader.reconcile'
             assert 'log10_copies_per_mL' in user
             return {'facts': {}, 'necessary': {k: 'present' if k == 'Units' else 'missing' for k in NECESSARY_FIELDS},
-                'necessary_evidence': {'Units': [{'quote': 'log10_copies_per_mL', 'tool_call_id': call['id']}]}}
+                'necessary_evidence': {'Units': [{'evidence_id': 'Units:0'}]}}
     state = init_state('p1');state.update(tool_log=box.calls, necessary={'Units': 'missing'}, inspection={'status': 'complete'})
     result = reconcile_fields(state, SimpleNamespace(cfg=Config(), llm=LLM()))
     assert result['necessary']['Units'] == 'present'
@@ -98,7 +98,7 @@ def test_verifier_cannot_skip_required_inspection():
     assert after_verifier(init_state('p1'), Config()) == 'inspect_data'
 
 
-def test_required_retries_name_missing_fields_in_curator_question():
+def test_required_retries_name_missing_fields_in_recovery_question():
     from core.steps import init_state, gate
     state = init_state('p1')
     state.update(label='DME', rule='R6b', missing_fields=['Units'], critic_agreed=True,
@@ -106,7 +106,7 @@ def test_required_retries_name_missing_fields_in_curator_question():
     update = gate(state, SimpleNamespace(cfg=Config()))
     assert 'Units' in update['question']
     assert 'No supported label yet' in update['question']
-    assert 'leave review pending' in update['question']
+    assert 'Verification recovery queued' in update['question']
 
 
 def test_inspection_uses_actual_named_worksheet_after_notes_sheet():

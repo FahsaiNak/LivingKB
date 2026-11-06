@@ -212,7 +212,7 @@ def validated_identifier_assignments(plans, paper, log):
 def reconcile_fields(state, ctx):
     from copy import deepcopy
     from . import prompts
-    from .schema import NECESSARY_FIELDS, EVIDENCE_ITEM, owner_schema
+    from .schema import NECESSARY_FIELDS, owner_schema
     from .rules import derive_label
     from .steps import _paper, _done, _fmt_tool
     paper = _paper(state['paper_id'], ctx)
@@ -226,9 +226,8 @@ def reconcile_fields(state, ctx):
     context = box.call('read_required_context', {'fields': state.get('missing_fields', []), 'offset': state['replans']*4})
     log = state['tool_log'] + box.calls
     schema = deepcopy(owner_schema('reader'))
-    item = deepcopy(EVIDENCE_ITEM)
-    item['required'] = ['quote']
-    item['properties']['quote']['maxLength'] = 240
+    item = {'type': 'object', 'properties': {'evidence_id': {'type': 'string'}},
+            'required': ['evidence_id'], 'additionalProperties': False}
     schema['properties']['necessary_evidence'] = {'type': 'object', 'properties': {
         k: {'type': 'array', 'items': item} for k in NECESSARY_FIELDS}, 'required': NECESSARY_FIELDS}
     schema['required'].append('necessary_evidence')
@@ -254,6 +253,15 @@ def reconcile_fields(state, ctx):
         measurement = columns.get('measurement', '')
         if re.search(r'(?i)copies|/m[lL]|log10|Ct|Cq|PFU|TCID', measurement):
             candidates['Units'].insert(0, {'quote': measurement, 'tool_call_id': source['id']})
+    choices = {field: [{**proof, 'evidence_id': f'{field}:{i}'}
+                       for i, proof in enumerate(items[:4])] for field, items in candidates.items()}
+    for field, options in choices.items():
+        field_schema = schema['properties']['necessary_evidence']['properties'][field]
+        if options:
+            field_schema['items'] = deepcopy(item)
+            field_schema['items']['properties']['evidence_id']['enum'] = [option['evidence_id'] for option in options]
+        else:
+            field_schema['maxItems'] = 0
     schema['properties']['missing_reasons'] = {'type': 'object', 'properties': {
         k: {'type': 'string', 'maxLength': 200} for k in NECESSARY_FIELDS}, 'required': NECESSARY_FIELDS}
     schema['required'].append('missing_reasons')
@@ -261,7 +269,7 @@ def reconcile_fields(state, ctx):
     user = (f"Paper: {paper['meta']['title']} (DOI {paper['meta']['doi']})\n"
             + 'Current reader facts: ' + json.dumps({k: v for k, v in state['facts'].items() if v.get('owner') == 'reader'})
             + '\nFields previously unresolved: ' + json.dumps([k for k in NECESSARY_FIELDS if state['necessary'].get(k) == 'missing'])
-            + '\nFIELD_EVIDENCE (candidate quotes; evaluate, do not blindly copy):\n' + json.dumps({k: v[:4] for k, v in candidates.items()})
+            + '\nFIELD_EVIDENCE_CHOICES:\n' + json.dumps(choices)
             + '\nVerified source previews:\n' + '\n'.join(evidence)
             + f"\nPaper context [{context['id']}]:\n" + json.dumps(context['result'], ensure_ascii=False))
     out = ctx.llm.complete('reader.reconcile', paper['id'], prompts.FACT_GUIDE + prompts.FIELD_GUIDE + '\n'
@@ -270,8 +278,10 @@ def reconcile_fields(state, ctx):
         'Do not infer day 0 onset/exposure from an undefined day or enrollment header alone. '
         'Units may be established by a measured-biomarker column header; IDs/time may be in the file, '
         'while species/assay/pathogen may be in the paper. New clinical record collection is not secondary reuse. '
-        'Keep missing when uncertain. Every present/derivable field MUST cite an exact quote from the paper '
-        'or a source/context tool result; for tool quotes include its actual tool_call_id. '
+        'Keep missing when uncertain. For every supported field select evidence_id values from that field in '
+        'FIELD_EVIDENCE_CHOICES. The harness attaches original quotes and tool references. '
+        'Do not generate quotes or tool IDs for necessary_evidence, or select IDs from another field. '
+        'Exact text establishes provenance, not scientific sufficiency; select only evidence that supports the field. '
         'DOI is the source publication DOI, not StudyID. StudyID is encouraged, not essential. '
         'Biomarker names what is measured; BiomarkerQuantity is its numeric measurement. '
         'IndivSpecies is separate from IndivID. IndivID may be assignable only if evidence shows '
@@ -288,7 +298,12 @@ def reconcile_fields(state, ctx):
     assignments = validated_identifier_assignments(out.get('identifier_assignments', {}), paper, log)
     for field in NECESSARY_FIELDS:
         status = out.get('necessary', {}).get(field, 'missing')
-        items = out.get('necessary_evidence', {}).get(field, [])
+        selected = out.get('necessary_evidence', {}).get(field, [])
+        available = {item['evidence_id']: item for item in choices[field]}
+        items = [{k: v for k, v in available[item['evidence_id']].items() if k != 'evidence_id'}
+                 for item in selected if item.get('evidence_id') in available]
+        if len(items) != len(selected):
+            items = []
         if (status in {'present', 'derivable'} or field == 'IndivID' and status == 'assignable' and 'IndivID' in assignments) and field_mapping_ok(field, items, paper, log):
             fields[field], evidence[field] = status, items
         else:
@@ -303,9 +318,10 @@ def reconcile_fields(state, ctx):
     return {'facts': facts if state.get('debate_round', 0) != 3 else {}, 'necessary': fields, 'necessary_evidence': evidence,
             'identifier_assignments': assignments,
             'reconciliation': {'status': 'complete', 'new_context_hits': new_hits, 'rejected_fields': rejected,
-                               'missing_reasons': {k: ('Supplied field evidence failed the exact-quote/tool-reference check' if k in rejected else
+                               'missing_reasons': {k: ('Selected field evidence failed the evidence-ID, exact-quote or field-mapping check' if k in rejected else
                                     out.get('missing_reasons', {}).get(k) or 'Field not established with valid evidence')
                                                    for k, v in fields.items() if v == 'missing'},
-                               'context_tool_call_id': context['id'], 'source_tool_call_ids': [c['id'] for c in sources]},
+                               'context_tool_call_id': context['id'], 'source_tool_call_ids': [c['id'] for c in sources],
+                               'evidence_choices': choices},
             'tool_log': box.calls, **_done('reconcile_fields',
                 f"{sum(v != 'missing' for v in fields.values())}/{len(fields)} fields supported; rejected {rejected}")}

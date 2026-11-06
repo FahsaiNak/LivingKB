@@ -210,4 +210,4 @@ def test_reused_empirical_data_with_unassessed_coverage_still_requires_review():
                         for k, v in {**BASE, 'empirical': 'reuses_others'}.items()})
     update = gate(state, SimpleNamespace(cfg=Config()))
     assert update['label'] == 'DME'
-    assert 'uncertain eligibility, data or access; curator review required' in update['escalate_reasons']
+    assert 'uncertain eligibility, data or access; decision remains pending' in update['escalate_reasons']

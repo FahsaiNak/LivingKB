@@ -1,0 +1,403 @@
+{
+  "scope": "routing-only replay of saved remaining23; no scientific re-screen or label changes",
+  "counts": {
+    "recovery_needed": 10,
+    "resolved": 8,
+    "human_review": 5
+  },
+  "historical_schema_records_validated": 49,
+  "source_summary_sha256": "59bbcbe52835ede224349d1246afcf5ff19eb09fd86f481bfb7108f9898c3b93",
+  "original134_summary_sha256": "ad6336965ede4ccb98bdedc935350d7f19c5dee03b98c1145a8a6841251b792a",
+  "pilot_records_preserved": true,
+  "per_paper": [
+    {
+      "doi": "10.1038/s41564-022-01105-z",
+      "proposed_label": null,
+      "final_label": null,
+      "recorded_review_status": "pending",
+      "routing_replay": {
+        "route": "recovery_needed",
+        "tasks": [
+          {
+            "type": "recover_field_evidence",
+            "fields": [
+              "BiomarkerQuantity",
+              "Units",
+              "IndivID"
+            ],
+            "status": "queued",
+            "question": "Inspect selected source headers, footnotes and methods for: BiomarkerQuantity, Units, IndivID."
+          }
+        ]
+      }
+    },
+    {
+      "doi": "10.1038/s41467-023-41941-z",
+      "proposed_label": null,
+      "final_label": null,
+      "recorded_review_status": "pending",
+      "routing_replay": {
+        "route": "recovery_needed",
+        "tasks": [
+          {
+            "type": "recover_field_evidence",
+            "fields": [
+              "TimeDays",
+              "IndivSpecies"
+            ],
+            "status": "queued",
+            "question": "Inspect selected source headers, footnotes and methods for: TimeDays, IndivSpecies."
+          },
+          {
+            "type": "recover_deciding_evidence",
+            "fields": [
+              "in_domain"
+            ],
+            "status": "queued",
+            "question": "Retrieve evidence for deciding facts: in_domain."
+          }
+        ]
+      }
+    },
+    {
+      "doi": "10.1371/journal.pbio.3002463",
+      "proposed_label": null,
+      "final_label": null,
+      "recorded_review_status": "pending",
+      "routing_replay": {
+        "route": "recovery_needed",
+        "tasks": [
+          {
+            "type": "recover_field_evidence",
+            "fields": [
+              "IndivID"
+            ],
+            "status": "queued",
+            "question": "Inspect selected source headers, footnotes and methods for: IndivID."
+          },
+          {
+            "type": "inspect_figure",
+            "fields": [
+              "access"
+            ],
+            "status": "queued",
+            "question": "Inspect figure axes, units, empirical observations and individual time linkage."
+          }
+        ]
+      }
+    },
+    {
+      "doi": "10.1016/s1473-3099(24)00183-x",
+      "proposed_label": null,
+      "final_label": null,
+      "recorded_review_status": "pending",
+      "routing_replay": {
+        "route": "recovery_needed",
+        "tasks": [
+          {
+            "type": "recover_field_evidence",
+            "fields": [
+              "TimeDays",
+              "BiomarkerQuantity",
+              "AssayType",
+              "Units",
+              "DOI",
+              "IndivID"
+            ],
+            "status": "queued",
+            "question": "Inspect selected source headers, footnotes and methods for: TimeDays, BiomarkerQuantity, AssayType, Units, DOI, IndivID."
+          },
+          {
+            "type": "recover_deciding_evidence",
+            "fields": [
+              "access"
+            ],
+            "status": "queued",
+            "question": "Retrieve evidence for deciding facts: access."
+          }
+        ]
+      }
+    },
+    {
+      "doi": "10.1038/s41564-024-01668-z",
+      "proposed_label": null,
+      "final_label": null,
+      "recorded_review_status": "pending",
+      "routing_replay": {
+        "route": "recovery_needed",
+        "tasks": [
+          {
+            "type": "recover_field_evidence",
+            "fields": [
+              "TimeDays",
+              "Biomarker",
+              "BiomarkerQuantity",
+              "IndivID"
+            ],
+            "status": "queued",
+            "question": "Inspect selected source headers, footnotes and methods for: TimeDays, Biomarker, BiomarkerQuantity, IndivID."
+          },
+          {
+            "type": "recover_deciding_evidence",
+            "fields": [
+              "empirical",
+              "granularity",
+              "in_domain"
+            ],
+            "status": "queued",
+            "question": "Retrieve evidence for deciding facts: empirical, granularity, in_domain."
+          }
+        ]
+      }
+    },
+    {
+      "doi": "10.1038/s41591-022-01816-0",
+      "proposed_label": null,
+      "final_label": null,
+      "recorded_review_status": "pending",
+      "routing_replay": {
+        "route": "recovery_needed",
+        "tasks": [
+          {
+            "type": "recover_deciding_evidence",
+            "fields": [
+              "access",
+              "data_exists"
+            ],
+            "status": "queued",
+            "question": "Retrieve evidence for deciding facts: access, data_exists."
+          }
+        ]
+      }
+    },
+    {
+      "doi": "10.1126/science.abi5273",
+      "proposed_label": "NA",
+      "final_label": "NA",
+      "recorded_review_status": "not_required",
+      "routing_replay": {
+        "route": "resolved",
+        "tasks": []
+      }
+    },
+    {
+      "doi": "10.1038/s41586-024-07849-4",
+      "proposed_label": "NA",
+      "final_label": "NA",
+      "recorded_review_status": "not_required",
+      "routing_replay": {
+        "route": "resolved",
+        "tasks": []
+      }
+    },
+    {
+      "doi": "10.1038/s41586-024-08166-6",
+      "proposed_label": null,
+      "final_label": null,
+      "recorded_review_status": "pending",
+      "routing_replay": {
+        "route": "human_review",
+        "tasks": []
+      }
+    },
+    {
+      "doi": "10.1038/s41586-024-08063-y",
+      "proposed_label": null,
+      "final_label": null,
+      "recorded_review_status": "pending",
+      "routing_replay": {
+        "route": "recovery_needed",
+        "tasks": [
+          {
+            "type": "recover_field_evidence",
+            "fields": [
+              "Pathogen",
+              "Units"
+            ],
+            "status": "queued",
+            "question": "Inspect selected source headers, footnotes and methods for: Pathogen, Units."
+          }
+        ]
+      }
+    },
+    {
+      "doi": "10.7554/elife.92606.3",
+      "proposed_label": null,
+      "final_label": null,
+      "recorded_review_status": "pending",
+      "routing_replay": {
+        "route": "human_review",
+        "tasks": []
+      }
+    },
+    {
+      "doi": "10.1038/s41467-020-20568-4",
+      "proposed_label": "NA",
+      "final_label": "NA",
+      "recorded_review_status": "not_required",
+      "routing_replay": {
+        "route": "resolved",
+        "tasks": []
+      }
+    },
+    {
+      "doi": "10.1101/2025.07.02.662782",
+      "proposed_label": "NA",
+      "final_label": "NA",
+      "recorded_review_status": "not_required",
+      "routing_replay": {
+        "route": "resolved",
+        "tasks": []
+      }
+    },
+    {
+      "doi": "10.1038/s41467-025-61553-z",
+      "proposed_label": "NA",
+      "final_label": "NA",
+      "recorded_review_status": "not_required",
+      "routing_replay": {
+        "route": "resolved",
+        "tasks": []
+      }
+    },
+    {
+      "doi": "10.1038/s41564-025-01998-6",
+      "proposed_label": null,
+      "final_label": null,
+      "recorded_review_status": "pending",
+      "routing_replay": {
+        "route": "human_review",
+        "tasks": []
+      }
+    },
+    {
+      "doi": "10.1371/journal.ppat.1012171",
+      "proposed_label": "NA",
+      "final_label": "NA",
+      "recorded_review_status": "not_required",
+      "routing_replay": {
+        "route": "resolved",
+        "tasks": []
+      }
+    },
+    {
+      "doi": "10.1093/cid/ciaa344",
+      "proposed_label": "NA",
+      "final_label": null,
+      "recorded_review_status": "pending",
+      "routing_replay": {
+        "route": "human_review",
+        "tasks": []
+      }
+    },
+    {
+      "doi": "10.1101/2020.03.06.20031856",
+      "proposed_label": null,
+      "final_label": null,
+      "recorded_review_status": "pending",
+      "routing_replay": {
+        "route": "recovery_needed",
+        "tasks": [
+          {
+            "type": "recover_field_evidence",
+            "fields": [
+              "BiomarkerQuantity",
+              "Units",
+              "IndivID",
+              "IndivSpecies"
+            ],
+            "status": "queued",
+            "question": "Inspect selected source headers, footnotes and methods for: BiomarkerQuantity, Units, IndivID, IndivSpecies."
+          },
+          {
+            "type": "recover_deciding_evidence",
+            "fields": [
+              "granularity"
+            ],
+            "status": "queued",
+            "question": "Retrieve evidence for deciding facts: granularity."
+          }
+        ]
+      }
+    },
+    {
+      "doi": "10.1093/cid/ciaa310",
+      "proposed_label": null,
+      "final_label": null,
+      "recorded_review_status": "pending",
+      "routing_replay": {
+        "route": "recovery_needed",
+        "tasks": [
+          {
+            "type": "recover_field_evidence",
+            "fields": [
+              "Pathogen",
+              "IndivID",
+              "IndivSpecies"
+            ],
+            "status": "queued",
+            "question": "Inspect selected source headers, footnotes and methods for: Pathogen, IndivID, IndivSpecies."
+          }
+        ]
+      }
+    },
+    {
+      "doi": "10.1038/s41586-020-2196-x",
+      "proposed_label": null,
+      "final_label": null,
+      "recorded_review_status": "pending",
+      "routing_replay": {
+        "route": "recovery_needed",
+        "tasks": [
+          {
+            "type": "inspect_figure",
+            "fields": [
+              "access"
+            ],
+            "status": "queued",
+            "question": "Inspect figure axes, units, empirical observations and individual time linkage."
+          }
+        ]
+      }
+    },
+    {
+      "doi": "10.1093/cid/ciaa424",
+      "proposed_label": "NA",
+      "final_label": null,
+      "recorded_review_status": "pending",
+      "routing_replay": {
+        "route": "human_review",
+        "tasks": [
+          {
+            "type": "inspect_figure",
+            "fields": [
+              "access"
+            ],
+            "status": "queued",
+            "question": "Inspect figure axes, units, empirical observations and individual time linkage."
+          }
+        ]
+      }
+    },
+    {
+      "doi": "10.1101/2020.03.09.20032896",
+      "proposed_label": "DE-NEA",
+      "final_label": "DE-NEA",
+      "recorded_review_status": "not_required",
+      "routing_replay": {
+        "route": "resolved",
+        "tasks": []
+      }
+    },
+    {
+      "doi": "10.1093/infdis/jiaf138",
+      "proposed_label": "NA",
+      "final_label": "NA",
+      "recorded_review_status": "not_required",
+      "routing_replay": {
+        "route": "resolved",
+        "tasks": []
+      }
+    }
+  ]
+}

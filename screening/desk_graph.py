@@ -81,7 +81,7 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
         entry = state['entries'][state['index']]
         if state['index'] < len(previous):
             old = previous[state['index']]
-            if old['status'] in {'screened', 'pending_review'} or (old['status'] == 'prepared' and screen_fn is None):
+            if old['status'] in {'screened', 'pending_review', 'pending_recovery'} or (old['status'] == 'prepared' and screen_fn is None):
                 return {k:old[k] for k in ('preparation','record','data_acquisition','status','error')} | {'skip':True}
         report = {}
         try:
@@ -107,7 +107,8 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
                 return {'record':None, 'status':'prepared'}
             record = screen_fn(state['preparation']['paper_id'])
             pending = record.get('review_status') == 'pending' if 'review_status' in record else record['review']['required'] and not record['review']['curator']
-            status = 'pending_review' if pending else 'screened'
+            recovery = record.get('verification_resolution', {}).get('route') == 'recovery_needed'
+            status = ('pending_recovery' if recovery else 'pending_review') if pending else 'screened'
             return {'record':record, 'status':status}
         except LLMBackendError as exc:
             return {'record':None, 'status':'screening_failed', 'error':f'{type(exc).__name__}: {exc}', 'backend_failed':True}
@@ -143,6 +144,18 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
                 line = f"- [ ] `{result['doi']}` — {task['type']}: {question}"
                 tasks.append(line.replace('- [ ]', '- [x]', 1) if line in checked_tasks else line)
         task_path.write_text('\n'.join(tasks) + '\n')
+        recovery_path = output/'recovery_tasks.md'
+        checked = {line.replace('- [x]', '- [ ]', 1) for line in
+                   (recovery_path.read_text().splitlines() if recovery_path.exists() else [])
+                   if line.startswith('- [x]')}
+        recovery = ['# Queued verification recovery', '',
+                    'These tasks are queued; no recovery worker or human approval is implied.', '']
+        for result in rows:
+            for task in (result.get('record') or {}).get('verification_resolution', {}).get('tasks', []):
+                question = ' '.join(task['question'].split())
+                line = f"- [ ] `{result['doi']}` — {task['type']}: {question}"
+                recovery.append(line.replace('- [ ]', '- [x]', 1) if line in checked else line)
+        recovery_path.write_text('\n'.join(recovery) + '\n')
         return {'rows':rows, 'index':state['index'] + 1}
 
     graph = StateGraph(DeskState)

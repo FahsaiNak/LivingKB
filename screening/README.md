@@ -444,3 +444,14 @@ the client is quarantined and the desk saves the failed entry plus completed
 records, then stops before attempting more papers. A stopped summary can contain
 fewer rows than the desk; check its final error before resuming. Normal malformed
 JSON retains the existing bounded retry and truncation handling.
+
+Required-field reconciliation selects field-specific evidence IDs and attaches
+original source quotes/references in the harness. This reduces citation-format
+failures; source relevance and identity linkage still require verification.
+New records expose `verification_resolution.route`: `resolved`,
+`recovery_needed`, or `human_review`. Technical-only gaps remain unfinalized,
+bypass the curator interrupt, and appear as desk status `pending_recovery` with
+queued work in `recovery_tasks.md`. Conflicts/KB-review cases remain in
+`human_tasks.md`; mixed cases may also have recovery tasks. This queue does not
+execute recovery. Resume preserves pending recovery records. Use `final_label`
+and resolution status for reporting; legacy `label.status` is compatibility data.

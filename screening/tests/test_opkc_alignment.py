@@ -59,7 +59,7 @@ def test_assignable_identity_requires_evidenced_plan(with_plan, expected):
     class LLM:
         def complete(self, *args, **kwargs):
             return {'facts': {}, 'necessary': {k: 'assignable' if k == 'IndivID' else 'missing' for k in ESSENTIAL},
-                    'necessary_evidence': {'IndivID': evidence},
+                    'necessary_evidence': {'IndivID': [{'evidence_id':'IndivID:0'}]},
                     'identifier_assignments': {'IndivID': {'basis': 'Map each distinct ear tag to a stable anonymized individual ID.',
                                                           'evidence': evidence}} if with_plan else {}}
     result = reconcile_fields(init_state('p1'), SimpleNamespace(cfg=Config(), llm=LLM()))

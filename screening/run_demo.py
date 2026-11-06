@@ -61,7 +61,8 @@ def update_shared_index(record, record_path, out_dir, interactive):
     review = record["review"]
     review_status = "auto_accepted"
     if record.get('review_status') == 'pending':
-        review_status = 'pending_review'
+        review_status = ('pending_recovery' if record.get('verification_resolution', {}).get('route') == 'recovery_needed'
+                         else 'pending_review')
     elif review["curator"]:
         review_status = "curator_reviewed" if interactive else "demo_auto_curator"
     elif review["required"]:
@@ -70,7 +71,7 @@ def update_shared_index(record, record_path, out_dir, interactive):
     index[key] = {
         "paper_id": record["paper_id"],
         "record_id": record["record_id"],
-        "screening_label": record["label"]["status"],
+        "screening_label": record.get("final_label") if "final_label" in record else record["label"]["status"],
         "review_status": review_status,
         "processing_status": "screened",
         "record_path": str(record_path.relative_to(Path(out_dir))),

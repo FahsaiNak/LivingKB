@@ -262,3 +262,20 @@ def test_explicit_pending_decision_is_not_finalized_by_a_legacy_curator_note(tmp
         'review':{'required':True,'curator':{'label':'DME','note':'Still unresolved'}}}
     rows=run_desk(desk,tmp_path/'inbox',tmp_path/'run',prepare,screen)
     assert rows[0]['status']=='pending_review'
+
+
+def test_technical_recovery_has_own_desk_status_and_queue(tmp_path):
+    desk=tmp_path/'desk.json';desk.write_text(json.dumps([{'doi':'10.1000/one'}]))
+    def prepare(doi):return publish(tmp_path/'inbox',doi=doi)
+    def screen(pid):return {'label':{'status':'DME','derived':'DME'},'review_status':'pending',
+        'verification_resolution':{'route':'recovery_needed','tasks':[
+            {'type':'recover_field_evidence','fields':['Units'],'status':'queued','question':'Inspect units footnotes.'}]},
+        'human_tasks':[], 'review':{'required':True,'curator':None}}
+    output=tmp_path/'run'
+    rows=run_desk(desk,tmp_path/'inbox',output,prepare,screen)
+    assert rows[0]['status']=='pending_recovery'
+    assert 'recover_field_evidence' in (output/'recovery_tasks.md').read_text()
+    assert '10.1000/one' not in (output/'human_tasks.md').read_text()
+    resumed=run_desk(desk,tmp_path/'inbox',output,lambda doi:pytest.fail('Do not silently rerun queued recovery.'),
+                     lambda pid:pytest.fail('Do not silently rerun queued recovery.'),resume=True)
+    assert resumed==rows

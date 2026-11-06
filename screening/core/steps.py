@@ -355,7 +355,7 @@ def defend(state, ctx, owner):
 
 
 def gate(state, ctx):
-    """Decide: auto-accept the record, or send one question to the curator."""
+    """Keep supported decisions, queue technical recovery, or request curator judgment."""
     reasons = []
     if state.get("missing_fields"):
         reasons.append("Required fields unresolved after targeted retries: " + ", ".join(state["missing_fields"]))
@@ -383,7 +383,7 @@ def gate(state, ctx):
     if state.get('data_access', {}).get('status') == 'source_verified':
         reasons.append("figure location verified; extraction method needs visual confirmation")
     if label == "DME":
-        reasons.append("uncertain eligibility, data or access; curator review required")
+        reasons.append("uncertain eligibility, data or access; decision remains pending")
 
     signals = {"router_unanimous": state["route"] == "fast", "replans": state["replans"],
                "critic_agreed": state["critic_agreed"], "unsupported_facts": len(state["unsupported"]),
@@ -408,6 +408,9 @@ def gate(state, ctx):
         elif 'Critic' in reason:code = 'critic_disagreement'
         elif reason.startswith('changed'):code = 'changed_without_evidence'
         structured.append({'code':code,'facts':facts,'detail':reason})
+    resolution = verification_resolution({**state, "label": label, "review_reasons": structured}, bool(reasons))
+    if resolution["route"] == "recovery_needed":
+        question = heading + ". Verification recovery queued; no final label. " + "; ".join(task["question"] for task in resolution["tasks"])
     return {"label": label, "proposed_label":proposed, "review_reasons":structured,
             "rule": rule, "escalate_reasons": reasons, "question": question,
             "confidence": {"score": round(max(0.0, min(1.0, score)), 2), "signals": signals,
@@ -494,6 +497,27 @@ def _open_questions(state):
     return qs
 
 
+def verification_resolution(state, pending):
+    """Route technical gaps to queued recovery, without claiming they are resolved."""
+    if not pending:
+        return {'route': 'resolved', 'tasks': []}
+    tasks = []
+    if state.get('missing_fields'):
+        tasks.append({'type': 'recover_field_evidence', 'fields': state['missing_fields'],
+                      'status': 'queued', 'question': 'Inspect selected source headers, footnotes and methods for: ' + ', '.join(state['missing_fields']) + '.'})
+    unsupported = sorted({item['fact'] for item in state.get('unsupported', [])
+                          if state['label'] not in {'NA', 'MO'} or item['fact'] in state['deciding']})
+    if unsupported:
+        tasks.append({'type': 'recover_deciding_evidence', 'fields': unsupported,
+                      'status': 'queued', 'question': 'Retrieve evidence for deciding facts: ' + ', '.join(unsupported) + '.'})
+    if state.get('data_access', {}).get('status') == 'source_verified':
+        tasks.append({'type': 'inspect_figure', 'fields': ['access'], 'status': 'queued',
+                      'question': 'Inspect figure axes, units, empirical observations and individual time linkage.'})
+    judgment = any(reason['code'] in {'critic_disagreement', 'changed_without_evidence', 'kb_match', 'kb_coverage'}
+                   for reason in state.get('review_reasons', []))
+    return {'route': 'human_review' if judgment or not tasks else 'recovery_needed', 'tasks': tasks}
+
+
 def finalize(state, ctx):
     p = _paper(state["paper_id"], ctx)
     ans = state["curator_answer"]
@@ -503,6 +527,7 @@ def finalize(state, ctx):
     meta = p["meta"]
     proposed = state.get('proposed_label',state['label'] if state['label']!='DME' else None)
     pending = bool(state['escalate_reasons']) and ans is None or final_label=='DME'
+    resolution = verification_resolution(state, pending)
     record = {
         "schema_version": RECORD_SCHEMA_VERSION,
         "record_id": f"scr-{p['id']}-{uuid.uuid4().hex[:8]}",
@@ -517,6 +542,7 @@ def finalize(state, ctx):
         "final_label":None if pending else final_label,
         "review_status":"pending" if pending else "resolved" if ans else "not_required",
         "review_reasons":state.get('review_reasons',[]),
+        "verification_resolution":resolution,
         "kb_match": _kb_match(state),
         "facts": state["facts"],
         "necessary_fields": state["necessary"],
@@ -536,7 +562,7 @@ def finalize(state, ctx):
                           "contact_basis": state.get("data_access", {}).get("contact_basis")}]
                         if final_label == "DE-NEA" else [])
                        + ([{"type": "curator_review", "status": "pending", "question": state["question"]}]
-                          if pending else []),
+                          if pending and resolution['route'] == 'human_review' else []),
         "tags": [],
         "study_type": (state.get("plan") or {}).get("study_type"),
         "leads": _leads(state),
@@ -596,4 +622,5 @@ def after_critic(state):
 
 
 def after_gate(state):
-    return "curator" if state["escalate_reasons"] else "finalize"
+    route = verification_resolution(state, bool(state["escalate_reasons"]))["route"]
+    return "curator" if route == "human_review" else "finalize"
