@@ -6,3 +6,9 @@ screening/outputs/
 screening/docs/
 retrieval/outputs/
 retrieval/.cache/
+docs/
+
+# Local API keys
+.env
+.env.*
+!.env.example

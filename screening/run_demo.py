@@ -5,16 +5,17 @@
 
 --mode mock   replays fixtures/mock_responses.json (tests every branch).
 --mode ollama uses the small local models in config.py (run `ollama pull` first).
+--mode hybrid uses NVIDIA for Reader, and Ollama for the other roles.
 The curator answers automatically with the gold label unless --interactive.
 Records are written to outputs/<paper>.json.
 """
 import argparse
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from config import Config
-from core.llm import MockLLM, OllamaLLM
+from core.llm import MockLLM, create_llm
 from core.paper import list_paper_ids, load_paper
 
 ROOT = Path(__file__).resolve().parent
@@ -48,7 +49,8 @@ def check_ollama(cfg):
         raise SystemExit(f"Cannot reach Ollama ({e}). Start it with `ollama serve`.")
     have |= {h.removesuffix(":latest") for h in have}
     tiers = list(cfg.models) if cfg.tiering else [cfg.default_tier]
-    needed = {m for t in tiers for m in cfg.models[t].values()}
+    needed = {m for t in tiers for role, m in cfg.models[t].items()
+              if cfg.backend != 'hybrid' or role != 'reader'}
     missing = sorted(m for m in needed if m not in have)
     if missing:
         raise SystemExit("Missing models. Run:\n" + "\n".join(f"  ollama pull {m}" for m in missing))
@@ -85,12 +87,16 @@ def update_shared_index(record, record_path, out_dir, interactive):
 def run(mode, paper_ids, interactive=False, verbose=False, out_dir=ROOT / "outputs",
         cfg=None, quiet=False):
     cfg = cfg or Config()
-    if mode == "ollama":
+    if mode not in {'mock', 'ollama', 'hybrid'}:
+        raise ValueError('mode must be mock, ollama or hybrid')
+    if mode != 'mock' and cfg.backend != mode:
+        cfg = replace(cfg, backend=mode)
+    if mode != "mock":
         check_ollama(cfg)
     from screener_graph import screen_paper
     rows = []
     for pid in paper_ids:
-        llm = MockLLM(cfg) if mode == "mock" else OllamaLLM(cfg)
+        llm = MockLLM(cfg) if mode == "mock" else create_llm(cfg)
         ctx = Ctx(llm, cfg)
         if quiet:
             import contextlib, io
@@ -133,7 +139,7 @@ def summarize(rows):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mode", choices=["mock", "ollama"], default="mock")
+    ap.add_argument("--mode", choices=["mock", "ollama", "hybrid"], default="mock")
     ap.add_argument("--paper", default="all", help="paper id (p1..p5) or 'all'")
     ap.add_argument("--interactive", action="store_true", help="you answer curator questions")
     ap.add_argument("--verbose", action="store_true", help="print each agent's step")

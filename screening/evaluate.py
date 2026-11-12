@@ -84,7 +84,7 @@ def evaluate(mode, paper_ids, repeats, out_dir):
             "units_med": statistics.median(units), "units_p90": p90(units),
             "consistency": sum(consistent) / len(consistent),
         }
-        if mode == "ollama":
+        if mode != "mock":
             toks = [rec["usage"]["prompt_tokens"] + rec["usage"]["output_tokens"] for rec in all_recs]
             secs = [rec["usage"]["seconds"] for rec in all_recs]
             row.update(tokens_med=statistics.median(toks), seconds_med=round(statistics.median(secs), 1))
@@ -111,7 +111,7 @@ def to_markdown(rows, mode, n_papers, repeats):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mode", choices=["mock", "ollama"], default="mock")
+    ap.add_argument("--mode", choices=["mock", "ollama", "hybrid"], default="mock")
     ap.add_argument("--repeats", type=int, default=1)
     a = ap.parse_args()
     ids = list_paper_ids()

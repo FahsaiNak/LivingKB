@@ -417,11 +417,74 @@ For a real-model run, start Ollama and pull the small-tier models:
 ```sh
 ollama pull granite4.1:3b
 ollama pull qwen3:4b
+ollama pull gpt-oss:20b
 ollama pull gemma4:12b
 python run_demo.py --mode ollama --no-tiers --verbose
 ```
 
 Use `--paper p2` to run one paper and `--interactive` to answer curator questions yourself. Model settings are in [config.py](config.py). `evaluate.py` compares tier selection with fixed large models; both use the full path.
+
+### Hybrid Ollama and NVIDIA screening
+
+Screening automatically loads `.env` from the **LivingKB repository root**,
+regardless of the directory you launch it from. Exported environment variables
+take precedence. Copy `.env.example` to `.env` if the local file does not exist,
+then set `NVIDIA_API_KEY` in `.env`. The file is ignored by Git. Local Ollama
+needs no key; `OLLAMA_HOST` optionally selects its server address.
+
+Hybrid mode is opt-in; the default demo remains mock and the default desk remains
+Ollama. The model assignments in both hybrid tiers are:
+
+| Role | Provider | Model |
+| --- | --- | --- |
+| Reader, including source review and reconciliation | NVIDIA | `z-ai/glm-5.3-flash` |
+| Critic, including source review and provenance | Ollama | `gpt-oss:20b` |
+| Router, Planner, Librarian, Locator | Ollama | Existing tier-specific models in `config.py` |
+
+Install into the repository's `.venv` and run from the repository root:
+
+```sh
+uv pip install --python .venv/bin/python -r screening/requirements.txt
+
+# Small-tier local models used in hybrid mode:
+ollama pull granite4.1:3b
+ollama pull qwen3:4b
+ollama pull gpt-oss:20b
+
+.venv/bin/python screening/run_demo.py --mode hybrid --paper p1 --no-tiers --interactive
+
+# Real desk; requires qwen3:8b too when the Router chooses the large tier:
+ollama pull qwen3:8b
+.venv/bin/python screening/run_desk.py --mode hybrid --desk screening/fixtures/opkc/desk.json
+```
+
+Start the Ollama server before these runs. Hybrid mode sends Reader
+prompts and evidence to NVIDIA. `--offline` on the desk restricts acquisition
+to cached responses; NVIDIA inference still requires internet. `--prepare-only`
+does not instantiate inference clients or require an NVIDIA key.
+
+The NVIDIA adapter uses the hosted chat endpoint documented for
+[GLM](https://build.nvidia.com/z-ai/glm-5-3-flash/build). It requests constrained
+JSON actions and validates each response against the harness schema. Tool
+execution stays in the existing local harness. The schema and evidence/review
+gates still apply. All Critic stages use local `gpt-oss:20b`; hybrid screening
+does not call DeepSeek. Local Critic calls use `critic_num_ctx=65536` because
+they include the full paper and evidence. The prior 16384 setting truncated a
+real 31,204-token review and produced an empty final answer; the identical request
+succeeded with the larger context. Other local roles retain `num_ctx=16384`.
+
+NVIDIA requests share one process-wide gate, spaced at least two seconds apart.
+Rate limits and temporary service failures receive bounded
+backoff; a completion has at most three attempts. This pacing does not guarantee
+account quota availability and does not coordinate other running processes.
+Calls (including failed attempts), tokens and time are tallied without saving
+the API key. GLM uses `glm_reasoning_effort='low'` by default; the initial full-paper
+pilot with unspecified effort failed during extraction after repeated API attempts.
+Higher effort can be selected in `config.py` but needs a fresh reliability evaluation.
+`nvidia_max_tokens` in `config.py` defaults to 8192 to allow reasoning;
+truncated responses can retry with twice that limit. Local Ollama token limits
+and the harness's tool/replan limits are unchanged. The Reader and Critic models
+stay fixed across hybrid tiers; the other local roles use their tier-specific models.
 
 ## Demo limits
 

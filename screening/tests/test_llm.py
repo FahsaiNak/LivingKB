@@ -287,3 +287,18 @@ def test_model_calls_are_serialized_across_clients(monkeypatch):
     with ThreadPoolExecutor(max_workers=2) as pool:
         assert list(pool.map(run, clients)) == [{}, {}]
     assert peak == 1
+
+
+@pytest.mark.parametrize('role', ['critic', 'critic.sources', 'critic.final', 'locator.step'])
+def test_local_critic_has_room_for_full_paper(monkeypatch, role):
+    requests = []
+    class Client:
+        def __init__(self, **kwargs):pass
+        def chat(self, **kwargs):
+            requests.append(kwargs)
+            return SimpleNamespace(message=SimpleNamespace(content='{}'),
+                                   prompt_eval_count=1, eval_count=1)
+    monkeypatch.setattr('ollama.Client', Client)
+    cfg = Config(backend='hybrid')
+    OllamaLLM(cfg).complete(role, 'p1', 'system', 'user', {'type':'object'})
+    assert requests[0]['options']['num_ctx'] == (65536 if role.startswith('critic') else 16384)
