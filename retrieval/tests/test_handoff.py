@@ -88,3 +88,35 @@ def test_same_doi_author_manuscript_is_labeled_as_such(world, monkeypatch):
     meta = json.loads((world.inbox/result['paper_id']/f"{result['paper_id']}.meta.json").read_text())
     assert meta['version'] == 'author_manuscript'
     assert any(w['code'] == 'AUTHOR_MANUSCRIPT' for w in meta['retrieval']['warnings'])
+
+
+def test_reference_wording_variants_survive_as_near_matches():
+    # Metadata abstracts differ slightly from print (PubMed '>or=', 'approximately').
+    printed = ("Doing so, we estimate that after a delay of 6 h, infected cells begin producing virus. "
+               "Infants with maternal antibody concentrations above the protection threshold (≥120 mIU/ml) were assessed by age. ")
+    reference = ("Doing so, we estimate that after a delay of approximately 6 h, infected cells begin producing virus. "
+                 "Infants with maternal antibody concentrations above the protection threshold (>or=120 mIU/ml) were assessed by age.")
+    md = "# Title\n\n## Abstract\n" + printed + "\n## Methods\n" + "Other text. " * 200
+    issues, fid = check_markdown(md, reference_text=reference)
+    assert fid == 1.0 and not has_errors(issues)
+    assert any(i.code == "FIDELITY_APPROXIMATE" for i in issues)
+
+
+def test_interleaved_columns_still_fail_fidelity():
+    reference = ("Household contacts were followed up for seven to ten days during home visits to monitor symptoms. "
+                 "Nose and throat swabs were collected at each visit and tested by quantitative PCR.")
+    merged = ("Household contacts were followed up for Table 2 shows the baseline cohort seven to ten days during "
+              "home Participants were mostly adults visits to monitor symptoms. Nose and throat swabs were the "
+              "median age was 34 collected at each visit and tested by quantitative PCR.")
+    _, fid = check_markdown("# T\n## Methods\n" + merged + "\n## Results\n" + "x " * 1200, reference_text=reference)
+    assert fid == 0.0
+
+
+def test_short_format_paper_uses_other_headings():
+    body = "Text of a short report. " * 120
+    report = "# Short Report\n\n### Short Report\n" + body + "\n### Model\n" + body + "\n### Parameter estimates\n" + body
+    issues, _ = check_markdown(report)
+    assert not has_errors(issues) and any(i.code == "R1_UNSTRUCTURED" for i in issues)
+    only_title = "# Short Report\n\n### Short Report\n" + body * 2
+    issues, _ = check_markdown(only_title)
+    assert any(i.code == "R1" and i.severity == "error" for i in issues)

@@ -58,12 +58,38 @@ python retrieval/tool.py submit-pdf --doi 10.1093/aje/kwm375 \
   --inbox /path/to/inbox --offline
 ```
 
+To submit a whole folder, use `submit-dir`. Filenames are only hints: a desk entry number
+(`NNN.pdf` → `<run-dir>/NNN.json`, with `--run-dir`) or paper-id filename
+(`10_1093_aje_kwm375.pdf`) is used when the PDF carries that request's identity (DOI in the
+text, title on the first two pages). Otherwise the PDF is matched to the one pending request
+whose identity it carries, so misnumbered files still land on the right request, and a DOI
+cited only in the reference list does not match. Unmatched or ambiguous PDFs are skipped with
+a reason; each match goes through `submit-pdf`.
+`--version` is the default; `--version-override KEY=VERSION` (KEY is a filename, stem or
+DOI; repeatable) marks exceptions. A whole-book PDF (40+ pages) named for a chapter request has
+that chapter cut out first: the chapter's printed page range (OpenAlex) is mapped to PDF pages
+using the printed page numbers, and the chapter title must open the first extracted page.
+`--chapter-pages KEY=START-END` gives the PDF page range by hand. Provenance records the
+source book's hash, filename and page range. The output lists accepted/rejected/skipped/error per PDF.
+
+```sh
+python retrieval/tool.py submit-dir --dir /path/to/pdfs --run-dir /path/to/desk-run \
+  --provided-by 'Your name' --version published --version-override 031=author_manuscript \
+  --inbox /path/to/inbox --offline
+```
+
 Submission requires an existing pending request. Use `author_manuscript` for an
 accepted manuscript, or `vN` for a requested preprint revision. The DOI and normalized
 title must be identifiable, with the title on the first two PDF pages and the DOI
 anywhere in the PDF (some publishers print it on the final page). Matching DOI page
-numbers are saved in submission provenance. Journal requests reject
-explicit preprint banners; a declared preprint revision must match the current
+numbers are saved in submission provenance. A PDF that does not print its DOI (older
+papers, scanned reprints) is accepted instead when the title is on the first two pages and the first author's surname
+is in the PDF (usually page 1; group-authored papers list people at the end, so the pages are
+recorded). Title comparison tolerates scan errors that swap l/I/1 and O/0. The first author comes from the request or, if missing, OpenAlex
+(needs network). Such submissions record `identity: title_and_first_author` and an
+`IDENTITY_NO_DOI` warning. Journal requests reject
+explicit preprint banners, and an author-manuscript banner (NIH-PA, HHS Public Access, Europe PMC
+Funders) cannot be declared `published`; a declared preprint revision must match the current
 revision recorded in the request when one is available. The version is a human
 declaration, not independent proof of publication status. Scanned PDFs without
 extractable identity text remain pending; OCR is not added by this workflow.
@@ -133,7 +159,15 @@ outputs/inbox/
   This matters because screening's loader reads the index, not the separate metadata file.
 
 Structural errors, detected caption loss, hidden Markdown URLs, wrong-version PDFs and abstract
-fidelity below 0.9 block delivery. Missing independent abstracts or unavailable source statements
+fidelity below 0.9 block delivery. An abstract sentence survives verbatim or as a near match
+(similarity >= 0.9 to the text it aligns with), because metadata abstracts are often worded
+slightly differently from print ('approximately 6 h' vs '6 h', '>or=' vs '≥', corrected numbers);
+near matches are reported as a `FIDELITY_APPROXIMATE` warning. Line-break hyphenation damage
+('par- ticipants') and text already matched by another sentence never count as near matches.
+Short-format papers without two standard sections (reports, perspectives, old journals, book
+chapters) may use the converter's other headings instead (`R1_UNSTRUCTURED` warning). Scanned
+PDFs whose OCR text layer pymupdf4llm skips fall back to plain text extraction.
+Missing independent abstracts or unavailable source statements
 are explicit warnings; retrieval does not invent a data-availability statement. Abstract matching
 cannot prove fidelity of the entire paper, and PDF caption completeness remains uncertain.
 Detached XML floats and appendix captions are retained, and publisher capitalization/extended-data

@@ -3,6 +3,7 @@ import argparse
 import contextlib
 import io
 import json
+import re
 
 from agent import ROOT, make_deps
 from core.preparation import prepare_for_screening
@@ -10,7 +11,7 @@ from core.preparation import prepare_for_screening
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('action', choices=['prepare', 'acquire', 'submit-pdf', 'requests'])
+    ap.add_argument('action', choices=['prepare', 'acquire', 'submit-pdf', 'submit-dir', 'requests'])
     ap.add_argument('--doi')
     ap.add_argument('--url', help='publisher HTML URL for preparation and data discovery')
     ap.add_argument('--paper-id')
@@ -20,6 +21,14 @@ def main():
     ap.add_argument('--pdf', help='local full-text PDF supplied by a human')
     ap.add_argument('--provided-by', help='name of the person supplying the PDF')
     ap.add_argument('--version', help='published, author_manuscript, or preprint revision vN')
+    ap.add_argument('--dir', help='submit-dir: folder of PDFs to match to pending requests')
+    ap.add_argument('--run-dir', help='submit-dir: desk run folder, so NNN.pdf maps to entry NNN.json')
+    ap.add_argument('--version-override', action='append', default=[], metavar='KEY=VERSION',
+                    help='submit-dir: per-PDF version; KEY is a filename, filename stem or DOI (repeatable)')
+    ap.add_argument('--chapter-pages', action='append', default=[], metavar='KEY=START-END',
+                    help='submit-dir: PDF pages of the requested chapter inside a whole-book PDF; '
+                         'KEY is a filename, filename stem or DOI (repeatable). Default: located '
+                         'from the chapter\'s printed page range')
     args = ap.parse_args()
     if args.action == 'prepare' and not (args.doi or args.url):
         ap.error('prepare requires --doi or --url')
@@ -27,6 +36,21 @@ def main():
         ap.error('acquire requires --doi or --paper-id')
     if args.action == 'submit-pdf' and not (args.doi and args.pdf and args.provided_by and args.version):
         ap.error('submit-pdf requires --doi, --pdf, --provided-by and --version')
+    if args.action == 'submit-dir' and not (args.dir and args.provided_by and args.version):
+        ap.error('submit-dir requires --dir, --provided-by and --version')
+    overrides = {}
+    for item in args.version_override:
+        key, sep, value = item.rpartition('=')
+        if not sep or not key or not value:
+            ap.error(f'--version-override expects KEY=VERSION, got {item!r}')
+        overrides[key] = value
+    chapter_pages = {}
+    for item in args.chapter_pages:
+        key, sep, value = item.rpartition('=')
+        bounds = re.fullmatch(r'(\d+)-(\d+)', value)
+        if not sep or not key or not bounds:
+            ap.error(f'--chapter-pages expects KEY=START-END, got {item!r}')
+        chapter_pages[key] = (int(bounds[1]), int(bounds[2]))
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             deps = make_deps(ROOT / 'domains/opkc.toml', args.inbox,
@@ -36,6 +60,11 @@ def main():
             elif args.action == 'submit-pdf':
                 from core.human_fulltext import submit_pdf
                 result = submit_pdf(deps, args.doi, args.pdf, args.provided_by, args.version)
+            elif args.action == 'submit-dir':
+                from core.human_fulltext import submit_dir
+                result = submit_dir(deps, args.dir, args.provided_by, args.version,
+                                    run_dir=args.run_dir, overrides=overrides,
+                                    chapter_pages=chapter_pages)
             elif args.action == 'requests':
                 result = {'requests':[r for p in sorted((deps.inbox/'full_text_requests').glob('*.json'))
                                       if (r := json.loads(p.read_text()))['status'] == 'awaiting_full_text']}

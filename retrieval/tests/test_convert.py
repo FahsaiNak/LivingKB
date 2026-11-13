@@ -159,3 +159,20 @@ def test_fidelity_normalizes_typographic_hyphens_without_accepting_word_damage()
     assert fidelity(reference.replace('-', '\u2010'), reference) == 1.0
     assert fidelity(reference.replace('-', '\u2011'), reference) == 1.0
     assert fidelity(reference.replace('contacts', 'con- tacts'), reference) == 0.0
+
+
+def test_pdf_with_only_invisible_ocr_text_falls_back_to_text_layer(tmp_path,monkeypatch):
+    import pymupdf, pymupdf4llm
+    from core.convert import pdf_to_markdown
+    monkeypatch.setattr(pymupdf4llm,'to_markdown',lambda *a,**kw:'')   # as for the scanned 1980 IAI paper
+    path=tmp_path/'scan.pdf'
+    with pymupdf.open() as doc:
+        for n in range(3):
+            page=doc.new_page()
+            y=50
+            for line in (['RESULTS'] if n==1 else [])+[f'Volunteer {n}-{i} shed virus for {i} days after challenge.' for i in range(12)]:
+                page.insert_text((40,y),line,fontsize=9,render_mode=3)   # invisible, as in OCR'd scans
+                y+=14
+        doc.save(path)
+    md=pdf_to_markdown(path,'A scanned paper').markdown
+    assert 'Volunteer 2-11 shed virus for 11 days' in md and '## RESULTS' in md

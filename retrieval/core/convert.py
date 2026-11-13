@@ -353,6 +353,14 @@ def pdf_to_markdown(pdf_path, title):
     import pymupdf4llm  # heavy import; only needed on the PDF route
 
     raw = pymupdf4llm.to_markdown(str(pdf_path), show_progress=False)
+    if len(raw.strip()) < 500:
+        # Scanned PDFs with an invisible OCR text layer: pymupdf4llm skips that text,
+        # but plain text extraction keeps it (layout-free; still validated as usual).
+        import pymupdf
+        with pymupdf.open(pdf_path) as pdf:
+            text_layer = "\n\n".join(page.get_text() for page in pdf)
+        if len(text_layer.strip()) > len(raw.strip()):
+            raw = text_layer
     md = tidy_pdf_markdown(raw, title)
     n_fig = len(set(re.findall(r"\*\*(?:Figure|Table) S?\d+\.\*\*", md)))
     return Converted(markdown=md, title=title, route="pdf", n_figures=n_fig)
