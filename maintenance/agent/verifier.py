@@ -1,4 +1,5 @@
-from langchain_ollama import ChatOllama
+# >>> CHANGED: ChatOllama import removed; model comes from agent/llm.py
+from agent.llm import make_chat_model, structured
 
 from agent import settings
 
@@ -8,23 +9,15 @@ from agent.models import (
 )
 
 
-MODEL_NAME = settings.model_name()
+# >>> CHANGED: the verifier can now use its own provider/model (KB_VERIFIER_PROVIDER / KB_VERIFIER_MODEL);
+# with neither set it uses the same model as the agent, exactly as before.
+MODEL_NAME = settings.model_name("verifier")
 
 
-verifier_llm = ChatOllama(
-    model=MODEL_NAME,
-    temperature=0,
-    num_ctx=settings.num_ctx(),
-    num_predict=settings.num_predict(),
-    reasoning=settings.reasoning(),
-)
+verifier_llm = make_chat_model("verifier")
 
 
-verifier_structured = (
-    verifier_llm.with_structured_output(
-        VerificationResult
-    )
-)
+verifier_structured = structured(verifier_llm, VerificationResult, role="verifier")
 
 
 VERIFIER_PROMPT = """

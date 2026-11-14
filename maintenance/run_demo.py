@@ -6,6 +6,12 @@
   python run_demo.py --mode ollama           # the real model, FULL agent (tools, verifier, retries): heavy
   python run_demo.py --mode ollama --paper p1 --interactive
 
+  # >>> NEW: any provider (key in agent/keys.py or the environment). "--mode full" = "--mode ollama".
+  python run_demo.py --mode light --provider openai                       # cheap real-model demo
+  python run_demo.py --mode full  --provider openai --model gpt-4o --paper p1 --interactive
+  python run_demo.py --mode full  --provider ollama --verifier-provider openai
+  python run_demo.py --mode light --provider openai --base-url http://localhost:1234/v1 --model my-model
+
 What it does
   1. copies the screener project into data/demo/ and runs ITS mock demo there, so it
      consumes real screener output without touching the screener's own files
@@ -69,6 +75,17 @@ def check_ollama(model):
     have |= {h.removesuffix(":latest") for h in have}
     if model not in have:
         raise SystemExit(f"Model missing. Run:  ollama pull {model}")
+
+
+# >>> NEW: preflight for any provider (Ollama: server + model; hosted: an API key or custom URL)
+def check_backend(role="main"):
+    from agent import settings
+    provider, model = settings.provider(role), settings.model_name(role)
+    if provider == "ollama":
+        return check_ollama(model)
+    if not settings.api_key(role) and not settings.base_url(role):
+        raise SystemExit(f"No API key for provider '{provider}'. Paste it into agent/keys.py "
+                         f"or set {settings.KEY_ENV[provider]}.")
 
 
 def overview():
@@ -167,9 +184,9 @@ def run_ollama(rm, sd, paper, interactive):
 
 
 def run_light(sd, a, model):
-    from agent import light
-    ask = lambda system, user: light.ollama_ask(model, system, user, num_ctx=a.num_ctx or 4096,
-                                                max_tokens=a.max_tokens, threads=a.threads)
+    from agent import light, settings   # >>> CHANGED: + settings
+    # >>> CHANGED: was light.ollama_ask(...). make_ask picks the provider; num_ctx / threads only apply to Ollama.
+    ask = light.make_ask(num_ctx=a.num_ctx or 4096, max_tokens=a.max_tokens, threads=a.threads)
     papers = ["p1", "p4"] if a.paper == "all" else [a.paper]
     try:
         for pid in papers:
@@ -180,8 +197,9 @@ def run_light(sd, a, model):
             print(f"\n[light] cost: {u['calls']} model call(s), {u['prompt_tokens']:,} prompt + "
                   f"{u['output_tokens']:,} output tokens, {u['seconds']:.1f} s of model time")
     finally:
-        light.unload(model)
-        print(f"\n[light] unloaded {model} from memory")
+        if settings.provider() == "ollama":   # >>> CHANGED: only Ollama keeps a model in local memory
+            light.unload(model)
+            print(f"\n[light] unloaded {model} from memory")
 
 
 def summarize(sd, kb_src, kb_work, live_kb):
@@ -205,10 +223,17 @@ def summarize(sd, kb_src, kb_work, live_kb):
 # ------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mode", choices=["mock", "light", "ollama"], default="mock")
+    ap.add_argument("--mode", choices=["mock", "light", "full", "ollama"], default="mock",
+                    help="'full' (alias 'ollama') = the full agent with tools and verifier")   # >>> CHANGED: + full
     ap.add_argument("--paper", choices=["p1", "p4", "all"], default=None,
                     help="light/ollama modes (default: p1 for light, all for ollama)")
-    ap.add_argument("--model", help="Ollama model (default $KB_MODEL or qwen3:4b), e.g. qwen3:1.7b for lighter")
+    # >>> NEW: provider flags (keys are never flags: use agent/keys.py or the environment)
+    ap.add_argument("--provider", choices=["ollama", "openai", "anthropic"], help="default: $KB_PROVIDER or ollama")
+    ap.add_argument("--base-url", help="custom endpoint: OpenAI-compatible server or remote Ollama")
+    ap.add_argument("--verifier-provider", choices=["ollama", "openai", "anthropic"], help="full mode: separate verifier")
+    ap.add_argument("--verifier-model", help="full mode: separate verifier model")
+    ap.add_argument("--model", help="model name (default $KB_MODEL or the provider's default), "
+                                    "e.g. qwen3:1.7b for Ollama, gpt-4o-mini for OpenAI")   # >>> CHANGED: help text
     ap.add_argument("--num-ctx", type=int, help="context window in tokens (light default 4096, ollama 16384)")
     ap.add_argument("--max-tokens", type=int, default=700, help="light mode: cap on tokens per answer")
     ap.add_argument("--attempts", type=int, default=2, help="light mode: model attempts per paper")
@@ -221,9 +246,17 @@ def main():
     ap.add_argument("--check", action="store_true", help="preflight only; no model, no langgraph needed")
     a = ap.parse_args()
     a.paper = a.paper or ("p1" if a.mode == "light" else "all")
-    if a.model:
-        os.environ["KB_MODEL"] = a.model
-    if a.num_ctx and a.mode == "ollama":
+    if a.mode == "ollama":                  # >>> NEW: "ollama" is the old name of "full"
+        a.mode = "full"
+    for value, env in ((a.provider, "KB_PROVIDER"), (a.model, "KB_MODEL"), (a.base_url, "KB_BASE_URL"),
+                       (a.verifier_provider, "KB_VERIFIER_PROVIDER"), (a.verifier_model, "KB_VERIFIER_MODEL")):
+        if value:                           # >>> NEW: flags win over keys.py / .env / the shell
+            os.environ[env] = value
+    if a.mode == "mock":
+        # >>> NEW: the mock model is scripted, so never build (or need a key for) a hosted model.
+        # Constructing ChatOllama does not connect to a server.
+        os.environ["KB_PROVIDER"] = os.environ["KB_VERIFIER_PROVIDER"] = "ollama"
+    if a.num_ctx and a.mode == "full":      # >>> CHANGED: was a.mode == "ollama"
         os.environ["KB_NUM_CTX"] = str(a.num_ctx)
 
     kb_src = pick(a.kb, "OPKC_KB_PATH", "data/kb/opkc.csv")
@@ -255,9 +288,16 @@ def main():
         print("\nPreflight OK: KB, schema and screener output are all readable.")
         return
 
-    if a.mode in ("light", "ollama"):
-        from agent import settings
-        check_ollama(settings.model_name())
+    from agent import llm, settings          # >>> CHANGED: always imported (was inside the if)
+    if a.mode in ("light", "full"):
+        check_backend("main")                 # >>> CHANGED: was check_ollama(settings.model_name())
+        if a.mode == "full":
+            if (settings.provider("verifier"), settings.model_name("verifier")) != \
+                    (settings.provider("main"), settings.model_name("main")):
+                check_backend("verifier")
+            print(f"\n[demo] model: {llm.describe('main')} | verifier: {llm.describe('verifier')}")
+        else:
+            print(f"\n[demo] model: {llm.describe('main')}")
     if a.mode == "light":
         run_light(sd, a, settings.model_name())
     else:

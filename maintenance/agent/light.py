@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 from types import SimpleNamespace as NS
 
-from agent import checks, columns, intake
+from agent import checks, columns, intake, settings   # >>> CHANGED: + settings
 from agent.database import apply_proposal, compact, load_kb
 
 ACTIONS = ["recruit", "revise", "retire", "no_action", "schema_gap"]
@@ -143,6 +143,67 @@ def unload(model, client=None):
         (client or ollama.Client()).generate(model=model, prompt="", keep_alive=0)
     except Exception:
         pass
+
+
+# ------------------------------------------------------------ >>> NEW: other providers
+# Same contract as ollama_ask: (system, user) -> (decision dict, usage dict).
+def _invalid(why, max_tokens):
+    return {"_invalid": f"Your answer was not valid ({why}); it may have been cut off at "
+                        f"{max_tokens} tokens. Answer again, more briefly."}
+
+
+def openai_ask(model, system, user, *, api_key=None, base_url=None, max_tokens=700, client=None):
+    """OpenAI or any OpenAI-compatible server. Needs `pip install openai`."""
+    from openai import OpenAI
+    client = client or OpenAI(api_key=api_key or "not-needed", base_url=base_url)
+    kwargs = dict(model=model,
+                  messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+                  response_format={"type": "json_schema",
+                                   "json_schema": {"name": "kb_decision", "schema": LIGHT_SCHEMA, "strict": False}})
+    kwargs["max_tokens" if base_url else "max_completion_tokens"] = max_tokens
+    if not model.lower().startswith(("o1", "o3", "o4", "gpt-5")):
+        kwargs["temperature"] = 0
+    start = time.time()
+    resp = client.chat.completions.create(**kwargs)
+    u = resp.usage
+    usage = {"calls": 1, "prompt_tokens": getattr(u, "prompt_tokens", 0) or 0,
+             "output_tokens": getattr(u, "completion_tokens", 0) or 0, "seconds": time.time() - start}
+    try:
+        return json.loads(resp.choices[0].message.content), usage
+    except (json.JSONDecodeError, TypeError) as e:
+        return _invalid(e, max_tokens), usage
+
+
+def anthropic_ask(model, system, user, *, api_key=None, max_tokens=700, client=None):
+    """Claude via a forced tool call (gives clean JSON). Needs `pip install anthropic`."""
+    import anthropic
+    client = client or anthropic.Anthropic(api_key=api_key)
+    start = time.time()
+    resp = client.messages.create(
+        model=model, max_tokens=max_tokens, temperature=0, system=system,
+        messages=[{"role": "user", "content": user}],
+        tools=[{"name": "kb_decision", "description": "Report the KB decision.", "input_schema": LIGHT_SCHEMA}],
+        tool_choice={"type": "tool", "name": "kb_decision"})
+    usage = {"calls": 1, "prompt_tokens": resp.usage.input_tokens, "output_tokens": resp.usage.output_tokens,
+             "seconds": time.time() - start}
+    block = next((b for b in resp.content if b.type == "tool_use"), None)
+    return (dict(block.input), usage) if block else (_invalid("no tool call returned", max_tokens), usage)
+
+
+def make_ask(role="main", **ollama_opts):
+    """Build the `ask` callable for run_light() from KB_PROVIDER / KB_MODEL / keys.
+    ollama_opts (num_ctx, max_tokens, threads, keep_alive) are passed to Ollama;
+    max_tokens is honoured by every provider."""
+    provider, model = settings.provider(role), settings.model_name(role)
+    key, url = settings.api_key(role), settings.base_url(role)
+    max_tokens = ollama_opts.get("max_tokens", 700)
+    if provider == "ollama":
+        return lambda system, user: ollama_ask(model, system, user, **ollama_opts)
+    if provider == "openai":
+        return lambda system, user: openai_ask(model, system, user, api_key=key, base_url=url, max_tokens=max_tokens)
+    if provider == "anthropic":
+        return lambda system, user: anthropic_ask(model, system, user, api_key=key, max_tokens=max_tokens)
+    raise ValueError(f"Unknown provider {provider!r}")
 
 
 # ------------------------------------------------------------ answer -> proposal

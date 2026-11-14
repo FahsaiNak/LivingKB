@@ -5,6 +5,12 @@
   python run_maintenance.py run-screened --all --interactive
   python run_maintenance.py run paper.md               # standalone, no screening context
   python run_maintenance.py approve THREAD_ID          # resume a paused review
+
+Choose the model (flags go before the command; keys come from the environment / .env):
+  python run_maintenance.py --provider openai --model gpt-4o-mini run-screened KEY
+  python run_maintenance.py --provider anthropic run-screened --all
+  python run_maintenance.py --provider openai --base-url http://localhost:1234/v1 --model my-model run paper.md
+  python run_maintenance.py --verifier-provider anthropic run-screened KEY   # independent verifier
   python run_maintenance.py reject  THREAD_ID
 
 The screener's folder comes from --screening-dir or $SCREENING_DIR.
@@ -18,8 +24,29 @@ from pathlib import Path
 
 from langgraph.types import Command
 
-from agent import intake
-from maintain_graph import graph
+
+# >>> NEW: model flags. They must be applied BEFORE maintain_graph is imported, because the
+# model is built at import time, so they are pre-parsed here and written to the environment.
+# API keys are deliberately NOT a flag (they would end up in shell history): use env vars or .env.
+def _model_args():
+    p = argparse.ArgumentParser(add_help=False)
+    g = p.add_argument_group("model selection (put these BEFORE the command)")
+    g.add_argument("--provider", choices=["ollama", "openai", "anthropic"], help="default: $KB_PROVIDER or ollama")
+    g.add_argument("--model", help="model name, default: $KB_MODEL or the provider's default")
+    g.add_argument("--base-url", help="custom endpoint, e.g. http://localhost:1234/v1")
+    g.add_argument("--verifier-provider", choices=["ollama", "openai", "anthropic"])
+    g.add_argument("--verifier-model")
+    return p
+
+
+_pre, _ = _model_args().parse_known_args()
+for _value, _env in ((_pre.provider, "KB_PROVIDER"), (_pre.model, "KB_MODEL"), (_pre.base_url, "KB_BASE_URL"),
+                     (_pre.verifier_provider, "KB_VERIFIER_PROVIDER"), (_pre.verifier_model, "KB_VERIFIER_MODEL")):
+    if _value:
+        os.environ[_env] = _value
+
+from agent import intake, llm   # noqa: E402  >>> CHANGED: + llm
+from maintain_graph import graph   # noqa: E402
 
 # processing_status values this agent writes into the screener's index.
 STATUS_MAP = {
@@ -137,7 +164,8 @@ def resume(thread_id, decision):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+                                 parents=[_model_args()])   # >>> CHANGED: + model flags
     ap.add_argument("--screening-dir", default=os.environ.get("SCREENING_DIR", "../screening"))
     sub = ap.add_subparsers(dest="command")
 
@@ -158,6 +186,8 @@ def main():
     sub.add_parser("reject").add_argument("thread_id")
 
     a = ap.parse_args()
+    if a.command in ("run-screened", "run"):   # >>> NEW: say which model is in use
+        print(f"Model: {llm.describe('main')}  |  verifier: {llm.describe('verifier')}")
 
     if a.command == "queue":
         ready, skipped = intake.list_ready(a.screening_dir, a.allow_demo)

@@ -8,7 +8,7 @@ from langchain_core.messages import (
     SystemMessage,
     ToolMessage,
 )
-from langchain_ollama import ChatOllama
+# >>> CHANGED: ChatOllama import removed; the model now comes from agent/llm.py
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.prebuilt import ToolNode
@@ -17,19 +17,22 @@ from langgraph.types import interrupt
 from agent.checks import validate
 from agent.database import apply_proposal, rows_matching
 from agent.intake import screening_context
+from agent.llm import make_chat_model, structured   # >>> NEW
 from agent.models import KBChangeProposal, ValidationResult
 from agent.prompts import SCREENING_NOTE, SYSTEM_PROMPT
 from agent.state import AgentState
 from agent.tools import TOOLS
 from agent.verifier import verify_proposal
 
-MODEL_NAME = "qwen3:4b"
+# >>> CHANGED: hard-coded MODEL_NAME removed (set KB_PROVIDER / KB_MODEL instead)
 MAX_TOOL_STEPS = 8   # tool rounds per attempt (stops endless tool loops)
 PROPOSALS_DIR = Path(os.environ.get("KB_PROPOSALS_DIR", "data/proposals"))
 
-llm = ChatOllama(model=MODEL_NAME, temperature=0)
+# >>> CHANGED: was ChatOllama(model="qwen3:4b", temperature=0). Provider/model/key come from settings.
+# (Names llm_with_tools / proposal_llm are kept: scripted.install() swaps them in tests.)
+llm = make_chat_model("main")
 llm_with_tools = llm.bind_tools(TOOLS)
-proposal_llm = llm.with_structured_output(KBChangeProposal)
+proposal_llm = structured(llm, KBChangeProposal)
 
 
 def _screening_text(state) -> str:
@@ -162,17 +165,28 @@ def route_after_validation(state: AgentState):
     return "failed" if _out_of_attempts(state) else "retry"
 
 
-def _feedback(items):
+# >>> NEW: OpenAI/Anthropic reject a conversation where an AI tool call has no ToolMessage after it.
+# That happens when MAX_TOOL_STEPS cuts the tool loop short. Ollama tolerated it; others do not.
+def _close_dangling_tool_calls(state):
+    messages = state.get("messages") or []
+    last = messages[-1] if messages else None
+    return [ToolMessage(content="Skipped: tool step limit reached.", tool_call_id=tc["id"],
+                        name=tc.get("name"))
+            for tc in (getattr(last, "tool_calls", None) or [])]
+
+
+# >>> CHANGED: takes `state` so dangling tool calls can be closed first
+def _feedback(state, items):
     return {
         "agent_feedback": items,
-        "messages": [HumanMessage(
+        "messages": _close_dangling_tool_calls(state) + [HumanMessage(
             content="Your previous proposal was rejected. Fix these issues "
                     "(use your tools again if needed):\n" + "\n".join(f"- {i}" for i in items))],
     }
 
 
 def retry_node(state: AgentState):
-    return _feedback(state["validation"].errors)
+    return _feedback(state, state["validation"].errors)   # >>> CHANGED: passes state
 
 
 # ==========================================================
@@ -214,7 +228,7 @@ def route_after_verification(state: AgentState):
 
 def retry_verification_node(state: AgentState):
     v = state["verification"]
-    return _feedback(v.errors + v.warnings)
+    return _feedback(state, v.errors + v.warnings)   # >>> CHANGED: passes state
 
 
 # ==========================================================
