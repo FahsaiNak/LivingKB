@@ -4,6 +4,8 @@ from .vocabulary import guidance
 
 KB_CONTEXT = """You help screen papers for OPKC, a database of individual-level pathogen kinetics:
 pathogen load measured repeatedly in the same host (or vector) over time.
+Vector surveillance is in scope when each pool of vectors has a quantitative
+pathogen measurement linked to its trap/site and date, repeated over time.
 A paper is useful only if it has empirical, individual-level, longitudinal data
 with OPKC essential fields: Pathogen, TimeDays (days relative to a documented
 reference event), Biomarker (what is measured), BiomarkerQuantity (the value),
@@ -27,8 +29,13 @@ FACT_GUIDE = """Fact definitions:
   Reused empirical data can be eligible. Trace the source study/dataset; reuse alone is not uncertainty.
   Collecting original clinical records or following a published case definition
   does NOT make a study reuses_others.
-- granularity: individual_longitudinal | individual_single_timepoint | aggregate
-  (pooled samples, cohort means or weekly counts are aggregate).
+- granularity: individual_longitudinal | pooled_vector | individual_single_timepoint | aggregate.
+  pooled_vector: vector surveillance (mosquitoes, ticks, sandflies or other arthropod
+  vectors) where each pool has a quantitative pathogen value (Ct, copies, titre) and is
+  linked to its trap/site and collection date, with the same traps/sites sampled over
+  time. The trap/site is the unit followed over time.
+  Aggregate: cohort means, weekly counts, presence/absence only, infection rates
+  (MIR/MLE), and pooled HOST samples (e.g. pooled sera) are aggregate.
 - data_exists: yes | maybe | no  -- do individual-level values exist anywhere?
   An explicit statement that the study's individual-level data are available
   upon request supports data_exists=yes and access=on_request. No public file
@@ -93,11 +100,17 @@ You are the Data Locator. You own: data_exists, access. Find the data-availabili
 statement, supplements, in-paper tables, figures and repository links.
 Use list_repo_files and peek_table to inspect candidates. Then call verify_data_access
 for the relevant source, mapping individual_id, time and measurement to its exact
-column headers using id_column, time_column and value_column. Wide tables, missing
-headers or unpreviewable formats remain unverified; do not invent a mapping.
+column headers using id_column, time_column and value_column. For a wide table with one
+column per individual, set id_column and value_column to "(each column is an individual)"
+and time_column to the time header. Missing headers or unpreviewable formats remain
+unverified; do not invent a mapping. Choose sheets by their content: a workbook's first
+sheet is often not the pathogen measurement.
 For an in-paper table give section, table and an exact relevance_quote. For a
-figure give section, figure and a quote identifying the data; visual confirmation
-remains a curator task and extraction_method stays suggested.
+figure give section, figure and a quote identifying the data; verify_data_access then
+looks at the figure image and verifies it only if it shows readable axes and measured,
+individual-level values over time. inspect_figure (section, figure) shows what the
+figure contains (axes, units, individual series) before you decide. A figure the
+image check cannot confirm stays a curator task.
 Public access must cite verify_data_access, not a filename or repository listing.
 For explicit on-request data cite the statement's tool result. Before concluding
 no public route, use find_data_links and inspect plausible data links. A statement

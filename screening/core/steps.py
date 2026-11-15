@@ -17,7 +17,7 @@ from . import recovery
 from .kb import enabled as kb_enabled, creation_coverage
 from .data_access import assess_access
 from .vocabulary import VOCABULARY, accepted_mappings
-from .paper import load_paper, quote_in_paper
+from .paper import load_paper, normalize, quote_in_paper
 from .rules import derive_label, assess_compatibility, assess_eligibility
 from .schema import (DEFEND_SCHEMA, FACT_OWNER, FACT_VALUES, OWNERS, PLAN_SCHEMA,
                      ROUTER_SCHEMA, VERDICTS_SCHEMA, facts_of, owner_schema, step_schema)
@@ -172,7 +172,8 @@ def owner_step(state, ctx, owner):
     if state["debate_round"] == 1:
         return defend(state, ctx, owner)
     p = _paper(state["paper_id"], ctx)
-    box = ToolBox(p, owner, state["replans"], backend=getattr(ctx, "tool_backend", None))
+    box = ToolBox(p, owner, state["replans"], backend=getattr(ctx, "tool_backend", None),
+                  ctx=ctx if owner == "locator" else None, tier=state.get("tier", "small"))
     plan = state.get("plan") or {}
     task = (f"Paper: {p['meta']['title']} (DOI {p['meta']['doi']})\n"
             f"Study type: {plan.get('study_type', 'unknown')}\nFocus: {plan.get('focus', '')}")
@@ -203,6 +204,73 @@ def owner_step(state, ctx, owner):
     return upd
 
 
+# Values that exclude a paper (NA/MO) or deny data existence need evidence about THIS study.
+EXCLUSION_VALUES = {'in_domain': {'no'}, 'empirical': {'model_only'},
+                    'granularity': {'aggregate', 'individual_single_timepoint'}, 'data_exists': {'no'}}
+BACKGROUND_HEADING = re.compile(
+    r'(?i)^\W*(?:\d+(?:\.\d+)*\.?\s*)?(?:introduction|background|related work|references?|bibliography|'
+    r'literature cited|acknowledg\w*|elife assessment|public reviews?|peer review\w*|reviewer\w*|'
+    r'recommendations for the authors|author response)\b')
+
+
+@lru_cache(maxsize=64)
+def _heading_blocks(text):
+    """(nearest heading of any level, normalized text) blocks of a paper."""
+    blocks, heading, lines = [], 'Title', []
+    for line in text.splitlines():
+        m = re.match(r'^#{1,6}\s+(.*)', line)
+        if m:
+            blocks.append((heading, normalize('\n'.join(lines))))
+            heading, lines = m.group(1).strip(), []
+        else:
+            lines.append(line)
+    blocks.append((heading, normalize('\n'.join(lines))))
+    return tuple(blocks)
+
+
+def quote_headings(quote, paper):
+    q = normalize(quote).rstrip('.')
+    return [h for h, body in _heading_blocks(paper['text']) if q and q in body]
+
+
+def _unseen_sheets(inspection):
+    seen, known = {}, {}
+    for p in inspection.get('previews', []):
+        key = (p.get('url'), p.get('file'))
+        if p.get('sheets'):
+            known[key] = set(p['sheets'])
+            seen.setdefault(key, set()).add(p.get('sheet'))
+    return sum(len(known[k] - seen.get(k, set())) for k in known)
+
+
+def exclusion_issue(fact, value, evidence, paper, state):
+    """Why an excluding fact value is not established for this study, or None."""
+    if value not in EXCLUSION_VALUES.get(fact, ()):
+        return None
+    quotes = [e for e in evidence if e.get('quote')]
+    if quotes and not any(e.get('tool_call_id') for e in evidence):
+        places = [quote_headings(e['quote'], paper) for e in quotes]
+        if all(p and all(BACKGROUND_HEADING.match(h) for h in p) for p in places):
+            where = ', '.join(sorted({h for p in places for h in p}))
+            return (f'quoted only from {where}, which describes background or other work; '
+                    "cite this study's own methods or results")
+    if fact == 'granularity':
+        reviews = state.get('source_reviews', {})
+        conflict = [e['id'] for e in state.get('tool_log', []) if e.get('tool') == 'verify_data_access'
+                    and e.get('result', {}).get('status') == 'verified'
+                    and reviews.get(e['id'], {}).get('status') == 'relevant']
+        if conflict:
+            return f'conflicts with verified individual-level source {conflict[0]}'
+    if fact == 'data_exists':
+        inspection = state.get('inspection') or {}
+        gaps = [f"inspection {inspection['status']}"] if inspection.get('status') in ('budget_limited', 'blocked') else []
+        if (unseen := _unseen_sheets(inspection)):
+            gaps.append(f'{unseen} workbook sheets not previewed')
+        if gaps:
+            return 'absence of usable data is not established: ' + '; '.join(gaps)
+    return None
+
+
 def verifier(state, ctx):
     """No LLM: check every piece of evidence, then derive the label by rules."""
     p = _paper(state["paper_id"], ctx)
@@ -224,6 +292,8 @@ def verifier(state, ctx):
         ok, why = evidence_ok(d.get("evidence", []), p, state["tool_log"])
         if not ok:
             unsupported.append({"fact": f, "reason": why})
+        elif (issue := exclusion_issue(f, d.get("value"), d.get("evidence", []), p, state)):
+            unsupported.append({"fact": f, "reason": issue})
     access_check = assess_access(state["facts"], state["tool_log"], state.get("source_reviews", {}))
     from .provenance import remaining_access
     coverage = state.get("data_coverage") if kb_enabled(ctx) else creation_coverage()
@@ -328,7 +398,8 @@ def defend(state, ctx, owner):
     """An owner answers the Critic, optionally re-checking with its tools."""
     p = _paper(state["paper_id"], ctx)
     mine = {f: c for f, c in state["challenges"].items() if FACT_OWNER[f] == owner}
-    box = ToolBox(p, owner, "d" if state["replans"] == 0 else f"d{state['replans']}", backend=getattr(ctx, "tool_backend", None))
+    box = ToolBox(p, owner, "d" if state["replans"] == 0 else f"d{state['replans']}", backend=getattr(ctx, "tool_backend", None),
+                  ctx=ctx if owner == "locator" else None, tier=state.get("tier", "small"))
     task = ("CHALLENGES TO YOUR FACTS:\n" + json.dumps(mine, indent=1)
             + "\n\nYOUR CURRENT FACTS:\n"
             + json.dumps({f: state["facts"][f] for f in mine}, indent=1))

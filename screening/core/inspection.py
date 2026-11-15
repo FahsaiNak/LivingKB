@@ -4,7 +4,7 @@ import re
 from . import prompts
 from .vocabulary import field_mapping_ok
 
-from .data_access import inspect_source
+from .data_access import WIDE, inspect_source, table_header
 from .tools import ToolBox
 
 
@@ -37,7 +37,31 @@ def _source_identity(source):
 
 def _recovery_priority(source):
     name = (source.get('file', '') + ' ' + (source.get('sheet') or '')).lower()
-    return (not bool(re.search(r'viral|load|qpcr|pcr|kinetic|titre|titer|dictionary|readme|metadata', name)), _priority(source))
+    return (-source.get('sheet_score', 0),
+            not bool(re.search(r'viral|load|qpcr|pcr|kinetic|titre|titer|dictionary|readme|metadata', name)), _priority(source))
+
+
+_PATHOGEN = re.compile(r'(?i)vir(al|us)|\brna\b|q?pcr|\bct\b|\bcq\b|titer|titre|tcid|pfu|ffu|copies|genome|'
+                       r'load|shedding|antigen|parasit|cfu|bacter')
+_OTHER = re.compile(r'(?i)antibod|serolog|\big[gam]\b|\bhai\b|neutrali|s/p ratio|temperature|weight|yield|'
+                    r'score|symptom|cytokine|cell count')
+MAX_SHEET_SCAN = 40
+
+
+def rank_sheets(box, source, sheets, current):
+    """Other sheets of a workbook, most likely pathogen-measurement sheets first.
+
+    Scores each sheet's name and first rows (titles, headers); reading them is local and
+    makes no model call, so this does not spend the preview budget."""
+    scores = {}
+    for name in [s for s in sheets if s != current][:MAX_SHEET_SCAN]:
+        try:
+            head = box._t_peek_table(source['url'], source['file'], sheet=name).get('head') or []
+        except Exception:
+            head = []
+        text = name + ' ' + ' '.join(str(c) for row in head[:3] for c in row if c)
+        scores[name] = len(_PATHOGEN.findall(text)) - len(_OTHER.findall(text))
+    return sorted(scores, key=lambda s: -scores[s]), scores
 
 
 def inspect_data(state, ctx):
@@ -49,7 +73,8 @@ def inspect_data(state, ctx):
         return _done('inspect_data', 'reuse completed bounded inspection')
     paper = _paper(state['paper_id'], ctx)
     attempt = f"inspect-r{state['replans']}" if recovering else 'inspect'
-    box = ToolBox(paper, 'locator', attempt, backend=getattr(ctx, 'tool_backend', None))
+    box = ToolBox(paper, 'locator', attempt, backend=getattr(ctx, 'tool_backend', None),
+                  ctx=ctx, tier=state.get('tier', 'small'))
     catalog = prior['catalog'] if recovering else box.call('list_data_sources', {})['result']
     inventory, previews = deepcopy(prior.get('inventory', [])), deepcopy(prior.get('previews', []))
     start = len(previews)
@@ -67,7 +92,8 @@ def inspect_data(state, ctx):
         old = [x for x in previews if _source_identity(x) == _source_identity(source)]
         if recovering and old:
             sheets = old[0].get('sheets', [])
-            queue += [{**source, 'sheet': sheet} for sheet in sheets
+            scores = old[0].get('sheet_scores', {})
+            queue += [{**source, 'sheet': sheet, 'sheet_score': scores.get(sheet, 0)} for sheet in sheets
                       if (_source_identity(source), sheet, 0) not in visited]
             # Retry an inconclusive sampled trajectory with a new bounded row window.
             ids = {x['source_id'] for x in old}
@@ -101,8 +127,10 @@ def inspect_data(state, ctx):
             if source.get('row_offset'):sid += f"-rows-{source['row_offset']}"
             preview = {**source, 'source_id': sid, 'sheet': sheet, 'sheets': sheets,
                        'row_offset': source.get('row_offset', 0), 'head': result.get('head', []), 'error': result.get('error')}
-            if not recovering and source.get('sheet') is None:
-                queue[:0] = [{**source, 'sheet': x} for x in sheets if x != sheet][:2]
+            if not recovering and source.get('sheet') is None and len(sheets) > 1:
+                ranked, scores = rank_sheets(box, source, sheets, sheet)
+                preview['sheet_scores'] = scores
+                queue[:0] = [{**source, 'sheet': x, 'sheet_score': scores[x]} for x in ranked][:2]
             status = 'inaccessible' if preview['error'] else 'previewed'
         elif source['format'] == 'table':
             result = inspect_source(box, section=source['section'], table=source['table'], relevance_quote=source['relevance_quote'])
@@ -116,11 +144,12 @@ def inspect_data(state, ctx):
     usable = {s['source_id']: s for s in previews[start:] if s.get('head') or s['format'] == 'figure'}
     errors, verified, decisions = [], [], []
     if usable:
-        columns = sorted({str(cell).strip() for source in usable.values() for cell in (source.get('head') or [[]])[0] if cell})
+        columns = sorted({cell for source in usable.values() for cell in table_header(source.get('head') or [])[1] if cell})
         schema = {'type': 'object', 'properties': {'mappings': {'type': 'array', 'maxItems': budget,
             'items': {'type': 'object', 'properties': {
                 'source_id': {'enum': list(usable)}, 'relevance': {'enum': ['individual_kinetics', 'other', 'uncertain']},
-                **{k: {'enum': [''] + columns} for k in ('id_column', 'time_column', 'value_column')},
+                **{k: {'enum': [''] + columns + ([WIDE] if k != 'time_column' else [])}
+                   for k in ('id_column', 'time_column', 'value_column')},
                 'reason': {'type': 'string', 'maxLength': 240}},
                 'required': ['source_id', 'relevance', 'id_column', 'time_column', 'value_column', 'reason'],
                 'additionalProperties': False}}}, 'required': ['mappings']}
@@ -129,9 +158,11 @@ def inspect_data(state, ctx):
             out = ctx.llm.complete('locator.map_sources', paper['id'],
                 'Select relevant individual-level pathogen kinetics sources from the actual previews. '
                 'Use only supplied source IDs and exact headers. Map the individual identifier, time and pathogen '
-                'measurement columns. Calibration/assay-storage experiments, model code and aggregate/pool data '
+                'measurement columns. Calibration/assay-storage experiments, model code, aggregate data and pooled host samples '
                 'are not individual-host kinetics. Do not infer clinical day 0 from storage time. '
-                'Use other or uncertain when appropriate. For figures use empty column names.' + prompts.FIELD_GUIDE,
+                'Use other or uncertain when appropriate. For figures use empty column names. '
+                f'When each column holds one individual (wide table), set id_column and value_column to "{WIDE}" '
+                'and time_column to the time header.' + prompts.FIELD_GUIDE,
                 user + ('\nPrevious mapping errors: ' + json.dumps(errors) if attempt else ''), schema, tier=state.get('tier', 'small'))
             decisions.extend(out.get('mappings', []))
             new_errors = []
@@ -286,7 +317,8 @@ def reconcile_fields(state, ctx):
         'Biomarker names what is measured; BiomarkerQuantity is its numeric measurement. '
         'IndivSpecies is separate from IndivID. IndivID may be assignable only if evidence shows '
         'how individuals can be reliably distinguished and identifier_assignments.IndivID explains the plan. '
-        'Never assign identity from row order, pooled samples, or invented patient linkage. '
+        'Never assign identity from row order, pooled host samples, or invented patient linkage. '
+        'For pooled vector surveillance the trap/site identifier is IndivID when each pool is linked to it. '
         'Use documented event-relative TimeDays, including first positive, enrollment or inoculation '
         'when explicitly defined; do not require symptom onset specifically. '
         'For every missing field explain the specific remaining gap in missing_reasons; '

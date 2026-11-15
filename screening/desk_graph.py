@@ -8,6 +8,7 @@ from langgraph.graph import StateGraph, START, END
 
 from core.paper import load_paper
 from core.llm import LLMBackendError
+from core.task_report import write_task_files
 from desk import load_desk
 
 
@@ -60,10 +61,19 @@ class DeskState(TypedDict, total=False):
     backend_failed: bool
 
 
-def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, resume=False):
+def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, resume=False,
+             reuse_preparation=None):
+    """reuse_preparation: an earlier run directory whose preparation results are taken as they are
+    (prepared papers are re-verified against the inbox; unprepared ones are not retried)."""
     output, inbox = Path(output), Path(inbox)
     output.mkdir(parents=True, exist_ok=True)
     entries = load_desk(desk_path)
+    reused = []
+    if reuse_preparation is not None:
+        reused = json.loads((Path(reuse_preparation)/'summary.json').read_text())
+        if len(reused) != len(entries) or any(row.get('doi') != entry['doi'] for row, entry in zip(reused, entries)
+                                              if entry['doi']):
+            raise ValueError('reused preparation run does not match this desk')
     if resume and not (output/'summary.json').exists():
         raise ValueError('resume requires an existing run summary')
     previous = json.loads((output/'summary.json').read_text()) if resume and (output/'summary.json').exists() else []
@@ -72,7 +82,6 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
             for row, entry in zip(previous, entries)):
         raise ValueError('resume desk entries do not match the saved run')
 
-    checked_tasks = set()
 
     def load(state):
         return {'entries':entries, 'index':0, 'rows':[]}
@@ -84,6 +93,20 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
             if old['status'] in {'screened', 'pending_review', 'pending_recovery'} or (old['status'] == 'prepared' and screen_fn is None):
                 return {k:old[k] for k in ('preparation','record','data_acquisition','status','error')} | {'skip':True}
         report = {}
+        if reused:
+            row = reused[state['index']]
+            report = row.get('preparation') or {}
+            if row['status'] in {'awaiting_full_text', 'preparation_failed'} or not report.get('paper_id'):
+                return {'preparation':report, 'record':None, 'data_acquisition':None,
+                        'status':row['status'] if row['status'] in {'awaiting_full_text', 'preparation_failed'} else 'preparation_failed',
+                        'error':row.get('error') or 'no reusable preparation', 'skip':False}
+            try:
+                paper = load_paper(report['paper_id'], fixtures=inbox, verify=True)
+            except (ValueError, OSError, KeyError) as exc:
+                return {'preparation':report, 'record':None, 'data_acquisition':None, 'status':'preparation_failed',
+                        'error':f'reused preparation no longer valid: {exc}', 'skip':False}
+            return {'preparation':{**report, 'doi':paper['meta']['doi'], 'reused_from':str(reuse_preparation)},
+                    'record':None, 'data_acquisition':None, 'status':'ready', 'error':None, 'skip':False}
         try:
             report = prepare_fn(entry['doi'], **({'url':entry['url']} if entry.get('url') else {}))
             if not isinstance(report, dict):
@@ -132,30 +155,7 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
             (output / f"{state['index']:03d}.json").write_text(json.dumps(row, indent=2) + '\n')
         rows = state['rows'] + [row]
         (output / 'summary.json').write_text(json.dumps(rows + previous[len(rows):], indent=2) + '\n')
-        task_path = output/'human_tasks.md'
-        checked_tasks.update(line.replace('- [x]', '- [ ]', 1) for line in
-                   (task_path.read_text().splitlines() if task_path.exists() else [])
-                   if line.startswith('- [x]'))
-        tasks = ["# Screening and data-access tasks", "",
-                 "PDF collection stays in the existing full-text request checklist.", ""]
-        for result in rows:
-            for task in (result.get('record') or {}).get('human_tasks', []):
-                question = ' '.join((task.get('question') or '').split())
-                line = f"- [ ] `{result['doi']}` — {task['type']}: {question}"
-                tasks.append(line.replace('- [ ]', '- [x]', 1) if line in checked_tasks else line)
-        task_path.write_text('\n'.join(tasks) + '\n')
-        recovery_path = output/'recovery_tasks.md'
-        checked = {line.replace('- [x]', '- [ ]', 1) for line in
-                   (recovery_path.read_text().splitlines() if recovery_path.exists() else [])
-                   if line.startswith('- [x]')}
-        recovery = ['# Queued verification recovery', '',
-                    'These tasks are queued; no recovery worker or human approval is implied.', '']
-        for result in rows:
-            for task in (result.get('record') or {}).get('verification_resolution', {}).get('tasks', []):
-                question = ' '.join(task['question'].split())
-                line = f"- [ ] `{result['doi']}` — {task['type']}: {question}"
-                recovery.append(line.replace('- [ ]', '- [x]', 1) if line in checked else line)
-        recovery_path.write_text('\n'.join(recovery) + '\n')
+        write_task_files(output, rows)
         return {'rows':rows, 'index':state['index'] + 1}
 
     graph = StateGraph(DeskState)

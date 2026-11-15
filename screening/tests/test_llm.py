@@ -180,7 +180,7 @@ def test_empty_backend_response_unloads_before_bounded_recovery(monkeypatch):
                                    prompt_eval_count=1, eval_count=1)
 
         def generate(self, **kwargs):
-            assert kwargs == {'model': 'qwen3:4b', 'keep_alive': 0}
+            assert kwargs == {'model': Config().model_for('reader.step', 'small'), 'keep_alive': 0}
             self.recovered = True
 
     monkeypatch.setattr('ollama.Client', Client)

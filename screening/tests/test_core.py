@@ -83,7 +83,7 @@ def test_value_probs_from_token_logprobs():
 def test_model_for_tiers():
     from config import Config
     c = Config()
-    assert c.model_for("reader.step", "small") == "qwen3:4b"
+    assert c.model_for("reader.step", "small") == c.models["small"]["reader"]
     assert c.model_for("critic.final", "large") == "gpt-oss:20b"
     for tier in c.models:  # the Critic must not share the Reader's model family
         assert c.models[tier]["critic"].split(":")[0][:4] != c.models[tier]["reader"].split(":")[0][:4]
@@ -109,3 +109,20 @@ def test_quotes_accept_typographic_hyphens_but_reject_broken_words():
     paper = {'text': 'Individual non\u2010household contacts were sampled daily.'}
     assert quote_in_paper('Individual non-household contacts were sampled daily.', paper)
     assert not quote_in_paper('Individual non-household con- tacts were sampled daily.', paper)
+
+
+def test_pooled_vector_surveillance_is_eligible_but_pooled_host_data_is_not():
+    from core.rules import assess_eligibility, derive_label
+    base = {'in_domain': 'yes', 'empirical': 'new_data'}
+    pooled = assess_eligibility({**base, 'granularity': 'pooled_vector'})
+    assert pooled['status'] == 'eligible' and 'pooled vector' in pooled['rule']
+    assert assess_eligibility({**base, 'granularity': 'aggregate'})['label'] == 'NA'
+    fields = {k: 'present' for k in ('Pathogen', 'TimeDays', 'Biomarker', 'BiomarkerQuantity', 'AssayType',
+                                     'Units', 'DOI', 'IndivSpecies')} | {'IndivID': 'assignable'}
+    label = derive_label({**base, 'granularity': 'pooled_vector', 'data_exists': 'yes', 'access': 'public'}, fields)
+    assert label[0] == 'DE'
+
+
+def test_granularity_schema_offers_pooled_vector():
+    from core.schema import FACT_VALUES
+    assert 'pooled_vector' in FACT_VALUES['granularity']

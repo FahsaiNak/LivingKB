@@ -210,7 +210,7 @@ def test_hybrid_preflight_checks_only_local_models(monkeypatch):
     import ollama
     from run_demo import check_ollama
     cfg = Config(backend='hybrid')
-    names = {cfg.model_for(role,tier) for role in ('router','planner','librarian','locator','critic')
+    names = {cfg.model_for(role,tier) for role in ('router','planner','librarian','locator','critic','figure_inspector')
              for tier in cfg.models}
     monkeypatch.setattr(ollama, 'list', lambda:SimpleNamespace(models=[SimpleNamespace(model=m) for m in names]))
     check_ollama(cfg)

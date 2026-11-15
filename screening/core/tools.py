@@ -21,16 +21,17 @@ URL_RE = re.compile(r"https?://[^\s)>\]]+")
 # Which tools each role may call (AutoCodeRover-style section-aware search for the Reader).
 ROLE_TOOLS = {
     "reader": ["list_sections", "read_section", "search_paper", "read_required_context", "read_data_provenance_context", "schema_vocabulary"],
-    "locator": ["read_section", "find_data_links", "list_repo_files", "peek_table", "verify_data_access", "list_data_sources", "schema_vocabulary"],
+    "locator": ["read_section", "find_data_links", "list_repo_files", "peek_table", "verify_data_access", "inspect_figure", "list_data_sources", "schema_vocabulary"],
     "librarian": ["kb_lookup", "schema_vocabulary"],
 }
 
 
 class ToolBox:
-    def __init__(self, paper, agent, attempt, fixtures=FIXTURES, backend=None):
+    def __init__(self, paper, agent, attempt, fixtures=FIXTURES, backend=None, ctx=None, tier='small'):
         self.paper, self.agent, self.attempt = paper, agent, attempt
         self.fixtures = fixtures
         self.backend = backend
+        self.ctx, self.tier = ctx, tier  # ctx gives figure inspection its vision model
         self.calls = []  # new tool_log entries made through this box
 
     # ------------------------------------------------------------ dispatch
@@ -177,6 +178,18 @@ class ToolBox:
         from .data_access import inspect_source
         return inspect_source(self, url, file, section, table, figure,
                               id_column, time_column, value_column, relevance_quote, sheet, row_offset)
+
+    def _t_inspect_figure(self, section, figure, relevance_quote=''):
+        """Look at a figure image (vision model). verify_data_access runs the same check."""
+        from .data_access import figure_caption
+        from .figures import inspect
+        if self.ctx is None:
+            return {'error': 'figure inspection is not available in this run'}
+        caption = figure_caption(self, section, figure)
+        if caption is None:
+            return {'error': 'named figure caption not found in the validated paper'}
+        record = inspect(self.paper, self.ctx, figure, caption, self.tier)
+        return {k: record[k] for k in ('status', 'reasons', 'answer', 'image') if k in record}
 
     # ------------------------------------------------------------ KB tools
     def _t_kb_lookup(self, query):

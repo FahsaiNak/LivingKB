@@ -28,6 +28,8 @@ def main():
     ap.add_argument('--offline', action='store_true', help='acquisition uses cached responses; hybrid model inference still requires internet')
     ap.add_argument('--prepare-only', action='store_true', help='build the validated inbox without making model calls')
     ap.add_argument('--resume', action='store_true', help='resume the specified output run; preserve completed screening results')
+    ap.add_argument('--reuse-preparation', type=Path, metavar='RUN_DIR',
+                    help='take preparation results from an earlier run instead of preparing again')
     ap.add_argument('--reference-labels', type=Path, help='post-hoc evaluation only; never given to screening or curator')
     ap.add_argument('--interactive', action='store_true', help='answer new curator questions; otherwise keep them pending')
     args = ap.parse_args()
@@ -69,7 +71,8 @@ def main():
     else:
         screen_fn = screen
     rows = run_desk(args.desk, args.inbox, args.output, tools.prepare, screen_fn,
-                    acquire_fn=None if args.prepare_only else lambda pid:data_for(pid).acquire(), resume=args.resume)
+                    acquire_fn=None if args.prepare_only else lambda pid:data_for(pid).acquire(), resume=args.resume,
+                    reuse_preparation=args.reuse_preparation)
     if args.reference_labels:
         labels = json.loads(args.reference_labels.read_text())
         metrics = evaluate_predictions(rows, labels)

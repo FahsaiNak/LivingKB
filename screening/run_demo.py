@@ -50,7 +50,7 @@ def check_ollama(cfg):
     have |= {h.removesuffix(":latest") for h in have}
     tiers = list(cfg.models) if cfg.tiering else [cfg.default_tier]
     needed = {m for t in tiers for role, m in cfg.models[t].items()
-              if cfg.backend != 'hybrid' or role != 'reader'}
+              if m and (cfg.backend != 'hybrid' or role != 'reader')}
     missing = sorted(m for m in needed if m not in have)
     if missing:
         raise SystemExit("Missing models. Run:\n" + "\n".join(f"  ollama pull {m}" for m in missing))

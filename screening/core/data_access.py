@@ -8,8 +8,52 @@ from pathlib import PurePosixPath
 from .paper import normalize
 
 
+WIDE = '(each column is an individual)'
+_VALUE = re.compile(r'^\s*[<>≤≥]?\s*-?\d')
+
+
+def header_index(head):
+    """Index of the header row, skipping leading title rows that have fewer than two filled cells."""
+    for i, row in enumerate(head[:4]):
+        if sum(1 for cell in row if str(cell or '').strip()) >= 2:
+            return i
+    return 0
+
+
+def table_header(head):
+    """(title text above the header, header cells) of a preview."""
+    if not isinstance(head, list) or not head:
+        return '', []
+    i = header_index(head)
+    title = ' '.join(str(c).strip() for row in head[:i] for c in row if str(c or '').strip())
+    return title, [str(x or '').strip() for x in head[i]]
+
+
+def _verify_wide(head, i, result, columns):
+    """Wide layout: a time column plus one column per individual, values in the cells."""
+    title, header = table_header(head)
+    time = columns.get('time', '')
+    if not time or time not in header:
+        return {**result, 'reason': 'map the time column to an exact preview header for a wide table'}
+    t = header.index(time)
+    individuals = [(j, name) for j, name in enumerate(header) if name and j != t]
+    counts = {name: sum(1 for row in head[i + 1:] if len(row) > j and str(row[t] or '').strip()
+                        and _VALUE.match(str(row[j] or ''))) for j, name in individuals}
+    if not any(n >= 2 for n in counts.values()):
+        return {**result, 'reason': 'wide preview does not show repeated numeric measurements for an individual column'}
+    shown = ', '.join(name for _, name in individuals[:8]) + (' …' if len(individuals) > 8 else '')
+    return {**result, 'status': 'verified', 'access': 'public', 'method_status': 'preview_verified',
+            'layout': 'wide', 'columns': {'individual_id': f'{WIDE}: {shown}', 'time': time,
+                                          'measurement': columns.get('measurement') if columns.get('measurement') not in ('', WIDE) else (title or 'cell values')}}
+
+
 def verify_table(head, location, columns, method):
-    """Verify mapped columns and repeated individual measurements in a small preview."""
+    """Verify mapped columns and repeated individual measurements in a small preview.
+
+    Long tables map individual, time and measurement columns. Wide tables (one column per
+    individual) set individual_id to WIDE and map only the time column. Title rows above
+    the header are skipped.
+    """
     if isinstance(head, str):
         head = list(csv.reader(io.StringIO(head)))
     result = {'status': 'unverified', 'location': location, 'preview': head,
@@ -17,17 +61,21 @@ def verify_table(head, location, columns, method):
               'columns': columns, 'verification_scope': 'structure_only'}
     if not isinstance(head, list) or len(head) < 3:
         return {**result, 'reason': 'preview needs a header and repeated measurements'}
-    header = [str(x or '').strip() for x in head[0]]
+    i = header_index(head)
+    if set(columns) == {'individual_id', 'time', 'measurement'} and columns['individual_id'] == WIDE:
+        return _verify_wide(head, i, result, columns)
+    header = [str(x or '').strip() for x in head[i]]
     if set(columns) != {'individual_id', 'time', 'measurement'} or any(
             not value or value not in header for value in columns.values()):
-        return {**result, 'reason': 'map individual_id, time and measurement to exact preview headers'}
+        return {**result, 'reason': 'map individual_id, time and measurement to exact preview headers '
+                                    f'(or individual_id={WIDE!r} when each column is one individual)'}
     if re.fullmatch(r'(?i)(?:original|source)[_ ]study',columns['individual_id']):
         return {**result,'reason':'original/source study identifies a study, not an individual'}
     indices = {k: header.index(v) for k, v in columns.items()}
     if len(set(indices.values())) != 3:
         return {**result, 'reason': 'individual, time and measurement must be distinct columns'}
     seen = {}
-    for row in head[1:]:
+    for row in head[i + 1:]:
         if len(row) <= max(indices.values()):
             continue
         ident, time, value = (row[indices[k]] for k in ('individual_id', 'time', 'measurement'))
@@ -58,28 +106,48 @@ def inspect_source(box, url='', file='', section='', table='', figure='',
             if preview.get(key):
                 location[key] = preview[key]
         return verify_table(preview.get('head'), location, columns, method)
-    body = next((v for k, v in box.paper['sections'].items() if normalize(k) == normalize(section)), '')
     marker = table or figure
-    match = re.search(r'(?im)^[#* \t]*' + re.escape(marker) + r'(?![\w])', body) if marker else None
-    if not body or not match:
+    body = figure_caption(box, section, marker) if marker else None
+    if body is None:
         return {'status': 'unverified', 'reason': 'named table/figure caption not found in the validated paper'}
-    rest = body[match.end():]
-    boundary = re.search(r'(?im)^[#* \t]*(?:table|fig(?:ure)?\.?)\s+[sS]?\d+|^## ', rest)
-    body = body[match.start():match.end() + boundary.start()] if boundary else body[match.start():]
     if not relevance_quote or len(relevance_quote) < 30 or normalize(relevance_quote) not in normalize(body):
         return {'status': 'unverified', 'reason': 'provide an exact source quote identifying the relevant data'}
     location = {'paper_id': box.paper['id'], 'section': section,
                 'table' if table else 'figure': marker}
     if figure:
         # Caption access is not visual inspection of axes, scales or plotted points.
-        return {'status': 'source_verified', 'access': 'public', 'location': location,
-                'preview': relevance_quote, 'extraction_method': 'digitize_figure',
-                'method_status': 'suggested', 'verification_scope': 'caption_only',
-                'reason': 'figure location found; visual confirmation of individual trajectories and axes required'}
+        caption_only = {'status': 'source_verified', 'access': 'public', 'location': location,
+                        'preview': relevance_quote, 'extraction_method': 'digitize_figure',
+                        'method_status': 'suggested', 'verification_scope': 'caption_only',
+                        'reason': 'figure location found; visual confirmation of individual trajectories and axes required'}
+        if getattr(box, 'ctx', None) is None:
+            return caption_only
+        from .figures import inspect
+        visual = inspect(box.paper, box.ctx, figure, body, box.tier)
+        if visual['status'] == 'verified':
+            return {**caption_only, 'status': 'verified', 'location': {**location, 'page': visual['image']['page']},
+                    'method_status': 'visually_verified', 'verification_scope': 'figure_image',
+                    'reason': None, 'visual_inspection': visual}
+        if visual['status'] == 'rejected':
+            return {'status': 'unverified', 'location': location, 'visual_inspection': visual,
+                    'reason': 'visual inspection: ' + '; '.join(visual['reasons'])}
+        return {**caption_only, 'visual_inspection': visual,
+                'reason': caption_only['reason'] + ' (visual check: ' + '; '.join(visual['reasons']) + ')'}
     lines = [line.strip() for line in body.splitlines() if '|' in line]
     rows = [[cell.strip() for cell in line.strip('|').split('|')] for line in lines
             if not all(c in '|:- \t' for c in line)]
     return verify_table(rows[:12], location, columns, 'parse_paper_table')
+
+
+def figure_caption(box, section, marker):
+    """Text of the named table/figure caption in the section, or None when it is not there."""
+    body = next((v for k, v in box.paper['sections'].items() if normalize(k) == normalize(section)), '')
+    match = re.search(r'(?im)^[#* \t]*' + re.escape(marker) + r'(?![\w])', body) if marker else None
+    if not body or not match:
+        return None
+    rest = body[match.end():]
+    boundary = re.search(r'(?im)^[#* \t]*(?:table|fig(?:ure)?\.?)\s+[sS]?\d+|^## ', rest)
+    return body[match.start():match.end() + boundary.start()] if boundary else body[match.start():]
 
 
 def assess_access(facts, tool_log, source_reviews=None):

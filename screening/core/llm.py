@@ -73,25 +73,25 @@ class OllamaLLM:
         self.backend_error = None
 
     def complete(self, role, paper_id, system, user, schema, temperature=0.0,
-                 tier="small", want_probs=False):
+                 tier="small", want_probs=False, images=None):
         # Owner agents may run concurrently; model residency must not.
         with _inference_lock:
             if self.backend_error:
                 raise LLMBackendError(self.backend_error)
             try:
                 return self._complete(role, paper_id, system, user, schema,
-                                      temperature, tier, want_probs)
+                                      temperature, tier, want_probs, images)
             except LLMBackendError as exc:
                 self.backend_error = str(exc)
                 raise
 
     def _complete(self, role, paper_id, system, user, schema, temperature,
-                  tier, want_probs):
+                  tier, want_probs, images=None):
         model = self.cfg.model_for(role, tier)
         system += "\n\nReturn one complete JSON object matching this schema:\n" + json.dumps(schema)
+        message = {"role": "user", "content": user, **({"images": list(images)} if images else {})}
         kwargs = dict(model=model, format=schema, keep_alive=0,
-                      messages=[{"role": "system", "content": system},
-                                {"role": "user", "content": user}],
+                      messages=[{"role": "system", "content": system}, message],
                       options={"temperature": temperature,
                                "num_ctx": self.cfg.critic_num_ctx if role.split(".")[0] == "critic" else self.cfg.num_ctx,
                                "num_predict": self.cfg.num_predict})
@@ -164,8 +164,11 @@ class NvidiaLLM:
         self.APIError = openai.APIError
 
     def complete(self, role, paper_id, system, user, schema, temperature=None,
-                 tier='small', want_probs=False):
+                 tier='small', want_probs=False, images=None):
         import jsonschema
+
+        if images:
+            raise LLMError(f'{role}: images are only supported by local Ollama models')
 
         # One shared process-wide gate across both models and all papers.
         # Conservative pacing is not a guarantee of NVIDIA's account quota.
@@ -277,7 +280,7 @@ class MockLLM:
         self.lock = threading.Lock()  # LangGraph may run owner agents in parallel
 
     def complete(self, role, paper_id, system, user, schema, temperature=0.0,
-                 tier="small", want_probs=False):
+                 tier="small", want_probs=False, images=None):
         with self.lock:
             queue = self.script.get(paper_id, {}).get(role)
             i = self.cursor.get((paper_id, role), 0)

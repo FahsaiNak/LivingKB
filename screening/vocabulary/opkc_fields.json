@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source": "https://openpkcommons.org/charts/data_standard/",
   "policy": "Aliases are candidates, never data evidence. Scope, KB coverage and access policy are separate.",
   "fields": {
@@ -132,7 +132,7 @@
       ]
     },
     "IndivID": {
-      "definition": "Existing anonymized individual ID, or assignable with evidence that individuals remain distinguishable and a plan.",
+      "definition": "Existing anonymized individual ID, or assignable with evidence that individuals remain distinguishable and a plan. For pooled vector surveillance, the trap/site (collection unit) identifier is the unit followed over time.",
       "aliases": [
         "Code",
         "Ind",
@@ -140,15 +140,21 @@
         "Participant",
         "patient",
         "animal ID",
-        "ear tag"
+        "ear tag",
+        "trap",
+        "trap ID",
+        "site",
+        "collection site"
       ],
       "evidence_required": "Code/Ind or another identifier must distinguish the same individual across samples; assignment needs an evidenced plan.",
       "counterexamples": [
-        "Row order, sample IDs without patient linkage, and pooled groups do not establish individual identity."
+        "Row order, sample IDs without patient linkage, and pooled host samples do not establish individual identity.",
+        "A pool ID alone is not a unit followed over time; link pools to their trap/site."
       ],
-      "context_pattern": "(?i)participant|patient|individual|ear tag|study ID|animal|\\bCode\\b",
+      "context_pattern": "(?i)participant|patient|individual|ear tag|study ID|animal|\\bCode\\b|\\btrap|collection site",
       "allowed_derivations": [
-        "Assign a stable anonymized identifier only from evidenced individual-level linkage; retain the assignment plan."
+        "Assign a stable anonymized identifier only from evidenced individual-level linkage; retain the assignment plan.",
+        "For pooled vector surveillance, use the trap/site identifier linked to each pool; record that the unit is a vector pool."
       ]
     },
     "IndivSpecies": {
@@ -160,13 +166,15 @@
         "cow",
         "ferret",
         "macaque",
-        "mosquito"
+        "mosquito",
+        "tick",
+        "sandfly"
       ],
       "evidence_required": "Methods explicitly identifies the species of the measured hosts/vectors.",
       "counterexamples": [
         "Do not infer host species from author affiliations, geography or the pathogen alone."
       ],
-      "context_pattern": "(?i)human|patient|participant|ferret|cows?|cattle|macaque|mosquito|animal",
+      "context_pattern": "(?i)human|patient|participant|ferret|cows?|cattle|macaque|mosquito|tick|sandfl|animal",
       "allowed_derivations": [
         "Normalize an explicitly identified host species; never infer it solely from the pathogen."
       ]

@@ -14,6 +14,10 @@ def necessary_ok(necessary):
     return assess_compatibility(necessary)['status'] == 'ready'
 
 
+# A trap/site followed over time with quantitative per-pool values is OPKC's unit for vectors.
+ELIGIBLE_GRANULARITY = {'individual_longitudinal', 'pooled_vector'}
+
+
 def assess_eligibility(values):
     """Scientific eligibility does not depend on compatibility, KB coverage or access."""
     v = values.get
@@ -23,10 +27,12 @@ def assess_eligibility(values):
         label, rule, deciding = 'NA', 'R1b: no individual longitudinal kinetics', ['granularity']
     elif v('empirical') == 'model_only':
         label, rule, deciding = 'MO', 'R2: modeling only', ['empirical']
-    elif v('in_domain') != 'yes' or v('empirical') not in {'new_data', 'reuses_others'} or v('granularity') != 'individual_longitudinal':
+    elif v('in_domain') != 'yes' or v('empirical') not in {'new_data', 'reuses_others'} or v('granularity') not in ELIGIBLE_GRANULARITY:
         label, rule, deciding = 'DME', 'R0: scientific eligibility uncertain', ['in_domain', 'empirical', 'granularity']
     else:
-        return {'status': 'eligible', 'label': None, 'rule': 'Scientific inclusion established', 'deciding': []}
+        rule = ('Scientific inclusion established (pooled vector surveillance)' if v('granularity') == 'pooled_vector'
+                else 'Scientific inclusion established')
+        return {'status': 'eligible', 'label': None, 'rule': rule, 'deciding': []}
     return {'status': 'uncertain' if label == 'DME' else 'ineligible',
             'label': label, 'rule': rule, 'deciding': deciding}
 

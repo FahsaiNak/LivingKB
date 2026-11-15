@@ -36,23 +36,23 @@ def test_targeted_context_finds_methods_beyond_first_keyword_matches():
     assert any(x['section'] == 'Methods' for x in result['snippets']['Units'])
 
 
-def test_retry_opens_previously_unvisited_worksheet():
+def test_first_pass_ranks_pathogen_sheets_by_name_and_content():
     from core.inspection import inspect_data
     class Backend:
         def data_sources(self):
             return {'status': 'complete', 'sources': [{'url': 'https://example.org/data', 'file': 'raw.xlsx', 'format': '.xlsx'}]}
         def peek_table(self, url, file, sheet=None):
-            return {'sheet': sheet or 'Notes', 'sheets': ['Notes', 'Notes2', 'Notes3', 'Viral Load'],
-                    'head': [['id', 'day', 'copies/mL'], ['A', 0, 100], ['A', 1, 10]] if sheet == 'Viral Load' else [['Notes only']]}
+            heads = {'Fig_4b': [['', 'Viral RT-qPCR (TCID50 equivalent/ml)'], ['DAY', 'Cow #4', 'Cow #11'], ['1', '10', '20'], ['2', '30', '40']],
+                     'Viral Load': [['id', 'day', 'copies/mL'], ['A', 0, 100], ['A', 1, 10]],
+                     'Fig_6a': [['', 'VN antibody titer'], ['DAY', 'Cow #4'], ['1', '8']]}
+            return {'sheet': sheet or 'Notes', 'sheets': ['Notes', 'Notes2', 'Notes3', 'Fig_6a', 'Fig_4b', 'Viral Load'],
+                    'head': heads.get(sheet, [['Notes only']])}
     class LLM:
         def complete(self, *args, **kwargs):return {'mappings': []}
     ctx = SimpleNamespace(cfg=Config(), llm=LLM(), tool_backend=Backend())
-    state = init_state('p1');first = inspect_data(state, ctx);state.update(first)
-    assert not any(p.get('sheet') == 'Viral Load' for p in first['inspection']['previews'])
-    state.update(replans=1, missing_fields=['BiomarkerQuantity'])
-    recovered = inspect_data(state, ctx)
-    assert any(p.get('sheet') == 'Viral Load' for p in recovered['inspection']['previews'])
-    assert recovered['inspection']['followup_previews'] <= Config().max_followup_previews
+    first = inspect_data(init_state('p1'), ctx)
+    opened = {p.get('sheet') for p in first['inspection']['previews']}
+    assert {'Fig_4b', 'Viral Load'} <= opened and 'Fig_6a' not in opened   # antibody sheet ranked down
 
 
 def _review_case(column='log10_copies_per_mL'):

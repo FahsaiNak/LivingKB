@@ -230,10 +230,13 @@ def test_desk_writes_checkable_contact_tasks_without_resetting_checks(tmp_path):
                 'human_tasks': [{'type': 'request_data', 'question': 'Contact the authors.'}]}
     run_desk(desk, inbox, out, prepare, screen)
     tasks = out/'human_tasks.md'
-    assert '- [ ] `10.1000/one`' in tasks.read_text()
-    tasks.write_text(tasks.read_text().replace('- [ ]', '- [x]'))
+    text = tasks.read_text()
+    assert '## 000 · ' in text and '10.1000/one' in text
+    assert '- [ ] Send the data request' in text
+    tasks.write_text(text.replace('- [ ] Send the data request', '- [x] Send the data request'))
     run_desk(desk, inbox, out, prepare, screen, resume=True)
-    assert '- [x] `10.1000/one`' in tasks.read_text()
+    text = tasks.read_text()
+    assert '- [x] Send the data request' in text and '- [ ] Find the corresponding author' in text
 
 
 def test_backend_failure_preserves_partial_and_stops_remaining_desk(tmp_path):
@@ -279,3 +282,21 @@ def test_technical_recovery_has_own_desk_status_and_queue(tmp_path):
     resumed=run_desk(desk,tmp_path/'inbox',output,lambda doi:pytest.fail('Do not silently rerun queued recovery.'),
                      lambda pid:pytest.fail('Do not silently rerun queued recovery.'),resume=True)
     assert resumed==rows
+
+
+def test_reused_preparation_screens_without_preparing_again(tmp_path):
+    desk=tmp_path/'desk.json';desk.write_text(json.dumps([{'doi':'10.1000/one'},{'doi':'10.1000/two'}]))
+    inbox=tmp_path/'inbox'
+    def prepare(doi):
+        if doi.endswith('two'):
+            return {'doi':doi,'delivered':False,'status':'awaiting_full_text','reason':'no full text'}
+        return publish(inbox,doi=doi)
+    first=run_desk(desk,inbox,tmp_path/'old',prepare,None)
+    assert [r['status'] for r in first]==['prepared','awaiting_full_text']
+    screened=[]
+    def screen(pid):
+        screened.append(pid);return {'label':{'status':'NA','derived':'NA'},'review':{'required':False,'curator':None}}
+    rows=run_desk(desk,inbox,tmp_path/'new',lambda *a,**k:pytest.fail('must not prepare again'),screen,
+                  reuse_preparation=tmp_path/'old')
+    assert [r['status'] for r in rows]==['screened','awaiting_full_text'] and len(screened)==1
+    assert rows[0]['preparation']['reused_from']==str(tmp_path/'old')

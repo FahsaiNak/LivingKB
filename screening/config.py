@@ -19,14 +19,14 @@ class Config:
     # from the Reader in the same tier.
     models: dict = field(default_factory=lambda: {
         "small": {
-            "router": "granite4.1:3b", "planner": "granite4.1:3b", "librarian": "granite4.1:3b",
-            "reader": "qwen3:4b", "locator": "qwen3:4b",
-            "critic": "gemma4:12b",
+            "router": "qwen3:8b", "planner": "qwen3:14b", "librarian": "qwen3:8b",
+            "reader": "qwen3:14b", "locator": "qwen3:8b",
+            "critic": "gpt-oss:20b", "figure_inspector": "qwen3.8:latest",
         },
         "large": {
-            "router": "granite4.1:3b", "planner": "granite4.1:3b", "librarian": "granite4.1:3b",
-            "reader": "gemma4:12b", "locator": "qwen3:8b",
-            "critic": "gpt-oss:20b",
+            "router": "qwen3:8b", "planner": "qwen3:14b", "librarian": "qwen3:8b",
+            "reader": "qwen3.6:27b", "locator": "qwen3:14b",
+            "critic": "gpt-oss:20b", "figure_inspector": "qwen3.8:latest",
         },
     })
     # "tier" selects resources only; "off" uses default_tier. Both run the full loop.
@@ -53,9 +53,12 @@ class Config:
                            for tier, roles in self.models.items()}
 
     def model_for(self, role, tier):
-        return self.models.get(tier, self.models["small"])[role.split(".")[0]]
+        # figure_inspector is optional: None (or absent) disables visual figure checks.
+        models = self.models.get(tier, self.models["small"])
+        name = role.split(".")[0]
+        return models.get(name) if name == "figure_inspector" else models[name]
 
 
 # Rough parameter counts (billions) for a hardware-free cost proxy in mock runs.
 MODEL_SIZE_B = {"granite4.1:3b": 3, "qwen3:4b": 4, "qwen3:8b": 8, "gemma4:12b": 12, "gpt-oss:20b": 20,
-                "z-ai/glm-5.3-flash": 320, "deepseek-ai/deepseek-v4.1-flash": 552}
+                "qwen3.8:latest": 27, "z-ai/glm-5.3-flash": 320, "deepseek-ai/deepseek-v4.1-flash": 552}
