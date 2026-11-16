@@ -17,26 +17,41 @@ def test_exclusion_quoted_only_from_introduction_or_review_text_is_rejected():
 
 def test_exclusion_from_this_studys_sections_and_non_exclusions_pass():
     methods = [{'quote': 'Patients returned each day for 7 days.'}]
-    assert exclusion_issue('granularity', 'aggregate', methods, PAPER, {}) is None
+    assert exclusion_issue('granularity', 'aggregate', methods, PAPER, {}) is None   # 'day' sampling wording
     intro = [{'quote': 'However, all analyses were based on a single viremia value per individual.'}]
     assert exclusion_issue('granularity', 'individual_longitudinal', intro, PAPER, {}) is None
 
 
-def test_granularity_exclusion_conflicting_with_a_verified_relevant_source():
-    state = {'tool_log': [{'id': 'locator-0-4', 'tool': 'verify_data_access', 'result': {'status': 'verified'}}],
-             'source_reviews': {'locator-0-4': {'status': 'relevant'}}}
+def test_granularity_exclusion_conflicts_with_any_verified_source():
+    # Source review never runs for excluded papers, so verification alone is the conflict.
+    state = {'tool_log': [{'id': 'locator-0-4', 'tool': 'verify_data_access', 'result': {'status': 'verified'}}]}
     issue = exclusion_issue('granularity', 'aggregate', [{'quote': 'Patients returned each day for 7 days.'}], PAPER, state)
     assert 'locator-0-4' in issue
 
 
-def test_no_data_requires_a_finished_inspection():
+STATEMENT = {'text': PAPER['text'] + '## Data availability\nIndividual-level data are not available.\n'}
+
+
+def test_no_data_requires_an_explicit_statement_and_a_finished_inspection():
+    done = {'inspection': {'status': 'complete', 'previews': [{'url': 'u', 'file': 'f.csv'}]}}
+    # Failed searches or rejected figures (tool evidence only) never establish absence.
+    assert 'explicit statement' in exclusion_issue('data_exists', 'no', [{'tool_call_id': 'x'}], PAPER, done)
+    stated = [{'quote': 'Individual-level data are not available.'}]
+    assert exclusion_issue('data_exists', 'no', stated, STATEMENT, done) is None
     budget = {'inspection': {'status': 'budget_limited', 'previews': []}}
-    assert 'budget_limited' in exclusion_issue('data_exists', 'no', [{'tool_call_id': 'locator-0-1'}], PAPER, budget)
+    assert 'budget_limited' in exclusion_issue('data_exists', 'no', stated, STATEMENT, budget)
     unseen = {'inspection': {'status': 'complete', 'previews': [
         {'url': 'u', 'file': 'f.xlsx', 'sheet': 'Fig_2a', 'sheets': ['Fig_2a', 'Fig_4b', 'Fig_4c']}]}}
-    assert '2 workbook sheets' in exclusion_issue('data_exists', 'no', [{'tool_call_id': 'x'}], PAPER, unseen)
-    done = {'inspection': {'status': 'complete', 'previews': [{'url': 'u', 'file': 'f.csv'}]}}
-    assert exclusion_issue('data_exists', 'no', [{'tool_call_id': 'x'}], PAPER, done) is None
+    assert '2 workbook sheets' in exclusion_issue('data_exists', 'no', stated, STATEMENT, unseen)
+
+
+def test_granularity_exclusion_needs_a_quote_about_sampling():
+    paper = {'text': PAPER['text'] + '## Methods\nNo statistical methods were used to predetermine sample size.\n'
+                                     'Each patient contributed one sample at admission.\n'}
+    vague = [{'quote': 'No statistical methods were used to predetermine sample size.'}]
+    assert 'how often' in exclusion_issue('granularity', 'individual_single_timepoint', vague, paper, {})
+    clear = [{'quote': 'Each patient contributed one sample at admission.'}]
+    assert exclusion_issue('granularity', 'individual_single_timepoint', clear, paper, {}) is None
 
 
 WIDE_SHEET = [[None, 'Viral RT-qPCR (TCID50 equivalent/ml)', None, None],
@@ -62,3 +77,20 @@ def test_long_table_below_a_title_row_still_verifies():
     head = [['Supplementary Table 2'], ['id', 'day', 'copies/mL'], ['A', 0, 100], ['A', 1, 10]]
     result = verify_table(head, {}, {'individual_id': 'id', 'time': 'day', 'measurement': 'copies/mL'}, 'read_csv')
     assert result['status'] == 'verified'
+
+
+def test_wide_layout_rejects_variable_headers_and_sentence_fragments():
+    long_as_wide = [['Study', 'Code', 'Age', 'Sex', 'Viremia'], ['A', 'P1', '12', 'M', '5.1'],
+                    ['A', 'P1', '12', 'M', '4.2'], ['A', 'P2', '30', 'F', '6.0']]
+    mapping = {'individual_id': WIDE, 'time': 'Study', 'measurement': WIDE}
+    result = verify_table(long_as_wide, {}, mapping, 'read_csv')
+    assert result['status'] == 'unverified' and 'look like variables' in result['reason']
+    fragments = [['Day', 'A negative sample for each analyte tested, will be displayed as half', 'IL-6'],
+                 ['1', '2', '3'], ['2', '4', '5']]
+    assert verify_table(fragments, {}, {'individual_id': WIDE, 'time': 'Day', 'measurement': WIDE}, 'x')['status'] == 'unverified'
+
+
+def test_study_design_sentences_describe_aggregate_data():
+    paper = {'text': '## Results\nThe studies we included in the meta-analysis had a moderate risk of bias.\n'}
+    quote = [{'quote': 'The studies we included in the meta-analysis had a moderate risk of bias.'}]
+    assert exclusion_issue('granularity', 'aggregate', quote, paper, {}) is None

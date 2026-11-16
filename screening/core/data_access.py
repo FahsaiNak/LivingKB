@@ -29,6 +29,20 @@ def table_header(head):
     return title, [str(x or '').strip() for x in head[i]]
 
 
+_ID_LIKE = re.compile(r'(?i)\d|#|\b(?:case|patient|participant|subject|volunteer|donor|animal|cow|ferret|macaque|'
+                      r'mouse|pig|id|p\d|s\d|trap|site)\b')
+_VARIABLE = re.compile(r'(?i)^(?:age|sex|gender|study|serotype|serology|code|doi|plt|platelets?|viremia|viraemia|ns1|'
+                       r'titer|titre|ct|load|value|mean|median|sd|se|group|treatment|dose|weight|temperature|score|'
+                       r'result|status|outcome|unit|units|date|time|day|days|hours?|notes?|comments?)\b')
+
+
+def _looks_like_individual(name):
+    """A wide-table column header that names one individual (Cow #4, Case 2, P01), not a variable."""
+    name = name.strip()
+    return (0 < len(name) <= 40 and not _VARIABLE.match(name) and bool(_ID_LIKE.search(name))
+            and len(name.split()) <= 5)
+
+
 def _verify_wide(head, i, result, columns):
     """Wide layout: a time column plus one column per individual, values in the cells."""
     title, header = table_header(head)
@@ -37,6 +51,9 @@ def _verify_wide(head, i, result, columns):
         return {**result, 'reason': 'map the time column to an exact preview header for a wide table'}
     t = header.index(time)
     individuals = [(j, name) for j, name in enumerate(header) if name and j != t]
+    if not individuals or sum(_looks_like_individual(n) for _, n in individuals) < max(2, len(individuals) * 0.8):
+        return {**result, 'reason': 'wide layout needs one column per individual (e.g. "Cow #4", "Case 2", "P01"); '
+                                    'these headers look like variables, so map a long table instead'}
     counts = {name: sum(1 for row in head[i + 1:] if len(row) > j and str(row[t] or '').strip()
                         and _VALUE.match(str(row[j] or ''))) for j, name in individuals}
     if not any(n >= 2 for n in counts.values()):

@@ -265,7 +265,7 @@ def reconcile_fields(state, ctx):
     candidates = {k: [] for k in NECESSARY_FIELDS}
     for field, snippets in context['result']['snippets'].items():
         candidates[field] += [{'quote': hit['quote'][:240], 'tool_call_id': context['id']}
-                              for hit in snippets[:2]]
+                              for hit in snippets[:3]]
     candidates['DOI'] = [{'quote': paper['meta']['doi'], 'tool_call_id': context['id']}]
     for source in sources:
         result = source['result']
@@ -281,6 +281,12 @@ def reconcile_fields(state, ctx):
                                    ('AssayType', r'(?i)RT.{0,3}q?PCR|culture|plaque')]:
                 if re.search(pattern, text):
                     candidates[field].insert(0, {'quote': text, 'tool_call_id': source['id']})
+        answer = (result.get('visual_inspection') or {}).get('answer') or {}
+        if result.get('method_status') == 'visually_verified':
+            # The figure inspector copied axis text from the image; it is grounded in the paper.
+            for field, key in [('Biomarker', 'y_axis_label'), ('Units', 'y_axis_units'), ('TimeDays', 'x_axis_label')]:
+                if str(answer.get(key) or '').strip():
+                    candidates[field].insert(0, {'quote': answer[key], 'tool_call_id': source['id']})
         measurement = columns.get('measurement', '')
         if re.search(r'(?i)copies|/m[lL]|log10|Ct|Cq|PFU|TCID', measurement):
             candidates['Units'].insert(0, {'quote': measurement, 'tool_call_id': source['id']})
@@ -315,7 +321,9 @@ def reconcile_fields(state, ctx):
         'Exact text establishes provenance, not scientific sufficiency; select only evidence that supports the field. '
         'DOI is the source publication DOI, not StudyID. StudyID is encouraged, not essential. '
         'Biomarker names what is measured; BiomarkerQuantity is its numeric measurement. '
-        'IndivSpecies is separate from IndivID. IndivID may be assignable only if evidence shows '
+        'IndivSpecies is separate from IndivID. When the IndivID choice is the individual_id column of a '
+        'verified table (including a trap/site column or the individual columns of a wide table), IndivID is '
+        'present; no assignment plan is needed. IndivID may be assignable only if evidence shows '
         'how individuals can be reliably distinguished and identifier_assignments.IndivID explains the plan. '
         'Never assign identity from row order, pooled host samples, or invented patient linkage. '
         'For pooled vector surveillance the trap/site identifier is IndivID when each pool is linked to it. '
@@ -326,7 +334,7 @@ def reconcile_fields(state, ctx):
         'Missing reasons are empty for supported fields. '
         'Do not invent evidence, files, species, units or anchors. Keep quotes under 240 characters.',
         user, schema, tier=state.get('tier', 'small'))
-    fields, evidence, rejected = {}, {}, []
+    fields, evidence, rejected, why = {}, {}, [], {}
     assignments = validated_identifier_assignments(out.get('identifier_assignments', {}), paper, log)
     for field in NECESSARY_FIELDS:
         status = out.get('necessary', {}).get(field, 'missing')
@@ -334,7 +342,8 @@ def reconcile_fields(state, ctx):
         available = {item['evidence_id']: item for item in choices[field]}
         items = [{k: v for k, v in available[item['evidence_id']].items() if k != 'evidence_id'}
                  for item in selected if item.get('evidence_id') in available]
-        if len(items) != len(selected):
+        unknown_ids = len(items) != len(selected)
+        if unknown_ids:
             items = []
         if (status in {'present', 'derivable'} or field == 'IndivID' and status == 'assignable' and 'IndivID' in assignments) and field_mapping_ok(field, items, paper, log):
             fields[field], evidence[field] = status, items
@@ -342,6 +351,11 @@ def reconcile_fields(state, ctx):
             fields[field] = 'missing'
             if status != 'missing':
                 rejected.append(field)
+                why[field] = ('selected evidence IDs are not among this field\'s choices' if unknown_ids else
+                              'no evidence selected' if not selected else
+                              'assignable without a validated identifier-assignment plan' if status == 'assignable' else
+                              f'status {status!r} is not accepted' if status not in {'present', 'derivable'} else
+                              'selected evidence failed the exact-quote or tool-reference check')
     old_quotes = {hit['quote'] for c in state['tool_log'] if c['tool'] == 'read_required_context'
                   for hits in c['result'].get('snippets', {}).values() for hit in hits}
     new_hits = sum(hit['quote'] not in old_quotes for hits in context['result']['snippets'].values() for hit in hits)
@@ -350,7 +364,7 @@ def reconcile_fields(state, ctx):
     return {'facts': facts if state.get('debate_round', 0) != 3 else {}, 'necessary': fields, 'necessary_evidence': evidence,
             'identifier_assignments': assignments,
             'reconciliation': {'status': 'complete', 'new_context_hits': new_hits, 'rejected_fields': rejected,
-                               'missing_reasons': {k: ('Selected field evidence failed the evidence-ID, exact-quote or field-mapping check' if k in rejected else
+                               'missing_reasons': {k: ('Rejected: ' + why.get(k, 'evidence check failed') if k in rejected else
                                     out.get('missing_reasons', {}).get(k) or 'Field not established with valid evidence')
                                                    for k, v in fields.items() if v == 'missing'},
                                'context_tool_call_id': context['id'], 'source_tool_call_ids': [c['id'] for c in sources],

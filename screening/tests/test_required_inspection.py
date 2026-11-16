@@ -83,7 +83,7 @@ def test_reader_cannot_reconcile_units_with_invented_header():
     result = reconcile_fields(state, SimpleNamespace(cfg=Config(), llm=LLM()))
     assert result['necessary']['Units'] == 'missing'
     assert 'Units' in result['reconciliation']['rejected_fields']
-    assert 'failed' in result['reconciliation']['missing_reasons']['Units']
+    assert result['reconciliation']['missing_reasons']['Units'].startswith('Rejected:')
 
 
 def test_missing_field_retry_is_bounded():

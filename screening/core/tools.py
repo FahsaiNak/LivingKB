@@ -98,22 +98,25 @@ class ToolBox:
         return {"error": f"no section '{name}'", "sections": list(self.paper["sections"])}
 
     def _t_read_required_context(self, fields=None, offset=0):
-        patterns = {k:v['context_pattern'] for k,v in VOCABULARY['fields'].items()}
-        snippets = {}
+        """Ranked evidence candidates per required field (see core/field_search.py).
+
+        Retries pass an offset so targeted (missing) fields move on to the next-ranked sentences."""
+        from .field_search import RULES, search
         offset = max(0, min(int(offset), 16))
-        for field, pattern in patterns.items():
-            hits = []
+        # Callers step by 4 per retry; ranked lists step by 2 so the best candidates stay in view.
+        snippets = search(self.paper, fields, offset // 2)
+        for field, spec in VOCABULARY['fields'].items():
+            if field in RULES or field in snippets:
+                continue
+            hits = []   # fields without ranking rules keep the vocabulary keyword search
             for section, body in self.paper['sections'].items():
                 if section.lower() in {'references', 'title'}:
                     continue
-                for match in re.finditer(pattern, body):
+                for match in re.finditer(spec['context_pattern'], body):
                     hits.append({'section': section, 'quote': body[max(0, match.start()-80):match.end()+140]})
-                    if len(hits) >= offset + 12:
+                    if len(hits) >= offset + 4:
                         break
-            if fields and field in fields:
-                focused = sorted(hits, key=lambda h: not re.search(r'(?i)method|assay|supplement|data|measurement', h['section']))[:2]
-                hits = focused + [h for h in hits[offset:offset+4] if h not in focused]
-            snippets[field] = hits[:4]
+            snippets[field] = hits[offset:offset + 4] or hits[:4]
         return {'paper': {k: self.paper['meta'][k] for k in ('doi', 'title')}, 'snippets': snippets}
 
     def _t_search_paper(self, query):

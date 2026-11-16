@@ -110,7 +110,10 @@ figure give section, figure and a quote identifying the data; verify_data_access
 looks at the figure image and verifies it only if it shows readable axes and measured,
 individual-level values over time. inspect_figure (section, figure) shows what the
 figure contains (axes, units, individual series) before you decide. A figure the
-image check cannot confirm stays a curator task.
+image check cannot confirm stays a curator task. A rejected figure only means that
+figure is not usable; it is not evidence that the data do not exist.
+data_exists=no needs an explicit statement that the data are not available or were
+not collected; otherwise use maybe.
 Public access must cite verify_data_access, not a filename or repository listing.
 For explicit on-request data cite the statement's tool result. Before concluding
 no public route, use find_data_links and inspect plausible data links. A statement

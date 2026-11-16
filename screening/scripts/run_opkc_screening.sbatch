@@ -12,6 +12,7 @@
 #                 (default: ollama)
 #   MAX_RESUBMITS times the job requeues itself when walltime runs out     (default: 4)
 #   EVALUATE      1 = score against human labels after the run finishes    (default: 1)
+#   DESK          desk JSON for a subset run (default: screening/fixtures/opkc/desk.json)
 #   REUSE_PREPARATION  earlier run dir; a new RUN_NAME takes its preparation results instead
 #                 of needing run_opkc_prepare.sbatch (e.g. screening/outputs/desk/opkc_all)
 #
@@ -49,6 +50,8 @@ PY="$REPO/.venv/bin/python"
 
 cd "$REPO"
 REUSE_PREPARATION=${REUSE_PREPARATION:-}   # earlier run dir whose preparation is reused as is
+DESK=${DESK:-}                             # desk JSON (default: the OPKC desk in run_desk.py)
+DESK_ARGS=(); [[ -n "$DESK" ]] && DESK_ARGS=(--desk "$DESK")
 if [[ -n "$REUSE_PREPARATION" && ! -f "$REUSE_PREPARATION/summary.json" ]]; then
     echo "REUSE_PREPARATION=$REUSE_PREPARATION has no summary.json"; exit 1
 fi
@@ -99,7 +102,7 @@ echo "Local models OK: $MODELS"
 # Creation mode: deliberately no --kb-index. The run must exist (prepared by
 # run_opkc_prepare.sbatch with the same RUN_NAME and MODE); --resume requires the saved run
 # config to match (same MODE and config.py).
-ARGS=(screening/run_desk.py --mode "$MODE" --output "$OUT")
+ARGS=(screening/run_desk.py --mode "$MODE" --output "$OUT" "${DESK_ARGS[@]}")
 [[ -f "$OUT/run_configuration.json" ]] && ARGS+=(--resume)
 [[ -n "$REUSE_PREPARATION" ]] && ARGS+=(--reuse-preparation "$REUSE_PREPARATION")
 export PYTHONUNBUFFERED=1
@@ -130,7 +133,7 @@ echo "[$(date)] screening exited with status $STATUS"
 
 # ---- Post-hoc evaluation (labels never reach the agents) -------------------------------
 if [[ $STATUS -eq 0 && "$EVALUATE" == "1" ]]; then
-    "$PY" screening/run_desk.py --mode "$MODE" --output "$OUT" --resume \
+    "$PY" screening/run_desk.py --mode "$MODE" --output "$OUT" --resume "${DESK_ARGS[@]}" \
         ${REUSE_PREPARATION:+--reuse-preparation "$REUSE_PREPARATION"} \
         --reference-labels screening/fixtures/opkc/human_labels.json || true
 fi

@@ -68,12 +68,14 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
     output, inbox = Path(output), Path(inbox)
     output.mkdir(parents=True, exist_ok=True)
     entries = load_desk(desk_path)
-    reused = []
+    reused = {}
     if reuse_preparation is not None:
-        reused = json.loads((Path(reuse_preparation)/'summary.json').read_text())
-        if len(reused) != len(entries) or any(row.get('doi') != entry['doi'] for row, entry in zip(reused, entries)
-                                              if entry['doi']):
-            raise ValueError('reused preparation run does not match this desk')
+        # Matched by DOI (or URL), so a subset desk can reuse a full run's preparation.
+        rows = json.loads((Path(reuse_preparation)/'summary.json').read_text())
+        reused = {(row.get('doi') or row.get('url')): row for row in rows}
+        absent = [entry['doi'] or entry.get('url') for entry in entries if (entry['doi'] or entry.get('url')) not in reused]
+        if absent:
+            raise ValueError(f'reused preparation run has no entry for: {absent[:3]}')
     if resume and not (output/'summary.json').exists():
         raise ValueError('resume requires an existing run summary')
     previous = json.loads((output/'summary.json').read_text()) if resume and (output/'summary.json').exists() else []
@@ -94,7 +96,7 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
                 return {k:old[k] for k in ('preparation','record','data_acquisition','status','error')} | {'skip':True}
         report = {}
         if reused:
-            row = reused[state['index']]
+            row = reused[entry['doi'] or entry.get('url')]
             report = row.get('preparation') or {}
             if row['status'] in {'awaiting_full_text', 'preparation_failed'} or not report.get('paper_id'):
                 return {'preparation':report, 'record':None, 'data_acquisition':None,

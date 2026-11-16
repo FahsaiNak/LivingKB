@@ -243,6 +243,23 @@ def _unseen_sheets(inspection):
     return sum(len(known[k] - seen.get(k, set())) for k in known)
 
 
+SAMPLING_TERMS = re.compile(
+    r'(?i)\bsingle\b|\bonce\b|\bone (?:sample|specimen|time ?point|measurement|visit|swab)|cross.?sectional|'
+    r'\bbaseline\b|\bpool(?:ed|s|ing)?\b|\bmean\b|\bmedian\b|\baverage|aggregat|summar|per (?:group|cohort|week|day)|'
+    r'\bweekly\b|\bincidence\b|\bprevalence\b|\bproportion|\bcounts?\b|at (?:admission|enrol?lment|diagnosis|presentation)|'
+    r'first (?:positive )?(?:sample|specimen|test)|\bindividual|\bper (?:patient|participant|animal)|\brepeated\b|\bserial\b|'
+    r'\blongitudinal\b|\bdaily\b|time ?points?|follow.?up|\bsampling\b|each (?:day|week|visit)|every (?:day|week|\d+)|'
+    r'(?:samples?|specimens?|swabs?) (?:were |was )?(?:collected|taken|obtained|tested)|'
+    # study designs that by themselves describe the level of the data
+    r'meta.?analys|systematic review|\breview\b|sensitivity|specificity|diagnostic accuracy|predictive value|'
+    r'(?:cases|deaths) (?:were |have been )?reported|included studies|\bstudies\b')
+NO_DATA_STATEMENT = re.compile(
+    r'(?i)not (?:publicly )?(?:available|shared|deposited|provided|reported|collected|measured)|'
+    r'no (?:individual|raw|patient.level|participant.level)[- ]?(?:level )?data|unavailable|cannot be shared|'
+    r'were not (?:quantified|measured|collected)|only (?:summary|aggregate)|'
+    r'no (?:new )?(?:samples?|data|measurements?|specimens?) (?:were|was) (?:collected|generated|obtained|measured)')
+
+
 def exclusion_issue(fact, value, evidence, paper, state):
     """Why an excluding fact value is not established for this study, or None."""
     if value not in EXCLUSION_VALUES.get(fact, ()):
@@ -255,13 +272,19 @@ def exclusion_issue(fact, value, evidence, paper, state):
             return (f'quoted only from {where}, which describes background or other work; '
                     "cite this study's own methods or results")
     if fact == 'granularity':
-        reviews = state.get('source_reviews', {})
+        # Verification itself (table preview or figure image) checks repeated individual measurements;
+        # source review never runs once a paper is excluded, so it cannot be required here.
         conflict = [e['id'] for e in state.get('tool_log', []) if e.get('tool') == 'verify_data_access'
-                    and e.get('result', {}).get('status') == 'verified'
-                    and reviews.get(e['id'], {}).get('status') == 'relevant']
+                    and e.get('result', {}).get('status') == 'verified']
         if conflict:
             return f'conflicts with verified individual-level source {conflict[0]}'
+        if quotes and not any(SAMPLING_TERMS.search(e['quote']) for e in quotes):
+            return 'quoted evidence does not describe how often or at what level samples were measured'
     if fact == 'data_exists':
+        # Failed searches or rejected figures do not show absence; an explicit statement does.
+        if not any(NO_DATA_STATEMENT.search(e.get('quote', '')) for e in quotes):
+            return ('absence of usable data needs an explicit statement in the paper; failed searches or '
+                    'unusable figures only show where the data are not')
         inspection = state.get('inspection') or {}
         gaps = [f"inspection {inspection['status']}"] if inspection.get('status') in ('budget_limited', 'blocked') else []
         if (unseen := _unseen_sheets(inspection)):
