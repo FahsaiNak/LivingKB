@@ -1,0 +1,85 @@
+{
+  "requested_doi": "10.1001/jamainternmed.2022.1827",
+  "doi": "10.1001/jamainternmed.2022.1827",
+  "title": "Comparison of Home Antigen Testing With RT-PCR and Viral Culture During the Course of SARS-CoV-2 Infection",
+  "status": "awaiting_full_text",
+  "created_at": "2026-11-13T19:36:24Z",
+  "updated_at": "2026-11-14T15:53:44Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "download_blocked",
+    "no_source_found"
+  ],
+  "attempts": [
+    {
+      "route": "jats_pmc",
+      "failure_type": "no_source_found",
+      "error": "no PMC XML with a body for PMC9055515 (Europe PMC or NCBI)"
+    },
+    {
+      "route": "jats_pmc_cloud",
+      "failure_type": "no_source_found",
+      "error": "no published-version PMC cloud XML found"
+    },
+    {
+      "route": "jats_pmc_oai",
+      "failure_type": "no_source_found",
+      "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+    },
+    {
+      "route": "pdf",
+      "failure_type": "download_blocked",
+      "error": "HTTP 403 from https://jamanetwork.com/journals/jamainternalmedicine/articlepdf/2791915/jamainternal_chu_2022_oi_220023_1656696065.7933.pdf"
+    },
+    {
+      "route": "pdf",
+      "failure_type": "download_blocked",
+      "error": "HTTP 403 from https://europepmc.org/articles/PMC9055515?pdf=render"
+    },
+    {
+      "route": "publisher_pdf",
+      "failure_type": "download_blocked",
+      "error": "ValueError: HTTP 403 from https://doi.org/10.1001/jamainternmed.2022.1827"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "Importance As self-collected home antigen tests become widely available, a better understanding of their performance during the course of SARS-CoV-2 infection is needed. Objective To evaluate the diagnostic performance of home antigen tests compared with reverse transcription-polymerase chain reaction (RT-PCR) and viral culture by days from illness onset, as well as user acceptability. Design, setting, and participants This prospective cohort study was conducted from January to May 2021 in San Diego County, California, and metropolitan Denver, Colorado. The convenience sample included adults and children with RT-PCR-confirmed infection who used self-collected home antigen tests for 15 days and underwent at least 1 nasopharyngeal swab for RT-PCR, viral culture, and sequencing. Exposures SARS-CoV-2 infection. Main outcomes and measures The primary outcome was the daily sensitivity of home antigen tests to detect RT-PCR-confirmed cases. Secondary outcomes included the daily percentage of antigen test, RT-PCR, and viral culture results that were positive, and antigen test sensitivity compared with same-day RT-PCR and cultures. Antigen test use errors and acceptability were assessed for a subset of participants. Results This study enrolled 225 persons with RT-PCR-confirmed infection (median [range] age, 29 [1-83] years; 117 female participants [52%]; 10 [4%] Asian, 6 [3%] Black or African American, 50 [22%] Hispanic or Latino, 3 [1%] Native Hawaiian or Other Pacific Islander, 145 [64%] White, and 11 [5%] multiracial individuals) who completed 3044 antigen tests and 642 nasopharyngeal swabs. Antigen test sensitivity was 50% (95% CI, 45%-55%) during the infectious period, 64% (95% CI, 56%-70%) compared with same-day RT-PCR, and 84% (95% CI, 75%-90%) compared with same-day cultures. Antigen test sensitivity peaked 4 days after illness onset at 77% (95% CI, 69%-83%). Antigen test sensitivity improved with a second antigen test 1 to 2 days later, particularly early in the infection. Six days after illness onset, antigen test result positivity was 61% (95% CI, 53%-68%). Almost all (216 [96%]) surveyed individuals reported that they would be more likely to get tested for SARS-CoV-2 infection if home antigen tests were available over the counter. Conclusions and relevance The results of this cohort study of home antigen tests suggest that sensitivity for SARS-CoV-2 was moderate compared with RT-PCR and high compared with viral culture. The results also suggest that symptomatic individuals with an initial negative home antigen test result for SARS-CoV-2 infection should test again 1 to 2 days later because test sensitivity peaked several days after illness onset and improved with repeated testing.",
+  "authors": [
+    "Chu",
+    "Schwartz",
+    "Donnelly",
+    "Chuey",
+    "Soto",
+    "Yousaf",
+    "Schmitt-Matzen",
+    "Sleweon",
+    "Ruffin",
+    "Thornburg",
+    "Harcourt",
+    "Tamin",
+    "Kim",
+    "Folster",
+    "Hughes",
+    "Tong",
+    "Stringer",
+    "Albanese",
+    "Totten",
+    "Hudziec",
+    "Matzinger",
+    "Dietrich",
+    "Sheldon",
+    "Stous",
+    "McDonald",
+    "Austin",
+    "Beatty",
+    "Staples",
+    "Killerby",
+    "Hsu",
+    "Tate",
+    "Kirking",
+    "Matanock",
+    ""
+  ],
+  "published_date": "2022-07-01",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision)."
+}

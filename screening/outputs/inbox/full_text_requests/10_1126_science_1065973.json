@@ -1,0 +1,60 @@
+{
+  "requested_doi": "10.1126/science.1065973",
+  "doi": "10.1126/science.1065973",
+  "title": "Dynamics of the 2001 UK foot and mouth epidemic: stochastic dispersal in a heterogeneous landscape",
+  "status": "awaiting_full_text",
+  "created_at": "2026-11-13T19:39:52Z",
+  "updated_at": "2026-11-14T15:54:10Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "download_blocked"
+  ],
+  "attempts": [
+    {
+      "route": "publisher_pdf",
+      "failure_type": "download_blocked",
+      "error": "ValueError: HTTP 403 from https://doi.org/10.1126/science.1065973"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "Foot-and-mouth is one of the world's most economically important livestock diseases. We developed an individual farm-based stochastic model of the current UK epidemic. The fine grain of the epidemiological data reveals the infection dynamics at an unusually high spatiotemporal resolution. We show that the spatial distribution, size, and species composition of farms all influence the observed pattern and regional variability of outbreaks. The other key dynamical component is long-tailed stochastic dispersal of infection, combining frequent local movements with occasional long jumps. We assess the history and possible duration of the epidemic, the performance of control strategies, and general implications for disease dynamics in space and time.",
+  "authors": [
+    "Keeling",
+    "Woolhouse",
+    "Shaw",
+    "Matthews",
+    "Chase-Topping",
+    "Haydon",
+    "Cornell",
+    "Kappey",
+    "Wilesmith",
+    "Grenfell"
+  ],
+  "published_date": "2001-10-03",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision).",
+  "last_submission": {
+    "provided_by": "FN",
+    "provided_at": "2026-11-13T22:27:54Z",
+    "declared_version": "published",
+    "filename": "084.pdf",
+    "source_hash": "sha256:fa05f83054fb72950c9334f18c17aa711a5dc729423fefedc4cde706661a25b4",
+    "source_pdf": "human_submissions/fa05f83054fb72950c9334f18c17aa711a5dc729423fefedc4cde706661a25b4/source.pdf",
+    "identity": "doi_and_title",
+    "doi_pdf_pages": [
+      5,
+      6
+    ],
+    "validation_issues": [
+      {
+        "code": "R1",
+        "severity": "error",
+        "message": "only 0 '## ' section headings"
+      },
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      }
+    ]
+  }
+}

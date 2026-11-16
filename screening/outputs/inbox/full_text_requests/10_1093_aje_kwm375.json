@@ -1,0 +1,37 @@
+{
+  "requested_doi": "10.1093/aje/kwm375",
+  "doi": "10.1093/aje/kwm375",
+  "title": "Time lines of infection and disease in human influenza: a review of volunteer challenge studies",
+  "status": "awaiting_full_text",
+  "created_at": "2026-11-13T19:29:19Z",
+  "updated_at": "2026-11-15T00:11:43Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "download_blocked"
+  ],
+  "attempts": [
+    {
+      "route": "pdf",
+      "failure_type": "download_blocked",
+      "error": "HTTP 403 from https://academic.oup.com/aje/article-pdf/167/7/775/17337686/kwm375.pdf"
+    },
+    {
+      "route": "publisher_pdf",
+      "failure_type": "download_blocked",
+      "error": "ValueError: HTTP 403 from https://doi.org/10.1093/aje/kwm375"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "The dynamics of viral shedding and symptoms following influenza virus infection are key factors when considering epidemic control measures. The authors reviewed published studies describing the course of influenza virus infection in placebo-treated and untreated volunteers challenged with wild-type influenza virus. A total of 56 different studies with 1,280 healthy participants were considered. Viral shedding increased sharply between 0.5 and 1 day after challenge and consistently peaked on day 2. The duration of viral shedding averaged over 375 participants was 4.80 days (95% confidence interval: 4.31, 5.29). The frequency of symptomatic infection was 66.9% (95% confidence interval: 58.3, 74.5). Fever was observed in 37.0% of A/H1N1, 40.6% of A/H3N2 (p = 0.86), and 7.5% of B infections (p = 0.001). The total symptoms scores increased on day 1 and peaked on day 3. Systemic symptoms peaked on day 2. No such data exist for children or elderly subjects, but epidemiologic studies suggest that the natural history might differ. The present analysis confirms prior expert opinion on the duration of viral shedding or the frequency of asymptomatic influenza infection, extends prior knowledge on the dynamics of viral shedding and symptoms, and provides original results on the frequency of respiratory symptoms or fever.",
+  "authors": [
+    "Carrat",
+    "Vergu",
+    "Ferguson",
+    "Lemaitre",
+    "Cauchemez",
+    "Leach",
+    "Valleron"
+  ],
+  "published_date": "2008-01-29",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision)."
+}

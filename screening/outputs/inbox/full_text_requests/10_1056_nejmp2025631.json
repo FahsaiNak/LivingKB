@@ -1,0 +1,57 @@
+{
+  "requested_doi": "10.1056/nejmp2025631",
+  "doi": "10.1056/nejmp2025631",
+  "title": "Rethinking Covid-19 Test Sensitivity - A Strategy for Containment",
+  "status": "awaiting_full_text",
+  "created_at": "2026-11-13T19:44:59Z",
+  "updated_at": "2026-11-14T15:56:50Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "unsupported_source"
+  ],
+  "attempts": [
+    {
+      "route": "publisher_pdf",
+      "failure_type": "unsupported_source",
+      "error": "ValueError: dataset URL must use HTTPS on a supported public repository host"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "",
+  "authors": [
+    "Mina",
+    "Parker",
+    "Larremore"
+  ],
+  "published_date": "2020-09-30",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision).",
+  "last_submission": {
+    "provided_by": "FN",
+    "provided_at": "2026-11-13T22:30:35Z",
+    "declared_version": "published",
+    "filename": "117.pdf",
+    "source_hash": "sha256:734ef6472da908a71f1e36603f9dd1f3fdcdfa6f6ee6be1e6420a727431ddc54",
+    "source_pdf": "human_submissions/734ef6472da908a71f1e36603f9dd1f3fdcdfa6f6ee6be1e6420a727431ddc54/source.pdf",
+    "identity": "doi_and_title",
+    "doi_pdf_pages": [
+      3
+    ],
+    "validation_issues": [
+      {
+        "code": "R1",
+        "severity": "error",
+        "message": "only 0 '## ' section headings"
+      },
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      },
+      {
+        "code": "FIDELITY_UNVERIFIED",
+        "severity": "warning",
+        "message": "no usable independent abstract; fidelity unverified"
+      }
+    ]
+  }
+}

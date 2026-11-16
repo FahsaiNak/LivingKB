@@ -1,0 +1,60 @@
+{
+  "requested_doi": "10.1016/j.antiviral.2004.04.005",
+  "doi": "10.1016/j.antiviral.2004.04.005",
+  "title": "Experimental infection of humans with A2 respiratory syncytial virus",
+  "status": "resolved",
+  "created_at": "2026-11-13T19:31:30Z",
+  "updated_at": "2026-11-13T21:16:34Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "no_source_found"
+  ],
+  "attempts": [
+    {
+      "route": "publisher_pdf",
+      "failure_type": "no_source_found",
+      "error": "no exact-DOI linked publisher PDF found"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "Development of a readily available challenge model of human respiratory syncytial virus (RSV) infection would be a useful tool for evaluation of antiviral agents and vaccine candidates. Accordingly, we evaluated a new challenge pool of RSV A2 virus, provided by the National Institutes of Allergy and Infectious Diseases. Healthy adults subjects were inoculated intranasally with various dilutions of the pool, and virus shedding, clinical symptoms, and immune response were studied. In a preliminary study of 36 randomly selected volunteers, stratified by serum neutralization titer both higher inoculum dose (4.7 log(10) TCID(50) virus) and lower antibody titer (<==10.36 log(2)), were associated with infection. In a second confirmatory study 12 of 13 (92%) subjects selected for low serum neutralizing activity shed virus after challenge with the high inoculum of virus. Mean peak virus shedding was 2.2 log(10) TCID(50)/mL nasal wash with a mean duration of 4 days. None of the subjects developed signs or symptoms of lower airway disease, although respiratory symptom scores and nasal mucus weight were temporally correlated with virus shedding. Prescreening for low levels of neutralizing antibody may allow selection of subjects with relatively higher susceptibility to experimental infections. This model provides a safe and efficient mechanism for proof-of-concept studies of anti-viral agents and RSV vaccines, as well as for investigation of immune responses to infection.",
+  "authors": [
+    "Lee",
+    "Walsh",
+    "Falsey",
+    "Betts",
+    "Treanor"
+  ],
+  "published_date": "2004-09-01",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision).",
+  "last_submission": {
+    "provided_by": "FN",
+    "provided_at": "2026-11-13T21:16:23Z",
+    "declared_version": "published",
+    "filename": "037.pdf",
+    "source_hash": "sha256:487b3af7f0b32e38c4be400d47a4240e32b5e3f441463856248796e9665d351c",
+    "source_pdf": "human_submissions/487b3af7f0b32e38c4be400d47a4240e32b5e3f441463856248796e9665d351c/source.pdf",
+    "identity": "doi_and_title",
+    "doi_pdf_pages": [
+      1
+    ],
+    "validation_issues": [
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      }
+    ]
+  },
+  "prepared": {
+    "doi": "10.1016/j.antiviral.2004.04.005",
+    "requested_doi": "10.1016/j.antiviral.2004.04.005",
+    "paper_id": "10_1016_j_antiviral_2004_04_005",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": false,
+    "fidelity": 1.0,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1016_j_antiviral_2004_04_005.json"
+  }
+}

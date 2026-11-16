@@ -1,0 +1,51 @@
+{
+  "paper_id": "10_1016_j_antiviral_2004_04_005",
+  "doi": "10.1016/j.antiviral.2004.04.005",
+  "title": "Experimental infection of humans with A2 respiratory syncytial virus",
+  "is_preprint": false,
+  "version": "published",
+  "paper_md": "paper.md",
+  "source_url": "urn:sha256:487b3af7f0b32e38c4be400d47a4240e32b5e3f441463856248796e9665d351c",
+  "retrieved_at": "2026-11-13T21:16:23Z",
+  "content_hash": "sha256:845a69ebf8f1b0aaefbbc7096ad1486d52c45ed083d023f7bf2148c4c35dda9c",
+  "supplement_urls": [],
+  "authors": [
+    "Lee",
+    "Walsh",
+    "Falsey",
+    "Betts",
+    "Treanor"
+  ],
+  "published_date": "2004-09-01",
+  "retrieval": {
+    "route": "human_pdf",
+    "fidelity": 1.0,
+    "warnings": [
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      }
+    ],
+    "human_submission": {
+      "provided_by": "FN",
+      "provided_at": "2026-11-13T21:16:23Z",
+      "declared_version": "published",
+      "filename": "037.pdf",
+      "source_hash": "sha256:487b3af7f0b32e38c4be400d47a4240e32b5e3f441463856248796e9665d351c",
+      "source_pdf": "human_submissions/487b3af7f0b32e38c4be400d47a4240e32b5e3f441463856248796e9665d351c/source.pdf",
+      "identity": "doi_and_title",
+      "doi_pdf_pages": [
+        1
+      ],
+      "validation_issues": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ]
+    },
+    "reference_dois": []
+  }
+}

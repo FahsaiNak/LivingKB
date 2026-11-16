@@ -1,0 +1,43 @@
+{
+  "requested_doi": "10.1086/656582",
+  "doi": "10.1086/656582",
+  "title": "Household transmission of the 2009 pandemic A/H1N1 influenza virus: elevated laboratory\u2010confirmed secondary attack rates and evidence of asymptomatic infections",
+  "status": "awaiting_full_text",
+  "created_at": "2026-11-13T19:36:00Z",
+  "updated_at": "2026-11-14T15:53:37Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "download_blocked"
+  ],
+  "attempts": [
+    {
+      "route": "pdf",
+      "failure_type": "download_blocked",
+      "error": "HTTP 403 from https://academic.oup.com/cid/article-pdf/51/9/1033/11061266/51-9-1033.pdf"
+    },
+    {
+      "route": "publisher_pdf",
+      "failure_type": "download_blocked",
+      "error": "ValueError: HTTP 403 from https://doi.org/10.1086/656582"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "Background Characterizing household transmission of the 2009 pandemic A/H1N1 influenza virus (pH1N1) is critical for the design of effective public health measures to mitigate spread. Our objectives were to estimate the secondary attack rates (SARs), the proportion of asymptomatic infections, and risk factors for pH1N1 transmission within households on the basis of active clinical follow-up and laboratory-confirmed outcomes. Methods We conducted a prospective observational study during the period May-July 2009 (ie, during the first wave of the pH1N1 pandemic) in Quebec City, Canada. We assessed pH1N1 transmission in 42 households (including 43 primary case patients and 119 contacts). Clinical data were prospectively collected during serial household visits. Secondary case patients were identified by clinical criteria and laboratory diagnostic tests, including serological and molecular methods. Results We identified 53 laboratory-confirmed secondary case patients with pH1N1 virus infection, for an SAR of 45% (95% confidence interval [CI], 35.6%-53.5%). Thirty-four (81%) of the households had \u22651 confirmed secondary case patient. The mean serial interval between onset of primary and confirmed secondary cases was 3.9 days (median interval, 3 days). Influenza-like illness (fever and cough or sore throat) developed in 29% (95% CI, 20.5%-36.7%) of household contacts. Five (9.4%) of secondary case patients were asymptomatic. Young children (<7 years of age) were at highest risk of developing laboratory-confirmed influenza-like illness. Primary case patients with both diarrhea and vomiting were the most likely to transmit pH1N1. Conclusion Household transmission of pH1N1 may be substantially greater than previously estimated, especially in association with clinical presentations that include gastrointestinal complaints. Approximately 10% of pH1N1 infections acquired in the household may be asymptomatic.",
+  "authors": [
+    "Papenburg",
+    "Baz",
+    "Hamelin",
+    "Rh\u00e9aume",
+    "Carbonneau",
+    "Ouakki",
+    "Rouleau",
+    "Hardy",
+    "Skowronski",
+    "Roger",
+    "Charest",
+    "De Serres",
+    "Boivin"
+  ],
+  "published_date": "2010-11-01",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision)."
+}

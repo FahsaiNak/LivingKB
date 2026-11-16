@@ -1,0 +1,66 @@
+{
+  "paper_id": "10_1056_nejmc2202092",
+  "doi": "10.1056/nejmc2202092",
+  "title": "Duration of Shedding of Culturable Virus in SARS-CoV-2 Omicron (BA.1) Infection",
+  "is_preprint": false,
+  "version": "published",
+  "paper_md": "paper.md",
+  "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9258747/fullTextXML",
+  "retrieved_at": "2026-11-13T19:29:16Z",
+  "content_hash": "sha256:bfadd0758de6cfd5ce5369d2ae6d7546088939a3d6ba3656646b752480ba193d",
+  "supplement_urls": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9258747/bin/NEJMc2202092_appendix.pdf",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9258747/bin/NEJMc2202092_disclosures.pdf"
+  ],
+  "authors": [
+    "Boucau",
+    "Marino",
+    "Regan",
+    "Uddin",
+    "Choudhary",
+    "Flynn",
+    "Chen",
+    "Stuckwisch",
+    "Mathews",
+    "Liew",
+    "Singh",
+    "Lipiner",
+    "Kittilson",
+    "Melberg",
+    "Li",
+    "Gilbert",
+    "Reynolds",
+    "Iyer",
+    "Chamberlin",
+    "Vyas",
+    "Goldberg",
+    "Vyas",
+    "Li",
+    "Lemieux",
+    "Siedner",
+    "Barczak"
+  ],
+  "published_date": "2022-06-29",
+  "retrieval": {
+    "route": "jats_pmc",
+    "fidelity": null,
+    "warnings": [
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      },
+      {
+        "code": "FIDELITY_UNVERIFIED",
+        "severity": "warning",
+        "message": "no usable independent abstract; fidelity unverified"
+      }
+    ],
+    "related_versions": [],
+    "reference_dois": [
+      "10.1002/jmv.27560",
+      "10.1172/jci.insight.155483",
+      "10.1038/s41586-020-2196-x"
+    ]
+  }
+}

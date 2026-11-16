@@ -1,0 +1,71 @@
+{
+  "paper_id": "10_1073_pnas_0307506101",
+  "doi": "10.1073/pnas.0307506101",
+  "title": "Factors that make an infectious disease outbreak controllable",
+  "is_preprint": false,
+  "version": "published",
+  "paper_md": "paper.md",
+  "source_url": "urn:sha256:e24bf442968d200de472f70f7d5b84f38ca75a55a92fbc35d69c7df0f55a2fc9",
+  "retrieved_at": "2026-11-13T22:29:53Z",
+  "content_hash": "sha256:06e1ebcb056e9721c838bf3c8fe8bb5b483c15d7d7f0874c207ff97d5392fc09",
+  "supplement_urls": [],
+  "authors": [
+    "Fraser",
+    "Riley",
+    "Anderson",
+    "Ferguson"
+  ],
+  "published_date": "2004-04-07",
+  "retrieval": {
+    "route": "human_pdf",
+    "fidelity": 1.0,
+    "warnings": [
+      {
+        "code": "R1_UNSTRUCTURED",
+        "severity": "warning",
+        "message": "0 standard '## ' sections; accepted with 7 other headings (short-format paper?)"
+      },
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      },
+      {
+        "code": "IDENTITY_NO_DOI",
+        "severity": "warning",
+        "message": "DOI not printed in the PDF; identity from title and first author 'Fraser'"
+      }
+    ],
+    "human_submission": {
+      "provided_by": "FN",
+      "provided_at": "2026-11-13T22:29:53Z",
+      "declared_version": "published",
+      "filename": "103.pdf",
+      "source_hash": "sha256:e24bf442968d200de472f70f7d5b84f38ca75a55a92fbc35d69c7df0f55a2fc9",
+      "source_pdf": "human_submissions/e24bf442968d200de472f70f7d5b84f38ca75a55a92fbc35d69c7df0f55a2fc9/source.pdf",
+      "identity": "title_and_first_author",
+      "first_author": "Fraser",
+      "first_author_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "validation_issues": [
+        {
+          "code": "R1_UNSTRUCTURED",
+          "severity": "warning",
+          "message": "0 standard '## ' sections; accepted with 7 other headings (short-format paper?)"
+        },
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ]
+    },
+    "reference_dois": []
+  }
+}

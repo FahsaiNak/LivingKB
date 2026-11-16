@@ -1,0 +1,57 @@
+{
+  "requested_doi": "10.1515/ijb-2013-0026",
+  "doi": "10.1515/ijb-2013-0026",
+  "title": "Latent conditional individual-level models for infectious disease modeling",
+  "status": "resolved",
+  "created_at": "2026-11-13T19:39:50Z",
+  "updated_at": "2026-11-13T21:23:12Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "unsupported_source"
+  ],
+  "attempts": [
+    {
+      "route": "publisher_pdf",
+      "failure_type": "unsupported_source",
+      "error": "ValueError: dataset URL must use HTTPS on a supported public repository host"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "Individual-level models (ILMs) have previously been used to model the spatiotemporal spread of infectious diseases. These models can incorporate individual-level covariate information, to account for population heterogeneity. However, incomplete or unreliable data are a common problem in infectious disease modeling, and models that are explicitly dependent on such information may not be robust to these inherent uncertainties. In this investigation, we assess an adaptation to a spatial ILM that incorporates a latent grouping structure based on some trait heterogeneous in the population. The resulting latent conditional ILM is then only dependent upon a discrete latent grouping variable, rather than precise covariate information. The posterior predictive ability of this proposed model is tested through a simulation study, in which the model is fitted to epidemic data simulated from a true model that utilizes explicit covariate information. In addition, the posterior predictive ability of the proposed ILM is also compared to that of an ILM that assumes population homogeneity. The application of these models to data from the 2001 UK foot-and-mouth disease epidemic is also explored. This study demonstrates that the use of a discrete latent grouping variable can be an effective alternative to utilizing covariate information, particularly when such information may be unreliable.",
+  "authors": [
+    "Deeth",
+    "Deardon"
+  ],
+  "published_date": "2013-08-03",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision).",
+  "last_submission": {
+    "provided_by": "FN",
+    "provided_at": "2026-11-13T21:22:46Z",
+    "declared_version": "published",
+    "filename": "083.pdf",
+    "source_hash": "sha256:641251d10382fad3d9de067f12efa9dfa5654c28f5136cc0e760e7dde821635d",
+    "source_pdf": "human_submissions/641251d10382fad3d9de067f12efa9dfa5654c28f5136cc0e760e7dde821635d/source.pdf",
+    "identity": "doi_and_title",
+    "doi_pdf_pages": [
+      1
+    ],
+    "validation_issues": [
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      }
+    ]
+  },
+  "prepared": {
+    "doi": "10.1515/ijb-2013-0026",
+    "requested_doi": "10.1515/ijb-2013-0026",
+    "paper_id": "10_1515_ijb_2013_0026",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": false,
+    "fidelity": 1.0,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1515_ijb_2013_0026.json"
+  }
+}

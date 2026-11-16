@@ -1,0 +1,27 @@
+{
+  "requested_doi": "10.2217/fmb.13.9",
+  "doi": "10.2217/fmb.13.9",
+  "title": "Rapid antigen-based testing for respiratory syncytial virus: moving diagnostics from bench to bedside?",
+  "status": "awaiting_full_text",
+  "created_at": "2026-11-13T19:44:29Z",
+  "updated_at": "2026-11-14T15:56:42Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "unsupported_source"
+  ],
+  "attempts": [
+    {
+      "route": "publisher_pdf",
+      "failure_type": "unsupported_source",
+      "error": "ValueError: dataset URL must use HTTPS on a supported public repository host"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "Respiratory syncytial virus (RSV) is the most important cause of infantile bronchiolitis and pneumonia. It is ubiquitous, with most children acquiring their primary infection within the first year of life and with subsequent reinfection occurring in all age groups. Clinically, RSV is virtually indistinguishable from other viral respiratory infections. Traditionally, the microbiologic diagnosis of RSV has been based on moderate to complex techniques performed in a laboratory (cell culture, nucleic acid amplification and immunofluorescence assays); however, rapid antigen-detection tests offer potential advantages associated with point-of-care testing. This review seeks to familiarize the readers with RSV rapid antigen-detection tests, describe their performance characteristics and comment on their strengths and weaknesses. The authors will discuss the impact of rapid RSV testing on clinical practice, with a look to the future of what the field ultimately requires of a point-of-care diagnostic technique.",
+  "authors": [
+    "Prendergast",
+    "Papenburg"
+  ],
+  "published_date": "2013-04-01",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision)."
+}
