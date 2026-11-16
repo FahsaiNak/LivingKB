@@ -1,0 +1,1221 @@
+{
+  "doi": "10.3389/fimmu.2018.00323",
+  "status": "pending_recovery",
+  "preparation": {
+    "doi": "10.3389/fimmu.2018.00323",
+    "paper_id": "10_3389_fimmu_2018_00323",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.3389/fimmu.2018.00323",
+    "version_checks": [],
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_3389_fimmu_2018_00323-3d06bffe",
+    "created_at": "2026-11-16T03:39:10+00:00",
+    "paper_id": "10_3389_fimmu_2018_00323",
+    "paper": {
+      "doi": "10.3389/fimmu.2018.00323",
+      "title": "Induction and Subversion of Human Protective Immunity: Contrasting Influenza and Respiratory Syncytial Virus",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5840263/fullTextXML",
+      "retrieved_at": "2026-11-13T19:40:02Z",
+      "content_hash": "sha256:c10c1a680cbcb7f792ae878e691cfe17f75dbb68c13ad55955739e7a815be3fb"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: evidence or access verification unresolved"
+    },
+    "proposed_label": null,
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "required_fields",
+        "facts": [
+          "Pathogen",
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "detail": "Required fields unresolved after targeted retries: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies"
+      },
+      {
+        "code": "unsupported_facts",
+        "facts": [
+          "data_exists",
+          "empirical",
+          "granularity",
+          "in_domain"
+        ],
+        "detail": "unsupported after re-plans: in_domain, empirical, granularity, data_exists"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "data_exists",
+          "empirical",
+          "granularity",
+          "in_domain"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "recovery_needed",
+      "tasks": [
+        {
+          "type": "recover_field_evidence",
+          "fields": [
+            "Pathogen",
+            "TimeDays",
+            "Biomarker",
+            "BiomarkerQuantity",
+            "AssayType",
+            "Units",
+            "IndivID",
+            "IndivSpecies"
+          ],
+          "status": "queued",
+          "question": "Inspect selected source headers, footnotes and methods for: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies."
+        },
+        {
+          "type": "recover_deciding_evidence",
+          "fields": [
+            "data_exists",
+            "empirical",
+            "granularity",
+            "in_domain"
+          ],
+          "status": "queued",
+          "question": "Retrieve evidence for deciding facts: data_exists, empirical, granularity, in_domain."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "no",
+        "evidence": [
+          {
+            "tool_call_id": "locator-2-1"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-2-1"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "no",
+        "evidence": [
+          {
+            "quote": "The paper is a review and does not describe an empirical study with individual-level longitudinal pathogen kinetics data.",
+            "section": "Abstract",
+            "tool_call_id": "reader-2-4"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "model_only",
+        "evidence": [
+          {
+            "quote": "The paper is a review and does not describe an empirical study with individual-level longitudinal pathogen kinetics data.",
+            "section": "Abstract",
+            "tool_call_id": "reader-2-4"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "aggregate",
+        "evidence": [
+          {
+            "quote": "The paper is a review and does not describe an empirical study with individual-level longitudinal pathogen kinetics data.",
+            "section": "Abstract",
+            "tool_call_id": "reader-2-4"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "missing",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-2",
+          "format": "table",
+          "section": "Conclusion",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Comparative immunity against influenza and respiratory syncytial virus (RSV).",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Table 1 describes comparative immunity against influenza and RSV but does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Clinical, Epidemiological, and Virological Features of RSV",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Schematic representation of comparative age distribution of respiratory syncytial virus (RSV), 2009 pandemic influenza and seasonal influenza mortality. RSV is a leading viral cause of infant death (8 ), with maternal antibodies offering temporally constrained protection to neonates against seasonal flu and RSV. This is limited in the case of novel pandemic influenza strains not previo",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 1 is a schematic representation of age distribution and mortality, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Innate Immunity Following Respiratory Virus Infection",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Comparative immunity in respiratory syncytial virus (RSV) and influenza. Within the mucosal surfaces of the lung the host immune response to each virus feature intersecting and non-overlapping traits. (A) Influenza and RSV establish infection in the lung epithelial cells, initiating the release of type 1 interferons (IFNs) which act in a feedback loop along with release of proinflammat",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 2 describes comparative immunity features but does not provide individual-level pathogen kinetics data."
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-2",
+          "format": "table",
+          "section": "Conclusion",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Comparative immunity against influenza and respiratory syncytial virus (RSV).",
+          "head": [
+            [
+              "",
+              "Influenza",
+              "RSV"
+            ],
+            [
+              "Clinical outcome of natural infection",
+              "Robust strain-specific protection",
+              "Recurrent symptomatic infection throughout life"
+            ],
+            [
+              "Virology",
+              "Highly variable surface glycoproteinsSegmented genome",
+              "Major surface target F protein highly conservedNon-segmented genome"
+            ],
+            [
+              "PRR recognition",
+              "TLR 3/7/8/9 sensingRIG-I sensingNLRP3 inflammasome partial evasion",
+              "TLR 3/7 sensingTLR 2/4/6 sensingRIG-I less important?NLRP3 inflammasome activation"
+            ],
+            [
+              "Primary sources of innate IFN",
+              "Plasmacytoid DCsEpithelial cells",
+              "Alveolar macrophagesEpithelial cells"
+            ],
+            [
+              "Suppression of innate IFN",
+              "NS1 block PKR",
+              "NS1 and NS2 block RIG-I/MAVS interactionNS2 degrades STAT2"
+            ],
+            [
+              "Recruitment of immune cells",
+              "Th1-promoting environment",
+              "CX3C chemokine mimicry dysregulates inflammation"
+            ],
+            [
+              "Antibodies",
+              "Protective and long-lasting",
+              "Protective but short-lived"
+            ],
+            [
+              "B cells",
+              "Robust IgG+ and IgA+ MBCs",
+              "IgG+ MBCsPoor IgA+ MBC responseInhibition of BAFF?"
+            ],
+            [
+              "T cells",
+              "Th1 and CD8+ dominatedHighly polyfunctional",
+              "Th2/Th17 bias in early lifePoor polyfunctionality"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Clinical, Epidemiological, and Virological Features of RSV",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Schematic representation of comparative age distribution of respiratory syncytial virus (RSV), 2009 pandemic influenza and seasonal influenza mortality. RSV is a leading viral cause of infant death (8 ), with maternal antibodies offering temporally constrained protection to neonates against seasonal flu and RSV. This is limited in the case of novel pandemic influenza strains not previo",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Innate Immunity Following Respiratory Virus Infection",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Comparative immunity in respiratory syncytial virus (RSV) and influenza. Within the mucosal surfaces of the lung the host immune response to each virus feature intersecting and non-overlapping traits. (A) Influenza and RSV establish infection in the lung epithelial cells, initiating the release of type 1 interferons (IFNs) which act in a feedback loop along with release of proinflammat",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Table 1 describes comparative immunity against influenza and RSV but does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 1 is a schematic representation of age distribution and mortality, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 2 describes comparative immunity features but does not provide individual-level pathogen kinetics data."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.3389/fimmu.2018.00323",
+            "error": "dataset URL must use HTTPS on a supported public repository host"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "Clinical, Epidemiological, and Virological Features of RSV",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Schematic representation of comparative age distribution of respiratory syncytial virus (RSV), 2009 pandemic influenza and seasonal influenza mortality. RSV is a leading viral cause of infant death (8 ), with maternal antibodies offering temporally constrained protection to neonates against seasonal flu and RSV. This is limited in the case of novel pandemic influenza strains not previo"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "figure",
+            "section": "Innate Immunity Following Respiratory Virus Infection",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** Comparative immunity in respiratory syncytial virus (RSV) and influenza. Within the mucosal surfaces of the lung the host immune response to each virus feature intersecting and non-overlapping traits. (A) Influenza and RSV establish infection in the lung epithelial cells, initiating the release of type 1 interferons (IFNs) which act in a feedback loop along with release of proinflammat"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "table",
+            "section": "Conclusion",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** Comparative immunity against influenza and respiratory syncytial virus (RSV)."
+          }
+        ]
+      },
+      "last_replan": 2,
+      "last_new_previews": 0,
+      "followup_previews": 0,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [
+            "Pathogen",
+            "TimeDays",
+            "Biomarker",
+            "BiomarkerQuantity",
+            "AssayType",
+            "Units",
+            "IndivID",
+            "IndivSpecies"
+          ],
+          "new_previews": 0
+        },
+        {
+          "replan": 2,
+          "fields": [
+            "Pathogen",
+            "TimeDays",
+            "Biomarker",
+            "BiomarkerQuantity",
+            "AssayType",
+            "Units",
+            "IndivID",
+            "IndivSpecies"
+          ],
+          "new_previews": 0
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.3389/fimmu.2018.00323",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {},
+    "identifier_assignments": {},
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {},
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "Pathogen",
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "uncertain",
+        "label": "DME",
+        "rule": "Scientific eligibility evidence unresolved",
+        "deciding": [
+          "empirical",
+          "granularity",
+          "in_domain"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "access",
+              "owner": "locator",
+              "reason": "tool call Paper: Induction and Subversion of Human Protective Immunity: Contrasting Influenza and Respiratory Syncytial Virus (DOI 10.3389/fimmu.2018.00323) Study type: other Focus: The paper is a review and does not describe an empirical study with individual-level pathogen kinetics data. Evidence agents should confirm that no longitudinal, individual-level data on pathogen load or immune biomarkers are presented. missing or failed",
+              "tools": [
+                "read_section",
+                "list_data_sources",
+                "peek_table",
+                "verify_data_access"
+              ]
+            },
+            {
+              "kind": "fact",
+              "target": "data_exists",
+              "owner": "locator",
+              "reason": "tool call Paper: Induction and Subversion of Human Protective Immunity: Contrasting Influenza and Respiratory Syncytial Virus (DOI 10.3389/fimmu.2018.00323) Study type: other Focus: The paper is a review and does not describe an empirical study with individual-level pathogen kinetics data. Evidence agents should confirm that no longitudinal, individual-level data on pathogen load or immune biomarkers are presented. missing or failed",
+              "tools": [
+                "read_section",
+                "list_data_sources",
+                "peek_table",
+                "verify_data_access"
+              ]
+            },
+            {
+              "kind": "fact",
+              "target": "empirical",
+              "owner": "reader",
+              "reason": "quote not found in paper: \"The paper is a review and does not describe an empirical study with individual-l\"",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "quote not found in paper: \"The paper is a review and does not describe an empirical study with individual-l\"",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "fact",
+              "target": "in_domain",
+              "owner": "reader",
+              "reason": "quote not found in paper: \"The paper is a review and does not describe an empirical study with individual-l\"",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "AssayType",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "Biomarker",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "BiomarkerQuantity",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "IndivID",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "IndivSpecies",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "Pathogen",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "TimeDays",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "Units",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "cf47759a88b9d28d6c58cd499219ecee0e4ced93a20a031898286b37bb4d7d94"
+        },
+        {
+          "cycle": 2,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "data_exists",
+              "owner": "locator",
+              "reason": "absence of usable data needs an explicit statement in the paper; failed searches or unusable figures only show where the data are not",
+              "tools": [
+                "read_section",
+                "list_data_sources",
+                "peek_table",
+                "verify_data_access"
+              ]
+            },
+            {
+              "kind": "fact",
+              "target": "empirical",
+              "owner": "reader",
+              "reason": "quote not found in paper: \"The paper is a review and does not describe an empirical study with individual-l\"",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "quote not found in paper: \"The paper is a review and does not describe an empirical study with individual-l\"",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "fact",
+              "target": "in_domain",
+              "owner": "reader",
+              "reason": "quote not found in paper: \"The paper is a review and does not describe an empirical study with individual-l\"",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "AssayType",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "Biomarker",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "BiomarkerQuantity",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "IndivID",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "IndivSpecies",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "Pathogen",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "TimeDays",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "Units",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "3ac669ac7f9f8f100da75ff838b88bd467332077bde3db60d5e9d748a876098a"
+        }
+      ],
+      "stop_reason": "replan_budget_exhausted"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "other",
+    "leads": [],
+    "open_questions": [
+      "in_domain: quote not found in paper: \"The paper is a review and does not describe an empirical study with individual-l\"",
+      "empirical: quote not found in paper: \"The paper is a review and does not describe an empirical study with individual-l\"",
+      "granularity: quote not found in paper: \"The paper is a review and does not describe an empirical study with individual-l\"",
+      "data_exists: absence of usable data needs an explicit statement in the paper; failed searches or unusable figures only show where the data are not",
+      "Necessary field Pathogen is missing",
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing",
+      "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies.; Retrieve evidence for deciding facts: data_exists, empirical, granularity, in_domain."
+    ],
+    "confidence": {
+      "score": 0.0,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 2,
+        "critic_agreed": null,
+        "unsupported_facts": 4,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "Required fields unresolved after targeted retries: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies",
+        "unsupported after re-plans: in_domain, empirical, granularity, data_exists",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies.; Retrieve evidence for deciding facts: data_exists, empirical, granularity, in_domain.",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 37,
+      "by_model": {
+        "qwen3:8b": 17,
+        "qwen3:14b": 20
+      },
+      "prompt_tokens": 102349,
+      "output_tokens": 4590,
+      "seconds": 262.61004996299744
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 2,
+      "reflections": [
+        "The previous attempt failed because the required evidence was not explicitly stated in the paper, and the absence of specific fields was not confirmed through direct inspection of the paper's content.",
+        "The previous attempt failed because it did not explicitly confirm whether the paper contains any empirical data with individual-level longitudinal measurements relevant to pathogen kinetics."
+      ],
+      "debate": []
+    },
+    "tool_log": [
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.3389/fimmu.2018.00323",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "Clinical, Epidemiological, and Virological Features of RSV",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Schematic representation of comparative age distribution of respiratory syncytial virus (RSV), 2009 pandemic influenza and seasonal influenza mortality. RSV is a leading viral cause of infant death (8 ), with maternal antibodies offering temporally constrained protection to neonates against seasonal flu and RSV. This is limited in the case of novel pandemic influenza strains not previo"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "Innate Immunity Following Respiratory Virus Infection",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Comparative immunity in respiratory syncytial virus (RSV) and influenza. Within the mucosal surfaces of the lung the host immune response to each virus feature intersecting and non-overlapping traits. (A) Influenza and RSV establish infection in the lung epithelial cells, initiating the release of type 1 interferons (IFNs) which act in a feedback loop along with release of proinflammat"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "table",
+              "section": "Conclusion",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Comparative immunity against influenza and respiratory syncytial virus (RSV)."
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-1-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "abstract"
+        },
+        "result": "Respiratory syncytial virus (RSV) and influenza are among the most important causes of severe respiratory disease worldwide. Despite the clinical need, barriers to developing reliably effective vaccines against these viruses have remained firmly in place for decades. Overcoming these hurdles requires better understanding of human immunity and the strategies by which these pathogens evade it. Although superficially similar, the virology and host response to RSV and influenza are strikingly distinct. Influenza induces robust strain-specific immunity following natural infection, although protection by current vaccines is short-lived. In contrast, even strain-specific protection is incomplete after RSV and there are currently no licensed RSV vaccines. Although animal models have been critical for developing a fundamental understanding of antiviral immunity, extrapolating to human disease has been problematic. It is only with recent translational advances (such as controlled human infection models and high-dimensional technologies) that the mechanisms responsible for differences in protection against RSV compared to influenza have begun to be elucidated in the human context. Influenza infection elicits high-affinity IgA in the respiratory tract and virus-specific IgG, which correlates with protection. Long-lived influenza-specific T cells have also been shown to ameliorate disease. This robust immunity promotes rapid emergence of antigenic variants leading to immune escape. RSV differs markedly, as reinfection with similar strains occurs despite natural infection inducing high levels of antibody against conserved antigens. The immunomodulatory mechanisms of RSV are thus highly effective in inhibiting long-term protection, with disturbance of type I interferon signaling, antigen presentation and chemokine-induced inflammation possibly all contributing. These lead to widespread effects on adaptive immunity with impaired B cell memory and reduced T cell generation and functionality. Here, we discuss the differences in clinical outcome and immune response following influenza and RSV. Specifically, we focus on differences in their recognition by innate immunity; the strategies used by each virus to evade these early immune responses; and effects across the innate-adaptive interface that may prevent long-lived memory generation. Thus, by comparing these globally important pathogens, we highlight mechanisms by which optimal antiviral immunity may be better induced and discuss the potential for these insights to inform novel vaccines."
+      },
+      {
+        "id": "locator-1-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "introduction"
+        },
+        "result": "Acute respiratory tract infection is a leading cause of morbidity and mortality worldwide, 2.7 million deaths having been attributed to lower respiratory tract infections (LRTI) in 2013 (1). Recent mortality statistics for England and Wales indicate that influenza and pneumonia were among the principal causes of death among both under 4 year olds and adults aged over 80 years (2), while in the US, pneumonia is known to be a predominant cause of hospitalization among pediatric and elderly populations, accounting for 36 hospital stays per 10,000 people (3). The causes of both upper and lower respiratory tract illnesses can frequently be traced to viral infections. A recent analysis of community-acquired childhood pneumonia in the US found that two thirds of patients with a detectable pathogen were infected with one or more viruses, of which the most common was respiratory syncytial virus (RSV) (4). This is consistent with global mortality data, which indicates that two of the most important causes of pneumonia in under 5 years olds are RSV and influenza (1). During the first 2 years of life, all children will have been infected at least once with RSV, with approximately two thirds infected by the end of their first year; in the UK this translates to a peak risk of hospital admission at approximately 1 month of age (5). With increasing age, subsequent RSV episodes decrease in severity, with a mild-to-moderate upper respiratory tract infection (URTI) in healthy adults. However, in elderly patients RSV once again becomes a cause of severe disease (6). Unlike RSV, influenza shows a less dramatic bias toward pediatric infections, and the majority of seasonal influenza-related deaths occur amongst elderly patients (7\u20139), although in a USA study, Thompson et al. found that rates of influenza-related hospitalization among infants and young children were on a par with those in the over-65s (8). This indicates that each year both pathogens represent an enormous disease burden in vulnerable population groups.\n\nInfluenza and RSV both circulate seasonally, with annual outbreaks in temperate regions occurring during winter months, although in tropical climates the seasonality is less distinct and peaks of infection occur year round (10). Both pathogens, which are responsible for recurrent infections throughout life, are enveloped single-stranded negative-sense RNA viruses. Influenza belongs to the Orthomyxoviridae family, and unlike RSV, which belongs to the Paramyxoviridae family, the genomes of the influenza genus are divided into segments. This segmented nature aids the emergence of variant viruses through antigenic shift (by genome segment reassortment), which in combination with antigenic drift (by accumulated point mutation), has led to enormous genetic diversity. Naturally occurring infection by influenza viruses is known to induce long-lasting protective immunity, although this is strain-specific. Recurrent infections therefore occur due to the antigenic"
+      },
+      {
+        "id": "locator-1-3",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "methods"
+        },
+        "result": {
+          "error": "no section 'methods'",
+          "sections": [
+            "Title",
+            "Abstract",
+            "Introduction",
+            "Clinical, Epidemiological, and Virological Features of RSV",
+            "Clinical, Epidemiological, and Virological Features of Influenza",
+            "Innate Immunity Following Respiratory Virus Infection",
+            "Differential Induction of Long-Term Humoral Immunity by Influenza and RSV",
+            "Generating Effective T Cell Help in Influenza",
+            "Impaired Cell-Mediated Immunity in Human RSV",
+            "Conclusion",
+            "Author Contributions",
+            "Conflict of Interest Statement",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "locator-1-4",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Clinical, Epidemiological, and Virological Features of RSV"
+        },
+        "result": "Respiratory syncytial virus causes a spectrum of illness, which ranges from mild URTIs, or otitis media, to severe LRTIs, encompassing bronchiolitis. Bronchiolitis is associated with the infiltration of inflammatory cells into the airways, over-production of mucus, and edema of the respiratory tract (12). This leads to a progressive narrowing of the airways with increased airflow obstruction, causing tachypnea and hypoxia. The characteristic airway inflammation and epithelial necrosis associated with RSV-induced bronchiolitis has also been implicated in long-term impairment of lung function, as RSV infection during childhood is believed to be an important risk factor for the development of asthma and allergic wheeze during later life (13, 14). Indeed, Blanken et al. have shown that treatment with the anti-RSV monoclonal antibody (mAb) palivizimab, reduces postviral wheeze at 1 year of age (15). An estimated global burden of 33.1 million acute respiratory tract infections, resulting in 3.2 million hospital admissions in under 5 year olds, have been attributed to RSV (16). Approximately one third of deaths resulting from acute lower respiratory infection in the first year of life can be ascribed to RSV, with between 94,600 and 149,400 childhood deaths related to RSV every year (17, 18). However, with limitations in healthcare provision in low and middle income countries, accurate epidemiological assessment in many regions is difficult due to inconsistent diagnostics and under-reporting of cases. In addition to the pediatric disease burden, RSV also contributes to significant morbidity and mortality in the elderly, immunocompromised individuals, and those with pulmonary or cardiac comorbidities (see Figure 1) (6).\n\n**Figure 1.** Schematic representation of comparative age distribution of respiratory syncytial virus (RSV), 2009 pandemic influenza and seasonal influenza mortality. RSV is a leading viral cause of infant death (8 ), with maternal antibodies offering temporally constrained protection to neonates against seasonal flu and RSV. This is limited in the case of novel pandemic influenza strains not previously encountered by the maternal immune system. Young adults are disproportionately affected by pandemic influenza strains, relative to seasonal influenza and RSV. Pandemic and seasonal influenza, as well as RSV all cause dramatic mortality in elderly individuals, reflecting the age-related decline of immune function in this population (8 , 19 ).\n\nThe 15.2 kb genome of RSV consists of 10 genes coding for 11 proteins, many of which have been targeted in attempts to induce pathogen-specific immunity. Eight of the proteins are internal and include the matrix (M) and two non-structural proteins (NS1 and NS2). Further internal proteins are all associated with the construction of the nucleocapsid. These include the products of the M2 gene, which are two polypeptides resulting from overlapping open reading frames: a nucleocapsid-associated transcripti"
+      },
+      {
+        "id": "locator-1-5",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Conclusion"
+        },
+        "result": "It has long been recognized that influenza and RSV infection lead to highly distinct clinical and immunologic outcomes in humans. While the long-lived antibody and cell-mediated protection conferred by influenza infection is the prototype of a complete and robust antiviral response, immunity against RSV is poor in all settings and unable to fully protect against recurrent symptomatic infection even with an identical strain. It is increasingly clear from natural infection and human challenge studies that the immediate reason for this is impairment in quantity, quality and durability of antibodies, B cells and T cells. However, the underlying mechanisms leading to this remain poorly understood. It seems likely from the wealth of in vitro and animal data that both influenza and RSV subvert innate immunity in order to establish infection (Table 1). However, RSV additionally impairs long-term memory generation. The relative contribution of mechanisms such as alteration of the inflammatory environment, IFN inhibition, and impaired antigen presentation is still unclear. By further understanding of how influenza induces robust immunity whilst RSV evades it, a more general understanding of the critical components of an effective immune response is now coming through but many knowledge gaps remain. Development of novel vaccination strategies are likely to require these insights so that immunogenicity can be optimized through avoiding or overcoming pathogen-induced immunomodulatory mechanisms and thus successfully elicit long-term protective immunity.\n\n**Table 1.** Comparative immunity against influenza and respiratory syncytial virus (RSV).\n\n|  | Influenza | RSV |\n|---|---|---|\n| Clinical outcome of natural infection | Robust strain-specific protection | Recurrent symptomatic infection throughout life |\n| Virology | Highly variable surface glycoproteinsSegmented genome | Major surface target F protein highly conservedNon-segmented genome |\n| PRR recognition | TLR 3/7/8/9 sensingRIG-I sensingNLRP3 inflammasome partial evasion | TLR 3/7 sensingTLR 2/4/6 sensingRIG-I less important?NLRP3 inflammasome activation |\n| Primary sources of innate IFN | Plasmacytoid DCsEpithelial cells | Alveolar macrophagesEpithelial cells |\n| Suppression of innate IFN | NS1 block PKR | NS1 and NS2 block RIG-I/MAVS interactionNS2 degrades STAT2 |\n| Recruitment of immune cells | Th1-promoting environment | CX3C chemokine mimicry dysregulates inflammation |\n| Antibodies | Protective and long-lasting | Protective but short-lived |\n| B cells | Robust IgG+ and IgA+ MBCs | IgG+ MBCsPoor IgA+ MBC responseInhibition of BAFF? |\n| T cells | Th1 and CD8+ dominatedHighly polyfunctional | Th2/Th17 bias in early lifePoor polyfunctionality |"
+      },
+      {
+        "id": "reader-1-1",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "review"
+        },
+        "result": [
+          {
+            "section": "Impaired Cell-Mediated Immunity in Human RSV",
+            "sentence": "The protective and pathogenic effects of T cells in respiratory virus infections have been extensively reviewed elsewhere (244\u2013247)."
+          },
+          {
+            "section": "References",
+            "sentence": "Bloom-FeshbachKAlonsoWJCharuVTameriusJSimonsenLMillerMA Latitudinal variations in seasonal activity of influenza and respiratory syncytial virus (RSV): a global comparative review."
+          },
+          {
+            "section": "References",
+            "sentence": "ShiTMcAllisterDAO\u2019BrienKLSimoesEAFMadhiSAGessnerBD Global, regional, and national disease burden estimates of acute lower respiratory infections due to respiratory syncytial virus in young children in 2015: a systematic review and modelling study."
+          },
+          {
+            "section": "References",
+            "sentence": "NairHNokesDJGessnerBDDheraniMMadhiSASingletonRJ Global burden of acute lower respiratory infections due to respiratory syncytial virus in young children: a systematic review and meta-analysis."
+          }
+        ]
+      },
+      {
+        "id": "reader-1-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": {
+          "error": "no section 'Methods'",
+          "sections": [
+            "Title",
+            "Abstract",
+            "Introduction",
+            "Clinical, Epidemiological, and Virological Features of RSV",
+            "Clinical, Epidemiological, and Virological Features of Influenza",
+            "Innate Immunity Following Respiratory Virus Infection",
+            "Differential Induction of Long-Term Humoral Immunity by Influenza and RSV",
+            "Generating Effective T Cell Help in Influenza",
+            "Impaired Cell-Mediated Immunity in Human RSV",
+            "Conclusion",
+            "Author Contributions",
+            "Conflict of Interest Statement",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "reader-1-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Abstract"
+        },
+        "result": "Respiratory syncytial virus (RSV) and influenza are among the most important causes of severe respiratory disease worldwide. Despite the clinical need, barriers to developing reliably effective vaccines against these viruses have remained firmly in place for decades. Overcoming these hurdles requires better understanding of human immunity and the strategies by which these pathogens evade it. Although superficially similar, the virology and host response to RSV and influenza are strikingly distinct. Influenza induces robust strain-specific immunity following natural infection, although protection by current vaccines is short-lived. In contrast, even strain-specific protection is incomplete after RSV and there are currently no licensed RSV vaccines. Although animal models have been critical for developing a fundamental understanding of antiviral immunity, extrapolating to human disease has been problematic. It is only with recent translational advances (such as controlled human infection models and high-dimensional technologies) that the mechanisms responsible for differences in protection against RSV compared to influenza have begun to be elucidated in the human context. Influenza infection elicits high-affinity IgA in the respiratory tract and virus-specific IgG, which correlates with protection. Long-lived influenza-specific T cells have also been shown to ameliorate disease. This robust immunity promotes rapid emergence of antigenic variants leading to immune escape. RSV differs markedly, as reinfection with similar strains occurs despite natural infection inducing high levels of antibody against conserved antigens. The immunomodulatory mechanisms of RSV are thus highly effective in inhibiting long-term protection, with disturbance of type I interferon signaling, antigen presentation and chemokine-induced inflammation possibly all contributing. These lead to widespread effects on adaptive immunity with impaired B cell memory and reduced T cell generation and functionality. Here, we discuss the differences in clinical outcome and immune response following influenza and RSV. Specifically, we focus on differences in their recognition by innate immunity; the strategies used by each virus to evade these early immune responses; and effects across the innate-adaptive interface that may prevent long-lived memory generation. Thus, by comparing these globally important pathogens, we highlight mechanisms by which optimal antiviral immunity may be better induced and discuss the potential for these insights to inform novel vaccines."
+      },
+      {
+        "id": "reader-1-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Introduction"
+        },
+        "result": "Acute respiratory tract infection is a leading cause of morbidity and mortality worldwide, 2.7 million deaths having been attributed to lower respiratory tract infections (LRTI) in 2013 (1). Recent mortality statistics for England and Wales indicate that influenza and pneumonia were among the principal causes of death among both under 4 year olds and adults aged over 80 years (2), while in the US, pneumonia is known to be a predominant cause of hospitalization among pediatric and elderly populations, accounting for 36 hospital stays per 10,000 people (3). The causes of both upper and lower respiratory tract illnesses can frequently be traced to viral infections. A recent analysis of community-acquired childhood pneumonia in the US found that two thirds of patients with a detectable pathogen were infected with one or more viruses, of which the most common was respiratory syncytial virus (RSV) (4). This is consistent with global mortality data, which indicates that two of the most important causes of pneumonia in under 5 years olds are RSV and influenza (1). During the first 2 years of life, all children will have been infected at least once with RSV, with approximately two thirds infected by the end of their first year; in the UK this translates to a peak risk of hospital admission at approximately 1 month of age (5). With increasing age, subsequent RSV episodes decrease in severity, with a mild-to-moderate upper respiratory tract infection (URTI) in healthy adults. However, in elderly patients RSV once again becomes a cause of severe disease (6). Unlike RSV, influenza shows a less dramatic bias toward pediatric infections, and the majority of seasonal influenza-related deaths occur amongst elderly patients (7\u20139), although in a USA study, Thompson et al. found that rates of influenza-related hospitalization among infants and young children were on a par with those in the over-65s (8). This indicates that each year both pathogens represent an enormous disease burden in vulnerable population groups.\n\nInfluenza and RSV both circulate seasonally, with annual outbreaks in temperate regions occurring during winter months, although in tropical climates the seasonality is less distinct and peaks of infection occur year round (10). Both pathogens, which are responsible for recurrent infections throughout life, are enveloped single-stranded negative-sense RNA viruses. Influenza belongs to the Orthomyxoviridae family, and unlike RSV, which belongs to the Paramyxoviridae family, the genomes of the influenza genus are divided into segments. This segmented nature aids the emergence of variant viruses through antigenic shift (by genome segment reassortment), which in combination with antigenic drift (by accumulated point mutation), has led to enormous genetic diversity. Naturally occurring infection by influenza viruses is known to induce long-lasting protective immunity, although this is strain-specific. Recurrent infections therefore occur due to the antigenic"
+      },
+      {
+        "id": "locator-2-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "abstract"
+        },
+        "result": "Respiratory syncytial virus (RSV) and influenza are among the most important causes of severe respiratory disease worldwide. Despite the clinical need, barriers to developing reliably effective vaccines against these viruses have remained firmly in place for decades. Overcoming these hurdles requires better understanding of human immunity and the strategies by which these pathogens evade it. Although superficially similar, the virology and host response to RSV and influenza are strikingly distinct. Influenza induces robust strain-specific immunity following natural infection, although protection by current vaccines is short-lived. In contrast, even strain-specific protection is incomplete after RSV and there are currently no licensed RSV vaccines. Although animal models have been critical for developing a fundamental understanding of antiviral immunity, extrapolating to human disease has been problematic. It is only with recent translational advances (such as controlled human infection models and high-dimensional technologies) that the mechanisms responsible for differences in protection against RSV compared to influenza have begun to be elucidated in the human context. Influenza infection elicits high-affinity IgA in the respiratory tract and virus-specific IgG, which correlates with protection. Long-lived influenza-specific T cells have also been shown to ameliorate disease. This robust immunity promotes rapid emergence of antigenic variants leading to immune escape. RSV differs markedly, as reinfection with similar strains occurs despite natural infection inducing high levels of antibody against conserved antigens. The immunomodulatory mechanisms of RSV are thus highly effective in inhibiting long-term protection, with disturbance of type I interferon signaling, antigen presentation and chemokine-induced inflammation possibly all contributing. These lead to widespread effects on adaptive immunity with impaired B cell memory and reduced T cell generation and functionality. Here, we discuss the differences in clinical outcome and immune response following influenza and RSV. Specifically, we focus on differences in their recognition by innate immunity; the strategies used by each virus to evade these early immune responses; and effects across the innate-adaptive interface that may prevent long-lived memory generation. Thus, by comparing these globally important pathogens, we highlight mechanisms by which optimal antiviral immunity may be better induced and discuss the potential for these insights to inform novel vaccines."
+      },
+      {
+        "id": "locator-2-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "methods"
+        },
+        "result": {
+          "error": "no section 'methods'",
+          "sections": [
+            "Title",
+            "Abstract",
+            "Introduction",
+            "Clinical, Epidemiological, and Virological Features of RSV",
+            "Clinical, Epidemiological, and Virological Features of Influenza",
+            "Innate Immunity Following Respiratory Virus Infection",
+            "Differential Induction of Long-Term Humoral Immunity by Influenza and RSV",
+            "Generating Effective T Cell Help in Influenza",
+            "Impaired Cell-Mediated Immunity in Human RSV",
+            "Conclusion",
+            "Author Contributions",
+            "Conflict of Interest Statement",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "locator-2-3",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Introduction"
+        },
+        "result": "Acute respiratory tract infection is a leading cause of morbidity and mortality worldwide, 2.7 million deaths having been attributed to lower respiratory tract infections (LRTI) in 2013 (1). Recent mortality statistics for England and Wales indicate that influenza and pneumonia were among the principal causes of death among both under 4 year olds and adults aged over 80 years (2), while in the US, pneumonia is known to be a predominant cause of hospitalization among pediatric and elderly populations, accounting for 36 hospital stays per 10,000 people (3). The causes of both upper and lower respiratory tract illnesses can frequently be traced to viral infections. A recent analysis of community-acquired childhood pneumonia in the US found that two thirds of patients with a detectable pathogen were infected with one or more viruses, of which the most common was respiratory syncytial virus (RSV) (4). This is consistent with global mortality data, which indicates that two of the most important causes of pneumonia in under 5 years olds are RSV and influenza (1). During the first 2 years of life, all children will have been infected at least once with RSV, with approximately two thirds infected by the end of their first year; in the UK this translates to a peak risk of hospital admission at approximately 1 month of age (5). With increasing age, subsequent RSV episodes decrease in severity, with a mild-to-moderate upper respiratory tract infection (URTI) in healthy adults. However, in elderly patients RSV once again becomes a cause of severe disease (6). Unlike RSV, influenza shows a less dramatic bias toward pediatric infections, and the majority of seasonal influenza-related deaths occur amongst elderly patients (7\u20139), although in a USA study, Thompson et al. found that rates of influenza-related hospitalization among infants and young children were on a par with those in the over-65s (8). This indicates that each year both pathogens represent an enormous disease burden in vulnerable population groups.\n\nInfluenza and RSV both circulate seasonally, with annual outbreaks in temperate regions occurring during winter months, although in tropical climates the seasonality is less distinct and peaks of infection occur year round (10). Both pathogens, which are responsible for recurrent infections throughout life, are enveloped single-stranded negative-sense RNA viruses. Influenza belongs to the Orthomyxoviridae family, and unlike RSV, which belongs to the Paramyxoviridae family, the genomes of the influenza genus are divided into segments. This segmented nature aids the emergence of variant viruses through antigenic shift (by genome segment reassortment), which in combination with antigenic drift (by accumulated point mutation), has led to enormous genetic diversity. Naturally occurring infection by influenza viruses is known to induce long-lasting protective immunity, although this is strain-specific. Recurrent infections therefore occur due to the antigenic"
+      },
+      {
+        "id": "locator-2-4",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Clinical, Epidemiological, and Virological Features of RSV"
+        },
+        "result": "Respiratory syncytial virus causes a spectrum of illness, which ranges from mild URTIs, or otitis media, to severe LRTIs, encompassing bronchiolitis. Bronchiolitis is associated with the infiltration of inflammatory cells into the airways, over-production of mucus, and edema of the respiratory tract (12). This leads to a progressive narrowing of the airways with increased airflow obstruction, causing tachypnea and hypoxia. The characteristic airway inflammation and epithelial necrosis associated with RSV-induced bronchiolitis has also been implicated in long-term impairment of lung function, as RSV infection during childhood is believed to be an important risk factor for the development of asthma and allergic wheeze during later life (13, 14). Indeed, Blanken et al. have shown that treatment with the anti-RSV monoclonal antibody (mAb) palivizimab, reduces postviral wheeze at 1 year of age (15). An estimated global burden of 33.1 million acute respiratory tract infections, resulting in 3.2 million hospital admissions in under 5 year olds, have been attributed to RSV (16). Approximately one third of deaths resulting from acute lower respiratory infection in the first year of life can be ascribed to RSV, with between 94,600 and 149,400 childhood deaths related to RSV every year (17, 18). However, with limitations in healthcare provision in low and middle income countries, accurate epidemiological assessment in many regions is difficult due to inconsistent diagnostics and under-reporting of cases. In addition to the pediatric disease burden, RSV also contributes to significant morbidity and mortality in the elderly, immunocompromised individuals, and those with pulmonary or cardiac comorbidities (see Figure 1) (6).\n\n**Figure 1.** Schematic representation of comparative age distribution of respiratory syncytial virus (RSV), 2009 pandemic influenza and seasonal influenza mortality. RSV is a leading viral cause of infant death (8 ), with maternal antibodies offering temporally constrained protection to neonates against seasonal flu and RSV. This is limited in the case of novel pandemic influenza strains not previously encountered by the maternal immune system. Young adults are disproportionately affected by pandemic influenza strains, relative to seasonal influenza and RSV. Pandemic and seasonal influenza, as well as RSV all cause dramatic mortality in elderly individuals, reflecting the age-related decline of immune function in this population (8 , 19 ).\n\nThe 15.2 kb genome of RSV consists of 10 genes coding for 11 proteins, many of which have been targeted in attempts to induce pathogen-specific immunity. Eight of the proteins are internal and include the matrix (M) and two non-structural proteins (NS1 and NS2). Further internal proteins are all associated with the construction of the nucleocapsid. These include the products of the M2 gene, which are two polypeptides resulting from overlapping open reading frames: a nucleocapsid-associated transcripti"
+      },
+      {
+        "id": "reader-2-1",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "DOI 10.3389/fimmu.2018.00323"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-2-2",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "10.3389/fimmu.2018.00323"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-2-3",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Introduction",
+          "Clinical, Epidemiological, and Virological Features of RSV",
+          "Clinical, Epidemiological, and Virological Features of Influenza",
+          "Innate Immunity Following Respiratory Virus Infection",
+          "Differential Induction of Long-Term Humoral Immunity by Influenza and RSV",
+          "Generating Effective T Cell Help in Influenza",
+          "Impaired Cell-Mediated Immunity in Human RSV",
+          "Conclusion",
+          "Author Contributions",
+          "Conflict of Interest Statement",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-2-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Abstract"
+        },
+        "result": "Respiratory syncytial virus (RSV) and influenza are among the most important causes of severe respiratory disease worldwide. Despite the clinical need, barriers to developing reliably effective vaccines against these viruses have remained firmly in place for decades. Overcoming these hurdles requires better understanding of human immunity and the strategies by which these pathogens evade it. Although superficially similar, the virology and host response to RSV and influenza are strikingly distinct. Influenza induces robust strain-specific immunity following natural infection, although protection by current vaccines is short-lived. In contrast, even strain-specific protection is incomplete after RSV and there are currently no licensed RSV vaccines. Although animal models have been critical for developing a fundamental understanding of antiviral immunity, extrapolating to human disease has been problematic. It is only with recent translational advances (such as controlled human infection models and high-dimensional technologies) that the mechanisms responsible for differences in protection against RSV compared to influenza have begun to be elucidated in the human context. Influenza infection elicits high-affinity IgA in the respiratory tract and virus-specific IgG, which correlates with protection. Long-lived influenza-specific T cells have also been shown to ameliorate disease. This robust immunity promotes rapid emergence of antigenic variants leading to immune escape. RSV differs markedly, as reinfection with similar strains occurs despite natural infection inducing high levels of antibody against conserved antigens. The immunomodulatory mechanisms of RSV are thus highly effective in inhibiting long-term protection, with disturbance of type I interferon signaling, antigen presentation and chemokine-induced inflammation possibly all contributing. These lead to widespread effects on adaptive immunity with impaired B cell memory and reduced T cell generation and functionality. Here, we discuss the differences in clinical outcome and immune response following influenza and RSV. Specifically, we focus on differences in their recognition by innate immunity; the strategies used by each virus to evade these early immune responses; and effects across the innate-adaptive interface that may prevent long-lived memory generation. Thus, by comparing these globally important pathogens, we highlight mechanisms by which optimal antiviral immunity may be better induced and discuss the potential for these insights to inform novel vaccines."
+      },
+      {
+        "id": "reader-2-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Introduction"
+        },
+        "result": "Acute respiratory tract infection is a leading cause of morbidity and mortality worldwide, 2.7 million deaths having been attributed to lower respiratory tract infections (LRTI) in 2013 (1). Recent mortality statistics for England and Wales indicate that influenza and pneumonia were among the principal causes of death among both under 4 year olds and adults aged over 80 years (2), while in the US, pneumonia is known to be a predominant cause of hospitalization among pediatric and elderly populations, accounting for 36 hospital stays per 10,000 people (3). The causes of both upper and lower respiratory tract illnesses can frequently be traced to viral infections. A recent analysis of community-acquired childhood pneumonia in the US found that two thirds of patients with a detectable pathogen were infected with one or more viruses, of which the most common was respiratory syncytial virus (RSV) (4). This is consistent with global mortality data, which indicates that two of the most important causes of pneumonia in under 5 years olds are RSV and influenza (1). During the first 2 years of life, all children will have been infected at least once with RSV, with approximately two thirds infected by the end of their first year; in the UK this translates to a peak risk of hospital admission at approximately 1 month of age (5). With increasing age, subsequent RSV episodes decrease in severity, with a mild-to-moderate upper respiratory tract infection (URTI) in healthy adults. However, in elderly patients RSV once again becomes a cause of severe disease (6). Unlike RSV, influenza shows a less dramatic bias toward pediatric infections, and the majority of seasonal influenza-related deaths occur amongst elderly patients (7\u20139), although in a USA study, Thompson et al. found that rates of influenza-related hospitalization among infants and young children were on a par with those in the over-65s (8). This indicates that each year both pathogens represent an enormous disease burden in vulnerable population groups.\n\nInfluenza and RSV both circulate seasonally, with annual outbreaks in temperate regions occurring during winter months, although in tropical climates the seasonality is less distinct and peaks of infection occur year round (10). Both pathogens, which are responsible for recurrent infections throughout life, are enveloped single-stranded negative-sense RNA viruses. Influenza belongs to the Orthomyxoviridae family, and unlike RSV, which belongs to the Paramyxoviridae family, the genomes of the influenza genus are divided into segments. This segmented nature aids the emergence of variant viruses through antigenic shift (by genome segment reassortment), which in combination with antigenic drift (by accumulated point mutation), has led to enormous genetic diversity. Naturally occurring infection by influenza viruses is known to induce long-lasting protective immunity, although this is strain-specific. Recurrent infections therefore occur due to the antigenic"
+      },
+      {
+        "id": "reader-2-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Clinical, Epidemiological, and Virological Features of RSV"
+        },
+        "result": "Respiratory syncytial virus causes a spectrum of illness, which ranges from mild URTIs, or otitis media, to severe LRTIs, encompassing bronchiolitis. Bronchiolitis is associated with the infiltration of inflammatory cells into the airways, over-production of mucus, and edema of the respiratory tract (12). This leads to a progressive narrowing of the airways with increased airflow obstruction, causing tachypnea and hypoxia. The characteristic airway inflammation and epithelial necrosis associated with RSV-induced bronchiolitis has also been implicated in long-term impairment of lung function, as RSV infection during childhood is believed to be an important risk factor for the development of asthma and allergic wheeze during later life (13, 14). Indeed, Blanken et al. have shown that treatment with the anti-RSV monoclonal antibody (mAb) palivizimab, reduces postviral wheeze at 1 year of age (15). An estimated global burden of 33.1 million acute respiratory tract infections, resulting in 3.2 million hospital admissions in under 5 year olds, have been attributed to RSV (16). Approximately one third of deaths resulting from acute lower respiratory infection in the first year of life can be ascribed to RSV, with between 94,600 and 149,400 childhood deaths related to RSV every year (17, 18). However, with limitations in healthcare provision in low and middle income countries, accurate epidemiological assessment in many regions is difficult due to inconsistent diagnostics and under-reporting of cases. In addition to the pediatric disease burden, RSV also contributes to significant morbidity and mortality in the elderly, immunocompromised individuals, and those with pulmonary or cardiac comorbidities (see Figure 1) (6).\n\n**Figure 1.** Schematic representation of comparative age distribution of respiratory syncytial virus (RSV), 2009 pandemic influenza and seasonal influenza mortality. RSV is a leading viral cause of infant death (8 ), with maternal antibodies offering temporally constrained protection to neonates against seasonal flu and RSV. This is limited in the case of novel pandemic influenza strains not previously encountered by the maternal immune system. Young adults are disproportionately affected by pandemic influenza strains, relative to seasonal influenza and RSV. Pandemic and seasonal influenza, as well as RSV all cause dramatic mortality in elderly individuals, reflecting the age-related decline of immune function in this population (8 , 19 ).\n\nThe 15.2 kb genome of RSV consists of 10 genes coding for 11 proteins, many of which have been targeted in attempts to induce pathogen-specific immunity. Eight of the proteins are internal and include the matrix (M) and two non-structural proteins (NS1 and NS2). Further internal proteins are all associated with the construction of the nucleocapsid. These include the products of the M2 gene, which are two polypeptides resulting from overlapping open reading frames: a nucleocapsid-associated transcripti"
+      },
+      {
+        "id": "reader-2-7",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Differential Induction of Long-Term Humoral Immunity by Influenza and RSV"
+        },
+        "result": "Natural infection by influenza is known to induce long-lived high affinity antibodies that are associated with complete protection from symptomatic infection for many years (212). However, the defining characteristic of influenza vaccination is the requirement for reformulation on a regular basis to match predominant circulating strains. This is due to the majority of human antibodies induced by influenza being directed toward the immunodominant globular head domain of HA. Following infection, high levels of strain-specific anti-HA antibodies confer long-lasting protection that can endure for many years, but rapid accumulation of mutations in the globular HA head leads to antigenic escape. Recent work to develop a cross-strain protective vaccine has therefore focused on inducing antibodies against the more conserved HA stalk. Mouse studies have demonstrated that sequential exposure to divergent influenza strains can trigger the production of broadly neutralizing anti-stalk antibodies (213). In humans, infection with pH1N1 boosted the production of HA stalk antibodies and these neutralizing antibodies could in principle be replicated by vaccination (214). However, while neutralizing antibodies are understood to correlate with protection against influenza infection, it has been suggested that heterosubtypic stalk-binding mAbs may be less effective and display limited activity against cell-bound viruses (215). Nevertheless, conflicting evidence has revealed that not only may these antibodies actually outperform conventional neutralizing antibodies within a more physiologically relevant polyclonal condition (216), but also that in vivo these antibodies are able to activate antibody-dependent cellular cytotoxicity which correlates with enhanced antiviral protection (217).\n\nHistorically vaccine efforts against RSV have also focused on the induction of neutralizing antibody titers, and an association between systemic antibody levels and protection from severe disease has been shown both in hospitalized patients and in animal models (218). Indeed, the efficacy of the mAb palivizumab in reducing RSV-related hospitalization in high-risk infants proves the efficacy of serum IgG alone in preventing RSV LRTI (219). However, it has long been known that while higher levels of neutralizing antibody and F protein-specific IgG do correlate with protection from severe disease, it is still possible to experimentally re-infect adults with RSV regardless of their systemic antibody levels (11). This contrasts with influenza, where re-challenge after an interval of as much as 7 years fails to induce any viral replication or symptoms (212), and pH1N1 antibodies are long-lasting (220). This has led to difficulty in identifying a threshold of protective titers for anti-RSV antibodies. Furthermore, levels of antibody show a precipitous decline post-infection and do not provide incremental protection during subsequent RSV seasons (221).\n\nAs respiratory viruses, both RSV and "
+      },
+      {
+        "id": "reader-2-8",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Generating Effective T Cell Help in Influenza"
+        },
+        "result": "Animal models have clearly shown that both CD4+ and CD8+ T cells are essential for effective resolution of viral infection and protective memory. Influenza vaccination strategies may therefore be improved by targeting conserved regions of HA and NA antigens for presentation by MHC molecules to expand the CD4+ T cell repertoire. This is an attractive strategy as CD4+ T cells are capable of supporting both humoral responses and enhancing CD8+ T cell immunity to generate high affinity and cross-protective responses. The predominant CD4+ population capable of inducing the generation of high-affinity, class-switched antibodies are the T follicular helper (TfH) cells which reside within the GC. These cells are involved in the production of IL-2, IL-4, IL-10, TGF\u03b2, and IL-21, which promotes the generation of plasma cells and MBCs (232). TGF\u03b2 and IL-21 in particular, have been found to promote class-switching and stimulate the generation of IgA+ plasmablasts (233). These cytokines also act to downregulate CXCR5 and upregulate CCR10 on plasmablasts, enhancing migration toward local mucosa. TfH cells expressing CXCR5, programmed cell death protein 1 (PD-1), inducible costimulator (ICOS), CD28, CD40L, the adaptor protein SAP, and the B cell lymphoma 6 (Bcl-6) transcription factor are abundant in the nasopharynx-associated lymphoid tissues during early childhood. Stimulation by live attenuated influenza vaccine induces a marked increase in TfH frequency which correlates with anti-HA IgA IgG and IgM antibodies in human tonsillar cells (234). Work by Leon et al. in mice has furthered our understanding of the GC TfH response to viral antigens, suggesting that FoxP3+ Tregs play a critical role in the differentiation of influenza-specific TfH cells by regulating the availability of suppressive IL-2 in vivo (235). Miyauchi et al. has also posited that mice deficient in Bcl-6, and consequently TfH cells, are capable of producing low affinity IgG2 neutralizing antibodies, which nevertheless provide protective immunity against lethal challenge with pathogenic H5N1 and pH1N1 strains (236). It is possible, in this case, that the role of promoting B cell proliferation and differentiation into plasma cells was assumed by IL-21 and IFN\u03b3-secreting CXCR3+CD4+ Th1 cells. The existence of a circulating compartment of TfH cells within the periphery has also been recently demonstrated in humans. This ICOS+ PD-1+ CXCR3+ population correlates with the generation of high-avidity antibodies following influenza vaccination (237, 238).\n\nThere is a paucity of work demonstrating the role of CD4+ T cells in human RSV. The first work exploring the impact of RSV upon TfH suggested that this virus is capable of upregulating expression of programed death ligand 1 (PD-L1) on murine DCs and B cells to decrease TfH production of IL-21 and expression of IL-21R (239). It is already known from coculture experiments that blocking PD-L1 on RSV-infected bronchial epithelial cells enhances effector-m"
+      }
+    ],
+    "trace": [
+      "router: tier=small (The provided text is a list of references in a scientific paper format, with each entry containing the author names, the title of the paper, the journal name, volume, issue, page numbers, and DOI or other identifiers. The content is focused) -> full agent loop",
+      "planner: study_type=other; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 0 tool calls -> data_exists=no, access=unknown",
+      "reader: 0 tool calls -> in_domain=no, empirical=unknown, granularity=unknown",
+      "inspect_data: 3 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED in_domain: quote not found in paper: \"The paper is a review and does not describe an empirical study with individual-l\"; empirical: quote not found in paper: \"The paper is a review and does not describe an empirical study with individual-l\"; granularity: quote not found in paper: \"The paper is a review and does not describe an empirical study with individual-l\"; data_exists: tool call Paper: Induction and Subversion of Human Protective Immunity: Contrasting Influenza and Respiratory Syncytial Virus (DOI 10.3389/fimmu.2018.00323) Study type: other Focus: The paper is a review and does not describe an empirical study with individual-level pathogen kinetics data. Evidence agents should confirm that no longitudinal, individual-level data on pathogen load or immune biomarkers are presented. missing or failed; access: tool call Paper: Induction and Subversion of Human Protective Immunity: Contrasting Influenza and Respiratory Syncytial Virus (DOI 10.3389/fimmu.2018.00323) Study type: other Focus: The paper is a review and does not describe an empirical study with individual-level pathogen kinetics data. Evidence agents should confirm that no longitudinal, individual-level data on pathogen load or immune biomarkers are presented. missing or failed",
+      "planner: study_type=other; run ['locator', 'reader']; reflection: The previous attempt failed because the required evidence was not explicitly stated in the paper, and the absence of specific fields was not confirmed through direct inspection of the paper's content.",
+      "locator: 5 tool calls -> data_exists=no, access=unknown",
+      "reader: 4 tool calls -> in_domain=no, empirical=model_only, granularity=aggregate",
+      "inspect_data: 3 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED in_domain: quote not found in paper: \"The paper is a review and does not describe an empirical study with individual-l\"; empirical: quote not found in paper: \"The paper is a review and does not describe an empirical study with individual-l\"; granularity: quote not found in paper: \"The paper is a review and does not describe an empirical study with individual-l\"; data_exists: absence of usable data needs an explicit statement in the paper; failed searches or unusable figures only show where the data are not",
+      "planner: study_type=other; run ['locator', 'reader']; reflection: The previous attempt failed because it did not explicitly confirm whether the paper contains any empirical data with individual-level longitudinal measurements relevant to pathogen kinetics.",
+      "locator: 4 tool calls -> data_exists=no, access=unknown",
+      "reader: 8 tool calls -> in_domain=no, empirical=model_only, granularity=aggregate",
+      "inspect_data: 3 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED in_domain: quote not found in paper: \"The paper is a review and does not describe an empirical study with individual-l\"; empirical: quote not found in paper: \"The paper is a review and does not describe an empirical study with individual-l\"; granularity: quote not found in paper: \"The paper is a review and does not describe an empirical study with individual-l\"; data_exists: absence of usable data needs an explicit statement in the paper; failed searches or unusable figures only show where the data are not",
+      "gate: ESCALATE: Required fields unresolved after targeted retries: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies; unsupported after re-plans: in_domain, empirical, granularity, data_exists; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_3389_fimmu_2018_00323",
+    "doi": "10.3389/fimmu.2018.00323",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.3389/fimmu.2018.00323"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "inspect",
+        "url": "https://doi.org/10.3389/fimmu.2018.00323",
+        "error": "dataset URL must use HTTPS on a supported public repository host"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

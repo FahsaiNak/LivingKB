@@ -1,0 +1,626 @@
+{
+  "doi": "10.1016/0025-5564(85)90064-1",
+  "status": "pending_review",
+  "preparation": {
+    "doi": "10.1016/0025-5564(85)90064-1",
+    "requested_doi": "10.1016/0025-5564(85)90064-1",
+    "paper_id": "10_1016_0025_5564_85_90064_1",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": true,
+    "fidelity": null,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1016_0025_5564_85_90064_1.json",
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1016_0025_5564_85_90064_1-123f6274",
+    "created_at": "2026-11-16T04:46:41+00:00",
+    "paper_id": "10_1016_0025_5564_85_90064_1",
+    "paper": {
+      "doi": "10.1016/0025-5564(85)90064-1",
+      "title": "A mathematical model for the global spread of influenza",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "urn:sha256:aef0ad9164022f5411cbb48ce2ff981c376dbe5ab805a732ad1f068f51769538",
+      "retrieved_at": "2026-11-13T21:25:32Z",
+      "content_hash": "sha256:30e4e7355d53b20f94172c4d6dd92894e6433ecb5900b6f20ebd4671fc23ca3b"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: unresolved evidence or exclusion; curator must decide"
+    },
+    "proposed_label": "NA",
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "critic_disagreement",
+        "facts": [
+          "in_domain"
+        ],
+        "detail": "rejection label NA without Critic agreement"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "in_domain"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "human_review",
+      "tasks": [
+        {
+          "type": "recover_deciding_evidence",
+          "fields": [
+            "data_exists"
+          ],
+          "status": "queued",
+          "question": "Retrieve evidence for deciding facts: data_exists."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "no",
+        "evidence": [
+          {
+            "tool_call_id": "locator-1-2"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-1-2"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "no",
+        "evidence": [
+          {
+            "quote": "A mathematical model is presented for forecasting the global spread of influenza based on information from the initial city in the transportation network to experience the disease.",
+            "section": "ABSTRACT"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "model_only",
+        "evidence": [
+          {
+            "quote": "A mathematical model is presented for forecasting the global spread of influenza based on information from the initial city in the transportation network to experience the disease.",
+            "section": "ABSTRACT"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "quote": "A mathematical model is presented for forecasting the global spread of influenza based on information from the initial city in the transportation network to experience the disease.",
+            "section": "ABSTRACT"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "missing",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "INTRODUCTION",
+          "table": "TABLE 2",
+          "relevance_quote": "TABLE 2\u201d",
+          "error": "provide an exact source quote identifying the relevant data",
+          "status": "unpreviewable"
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "INTRODUCTION",
+          "table": "TABLE 2",
+          "relevance_quote": "TABLE 2\u201d",
+          "head": [],
+          "error": "provide an exact source quote identifying the relevant data"
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "candidate",
+            "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+            "discovered_from": "https://doi.org/10.1016/0025-5564(85)90064-1",
+            "error": "dataset URL must use HTTPS on a supported public repository host"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "table",
+            "section": "INTRODUCTION",
+            "table": "TABLE 2",
+            "relevance_quote": "TABLE 2\u201d"
+          }
+        ]
+      },
+      "last_replan": 1,
+      "last_new_previews": 0,
+      "followup_previews": 0,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [],
+          "new_previews": 0
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+          "discovered_from": "https://doi.org/10.1016/0025-5564(85)90064-1",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {},
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Not applicable; no individual-level data are present.",
+        "evidence": [
+          {
+            "quote": "A mathematical model is presented for forecasting the global spread of influenza based on information from the initial city in the transportation network to experience the disease.",
+            "section": "ABSTRACT"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "Not applicable; no individual-level data are present.",
+        "evidence": [
+          {
+            "quote": "A mathematical model is presented for forecasting the global spread of influenza based on information from the initial city in the transportation network to experience the disease.",
+            "section": "ABSTRACT"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {},
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "Pathogen",
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "ineligible",
+        "label": "NA",
+        "rule": "R1: not in domain",
+        "deciding": [
+          "in_domain"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "access",
+              "owner": "locator",
+              "reason": "tool call 1 missing or failed",
+              "tools": [
+                "read_section",
+                "list_data_sources",
+                "peek_table",
+                "verify_data_access"
+              ]
+            },
+            {
+              "kind": "fact",
+              "target": "data_exists",
+              "owner": "locator",
+              "reason": "tool call 1 missing or failed",
+              "tools": [
+                "read_section",
+                "list_data_sources",
+                "peek_table",
+                "verify_data_access"
+              ]
+            }
+          ],
+          "evidence_before": "bf5a2c42dc7a76f5d2a336dc95690b15f5c6c1dc2e62cf1f8d1182152d5f6ddc"
+        }
+      ],
+      "stop_reason": "no_new_evidence"
+    },
+    "human_tasks": [
+      {
+        "type": "curator_review",
+        "status": "pending",
+        "question": "Proposed label NA (R0: unresolved evidence or exclusion; curator must decide). Reason for review: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending. Accept NA, or give the correct label?\nEvidence:\n- in_domain = no (owner: reader); evidence: quote: \"A mathematical model is presented for forecasting the global spread of influenza based on information from the initial city in the transportation network to experience the disease.\"\nVerified data-coverage assessment: {\"mode\": \"creation\", \"status\": \"not_assessed\", \"kb_check\": \"skipped\", \"reason\": \"no_kb_index_provided\", \"verified\": false, \"critic_confirmed\": false, \"additional_data\": \"unknown\", \"matches\": [], \"issues\": []}"
+      }
+    ],
+    "tags": [],
+    "study_type": "modeling",
+    "leads": [],
+    "open_questions": [
+      "data_exists: absence of usable data needs an explicit statement in the paper; failed searches or unusable figures only show where the data are not",
+      "Necessary field Pathogen is missing",
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing",
+      "Proposed label NA (R0: unresolved evidence or exclusion; curator must decide). Reason for review: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending. Accept NA, or give the correct label?"
+    ],
+    "confidence": {
+      "score": 0.5,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 1,
+        "critic_agreed": null,
+        "unsupported_facts": 1,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "rejection label NA without Critic agreement",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "Proposed label NA (R0: unresolved evidence or exclusion; curator must decide). Reason for review: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending. Accept NA, or give the correct label?\nEvidence:\n- in_domain = no (owner: reader); evidence: quote: \"A mathematical model is presented for forecasting the global spread of influenza based on information from the initial city in the transportation network to experience the disease.\"\nVerified data-coverage assessment: {\"mode\": \"creation\", \"status\": \"not_assessed\", \"kb_check\": \"skipped\", \"reason\": \"no_kb_index_provided\", \"verified\": false, \"critic_confirmed\": false, \"additional_data\": \"unknown\", \"matches\": [], \"issues\": []}",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 20,
+      "by_model": {
+        "qwen3:8b": 12,
+        "qwen3:14b": 8
+      },
+      "prompt_tokens": 48278,
+      "output_tokens": 1942,
+      "seconds": 124.09908318519592
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 1,
+      "reflections": [
+        "The previous attempt failed because the tools used to verify data existence and access were not properly executed or called, leading to incomplete verification of the study's data."
+      ],
+      "debate": []
+    },
+    "tool_log": [
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "ABSTRACT",
+          "INTRODUCTION",
+          "DISCUSSION",
+          "REFERENCES"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "ABSTRACT"
+        },
+        "result": "A mathematical model is presented for forecasting the global spread of influenza based on information from the initial city in the transportation network to experience the disease. This model represents the natural extension of nearly 20 years of Soviet work on modeling the geographic spread of influenza in the U.S.S.R. and Bulgaria. However, the work presented in this paper is the first attempt at applying the methods on a global scale. A description of the model formulation is given along with a method for estimating critical parameters. The model is then applied to forecasting the global spread of the \u201cHong Kong\u201d pandemic of 1968-1969 based on estimated parameters from Hong Kong, the initial city to report the appearance of the then new strain of influenza A. The forecast is shown to reproduce the general time-space spread of the actual epidemic as documented by World Health Organization sources."
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "ABSTRACT",
+          "INTRODUCTION",
+          "DISCUSSION",
+          "REFERENCES"
+        ]
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "INTRODUCTION"
+        },
+        "result": "Influenza is the last of the classic \u201cgreat plagues\u201d of the past which has yet to be brought under control. Major influenza pandemics (see Glossary for an explanation of epidemiological terms) occur every lo-12 years, and more localized \u201cepidemics\u201d occur almost amurally during the interpandemic periods [l]. The use of killed virus vaccines has had little effect on controlling\n\n*Part of this paper was written while I. Longini was in the Departments of Biostatistics and Epidemiology at the University of Michigan. + Please address reprint requests to I. Longini.\n\n_MATHEMATICAL BIOSCIENCES 75~3-22 (1985)_ QElsevier Science Publishing Co., Inc., 1985 52 Vanderbilt Ave., New York, NY 10017 0025-5564/85/$03.30\n\n4 **LEONID A. RVACHEV AND IRA M. LONGINI, JR.** influenza spread. Effective control strategies may ultimately depend on greater understanding of the geographic transmission dynamics of influenza virus, which is caused by the flow of infected individuals traveling through the global transportation network.\n\nThis paper reports on progress made by Soviet and Western researchers on the mathematical modeling of the geographic spread of influenza among the world\u2019s major cities [2]. Although the model was originally constructed for influenza spread, it could be used to model the geographic spread of any agents that are transmitted from person to person. Furthermore, this research represents the first attempt at modeling the global spread of an infectious agent. It is the direct outgrowth of modeling studies of the geographic spread of influenza in the territory of the U.S.S.R. which were carried out as early as the 1960s [3, 41. During the 1970s numerous monographs and articles were published describing applications of such models to the territory of the U.S.S.R. (see [5] for a summary of this work) and to the territory of Bulgaria (e.g., see [6]). Reports in English on this work have been written by Baroyan et al. [7-lo], Bailey [ll] (see Chapter 19), and Fine [12] (see Section 2.4.2). Most recently, a refined model has been applied to the territory of the U.S.S.R. [13].\n\nThe objective of the present work is to model the pandemic spread of a single strain of influenza among 52 of the world\u2019s major cities located on all the continents (see the list of cities in Table 1). The original global model is given in Baroyan et al. [lo], but the refinement and application of this work is covered in detail by the first set of algorithms in the previously cited manuscript [2]. This first set of algorithms describes the construction of the forecast on a computer. Rather than give the algorithms here, we instead give the formulation of the model, in detail, along with a description of the methods used for parameter estimation. This is followed by an example of how the model was used to forecast the 1968-1969 \u201cHong Kong\u201d influenza pandemic based on initial epidemic data from Hong Kong, i.e., the first major city to report the then new variant of influenza A. This is "
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/0025-5564(85)90064-1",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "table",
+              "section": "INTRODUCTION",
+              "table": "TABLE 2",
+              "relevance_quote": "TABLE 2\u201d"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-1-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "methods"
+        },
+        "result": {
+          "error": "no section 'methods'",
+          "sections": [
+            "Title",
+            "ABSTRACT",
+            "INTRODUCTION",
+            "DISCUSSION",
+            "REFERENCES"
+          ]
+        }
+      },
+      {
+        "id": "locator-1-2",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/0025-5564(85)90064-1",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "table",
+              "section": "INTRODUCTION",
+              "table": "TABLE 2",
+              "relevance_quote": "TABLE 2\u201d"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-1-3",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://doi.org/10.1016/0025-5564(85)90064-1",
+          "file": "TABLE 2",
+          "section": "INTRODUCTION",
+          "row_offset": 0
+        },
+        "result": {
+          "error": "bad arguments: ToolBox._t_peek_table() got an unexpected keyword argument 'section'"
+        }
+      },
+      {
+        "id": "locator-1-4",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://doi.org/10.1016/0025-5364(85)90064-1",
+          "file": "TABLE 2",
+          "row_offset": 0
+        },
+        "result": {
+          "error": "source is not linked to this paper"
+        }
+      },
+      {
+        "id": "locator-1-5",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "INTRODUCTION"
+        },
+        "result": "Influenza is the last of the classic \u201cgreat plagues\u201d of the past which has yet to be brought under control. Major influenza pandemics (see Glossary for an explanation of epidemiological terms) occur every lo-12 years, and more localized \u201cepidemics\u201d occur almost amurally during the interpandemic periods [l]. The use of killed virus vaccines has had little effect on controlling\n\n*Part of this paper was written while I. Longini was in the Departments of Biostatistics and Epidemiology at the University of Michigan. + Please address reprint requests to I. Longini.\n\n_MATHEMATICAL BIOSCIENCES 75~3-22 (1985)_ QElsevier Science Publishing Co., Inc., 1985 52 Vanderbilt Ave., New York, NY 10017 0025-5564/85/$03.30\n\n4 **LEONID A. RVACHEV AND IRA M. LONGINI, JR.** influenza spread. Effective control strategies may ultimately depend on greater understanding of the geographic transmission dynamics of influenza virus, which is caused by the flow of infected individuals traveling through the global transportation network.\n\nThis paper reports on progress made by Soviet and Western researchers on the mathematical modeling of the geographic spread of influenza among the world\u2019s major cities [2]. Although the model was originally constructed for influenza spread, it could be used to model the geographic spread of any agents that are transmitted from person to person. Furthermore, this research represents the first attempt at modeling the global spread of an infectious agent. It is the direct outgrowth of modeling studies of the geographic spread of influenza in the territory of the U.S.S.R. which were carried out as early as the 1960s [3, 41. During the 1970s numerous monographs and articles were published describing applications of such models to the territory of the U.S.S.R. (see [5] for a summary of this work) and to the territory of Bulgaria (e.g., see [6]). Reports in English on this work have been written by Baroyan et al. [7-lo], Bailey [ll] (see Chapter 19), and Fine [12] (see Section 2.4.2). Most recently, a refined model has been applied to the territory of the U.S.S.R. [13].\n\nThe objective of the present work is to model the pandemic spread of a single strain of influenza among 52 of the world\u2019s major cities located on all the continents (see the list of cities in Table 1). The original global model is given in Baroyan et al. [lo], but the refinement and application of this work is covered in detail by the first set of algorithms in the previously cited manuscript [2]. This first set of algorithms describes the construction of the forecast on a computer. Rather than give the algorithms here, we instead give the formulation of the model, in detail, along with a description of the methods used for parameter estimation. This is followed by an example of how the model was used to forecast the 1968-1969 \u201cHong Kong\u201d influenza pandemic based on initial epidemic data from Hong Kong, i.e., the first major city to report the then new variant of influenza A. This is "
+      },
+      {
+        "id": "locator-1-6",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "abstract"
+        },
+        "result": "A mathematical model is presented for forecasting the global spread of influenza based on information from the initial city in the transportation network to experience the disease. This model represents the natural extension of nearly 20 years of Soviet work on modeling the geographic spread of influenza in the U.S.S.R. and Bulgaria. However, the work presented in this paper is the first attempt at applying the methods on a global scale. A description of the model formulation is given along with a method for estimating critical parameters. The model is then applied to forecasting the global spread of the \u201cHong Kong\u201d pandemic of 1968-1969 based on estimated parameters from Hong Kong, the initial city to report the appearance of the then new strain of influenza A. The forecast is shown to reproduce the general time-space spread of the actual epidemic as documented by World Health Organization sources."
+      }
+    ],
+    "trace": [
+      "router: tier=small (Clear methods, explicit data availability, and focused on a single pandemic forecast.) -> full agent loop",
+      "planner: study_type=modeling; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 0 tool calls -> data_exists=no, access=unknown",
+      "reader: 4 tool calls -> in_domain=no, empirical=model_only, granularity=unknown",
+      "inspect_data: 1 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain); UNSUPPORTED data_exists: tool call 1 missing or failed; access: tool call 1 missing or failed",
+      "planner: study_type=modeling; run ['locator']; reflection: The previous attempt failed because the tools used to verify data existence and access were not properly executed or called, leading to incomplete verification of the study's data.",
+      "locator: 6 tool calls -> data_exists=no, access=unknown",
+      "inspect_data: 1 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain); UNSUPPORTED data_exists: absence of usable data needs an explicit statement in the paper; failed searches or unusable figures only show where the data are not",
+      "gate: ESCALATE: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1016_0025_5564_85_90064_1",
+    "doi": "10.1016/0025-5564(85)90064-1",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1016/0025-5564(85)90064-1"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "candidate",
+        "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+        "discovered_from": "https://doi.org/10.1016/0025-5564(85)90064-1",
+        "error": "dataset URL must use HTTPS on a supported public repository host"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

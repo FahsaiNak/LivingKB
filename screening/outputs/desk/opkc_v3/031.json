@@ -1,0 +1,39 @@
+{
+  "doi": "10.1093/aje/kwm375",
+  "status": "awaiting_full_text",
+  "preparation": {
+    "doi": "10.1093/aje/kwm375",
+    "paper_id": "10_1093_aje_kwm375",
+    "title": "Time lines of infection and disease in human influenza: a review of volunteer challenge studies",
+    "delivered": false,
+    "routes_available": [
+      "pdf",
+      "publisher_pdf"
+    ],
+    "attempts": [
+      {
+        "route": "pdf",
+        "failure_type": "download_blocked",
+        "error": "HTTP 403 from https://academic.oup.com/aje/article-pdf/167/7/775/17337686/kwm375.pdf"
+      },
+      {
+        "route": "publisher_pdf",
+        "failure_type": "download_blocked",
+        "error": "ValueError: HTTP 403 from https://doi.org/10.1093/aje/kwm375"
+      }
+    ],
+    "failure_types": [
+      "download_blocked"
+    ],
+    "reason": "available full-text routes exhausted; see attempts",
+    "cached": false,
+    "requested_doi": "10.1093/aje/kwm375",
+    "version_checks": [],
+    "status": "awaiting_full_text",
+    "human_request_file": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1093_aje_kwm375.json",
+    "human_question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision)."
+  },
+  "record": null,
+  "data_acquisition": null,
+  "error": "available full-text routes exhausted; see attempts"
+}

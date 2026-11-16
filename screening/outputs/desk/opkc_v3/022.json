@@ -1,0 +1,2642 @@
+{
+  "doi": "10.1101/2020.03.06.20031856",
+  "status": "pending_recovery",
+  "preparation": {
+    "doi": "10.1016/j.micinf.2020.05.008",
+    "paper_id": "10_1016_j_micinf_2020_05_008",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.1101/2020.03.06.20031856",
+    "version_checks": [
+      {
+        "requested_doi": "10.1101/2020.03.06.20031856",
+        "resolved_doi": "10.1016/j.micinf.2020.05.008",
+        "provider": "medrxiv",
+        "relation": "published_version",
+        "revision": "v1",
+        "preprint_doi": "10.1101/2020.03.06.20031856",
+        "verified": true,
+        "evidence_url": "https://api.biorxiv.org/details/medrxiv/10.1101/2020.03.06.20031856"
+      }
+    ],
+    "version_resolution": {
+      "requested_doi": "10.1101/2020.03.06.20031856",
+      "resolved_doi": "10.1016/j.micinf.2020.05.008",
+      "steps": [
+        {
+          "requested_doi": "10.1101/2020.03.06.20031856",
+          "resolved_doi": "10.1016/j.micinf.2020.05.008",
+          "provider": "medrxiv",
+          "relation": "published_version",
+          "revision": "v1",
+          "preprint_doi": "10.1101/2020.03.06.20031856",
+          "verified": true,
+          "evidence_url": "https://api.biorxiv.org/details/medrxiv/10.1101/2020.03.06.20031856"
+        }
+      ]
+    },
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1016_j_micinf_2020_05_008-3fe7e23d",
+    "created_at": "2026-11-15T23:49:14+00:00",
+    "paper_id": "10_1016_j_micinf_2020_05_008",
+    "paper": {
+      "doi": "10.1016/j.micinf.2020.05.008",
+      "title": "A preliminary study on serological assay for severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in 238 admitted hospital patients",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7233230/fullTextXML",
+      "retrieved_at": "2026-11-13T19:26:57Z",
+      "content_hash": "sha256:ed31e9029595e7a35dcd24f494d63f8f535e20f3c3a345f2848f390df3f8a7e8"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: evidence or access verification unresolved"
+    },
+    "proposed_label": null,
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "required_fields",
+        "facts": [
+          "BiomarkerQuantity",
+          "IndivID"
+        ],
+        "detail": "Required fields unresolved after targeted retries: BiomarkerQuantity, IndivID"
+      },
+      {
+        "code": "unsupported_facts",
+        "facts": [
+          "empirical",
+          "granularity"
+        ],
+        "detail": "unsupported after re-plans: empirical, granularity"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "empirical",
+          "granularity"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "recovery_needed",
+      "tasks": [
+        {
+          "type": "recover_field_evidence",
+          "fields": [
+            "BiomarkerQuantity",
+            "IndivID"
+          ],
+          "status": "queued",
+          "question": "Inspect selected source headers, footnotes and methods for: BiomarkerQuantity, IndivID."
+        },
+        {
+          "type": "recover_deciding_evidence",
+          "fields": [
+            "empirical",
+            "granularity"
+          ],
+          "status": "queued",
+          "question": "Retrieve evidence for deciding facts: empirical, granularity."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-7"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-7"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "All consecutive patients (n = 238) with confirmed or suspected SARS-CoV-2 infections who have been tested using real-time RT-PCR for viral infections and were treated in General Hospital of Central Theater Command of PLA between February 6 to February 14, 2020, were enrolled.",
+            "section": "Methods",
+            "tool_call_id": "reader-2-2"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "model_only",
+        "evidence": [
+          {
+            "quote": "The paper does not provide individual-level measurements of biomarker quantities; it only reports aggregate statistics and comparisons across groups.",
+            "section": "TARGETED RECOVERY",
+            "tool_call_id": "reader-2-3"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "aggregate",
+        "evidence": [
+          {
+            "quote": "The paper does not provide individual-level measurements of biomarker quantities; it only reports aggregate statistics and comparisons across groups.",
+            "section": "TARGETED RECOVERY",
+            "tool_call_id": "reader-2-3"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "derivable",
+      "Biomarker": "present",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "present",
+      "Units": "present",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "present"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Demographic and baseline characteristics of 238 enrolled patients.",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "This table contains demographic and baseline characteristics of patients, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Viral RNA and antibody positive rates of the patients detected each day from initial onset of symptoms.",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "unverified",
+          "relevance": "individual_kinetics",
+          "reason": "wide layout needs one column per individual (e.g. \"Cow #4\", \"Case 2\", \"P01\"); these headers look like variables, so map a long table instead"
+        },
+        {
+          "source_id": "paper-3",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Viral RNA and antibody positive rates of the patients detected in different stages of disease.",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "unverified",
+          "relevance": "individual_kinetics",
+          "reason": "wide layout needs one column per individual (e.g. \"Cow #4\", \"Case 2\", \"P01\"); these headers look like variables, so map a long table instead"
+        },
+        {
+          "source_id": "paper-5",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 4",
+          "relevance_quote": "Table 4.** Comparison of the antibody positive rates between the confirmed and suspected patients.",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "verified",
+          "relevance": "individual_kinetics",
+          "reason": "This table contains individual-level antibody positivity rates measured over time, with each column representing an individual."
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Fig. 1",
+          "relevance_quote": "Fig. 1.** Positive rate of viral RNA and antibody in different samples. A) The positive rate of viral RNA (black column) and antibody (white column) in 238 enrolled patients (two columns on the left), as well as the positive rate of antibody in ordinary patients and healthy donors (two columns on the right). B) Comparison of positive rate of antibody between the laboratory-confirmed (left) and hig",
+          "error": null,
+          "status": "caption_only"
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Fig. 2",
+          "relevance_quote": "Fig. 2.** Dynamics of the positive rate of viral RNA and antibody of the patients at the different stages of disease. The disease courses were divided into five phases of 0\u20135, 6\u201310,11-12, 13\u201315 days and more than 16 days after initial onset of symptoms. The positive rate of viral RNA (solid circle) and antibody (hollow circle) of the patients at the different phase of disease was shown.",
+          "error": null,
+          "status": "caption_only"
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Demographic and baseline characteristics of 238 enrolled patients.",
+          "head": [
+            [
+              "Characteristics",
+              "All patients (N = 238)",
+              "Confirmed (N = 153)",
+              "Suspected (N = 85)",
+              "P value"
+            ],
+            [
+              "Age, Median (IQR) \u2013 y",
+              "55.0 (38.3\u201365.0)",
+              "54.0 (39.0\u201364.0)",
+              "55.0 (38.0\u201365.0)",
+              "0.656"
+            ],
+            [
+              "Sex",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Male",
+              "138 (58.0%)",
+              "93 (60.8%)",
+              "45 (52.3%)",
+              "0.240"
+            ],
+            [
+              "Female",
+              "100 (42.0%)",
+              "60 (39.2%)",
+              "40 (47.6%)",
+              ""
+            ],
+            [
+              "Vital signs",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Heart rate",
+              "89 (80\u2013100)",
+              "89 (80\u201399)",
+              "90 (80\u2013104)",
+              "0.496"
+            ],
+            [
+              "Respiratory rate",
+              "18 (18\u201320)",
+              "19 (18\u201320)",
+              "18 (18\u201320)",
+              "0.059"
+            ],
+            [
+              "Oxygen saturation",
+              "96% (94%\u201398%)",
+              "96% (94%\u201398%)",
+              "97% (95%\u201398%)",
+              "0.292"
+            ],
+            [
+              "CT findings of ground-glass opacity and/or patchy shadowing",
+              "235/238 (98.7)",
+              "151/153 (98.7)",
+              "84/85 (98.8)",
+              "0.931"
+            ],
+            [
+              "Leukocytes ( \u00d7 109 per L; normal range 3.5\u20139.5)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Decreased",
+              "41/238 (17.2)",
+              "25/153 (16.3)",
+              "16/85 (18.8)",
+              "0.627"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Viral RNA and antibody positive rates of the patients detected each day from initial onset of symptoms.",
+          "head": [
+            [
+              "Day",
+              "Viral RNA+",
+              "IgM+and/or IgG+",
+              "IgM+",
+              "IgG+",
+              "IgM+and IgG+"
+            ],
+            [
+              "0",
+              "100.0 (2/2)",
+              "50.0 (1/2)",
+              "0.0 (0/2)",
+              "50.0 (1/2)",
+              "0.0 (0/2)"
+            ],
+            [
+              "1",
+              "83.3 (5/6)",
+              "33.3 (1/3)",
+              "0.0 (0/3)",
+              "33.3 (1/3)",
+              "0.0 (0/3)"
+            ],
+            [
+              "2",
+              "71.4 (5/7)",
+              "0.0 (0/3)",
+              "0.0 (0/3)",
+              "0.0 (0/3)",
+              "0.0 (0/3)"
+            ],
+            [
+              "3",
+              "61.5 (8/13)",
+              "25.0 (1/4)",
+              "25.0 (1/4)",
+              "0.0 (0/4)",
+              "0.0 (0/4)"
+            ],
+            [
+              "4",
+              "69.2 (9/13)",
+              "50.0 (2/4)",
+              "0.0 (0/4)",
+              "0.0 (0/4)",
+              "50.0 (2/4)"
+            ],
+            [
+              "5",
+              "92.3 (12/13)",
+              "0.0 (0/1)",
+              "0.0 (0/1)",
+              "0.0 (0/1)",
+              "0.0 (0/1)"
+            ],
+            [
+              "6",
+              "62.5 (5/8)",
+              "60.0 (3/5)",
+              "0.0 (0/5)",
+              "0.0 (0/5)",
+              "60.0 (3/5)"
+            ],
+            [
+              "7",
+              "88.9 (8/9)",
+              "50.0 (2/4)",
+              "25.0 (1/4)",
+              "0.0 (0/4)",
+              "25.0 (1/4)"
+            ],
+            [
+              "8",
+              "81.8 (18/22)",
+              "54.5 (6/11)",
+              "18.2 (2/11)",
+              "0.0 (0/11)",
+              "36.4 (4/11)"
+            ],
+            [
+              "9",
+              "85.0 (17/20)",
+              "42.9 (6/14)",
+              "7.1 (1/14)",
+              "7.1 (1/14)",
+              "28.6 (4/14)"
+            ],
+            [
+              "10",
+              "75.0 (9/12)",
+              "42.9 (3/7)",
+              "14.3 (1/7)",
+              "0.0 (0/7)",
+              "28.6 (2/7)"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-3",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Viral RNA and antibody positive rates of the patients detected in different stages of disease.",
+          "head": [
+            [
+              "Days",
+              "Viral RNA+",
+              "IgM+and/or IgG+",
+              "IgM+",
+              "IgG+",
+              "IgM+and IgG+"
+            ],
+            [
+              "0\u20135",
+              "75.9 (41/54)",
+              "29.4 (5/17)",
+              "5.9 (1/17)",
+              "11.8 (2/17)",
+              "11.8 (2/17)"
+            ],
+            [
+              "6\u201310",
+              "80.3 (57/71)",
+              "48.8 (20/41)",
+              "12.2 (5/41)",
+              "2.4 (1/41)",
+              "34.1 (14/41)"
+            ],
+            [
+              "11\u201312",
+              "64.3 (18/28)",
+              "81.0 (17/21)",
+              "23.8 (5/21)",
+              "23.8 (5/21)",
+              "33.3 (7/21)"
+            ],
+            [
+              "13\u201315",
+              "48.6 (17/35)",
+              "93.8 (45/48)",
+              "20.8 (10/48)",
+              "8.3 (4/48)",
+              "64.6 (31/48)"
+            ],
+            [
+              "\u226516",
+              "40.0 (20/50)",
+              "96.4 (107/111)",
+              "4.5 (5/111)",
+              "13.5 (15/111)",
+              "78.4 (87/111)"
+            ],
+            [
+              "Total",
+              "64.3 (153/238)",
+              "81.5 (194/238)",
+              "10.9 (26/238)",
+              "11.3 (27/238)",
+              "59.2 (141/238)"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-5",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 4",
+          "relevance_quote": "Table 4.** Comparison of the antibody positive rates between the confirmed and suspected patients.",
+          "head": [
+            [
+              "",
+              "0\u20135 days",
+              "6\u201310 days",
+              "\u226511 days"
+            ],
+            [
+              "Confirmed",
+              "55.6 (5/9)",
+              "44.0 (11/25)",
+              "93.3 (111/119)"
+            ],
+            [
+              "Suspected",
+              "0.0 (0/8)",
+              "56.3 (9/16)",
+              "95.1 (58/61)"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Fig. 1",
+          "relevance_quote": "Fig. 1.** Positive rate of viral RNA and antibody in different samples. A) The positive rate of viral RNA (black column) and antibody (white column) in 238 enrolled patients (two columns on the left), as well as the positive rate of antibody in ordinary patients and healthy donors (two columns on the right). B) Comparison of positive rate of antibody between the laboratory-confirmed (left) and hig",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Fig. 2",
+          "relevance_quote": "Fig. 2.** Dynamics of the positive rate of viral RNA and antibody of the patients at the different stages of disease. The disease courses were divided into five phases of 0\u20135, 6\u201310,11-12, 13\u201315 days and more than 16 days after initial onset of symptoms. The positive rate of viral RNA (solid circle) and antibody (hollow circle) of the patients at the different phase of disease was shown.",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [
+        {
+          "source_id": "paper-2",
+          "reason": "wide layout needs one column per individual (e.g. \"Cow #4\", \"Case 2\", \"P01\"); these headers look like variables, so map a long table instead"
+        },
+        {
+          "source_id": "paper-2",
+          "reason": "wide layout needs one column per individual (e.g. \"Cow #4\", \"Case 2\", \"P01\"); these headers look like variables, so map a long table instead"
+        },
+        {
+          "source_id": "paper-3",
+          "reason": "wide layout needs one column per individual (e.g. \"Cow #4\", \"Case 2\", \"P01\"); these headers look like variables, so map a long table instead"
+        },
+        {
+          "source_id": "paper-3",
+          "reason": "wide layout needs one column per individual (e.g. \"Cow #4\", \"Case 2\", \"P01\"); these headers look like variables, so map a long table instead"
+        }
+      ],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "Characteristics",
+          "time_column": "Characteristics",
+          "value_column": "Characteristics",
+          "reason": "This table contains demographic and baseline characteristics of patients, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "individual_kinetics",
+          "id_column": "(each column is an individual)",
+          "time_column": "Day",
+          "value_column": "Viral RNA+",
+          "reason": "This table contains individual-level viral RNA positivity rates measured over time, with each column representing an individual."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "individual_kinetics",
+          "id_column": "(each column is an individual)",
+          "time_column": "Day",
+          "value_column": "IgM+and/or IgG+",
+          "reason": "This table contains individual-level antibody positivity rates measured over time, with each column representing an individual."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "individual_kinetics",
+          "id_column": "(each column is an individual)",
+          "time_column": "Days",
+          "value_column": "Viral RNA+",
+          "reason": "This table contains individual-level viral RNA positivity rates measured over time, with each column representing an individual."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "individual_kinetics",
+          "id_column": "(each column is an individual)",
+          "time_column": "Days",
+          "value_column": "IgM+and/or IgG+",
+          "reason": "This table contains individual-level antibody positivity rates measured over time, with each column representing an individual."
+        },
+        {
+          "source_id": "paper-5",
+          "relevance": "individual_kinetics",
+          "id_column": "(each column is an individual)",
+          "time_column": "0\u20135 days",
+          "value_column": "0\u20135 days",
+          "reason": "This table contains individual-level antibody positivity rates measured over time, with each column representing an individual."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "candidate",
+            "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+            "discovered_from": "https://doi.org/10.1016/j.micinf.2020.05.008",
+            "error": "dataset URL must use HTTPS on a supported public repository host"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** Demographic and baseline characteristics of 238 enrolled patients."
+          },
+          {
+            "source_id": "paper-1",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Fig. 1",
+            "relevance_quote": "Fig. 1.** Positive rate of viral RNA and antibody in different samples. A) The positive rate of viral RNA (black column) and antibody (white column) in 238 enrolled patients (two columns on the left), as well as the positive rate of antibody in ordinary patients and healthy donors (two columns on the right). B) Comparison of positive rate of antibody between the laboratory-confirmed (left) and hig"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 2",
+            "relevance_quote": "Table 2.** Viral RNA and antibody positive rates of the patients detected each day from initial onset of symptoms."
+          },
+          {
+            "source_id": "paper-3",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 3",
+            "relevance_quote": "Table 3.** Viral RNA and antibody positive rates of the patients detected in different stages of disease."
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Fig. 2",
+            "relevance_quote": "Fig. 2.** Dynamics of the positive rate of viral RNA and antibody of the patients at the different stages of disease. The disease courses were divided into five phases of 0\u20135, 6\u201310,11-12, 13\u201315 days and more than 16 days after initial onset of symptoms. The positive rate of viral RNA (solid circle) and antibody (hollow circle) of the patients at the different phase of disease was shown."
+          },
+          {
+            "source_id": "paper-5",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 4",
+            "relevance_quote": "Table 4.** Comparison of the antibody positive rates between the confirmed and suspected patients."
+          }
+        ]
+      },
+      "last_replan": 2,
+      "last_new_previews": 0,
+      "followup_previews": 0,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [
+            "BiomarkerQuantity",
+            "IndivID"
+          ],
+          "new_previews": 0
+        },
+        {
+          "replan": 2,
+          "fields": [
+            "BiomarkerQuantity"
+          ],
+          "new_previews": 0
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+          "discovered_from": "https://doi.org/10.1016/j.micinf.2020.05.008",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "verified_sources": 1
+    },
+    "necessary_evidence": {
+      "Pathogen": [
+        {
+          "quote": "A preliminary study on serological assay for severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in 238 admitted hospital patients",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "TimeDays": [
+        {
+          "quote": "Thus, the disease process was divided into five phases of 0\u20135 days, 6\u201310 days, 11\u201312 days, 13\u201315 days and more than 16 days after initial onset of symptoms (Table 3 & Fig.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "Biomarker": [
+        {
+          "quote": "194 (81.5%) of the serums were detected to be antibody (IgM and/or IgG) positive, significantly higher than the positive rate of viral RNA (64.3%).",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "AssayType": [
+        {
+          "quote": "To study the diagnostic value of ELISA assay for virus-specific antibodies, especially in the early stages of the disease, we tried to analyze the positive rates of ELISA and RT-PCR assays across the different stages of the disease.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "Units": [
+        {
+          "quote": "A cycle threshold value (Ct-value) \u2264 40 was defined as a positive test result, and a Ct-value > 40 was defined as a negative test.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "DOI": [
+        {
+          "quote": "10.1016/j.micinf.2020.05.008",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "IndivSpecies": [
+        {
+          "quote": "A newly-developed ELISA assay for IgM and IgG antibodies against N protein of SARS-CoV-2 was used to screen the serums of 238 admitted hospital patients between February 6 and February 14, 2020 with confirmed or suspected SARS-CoV-2.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ]
+    },
+    "identifier_assignments": {
+      "StudyID": {
+        "basis": "The paper's DOI is 10.1016/j.micinf.2020.05.008.",
+        "evidence": [
+          {
+            "quote": "10.1016/j.micinf.2020.05.008",
+            "section": "Title",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {
+      "Pathogen": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "A preliminary study on serological assay for severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in 238 admitted hospital patients",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "TimeDays": {
+        "status": "derivable",
+        "evidence": [
+          {
+            "quote": "Thus, the disease process was divided into five phases of 0\u20135 days, 6\u201310 days, 11\u201312 days, 13\u201315 days and more than 16 days after initial onset of symptoms (Table 3 & Fig.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Biomarker": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "194 (81.5%) of the serums were detected to be antibody (IgM and/or IgG) positive, significantly higher than the positive rate of viral RNA (64.3%).",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "AssayType": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "To study the diagnostic value of ELISA assay for virus-specific antibodies, especially in the early stages of the disease, we tried to analyze the positive rates of ELISA and RT-PCR assays across the different stages of the disease.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Units": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "A cycle threshold value (Ct-value) \u2264 40 was defined as a positive test result, and a Ct-value > 40 was defined as a negative test.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "DOI": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "10.1016/j.micinf.2020.05.008",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivSpecies": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "A newly-developed ELISA assay for IgM and IgG antibodies against N protein of SARS-CoV-2 was used to screen the serums of 238 admitted hospital patients between February 6 and February 14, 2020 with confirmed or suspected SARS-CoV-2.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      }
+    },
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "BiomarkerQuantity",
+          "IndivID"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "uncertain",
+        "label": "DME",
+        "rule": "Scientific eligibility evidence unresolved",
+        "deciding": [
+          "empirical",
+          "granularity"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "complete",
+      "new_context_hits": 0,
+      "rejected_fields": [],
+      "missing_reasons": {
+        "BiomarkerQuantity": "The paper does not provide individual-level measurements of biomarker quantities; it only reports aggregate statistics and comparisons across groups.",
+        "IndivID": "The paper does not provide individual-level measurements of biomarker quantities; it only reports aggregate statistics and comparisons across groups."
+      },
+      "context_tool_call_id": "reader-reconcile2-1",
+      "source_tool_call_ids": [
+        "locator-inspect-6"
+      ],
+      "evidence_choices": {
+        "Pathogen": [
+          {
+            "quote": "A novel betacoronavirus [1], named severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), caused a number of respiratory illness cases, known as corona virus disease 2019 (COVID-19), in various regions of the world.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Pathogen:0"
+          },
+          {
+            "quote": "A preliminary study on serological assay for severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in 238 admitted hospital patients",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Pathogen:1"
+          },
+          {
+            "quote": "A newly-developed ELISA assay for IgM and IgG antibodies against N protein of SARS-CoV-2 was used to screen the serums of 238 admitted hospital patients between February 6 and February 14, 2020 with confirmed or suspected SARS-CoV-2.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Pathogen:2"
+          }
+        ],
+        "TimeDays": [
+          {
+            "quote": "0\u20135 days",
+            "tool_call_id": "locator-inspect-6",
+            "evidence_id": "TimeDays:0"
+          },
+          {
+            "quote": "Suspected cases were diagnosed as long as they had one of the following epidemiological history: (a) travel or residence history in Wuhan or other areas where local cases continue to spread within 14 days before onset; (b) having contacted ",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "TimeDays:1"
+          },
+          {
+            "quote": "The positive rates of viral RNA, IgM, and/or IgG were compared every day after initial onset of symptoms (Table 2 ).",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "TimeDays:2"
+          },
+          {
+            "quote": "Thus, the disease process was divided into five phases of 0\u20135 days, 6\u201310 days, 11\u201312 days, 13\u201315 days and more than 16 days after initial onset of symptoms (Table 3 & Fig.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "TimeDays:3"
+          }
+        ],
+        "Biomarker": [
+          {
+            "quote": "194 (81.5%) of the serums were detected to be antibody (IgM and/or IgG) positive, significantly higher than the positive rate of viral RNA (64.3%).",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Biomarker:0"
+          },
+          {
+            "quote": "However, the positive rates of viral RNA maintained above 60% in the first 11 days after initial onset of symptoms, and then rapidly decreased.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Biomarker:1"
+          },
+          {
+            "quote": "Among the 238 recruited patients, 153 patients were laboratory-confirmed cases, who were tested positive for viral RNA using real time RT-PCR assay on pharyngeal swab specimens.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Biomarker:2"
+          }
+        ],
+        "BiomarkerQuantity": [
+          {
+            "quote": "0\u20135 days",
+            "tool_call_id": "locator-inspect-6",
+            "evidence_id": "BiomarkerQuantity:0"
+          },
+          {
+            "quote": "The median age was 55 years (IQR, 38.3\u201365), and 138 (58.0%) of the patients were men.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "BiomarkerQuantity:1"
+          },
+          {
+            "quote": "| Characteristics | All patients (N = 238) | Confirmed (N = 153) | Suspected (N = 85) | P value | |---|---|---|---|---| | Age, Median (IQR) \u2013 y | 55.0 (38.3\u201365.0) | 54.0 (39.0\u201364.0) | 55.0 (38.0\u201365.0) | 0.656 | | Sex | | | | | | Male | 138 ",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "BiomarkerQuantity:2"
+          }
+        ],
+        "AssayType": [
+          {
+            "quote": "To study the diagnostic value of ELISA assay for virus-specific antibodies, especially in the early stages of the disease, we tried to analyze the positive rates of ELISA and RT-PCR assays across the different stages of the disease.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "AssayType:0"
+          },
+          {
+            "quote": "Given that 50% of clinically suspected patients with symptoms for 6\u201310 days were detected to be positive by ELISA-based IgM and/or IgG detection (Table 4 ), the combination of ELISA and RT-PCR assays will greatly improve the detection effic",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "AssayType:1"
+          },
+          {
+            "quote": "### Dynamic analysis of ELISA and RT-PCR assays",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "AssayType:2"
+          }
+        ],
+        "Units": [
+          {
+            "quote": "A cycle threshold value (Ct-value) \u2264 40 was defined as a positive test result, and a Ct-value > 40 was defined as a negative test.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Units:0"
+          }
+        ],
+        "DOI": [
+          {
+            "quote": "10.1016/j.micinf.2020.05.008",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "DOI:0"
+          }
+        ],
+        "IndivID": [
+          {
+            "quote": "(each column is an individual): 6\u201310 days, \u226511 days",
+            "tool_call_id": "locator-inspect-6",
+            "evidence_id": "IndivID:0"
+          },
+          {
+            "quote": "Due to having a low number of samples for each individual day, we pooled the samples in which the positive rates were similar in consecutive days.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivID:1"
+          },
+          {
+            "quote": "Four samples from the ordinary patients were identified as antibody positive (including one dual positive sample, two IgM-positive samples, and one IgG-positive sample) and no positives were found in the samples from healthy blood donors (F",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivID:2"
+          },
+          {
+            "quote": "By April 19, 2020, more than two million confirmed cases were identified globally.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivID:3"
+          }
+        ],
+        "IndivSpecies": [
+          {
+            "quote": "Four samples from the ordinary patients were identified as antibody positive (including one dual positive sample, two IgM-positive samples, and one IgG-positive sample) and no positives were found in the samples from healthy blood donors (F",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivSpecies:0"
+          },
+          {
+            "quote": "A newly-developed ELISA assay for IgM and IgG antibodies against N protein of SARS-CoV-2 was used to screen the serums of 238 admitted hospital patients between February 6 and February 14, 2020 with confirmed or suspected SARS-CoV-2.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivSpecies:1"
+          },
+          {
+            "quote": "There was no difference in the positive rate of antibodies between the confirmed patients (83.0%, 127/153) and the suspected patients (78.8%, 67/85), whose nucleic acid tests were negative.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivSpecies:2"
+          }
+        ]
+      }
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "conflicts with verified individual-level source locator-inspect-6",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "BiomarkerQuantity",
+              "owner": "reader",
+              "reason": "The paper does not provide individual-level numeric measurements of the biomarker (e.g., IgM or IgG levels) for each patient.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "IndivID",
+              "owner": "reader",
+              "reason": "The paper does not provide individual-level identifiers for the patients, and the data is pooled by time intervals rather than individual-level tracking.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "62f88316581320ca8c6f75fa272af0736a1731245e6df8882844825a9a44fda5"
+        },
+        {
+          "cycle": 2,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "conflicts with verified individual-level source locator-inspect-6",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "BiomarkerQuantity",
+              "owner": "reader",
+              "reason": "The paper does not provide individual-level measurements of biomarker quantities; it only reports aggregate statistics and comparisons across groups.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "319bd3d773c45d5fe991d156b3983ba9f1a718c83e685fa45670d5436459b7aa"
+        }
+      ],
+      "stop_reason": "replan_budget_exhausted"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "empirical: quote not found in paper: \"The paper does not provide individual-level measurements of biomarker quantities\"",
+      "granularity: quote not found in paper: \"The paper does not provide individual-level measurements of biomarker quantities\"",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field IndivID is missing",
+      "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: BiomarkerQuantity, IndivID.; Retrieve evidence for deciding facts: empirical, granularity."
+    ],
+    "confidence": {
+      "score": 0.1,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 2,
+        "critic_agreed": null,
+        "unsupported_facts": 2,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "Required fields unresolved after targeted retries: BiomarkerQuantity, IndivID",
+        "unsupported after re-plans: empirical, granularity",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: BiomarkerQuantity, IndivID.; Retrieve evidence for deciding facts: empirical, granularity.",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 38,
+      "by_model": {
+        "qwen3:8b": 11,
+        "qwen3:14b": 27
+      },
+      "prompt_tokens": 120342,
+      "output_tokens": 7157,
+      "seconds": 330.8263909816742
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 2,
+      "reflections": [
+        "The previous attempt failed because the paper lacks individual-level data and identifiers, which are essential for OPKC; the next step is to confirm whether such data exists or can be extracted from the study.",
+        "The previous attempt failed because the paper does not provide individual-level measurements; it only reports aggregate statistics, which is insufficient for OPKC."
+      ],
+      "debate": []
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Patients and samples\n\nAll consecutive patients (n = 238) with confirmed or suspected SARS-CoV-2 infections who have been tested using real-time RT-PCR for viral infections and were treated in General Hospital of Central Theater Command of PLA between February 6 to February 14, 2020, were enrolled. The general information (age, sex, vital signs, coexisting disorders), clinical data, laboratory data, and radiological characteristics data of the patients were extracted from electronic medical records. Among the 238 recruited patients, 153 patients were laboratory-confirmed cases, who were tested positive for viral RNA using real time RT-PCR assay on pharyngeal swab specimens. The remaining 85 patients, who had negative results from the real time RT-PCR assay, were clinically diagnosed as highly-suspected cases according to the notice on the issuance of strategic guidelines for diagnosis and treatment of COVID-19 [21]. Suspected cases were diagnosed as long as they had one of the following epidemiological history: (a) travel or residence history in Wuhan or other areas where local cases continue to spread within 14 days before onset; (b) having contacted with patients with fever or respiratory symptoms from Wuhan or other areas where local cases continue to spread within 14 days before onset; (c) epidemiologically relevant to cluster disease or people infected with SARS-CoV-2, and two of the following clinical manifestations: (a) fever; (b) chest imaging features; (c) normal or decreased white blood cell count in the early stage of onset, or decreased lymphocyte count. The serum samples were collected once from each recruited patient. Meanwhile, the control consisted of serum samples randomly selected from 70 ordinary patients and 50 healthy blood donors. The study was approved by the Hospital Ethics Committee and written informed consent was waived for emerging infectious diseases.\n\n### Real time reverse transcription polymerase chain reaction (RT-PCR) assay\n\nPharyngeal swab specimens were collected from patients and placed into a collection tube with 200 \u03bcL of virus preservation solution. Total RNA was extracted using the respiratory sample RNA isolation kit (Shuoshi, Shanghai, China). After vortex, 50 \u03bcL of cell lysates were transferred into another collection tube. The collection tube was centrifugated at 1000 rpm/min for 5 min after standing at room temperature for 10 min 5 \u03bcL RNA was prepared and used for real time RT-PCR.\n\nReal time RT-PCR was performed using the nucleic acid testing kit (Daan, Guangzhou, China) for SARS-CoV-2 detection. The open reading frame 1 ab (ORF1ab) and nucleocapsid protein (N) were simultaneously selected as the two target genes. The human GAPDH gene was used as an internal control. The specific primers and probes set for ORF1ab and N were as follows: ORF1ab-forward primer 5\u2032-ACCTTCTCTTGCCACTGTAGC-3\u2032, ORF1ab-reverse primer 5\u2032-AGTATCAACCATATCCAACCATGTC-3\u2032, probe 5\u2032-FAM-ACGCATCACCCAACTAGCAGGCATAT-BHQ1-3\u2032, N-forward "
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Data Availability"
+        },
+        "result": {
+          "error": "no section 'Data Availability'",
+          "sections": [
+            "Title",
+            "Abstract",
+            "Main text",
+            "Methods",
+            "Results",
+            "Discussion",
+            "Authors\u2019 contributions",
+            "Declaration of Competing Interest",
+            "Acknowledgements",
+            "Contributor Information",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Demographics and patient characteristics\n\nSerum samples were collected from 238 admitted hospital patients with confirmed or suspected SARS-CoV-2 infection in General Hospital of Central Theater Command of PLA between February 6 to February 14, 2020. The clinical characteristics of the patients are shown in Table 1 . The median age was 55 years (IQR, 38.3\u201365), and 138 (58.0%) of the patients were men. Hypertension (63 [26.5%]), diabetes (25 [10.5%]), and cardiovascular disease (24 [10.1%]) were the most common coexisting disorders. The most common symptoms at illness onset were fever (206 [86.6%]), dry cough (128 [53.8%]), and fatigue (78 [32.8%]). A small number of patients experienced abdominal pain (1 [0.4%]), vomiting (3 [1.3%]), and dizziness (4 [1.7%]). According to the positive or negative results of real time RT-PCR assay for pharyngeal swab specimens, the enrolled patients were divided into two groups: the confirmed group and the suspected group. There were no statistical differences between the baseline characteristics of the two patient groups.\n\n**Table 1.** Demographic and baseline characteristics of 238 enrolled patients.\n\n| Characteristics | All patients (N = 238) | Confirmed (N = 153) | Suspected (N = 85) | P value |\n|---|---|---|---|---|\n| Age, Median (IQR) \u2013 y | 55.0 (38.3\u201365.0) | 54.0 (39.0\u201364.0) | 55.0 (38.0\u201365.0) | 0.656 |\n| Sex |  |  |  |  |\n| Male | 138 (58.0%) | 93 (60.8%) | 45 (52.3%) | 0.240 |\n| Female | 100 (42.0%) | 60 (39.2%) | 40 (47.6%) |  |\n| Vital signs |  |  |  |  |\n| Heart rate | 89 (80\u2013100) | 89 (80\u201399) | 90 (80\u2013104) | 0.496 |\n| Respiratory rate | 18 (18\u201320) | 19 (18\u201320) | 18 (18\u201320) | 0.059 |\n| Oxygen saturation | 96% (94%\u201398%) | 96% (94%\u201398%) | 97% (95%\u201398%) | 0.292 |\n| CT findings of ground-glass opacity and/or patchy shadowing | 235/238 (98.7) | 151/153 (98.7) | 84/85 (98.8) | 0.931 |\n| Leukocytes ( \u00d7 109 per L; normal range 3.5\u20139.5) |  |  |  |  |\n| Decreased | 41/238 (17.2) | 25/153 (16.3) | 16/85 (18.8) | 0.627 |\n| Increased | 21/238 (8.8) | 16/153 (10.5) | 5/85 (5.9) | 0.233 |\n| Lymphocytes ( \u00d7 109 per L; normal range 1.1\u20133.2) |  |  |  |  |\n| Decreased | 125/238 (52.5) | 84/153 (54.9) | 41/85 (48.2) | 0.324 |\n| Neutrophils ( \u00d7 109 per L; normal range 1.8\u20136.3) |  |  |  |  |\n| Decreased | 28/238 (11.8) | 17/153 (11.1) | 11/85 (12.9) | 0.675 |\n| Increased | 32/238 (13.4) | 22/153 (14.4) | 10/85 (11.8) | 0.571 |\n| Signs and symptoms |  |  |  |  |\n| Fever | 206/238 (86.6) | 134/153 (87.6) | 72/85 (84.7) | 0.533 |\n| Dry cough | 128/238 (53.8) | 86/153 (56.2) | 42/85 (49.4) | 0.314 |\n| Fatigue | 78/238 (32.8) | 47/153 (30.7) | 31/85 (36.5) | 0.365 |\n| Myalgia | 46/238 (19.3) | 29/153 (19.0) | 17/85 (20.0) | 0.845 |\n| Dyspnea | 44/238 (18.5) | 31/153 (20.3) | 13/85 (15.3) | 0.344 |\n| Chill | 31/238 (13.0) | 20/153 (13.1) | 11/85 (12.9) | 0.977 |\n| Anorexia | 29/238 (12.2) | 14/153 (9.2) | 15/85 (17.6) | 0.055 |\n| Diarrhea | 24/238 (10.1) | 14/153 (9.2) | 10/85 (11.8) | 0.521 |\n| Expectoration | 21/238 (8.8) |"
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Discussion"
+        },
+        "result": "The outbreak of the recently emerged novel coronavirus (SARS-CoV-2) poses a challenge for public health laboratories, especially for clinical laboratories in hospitals in Wuhan, China. Although serological assay is a frequently used method for viral infection screening and diagnosis, there are few reports on serological assay in the detection of SARS-CoV-2. In this study, we evaluate the application of the SARS-CoV-2 N protein-based ELISA for detection of IgM and IgG antibodies in admitted hospital patients with confirmed or suspected SARS-CoV-2 infections. The results show that the positive rate of antibodies detected by ELISA was significantly higher than that of viral RNA detected by real-time RT-PCR across all the enrolled patients, suggesting that antibody detection is more sensitive than viral nucleic acid test to diagnose SARS-CoV2 infection. More importantly, the suspected patients exhibited nearly the same antibody detection rate as the confirmed patients. This data strongly demonstrates that the majority of suspected patients, who were tested negative for viral RNA, were in fact infected by SARS-CoV-2.\n\nIn this study, serum samples were collected in a time period of 9 days from patients in different stages of the disease. The positive rates of nucleic acid test and serological assay in total populations cannot reflect their diagnostic value in surveillance and control of the disease. In order to objectively determine the disease stage of the patients, we used the initial onset of symptoms exhibited by the patients as the starting time point. All patients were defined to different stages of disease based on when the test sample was collected. The dynamics patterns of positive rates of viral RNA and antiviral antibodies confirmed the rationality of the definition of disease stage. Our analysis identified the 11th day after initial onset of symptoms as a key time point in the disease process. This is when most infected patients produce antiviral antibodies. After the 11th day, the diagnosis of viral infection should mainly depend on serological assays. Before the 11th day, the nucleic acid test is important for confirmation of viral infection. The combination of serological assay and viral nucleic acid test can greatly improve the diagnostic efficacy. Our conclusions closely align with that of to several recently published papers [23,24] further demonstrating the importance of serological testing in the diagnosis of the SARS-CoV-2 infection.\n\nAccording to the rapid advice guideline for the diagnosis and treatment of SARS-CoV-2 currently implemented in China [21], confirmation of COVID-19 in patients exclusively depends on the positive results of nucleic acid tests or virus gene sequencing. Despite being a preliminary ELISA assay for SARS-CoV-2, our study strongly demonstrates that serological assays are key for the surveillance and control of COVID-19, especially in epidemic areas where there is an abundance of patients in need of diagnosi"
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "References",
+              "url": "http://bgs.satcm.gov.cn/zhengcewenjian/2020-02-09/12930.html"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "http://bgs.satcm.gov.cn/zhengcewenjian/2020-02-09/12930.html"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/j.micinf.2020.05.008",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/j.micinf.2020.05.008",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Demographic and baseline characteristics of 238 enrolled patients."
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Fig. 1",
+              "relevance_quote": "Fig. 1.** Positive rate of viral RNA and antibody in different samples. A) The positive rate of viral RNA (black column) and antibody (white column) in 238 enrolled patients (two columns on the left), as well as the positive rate of antibody in ordinary patients and healthy donors (two columns on the right). B) Comparison of positive rate of antibody between the laboratory-confirmed (left) and hig"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 2",
+              "relevance_quote": "Table 2.** Viral RNA and antibody positive rates of the patients detected each day from initial onset of symptoms."
+            },
+            {
+              "source_id": "paper-3",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 3",
+              "relevance_quote": "Table 3.** Viral RNA and antibody positive rates of the patients detected in different stages of disease."
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Fig. 2",
+              "relevance_quote": "Fig. 2.** Dynamics of the positive rate of viral RNA and antibody of the patients at the different stages of disease. The disease courses were divided into five phases of 0\u20135, 6\u201310,11-12, 13\u201315 days and more than 16 days after initial onset of symptoms. The positive rate of viral RNA (solid circle) and antibody (hollow circle) of the patients at the different phase of disease was shown."
+            },
+            {
+              "source_id": "paper-5",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 4",
+              "relevance_quote": "Table 4.** Comparison of the antibody positive rates between the confirmed and suspected patients."
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-0-8",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Demographics and patient characteristics\n\nSerum samples were collected from 238 admitted hospital patients with confirmed or suspected SARS-CoV-2 infection in General Hospital of Central Theater Command of PLA between February 6 to February 14, 2020. The clinical characteristics of the patients are shown in Table 1 . The median age was 55 years (IQR, 38.3\u201365), and 138 (58.0%) of the patients were men. Hypertension (63 [26.5%]), diabetes (25 [10.5%]), and cardiovascular disease (24 [10.1%]) were the most common coexisting disorders. The most common symptoms at illness onset were fever (206 [86.6%]), dry cough (128 [53.8%]), and fatigue (78 [32.8%]). A small number of patients experienced abdominal pain (1 [0.4%]), vomiting (3 [1.3%]), and dizziness (4 [1.7%]). According to the positive or negative results of real time RT-PCR assay for pharyngeal swab specimens, the enrolled patients were divided into two groups: the confirmed group and the suspected group. There were no statistical differences between the baseline characteristics of the two patient groups.\n\n**Table 1.** Demographic and baseline characteristics of 238 enrolled patients.\n\n| Characteristics | All patients (N = 238) | Confirmed (N = 153) | Suspected (N = 85) | P value |\n|---|---|---|---|---|\n| Age, Median (IQR) \u2013 y | 55.0 (38.3\u201365.0) | 54.0 (39.0\u201364.0) | 55.0 (38.0\u201365.0) | 0.656 |\n| Sex |  |  |  |  |\n| Male | 138 (58.0%) | 93 (60.8%) | 45 (52.3%) | 0.240 |\n| Female | 100 (42.0%) | 60 (39.2%) | 40 (47.6%) |  |\n| Vital signs |  |  |  |  |\n| Heart rate | 89 (80\u2013100) | 89 (80\u201399) | 90 (80\u2013104) | 0.496 |\n| Respiratory rate | 18 (18\u201320) | 19 (18\u201320) | 18 (18\u201320) | 0.059 |\n| Oxygen saturation | 96% (94%\u201398%) | 96% (94%\u201398%) | 97% (95%\u201398%) | 0.292 |\n| CT findings of ground-glass opacity and/or patchy shadowing | 235/238 (98.7) | 151/153 (98.7) | 84/85 (98.8) | 0.931 |\n| Leukocytes ( \u00d7 109 per L; normal range 3.5\u20139.5) |  |  |  |  |\n| Decreased | 41/238 (17.2) | 25/153 (16.3) | 16/85 (18.8) | 0.627 |\n| Increased | 21/238 (8.8) | 16/153 (10.5) | 5/85 (5.9) | 0.233 |\n| Lymphocytes ( \u00d7 109 per L; normal range 1.1\u20133.2) |  |  |  |  |\n| Decreased | 125/238 (52.5) | 84/153 (54.9) | 41/85 (48.2) | 0.324 |\n| Neutrophils ( \u00d7 109 per L; normal range 1.8\u20136.3) |  |  |  |  |\n| Decreased | 28/238 (11.8) | 17/153 (11.1) | 11/85 (12.9) | 0.675 |\n| Increased | 32/238 (13.4) | 22/153 (14.4) | 10/85 (11.8) | 0.571 |\n| Signs and symptoms |  |  |  |  |\n| Fever | 206/238 (86.6) | 134/153 (87.6) | 72/85 (84.7) | 0.533 |\n| Dry cough | 128/238 (53.8) | 86/153 (56.2) | 42/85 (49.4) | 0.314 |\n| Fatigue | 78/238 (32.8) | 47/153 (30.7) | 31/85 (36.5) | 0.365 |\n| Myalgia | 46/238 (19.3) | 29/153 (19.0) | 17/85 (20.0) | 0.845 |\n| Dyspnea | 44/238 (18.5) | 31/153 (20.3) | 13/85 (15.3) | 0.344 |\n| Chill | 31/238 (13.0) | 20/153 (13.1) | 11/85 (12.9) | 0.977 |\n| Anorexia | 29/238 (12.2) | 14/153 (9.2) | 15/85 (17.6) | 0.055 |\n| Diarrhea | 24/238 (10.1) | 14/153 (9.2) | 10/85 (11.8) | 0.521 |\n| Expectoration | 21/238 (8.8) |"
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Main text",
+          "Methods",
+          "Results",
+          "Discussion",
+          "Authors\u2019 contributions",
+          "Declaration of Competing Interest",
+          "Acknowledgements",
+          "Contributor Information",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Patients and samples\n\nAll consecutive patients (n = 238) with confirmed or suspected SARS-CoV-2 infections who have been tested using real-time RT-PCR for viral infections and were treated in General Hospital of Central Theater Command of PLA between February 6 to February 14, 2020, were enrolled. The general information (age, sex, vital signs, coexisting disorders), clinical data, laboratory data, and radiological characteristics data of the patients were extracted from electronic medical records. Among the 238 recruited patients, 153 patients were laboratory-confirmed cases, who were tested positive for viral RNA using real time RT-PCR assay on pharyngeal swab specimens. The remaining 85 patients, who had negative results from the real time RT-PCR assay, were clinically diagnosed as highly-suspected cases according to the notice on the issuance of strategic guidelines for diagnosis and treatment of COVID-19 [21]. Suspected cases were diagnosed as long as they had one of the following epidemiological history: (a) travel or residence history in Wuhan or other areas where local cases continue to spread within 14 days before onset; (b) having contacted with patients with fever or respiratory symptoms from Wuhan or other areas where local cases continue to spread within 14 days before onset; (c) epidemiologically relevant to cluster disease or people infected with SARS-CoV-2, and two of the following clinical manifestations: (a) fever; (b) chest imaging features; (c) normal or decreased white blood cell count in the early stage of onset, or decreased lymphocyte count. The serum samples were collected once from each recruited patient. Meanwhile, the control consisted of serum samples randomly selected from 70 ordinary patients and 50 healthy blood donors. The study was approved by the Hospital Ethics Committee and written informed consent was waived for emerging infectious diseases.\n\n### Real time reverse transcription polymerase chain reaction (RT-PCR) assay\n\nPharyngeal swab specimens were collected from patients and placed into a collection tube with 200 \u03bcL of virus preservation solution. Total RNA was extracted using the respiratory sample RNA isolation kit (Shuoshi, Shanghai, China). After vortex, 50 \u03bcL of cell lysates were transferred into another collection tube. The collection tube was centrifugated at 1000 rpm/min for 5 min after standing at room temperature for 10 min 5 \u03bcL RNA was prepared and used for real time RT-PCR.\n\nReal time RT-PCR was performed using the nucleic acid testing kit (Daan, Guangzhou, China) for SARS-CoV-2 detection. The open reading frame 1 ab (ORF1ab) and nucleocapsid protein (N) were simultaneously selected as the two target genes. The human GAPDH gene was used as an internal control. The specific primers and probes set for ORF1ab and N were as follows: ORF1ab-forward primer 5\u2032-ACCTTCTCTTGCCACTGTAGC-3\u2032, ORF1ab-reverse primer 5\u2032-AGTATCAACCATATCCAACCATGTC-3\u2032, probe 5\u2032-FAM-ACGCATCACCCAACTAGCAGGCATAT-BHQ1-3\u2032, N-forward "
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "measures a pathogen in hosts or vectors over time"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Demographics and patient characteristics\n\nSerum samples were collected from 238 admitted hospital patients with confirmed or suspected SARS-CoV-2 infection in General Hospital of Central Theater Command of PLA between February 6 to February 14, 2020. The clinical characteristics of the patients are shown in Table 1 . The median age was 55 years (IQR, 38.3\u201365), and 138 (58.0%) of the patients were men. Hypertension (63 [26.5%]), diabetes (25 [10.5%]), and cardiovascular disease (24 [10.1%]) were the most common coexisting disorders. The most common symptoms at illness onset were fever (206 [86.6%]), dry cough (128 [53.8%]), and fatigue (78 [32.8%]). A small number of patients experienced abdominal pain (1 [0.4%]), vomiting (3 [1.3%]), and dizziness (4 [1.7%]). According to the positive or negative results of real time RT-PCR assay for pharyngeal swab specimens, the enrolled patients were divided into two groups: the confirmed group and the suspected group. There were no statistical differences between the baseline characteristics of the two patient groups.\n\n**Table 1.** Demographic and baseline characteristics of 238 enrolled patients.\n\n| Characteristics | All patients (N = 238) | Confirmed (N = 153) | Suspected (N = 85) | P value |\n|---|---|---|---|---|\n| Age, Median (IQR) \u2013 y | 55.0 (38.3\u201365.0) | 54.0 (39.0\u201364.0) | 55.0 (38.0\u201365.0) | 0.656 |\n| Sex |  |  |  |  |\n| Male | 138 (58.0%) | 93 (60.8%) | 45 (52.3%) | 0.240 |\n| Female | 100 (42.0%) | 60 (39.2%) | 40 (47.6%) |  |\n| Vital signs |  |  |  |  |\n| Heart rate | 89 (80\u2013100) | 89 (80\u201399) | 90 (80\u2013104) | 0.496 |\n| Respiratory rate | 18 (18\u201320) | 19 (18\u201320) | 18 (18\u201320) | 0.059 |\n| Oxygen saturation | 96% (94%\u201398%) | 96% (94%\u201398%) | 97% (95%\u201398%) | 0.292 |\n| CT findings of ground-glass opacity and/or patchy shadowing | 235/238 (98.7) | 151/153 (98.7) | 84/85 (98.8) | 0.931 |\n| Leukocytes ( \u00d7 109 per L; normal range 3.5\u20139.5) |  |  |  |  |\n| Decreased | 41/238 (17.2) | 25/153 (16.3) | 16/85 (18.8) | 0.627 |\n| Increased | 21/238 (8.8) | 16/153 (10.5) | 5/85 (5.9) | 0.233 |\n| Lymphocytes ( \u00d7 109 per L; normal range 1.1\u20133.2) |  |  |  |  |\n| Decreased | 125/238 (52.5) | 84/153 (54.9) | 41/85 (48.2) | 0.324 |\n| Neutrophils ( \u00d7 109 per L; normal range 1.8\u20136.3) |  |  |  |  |\n| Decreased | 28/238 (11.8) | 17/153 (11.1) | 11/85 (12.9) | 0.675 |\n| Increased | 32/238 (13.4) | 22/153 (14.4) | 10/85 (11.8) | 0.571 |\n| Signs and symptoms |  |  |  |  |\n| Fever | 206/238 (86.6) | 134/153 (87.6) | 72/85 (84.7) | 0.533 |\n| Dry cough | 128/238 (53.8) | 86/153 (56.2) | 42/85 (49.4) | 0.314 |\n| Fatigue | 78/238 (32.8) | 47/153 (30.7) | 31/85 (36.5) | 0.365 |\n| Myalgia | 46/238 (19.3) | 29/153 (19.0) | 17/85 (20.0) | 0.845 |\n| Dyspnea | 44/238 (18.5) | 31/153 (20.3) | 13/85 (15.3) | 0.344 |\n| Chill | 31/238 (13.0) | 20/153 (13.1) | 11/85 (12.9) | 0.977 |\n| Anorexia | 29/238 (12.2) | 14/153 (9.2) | 15/85 (17.6) | 0.055 |\n| Diarrhea | 24/238 (10.1) | 14/153 (9.2) | 10/85 (11.8) | 0.521 |\n| Expectoration | 21/238 (8.8) |"
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Patients and samples\n\nAll consecutive patients (n = 238) with confirmed or suspected SARS-CoV-2 infections who have been tested using real-time RT-PCR for viral infections and were treated in General Hospital of Central Theater Command of PLA between February 6 to February 14, 2020, were enrolled. The general information (age, sex, vital signs, coexisting disorders), clinical data, laboratory data, and radiological characteristics data of the patients were extracted from electronic medical records. Among the 238 recruited patients, 153 patients were laboratory-confirmed cases, who were tested positive for viral RNA using real time RT-PCR assay on pharyngeal swab specimens. The remaining 85 patients, who had negative results from the real time RT-PCR assay, were clinically diagnosed as highly-suspected cases according to the notice on the issuance of strategic guidelines for diagnosis and treatment of COVID-19 [21]. Suspected cases were diagnosed as long as they had one of the following epidemiological history: (a) travel or residence history in Wuhan or other areas where local cases continue to spread within 14 days before onset; (b) having contacted with patients with fever or respiratory symptoms from Wuhan or other areas where local cases continue to spread within 14 days before onset; (c) epidemiologically relevant to cluster disease or people infected with SARS-CoV-2, and two of the following clinical manifestations: (a) fever; (b) chest imaging features; (c) normal or decreased white blood cell count in the early stage of onset, or decreased lymphocyte count. The serum samples were collected once from each recruited patient. Meanwhile, the control consisted of serum samples randomly selected from 70 ordinary patients and 50 healthy blood donors. The study was approved by the Hospital Ethics Committee and written informed consent was waived for emerging infectious diseases.\n\n### Real time reverse transcription polymerase chain reaction (RT-PCR) assay\n\nPharyngeal swab specimens were collected from patients and placed into a collection tube with 200 \u03bcL of virus preservation solution. Total RNA was extracted using the respiratory sample RNA isolation kit (Shuoshi, Shanghai, China). After vortex, 50 \u03bcL of cell lysates were transferred into another collection tube. The collection tube was centrifugated at 1000 rpm/min for 5 min after standing at room temperature for 10 min 5 \u03bcL RNA was prepared and used for real time RT-PCR.\n\nReal time RT-PCR was performed using the nucleic acid testing kit (Daan, Guangzhou, China) for SARS-CoV-2 detection. The open reading frame 1 ab (ORF1ab) and nucleocapsid protein (N) were simultaneously selected as the two target genes. The human GAPDH gene was used as an internal control. The specific primers and probes set for ORF1ab and N were as follows: ORF1ab-forward primer 5\u2032-ACCTTCTCTTGCCACTGTAGC-3\u2032, ORF1ab-reverse primer 5\u2032-AGTATCAACCATATCCAACCATGTC-3\u2032, probe 5\u2032-FAM-ACGCATCACCCAACTAGCAGGCATAT-BHQ1-3\u2032, N-forward "
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Demographics and patient characteristics\n\nSerum samples were collected from 238 admitted hospital patients with confirmed or suspected SARS-CoV-2 infection in General Hospital of Central Theater Command of PLA between February 6 to February 14, 2020. The clinical characteristics of the patients are shown in Table 1 . The median age was 55 years (IQR, 38.3\u201365), and 138 (58.0%) of the patients were men. Hypertension (63 [26.5%]), diabetes (25 [10.5%]), and cardiovascular disease (24 [10.1%]) were the most common coexisting disorders. The most common symptoms at illness onset were fever (206 [86.6%]), dry cough (128 [53.8%]), and fatigue (78 [32.8%]). A small number of patients experienced abdominal pain (1 [0.4%]), vomiting (3 [1.3%]), and dizziness (4 [1.7%]). According to the positive or negative results of real time RT-PCR assay for pharyngeal swab specimens, the enrolled patients were divided into two groups: the confirmed group and the suspected group. There were no statistical differences between the baseline characteristics of the two patient groups.\n\n**Table 1.** Demographic and baseline characteristics of 238 enrolled patients.\n\n| Characteristics | All patients (N = 238) | Confirmed (N = 153) | Suspected (N = 85) | P value |\n|---|---|---|---|---|\n| Age, Median (IQR) \u2013 y | 55.0 (38.3\u201365.0) | 54.0 (39.0\u201364.0) | 55.0 (38.0\u201365.0) | 0.656 |\n| Sex |  |  |  |  |\n| Male | 138 (58.0%) | 93 (60.8%) | 45 (52.3%) | 0.240 |\n| Female | 100 (42.0%) | 60 (39.2%) | 40 (47.6%) |  |\n| Vital signs |  |  |  |  |\n| Heart rate | 89 (80\u2013100) | 89 (80\u201399) | 90 (80\u2013104) | 0.496 |\n| Respiratory rate | 18 (18\u201320) | 19 (18\u201320) | 18 (18\u201320) | 0.059 |\n| Oxygen saturation | 96% (94%\u201398%) | 96% (94%\u201398%) | 97% (95%\u201398%) | 0.292 |\n| CT findings of ground-glass opacity and/or patchy shadowing | 235/238 (98.7) | 151/153 (98.7) | 84/85 (98.8) | 0.931 |\n| Leukocytes ( \u00d7 109 per L; normal range 3.5\u20139.5) |  |  |  |  |\n| Decreased | 41/238 (17.2) | 25/153 (16.3) | 16/85 (18.8) | 0.627 |\n| Increased | 21/238 (8.8) | 16/153 (10.5) | 5/85 (5.9) | 0.233 |\n| Lymphocytes ( \u00d7 109 per L; normal range 1.1\u20133.2) |  |  |  |  |\n| Decreased | 125/238 (52.5) | 84/153 (54.9) | 41/85 (48.2) | 0.324 |\n| Neutrophils ( \u00d7 109 per L; normal range 1.8\u20136.3) |  |  |  |  |\n| Decreased | 28/238 (11.8) | 17/153 (11.1) | 11/85 (12.9) | 0.675 |\n| Increased | 32/238 (13.4) | 22/153 (14.4) | 10/85 (11.8) | 0.571 |\n| Signs and symptoms |  |  |  |  |\n| Fever | 206/238 (86.6) | 134/153 (87.6) | 72/85 (84.7) | 0.533 |\n| Dry cough | 128/238 (53.8) | 86/153 (56.2) | 42/85 (49.4) | 0.314 |\n| Fatigue | 78/238 (32.8) | 47/153 (30.7) | 31/85 (36.5) | 0.365 |\n| Myalgia | 46/238 (19.3) | 29/153 (19.0) | 17/85 (20.0) | 0.845 |\n| Dyspnea | 44/238 (18.5) | 31/153 (20.3) | 13/85 (15.3) | 0.344 |\n| Chill | 31/238 (13.0) | 20/153 (13.1) | 11/85 (12.9) | 0.977 |\n| Anorexia | 29/238 (12.2) | 14/153 (9.2) | 15/85 (17.6) | 0.055 |\n| Diarrhea | 24/238 (10.1) | 14/153 (9.2) | 10/85 (11.8) | 0.521 |\n| Expectoration | 21/238 (8.8) |"
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/j.micinf.2020.05.008",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Demographic and baseline characteristics of 238 enrolled patients."
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Fig. 1",
+              "relevance_quote": "Fig. 1.** Positive rate of viral RNA and antibody in different samples. A) The positive rate of viral RNA (black column) and antibody (white column) in 238 enrolled patients (two columns on the left), as well as the positive rate of antibody in ordinary patients and healthy donors (two columns on the right). B) Comparison of positive rate of antibody between the laboratory-confirmed (left) and hig"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 2",
+              "relevance_quote": "Table 2.** Viral RNA and antibody positive rates of the patients detected each day from initial onset of symptoms."
+            },
+            {
+              "source_id": "paper-3",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 3",
+              "relevance_quote": "Table 3.** Viral RNA and antibody positive rates of the patients detected in different stages of disease."
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Fig. 2",
+              "relevance_quote": "Fig. 2.** Dynamics of the positive rate of viral RNA and antibody of the patients at the different stages of disease. The disease courses were divided into five phases of 0\u20135, 6\u201310,11-12, 13\u201315 days and more than 16 days after initial onset of symptoms. The positive rate of viral RNA (solid circle) and antibody (hollow circle) of the patients at the different phase of disease was shown."
+            },
+            {
+              "source_id": "paper-5",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 4",
+              "relevance_quote": "Table 4.** Comparison of the antibody positive rates between the confirmed and suspected patients."
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-inspect-2",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Viral RNA and antibody positive rates of the patients detected each day from initial onset of symptoms.",
+          "id_column": "(each column is an individual)",
+          "time_column": "Day",
+          "value_column": "Viral RNA+"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1016_j_micinf_2020_05_008",
+            "section": "Results",
+            "table": "Table 2"
+          },
+          "preview": [
+            [
+              "Day",
+              "Viral RNA+",
+              "IgM+and/or IgG+",
+              "IgM+",
+              "IgG+",
+              "IgM+and IgG+"
+            ],
+            [
+              "0",
+              "100.0 (2/2)",
+              "50.0 (1/2)",
+              "0.0 (0/2)",
+              "50.0 (1/2)",
+              "0.0 (0/2)"
+            ],
+            [
+              "1",
+              "83.3 (5/6)",
+              "33.3 (1/3)",
+              "0.0 (0/3)",
+              "33.3 (1/3)",
+              "0.0 (0/3)"
+            ],
+            [
+              "2",
+              "71.4 (5/7)",
+              "0.0 (0/3)",
+              "0.0 (0/3)",
+              "0.0 (0/3)",
+              "0.0 (0/3)"
+            ],
+            [
+              "3",
+              "61.5 (8/13)",
+              "25.0 (1/4)",
+              "25.0 (1/4)",
+              "0.0 (0/4)",
+              "0.0 (0/4)"
+            ],
+            [
+              "4",
+              "69.2 (9/13)",
+              "50.0 (2/4)",
+              "0.0 (0/4)",
+              "0.0 (0/4)",
+              "50.0 (2/4)"
+            ],
+            [
+              "5",
+              "92.3 (12/13)",
+              "0.0 (0/1)",
+              "0.0 (0/1)",
+              "0.0 (0/1)",
+              "0.0 (0/1)"
+            ],
+            [
+              "6",
+              "62.5 (5/8)",
+              "60.0 (3/5)",
+              "0.0 (0/5)",
+              "0.0 (0/5)",
+              "60.0 (3/5)"
+            ],
+            [
+              "7",
+              "88.9 (8/9)",
+              "50.0 (2/4)",
+              "25.0 (1/4)",
+              "0.0 (0/4)",
+              "25.0 (1/4)"
+            ],
+            [
+              "8",
+              "81.8 (18/22)",
+              "54.5 (6/11)",
+              "18.2 (2/11)",
+              "0.0 (0/11)",
+              "36.4 (4/11)"
+            ],
+            [
+              "9",
+              "85.0 (17/20)",
+              "42.9 (6/14)",
+              "7.1 (1/14)",
+              "7.1 (1/14)",
+              "28.6 (4/14)"
+            ],
+            [
+              "10",
+              "75.0 (9/12)",
+              "42.9 (3/7)",
+              "14.3 (1/7)",
+              "0.0 (0/7)",
+              "28.6 (2/7)"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "(each column is an individual)",
+            "time": "Day",
+            "measurement": "Viral RNA+"
+          },
+          "verification_scope": "structure_only",
+          "reason": "wide layout needs one column per individual (e.g. \"Cow #4\", \"Case 2\", \"P01\"); these headers look like variables, so map a long table instead"
+        }
+      },
+      {
+        "id": "locator-inspect-3",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Viral RNA and antibody positive rates of the patients detected each day from initial onset of symptoms.",
+          "id_column": "(each column is an individual)",
+          "time_column": "Day",
+          "value_column": "IgM+and/or IgG+"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1016_j_micinf_2020_05_008",
+            "section": "Results",
+            "table": "Table 2"
+          },
+          "preview": [
+            [
+              "Day",
+              "Viral RNA+",
+              "IgM+and/or IgG+",
+              "IgM+",
+              "IgG+",
+              "IgM+and IgG+"
+            ],
+            [
+              "0",
+              "100.0 (2/2)",
+              "50.0 (1/2)",
+              "0.0 (0/2)",
+              "50.0 (1/2)",
+              "0.0 (0/2)"
+            ],
+            [
+              "1",
+              "83.3 (5/6)",
+              "33.3 (1/3)",
+              "0.0 (0/3)",
+              "33.3 (1/3)",
+              "0.0 (0/3)"
+            ],
+            [
+              "2",
+              "71.4 (5/7)",
+              "0.0 (0/3)",
+              "0.0 (0/3)",
+              "0.0 (0/3)",
+              "0.0 (0/3)"
+            ],
+            [
+              "3",
+              "61.5 (8/13)",
+              "25.0 (1/4)",
+              "25.0 (1/4)",
+              "0.0 (0/4)",
+              "0.0 (0/4)"
+            ],
+            [
+              "4",
+              "69.2 (9/13)",
+              "50.0 (2/4)",
+              "0.0 (0/4)",
+              "0.0 (0/4)",
+              "50.0 (2/4)"
+            ],
+            [
+              "5",
+              "92.3 (12/13)",
+              "0.0 (0/1)",
+              "0.0 (0/1)",
+              "0.0 (0/1)",
+              "0.0 (0/1)"
+            ],
+            [
+              "6",
+              "62.5 (5/8)",
+              "60.0 (3/5)",
+              "0.0 (0/5)",
+              "0.0 (0/5)",
+              "60.0 (3/5)"
+            ],
+            [
+              "7",
+              "88.9 (8/9)",
+              "50.0 (2/4)",
+              "25.0 (1/4)",
+              "0.0 (0/4)",
+              "25.0 (1/4)"
+            ],
+            [
+              "8",
+              "81.8 (18/22)",
+              "54.5 (6/11)",
+              "18.2 (2/11)",
+              "0.0 (0/11)",
+              "36.4 (4/11)"
+            ],
+            [
+              "9",
+              "85.0 (17/20)",
+              "42.9 (6/14)",
+              "7.1 (1/14)",
+              "7.1 (1/14)",
+              "28.6 (4/14)"
+            ],
+            [
+              "10",
+              "75.0 (9/12)",
+              "42.9 (3/7)",
+              "14.3 (1/7)",
+              "0.0 (0/7)",
+              "28.6 (2/7)"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "(each column is an individual)",
+            "time": "Day",
+            "measurement": "IgM+and/or IgG+"
+          },
+          "verification_scope": "structure_only",
+          "reason": "wide layout needs one column per individual (e.g. \"Cow #4\", \"Case 2\", \"P01\"); these headers look like variables, so map a long table instead"
+        }
+      },
+      {
+        "id": "locator-inspect-4",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Viral RNA and antibody positive rates of the patients detected in different stages of disease.",
+          "id_column": "(each column is an individual)",
+          "time_column": "Days",
+          "value_column": "Viral RNA+"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1016_j_micinf_2020_05_008",
+            "section": "Results",
+            "table": "Table 3"
+          },
+          "preview": [
+            [
+              "Days",
+              "Viral RNA+",
+              "IgM+and/or IgG+",
+              "IgM+",
+              "IgG+",
+              "IgM+and IgG+"
+            ],
+            [
+              "0\u20135",
+              "75.9 (41/54)",
+              "29.4 (5/17)",
+              "5.9 (1/17)",
+              "11.8 (2/17)",
+              "11.8 (2/17)"
+            ],
+            [
+              "6\u201310",
+              "80.3 (57/71)",
+              "48.8 (20/41)",
+              "12.2 (5/41)",
+              "2.4 (1/41)",
+              "34.1 (14/41)"
+            ],
+            [
+              "11\u201312",
+              "64.3 (18/28)",
+              "81.0 (17/21)",
+              "23.8 (5/21)",
+              "23.8 (5/21)",
+              "33.3 (7/21)"
+            ],
+            [
+              "13\u201315",
+              "48.6 (17/35)",
+              "93.8 (45/48)",
+              "20.8 (10/48)",
+              "8.3 (4/48)",
+              "64.6 (31/48)"
+            ],
+            [
+              "\u226516",
+              "40.0 (20/50)",
+              "96.4 (107/111)",
+              "4.5 (5/111)",
+              "13.5 (15/111)",
+              "78.4 (87/111)"
+            ],
+            [
+              "Total",
+              "64.3 (153/238)",
+              "81.5 (194/238)",
+              "10.9 (26/238)",
+              "11.3 (27/238)",
+              "59.2 (141/238)"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "(each column is an individual)",
+            "time": "Days",
+            "measurement": "Viral RNA+"
+          },
+          "verification_scope": "structure_only",
+          "reason": "wide layout needs one column per individual (e.g. \"Cow #4\", \"Case 2\", \"P01\"); these headers look like variables, so map a long table instead"
+        }
+      },
+      {
+        "id": "locator-inspect-5",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Viral RNA and antibody positive rates of the patients detected in different stages of disease.",
+          "id_column": "(each column is an individual)",
+          "time_column": "Days",
+          "value_column": "IgM+and/or IgG+"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1016_j_micinf_2020_05_008",
+            "section": "Results",
+            "table": "Table 3"
+          },
+          "preview": [
+            [
+              "Days",
+              "Viral RNA+",
+              "IgM+and/or IgG+",
+              "IgM+",
+              "IgG+",
+              "IgM+and IgG+"
+            ],
+            [
+              "0\u20135",
+              "75.9 (41/54)",
+              "29.4 (5/17)",
+              "5.9 (1/17)",
+              "11.8 (2/17)",
+              "11.8 (2/17)"
+            ],
+            [
+              "6\u201310",
+              "80.3 (57/71)",
+              "48.8 (20/41)",
+              "12.2 (5/41)",
+              "2.4 (1/41)",
+              "34.1 (14/41)"
+            ],
+            [
+              "11\u201312",
+              "64.3 (18/28)",
+              "81.0 (17/21)",
+              "23.8 (5/21)",
+              "23.8 (5/21)",
+              "33.3 (7/21)"
+            ],
+            [
+              "13\u201315",
+              "48.6 (17/35)",
+              "93.8 (45/48)",
+              "20.8 (10/48)",
+              "8.3 (4/48)",
+              "64.6 (31/48)"
+            ],
+            [
+              "\u226516",
+              "40.0 (20/50)",
+              "96.4 (107/111)",
+              "4.5 (5/111)",
+              "13.5 (15/111)",
+              "78.4 (87/111)"
+            ],
+            [
+              "Total",
+              "64.3 (153/238)",
+              "81.5 (194/238)",
+              "10.9 (26/238)",
+              "11.3 (27/238)",
+              "59.2 (141/238)"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "(each column is an individual)",
+            "time": "Days",
+            "measurement": "IgM+and/or IgG+"
+          },
+          "verification_scope": "structure_only",
+          "reason": "wide layout needs one column per individual (e.g. \"Cow #4\", \"Case 2\", \"P01\"); these headers look like variables, so map a long table instead"
+        }
+      },
+      {
+        "id": "locator-inspect-6",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results",
+          "table": "Table 4",
+          "relevance_quote": "Table 4.** Comparison of the antibody positive rates between the confirmed and suspected patients.",
+          "id_column": "(each column is an individual)",
+          "time_column": "0\u20135 days",
+          "value_column": "0\u20135 days"
+        },
+        "result": {
+          "status": "verified",
+          "location": {
+            "paper_id": "10_1016_j_micinf_2020_05_008",
+            "section": "Results",
+            "table": "Table 4"
+          },
+          "preview": [
+            [
+              "",
+              "0\u20135 days",
+              "6\u201310 days",
+              "\u226511 days"
+            ],
+            [
+              "Confirmed",
+              "55.6 (5/9)",
+              "44.0 (11/25)",
+              "93.3 (111/119)"
+            ],
+            [
+              "Suspected",
+              "0.0 (0/8)",
+              "56.3 (9/16)",
+              "95.1 (58/61)"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "preview_verified",
+          "columns": {
+            "individual_id": "(each column is an individual): 6\u201310 days, \u226511 days",
+            "time": "0\u20135 days",
+            "measurement": "0\u20135 days"
+          },
+          "verification_scope": "structure_only",
+          "access": "public",
+          "layout": "wide"
+        }
+      },
+      {
+        "id": "reader-reconcile0-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1016/j.micinf.2020.05.008",
+            "title": "A preliminary study on serological assay for severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in 238 admitted hospital patients"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Main text",
+                "quote": "A novel betacoronavirus [1], named severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), caused a number of respiratory illness cases, known as corona virus disease 2019 (COVID-19), in various regions of the world.",
+                "score": 10.0
+              },
+              {
+                "section": "Title",
+                "quote": "A preliminary study on serological assay for severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in 238 admitted hospital patients",
+                "score": 8.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "A newly-developed ELISA assay for IgM and IgG antibodies against N protein of SARS-CoV-2 was used to screen the serums of 238 admitted hospital patients between February 6 and February 14, 2020 with confirmed or suspected SARS-CoV-2.",
+                "score": 8.0
+              },
+              {
+                "section": "Main text",
+                "quote": "SARS-CoV-2 is the seventh member of the enveloped RNA coronaviruses (CoVs) [[6], [7], [8]].",
+                "score": 6.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Results",
+                "quote": "Four samples from the ordinary patients were identified as antibody positive (including one dual positive sample, two IgM-positive samples, and one IgG-positive sample) and no positives were found in the samples from healthy blood donors (Fig.",
+                "score": 4.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "A newly-developed ELISA assay for IgM and IgG antibodies against N protein of SARS-CoV-2 was used to screen the serums of 238 admitted hospital patients between February 6 and February 14, 2020 with confirmed or suspected SARS-CoV-2.",
+                "score": 3.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "There was no difference in the positive rate of antibodies between the confirmed patients (83.0%, 127/153) and the suspected patients (78.8%, 67/85), whose nucleic acid tests were negative.",
+                "score": 3.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Overall, the suspected patients were most likely infected by SARS-CoV-2.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Results",
+                "quote": "To study the diagnostic value of ELISA assay for virus-specific antibodies, especially in the early stages of the disease, we tried to analyze the positive rates of ELISA and RT-PCR assays across the different stages of the disease.",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "Given that 50% of clinically suspected patients with symptoms for 6\u201310 days were detected to be positive by ELISA-based IgM and/or IgG detection (Table 4 ), the combination of ELISA and RT-PCR assays will greatly improve the detection efficacy, even in the ear",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "### Dynamic analysis of ELISA and RT-PCR assays",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "In comparison, the real-time RT-PCR was more effective for detecting SARS-CoV-2 infection than ELISA in the early stage of the disease.",
+                "score": 9.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Methods",
+                "quote": "A cycle threshold value (Ct-value) \u2264 40 was defined as a positive test result, and a Ct-value > 40 was defined as a negative test.",
+                "score": 11.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Abstract",
+                "quote": "194 (81.5%) of the serums were detected to be antibody (IgM and/or IgG) positive, significantly higher than the positive rate of viral RNA (64.3%).",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "However, the positive rates of viral RNA maintained above 60% in the first 11 days after initial onset of symptoms, and then rapidly decreased.",
+                "score": 6.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Among the 238 recruited patients, 153 patients were laboratory-confirmed cases, who were tested positive for viral RNA using real time RT-PCR assay on pharyngeal swab specimens.",
+                "score": 6.0
+              },
+              {
+                "section": "Results",
+                "quote": "1B), suggesting that the clinically suspected patients with negative viral RNA tests were also mostly infected.",
+                "score": 6.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "The median age was 55 years (IQR, 38.3\u201365), and 138 (58.0%) of the patients were men.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "| Characteristics | All patients (N = 238) | Confirmed (N = 153) | Suspected (N = 85) | P value | |---|---|---|---|---| | Age, Median (IQR) \u2013 y | 55.0 (38.3\u201365.0) | 54.0 (39.0\u201364.0) | 55.0 (38.0\u201365.0) | 0.656 | | Sex | | | | | | Male | 138 (58.0%) | 93 (60.8%)",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Methods",
+                "quote": "Suspected cases were diagnosed as long as they had one of the following epidemiological history: (a) travel or residence history in Wuhan or other areas where local cases continue to spread within 14 days before onset; (b) having contacted with patients with f",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "The positive rates of viral RNA, IgM, and/or IgG were compared every day after initial onset of symptoms (Table 2 ).",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "Thus, the disease process was divided into five phases of 0\u20135 days, 6\u201310 days, 11\u201312 days, 13\u201315 days and more than 16 days after initial onset of symptoms (Table 3 & Fig.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "Day 11 after initial onset of symptoms is a key point because the positive rates of IgM and/or IgG jump to over 80% from less than 50%.",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "Results",
+                "quote": "Due to having a low number of samples for each individual day, we pooled the samples in which the positive rates were similar in consecutive days.",
+                "score": 6.0
+              },
+              {
+                "section": "Results",
+                "quote": "Four samples from the ordinary patients were identified as antibody positive (including one dual positive sample, two IgM-positive samples, and one IgG-positive sample) and no positives were found in the samples from healthy blood donors (Fig.",
+                "score": 5.0
+              },
+              {
+                "section": "Main text",
+                "quote": "By April 19, 2020, more than two million confirmed cases were identified globally.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "To this end, each patient was assigned to different days after initial onset of symptoms based on the time of blood collection for ELISA assays.",
+                "score": 3.0
+              }
+            ],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "reader-1-1",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level numeric measurements of IgM or IgG levels"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-2",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "IgM levels IgG levels individual-level numeric measurements"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Patients and samples\n\nAll consecutive patients (n = 238) with confirmed or suspected SARS-CoV-2 infections who have been tested using real-time RT-PCR for viral infections and were treated in General Hospital of Central Theater Command of PLA between February 6 to February 14, 2020, were enrolled. The general information (age, sex, vital signs, coexisting disorders), clinical data, laboratory data, and radiological characteristics data of the patients were extracted from electronic medical records. Among the 238 recruited patients, 153 patients were laboratory-confirmed cases, who were tested positive for viral RNA using real time RT-PCR assay on pharyngeal swab specimens. The remaining 85 patients, who had negative results from the real time RT-PCR assay, were clinically diagnosed as highly-suspected cases according to the notice on the issuance of strategic guidelines for diagnosis and treatment of COVID-19 [21]. Suspected cases were diagnosed as long as they had one of the following epidemiological history: (a) travel or residence history in Wuhan or other areas where local cases continue to spread within 14 days before onset; (b) having contacted with patients with fever or respiratory symptoms from Wuhan or other areas where local cases continue to spread within 14 days before onset; (c) epidemiologically relevant to cluster disease or people infected with SARS-CoV-2, and two of the following clinical manifestations: (a) fever; (b) chest imaging features; (c) normal or decreased white blood cell count in the early stage of onset, or decreased lymphocyte count. The serum samples were collected once from each recruited patient. Meanwhile, the control consisted of serum samples randomly selected from 70 ordinary patients and 50 healthy blood donors. The study was approved by the Hospital Ethics Committee and written informed consent was waived for emerging infectious diseases.\n\n### Real time reverse transcription polymerase chain reaction (RT-PCR) assay\n\nPharyngeal swab specimens were collected from patients and placed into a collection tube with 200 \u03bcL of virus preservation solution. Total RNA was extracted using the respiratory sample RNA isolation kit (Shuoshi, Shanghai, China). After vortex, 50 \u03bcL of cell lysates were transferred into another collection tube. The collection tube was centrifugated at 1000 rpm/min for 5 min after standing at room temperature for 10 min 5 \u03bcL RNA was prepared and used for real time RT-PCR.\n\nReal time RT-PCR was performed using the nucleic acid testing kit (Daan, Guangzhou, China) for SARS-CoV-2 detection. The open reading frame 1 ab (ORF1ab) and nucleocapsid protein (N) were simultaneously selected as the two target genes. The human GAPDH gene was used as an internal control. The specific primers and probes set for ORF1ab and N were as follows: ORF1ab-forward primer 5\u2032-ACCTTCTCTTGCCACTGTAGC-3\u2032, ORF1ab-reverse primer 5\u2032-AGTATCAACCATATCCAACCATGTC-3\u2032, probe 5\u2032-FAM-ACGCATCACCCAACTAGCAGGCATAT-BHQ1-3\u2032, N-forward "
+      },
+      {
+        "id": "reader-1-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Demographics and patient characteristics\n\nSerum samples were collected from 238 admitted hospital patients with confirmed or suspected SARS-CoV-2 infection in General Hospital of Central Theater Command of PLA between February 6 to February 14, 2020. The clinical characteristics of the patients are shown in Table 1 . The median age was 55 years (IQR, 38.3\u201365), and 138 (58.0%) of the patients were men. Hypertension (63 [26.5%]), diabetes (25 [10.5%]), and cardiovascular disease (24 [10.1%]) were the most common coexisting disorders. The most common symptoms at illness onset were fever (206 [86.6%]), dry cough (128 [53.8%]), and fatigue (78 [32.8%]). A small number of patients experienced abdominal pain (1 [0.4%]), vomiting (3 [1.3%]), and dizziness (4 [1.7%]). According to the positive or negative results of real time RT-PCR assay for pharyngeal swab specimens, the enrolled patients were divided into two groups: the confirmed group and the suspected group. There were no statistical differences between the baseline characteristics of the two patient groups.\n\n**Table 1.** Demographic and baseline characteristics of 238 enrolled patients.\n\n| Characteristics | All patients (N = 238) | Confirmed (N = 153) | Suspected (N = 85) | P value |\n|---|---|---|---|---|\n| Age, Median (IQR) \u2013 y | 55.0 (38.3\u201365.0) | 54.0 (39.0\u201364.0) | 55.0 (38.0\u201365.0) | 0.656 |\n| Sex |  |  |  |  |\n| Male | 138 (58.0%) | 93 (60.8%) | 45 (52.3%) | 0.240 |\n| Female | 100 (42.0%) | 60 (39.2%) | 40 (47.6%) |  |\n| Vital signs |  |  |  |  |\n| Heart rate | 89 (80\u2013100) | 89 (80\u201399) | 90 (80\u2013104) | 0.496 |\n| Respiratory rate | 18 (18\u201320) | 19 (18\u201320) | 18 (18\u201320) | 0.059 |\n| Oxygen saturation | 96% (94%\u201398%) | 96% (94%\u201398%) | 97% (95%\u201398%) | 0.292 |\n| CT findings of ground-glass opacity and/or patchy shadowing | 235/238 (98.7) | 151/153 (98.7) | 84/85 (98.8) | 0.931 |\n| Leukocytes ( \u00d7 109 per L; normal range 3.5\u20139.5) |  |  |  |  |\n| Decreased | 41/238 (17.2) | 25/153 (16.3) | 16/85 (18.8) | 0.627 |\n| Increased | 21/238 (8.8) | 16/153 (10.5) | 5/85 (5.9) | 0.233 |\n| Lymphocytes ( \u00d7 109 per L; normal range 1.1\u20133.2) |  |  |  |  |\n| Decreased | 125/238 (52.5) | 84/153 (54.9) | 41/85 (48.2) | 0.324 |\n| Neutrophils ( \u00d7 109 per L; normal range 1.8\u20136.3) |  |  |  |  |\n| Decreased | 28/238 (11.8) | 17/153 (11.1) | 11/85 (12.9) | 0.675 |\n| Increased | 32/238 (13.4) | 22/153 (14.4) | 10/85 (11.8) | 0.571 |\n| Signs and symptoms |  |  |  |  |\n| Fever | 206/238 (86.6) | 134/153 (87.6) | 72/85 (84.7) | 0.533 |\n| Dry cough | 128/238 (53.8) | 86/153 (56.2) | 42/85 (49.4) | 0.314 |\n| Fatigue | 78/238 (32.8) | 47/153 (30.7) | 31/85 (36.5) | 0.365 |\n| Myalgia | 46/238 (19.3) | 29/153 (19.0) | 17/85 (20.0) | 0.845 |\n| Dyspnea | 44/238 (18.5) | 31/153 (20.3) | 13/85 (15.3) | 0.344 |\n| Chill | 31/238 (13.0) | 20/153 (13.1) | 11/85 (12.9) | 0.977 |\n| Anorexia | 29/238 (12.2) | 14/153 (9.2) | 15/85 (17.6) | 0.055 |\n| Diarrhea | 24/238 (10.1) | 14/153 (9.2) | 10/85 (11.8) | 0.521 |\n| Expectoration | 21/238 (8.8) |"
+      },
+      {
+        "id": "reader-1-5",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Main text",
+          "Methods",
+          "Results",
+          "Discussion",
+          "Authors\u2019 contributions",
+          "Declaration of Competing Interest",
+          "Acknowledgements",
+          "Contributor Information",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-reconcile1-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [
+            "BiomarkerQuantity",
+            "IndivID"
+          ],
+          "offset": 4
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1016/j.micinf.2020.05.008",
+            "title": "A preliminary study on serological assay for severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in 238 admitted hospital patients"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Main text",
+                "quote": "A novel betacoronavirus [1], named severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), caused a number of respiratory illness cases, known as corona virus disease 2019 (COVID-19), in various regions of the world.",
+                "score": 10.0
+              },
+              {
+                "section": "Title",
+                "quote": "A preliminary study on serological assay for severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in 238 admitted hospital patients",
+                "score": 8.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "A newly-developed ELISA assay for IgM and IgG antibodies against N protein of SARS-CoV-2 was used to screen the serums of 238 admitted hospital patients between February 6 and February 14, 2020 with confirmed or suspected SARS-CoV-2.",
+                "score": 8.0
+              },
+              {
+                "section": "Main text",
+                "quote": "SARS-CoV-2 is the seventh member of the enveloped RNA coronaviruses (CoVs) [[6], [7], [8]].",
+                "score": 6.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Results",
+                "quote": "Four samples from the ordinary patients were identified as antibody positive (including one dual positive sample, two IgM-positive samples, and one IgG-positive sample) and no positives were found in the samples from healthy blood donors (Fig.",
+                "score": 4.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "A newly-developed ELISA assay for IgM and IgG antibodies against N protein of SARS-CoV-2 was used to screen the serums of 238 admitted hospital patients between February 6 and February 14, 2020 with confirmed or suspected SARS-CoV-2.",
+                "score": 3.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "There was no difference in the positive rate of antibodies between the confirmed patients (83.0%, 127/153) and the suspected patients (78.8%, 67/85), whose nucleic acid tests were negative.",
+                "score": 3.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Overall, the suspected patients were most likely infected by SARS-CoV-2.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Results",
+                "quote": "To study the diagnostic value of ELISA assay for virus-specific antibodies, especially in the early stages of the disease, we tried to analyze the positive rates of ELISA and RT-PCR assays across the different stages of the disease.",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "Given that 50% of clinically suspected patients with symptoms for 6\u201310 days were detected to be positive by ELISA-based IgM and/or IgG detection (Table 4 ), the combination of ELISA and RT-PCR assays will greatly improve the detection efficacy, even in the ear",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "### Dynamic analysis of ELISA and RT-PCR assays",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "In comparison, the real-time RT-PCR was more effective for detecting SARS-CoV-2 infection than ELISA in the early stage of the disease.",
+                "score": 9.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Methods",
+                "quote": "A cycle threshold value (Ct-value) \u2264 40 was defined as a positive test result, and a Ct-value > 40 was defined as a negative test.",
+                "score": 11.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Abstract",
+                "quote": "194 (81.5%) of the serums were detected to be antibody (IgM and/or IgG) positive, significantly higher than the positive rate of viral RNA (64.3%).",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "However, the positive rates of viral RNA maintained above 60% in the first 11 days after initial onset of symptoms, and then rapidly decreased.",
+                "score": 6.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Among the 238 recruited patients, 153 patients were laboratory-confirmed cases, who were tested positive for viral RNA using real time RT-PCR assay on pharyngeal swab specimens.",
+                "score": 6.0
+              },
+              {
+                "section": "Results",
+                "quote": "1B), suggesting that the clinically suspected patients with negative viral RNA tests were also mostly infected.",
+                "score": 6.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "The median age was 55 years (IQR, 38.3\u201365), and 138 (58.0%) of the patients were men.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "| Characteristics | All patients (N = 238) | Confirmed (N = 153) | Suspected (N = 85) | P value | |---|---|---|---|---| | Age, Median (IQR) \u2013 y | 55.0 (38.3\u201365.0) | 54.0 (39.0\u201364.0) | 55.0 (38.0\u201365.0) | 0.656 | | Sex | | | | | | Male | 138 (58.0%) | 93 (60.8%)",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Methods",
+                "quote": "Suspected cases were diagnosed as long as they had one of the following epidemiological history: (a) travel or residence history in Wuhan or other areas where local cases continue to spread within 14 days before onset; (b) having contacted with patients with f",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "The positive rates of viral RNA, IgM, and/or IgG were compared every day after initial onset of symptoms (Table 2 ).",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "Thus, the disease process was divided into five phases of 0\u20135 days, 6\u201310 days, 11\u201312 days, 13\u201315 days and more than 16 days after initial onset of symptoms (Table 3 & Fig.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "Day 11 after initial onset of symptoms is a key point because the positive rates of IgM and/or IgG jump to over 80% from less than 50%.",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "Main text",
+                "quote": "By April 19, 2020, more than two million confirmed cases were identified globally.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "To this end, each patient was assigned to different days after initial onset of symptoms based on the time of blood collection for ELISA assays.",
+                "score": 3.0
+              },
+              {
+                "section": "Results",
+                "quote": "For viral nucleic acid test, each patient was assigned to different days after initial onset of symptoms based on the time when the pharyngeal swab specimen was detected to be positive or the last recoded detection was still negative.",
+                "score": 3.0
+              }
+            ],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "reader-2-1",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level measurements of biomarker quantities"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-2-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Patients and samples\n\nAll consecutive patients (n = 238) with confirmed or suspected SARS-CoV-2 infections who have been tested using real-time RT-PCR for viral infections and were treated in General Hospital of Central Theater Command of PLA between February 6 to February 14, 2020, were enrolled. The general information (age, sex, vital signs, coexisting disorders), clinical data, laboratory data, and radiological characteristics data of the patients were extracted from electronic medical records. Among the 238 recruited patients, 153 patients were laboratory-confirmed cases, who were tested positive for viral RNA using real time RT-PCR assay on pharyngeal swab specimens. The remaining 85 patients, who had negative results from the real time RT-PCR assay, were clinically diagnosed as highly-suspected cases according to the notice on the issuance of strategic guidelines for diagnosis and treatment of COVID-19 [21]. Suspected cases were diagnosed as long as they had one of the following epidemiological history: (a) travel or residence history in Wuhan or other areas where local cases continue to spread within 14 days before onset; (b) having contacted with patients with fever or respiratory symptoms from Wuhan or other areas where local cases continue to spread within 14 days before onset; (c) epidemiologically relevant to cluster disease or people infected with SARS-CoV-2, and two of the following clinical manifestations: (a) fever; (b) chest imaging features; (c) normal or decreased white blood cell count in the early stage of onset, or decreased lymphocyte count. The serum samples were collected once from each recruited patient. Meanwhile, the control consisted of serum samples randomly selected from 70 ordinary patients and 50 healthy blood donors. The study was approved by the Hospital Ethics Committee and written informed consent was waived for emerging infectious diseases.\n\n### Real time reverse transcription polymerase chain reaction (RT-PCR) assay\n\nPharyngeal swab specimens were collected from patients and placed into a collection tube with 200 \u03bcL of virus preservation solution. Total RNA was extracted using the respiratory sample RNA isolation kit (Shuoshi, Shanghai, China). After vortex, 50 \u03bcL of cell lysates were transferred into another collection tube. The collection tube was centrifugated at 1000 rpm/min for 5 min after standing at room temperature for 10 min 5 \u03bcL RNA was prepared and used for real time RT-PCR.\n\nReal time RT-PCR was performed using the nucleic acid testing kit (Daan, Guangzhou, China) for SARS-CoV-2 detection. The open reading frame 1 ab (ORF1ab) and nucleocapsid protein (N) were simultaneously selected as the two target genes. The human GAPDH gene was used as an internal control. The specific primers and probes set for ORF1ab and N were as follows: ORF1ab-forward primer 5\u2032-ACCTTCTCTTGCCACTGTAGC-3\u2032, ORF1ab-reverse primer 5\u2032-AGTATCAACCATATCCAACCATGTC-3\u2032, probe 5\u2032-FAM-ACGCATCACCCAACTAGCAGGCATAT-BHQ1-3\u2032, N-forward "
+      },
+      {
+        "id": "reader-2-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Demographics and patient characteristics\n\nSerum samples were collected from 238 admitted hospital patients with confirmed or suspected SARS-CoV-2 infection in General Hospital of Central Theater Command of PLA between February 6 to February 14, 2020. The clinical characteristics of the patients are shown in Table 1 . The median age was 55 years (IQR, 38.3\u201365), and 138 (58.0%) of the patients were men. Hypertension (63 [26.5%]), diabetes (25 [10.5%]), and cardiovascular disease (24 [10.1%]) were the most common coexisting disorders. The most common symptoms at illness onset were fever (206 [86.6%]), dry cough (128 [53.8%]), and fatigue (78 [32.8%]). A small number of patients experienced abdominal pain (1 [0.4%]), vomiting (3 [1.3%]), and dizziness (4 [1.7%]). According to the positive or negative results of real time RT-PCR assay for pharyngeal swab specimens, the enrolled patients were divided into two groups: the confirmed group and the suspected group. There were no statistical differences between the baseline characteristics of the two patient groups.\n\n**Table 1.** Demographic and baseline characteristics of 238 enrolled patients.\n\n| Characteristics | All patients (N = 238) | Confirmed (N = 153) | Suspected (N = 85) | P value |\n|---|---|---|---|---|\n| Age, Median (IQR) \u2013 y | 55.0 (38.3\u201365.0) | 54.0 (39.0\u201364.0) | 55.0 (38.0\u201365.0) | 0.656 |\n| Sex |  |  |  |  |\n| Male | 138 (58.0%) | 93 (60.8%) | 45 (52.3%) | 0.240 |\n| Female | 100 (42.0%) | 60 (39.2%) | 40 (47.6%) |  |\n| Vital signs |  |  |  |  |\n| Heart rate | 89 (80\u2013100) | 89 (80\u201399) | 90 (80\u2013104) | 0.496 |\n| Respiratory rate | 18 (18\u201320) | 19 (18\u201320) | 18 (18\u201320) | 0.059 |\n| Oxygen saturation | 96% (94%\u201398%) | 96% (94%\u201398%) | 97% (95%\u201398%) | 0.292 |\n| CT findings of ground-glass opacity and/or patchy shadowing | 235/238 (98.7) | 151/153 (98.7) | 84/85 (98.8) | 0.931 |\n| Leukocytes ( \u00d7 109 per L; normal range 3.5\u20139.5) |  |  |  |  |\n| Decreased | 41/238 (17.2) | 25/153 (16.3) | 16/85 (18.8) | 0.627 |\n| Increased | 21/238 (8.8) | 16/153 (10.5) | 5/85 (5.9) | 0.233 |\n| Lymphocytes ( \u00d7 109 per L; normal range 1.1\u20133.2) |  |  |  |  |\n| Decreased | 125/238 (52.5) | 84/153 (54.9) | 41/85 (48.2) | 0.324 |\n| Neutrophils ( \u00d7 109 per L; normal range 1.8\u20136.3) |  |  |  |  |\n| Decreased | 28/238 (11.8) | 17/153 (11.1) | 11/85 (12.9) | 0.675 |\n| Increased | 32/238 (13.4) | 22/153 (14.4) | 10/85 (11.8) | 0.571 |\n| Signs and symptoms |  |  |  |  |\n| Fever | 206/238 (86.6) | 134/153 (87.6) | 72/85 (84.7) | 0.533 |\n| Dry cough | 128/238 (53.8) | 86/153 (56.2) | 42/85 (49.4) | 0.314 |\n| Fatigue | 78/238 (32.8) | 47/153 (30.7) | 31/85 (36.5) | 0.365 |\n| Myalgia | 46/238 (19.3) | 29/153 (19.0) | 17/85 (20.0) | 0.845 |\n| Dyspnea | 44/238 (18.5) | 31/153 (20.3) | 13/85 (15.3) | 0.344 |\n| Chill | 31/238 (13.0) | 20/153 (13.1) | 11/85 (12.9) | 0.977 |\n| Anorexia | 29/238 (12.2) | 14/153 (9.2) | 15/85 (17.6) | 0.055 |\n| Diarrhea | 24/238 (10.1) | 14/153 (9.2) | 10/85 (11.8) | 0.521 |\n| Expectoration | 21/238 (8.8) |"
+      },
+      {
+        "id": "reader-reconcile2-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [
+            "BiomarkerQuantity"
+          ],
+          "offset": 8
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1016/j.micinf.2020.05.008",
+            "title": "A preliminary study on serological assay for severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in 238 admitted hospital patients"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Main text",
+                "quote": "A novel betacoronavirus [1], named severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), caused a number of respiratory illness cases, known as corona virus disease 2019 (COVID-19), in various regions of the world.",
+                "score": 10.0
+              },
+              {
+                "section": "Title",
+                "quote": "A preliminary study on serological assay for severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in 238 admitted hospital patients",
+                "score": 8.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "A newly-developed ELISA assay for IgM and IgG antibodies against N protein of SARS-CoV-2 was used to screen the serums of 238 admitted hospital patients between February 6 and February 14, 2020 with confirmed or suspected SARS-CoV-2.",
+                "score": 8.0
+              },
+              {
+                "section": "Main text",
+                "quote": "SARS-CoV-2 is the seventh member of the enveloped RNA coronaviruses (CoVs) [[6], [7], [8]].",
+                "score": 6.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Results",
+                "quote": "Four samples from the ordinary patients were identified as antibody positive (including one dual positive sample, two IgM-positive samples, and one IgG-positive sample) and no positives were found in the samples from healthy blood donors (Fig.",
+                "score": 4.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "A newly-developed ELISA assay for IgM and IgG antibodies against N protein of SARS-CoV-2 was used to screen the serums of 238 admitted hospital patients between February 6 and February 14, 2020 with confirmed or suspected SARS-CoV-2.",
+                "score": 3.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "There was no difference in the positive rate of antibodies between the confirmed patients (83.0%, 127/153) and the suspected patients (78.8%, 67/85), whose nucleic acid tests were negative.",
+                "score": 3.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Overall, the suspected patients were most likely infected by SARS-CoV-2.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Results",
+                "quote": "To study the diagnostic value of ELISA assay for virus-specific antibodies, especially in the early stages of the disease, we tried to analyze the positive rates of ELISA and RT-PCR assays across the different stages of the disease.",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "Given that 50% of clinically suspected patients with symptoms for 6\u201310 days were detected to be positive by ELISA-based IgM and/or IgG detection (Table 4 ), the combination of ELISA and RT-PCR assays will greatly improve the detection efficacy, even in the ear",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "### Dynamic analysis of ELISA and RT-PCR assays",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "In comparison, the real-time RT-PCR was more effective for detecting SARS-CoV-2 infection than ELISA in the early stage of the disease.",
+                "score": 9.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Methods",
+                "quote": "A cycle threshold value (Ct-value) \u2264 40 was defined as a positive test result, and a Ct-value > 40 was defined as a negative test.",
+                "score": 11.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Abstract",
+                "quote": "194 (81.5%) of the serums were detected to be antibody (IgM and/or IgG) positive, significantly higher than the positive rate of viral RNA (64.3%).",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "However, the positive rates of viral RNA maintained above 60% in the first 11 days after initial onset of symptoms, and then rapidly decreased.",
+                "score": 6.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Among the 238 recruited patients, 153 patients were laboratory-confirmed cases, who were tested positive for viral RNA using real time RT-PCR assay on pharyngeal swab specimens.",
+                "score": 6.0
+              },
+              {
+                "section": "Results",
+                "quote": "1B), suggesting that the clinically suspected patients with negative viral RNA tests were also mostly infected.",
+                "score": 6.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "The median age was 55 years (IQR, 38.3\u201365), and 138 (58.0%) of the patients were men.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "| Characteristics | All patients (N = 238) | Confirmed (N = 153) | Suspected (N = 85) | P value | |---|---|---|---|---| | Age, Median (IQR) \u2013 y | 55.0 (38.3\u201365.0) | 54.0 (39.0\u201364.0) | 55.0 (38.0\u201365.0) | 0.656 | | Sex | | | | | | Male | 138 (58.0%) | 93 (60.8%)",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Methods",
+                "quote": "Suspected cases were diagnosed as long as they had one of the following epidemiological history: (a) travel or residence history in Wuhan or other areas where local cases continue to spread within 14 days before onset; (b) having contacted with patients with f",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "The positive rates of viral RNA, IgM, and/or IgG were compared every day after initial onset of symptoms (Table 2 ).",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "Thus, the disease process was divided into five phases of 0\u20135 days, 6\u201310 days, 11\u201312 days, 13\u201315 days and more than 16 days after initial onset of symptoms (Table 3 & Fig.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "Day 11 after initial onset of symptoms is a key point because the positive rates of IgM and/or IgG jump to over 80% from less than 50%.",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "Results",
+                "quote": "Due to having a low number of samples for each individual day, we pooled the samples in which the positive rates were similar in consecutive days.",
+                "score": 6.0
+              },
+              {
+                "section": "Results",
+                "quote": "Four samples from the ordinary patients were identified as antibody positive (including one dual positive sample, two IgM-positive samples, and one IgG-positive sample) and no positives were found in the samples from healthy blood donors (Fig.",
+                "score": 5.0
+              },
+              {
+                "section": "Main text",
+                "quote": "By April 19, 2020, more than two million confirmed cases were identified globally.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "To this end, each patient was assigned to different days after initial onset of symptoms based on the time of blood collection for ELISA assays.",
+                "score": 3.0
+              }
+            ],
+            "DOI": []
+          }
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (Single cohort, clear methods, and data availability statement provided.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 8 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 6 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 6 previews; 1 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: 7/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: conflicts with verified individual-level source locator-inspect-6",
+      "planner: study_type=cohort; run ['reader']; reflection: The previous attempt failed because the paper lacks individual-level data and identifiers, which are essential for OPKC; the next step is to confirm whether such data exists or can be extracted from the study.",
+      "reader: 5 tool calls -> in_domain=yes, empirical=reuses_others, granularity=aggregate",
+      "inspect_data: 6 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: 8/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: conflicts with verified individual-level source locator-inspect-6",
+      "planner: study_type=cohort; run ['reader']; reflection: The previous attempt failed because the paper does not provide individual-level measurements; it only reports aggregate statistics, which is insufficient for OPKC.",
+      "reader: 3 tool calls -> in_domain=yes, empirical=model_only, granularity=aggregate",
+      "inspect_data: 6 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: 7/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED empirical: quote not found in paper: \"The paper does not provide individual-level measurements of biomarker quantities\"; granularity: quote not found in paper: \"The paper does not provide individual-level measurements of biomarker quantities\"",
+      "gate: ESCALATE: Required fields unresolved after targeted retries: BiomarkerQuantity, IndivID; unsupported after re-plans: empirical, granularity; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1016_j_micinf_2020_05_008",
+    "doi": "10.1016/j.micinf.2020.05.008",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1016/j.micinf.2020.05.008"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "candidate",
+        "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+        "discovered_from": "https://doi.org/10.1016/j.micinf.2020.05.008",
+        "error": "dataset URL must use HTTPS on a supported public repository host"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

@@ -1,0 +1,1821 @@
+{
+  "doi": "10.18637/jss.v098.i10",
+  "status": "pending_review",
+  "preparation": {
+    "doi": "10.18637/jss.v098.i10",
+    "requested_doi": "10.18637/jss.v098.i10",
+    "paper_id": "10_18637_jss_v098_i10",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": true,
+    "fidelity": null,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_18637_jss_v098_i10.json",
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_18637_jss_v098_i10-d3c1e9f3",
+    "created_at": "2026-11-16T04:55:15+00:00",
+    "paper_id": "10_18637_jss_v098_i10",
+    "paper": {
+      "doi": "10.18637/jss.v098.i10",
+      "title": "Continuous Time Individual-Level Models of Infectious Disease: Package EpiILMCT",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "urn:sha256:e0c81f7c7c36c82df78d00a9c6e99c0b96aae9392054773a9bdd5284ee000184",
+      "retrieved_at": "2026-11-13T21:26:01Z",
+      "content_hash": "sha256:b68e65c35a4c525b0b9424f9c823819566d0541431cc010ab02f8e2f2f5469f4"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: unresolved evidence or exclusion; curator must decide"
+    },
+    "proposed_label": "NA",
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "critic_disagreement",
+        "facts": [
+          "in_domain"
+        ],
+        "detail": "rejection label NA without Critic agreement"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "in_domain"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "human_review",
+      "tasks": [
+        {
+          "type": "recover_deciding_evidence",
+          "fields": [
+            "data_exists"
+          ],
+          "status": "queued",
+          "question": "Retrieve evidence for deciding facts: data_exists."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "no",
+        "evidence": [
+          {
+            "tool_call_id": "locator-2-3"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-2-3"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "no",
+        "evidence": [
+          {
+            "quote": "This paper describes the R package EpiILMCT, which allows users to study the spread of infectious disease using continuous time individual level models (ILMs).",
+            "section": "Abstract"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "model_only",
+        "evidence": [
+          {
+            "quote": "This paper describes the R package EpiILMCT, which allows users to study the spread of infectious disease using continuous time individual level models (ILMs).",
+            "section": "Abstract"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "quote": "This paper describes the R package EpiILMCT, which allows users to study the spread of infectious disease using continuous time individual level models (ILMs).",
+            "section": "Abstract"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "missing",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "budget_limited",
+      "inventory": [
+        {
+          "source_id": "paper-6",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** The epidemic curves of the infection and removal times for the epidemic that was generated using the simple network-based continuous time ILM. The red shaded area in the third plot represents the infectious periods.",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-7",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** The directed pathway network of the generated epidemic over its time-line using the simple network-based ILMs.",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-9",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** shows the MCMC trace plots for the model parameters _\u03b1_ 0 and _\u03b1_ 1. We observe a posterior mean of _\u03b1_ \u02c61 = 0.508 with 95% credible (percentile) interval (0.286, 0.789) and a posterior mean of _\u03b1_ \u02c60 = 0.085 with 95% credible interval (0.042, 0.144). We also observed well-mixed MCMC chains for both model parameters. The computation time for running the above MCMC code was 16 seconds o",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-15",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 10",
+          "relevance_quote": "Figure 10.** The MCMC chains of the posterior distributions of the model parameter _\u03b1_ and _\u03b2_ for fitting the fully observed TSWV data using the SIR distance-based continuous time ILM.",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-18",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 11",
+          "relevance_quote": "Figure 11.** The four MCMC chains (left) and Gelman-Rubin convergence diagnostic (right) plots of the posterior distributions of the model parameters _\u03b1_ , _\u03b2_ , _\u03b4_(_inc_) and _\u03b4_(_delay_) for fitting the partially observed TSWV data (unknown infection and removal times) using the SINR distance-based continuous time ILM.",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-24",
+          "format": "figure",
+          "section": "References",
+          "figure": "Figure 15",
+          "relevance_quote": "Figure 15.** The average number of infected (black) and culled (red) individuals at each radius.",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-26",
+          "format": "figure",
+          "section": "References",
+          "figure": "Figure 17",
+          "relevance_quote": "Figure 17.** Approximate computation times of running the `epictmcmc` function for fitting different epidemic data sets, with different population sizes and number of infected individuals, using _SIR_ distance-based continuous time ILMs under three scenarios: fully observed epidemics, partially observed epidemics with a single MCMC chain, and three MCMC chains.",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "Introduction",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Types of kernel functions that are applied in the EpiILMCT package for fitting continuous time ILMs.",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The table describes functions and their usage, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Introduction",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Description of functions and their usages in the EpiILMCT package.",
+          "error": "preview needs a header and repeated measurements",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-16",
+          "format": "table",
+          "section": "Introduction",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** The posterior means and 95% credible intervals (CIs) of the model parameters, with a burn-in of 5,000 iterations and thinning interval of 10 for each of the four MCMC chains, for fitting the TSWV using the SINR distance-based continuous time ILM under the assumption of unknown removal and infection times.",
+          "error": "preview needs a header and repeated measurements",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Examples of the three undirected unweighted (binary) contact network models generated for the same population. Red dots represent nodes with size corresponding to their degree (number of edges).",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure shows contact network models, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** A diagram of the input structure for the arguments `control.sus` , `control.trans` , `kernel.par` , `spark.par` , `gamma.par` and `delta` in the function `epictmcmc` .",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure shows input structure for a function, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** shows the contact network (grey lines). The epidemic is then generated using the `datagen` function. Here, the epidemic is initialized with a randomly chosen infectious individual; then generated by providing the function with the contact network matrix, the susceptibility covariate and the following parameter values: _\u03b1_ 0 = 0 _._ 08, _\u03b1_ 1 = 0 _._ 5, and _Di \u223c_ \u0393(4 _, \u03b4_ = 2). This i",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure shows a contact network and epidemic generation, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-12",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 8",
+          "relevance_quote": "Figure 8.** The posterior predictive distributions of four statistics: The number of infected individuals, the average removal times, the variance of removal times, and the length of epidemic for fitting partially observed epidemic (unknown infection times) using networkbased continuous time ILM. The red vertical lines represent the observed statistic values and the solid and dotted blue vertical ",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-13",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 9",
+          "relevance_quote": "Figure 9.** A grid plot of the XY coordinates of plants of TSWV data. The red points represent infected plants at the end of the disease.",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-14",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 10",
+          "relevance_quote": "Figure 10.** shows the resulting MCMC chains for the model parameters with a burn-in of 10,000 iterations and thinning interval of 10. The posterior mean of _\u03b1_ and _\u03b2_ were _\u03b1_ \u02c6 = 0 _._ 012 and _\u03b2_\u02c6 = 1 _._ 306, with 95% credible intervals of (0.007, 0.017) and (0.973,1.592), respectively. The estimates of _\u03b1_ \u02c6 and _\u03b2_\u02c6 are consistent with those of Pokharel and Deardon (2014, 2016). The above `",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-17",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 11",
+          "relevance_quote": "Figure 11.** shows the MCMC trace plots and Gelman-Rubin convergence diagnostic plots for the model parameters _\u03b1_ , _\u03b2_ , _\u03b4_(_inc_) and _\u03b4_(_delay_) with a burn-in of 5,000 iterations removed and a thinning interval of 10 for the four MCMC chains. Figure 11 can be produced using the following code:",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-19",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 12",
+          "relevance_quote": "Figure 12.** The posterior means (solid red line) and 95% credible intervals (dotted red lines) of the infection times for fitting the partially observed TSWV data (unknown infection and removal times) using the SINR distance-based continuous time ILM. The black line represents the observed notification times.",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-20",
+          "format": "figure",
+          "section": "Conclusion",
+          "figure": "Figure 13",
+          "relevance_quote": "Figure 13.** The posterior means (solid red line) and 95% credible intervals (dotted red lines) of the removal times for fitting the partially observed TSWV data (unknown infection and removal times) using the SINR distance-based continuous time ILM. The black line represents the observed notification times.",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-21",
+          "format": "figure",
+          "section": "References",
+          "figure": "Figure 14",
+          "relevance_quote": "Figure 14.** The marginal posterior distribution of the distance kernels. Black line represents the spatial terms of the surveillance package, and red line represents the distance kernel function of the EpiILMCT package.",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-22",
+          "format": "figure",
+          "section": "References",
+          "figure": "Figure 15",
+          "relevance_quote": "Figure 15.** shows the average number of infected and culled individuals at each radius. We can see that the number of infected individuals tends to decrease dramatically as the radius of the ring increases, levelling off once we have to get around _r_ = 5 units. However, the number of culled individuals also increases quite dramatically with increasing the radius of the ring, also levelling off a",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-23",
+          "format": "figure",
+          "section": "References",
+          "figure": "Figure 17",
+          "relevance_quote": "Figure 17.** shows the computation times in hours for running the `epictmcmc` function on the above epidemics to obtain 150,000 MCMC samples. The computation times were approximated on the basis of running ten iterations, as our concern here is just to see to estimate the effect of population size and number of infected individuals upon computation time. We",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-25",
+          "format": "figure",
+          "section": "References",
+          "figure": "Figure 16",
+          "relevance_quote": "Figure 16.** The average length of epidemics at each radius.",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-5",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** shows the densities of the infection and removal times, and the infectious periods; while Figure 4 shows the epidemic propagation plot.",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure shows densities of infection and removal times, but no individual-level pathogen kinetics data are provided."
+        },
+        {
+          "source_id": "paper-8",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** The MCMC chains of the posterior distributions of the model parameters fitting the simulated epidemic using the network-based continuous time ILM assuming fully observed epidemic.",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure shows MCMC chains of posterior distributions of model parameters, but no individual-level pathogen kinetics data are provided."
+        },
+        {
+          "source_id": "paper-10",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 6",
+          "relevance_quote": "Figure 6.** The MCMC chains of the posterior distributions of the model parameters for fitting the simulated epidemic using the network-based continuous time ILM assuming partially observed epidemic (unknown infection times).",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure describes MCMC chains of posterior distributions for model parameters, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-11",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 7",
+          "relevance_quote": "Figure 7.** The posterior means and 95% credible intervals of the infection times for fitting the simulated epidemic using the network-based continuous time ILM assuming partially observed epidemic (unknown infection times). The black line represent the observed removal times, solid red line represent the posterior means, dotted red lines represent the 95% credible interval, and the blue line repr",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure presents posterior means and credible intervals of infection times, not individual-level pathogen kinetics."
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "Introduction",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Types of kernel functions that are applied in the EpiILMCT package for fitting continuous time ILMs.",
+          "head": [
+            [
+              "Function",
+              "Usage"
+            ],
+            [
+              "`contactnet`",
+              "Generates undirected unweighted (binary) contact network ma-trices from spatial (`powerlaw`, or `Cauchy`), or `random`, networkmodels."
+            ],
+            [
+              "`plot.contactnet`",
+              "Provides plot of a contact network of class \u2018`contactnet`\u2019."
+            ],
+            [
+              "`datagen`",
+              "Generates epidemics from distance/network-based individuallevel models."
+            ],
+            [
+              "`as.epidat`",
+              "Generates objects of class \u2018`datagen`\u2019 that contain the individualevent history of an epidemic along with other individual levelinformation."
+            ],
+            [
+              "`plot.datagen`",
+              "Provides different plots summarizing an epidemic of class\u2018`datagen`\u2019."
+            ],
+            [
+              "`epictmcmc`",
+              "Runs a Bayesian data augmented MCMC algorithm for fittingspecified models (_SIR_ or _SINR_)."
+            ],
+            [
+              "`print.epictmcmc`",
+              "Prints the contents of \u2018`epictmcmc`\u2019 object to the console."
+            ],
+            [
+              "`summary.epictmcmc`",
+              "Summary method for \u2018`epictmcmc`\u2019 objects."
+            ],
+            [
+              "`plot.epictmcmc`",
+              "Plots the output of \u2018`epictmcmc`\u2019 object."
+            ],
+            [
+              "`loglikelihoodepiILM`",
+              "Calculates the log likelihood for a given compartmental frame-work and kernel type of the continuous time ILMs."
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Introduction",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Description of functions and their usages in the EpiILMCT package.",
+          "head": [],
+          "error": "preview needs a header and repeated measurements"
+        },
+        {
+          "source_id": "paper-16",
+          "format": "table",
+          "section": "Introduction",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** The posterior means and 95% credible intervals (CIs) of the model parameters, with a burn-in of 5,000 iterations and thinning interval of 10 for each of the four MCMC chains, for fitting the TSWV using the SINR distance-based continuous time ILM under the assumption of unknown removal and infection times.",
+          "head": [],
+          "error": "preview needs a header and repeated measurements"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Examples of the three undirected unweighted (binary) contact network models generated for the same population. Red dots represent nodes with size corresponding to their degree (number of edges).",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** A diagram of the input structure for the arguments `control.sus` , `control.trans` , `kernel.par` , `spark.par` , `gamma.par` and `delta` in the function `epictmcmc` .",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** shows the contact network (grey lines). The epidemic is then generated using the `datagen` function. Here, the epidemic is initialized with a randomly chosen infectious individual; then generated by providing the function with the contact network matrix, the susceptibility covariate and the following parameter values: _\u03b1_ 0 = 0 _._ 08, _\u03b1_ 1 = 0 _._ 5, and _Di \u223c_ \u0393(4 _, \u03b4_ = 2). This i",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-5",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** shows the densities of the infection and removal times, and the infectious periods; while Figure 4 shows the epidemic propagation plot.",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-8",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** The MCMC chains of the posterior distributions of the model parameters fitting the simulated epidemic using the network-based continuous time ILM assuming fully observed epidemic.",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-10",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 6",
+          "relevance_quote": "Figure 6.** The MCMC chains of the posterior distributions of the model parameters for fitting the simulated epidemic using the network-based continuous time ILM assuming partially observed epidemic (unknown infection times).",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-11",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 7",
+          "relevance_quote": "Figure 7.** The posterior means and 95% credible intervals of the infection times for fitting the simulated epidemic using the network-based continuous time ILM assuming partially observed epidemic (unknown infection times). The black line represent the observed removal times, solid red line represent the posterior means, dotted red lines represent the 95% credible interval, and the blue line repr",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "The table describes functions and their usage, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure shows contact network models, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure shows input structure for a function, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure shows a contact network and epidemic generation, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-5",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure shows densities of infection and removal times, but no individual-level pathogen kinetics data are provided."
+        },
+        {
+          "source_id": "paper-8",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure shows MCMC chains of posterior distributions of model parameters, but no individual-level pathogen kinetics data are provided."
+        },
+        {
+          "source_id": "paper-10",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure describes MCMC chains of posterior distributions for model parameters, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-11",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure presents posterior means and credible intervals of infection times, not individual-level pathogen kinetics."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.18637/jss.v098.i10",
+            "error": "dataset URL resolves to a non-public address"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "table",
+            "section": "Introduction",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** Types of kernel functions that are applied in the EpiILMCT package for fitting continuous time ILMs."
+          },
+          {
+            "source_id": "paper-1",
+            "format": "table",
+            "section": "Introduction",
+            "table": "Table 2",
+            "relevance_quote": "Table 2.** Description of functions and their usages in the EpiILMCT package."
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Examples of the three undirected unweighted (binary) contact network models generated for the same population. Red dots represent nodes with size corresponding to their degree (number of edges)."
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** A diagram of the input structure for the arguments `control.sus` , `control.trans` , `kernel.par` , `spark.par` , `gamma.par` and `delta` in the function `epictmcmc` ."
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 4",
+            "relevance_quote": "Figure 4.** shows the contact network (grey lines). The epidemic is then generated using the `datagen` function. Here, the epidemic is initialized with a randomly chosen infectious individual; then generated by providing the function with the contact network matrix, the susceptibility covariate and the following parameter values: _\u03b1_ 0 = 0 _._ 08, _\u03b1_ 1 = 0 _._ 5, and _Di \u223c_ \u0393(4 _, \u03b4_ = 2). This i"
+          },
+          {
+            "source_id": "paper-5",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** shows the densities of the infection and removal times, and the infectious periods; while Figure 4 shows the epidemic propagation plot."
+          },
+          {
+            "source_id": "paper-6",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** The epidemic curves of the infection and removal times for the epidemic that was generated using the simple network-based continuous time ILM. The red shaded area in the third plot represents the infectious periods."
+          },
+          {
+            "source_id": "paper-7",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 4",
+            "relevance_quote": "Figure 4.** The directed pathway network of the generated epidemic over its time-line using the simple network-based ILMs."
+          },
+          {
+            "source_id": "paper-8",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 5",
+            "relevance_quote": "Figure 5.** The MCMC chains of the posterior distributions of the model parameters fitting the simulated epidemic using the network-based continuous time ILM assuming fully observed epidemic."
+          },
+          {
+            "source_id": "paper-9",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 5",
+            "relevance_quote": "Figure 5.** shows the MCMC trace plots for the model parameters _\u03b1_ 0 and _\u03b1_ 1. We observe a posterior mean of _\u03b1_ \u02c61 = 0.508 with 95% credible (percentile) interval (0.286, 0.789) and a posterior mean of _\u03b1_ \u02c60 = 0.085 with 95% credible interval (0.042, 0.144). We also observed well-mixed MCMC chains for both model parameters. The computation time for running the above MCMC code was 16 seconds o"
+          },
+          {
+            "source_id": "paper-10",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 6",
+            "relevance_quote": "Figure 6.** The MCMC chains of the posterior distributions of the model parameters for fitting the simulated epidemic using the network-based continuous time ILM assuming partially observed epidemic (unknown infection times)."
+          },
+          {
+            "source_id": "paper-11",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 7",
+            "relevance_quote": "Figure 7.** The posterior means and 95% credible intervals of the infection times for fitting the simulated epidemic using the network-based continuous time ILM assuming partially observed epidemic (unknown infection times). The black line represent the observed removal times, solid red line represent the posterior means, dotted red lines represent the 95% credible interval, and the blue line repr"
+          },
+          {
+            "source_id": "paper-12",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 8",
+            "relevance_quote": "Figure 8.** The posterior predictive distributions of four statistics: The number of infected individuals, the average removal times, the variance of removal times, and the length of epidemic for fitting partially observed epidemic (unknown infection times) using networkbased continuous time ILM. The red vertical lines represent the observed statistic values and the solid and dotted blue vertical "
+          },
+          {
+            "source_id": "paper-13",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 9",
+            "relevance_quote": "Figure 9.** A grid plot of the XY coordinates of plants of TSWV data. The red points represent infected plants at the end of the disease."
+          },
+          {
+            "source_id": "paper-14",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 10",
+            "relevance_quote": "Figure 10.** shows the resulting MCMC chains for the model parameters with a burn-in of 10,000 iterations and thinning interval of 10. The posterior mean of _\u03b1_ and _\u03b2_ were _\u03b1_ \u02c6 = 0 _._ 012 and _\u03b2_\u02c6 = 1 _._ 306, with 95% credible intervals of (0.007, 0.017) and (0.973,1.592), respectively. The estimates of _\u03b1_ \u02c6 and _\u03b2_\u02c6 are consistent with those of Pokharel and Deardon (2014, 2016). The above `"
+          },
+          {
+            "source_id": "paper-15",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 10",
+            "relevance_quote": "Figure 10.** The MCMC chains of the posterior distributions of the model parameter _\u03b1_ and _\u03b2_ for fitting the fully observed TSWV data using the SIR distance-based continuous time ILM."
+          },
+          {
+            "source_id": "paper-16",
+            "format": "table",
+            "section": "Introduction",
+            "table": "Table 3",
+            "relevance_quote": "Table 3.** The posterior means and 95% credible intervals (CIs) of the model parameters, with a burn-in of 5,000 iterations and thinning interval of 10 for each of the four MCMC chains, for fitting the TSWV using the SINR distance-based continuous time ILM under the assumption of unknown removal and infection times."
+          },
+          {
+            "source_id": "paper-17",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 11",
+            "relevance_quote": "Figure 11.** shows the MCMC trace plots and Gelman-Rubin convergence diagnostic plots for the model parameters _\u03b1_ , _\u03b2_ , _\u03b4_(_inc_) and _\u03b4_(_delay_) with a burn-in of 5,000 iterations removed and a thinning interval of 10 for the four MCMC chains. Figure 11 can be produced using the following code:"
+          },
+          {
+            "source_id": "paper-18",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 11",
+            "relevance_quote": "Figure 11.** The four MCMC chains (left) and Gelman-Rubin convergence diagnostic (right) plots of the posterior distributions of the model parameters _\u03b1_ , _\u03b2_ , _\u03b4_(_inc_) and _\u03b4_(_delay_) for fitting the partially observed TSWV data (unknown infection and removal times) using the SINR distance-based continuous time ILM."
+          },
+          {
+            "source_id": "paper-19",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 12",
+            "relevance_quote": "Figure 12.** The posterior means (solid red line) and 95% credible intervals (dotted red lines) of the infection times for fitting the partially observed TSWV data (unknown infection and removal times) using the SINR distance-based continuous time ILM. The black line represents the observed notification times."
+          },
+          {
+            "source_id": "paper-20",
+            "format": "figure",
+            "section": "Conclusion",
+            "figure": "Figure 13",
+            "relevance_quote": "Figure 13.** The posterior means (solid red line) and 95% credible intervals (dotted red lines) of the removal times for fitting the partially observed TSWV data (unknown infection and removal times) using the SINR distance-based continuous time ILM. The black line represents the observed notification times."
+          },
+          {
+            "source_id": "paper-21",
+            "format": "figure",
+            "section": "References",
+            "figure": "Figure 14",
+            "relevance_quote": "Figure 14.** The marginal posterior distribution of the distance kernels. Black line represents the spatial terms of the surveillance package, and red line represents the distance kernel function of the EpiILMCT package."
+          },
+          {
+            "source_id": "paper-22",
+            "format": "figure",
+            "section": "References",
+            "figure": "Figure 15",
+            "relevance_quote": "Figure 15.** shows the average number of infected and culled individuals at each radius. We can see that the number of infected individuals tends to decrease dramatically as the radius of the ring increases, levelling off once we have to get around _r_ = 5 units. However, the number of culled individuals also increases quite dramatically with increasing the radius of the ring, also levelling off a"
+          },
+          {
+            "source_id": "paper-23",
+            "format": "figure",
+            "section": "References",
+            "figure": "Figure 17",
+            "relevance_quote": "Figure 17.** shows the computation times in hours for running the `epictmcmc` function on the above epidemics to obtain 150,000 MCMC samples. The computation times were approximated on the basis of running ten iterations, as our concern here is just to see to estimate the effect of population size and number of infected individuals upon computation time. We"
+          },
+          {
+            "source_id": "paper-24",
+            "format": "figure",
+            "section": "References",
+            "figure": "Figure 15",
+            "relevance_quote": "Figure 15.** The average number of infected (black) and culled (red) individuals at each radius."
+          },
+          {
+            "source_id": "paper-25",
+            "format": "figure",
+            "section": "References",
+            "figure": "Figure 16",
+            "relevance_quote": "Figure 16.** The average length of epidemics at each radius."
+          },
+          {
+            "source_id": "paper-26",
+            "format": "figure",
+            "section": "References",
+            "figure": "Figure 17",
+            "relevance_quote": "Figure 17.** Approximate computation times of running the `epictmcmc` function for fitting different epidemic data sets, with different population sizes and number of infected individuals, using _SIR_ distance-based continuous time ILMs under three scenarios: fully observed epidemics, partially observed epidemics with a single MCMC chain, and three MCMC chains."
+          }
+        ]
+      },
+      "last_replan": 2,
+      "last_new_previews": 2,
+      "followup_previews": 4,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [
+            "Pathogen",
+            "TimeDays",
+            "Biomarker",
+            "BiomarkerQuantity",
+            "AssayType",
+            "Units",
+            "IndivID",
+            "IndivSpecies"
+          ],
+          "new_previews": 2
+        },
+        {
+          "replan": 2,
+          "fields": [],
+          "new_previews": 2
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.18637/jss.v098.i10",
+          "error": "dataset URL resolves to a non-public address"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {},
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Not applicable; the paper does not describe individual-level data.",
+        "evidence": [
+          {
+            "quote": "This paper describes the R package EpiILMCT, which allows users to study the spread of infectious disease using continuous time individual level models (ILMs).",
+            "section": "Abstract",
+            "tool_call_id": "reader-1-4"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "Not applicable; the paper does not describe individual-level data.",
+        "evidence": [
+          {
+            "quote": "This paper describes the R package EpiILMCT, which allows users to study the spread of infectious disease using continuous time individual level models (ILMs).",
+            "section": "Abstract",
+            "tool_call_id": "reader-1-4"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {},
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "Pathogen",
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "ineligible",
+        "label": "NA",
+        "rule": "R1: not in domain",
+        "deciding": [
+          "in_domain"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "access",
+              "owner": "locator",
+              "reason": "tool call Paper: Continuous Time Individual-Level Models of Infectious Disease: Package EpiILMCT (DOI 10.18637/jss.v098.i10) missing or failed",
+              "tools": [
+                "read_section",
+                "list_data_sources",
+                "peek_table",
+                "verify_data_access"
+              ]
+            },
+            {
+              "kind": "fact",
+              "target": "data_exists",
+              "owner": "locator",
+              "reason": "tool call Paper: Continuous Time Individual-Level Models of Infectious Disease: Package EpiILMCT (DOI 10.18637/jss.v098.i10) missing or failed",
+              "tools": [
+                "read_section",
+                "list_data_sources",
+                "peek_table",
+                "verify_data_access"
+              ]
+            },
+            {
+              "kind": "fact",
+              "target": "empirical",
+              "owner": "reader",
+              "reason": "quote not found in paper: \"This study is a software package description and does not contain empirical indi\"",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "quote not found in paper: \"This study is a software package description and does not contain empirical indi\"",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "fact",
+              "target": "in_domain",
+              "owner": "reader",
+              "reason": "quote not found in paper: \"This study is a software package description and does not contain empirical indi\"",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "AssayType",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "Biomarker",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "BiomarkerQuantity",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "IndivID",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "IndivSpecies",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "Pathogen",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "TimeDays",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "Units",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "c17196e45d53be30f618eca541300c79b98102a7575ae8f44136b6131235f164"
+        },
+        {
+          "cycle": 2,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "data_exists",
+              "owner": "locator",
+              "reason": "absence of usable data needs an explicit statement in the paper; failed searches or unusable figures only show where the data are not",
+              "tools": [
+                "read_section",
+                "list_data_sources",
+                "peek_table",
+                "verify_data_access"
+              ]
+            }
+          ],
+          "evidence_before": "632c5659892d48948b7de5c6d51d5eea17408e9b9d5d3e00cffae507d458a370"
+        }
+      ],
+      "stop_reason": "replan_budget_exhausted"
+    },
+    "human_tasks": [
+      {
+        "type": "curator_review",
+        "status": "pending",
+        "question": "Proposed label NA (R0: unresolved evidence or exclusion; curator must decide). Reason for review: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending. Accept NA, or give the correct label?\nEvidence:\n- in_domain = no (owner: reader); evidence: quote: \"This paper describes the R package EpiILMCT, which allows users to study the spread of infectious disease using continuous time individual level models (ILMs).\"\nVerified data-coverage assessment: {\"mode\": \"creation\", \"status\": \"not_assessed\", \"kb_check\": \"skipped\", \"reason\": \"no_kb_index_provided\", \"verified\": false, \"critic_confirmed\": false, \"additional_data\": \"unknown\", \"matches\": [], \"issues\": []}"
+      }
+    ],
+    "tags": [],
+    "study_type": "modeling",
+    "leads": [],
+    "open_questions": [
+      "data_exists: absence of usable data needs an explicit statement in the paper; failed searches or unusable figures only show where the data are not",
+      "Necessary field Pathogen is missing",
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing",
+      "Proposed label NA (R0: unresolved evidence or exclusion; curator must decide). Reason for review: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending. Accept NA, or give the correct label?"
+    ],
+    "confidence": {
+      "score": 0.4,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 2,
+        "critic_agreed": null,
+        "unsupported_facts": 1,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "rejection label NA without Critic agreement",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "Proposed label NA (R0: unresolved evidence or exclusion; curator must decide). Reason for review: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending. Accept NA, or give the correct label?\nEvidence:\n- in_domain = no (owner: reader); evidence: quote: \"This paper describes the R package EpiILMCT, which allows users to study the spread of infectious disease using continuous time individual level models (ILMs).\"\nVerified data-coverage assessment: {\"mode\": \"creation\", \"status\": \"not_assessed\", \"kb_check\": \"skipped\", \"reason\": \"no_kb_index_provided\", \"verified\": false, \"critic_confirmed\": false, \"additional_data\": \"unknown\", \"matches\": [], \"issues\": []}",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 32,
+      "by_model": {
+        "qwen3:8b": 21,
+        "qwen3:14b": 11
+      },
+      "prompt_tokens": 77020,
+      "output_tokens": 3796,
+      "seconds": 205.37016534805298
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 2,
+      "reflections": [
+        "The previous attempt failed because it did not explicitly confirm that the paper is a software package description and does not contain empirical individual-level data, which is essential for determining its relevance to OPKC.",
+        "The previous attempt failed because the paper was identified as a modeling study, which does not necessarily include empirical individual-level data; therefore, the focus should be on confirming the presence or absence of such data explicitly in the text."
+      ],
+      "debate": []
+    },
+    "tool_log": [
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.18637/jss.v098.i10",
+              "error": "dataset URL resolves to a non-public address"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "table",
+              "section": "Introduction",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Types of kernel functions that are applied in the EpiILMCT package for fitting continuous time ILMs."
+            },
+            {
+              "source_id": "paper-1",
+              "format": "table",
+              "section": "Introduction",
+              "table": "Table 2",
+              "relevance_quote": "Table 2.** Description of functions and their usages in the EpiILMCT package."
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Examples of the three undirected unweighted (binary) contact network models generated for the same population. Red dots represent nodes with size corresponding to their degree (number of edges)."
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** A diagram of the input structure for the arguments `control.sus` , `control.trans` , `kernel.par` , `spark.par` , `gamma.par` and `delta` in the function `epictmcmc` ."
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 4",
+              "relevance_quote": "Figure 4.** shows the contact network (grey lines). The epidemic is then generated using the `datagen` function. Here, the epidemic is initialized with a randomly chosen infectious individual; then generated by providing the function with the contact network matrix, the susceptibility covariate and the following parameter values: _\u03b1_ 0 = 0 _._ 08, _\u03b1_ 1 = 0 _._ 5, and _Di \u223c_ \u0393(4 _, \u03b4_ = 2). This i"
+            },
+            {
+              "source_id": "paper-5",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** shows the densities of the infection and removal times, and the infectious periods; while Figure 4 shows the epidemic propagation plot."
+            },
+            {
+              "source_id": "paper-6",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** The epidemic curves of the infection and removal times for the epidemic that was generated using the simple network-based continuous time ILM. The red shaded area in the third plot represents the infectious periods."
+            },
+            {
+              "source_id": "paper-7",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 4",
+              "relevance_quote": "Figure 4.** The directed pathway network of the generated epidemic over its time-line using the simple network-based ILMs."
+            },
+            {
+              "source_id": "paper-8",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 5",
+              "relevance_quote": "Figure 5.** The MCMC chains of the posterior distributions of the model parameters fitting the simulated epidemic using the network-based continuous time ILM assuming fully observed epidemic."
+            },
+            {
+              "source_id": "paper-9",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 5",
+              "relevance_quote": "Figure 5.** shows the MCMC trace plots for the model parameters _\u03b1_ 0 and _\u03b1_ 1. We observe a posterior mean of _\u03b1_ \u02c61 = 0.508 with 95% credible (percentile) interval (0.286, 0.789) and a posterior mean of _\u03b1_ \u02c60 = 0.085 with 95% credible interval (0.042, 0.144). We also observed well-mixed MCMC chains for both model parameters. The computation time for running the above MCMC code was 16 seconds o"
+            },
+            {
+              "source_id": "paper-10",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 6",
+              "relevance_quote": "Figure 6.** The MCMC chains of the posterior distributions of the model parameters for fitting the simulated epidemic using the network-based continuous time ILM assuming partially observed epidemic (unknown infection times)."
+            },
+            {
+              "source_id": "paper-11",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 7",
+              "relevance_quote": "Figure 7.** The posterior means and 95% credible intervals of the infection times for fitting the simulated epidemic using the network-based continuous time ILM assuming partially observed epidemic (unknown infection times). The black line represent the observed removal times, solid red line represent the posterior means, dotted red lines represent the 95% credible interval, and the blue line repr"
+            },
+            {
+              "source_id": "paper-12",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 8",
+              "relevance_quote": "Figure 8.** The posterior predictive distributions of four statistics: The number of infected individuals, the average removal times, the variance of removal times, and the length of epidemic for fitting partially observed epidemic (unknown infection times) using networkbased continuous time ILM. The red vertical lines represent the observed statistic values and the solid and dotted blue vertical "
+            },
+            {
+              "source_id": "paper-13",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 9",
+              "relevance_quote": "Figure 9.** A grid plot of the XY coordinates of plants of TSWV data. The red points represent infected plants at the end of the disease."
+            },
+            {
+              "source_id": "paper-14",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 10",
+              "relevance_quote": "Figure 10.** shows the resulting MCMC chains for the model parameters with a burn-in of 10,000 iterations and thinning interval of 10. The posterior mean of _\u03b1_ and _\u03b2_ were _\u03b1_ \u02c6 = 0 _._ 012 and _\u03b2_\u02c6 = 1 _._ 306, with 95% credible intervals of (0.007, 0.017) and (0.973,1.592), respectively. The estimates of _\u03b1_ \u02c6 and _\u03b2_\u02c6 are consistent with those of Pokharel and Deardon (2014, 2016). The above `"
+            },
+            {
+              "source_id": "paper-15",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 10",
+              "relevance_quote": "Figure 10.** The MCMC chains of the posterior distributions of the model parameter _\u03b1_ and _\u03b2_ for fitting the fully observed TSWV data using the SIR distance-based continuous time ILM."
+            },
+            {
+              "source_id": "paper-16",
+              "format": "table",
+              "section": "Introduction",
+              "table": "Table 3",
+              "relevance_quote": "Table 3.** The posterior means and 95% credible intervals (CIs) of the model parameters, with a burn-in of 5,000 iterations and thinning interval of 10 for each of the four MCMC chains, for fitting the TSWV using the SINR distance-based continuous time ILM under the assumption of unknown removal and infection times."
+            },
+            {
+              "source_id": "paper-17",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 11",
+              "relevance_quote": "Figure 11.** shows the MCMC trace plots and Gelman-Rubin convergence diagnostic plots for the model parameters _\u03b1_ , _\u03b2_ , _\u03b4_(_inc_) and _\u03b4_(_delay_) with a burn-in of 5,000 iterations removed and a thinning interval of 10 for the four MCMC chains. Figure 11 can be produced using the following code:"
+            },
+            {
+              "source_id": "paper-18",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 11",
+              "relevance_quote": "Figure 11.** The four MCMC chains (left) and Gelman-Rubin convergence diagnostic (right) plots of the posterior distributions of the model parameters _\u03b1_ , _\u03b2_ , _\u03b4_(_inc_) and _\u03b4_(_delay_) for fitting the partially observed TSWV data (unknown infection and removal times) using the SINR distance-based continuous time ILM."
+            },
+            {
+              "source_id": "paper-19",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 12",
+              "relevance_quote": "Figure 12.** The posterior means (solid red line) and 95% credible intervals (dotted red lines) of the infection times for fitting the partially observed TSWV data (unknown infection and removal times) using the SINR distance-based continuous time ILM. The black line represents the observed notification times."
+            },
+            {
+              "source_id": "paper-20",
+              "format": "figure",
+              "section": "Conclusion",
+              "figure": "Figure 13",
+              "relevance_quote": "Figure 13.** The posterior means (solid red line) and 95% credible intervals (dotted red lines) of the removal times for fitting the partially observed TSWV data (unknown infection and removal times) using the SINR distance-based continuous time ILM. The black line represents the observed notification times."
+            },
+            {
+              "source_id": "paper-21",
+              "format": "figure",
+              "section": "References",
+              "figure": "Figure 14",
+              "relevance_quote": "Figure 14.** The marginal posterior distribution of the distance kernels. Black line represents the spatial terms of the surveillance package, and red line represents the distance kernel function of the EpiILMCT package."
+            },
+            {
+              "source_id": "paper-22",
+              "format": "figure",
+              "section": "References",
+              "figure": "Figure 15",
+              "relevance_quote": "Figure 15.** shows the average number of infected and culled individuals at each radius. We can see that the number of infected individuals tends to decrease dramatically as the radius of the ring increases, levelling off once we have to get around _r_ = 5 units. However, the number of culled individuals also increases quite dramatically with increasing the radius of the ring, also levelling off a"
+            },
+            {
+              "source_id": "paper-23",
+              "format": "figure",
+              "section": "References",
+              "figure": "Figure 17",
+              "relevance_quote": "Figure 17.** shows the computation times in hours for running the `epictmcmc` function on the above epidemics to obtain 150,000 MCMC samples. The computation times were approximated on the basis of running ten iterations, as our concern here is just to see to estimate the effect of population size and number of infected individuals upon computation time. We"
+            },
+            {
+              "source_id": "paper-24",
+              "format": "figure",
+              "section": "References",
+              "figure": "Figure 15",
+              "relevance_quote": "Figure 15.** The average number of infected (black) and culled (red) individuals at each radius."
+            },
+            {
+              "source_id": "paper-25",
+              "format": "figure",
+              "section": "References",
+              "figure": "Figure 16",
+              "relevance_quote": "Figure 16.** The average length of epidemics at each radius."
+            },
+            {
+              "source_id": "paper-26",
+              "format": "figure",
+              "section": "References",
+              "figure": "Figure 17",
+              "relevance_quote": "Figure 17.** Approximate computation times of running the `epictmcmc` function for fitting different epidemic data sets, with different population sizes and number of infected individuals, using _SIR_ distance-based continuous time ILMs under three scenarios: fully observed epidemics, partially observed epidemics with a single MCMC chain, and three MCMC chains."
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-1-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "abstract"
+        },
+        "result": "This paper describes the R package EpiILMCT, which allows users to study the spread of infectious disease using continuous time individual level models (ILMs). The package provides tools for simulation from continuous time ILMs that are based on either spatial demographic, contact network, or a combination of both of them, and for the graphical summarization of epidemics. Model fitting is carried out within a Bayesian Markov Chain Monte Carlo framework. The continuous time ILMs can be implemented within either susceptible-infected-removed ( _SIR_ ) or susceptible-infected-notified-removed ( _SINR_ ) compartmental frameworks. As infectious disease data is often partially observed, data uncertainties in the form of missing infection times \u2013 and in some situations missing removal times \u2013 are accounted for using data augmentation techniques. The package is illustrated using both simulated and an experimental data set on the spread of the tomato spotted wilt virus disease.\n\n_Keywords_ : EpiILMCT, infectious disease, individual level modeling, spatial models, contact networks, R."
+      },
+      {
+        "id": "locator-1-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "introduction"
+        },
+        "result": "Innovative mathematical and mechanistic approaches to the modeling of infectious diseases are continuing to emerge in the literature. These can be used to understand the spread of disease through a population \u2013 whether homogeneous or heterogeneous \u2013 and enable researchers to construct predictive models to develop control strategies to disrupt disease transmission. For example, Deardon _et al._ (2010) introduced a class of discrete time individual-level models (ILMs) which incorporate population heterogeneities by modeling the transmission of disease given various individual-level risk factors. The general framework of ILMs have already been successfully applied to a broad range of epidemic data, e.g., the 2001 UK foot-andmouth outbreak (Deardon _et al._ 2010; Deeth and Deardon 2016; Malik, Deardon, and Kwong\n\n2016), tomato spotted wilt virus (TSWV) disease (Pokharel and Deardon 2014, 2016), the spread of 1-18-4 genotype of the porcine reproductive and respiratory syndrome in Ontario swine herds (Kwong, Poljak, Deardon, and Dewey 2013), and influenza transmission within households in Hong Kong during 2008 to 2009 and 2009 to 2010 (Malik, Deardon, Kwong, and Cowling 2014). Equivalent continuous time ILMs which capture the complex interactions between susceptible and infected individuals through spatial and contact networks can also be considered. The inference and fitting of such models is generally considered within a Bayesian framework using Markov chain Monte Carlo (MCMC).\n\nHowever, infectious disease epidemiologists have previously found it difficult to apply these individual-level models to real life problems. This is due to a dearth of readily available software products. The applicability of the aforesaid continuous time ILMs is implemented in an R (R Core Team 2021) package, EpiILMCT (Almutiry, Deardon, and Warriyar K V 2021) and is available from the Comprehensive R Archive Network (CRAN) at `https: //CRAN.R-project.org/package=EpiILMCT` . In this article, we describe the package EpiILMCT which allows users to simulate and fit epidemic data using distance- and/or networkbased models (Bifolchi, Deardon, and Feng 2013; Deardon _et al._ 2010; Jewell, Kypraios, Neal, and Roberts 2009), and can also incorporate risk factors associated with both susceptible and infectious individuals. EpiILMCT also uses data augmentation techniques to carry out inference when the infection and/or removal times are unknown or censored, as is usually the case. To the extent of our knowledge, this feature is not available in any existing R packages that permit epidemic data analysis and modeling. Tools for the graphical summarization of epidemic data sets and outcomes are also provided. The statistical inferences made in EpiILMCT are set in a Bayesian framework and are carried out using MCMC. The main aim here is to provide a fast implementation of continuous time ILMs under different epidemic modeling frameworks. Because of the computationally intensive nature of "
+      },
+      {
+        "id": "locator-1-3",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "methods"
+        },
+        "result": {
+          "error": "no section 'methods'",
+          "sections": [
+            "Title",
+            "Abstract",
+            "Introduction",
+            "Conclusion",
+            "Acknowledgments",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "locator-1-4",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Conclusion"
+        },
+        "result": "This paper introduces the R software package EpiILMCT, which facilitates the use of a broad range of continuous time ILMs under two compartmental frameworks ( _SIR_ and _SINR_ ). It also allows for the analysis of partially observed infectious diseases data, achieved using data augmented MCMC within a Bayesian framework. We illustrated the package by fitting continuous time ILMs on simulated and real epidemic data. The paper did not cover all functionality of the package. For instance, we did not illustrate incorporating both distance and network in the kernel function, or allowing for nonlinearity between the susceptibility and transmissibility risk factors and the infection rate. However, implementation of such\n\nThe average posterior and 95% CI of the removal timesNotification timesAverage posterior of removal times95% CI0 50 100 150 200 250 300Index1086Removal times42<!-- End of picture text -->\n\n**Figure 13.** The posterior means (solid red line) and 95% credible intervals (dotted red lines) of the removal times for fitting the partially observed TSWV data (unknown infection and removal times) using the SINR distance-based continuous time ILM. The black line represents the observed notification times.\n\nfacets is simple. Additional functionality that was not covered in Sections 5 can be found via `help(package = \"EpiILMCT\")` .\n\nAlso, it is possible to use EpiILMCT to test the efficacy of disease control strategies (e.g., vaccination or culling) via simulation study. This can be done by simulating epidemics in small time steps and then manipulating infection and/or removal times according to a given control policy, before simulating the next step of the epidemic simulation conditional upon the manipulated epidemic history just determined. We illustrate this via a simple ring-culling strategy in Appendix C.\n\nIn terms of future developments, the authors intend to expand the modeling framework to allow for latent periods i.e., susceptible-exposed-infectious-removed ( _SEIR_ ) and susceptibleexposed-infectious-notified-removed ( _SEINR_ ). This would be useful for many disease systems in which the time between infection (exposure) and infectiousness cannot be reasonably ignored. Additionally, expanding the compartmental frameworks to allow for reinfection would also be useful for diseases such as influenza. That is, we could allow for frameworks: susceptible-infectious-susceptible ( _SIS_ ), susceptible-exposed-infectious-susceptible ( _SEIS_ ), etc.\n\nIncorporating more data uncertainty into the analyses, especially under the network-based model, is an option for future development of this package EpiILMCT. For example, networks are often only partially observed. However, the data augmentation could easily make the computation time for data analyses prohibitive. Various strategies for mitigating this might be available. For example, approximate forms of inference such as Gaussian process emulation (Pokharel and Deardon 2016), approximate Bayesian c"
+      },
+      {
+        "id": "locator-1-5",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "references"
+        },
+        "result": "- Almutiry W, Deardon R, Warriyar K V V (2021). _EpiILMCT: Continuous Time DistanceBased and Network-Based Individual Level Models for Epidemics_ . R package version 1.1.7, URL `https://CRAN.R-project.org/package=EpiILMCT` .\n\n- Bakar KS, Sahu SK (2015). \u201cspTimer: Spatio-Temporal Bayesian Modeling Using R.\u201d _Journal of Statistical Software_ , **63** (15), 1\u201332. `doi:10.18637/jss.v063.i15` .\n\n- Bakar KS, Sahu SK (2020). _spTimer: Spatio-Temporal Bayesian Modeling Using R_ . R package version 3.3.1, URL `https://CRAN.R-project.org/package=spTimer` .\n\n- Beaumont MA, Cornuet JM, Marin JM, Robert CP (2009). \u201cAdaptive Approximate Bayesian Computation.\u201d _Biometrika_ , **96** (4), 983\u2013990. `doi:10.1093/biomet/asp052` .\n\n- Bengtsson H (2021). _future.apply: Apply Function to Elements in Parallel Using Futures_ . R package version 1.7.0, URL `https://CRAN.R-project.org/package=future.apply` .\n\n- Bifolchi N, Deardon R, Feng Z (2013). \u201cSpatial Approximations of Network-Based Individual Level Infectious Disease Models.\u201d _Spatial and Spatio-Temporal Epidemiology_ , **6** , 59\u201370. `doi:10.1016/j.sste.2013.07.001` .\n\n- Bivand R, Hauke J, Kossowski T (2013). \u201cComputing the Jacobian in Gaussian Spatial Autoregressive Models: An Illustrated Comparison of Available Methods.\u201d _Geographical Analysis_ , **45** (2), 150\u2013179. `doi:10.1111/gean.12008` .\n\n32 _EpiILMCT: Continuous Time ILMs of Infectious Disease_\n\n- Bivand R, Piras G (2015). \u201cComparing Implementations of Estimation Methods for Spatial Econometrics.\u201d _Journal of Statistical Software_ , **63** (18), 1\u201336. `doi:10.18637/jss.v063. i18` .\n\n- Britton T, O\u2019Neill PD (2002). \u201cBayesian Inference for Stochastic Epidemics in Populations with Random Social Structure.\u201d _Scandinavian Journal of Statistics_ , **29** (3), 375\u2013390. `doi: 10.1111/1467-9469.00296` .\n\n- Brown S, Csinos A, D\u00edaz-P\u00e9rez JC, Gitaitis R, LaHue SS, Lewis J, Martinez N, McPherson R, Mullis S, Nischwitz C, _et al._ (2005). \u201cTospoviruses in Solanaceae and Other Crops in The Coastal Plain of Georgia.\u201d _Research Report 704_ , The University of Georgia College of Agriculture and Environmental Sciences.\n\n- Caimo A, Friel N (2014). \u201cBergm: Bayesian Exponential Random Graphs in R.\u201d _Journal of Statistical Software_ , **61** (2), 1\u201325. `doi:10.18637/jss.v061.i02` .\n\n- Csardi G, Nepusz T (2006). \u201cThe igraph Software Package for Complex Network Research.\u201d _InterJournal_ , **Complex Systems** , 1695.\n\n- Deardon R, Brooks SP, Grenfell BT, Keeling MJ, Tildesley MJ, Savill NJ, Shaw DJ, Woolhouse MEJ (2010). \u201cInference for Individual-Level Models of Infectious Diseases in Large Populations.\u201d _Statistica Sinica_ , **20** (1), 239.\n\n- Deeth LE, Deardon R (2016). \u201cSpatial Data Aggregation for Spatio-Temporal IndividualLevel Models of Infectious Disease Transmission.\u201d _Spatial and Spatio-Temporal Epidemiology_ , **17** , 95\u2013104. `doi:10.1016/j.sste.2016.04.013` .\n\n- Groendyke C, Welch D (2018). \u201cepinet: An R Package to Analyze Epidemics Spread across Contact Networks.\u201d _Jo"
+      },
+      {
+        "id": "locator-1-6",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.18637/jss.v098.i10",
+              "error": "dataset URL resolves to a non-public address"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "table",
+              "section": "Introduction",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Types of kernel functions that are applied in the EpiILMCT package for fitting continuous time ILMs."
+            },
+            {
+              "source_id": "paper-1",
+              "format": "table",
+              "section": "Introduction",
+              "table": "Table 2",
+              "relevance_quote": "Table 2.** Description of functions and their usages in the EpiILMCT package."
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Examples of the three undirected unweighted (binary) contact network models generated for the same population. Red dots represent nodes with size corresponding to their degree (number of edges)."
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** A diagram of the input structure for the arguments `control.sus` , `control.trans` , `kernel.par` , `spark.par` , `gamma.par` and `delta` in the function `epictmcmc` ."
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 4",
+              "relevance_quote": "Figure 4.** shows the contact network (grey lines). The epidemic is then generated using the `datagen` function. Here, the epidemic is initialized with a randomly chosen infectious individual; then generated by providing the function with the contact network matrix, the susceptibility covariate and the following parameter values: _\u03b1_ 0 = 0 _._ 08, _\u03b1_ 1 = 0 _._ 5, and _Di \u223c_ \u0393(4 _, \u03b4_ = 2). This i"
+            },
+            {
+              "source_id": "paper-5",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** shows the densities of the infection and removal times, and the infectious periods; while Figure 4 shows the epidemic propagation plot."
+            },
+            {
+              "source_id": "paper-6",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** The epidemic curves of the infection and removal times for the epidemic that was generated using the simple network-based continuous time ILM. The red shaded area in the third plot represents the infectious periods."
+            },
+            {
+              "source_id": "paper-7",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 4",
+              "relevance_quote": "Figure 4.** The directed pathway network of the generated epidemic over its time-line using the simple network-based ILMs."
+            },
+            {
+              "source_id": "paper-8",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 5",
+              "relevance_quote": "Figure 5.** The MCMC chains of the posterior distributions of the model parameters fitting the simulated epidemic using the network-based continuous time ILM assuming fully observed epidemic."
+            },
+            {
+              "source_id": "paper-9",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 5",
+              "relevance_quote": "Figure 5.** shows the MCMC trace plots for the model parameters _\u03b1_ 0 and _\u03b1_ 1. We observe a posterior mean of _\u03b1_ \u02c61 = 0.508 with 95% credible (percentile) interval (0.286, 0.789) and a posterior mean of _\u03b1_ \u02c60 = 0.085 with 95% credible interval (0.042, 0.144). We also observed well-mixed MCMC chains for both model parameters. The computation time for running the above MCMC code was 16 seconds o"
+            },
+            {
+              "source_id": "paper-10",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 6",
+              "relevance_quote": "Figure 6.** The MCMC chains of the posterior distributions of the model parameters for fitting the simulated epidemic using the network-based continuous time ILM assuming partially observed epidemic (unknown infection times)."
+            },
+            {
+              "source_id": "paper-11",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 7",
+              "relevance_quote": "Figure 7.** The posterior means and 95% credible intervals of the infection times for fitting the simulated epidemic using the network-based continuous time ILM assuming partially observed epidemic (unknown infection times). The black line represent the observed removal times, solid red line represent the posterior means, dotted red lines represent the 95% credible interval, and the blue line repr"
+            },
+            {
+              "source_id": "paper-12",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 8",
+              "relevance_quote": "Figure 8.** The posterior predictive distributions of four statistics: The number of infected individuals, the average removal times, the variance of removal times, and the length of epidemic for fitting partially observed epidemic (unknown infection times) using networkbased continuous time ILM. The red vertical lines represent the observed statistic values and the solid and dotted blue vertical "
+            },
+            {
+              "source_id": "paper-13",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 9",
+              "relevance_quote": "Figure 9.** A grid plot of the XY coordinates of plants of TSWV data. The red points represent infected plants at the end of the disease."
+            },
+            {
+              "source_id": "paper-14",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 10",
+              "relevance_quote": "Figure 10.** shows the resulting MCMC chains for the model parameters with a burn-in of 10,000 iterations and thinning interval of 10. The posterior mean of _\u03b1_ and _\u03b2_ were _\u03b1_ \u02c6 = 0 _._ 012 and _\u03b2_\u02c6 = 1 _._ 306, with 95% credible intervals of (0.007, 0.017) and (0.973,1.592), respectively. The estimates of _\u03b1_ \u02c6 and _\u03b2_\u02c6 are consistent with those of Pokharel and Deardon (2014, 2016). The above `"
+            },
+            {
+              "source_id": "paper-15",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 10",
+              "relevance_quote": "Figure 10.** The MCMC chains of the posterior distributions of the model parameter _\u03b1_ and _\u03b2_ for fitting the fully observed TSWV data using the SIR distance-based continuous time ILM."
+            },
+            {
+              "source_id": "paper-16",
+              "format": "table",
+              "section": "Introduction",
+              "table": "Table 3",
+              "relevance_quote": "Table 3.** The posterior means and 95% credible intervals (CIs) of the model parameters, with a burn-in of 5,000 iterations and thinning interval of 10 for each of the four MCMC chains, for fitting the TSWV using the SINR distance-based continuous time ILM under the assumption of unknown removal and infection times."
+            },
+            {
+              "source_id": "paper-17",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 11",
+              "relevance_quote": "Figure 11.** shows the MCMC trace plots and Gelman-Rubin convergence diagnostic plots for the model parameters _\u03b1_ , _\u03b2_ , _\u03b4_(_inc_) and _\u03b4_(_delay_) with a burn-in of 5,000 iterations removed and a thinning interval of 10 for the four MCMC chains. Figure 11 can be produced using the following code:"
+            },
+            {
+              "source_id": "paper-18",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 11",
+              "relevance_quote": "Figure 11.** The four MCMC chains (left) and Gelman-Rubin convergence diagnostic (right) plots of the posterior distributions of the model parameters _\u03b1_ , _\u03b2_ , _\u03b4_(_inc_) and _\u03b4_(_delay_) for fitting the partially observed TSWV data (unknown infection and removal times) using the SINR distance-based continuous time ILM."
+            },
+            {
+              "source_id": "paper-19",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 12",
+              "relevance_quote": "Figure 12.** The posterior means (solid red line) and 95% credible intervals (dotted red lines) of the infection times for fitting the partially observed TSWV data (unknown infection and removal times) using the SINR distance-based continuous time ILM. The black line represents the observed notification times."
+            },
+            {
+              "source_id": "paper-20",
+              "format": "figure",
+              "section": "Conclusion",
+              "figure": "Figure 13",
+              "relevance_quote": "Figure 13.** The posterior means (solid red line) and 95% credible intervals (dotted red lines) of the removal times for fitting the partially observed TSWV data (unknown infection and removal times) using the SINR distance-based continuous time ILM. The black line represents the observed notification times."
+            },
+            {
+              "source_id": "paper-21",
+              "format": "figure",
+              "section": "References",
+              "figure": "Figure 14",
+              "relevance_quote": "Figure 14.** The marginal posterior distribution of the distance kernels. Black line represents the spatial terms of the surveillance package, and red line represents the distance kernel function of the EpiILMCT package."
+            },
+            {
+              "source_id": "paper-22",
+              "format": "figure",
+              "section": "References",
+              "figure": "Figure 15",
+              "relevance_quote": "Figure 15.** shows the average number of infected and culled individuals at each radius. We can see that the number of infected individuals tends to decrease dramatically as the radius of the ring increases, levelling off once we have to get around _r_ = 5 units. However, the number of culled individuals also increases quite dramatically with increasing the radius of the ring, also levelling off a"
+            },
+            {
+              "source_id": "paper-23",
+              "format": "figure",
+              "section": "References",
+              "figure": "Figure 17",
+              "relevance_quote": "Figure 17.** shows the computation times in hours for running the `epictmcmc` function on the above epidemics to obtain 150,000 MCMC samples. The computation times were approximated on the basis of running ten iterations, as our concern here is just to see to estimate the effect of population size and number of infected individuals upon computation time. We"
+            },
+            {
+              "source_id": "paper-24",
+              "format": "figure",
+              "section": "References",
+              "figure": "Figure 15",
+              "relevance_quote": "Figure 15.** The average number of infected (black) and culled (red) individuals at each radius."
+            },
+            {
+              "source_id": "paper-25",
+              "format": "figure",
+              "section": "References",
+              "figure": "Figure 16",
+              "relevance_quote": "Figure 16.** The average length of epidemics at each radius."
+            },
+            {
+              "source_id": "paper-26",
+              "format": "figure",
+              "section": "References",
+              "figure": "Figure 17",
+              "relevance_quote": "Figure 17.** Approximate computation times of running the `epictmcmc` function for fitting different epidemic data sets, with different population sizes and number of infected individuals, using _SIR_ distance-based continuous time ILMs under three scenarios: fully observed epidemics, partially observed epidemics with a single MCMC chain, and three MCMC chains."
+            }
+          ]
+        }
+      },
+      {
+        "id": "reader-1-1",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "software package description empirical data"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-2",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "software package"
+        },
+        "result": [
+          {
+            "section": "Title",
+            "sentence": "# Continuous Time Individual-Level Models of Infectious Disease: Package EpiILMCT\n\nJSS\n\n### Journal of Statistical Software\n\n_doi: 10.18637/jss.v098.i10_\n\n_June 2021, Volume 98, Issue 10._\n\n### Continuous Time Individual-Level Models of Infectious Disease: Package EpiILMCT\n\n**Waleed Almutiry Vineetha Warriyar K V Rob Deardon** Qassim University University of Calgary University of Calgary"
+          },
+          {
+            "section": "Introduction",
+            "sentence": "The R Epidemics Consortium (2018) provides further useful resources for disease outbreak analysis related R software packages."
+          },
+          {
+            "section": "Introduction",
+            "sentence": "Our main purpose of developing this package is to make the use of continuous time ILMs available to epidemiologists and statisticians, through R, one of the most commonly used statistical software packages."
+          },
+          {
+            "section": "Introduction",
+            "sentence": "Section 5 illustrates the application of EpiILMCT to simulated and real data, while Section 6 concludes the paper with a short summary of the software package and its implications."
+          },
+          {
+            "section": "Conclusion",
+            "sentence": "This paper introduces the R software package EpiILMCT, which facilitates the use of a broad range of continuous time ILMs under two compartmental frameworks ( _SIR_ and _SINR_ )."
+          },
+          {
+            "section": "Acknowledgments",
+            "sentence": "We thank the editor and referees for their valuable suggestions and comments, which greatly improved both the software package and this manuscript."
+          },
+          {
+            "section": "References",
+            "sentence": "\u201cThe igraph Software Package for Complex Network Research.\u201d _InterJournal_ , **Complex Systems** , 1695."
+          },
+          {
+            "section": "References",
+            "sentence": "\u201cepinet: An R Package to Analyze Epidemics Spread across Contact Networks.\u201d _Journal of Statistical Software_ , **83** (11), 1\u201322."
+          }
+        ]
+      },
+      {
+        "id": "reader-1-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Introduction"
+        },
+        "result": "Innovative mathematical and mechanistic approaches to the modeling of infectious diseases are continuing to emerge in the literature. These can be used to understand the spread of disease through a population \u2013 whether homogeneous or heterogeneous \u2013 and enable researchers to construct predictive models to develop control strategies to disrupt disease transmission. For example, Deardon _et al._ (2010) introduced a class of discrete time individual-level models (ILMs) which incorporate population heterogeneities by modeling the transmission of disease given various individual-level risk factors. The general framework of ILMs have already been successfully applied to a broad range of epidemic data, e.g., the 2001 UK foot-andmouth outbreak (Deardon _et al._ 2010; Deeth and Deardon 2016; Malik, Deardon, and Kwong\n\n2016), tomato spotted wilt virus (TSWV) disease (Pokharel and Deardon 2014, 2016), the spread of 1-18-4 genotype of the porcine reproductive and respiratory syndrome in Ontario swine herds (Kwong, Poljak, Deardon, and Dewey 2013), and influenza transmission within households in Hong Kong during 2008 to 2009 and 2009 to 2010 (Malik, Deardon, Kwong, and Cowling 2014). Equivalent continuous time ILMs which capture the complex interactions between susceptible and infected individuals through spatial and contact networks can also be considered. The inference and fitting of such models is generally considered within a Bayesian framework using Markov chain Monte Carlo (MCMC).\n\nHowever, infectious disease epidemiologists have previously found it difficult to apply these individual-level models to real life problems. This is due to a dearth of readily available software products. The applicability of the aforesaid continuous time ILMs is implemented in an R (R Core Team 2021) package, EpiILMCT (Almutiry, Deardon, and Warriyar K V 2021) and is available from the Comprehensive R Archive Network (CRAN) at `https: //CRAN.R-project.org/package=EpiILMCT` . In this article, we describe the package EpiILMCT which allows users to simulate and fit epidemic data using distance- and/or networkbased models (Bifolchi, Deardon, and Feng 2013; Deardon _et al._ 2010; Jewell, Kypraios, Neal, and Roberts 2009), and can also incorporate risk factors associated with both susceptible and infectious individuals. EpiILMCT also uses data augmentation techniques to carry out inference when the infection and/or removal times are unknown or censored, as is usually the case. To the extent of our knowledge, this feature is not available in any existing R packages that permit epidemic data analysis and modeling. Tools for the graphical summarization of epidemic data sets and outcomes are also provided. The statistical inferences made in EpiILMCT are set in a Bayesian framework and are carried out using MCMC. The main aim here is to provide a fast implementation of continuous time ILMs under different epidemic modeling frameworks. Because of the computationally intensive nature of "
+      },
+      {
+        "id": "reader-1-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Abstract"
+        },
+        "result": "This paper describes the R package EpiILMCT, which allows users to study the spread of infectious disease using continuous time individual level models (ILMs). The package provides tools for simulation from continuous time ILMs that are based on either spatial demographic, contact network, or a combination of both of them, and for the graphical summarization of epidemics. Model fitting is carried out within a Bayesian Markov Chain Monte Carlo framework. The continuous time ILMs can be implemented within either susceptible-infected-removed ( _SIR_ ) or susceptible-infected-notified-removed ( _SINR_ ) compartmental frameworks. As infectious disease data is often partially observed, data uncertainties in the form of missing infection times \u2013 and in some situations missing removal times \u2013 are accounted for using data augmentation techniques. The package is illustrated using both simulated and an experimental data set on the spread of the tomato spotted wilt virus disease.\n\n_Keywords_ : EpiILMCT, infectious disease, individual level modeling, spatial models, contact networks, R."
+      },
+      {
+        "id": "locator-2-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "introduction"
+        },
+        "result": "Innovative mathematical and mechanistic approaches to the modeling of infectious diseases are continuing to emerge in the literature. These can be used to understand the spread of disease through a population \u2013 whether homogeneous or heterogeneous \u2013 and enable researchers to construct predictive models to develop control strategies to disrupt disease transmission. For example, Deardon _et al._ (2010) introduced a class of discrete time individual-level models (ILMs) which incorporate population heterogeneities by modeling the transmission of disease given various individual-level risk factors. The general framework of ILMs have already been successfully applied to a broad range of epidemic data, e.g., the 2001 UK foot-andmouth outbreak (Deardon _et al._ 2010; Deeth and Deardon 2016; Malik, Deardon, and Kwong\n\n2016), tomato spotted wilt virus (TSWV) disease (Pokharel and Deardon 2014, 2016), the spread of 1-18-4 genotype of the porcine reproductive and respiratory syndrome in Ontario swine herds (Kwong, Poljak, Deardon, and Dewey 2013), and influenza transmission within households in Hong Kong during 2008 to 2009 and 2009 to 2010 (Malik, Deardon, Kwong, and Cowling 2014). Equivalent continuous time ILMs which capture the complex interactions between susceptible and infected individuals through spatial and contact networks can also be considered. The inference and fitting of such models is generally considered within a Bayesian framework using Markov chain Monte Carlo (MCMC).\n\nHowever, infectious disease epidemiologists have previously found it difficult to apply these individual-level models to real life problems. This is due to a dearth of readily available software products. The applicability of the aforesaid continuous time ILMs is implemented in an R (R Core Team 2021) package, EpiILMCT (Almutiry, Deardon, and Warriyar K V 2021) and is available from the Comprehensive R Archive Network (CRAN) at `https: //CRAN.R-project.org/package=EpiILMCT` . In this article, we describe the package EpiILMCT which allows users to simulate and fit epidemic data using distance- and/or networkbased models (Bifolchi, Deardon, and Feng 2013; Deardon _et al._ 2010; Jewell, Kypraios, Neal, and Roberts 2009), and can also incorporate risk factors associated with both susceptible and infectious individuals. EpiILMCT also uses data augmentation techniques to carry out inference when the infection and/or removal times are unknown or censored, as is usually the case. To the extent of our knowledge, this feature is not available in any existing R packages that permit epidemic data analysis and modeling. Tools for the graphical summarization of epidemic data sets and outcomes are also provided. The statistical inferences made in EpiILMCT are set in a Bayesian framework and are carried out using MCMC. The main aim here is to provide a fast implementation of continuous time ILMs under different epidemic modeling frameworks. Because of the computationally intensive nature of "
+      },
+      {
+        "id": "locator-2-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "abstract"
+        },
+        "result": "This paper describes the R package EpiILMCT, which allows users to study the spread of infectious disease using continuous time individual level models (ILMs). The package provides tools for simulation from continuous time ILMs that are based on either spatial demographic, contact network, or a combination of both of them, and for the graphical summarization of epidemics. Model fitting is carried out within a Bayesian Markov Chain Monte Carlo framework. The continuous time ILMs can be implemented within either susceptible-infected-removed ( _SIR_ ) or susceptible-infected-notified-removed ( _SINR_ ) compartmental frameworks. As infectious disease data is often partially observed, data uncertainties in the form of missing infection times \u2013 and in some situations missing removal times \u2013 are accounted for using data augmentation techniques. The package is illustrated using both simulated and an experimental data set on the spread of the tomato spotted wilt virus disease.\n\n_Keywords_ : EpiILMCT, infectious disease, individual level modeling, spatial models, contact networks, R."
+      },
+      {
+        "id": "locator-2-3",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "conclusion"
+        },
+        "result": "This paper introduces the R software package EpiILMCT, which facilitates the use of a broad range of continuous time ILMs under two compartmental frameworks ( _SIR_ and _SINR_ ). It also allows for the analysis of partially observed infectious diseases data, achieved using data augmented MCMC within a Bayesian framework. We illustrated the package by fitting continuous time ILMs on simulated and real epidemic data. The paper did not cover all functionality of the package. For instance, we did not illustrate incorporating both distance and network in the kernel function, or allowing for nonlinearity between the susceptibility and transmissibility risk factors and the infection rate. However, implementation of such\n\nThe average posterior and 95% CI of the removal timesNotification timesAverage posterior of removal times95% CI0 50 100 150 200 250 300Index1086Removal times42<!-- End of picture text -->\n\n**Figure 13.** The posterior means (solid red line) and 95% credible intervals (dotted red lines) of the removal times for fitting the partially observed TSWV data (unknown infection and removal times) using the SINR distance-based continuous time ILM. The black line represents the observed notification times.\n\nfacets is simple. Additional functionality that was not covered in Sections 5 can be found via `help(package = \"EpiILMCT\")` .\n\nAlso, it is possible to use EpiILMCT to test the efficacy of disease control strategies (e.g., vaccination or culling) via simulation study. This can be done by simulating epidemics in small time steps and then manipulating infection and/or removal times according to a given control policy, before simulating the next step of the epidemic simulation conditional upon the manipulated epidemic history just determined. We illustrate this via a simple ring-culling strategy in Appendix C.\n\nIn terms of future developments, the authors intend to expand the modeling framework to allow for latent periods i.e., susceptible-exposed-infectious-removed ( _SEIR_ ) and susceptibleexposed-infectious-notified-removed ( _SEINR_ ). This would be useful for many disease systems in which the time between infection (exposure) and infectiousness cannot be reasonably ignored. Additionally, expanding the compartmental frameworks to allow for reinfection would also be useful for diseases such as influenza. That is, we could allow for frameworks: susceptible-infectious-susceptible ( _SIS_ ), susceptible-exposed-infectious-susceptible ( _SEIS_ ), etc.\n\nIncorporating more data uncertainty into the analyses, especially under the network-based model, is an option for future development of this package EpiILMCT. For example, networks are often only partially observed. However, the data augmentation could easily make the computation time for data analyses prohibitive. Various strategies for mitigating this might be available. For example, approximate forms of inference such as Gaussian process emulation (Pokharel and Deardon 2016), approximate Bayesian c"
+      },
+      {
+        "id": "locator-2-4",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "methods"
+        },
+        "result": {
+          "error": "no section 'methods'",
+          "sections": [
+            "Title",
+            "Abstract",
+            "Introduction",
+            "Conclusion",
+            "Acknowledgments",
+            "References"
+          ]
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (The provided text is a comprehensive and well-structured academic paper, likely a journal article or a technical report. It includes detailed methodology, results, and discussion sections, along with references to other works in the field. ) -> full agent loop",
+      "planner: study_type=modeling; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 0 tool calls -> data_exists=no, access=unknown",
+      "reader: 0 tool calls -> in_domain=no, empirical=model_only, granularity=unknown",
+      "inspect_data: 6 previews; 0 verified sources; budget_limited",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED in_domain: quote not found in paper: \"This study is a software package description and does not contain empirical indi\"; empirical: quote not found in paper: \"This study is a software package description and does not contain empirical indi\"; granularity: quote not found in paper: \"This study is a software package description and does not contain empirical indi\"; data_exists: tool call Paper: Continuous Time Individual-Level Models of Infectious Disease: Package EpiILMCT (DOI 10.18637/jss.v098.i10) missing or failed; access: tool call Paper: Continuous Time Individual-Level Models of Infectious Disease: Package EpiILMCT (DOI 10.18637/jss.v098.i10) missing or failed",
+      "planner: study_type=modeling; run ['locator', 'reader']; reflection: The previous attempt failed because it did not explicitly confirm that the paper is a software package description and does not contain empirical individual-level data, which is essential for determining its relevance to OPKC.",
+      "locator: 6 tool calls -> data_exists=no, access=unknown",
+      "reader: 4 tool calls -> in_domain=no, empirical=model_only, granularity=unknown",
+      "inspect_data: 8 previews; 0 verified sources; budget_limited",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain); UNSUPPORTED data_exists: absence of usable data needs an explicit statement in the paper; failed searches or unusable figures only show where the data are not",
+      "planner: study_type=modeling; run ['locator']; reflection: The previous attempt failed because the paper was identified as a modeling study, which does not necessarily include empirical individual-level data; therefore, the focus should be on confirming the presence or absence of such data explicitly in the text.",
+      "locator: 4 tool calls -> data_exists=no, access=unknown",
+      "inspect_data: 10 previews; 0 verified sources; budget_limited",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain); UNSUPPORTED data_exists: absence of usable data needs an explicit statement in the paper; failed searches or unusable figures only show where the data are not",
+      "gate: ESCALATE: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_18637_jss_v098_i10",
+    "doi": "10.18637/jss.v098.i10",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.18637/jss.v098.i10"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "inspect",
+        "url": "https://doi.org/10.18637/jss.v098.i10",
+        "error": "dataset URL resolves to a non-public address"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

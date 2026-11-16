@@ -1,0 +1,2346 @@
+{
+  "doi": "10.1101/2020.03.09.20032896",
+  "status": "pending_recovery",
+  "preparation": {
+    "doi": "10.1101/2020.03.09.20032896",
+    "paper_id": "10_1101_2020_03_09_20032896",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.1101/2020.03.09.20032896",
+    "version_checks": [
+      {
+        "requested_doi": "10.1101/2020.03.09.20032896",
+        "resolved_doi": "10.1101/2020.03.09.20032896",
+        "provider": "medrxiv",
+        "relation": "latest_preprint_revision",
+        "revision": "v1",
+        "preprint_doi": "10.1101/2020.03.09.20032896",
+        "verified": true,
+        "evidence_url": "https://api.biorxiv.org/details/medrxiv/10.1101/2020.03.09.20032896"
+      }
+    ],
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1101_2020_03_09_20032896-7d5244c3",
+    "created_at": "2026-11-16T00:14:15+00:00",
+    "paper_id": "10_1101_2020_03_09_20032896",
+    "paper": {
+      "doi": "10.1101/2020.03.09.20032896",
+      "title": "First 12 patients with coronavirus disease 2019 (COVID-19) in the United States",
+      "is_preprint": true,
+      "version": "v1",
+      "source_url": "https://www.medrxiv.org/content/early/2020/03/12/2020.03.09.20032896.source.xml",
+      "retrieved_at": "2026-11-13T19:28:50Z",
+      "content_hash": "sha256:7ae1ad9c6161a3da1836986f5fe383eeb38a9a047f92e7e9d7cc2b021c1c942f"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: evidence or access verification unresolved"
+    },
+    "proposed_label": null,
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "unsupported_facts",
+        "facts": [
+          "granularity"
+        ],
+        "detail": "unsupported after re-plans: granularity"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "granularity"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "recovery_needed",
+      "tasks": [
+        {
+          "type": "recover_deciding_evidence",
+          "fields": [
+            "granularity"
+          ],
+          "status": "queued",
+          "question": "Retrieve evidence for deciding facts: granularity."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-3"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-6"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "Local health departments in consultation with clinicians identified patients under investigation (PUI) for COVID-19 beginning January 17, 2020.",
+            "section": "METHODS"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "new_data",
+        "evidence": [
+          {
+            "quote": "Twelve patients with confirmed COVID-19 were identified in six states.",
+            "section": "RESULTS"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "individual_single_timepoint",
+        "evidence": [
+          {
+            "quote": "Twelve patients with confirmed COVID-19 were identified in six states.",
+            "section": "RESULTS"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "present",
+      "Biomarker": "present",
+      "BiomarkerQuantity": "present",
+      "AssayType": "present",
+      "Units": "present",
+      "DOI": "present",
+      "IndivID": "present",
+      "IndivSpecies": "present"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "RESULTS",
+          "table": "Table 1",
+          "relevance_quote": "Table 1:.** Demographic characteristics, exposure history, and clinical characteristics of the first 12 patients with COVID-19 in the United States, January\u2013February 2020",
+          "error": "preview needs a header and repeated measurements",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "RESULTS",
+          "table": "Table 2",
+          "relevance_quote": "Table 2:.** Clinical characteristics of the first seven patients hospitalized with COVID-19 in the United States, January\u2013February 2020",
+          "error": "preview needs a header and repeated measurements",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1:.** Timeline of illness onset, SARS-CoV-2 RNA detection, hospitalization, oxygen requirement, and reported symptom resolution among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Patients 1 \u2013 5 were not hospitalized and Patients 6 \u2013 12 were hospitalized. Days are sequential from day of symptom onset (Day 1). Light blue bars indicate time patients were unde",
+          "error": null,
+          "status": "source_verified",
+          "relevance": "individual_kinetics",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_preprint); figure images from XML sources are not supported yet)"
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2:.** Clinical and laboratory values by illness day for the first seven patients hospitalized with COVID-19 in the United States, January\u2013February 2020 Abbreviations: SpO2 , oxygen saturation; O2 req, supplemental oxygen requirement; Tmax , maximum body temperature; AST, aspartate aminotransferase; ALT, alanine aminotransferase; WBC, white blood cell count. Pink shading: remdesivir administ",
+          "error": null,
+          "status": "source_verified",
+          "relevance": "individual_kinetics",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_preprint); figure images from XML sources are not supported yet)"
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** SARS-CoV-2 rRT-PCR results by specimen type and day among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Specimen types tested include nasopharyngeal (NP) swab, oropharyngeal (OP) swab, sputum, serum, stool, and urine. Day of illness is the number of days from the date of symptom onset (day 1) until the date of specimen collection. Virus culture was att",
+          "error": null,
+          "status": "source_verified",
+          "relevance": "individual_kinetics",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_preprint); figure images from XML sources are not supported yet)"
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "RESULTS",
+          "table": "Table 1",
+          "relevance_quote": "Table 1:.** Demographic characteristics, exposure history, and clinical characteristics of the first 12 patients with COVID-19 in the United States, January\u2013February 2020",
+          "head": [],
+          "error": "preview needs a header and repeated measurements"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "RESULTS",
+          "table": "Table 2",
+          "relevance_quote": "Table 2:.** Clinical characteristics of the first seven patients hospitalized with COVID-19 in the United States, January\u2013February 2020",
+          "head": [],
+          "error": "preview needs a header and repeated measurements"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1:.** Timeline of illness onset, SARS-CoV-2 RNA detection, hospitalization, oxygen requirement, and reported symptom resolution among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Patients 1 \u2013 5 were not hospitalized and Patients 6 \u2013 12 were hospitalized. Days are sequential from day of symptom onset (Day 1). Light blue bars indicate time patients were unde",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2:.** Clinical and laboratory values by illness day for the first seven patients hospitalized with COVID-19 in the United States, January\u2013February 2020 Abbreviations: SpO2 , oxygen saturation; O2 req, supplemental oxygen requirement; Tmax , maximum body temperature; AST, aspartate aminotransferase; ALT, alanine aminotransferase; WBC, white blood cell count. Pink shading: remdesivir administ",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** SARS-CoV-2 rRT-PCR results by specimen type and day among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Specimen types tested include nasopharyngeal (NP) swab, oropharyngeal (OP) swab, sputum, serum, stool, and urine. Day of illness is the number of days from the date of symptom onset (day 1) until the date of specimen collection. Virus culture was att",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-2",
+          "relevance": "individual_kinetics",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure shows SARS-CoV-2 RNA detection over time for individual patients, with days relative to symptom onset."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "individual_kinetics",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure presents clinical and laboratory values by illness day for individual patients, with days relative to symptom onset."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "individual_kinetics",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure shows SARS-CoV-2 rRT-PCR results by specimen type and day for individual patients, with days relative to symptom onset."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.1101/2020.03.09.20032896",
+            "error": "source page HTTP 403: https://doi.org/10.1101/2020.03.09.20032896"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "table",
+            "section": "RESULTS",
+            "table": "Table 1",
+            "relevance_quote": "Table 1:.** Demographic characteristics, exposure history, and clinical characteristics of the first 12 patients with COVID-19 in the United States, January\u2013February 2020"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "table",
+            "section": "RESULTS",
+            "table": "Table 2",
+            "relevance_quote": "Table 2:.** Clinical characteristics of the first seven patients hospitalized with COVID-19 in the United States, January\u2013February 2020"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1:.** Timeline of illness onset, SARS-CoV-2 RNA detection, hospitalization, oxygen requirement, and reported symptom resolution among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Patients 1 \u2013 5 were not hospitalized and Patients 6 \u2013 12 were hospitalized. Days are sequential from day of symptom onset (Day 1). Light blue bars indicate time patients were unde"
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2:.** Clinical and laboratory values by illness day for the first seven patients hospitalized with COVID-19 in the United States, January\u2013February 2020 Abbreviations: SpO2 , oxygen saturation; O2 req, supplemental oxygen requirement; Tmax , maximum body temperature; AST, aspartate aminotransferase; ALT, alanine aminotransferase; WBC, white blood cell count. Pink shading: remdesivir administ"
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** SARS-CoV-2 rRT-PCR results by specimen type and day among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Specimen types tested include nasopharyngeal (NP) swab, oropharyngeal (OP) swab, sputum, serum, stool, and urine. Day of illness is the number of days from the date of symptom onset (day 1) until the date of specimen collection. Virus culture was att"
+          }
+        ]
+      },
+      "last_replan": 2,
+      "last_new_previews": 0,
+      "followup_previews": 0,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [],
+          "new_previews": 0
+        },
+        {
+          "replan": 2,
+          "fields": [],
+          "new_previews": 0
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1101/2020.03.09.20032896",
+          "error": "source page HTTP 403: https://doi.org/10.1101/2020.03.09.20032896"
+        }
+      ],
+      "verified_sources": 3
+    },
+    "necessary_evidence": {
+      "Pathogen": [
+        {
+          "quote": "Virus culture was attempted from early SARS-CoV-2-positive respiratory specimens (NP swabs, OP swabs, and sputum) from 9 patients.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "First 12 patients with coronavirus disease 2019 (COVID-19) in the United States",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "**Introduction.** More than 93,000 cases of coronavirus disease (COVID-19) have been reported worldwide.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "TimeDays": [
+        {
+          "quote": "We requested collection of NP swabs, OP swabs, sputum (if available), serum, urine, and stool from each patient initially for every 2\u20133 days for the first 17 days of illness for SARS-CoV-2 virologic testing.9",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Further specimens were collected for testing if the patient continued to test positive for SARS-CoV-2 beyond day 17.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Days are sequential from day of symptom onset (Day 1).",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "Biomarker": [
+        {
+          "quote": "In seven patients who had SARS-CoV-2 RNA detected in stool, most detections occurred when viral RNA was still detectable in the respiratory tract.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Among three patients who reported diarrhea, all had viral RNA detected in stool.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Serial testing to determine duration of RNA detection and viral shedding is ongoing.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "BiomarkerQuantity": [
+        {
+          "quote": "All hospitalized patients had oxygen saturation <94% on room air at some point during their illness, with the oxygen saturation nadir (range: 86\u201393%) occurring at a median of illness day 12 (range: 4\u201323) (Figure 2).",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Six of seven hospitalized patients had leukopenia (<4000 cells/\u00b5l), and the white blood cell count nadir occurred at a median of illness day 9 (range: 4\u201315) (Figure 1).",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Aminotransferase levels were elevated in all hospitalized patients: AST levels peaked (median peak value 129 U/L, range 46\u2013190 U/L) at a median of illness day 13 (range 7\u201319) and ALT levels peaked (median peak value 136 U/L, range 66\u2013389 U/",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "AssayType": [
+        {
+          "quote": "The black asterisk indicates collection date of the latest sample to test positive for SARS-CoV-2 by rRT-PCR.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "**Figure 3.** SARS-CoV-2 rRT-PCR results by specimen type and day among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Specimen types tested include nasopharyngeal (NP) swab, oropharyngeal (OP) swab, sputum,",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Virus culture was attempted on selected respiratory specimens collected early in the course of illness. rRT-PCR results were reported as positive (all three targets positive), negative (all three targets negative), or inconclusive (only one",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "Units": [
+        {
+          "quote": "In general, Ct values in upper respiratory tract specimens were lowest during the first week of illness (suggesting high RNA counts), consistent with previous reports.25\u201327 SARS-CoV-2 RNA was detected in respiratory tract specimens for 2\u20133 ",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "SARS-CoV-2 RNA detection does not necessarily reflect the presence of infectious virus, and rRT-PCR Ct values may have varied due to specimen collection or handling.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "DOI": [
+        {
+          "quote": "10.1101/2020.03.09.20032896",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "IndivID": [
+        {
+          "quote": "Patient 9 reported loose stool and rectal bleeding and had traveled in Mexico before illness onset; stool later tested positive for Giardia and Clostridiodes difficile.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Patient 9 had aminotransferase elevation at illness days 6\u20137 before starting remdesivir; aminotransferase levels started to decrease but increased again five days after starting remdesivir.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Patient 7 had an abnormal chest computed tomography scan on the day of the normal chest radiograph (day 7).",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "IndivSpecies": [
+        {
+          "quote": "**Methods.** We collected demographic, exposure, and clinical information from 12 patients confirmed by CDC during January 20\u2013February 5, 2020 to have COVID-19.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "**Results.** Among the 12 patients, median age was 53 years (range: 21\u201368); 8 were male, 10 had traveled to China, and two were contacts of patients in this series.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Seven patients were hospitalized with radiographic evidence of pneumonia and demonstrated clinical or laboratory signs of worsening during the second week of illness.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ]
+    },
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Patient identifiers are explicitly mentioned in the results section, such as 'Patient 9' and 'Patient 7', indicating that individual-level data are tracked and distinguishable.",
+        "evidence": [
+          {
+            "quote": "Patient 9 reported loose stool and rectal bleeding and had traveled in Mexico before illness onset; stool later tested positive for Giardia and Clostridiodes difficile.",
+            "section": "RESULTS"
+          },
+          {
+            "quote": "Patient 9 had aminotransferase elevation at illness days 6\u20137 before starting remdesivir; aminotransferase levels started to decrease but increased again five days after starting remdesivir.",
+            "section": "RESULTS"
+          },
+          {
+            "quote": "Patient 7 had an abnormal chest computed tomography scan on the day of the normal chest radiograph (day 7).",
+            "section": "RESULTS"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {
+      "Pathogen": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Virus culture was attempted from early SARS-CoV-2-positive respiratory specimens (NP swabs, OP swabs, and sputum) from 9 patients.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "First 12 patients with coronavirus disease 2019 (COVID-19) in the United States",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "**Introduction.** More than 93,000 cases of coronavirus disease (COVID-19) have been reported worldwide.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "TimeDays": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "We requested collection of NP swabs, OP swabs, sputum (if available), serum, urine, and stool from each patient initially for every 2\u20133 days for the first 17 days of illness for SARS-CoV-2 virologic testing.9",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Further specimens were collected for testing if the patient continued to test positive for SARS-CoV-2 beyond day 17.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Days are sequential from day of symptom onset (Day 1).",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Biomarker": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "In seven patients who had SARS-CoV-2 RNA detected in stool, most detections occurred when viral RNA was still detectable in the respiratory tract.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Among three patients who reported diarrhea, all had viral RNA detected in stool.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Serial testing to determine duration of RNA detection and viral shedding is ongoing.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "BiomarkerQuantity": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "All hospitalized patients had oxygen saturation <94% on room air at some point during their illness, with the oxygen saturation nadir (range: 86\u201393%) occurring at a median of illness day 12 (range: 4\u201323) (Figure 2).",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Six of seven hospitalized patients had leukopenia (<4000 cells/\u00b5l), and the white blood cell count nadir occurred at a median of illness day 9 (range: 4\u201315) (Figure 1).",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Aminotransferase levels were elevated in all hospitalized patients: AST levels peaked (median peak value 129 U/L, range 46\u2013190 U/L) at a median of illness day 13 (range 7\u201319) and ALT levels peaked (median peak value 136 U/L, range 66\u2013389 U/",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "AssayType": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "The black asterisk indicates collection date of the latest sample to test positive for SARS-CoV-2 by rRT-PCR.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "**Figure 3.** SARS-CoV-2 rRT-PCR results by specimen type and day among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Specimen types tested include nasopharyngeal (NP) swab, oropharyngeal (OP) swab, sputum,",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Virus culture was attempted on selected respiratory specimens collected early in the course of illness. rRT-PCR results were reported as positive (all three targets positive), negative (all three targets negative), or inconclusive (only one",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Units": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "In general, Ct values in upper respiratory tract specimens were lowest during the first week of illness (suggesting high RNA counts), consistent with previous reports.25\u201327 SARS-CoV-2 RNA was detected in respiratory tract specimens for 2\u20133 ",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "SARS-CoV-2 RNA detection does not necessarily reflect the presence of infectious virus, and rRT-PCR Ct values may have varied due to specimen collection or handling.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "DOI": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "10.1101/2020.03.09.20032896",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivID": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Patient 9 reported loose stool and rectal bleeding and had traveled in Mexico before illness onset; stool later tested positive for Giardia and Clostridiodes difficile.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Patient 9 had aminotransferase elevation at illness days 6\u20137 before starting remdesivir; aminotransferase levels started to decrease but increased again five days after starting remdesivir.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Patient 7 had an abnormal chest computed tomography scan on the day of the normal chest radiograph (day 7).",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivSpecies": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "**Methods.** We collected demographic, exposure, and clinical information from 12 patients confirmed by CDC during January 20\u2013February 5, 2020 to have COVID-19.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "**Results.** Among the 12 patients, median age was 53 years (range: 21\u201368); 8 were male, 10 had traveled to China, and two were contacts of patients in this series.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Seven patients were hospitalized with radiographic evidence of pneumonia and demonstrated clinical or laboratory signs of worsening during the second week of illness.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      }
+    },
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "ready",
+        "missing_fields": [],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "uncertain",
+        "label": "DME",
+        "rule": "Scientific eligibility evidence unresolved",
+        "deciding": [
+          "granularity"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "complete",
+      "new_context_hits": 11,
+      "rejected_fields": [],
+      "missing_reasons": {},
+      "context_tool_call_id": "reader-reconcile2-1",
+      "source_tool_call_ids": [
+        "locator-inspect-2",
+        "locator-inspect-3",
+        "locator-inspect-4"
+      ],
+      "evidence_choices": {
+        "Pathogen": [
+          {
+            "quote": "Virus culture was attempted from early SARS-CoV-2-positive respiratory specimens (NP swabs, OP swabs, and sputum) from 9 patients.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Pathogen:0"
+          },
+          {
+            "quote": "First 12 patients with coronavirus disease 2019 (COVID-19) in the United States",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Pathogen:1"
+          },
+          {
+            "quote": "**Introduction.** More than 93,000 cases of coronavirus disease (COVID-19) have been reported worldwide.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Pathogen:2"
+          }
+        ],
+        "TimeDays": [
+          {
+            "quote": "We requested collection of NP swabs, OP swabs, sputum (if available), serum, urine, and stool from each patient initially for every 2\u20133 days for the first 17 days of illness for SARS-CoV-2 virologic testing.9",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "TimeDays:0"
+          },
+          {
+            "quote": "Further specimens were collected for testing if the patient continued to test positive for SARS-CoV-2 beyond day 17.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "TimeDays:1"
+          },
+          {
+            "quote": "Days are sequential from day of symptom onset (Day 1).",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "TimeDays:2"
+          }
+        ],
+        "Biomarker": [
+          {
+            "quote": "In seven patients who had SARS-CoV-2 RNA detected in stool, most detections occurred when viral RNA was still detectable in the respiratory tract.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Biomarker:0"
+          },
+          {
+            "quote": "Among three patients who reported diarrhea, all had viral RNA detected in stool.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Biomarker:1"
+          },
+          {
+            "quote": "Serial testing to determine duration of RNA detection and viral shedding is ongoing.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Biomarker:2"
+          }
+        ],
+        "BiomarkerQuantity": [
+          {
+            "quote": "All hospitalized patients had oxygen saturation <94% on room air at some point during their illness, with the oxygen saturation nadir (range: 86\u201393%) occurring at a median of illness day 12 (range: 4\u201323) (Figure 2).",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "BiomarkerQuantity:0"
+          },
+          {
+            "quote": "Six of seven hospitalized patients had leukopenia (<4000 cells/\u00b5l), and the white blood cell count nadir occurred at a median of illness day 9 (range: 4\u201315) (Figure 1).",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "BiomarkerQuantity:1"
+          },
+          {
+            "quote": "Aminotransferase levels were elevated in all hospitalized patients: AST levels peaked (median peak value 129 U/L, range 46\u2013190 U/L) at a median of illness day 13 (range 7\u201319) and ALT levels peaked (median peak value 136 U/L, range 66\u2013389 U/",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "BiomarkerQuantity:2"
+          }
+        ],
+        "AssayType": [
+          {
+            "quote": "The black asterisk indicates collection date of the latest sample to test positive for SARS-CoV-2 by rRT-PCR.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "AssayType:0"
+          },
+          {
+            "quote": "**Figure 3.** SARS-CoV-2 rRT-PCR results by specimen type and day among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Specimen types tested include nasopharyngeal (NP) swab, oropharyngeal (OP) swab, sputum,",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "AssayType:1"
+          },
+          {
+            "quote": "Virus culture was attempted on selected respiratory specimens collected early in the course of illness. rRT-PCR results were reported as positive (all three targets positive), negative (all three targets negative), or inconclusive (only one",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "AssayType:2"
+          }
+        ],
+        "Units": [
+          {
+            "quote": "In general, Ct values in upper respiratory tract specimens were lowest during the first week of illness (suggesting high RNA counts), consistent with previous reports.25\u201327 SARS-CoV-2 RNA was detected in respiratory tract specimens for 2\u20133 ",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Units:0"
+          },
+          {
+            "quote": "SARS-CoV-2 RNA detection does not necessarily reflect the presence of infectious virus, and rRT-PCR Ct values may have varied due to specimen collection or handling.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Units:1"
+          }
+        ],
+        "DOI": [
+          {
+            "quote": "10.1101/2020.03.09.20032896",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "DOI:0"
+          }
+        ],
+        "IndivID": [
+          {
+            "quote": "Patient 9 reported loose stool and rectal bleeding and had traveled in Mexico before illness onset; stool later tested positive for Giardia and Clostridiodes difficile.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivID:0"
+          },
+          {
+            "quote": "Patient 9 had aminotransferase elevation at illness days 6\u20137 before starting remdesivir; aminotransferase levels started to decrease but increased again five days after starting remdesivir.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivID:1"
+          },
+          {
+            "quote": "Patient 7 had an abnormal chest computed tomography scan on the day of the normal chest radiograph (day 7).",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivID:2"
+          }
+        ],
+        "IndivSpecies": [
+          {
+            "quote": "**Methods.** We collected demographic, exposure, and clinical information from 12 patients confirmed by CDC during January 20\u2013February 5, 2020 to have COVID-19.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivSpecies:0"
+          },
+          {
+            "quote": "**Results.** Among the 12 patients, median age was 53 years (range: 21\u201368); 8 were male, 10 had traveled to China, and two were contacts of patients in this series.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivSpecies:1"
+          },
+          {
+            "quote": "Seven patients were hospitalized with radiographic evidence of pneumonia and demonstrated clinical or laboratory signs of worsening during the second week of illness.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivSpecies:2"
+          }
+        ]
+      }
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "quoted evidence does not describe how often or at what level samples were measured",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "36c9cd7cfa864dfc3bd4b8b04983f6ca1faadfbc264e5826d787c2a26a64a762"
+        },
+        {
+          "cycle": 2,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "quoted evidence does not describe how often or at what level samples were measured",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "baf3a569a2d8aba4a8577516d5370732ad687addfa6cfc352787737d4f5f8f8d"
+        }
+      ],
+      "stop_reason": "replan_budget_exhausted"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "No supported label yet. Verification recovery queued; no final label. Retrieve evidence for deciding facts: granularity."
+    ],
+    "confidence": {
+      "score": 0.4,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 2,
+        "critic_agreed": null,
+        "unsupported_facts": 1,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "unsupported after re-plans: granularity",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "No supported label yet. Verification recovery queued; no final label. Retrieve evidence for deciding facts: granularity.",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 43,
+      "by_model": {
+        "qwen3:8b": 11,
+        "qwen3:14b": 32
+      },
+      "prompt_tokens": 131839,
+      "output_tokens": 7950,
+      "seconds": 380.17452335357666
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 2,
+      "reflections": [
+        "The previous attempt failed because the evidence did not specify the frequency or granularity of measurements; the next step is to identify sections of the paper that describe longitudinal sampling and quantification methods.",
+        "The previous attempt failed because the evidence did not specify the frequency or granularity of measurements; the next step is to identify sections of the paper that describe longitudinal sampling and quantification methods."
+      ],
+      "debate": []
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "References",
+              "url": "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200304-sitrep-44-covid-19.pdf?sfvrsn=783b4c9d_2"
+            },
+            {
+              "section": "References",
+              "url": "https://www.cdc.gov/coronavirus/2019-ncov/cases-in-us.html"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nejm.org/doi/10.1056/NEJMoa2001191"
+            },
+            {
+              "section": "References",
+              "url": "https://emergency.cdc.gov/han/han00426.asp"
+            },
+            {
+              "section": "References",
+              "url": "http://www.cdc.gov/mmwr/volumes/69/wr/mm6906e1.htm?s_cid=mm6906e1_w"
+            },
+            {
+              "section": "References",
+              "url": "https://emergency.cdc.gov/han/han00427.asp"
+            },
+            {
+              "section": "References",
+              "url": "https://www.cdc.gov/coronavirus/2019-ncov/hcp/guidance-risk-assesment-hcp.html"
+            },
+            {
+              "section": "References",
+              "url": "https://www.cdc.gov/coronavirus/2019-nCoV/hcp/clinical-criteria.html"
+            },
+            {
+              "section": "References",
+              "url": "https://www.cdc.gov/coronavirus/2019-nCoV/lab/guidelines-clinical-specimens.html"
+            },
+            {
+              "section": "References",
+              "url": "http://ieeexplore.ieee.org/document/4160265/"
+            },
+            {
+              "section": "References",
+              "url": "https://www.r-project.org/"
+            },
+            {
+              "section": "References",
+              "url": "https://zenodo.org/record/3629446#.Xl_P7KhKiUk"
+            },
+            {
+              "section": "References",
+              "url": "https://www.cdc.gov/coronavirus/2019-ncov/hcp/disposition-in-home-patients.html"
+            },
+            {
+              "section": "References",
+              "url": "https://jamanetwork.com/journals/jama/fullarticle/2761044"
+            },
+            {
+              "section": "References",
+              "url": "https://linkinghub.elsevier.com/retrieve/pii/S0140673620302117"
+            },
+            {
+              "section": "References",
+              "url": "https://linkinghub.elsevier.com/retrieve/pii/S0140673620301835"
+            },
+            {
+              "section": "References",
+              "url": "https://linkinghub.elsevier.com/retrieve/pii/S2213260020300795"
+            },
+            {
+              "section": "References",
+              "url": "http://www.bmj.com/lookup/doi/10.1136/bmj.m606"
+            },
+            {
+              "section": "References",
+              "url": "http://www.ncbi.nlm.nih.gov/pubmed/32064853"
+            },
+            {
+              "section": "References",
+              "url": "https://jamanetwork.com/journals/jama/fullarticle/2762130"
+            },
+            {
+              "section": "References",
+              "url": "https://jamanetwork.com/journals/jama/fullarticle/2761043"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nejm.org/doi/10.1056/NEJMoa2002032"
+            },
+            {
+              "section": "References",
+              "url": "https://www.tandfonline.com/doi/full/10.1080/22221751.2020.1732837"
+            },
+            {
+              "section": "References",
+              "url": "https://synapse.koreamed.org/DOIx.php?id=10.3346/jkms.2020.35.e86"
+            },
+            {
+              "section": "References",
+              "url": "https://linkinghub.elsevier.com/retrieve/pii/S1473309920301134"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nejm.org/doi/10.1056/NEJMc2001737"
+            },
+            {
+              "section": "References",
+              "url": "http://weekly.chinacdc.cn/en/article/id/ffa97a96-db2a-4715-9dfb-ef662660e89d"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nejm.org/doi/10.1056/NEJMoa1910993"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nature.com/articles/nature17180"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nature.com/articles/s41422-020-0282-0"
+            },
+            {
+              "section": "References",
+              "url": "https://clinicaltrials.gov/ct2/show/NCT04257656"
+            },
+            {
+              "section": "References",
+              "url": "https://clinicaltrials.gov/ct2/show/NCT04280705?term=adaptive&cond=COVID-19&draw=2&rank=1"
+            },
+            {
+              "section": "References",
+              "url": "https://clinicaltrials.gov/ct2/show/NCT04252664?cond=remdesivir&draw=2&rank=2"
+            },
+            {
+              "section": "References",
+              "url": "https://www.who.int/publications-detail/clinical-management-of-severe-acute-respiratory-infection-when-novel-coronavirus-(ncov"
+            }
+          ],
+          "data_availability_statement": "Data are available upon request."
+        }
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Case identification and confirmation\n\nLocal health departments in consultation with clinicians identified patients under investigation (PUI) for COVID-19 beginning January 17, 2020. PUI testing criteria changed during this period but included the presence of fever and/or lower respiratory symptoms (e.g., cough or shortness of breath) and at least one epidemiologic risk factor in the two weeks before symptom onset. During January 17\u201331, epidemiologic risk factors were history of travel from Wuhan City, close contact with an ill PUI, or close contact with a patient with laboratory-confirmed COVID-19.4,5 Beginning February 1, epidemiologic risk factors changed to close contact with a patient with confirmed COVID-19 or history of travel from mainland China.6 During both time periods, close contact was defined as being within 6 feet for a prolonged period of time7 or contact with respiratory secretions.8 Specimens from PUIs were tested for SARS-CoV-2 at the Centers for Disease Control and Prevention (CDC).\n\nUpper respiratory tract specimens (nasopharyngeal [NP], oropharyngeal [OP]) and available lower respiratory tract specimens (sputum) were collected and tested for SARS-CoV-2 RNA by real-time reverse-transcription polymerase chain reaction (rRT-PCR).3 A case of COVID-19 was defined as identification of laboratory-confirmed SARS-CoV-2 in \u2265 1 specimen from a patient. We included patients with COVID-19 who were confirmed by CDC during January 20\u2013February 5, 2020.\n\n### Data and follow-up specimen collection\n\nPatients with COVID-19 were interviewed by public health officials to collect information on demographics, exposures, travel history, and symptoms, including signs or symptoms before presentation. For all twelve patients, available medical records were reviewed. For hospitalized patients, clinicians systematically abstracted clinical data from the medical record.\n\nIllness day 1 was defined as the first day of reported COVID-19 signs and symptoms; collection date of the first SARS-CoV-2-positive specimen was used for one patient with no clear symptom onset date. When symptoms at onset or onset dates in the medical record differed from those reported from the public health interview, the latter were used. Results for virologic tests were reported relative to illness day 1. Duration of potential exposure to SARS-CoV-2 was defined as dates of travel to China or dates of first to last exposure to a U.S. patient with COVID-19. Fever was defined as subjective fever or temperature \u2265 100.4 \u00b0F.\n\nWe requested collection of NP swabs, OP swabs, sputum (if available), serum, urine, and stool from each patient initially for every 2\u20133 days for the first 17 days of illness for SARS-CoV-2 virologic testing.9\n\nFurther specimens were collected for testing if the patient continued to test positive for SARS-CoV-2 beyond day 17.\n\nCDC\u2019s Human Research Protection Office determined this work was exempt from human subjects\u2019 research regulations as it involved identificati"
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Epidemiologic and clinical characteristics\n\nTwelve patients with confirmed COVID-19 were identified in six states. Five patients received only outpatient care and were isolated at home (Patients 1\u20135), and seven were hospitalized (Patients 6\u201312) (Figure 1). Median patient age was 53 years (range: 21\u201368); eight patients were male (Table 1). Four of five patients with \u2265 1 underlying medical conditions were hospitalized (Tables 1 and 2).\n\n**Table 1:.** Demographic characteristics, exposure history, and clinical characteristics of the first 12 patients with COVID-19 in the United States, January\u2013February 2020\n\n**Table 2:.** Clinical characteristics of the first seven patients hospitalized with COVID-19 in the United States, January\u2013February 2020*\n\n**Figure 1:.** Timeline of illness onset, SARS-CoV-2 RNA detection, hospitalization, oxygen requirement, and reported symptom resolution among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Patients 1 \u2013 5 were not hospitalized and Patients 6 \u2013 12 were hospitalized. Days are sequential from day of symptom onset (Day 1). Light blue bars indicate time patients were under home isolation. Yellow bars indicate duration of hospitalization. Dark blue bars indicate duration of supplemental oxygen administration in hospital. The orange dashed bar indicates duration of intensive care-level monitoring for Patient 9. The black \u201c+\u201d indicates collection date of the earliest sample that tested positive for SARS-CoV-2 by rRT-PCR. The black asterisk indicates collection date of the latest sample to test positive for SARS-CoV-2 by rRT-PCR. The orange diamond indicates date of last report of COVID-19-related symptoms. The black square indicates the last day of isolation precautions; patients with no black square were still under isolation precautions as of February 22. The last date of specimen collection was February 21, and the last date of testing was February 22. Patient 1 reported a cough with initial onset in mid-December before the patient traveled to China. The patient reported no change in the cough from the initial onset until reported resolution on day 18. Because onset date was difficult to determine for this patient, we have used date of detection as Day 1 to assess viral RNA detection.\n\nDates of illness onset ranged from January 14 through 29. Ten patients traveled to mainland China in the two weeks before illness onset, including nine to Wuhan City. Two patients\u2019 only reported exposure was close contact with a previously identified U.S. patient with COVID-19. Among all patients, the duration of potential exposure ranged from 5 days to over 1 month; the time between last date of possible exposure and illness onset ranged from 0\u20135 days.\n\nThe most commonly reported signs or symptoms at illness onset were cough (n=8) and subjective or measured fever (n=7) (Table 1). Two patients reported neither fever nor cough at onset, though they did develop them subsequently: one reported diar"
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "References",
+              "url": "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200304-sitrep-44-covid-19.pdf?sfvrsn=783b4c9d_2"
+            },
+            {
+              "section": "References",
+              "url": "https://www.cdc.gov/coronavirus/2019-ncov/cases-in-us.html"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nejm.org/doi/10.1056/NEJMoa2001191"
+            },
+            {
+              "section": "References",
+              "url": "https://emergency.cdc.gov/han/han00426.asp"
+            },
+            {
+              "section": "References",
+              "url": "http://www.cdc.gov/mmwr/volumes/69/wr/mm6906e1.htm?s_cid=mm6906e1_w"
+            },
+            {
+              "section": "References",
+              "url": "https://emergency.cdc.gov/han/han00427.asp"
+            },
+            {
+              "section": "References",
+              "url": "https://www.cdc.gov/coronavirus/2019-ncov/hcp/guidance-risk-assesment-hcp.html"
+            },
+            {
+              "section": "References",
+              "url": "https://www.cdc.gov/coronavirus/2019-nCoV/hcp/clinical-criteria.html"
+            },
+            {
+              "section": "References",
+              "url": "https://www.cdc.gov/coronavirus/2019-nCoV/lab/guidelines-clinical-specimens.html"
+            },
+            {
+              "section": "References",
+              "url": "http://ieeexplore.ieee.org/document/4160265/"
+            },
+            {
+              "section": "References",
+              "url": "https://www.r-project.org/"
+            },
+            {
+              "section": "References",
+              "url": "https://zenodo.org/record/3629446#.Xl_P7KhKiUk"
+            },
+            {
+              "section": "References",
+              "url": "https://www.cdc.gov/coronavirus/2019-ncov/hcp/disposition-in-home-patients.html"
+            },
+            {
+              "section": "References",
+              "url": "https://jamanetwork.com/journals/jama/fullarticle/2761044"
+            },
+            {
+              "section": "References",
+              "url": "https://linkinghub.elsevier.com/retrieve/pii/S0140673620302117"
+            },
+            {
+              "section": "References",
+              "url": "https://linkinghub.elsevier.com/retrieve/pii/S0140673620301835"
+            },
+            {
+              "section": "References",
+              "url": "https://linkinghub.elsevier.com/retrieve/pii/S2213260020300795"
+            },
+            {
+              "section": "References",
+              "url": "http://www.bmj.com/lookup/doi/10.1136/bmj.m606"
+            },
+            {
+              "section": "References",
+              "url": "http://www.ncbi.nlm.nih.gov/pubmed/32064853"
+            },
+            {
+              "section": "References",
+              "url": "https://jamanetwork.com/journals/jama/fullarticle/2762130"
+            },
+            {
+              "section": "References",
+              "url": "https://jamanetwork.com/journals/jama/fullarticle/2761043"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nejm.org/doi/10.1056/NEJMoa2002032"
+            },
+            {
+              "section": "References",
+              "url": "https://www.tandfonline.com/doi/full/10.1080/22221751.2020.1732837"
+            },
+            {
+              "section": "References",
+              "url": "https://synapse.koreamed.org/DOIx.php?id=10.3346/jkms.2020.35.e86"
+            },
+            {
+              "section": "References",
+              "url": "https://linkinghub.elsevier.com/retrieve/pii/S1473309920301134"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nejm.org/doi/10.1056/NEJMc2001737"
+            },
+            {
+              "section": "References",
+              "url": "http://weekly.chinacdc.cn/en/article/id/ffa97a96-db2a-4715-9dfb-ef662660e89d"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nejm.org/doi/10.1056/NEJMoa1910993"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nature.com/articles/nature17180"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nature.com/articles/s41422-020-0282-0"
+            },
+            {
+              "section": "References",
+              "url": "https://clinicaltrials.gov/ct2/show/NCT04257656"
+            },
+            {
+              "section": "References",
+              "url": "https://clinicaltrials.gov/ct2/show/NCT04280705?term=adaptive&cond=COVID-19&draw=2&rank=1"
+            },
+            {
+              "section": "References",
+              "url": "https://clinicaltrials.gov/ct2/show/NCT04252664?cond=remdesivir&draw=2&rank=2"
+            },
+            {
+              "section": "References",
+              "url": "https://www.who.int/publications-detail/clinical-management-of-severe-acute-respiratory-infection-when-novel-coronavirus-(ncov"
+            }
+          ],
+          "data_availability_statement": "Data are available upon request."
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "http://www.nejm.org/doi/10.1056/NEJMoa2001191"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1101/2020.03.09.20032896",
+              "error": "source page HTTP 403: https://doi.org/10.1101/2020.03.09.20032896"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "url": "http://www.nejm.org/doi/10.1056/NEJMoa2001191",
+          "file": "",
+          "section": "",
+          "table": "",
+          "figure": "",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "relevance_quote": ""
+        },
+        "result": {
+          "status": "unverified",
+          "reason": "named table/figure caption not found in the validated paper"
+        }
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://doi.org/10.1101/2020.03.09.20032896"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1101/2020.03.09.20032896",
+              "error": "source page HTTP 403: https://doi.org/10.1101/2020.03.09.20032896"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "INTRODUCTION",
+          "METHODS",
+          "RESULTS",
+          "DISCUSSION",
+          "Conclusions",
+          "Disclaimer",
+          "Data Availability",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Case identification and confirmation\n\nLocal health departments in consultation with clinicians identified patients under investigation (PUI) for COVID-19 beginning January 17, 2020. PUI testing criteria changed during this period but included the presence of fever and/or lower respiratory symptoms (e.g., cough or shortness of breath) and at least one epidemiologic risk factor in the two weeks before symptom onset. During January 17\u201331, epidemiologic risk factors were history of travel from Wuhan City, close contact with an ill PUI, or close contact with a patient with laboratory-confirmed COVID-19.4,5 Beginning February 1, epidemiologic risk factors changed to close contact with a patient with confirmed COVID-19 or history of travel from mainland China.6 During both time periods, close contact was defined as being within 6 feet for a prolonged period of time7 or contact with respiratory secretions.8 Specimens from PUIs were tested for SARS-CoV-2 at the Centers for Disease Control and Prevention (CDC).\n\nUpper respiratory tract specimens (nasopharyngeal [NP], oropharyngeal [OP]) and available lower respiratory tract specimens (sputum) were collected and tested for SARS-CoV-2 RNA by real-time reverse-transcription polymerase chain reaction (rRT-PCR).3 A case of COVID-19 was defined as identification of laboratory-confirmed SARS-CoV-2 in \u2265 1 specimen from a patient. We included patients with COVID-19 who were confirmed by CDC during January 20\u2013February 5, 2020.\n\n### Data and follow-up specimen collection\n\nPatients with COVID-19 were interviewed by public health officials to collect information on demographics, exposures, travel history, and symptoms, including signs or symptoms before presentation. For all twelve patients, available medical records were reviewed. For hospitalized patients, clinicians systematically abstracted clinical data from the medical record.\n\nIllness day 1 was defined as the first day of reported COVID-19 signs and symptoms; collection date of the first SARS-CoV-2-positive specimen was used for one patient with no clear symptom onset date. When symptoms at onset or onset dates in the medical record differed from those reported from the public health interview, the latter were used. Results for virologic tests were reported relative to illness day 1. Duration of potential exposure to SARS-CoV-2 was defined as dates of travel to China or dates of first to last exposure to a U.S. patient with COVID-19. Fever was defined as subjective fever or temperature \u2265 100.4 \u00b0F.\n\nWe requested collection of NP swabs, OP swabs, sputum (if available), serum, urine, and stool from each patient initially for every 2\u20133 days for the first 17 days of illness for SARS-CoV-2 virologic testing.9\n\nFurther specimens were collected for testing if the patient continued to test positive for SARS-CoV-2 beyond day 17.\n\nCDC\u2019s Human Research Protection Office determined this work was exempt from human subjects\u2019 research regulations as it involved identificati"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "RESULTS"
+        },
+        "result": "### Epidemiologic and clinical characteristics\n\nTwelve patients with confirmed COVID-19 were identified in six states. Five patients received only outpatient care and were isolated at home (Patients 1\u20135), and seven were hospitalized (Patients 6\u201312) (Figure 1). Median patient age was 53 years (range: 21\u201368); eight patients were male (Table 1). Four of five patients with \u2265 1 underlying medical conditions were hospitalized (Tables 1 and 2).\n\n**Table 1:.** Demographic characteristics, exposure history, and clinical characteristics of the first 12 patients with COVID-19 in the United States, January\u2013February 2020\n\n**Table 2:.** Clinical characteristics of the first seven patients hospitalized with COVID-19 in the United States, January\u2013February 2020*\n\n**Figure 1:.** Timeline of illness onset, SARS-CoV-2 RNA detection, hospitalization, oxygen requirement, and reported symptom resolution among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Patients 1 \u2013 5 were not hospitalized and Patients 6 \u2013 12 were hospitalized. Days are sequential from day of symptom onset (Day 1). Light blue bars indicate time patients were under home isolation. Yellow bars indicate duration of hospitalization. Dark blue bars indicate duration of supplemental oxygen administration in hospital. The orange dashed bar indicates duration of intensive care-level monitoring for Patient 9. The black \u201c+\u201d indicates collection date of the earliest sample that tested positive for SARS-CoV-2 by rRT-PCR. The black asterisk indicates collection date of the latest sample to test positive for SARS-CoV-2 by rRT-PCR. The orange diamond indicates date of last report of COVID-19-related symptoms. The black square indicates the last day of isolation precautions; patients with no black square were still under isolation precautions as of February 22. The last date of specimen collection was February 21, and the last date of testing was February 22. Patient 1 reported a cough with initial onset in mid-December before the patient traveled to China. The patient reported no change in the cough from the initial onset until reported resolution on day 18. Because onset date was difficult to determine for this patient, we have used date of detection as Day 1 to assess viral RNA detection.\n\nDates of illness onset ranged from January 14 through 29. Ten patients traveled to mainland China in the two weeks before illness onset, including nine to Wuhan City. Two patients\u2019 only reported exposure was close contact with a previously identified U.S. patient with COVID-19. Among all patients, the duration of potential exposure ranged from 5 days to over 1 month; the time between last date of possible exposure and illness onset ranged from 0\u20135 days.\n\nThe most commonly reported signs or symptoms at illness onset were cough (n=8) and subjective or measured fever (n=7) (Table 1). Two patients reported neither fever nor cough at onset, though they did develop them subsequently: one reported diar"
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Data Availability"
+        },
+        "result": "Data are available upon request."
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "pathogen in hosts or vectors over time"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Abstract"
+        },
+        "result": "**Introduction.** More than 93,000 cases of coronavirus disease (COVID-19) have been reported worldwide. We describe the epidemiology, clinical course, and virologic characteristics of the first 12 U.S. patients with COVID-19.\n\n**Methods.** We collected demographic, exposure, and clinical information from 12 patients confirmed by CDC during January 20\u2013February 5, 2020 to have COVID-19. Respiratory, stool, serum, and urine specimens were submitted for SARS-CoV-2 rRT-PCR testing, virus culture, and whole genome sequencing.\n\n**Results.** Among the 12 patients, median age was 53 years (range: 21\u201368); 8 were male, 10 had traveled to China, and two were contacts of patients in this series. Commonly reported signs and symptoms at illness onset were fever (n=7) and cough (n=8). Seven patients were hospitalized with radiographic evidence of pneumonia and demonstrated clinical or laboratory signs of worsening during the second week of illness. Three were treated with the investigational antiviral remdesivir. All patients had SARS-CoV-2 RNA detected in respiratory specimens, typically for 2\u20133 weeks after illness onset, with lowest rRT-PCR Ct values often detected in the first week. SARS-CoV-2 RNA was detected after reported symptom resolution in seven patients. SARS-CoV-2 was cultured from respiratory specimens, and SARS-CoV-2 RNA was detected in stool from 7/10 patients.\n\n**Conclusions.** In 12 patients with mild to moderately severe illness, SARS-CoV-2 RNA and viable virus were detected early, and prolonged RNA detection suggests the window for diagnosis is long. Hospitalized patients showed signs of worsening in the second week after illness onset."
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1101/2020.03.09.20032896",
+              "error": "source page HTTP 403: https://doi.org/10.1101/2020.03.09.20032896"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "table",
+              "section": "RESULTS",
+              "table": "Table 1",
+              "relevance_quote": "Table 1:.** Demographic characteristics, exposure history, and clinical characteristics of the first 12 patients with COVID-19 in the United States, January\u2013February 2020"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "table",
+              "section": "RESULTS",
+              "table": "Table 2",
+              "relevance_quote": "Table 2:.** Clinical characteristics of the first seven patients hospitalized with COVID-19 in the United States, January\u2013February 2020"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1:.** Timeline of illness onset, SARS-CoV-2 RNA detection, hospitalization, oxygen requirement, and reported symptom resolution among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Patients 1 \u2013 5 were not hospitalized and Patients 6 \u2013 12 were hospitalized. Days are sequential from day of symptom onset (Day 1). Light blue bars indicate time patients were unde"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2:.** Clinical and laboratory values by illness day for the first seven patients hospitalized with COVID-19 in the United States, January\u2013February 2020 Abbreviations: SpO2 , oxygen saturation; O2 req, supplemental oxygen requirement; Tmax , maximum body temperature; AST, aspartate aminotransferase; ALT, alanine aminotransferase; WBC, white blood cell count. Pink shading: remdesivir administ"
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** SARS-CoV-2 rRT-PCR results by specimen type and day among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Specimen types tested include nasopharyngeal (NP) swab, oropharyngeal (OP) swab, sputum, serum, stool, and urine. Day of illness is the number of days from the date of symptom onset (day 1) until the date of specimen collection. Virus culture was att"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-inspect-2",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "RESULTS",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1:.** Timeline of illness onset, SARS-CoV-2 RNA detection, hospitalization, oxygen requirement, and reported symptom resolution among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Patients 1 \u2013 5 were not hospitalized and Patients 6 \u2013 12 were hospitalized. Days are sequential from day of symptom onset (Day 1). Light blue bars indicate time patients were unde",
+          "id_column": "",
+          "time_column": "",
+          "value_column": ""
+        },
+        "result": {
+          "status": "source_verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1101_2020_03_09_20032896",
+            "section": "RESULTS",
+            "figure": "Figure 1"
+          },
+          "preview": "Figure 1:.** Timeline of illness onset, SARS-CoV-2 RNA detection, hospitalization, oxygen requirement, and reported symptom resolution among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Patients 1 \u2013 5 were not hospitalized and Patients 6 \u2013 12 were hospitalized. Days are sequential from day of symptom onset (Day 1). Light blue bars indicate time patients were unde",
+          "extraction_method": "digitize_figure",
+          "method_status": "suggested",
+          "verification_scope": "caption_only",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_preprint); figure images from XML sources are not supported yet)",
+          "visual_inspection": {
+            "status": "no_image",
+            "reasons": [
+              "no retained PDF for this paper (route jats_preprint); figure images from XML sources are not supported yet"
+            ]
+          }
+        }
+      },
+      {
+        "id": "locator-inspect-3",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "RESULTS",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2:.** Clinical and laboratory values by illness day for the first seven patients hospitalized with COVID-19 in the United States, January\u2013February 2020 Abbreviations: SpO2 , oxygen saturation; O2 req, supplemental oxygen requirement; Tmax , maximum body temperature; AST, aspartate aminotransferase; ALT, alanine aminotransferase; WBC, white blood cell count. Pink shading: remdesivir administ",
+          "id_column": "",
+          "time_column": "",
+          "value_column": ""
+        },
+        "result": {
+          "status": "source_verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1101_2020_03_09_20032896",
+            "section": "RESULTS",
+            "figure": "Figure 2"
+          },
+          "preview": "Figure 2:.** Clinical and laboratory values by illness day for the first seven patients hospitalized with COVID-19 in the United States, January\u2013February 2020 Abbreviations: SpO2 , oxygen saturation; O2 req, supplemental oxygen requirement; Tmax , maximum body temperature; AST, aspartate aminotransferase; ALT, alanine aminotransferase; WBC, white blood cell count. Pink shading: remdesivir administ",
+          "extraction_method": "digitize_figure",
+          "method_status": "suggested",
+          "verification_scope": "caption_only",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_preprint); figure images from XML sources are not supported yet)",
+          "visual_inspection": {
+            "status": "no_image",
+            "reasons": [
+              "no retained PDF for this paper (route jats_preprint); figure images from XML sources are not supported yet"
+            ]
+          }
+        }
+      },
+      {
+        "id": "locator-inspect-4",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "RESULTS",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** SARS-CoV-2 rRT-PCR results by specimen type and day among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Specimen types tested include nasopharyngeal (NP) swab, oropharyngeal (OP) swab, sputum, serum, stool, and urine. Day of illness is the number of days from the date of symptom onset (day 1) until the date of specimen collection. Virus culture was att",
+          "id_column": "",
+          "time_column": "",
+          "value_column": ""
+        },
+        "result": {
+          "status": "source_verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1101_2020_03_09_20032896",
+            "section": "RESULTS",
+            "figure": "Figure 3"
+          },
+          "preview": "Figure 3.** SARS-CoV-2 rRT-PCR results by specimen type and day among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Specimen types tested include nasopharyngeal (NP) swab, oropharyngeal (OP) swab, sputum, serum, stool, and urine. Day of illness is the number of days from the date of symptom onset (day 1) until the date of specimen collection. Virus culture was att",
+          "extraction_method": "digitize_figure",
+          "method_status": "suggested",
+          "verification_scope": "caption_only",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_preprint); figure images from XML sources are not supported yet)",
+          "visual_inspection": {
+            "status": "no_image",
+            "reasons": [
+              "no retained PDF for this paper (route jats_preprint); figure images from XML sources are not supported yet"
+            ]
+          }
+        }
+      },
+      {
+        "id": "reader-reconcile0-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1101/2020.03.09.20032896",
+            "title": "First 12 patients with coronavirus disease 2019 (COVID-19) in the United States"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Abstract",
+                "quote": "SARS-CoV-2 was cultured from respiratory specimens, and SARS-CoV-2 RNA was detected in stool from 7/10 patients.",
+                "score": 8.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Respiratory, stool, serum, and urine specimens were submitted for SARS-CoV-2 rRT-PCR testing, virus culture, and whole genome sequencing.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Conclusions.** In 12 patients with mild to moderately severe illness, SARS-CoV-2 RNA and viable virus were detected early, and prolonged RNA detection suggests the window for diagnosis is long.",
+                "score": 6.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Specimens were evaluated using SARS-CoV-2 RNA detection, virus culture, whole genome sequencing, and phylogenetic analysis.",
+                "score": 6.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "RESULTS",
+                "quote": "Blood cultures were negative in 6/6 hospitalized patients tested, including those obtained from four patients treated empirically for bacterial pneumonia.",
+                "score": 4.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "SARS-CoV-2 RNA was detected after reported symptom resolution in 7/11 patients, including in NP (n=6), OP (n=2), sputum (n=1), and stool (n=3) specimens.",
+                "score": 4.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "Characterization of the first 12 patients with COVID-19 identified in the United States, including 7 hospitalized patients, provides key insight into the epidemiology, clinical characteristics, and natural history of SARS-CoV-2 infection.",
+                "score": 4.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "We describe the epidemiology, clinical course, and virologic characteristics of the first 12 U.S. patients with COVID-19.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "RESULTS",
+                "quote": "Ct values were lower in the first week of illness than the second in most patients (Figure S1); in some patients, low Ct values continued into the 2nd and 3rd week of illness.",
+                "score": 8.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "All patients had SARS-CoV-2 RNA detected in respiratory specimens, typically for 2\u20133 weeks after illness onset, with lowest rRT-PCR Ct values often detected in the first week.",
+                "score": 7.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Upper respiratory tract specimens (nasopharyngeal [NP], oropharyngeal [OP]) and available lower respiratory tract specimens (sputum) were collected and tested for SARS-CoV-2 RNA by real-time reverse-transcription polymerase chain reaction (rRT-PCR).3 A case of",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The black \u201c+\u201d indicates collection date of the earliest sample that tested positive for SARS-CoV-2 by rRT-PCR.",
+                "score": 6.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "RESULTS",
+                "quote": "Ct values were lower in the first week of illness than the second in most patients (Figure S1); in some patients, low Ct values continued into the 2nd and 3rd week of illness.",
+                "score": 8.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Mean Ct values in positive specimens were 17.0\u201339.0 for NP, 22.1\u201339.7 for OP, and 24.1\u201339.4 for stool.",
+                "score": 5.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "There was no apparent relationship between Ct values in the upper respiratory tract and disease progression.",
+                "score": 5.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "All patients had SARS-CoV-2 RNA detected in respiratory specimens, typically for 2\u20133 weeks after illness onset, with lowest rRT-PCR Ct values often detected in the first week.",
+                "score": 3.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "RESULTS",
+                "quote": "Ct values were lower in the first week of illness than the second in most patients (Figure S1); in some patients, low Ct values continued into the 2nd and 3rd week of illness.",
+                "score": 8.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "All patients had SARS-CoV-2 RNA detected in respiratory specimens, typically for 2\u20133 weeks after illness onset, with lowest rRT-PCR Ct values often detected in the first week.",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Because onset date was difficult to determine for this patient, we have used date of detection as Day 1 to assess viral RNA detection.",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "In Patient 7, viral RNA was detected in sputum 17 days after the last positive OP specimen and \u2265 2 weeks after reported symptom resolution.",
+                "score": 6.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "RESULTS",
+                "quote": "The sequences had >99% nucleotide identity to 85 reference sequences of SARS-CoV-2 genomes; phylogenetic tree analysis identified a few distinct subgroups (Figure S2) which were not divergent from each other, indicating that the outbreak may still be in an ear",
+                "score": 5.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Median patient age was 53 years (range: 21\u201368); eight patients were male (Table 1).",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The median duration of fever was 9 days (range: 2\u201311).",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Peak body temperature during hospitalization occurred at a median of illness day 9 (range: 4\u201310) (Figure 2).",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "RESULTS",
+                "quote": "The patient reported no change in the cough from the initial onset until reported resolution on day 18.",
+                "score": 6.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Home isolation was discontinued for 6 patients per CDC criteria;14 the last respiratory specimens with a positive or inconclusive test result were collected from these patients on days 12\u201329.",
+                "score": 6.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "Illness day 1 was defined as the first day of reported COVID-19 signs and symptoms; collection date of the first SARS-CoV-2-positive specimen was used for one patient with no clear symptom onset date.",
+                "score": 3.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "Results for virologic tests were reported relative to illness day 1.",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "RESULTS",
+                "quote": "Among the three remdesivir recipients, aminotransferase elevation developed in Patient 6 one day after starting remdesivir and in Patient 8 four days after starting remdesivir.",
+                "score": 8.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The orange dashed bar indicates duration of intensive care-level monitoring for Patient 9.",
+                "score": 5.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Patient 1 reported a cough with initial onset in mid-December before the patient traveled to China.",
+                "score": 5.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Patient 9 required high-flow nasal cannula oxygen supplementation and intensive care monitoring.",
+                "score": 5.5
+              }
+            ],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "reader-1-1",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Case identification and confirmation\n\nLocal health departments in consultation with clinicians identified patients under investigation (PUI) for COVID-19 beginning January 17, 2020. PUI testing criteria changed during this period but included the presence of fever and/or lower respiratory symptoms (e.g., cough or shortness of breath) and at least one epidemiologic risk factor in the two weeks before symptom onset. During January 17\u201331, epidemiologic risk factors were history of travel from Wuhan City, close contact with an ill PUI, or close contact with a patient with laboratory-confirmed COVID-19.4,5 Beginning February 1, epidemiologic risk factors changed to close contact with a patient with confirmed COVID-19 or history of travel from mainland China.6 During both time periods, close contact was defined as being within 6 feet for a prolonged period of time7 or contact with respiratory secretions.8 Specimens from PUIs were tested for SARS-CoV-2 at the Centers for Disease Control and Prevention (CDC).\n\nUpper respiratory tract specimens (nasopharyngeal [NP], oropharyngeal [OP]) and available lower respiratory tract specimens (sputum) were collected and tested for SARS-CoV-2 RNA by real-time reverse-transcription polymerase chain reaction (rRT-PCR).3 A case of COVID-19 was defined as identification of laboratory-confirmed SARS-CoV-2 in \u2265 1 specimen from a patient. We included patients with COVID-19 who were confirmed by CDC during January 20\u2013February 5, 2020.\n\n### Data and follow-up specimen collection\n\nPatients with COVID-19 were interviewed by public health officials to collect information on demographics, exposures, travel history, and symptoms, including signs or symptoms before presentation. For all twelve patients, available medical records were reviewed. For hospitalized patients, clinicians systematically abstracted clinical data from the medical record.\n\nIllness day 1 was defined as the first day of reported COVID-19 signs and symptoms; collection date of the first SARS-CoV-2-positive specimen was used for one patient with no clear symptom onset date. When symptoms at onset or onset dates in the medical record differed from those reported from the public health interview, the latter were used. Results for virologic tests were reported relative to illness day 1. Duration of potential exposure to SARS-CoV-2 was defined as dates of travel to China or dates of first to last exposure to a U.S. patient with COVID-19. Fever was defined as subjective fever or temperature \u2265 100.4 \u00b0F.\n\nWe requested collection of NP swabs, OP swabs, sputum (if available), serum, urine, and stool from each patient initially for every 2\u20133 days for the first 17 days of illness for SARS-CoV-2 virologic testing.9\n\nFurther specimens were collected for testing if the patient continued to test positive for SARS-CoV-2 beyond day 17.\n\nCDC\u2019s Human Research Protection Office determined this work was exempt from human subjects\u2019 research regulations as it involved identificati"
+      },
+      {
+        "id": "reader-1-2",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "longitudinal sampling quantification methods"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-3",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "INTRODUCTION",
+          "METHODS",
+          "RESULTS",
+          "DISCUSSION",
+          "Conclusions",
+          "Disclaimer",
+          "Data Availability",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-1-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Case identification and confirmation\n\nLocal health departments in consultation with clinicians identified patients under investigation (PUI) for COVID-19 beginning January 17, 2020. PUI testing criteria changed during this period but included the presence of fever and/or lower respiratory symptoms (e.g., cough or shortness of breath) and at least one epidemiologic risk factor in the two weeks before symptom onset. During January 17\u201331, epidemiologic risk factors were history of travel from Wuhan City, close contact with an ill PUI, or close contact with a patient with laboratory-confirmed COVID-19.4,5 Beginning February 1, epidemiologic risk factors changed to close contact with a patient with confirmed COVID-19 or history of travel from mainland China.6 During both time periods, close contact was defined as being within 6 feet for a prolonged period of time7 or contact with respiratory secretions.8 Specimens from PUIs were tested for SARS-CoV-2 at the Centers for Disease Control and Prevention (CDC).\n\nUpper respiratory tract specimens (nasopharyngeal [NP], oropharyngeal [OP]) and available lower respiratory tract specimens (sputum) were collected and tested for SARS-CoV-2 RNA by real-time reverse-transcription polymerase chain reaction (rRT-PCR).3 A case of COVID-19 was defined as identification of laboratory-confirmed SARS-CoV-2 in \u2265 1 specimen from a patient. We included patients with COVID-19 who were confirmed by CDC during January 20\u2013February 5, 2020.\n\n### Data and follow-up specimen collection\n\nPatients with COVID-19 were interviewed by public health officials to collect information on demographics, exposures, travel history, and symptoms, including signs or symptoms before presentation. For all twelve patients, available medical records were reviewed. For hospitalized patients, clinicians systematically abstracted clinical data from the medical record.\n\nIllness day 1 was defined as the first day of reported COVID-19 signs and symptoms; collection date of the first SARS-CoV-2-positive specimen was used for one patient with no clear symptom onset date. When symptoms at onset or onset dates in the medical record differed from those reported from the public health interview, the latter were used. Results for virologic tests were reported relative to illness day 1. Duration of potential exposure to SARS-CoV-2 was defined as dates of travel to China or dates of first to last exposure to a U.S. patient with COVID-19. Fever was defined as subjective fever or temperature \u2265 100.4 \u00b0F.\n\nWe requested collection of NP swabs, OP swabs, sputum (if available), serum, urine, and stool from each patient initially for every 2\u20133 days for the first 17 days of illness for SARS-CoV-2 virologic testing.9\n\nFurther specimens were collected for testing if the patient continued to test positive for SARS-CoV-2 beyond day 17.\n\nCDC\u2019s Human Research Protection Office determined this work was exempt from human subjects\u2019 research regulations as it involved identificati"
+      },
+      {
+        "id": "reader-1-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Epidemiologic and clinical characteristics\n\nTwelve patients with confirmed COVID-19 were identified in six states. Five patients received only outpatient care and were isolated at home (Patients 1\u20135), and seven were hospitalized (Patients 6\u201312) (Figure 1). Median patient age was 53 years (range: 21\u201368); eight patients were male (Table 1). Four of five patients with \u2265 1 underlying medical conditions were hospitalized (Tables 1 and 2).\n\n**Table 1:.** Demographic characteristics, exposure history, and clinical characteristics of the first 12 patients with COVID-19 in the United States, January\u2013February 2020\n\n**Table 2:.** Clinical characteristics of the first seven patients hospitalized with COVID-19 in the United States, January\u2013February 2020*\n\n**Figure 1:.** Timeline of illness onset, SARS-CoV-2 RNA detection, hospitalization, oxygen requirement, and reported symptom resolution among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Patients 1 \u2013 5 were not hospitalized and Patients 6 \u2013 12 were hospitalized. Days are sequential from day of symptom onset (Day 1). Light blue bars indicate time patients were under home isolation. Yellow bars indicate duration of hospitalization. Dark blue bars indicate duration of supplemental oxygen administration in hospital. The orange dashed bar indicates duration of intensive care-level monitoring for Patient 9. The black \u201c+\u201d indicates collection date of the earliest sample that tested positive for SARS-CoV-2 by rRT-PCR. The black asterisk indicates collection date of the latest sample to test positive for SARS-CoV-2 by rRT-PCR. The orange diamond indicates date of last report of COVID-19-related symptoms. The black square indicates the last day of isolation precautions; patients with no black square were still under isolation precautions as of February 22. The last date of specimen collection was February 21, and the last date of testing was February 22. Patient 1 reported a cough with initial onset in mid-December before the patient traveled to China. The patient reported no change in the cough from the initial onset until reported resolution on day 18. Because onset date was difficult to determine for this patient, we have used date of detection as Day 1 to assess viral RNA detection.\n\nDates of illness onset ranged from January 14 through 29. Ten patients traveled to mainland China in the two weeks before illness onset, including nine to Wuhan City. Two patients\u2019 only reported exposure was close contact with a previously identified U.S. patient with COVID-19. Among all patients, the duration of potential exposure ranged from 5 days to over 1 month; the time between last date of possible exposure and illness onset ranged from 0\u20135 days.\n\nThe most commonly reported signs or symptoms at illness onset were cough (n=8) and subjective or measured fever (n=7) (Table 1). Two patients reported neither fever nor cough at onset, though they did develop them subsequently: one reported diar"
+      },
+      {
+        "id": "reader-1-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Data Availability"
+        },
+        "result": "Data are available upon request."
+      },
+      {
+        "id": "reader-1-7",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "sampling frequency methods"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-8",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "sampling frequency quantification methods"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-reconcile1-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 4
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1101/2020.03.09.20032896",
+            "title": "First 12 patients with coronavirus disease 2019 (COVID-19) in the United States"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Abstract",
+                "quote": "**Conclusions.** In 12 patients with mild to moderately severe illness, SARS-CoV-2 RNA and viable virus were detected early, and prolonged RNA detection suggests the window for diagnosis is long.",
+                "score": 6.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Specimens were evaluated using SARS-CoV-2 RNA detection, virus culture, whole genome sequencing, and phylogenetic analysis.",
+                "score": 6.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Virus culture was attempted from early SARS-CoV-2-positive respiratory specimens (NP swabs, OP swabs, and sputum) from 9 patients.",
+                "score": 6.0
+              },
+              {
+                "section": "Title",
+                "quote": "First 12 patients with coronavirus disease 2019 (COVID-19) in the United States",
+                "score": 5.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Conclusions",
+                "quote": "Characterization of the first 12 patients with COVID-19 identified in the United States, including 7 hospitalized patients, provides key insight into the epidemiology, clinical characteristics, and natural history of SARS-CoV-2 infection.",
+                "score": 4.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "We describe the epidemiology, clinical course, and virologic characteristics of the first 12 U.S. patients with COVID-19.",
+                "score": 3.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Methods.** We collected demographic, exposure, and clinical information from 12 patients confirmed by CDC during January 20\u2013February 5, 2020 to have COVID-19.",
+                "score": 3.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Results.** Among the 12 patients, median age was 53 years (range: 21\u201368); 8 were male, 10 had traveled to China, and two were contacts of patients in this series.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "METHODS",
+                "quote": "Upper respiratory tract specimens (nasopharyngeal [NP], oropharyngeal [OP]) and available lower respiratory tract specimens (sputum) were collected and tested for SARS-CoV-2 RNA by real-time reverse-transcription polymerase chain reaction (rRT-PCR).3 A case of",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The black \u201c+\u201d indicates collection date of the earliest sample that tested positive for SARS-CoV-2 by rRT-PCR.",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The black asterisk indicates collection date of the latest sample to test positive for SARS-CoV-2 by rRT-PCR.",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "**Figure 3.** SARS-CoV-2 rRT-PCR results by specimen type and day among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Specimen types tested include nasopharyngeal (NP) swab, oropharyngeal (OP) swab, sputum, serum, stool, and u",
+                "score": 6.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "RESULTS",
+                "quote": "There was no apparent relationship between Ct values in the upper respiratory tract and disease progression.",
+                "score": 5.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "All patients had SARS-CoV-2 RNA detected in respiratory specimens, typically for 2\u20133 weeks after illness onset, with lowest rRT-PCR Ct values often detected in the first week.",
+                "score": 3.5
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "In general, Ct values in upper respiratory tract specimens were lowest during the first week of illness (suggesting high RNA counts), consistent with previous reports.25\u201327 SARS-CoV-2 RNA was detected in respiratory tract specimens for 2\u20133 weeks in most patien",
+                "score": 0.5
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "SARS-CoV-2 RNA detection does not necessarily reflect the presence of infectious virus, and rRT-PCR Ct values may have varied due to specimen collection or handling.",
+                "score": 0.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "RESULTS",
+                "quote": "Because onset date was difficult to determine for this patient, we have used date of detection as Day 1 to assess viral RNA detection.",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "In Patient 7, viral RNA was detected in sputum 17 days after the last positive OP specimen and \u2265 2 weeks after reported symptom resolution.",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "In seven patients who had SARS-CoV-2 RNA detected in stool, most detections occurred when viral RNA was still detectable in the respiratory tract.",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Among three patients who reported diarrhea, all had viral RNA detected in stool.",
+                "score": 6.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "RESULTS",
+                "quote": "The median duration of fever was 9 days (range: 2\u201311).",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Peak body temperature during hospitalization occurred at a median of illness day 9 (range: 4\u201310) (Figure 2).",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "All hospitalized patients had oxygen saturation <94% on room air at some point during their illness, with the oxygen saturation nadir (range: 86\u201393%) occurring at a median of illness day 12 (range: 4\u201323) (Figure 2).",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Six of seven hospitalized patients had leukopenia (<4000 cells/\u00b5l), and the white blood cell count nadir occurred at a median of illness day 9 (range: 4\u201315) (Figure 1).",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "METHODS",
+                "quote": "Illness day 1 was defined as the first day of reported COVID-19 signs and symptoms; collection date of the first SARS-CoV-2-positive specimen was used for one patient with no clear symptom onset date.",
+                "score": 3.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "Results for virologic tests were reported relative to illness day 1.",
+                "score": 3.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "We requested collection of NP swabs, OP swabs, sputum (if available), serum, urine, and stool from each patient initially for every 2\u20133 days for the first 17 days of illness for SARS-CoV-2 virologic testing.9",
+                "score": 3.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "Further specimens were collected for testing if the patient continued to test positive for SARS-CoV-2 beyond day 17.",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "RESULTS",
+                "quote": "Patient 1 reported a cough with initial onset in mid-December before the patient traveled to China.",
+                "score": 5.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Patient 9 required high-flow nasal cannula oxygen supplementation and intensive care monitoring.",
+                "score": 5.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Patient 9 reported loose stool and rectal bleeding and had traveled in Mexico before illness onset; stool later tested positive for Giardia and Clostridiodes difficile.",
+                "score": 5.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Patient 9 had aminotransferase elevation at illness days 6\u20137 before starting remdesivir; aminotransferase levels started to decrease but increased again five days after starting remdesivir.",
+                "score": 5.5
+              }
+            ],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "reader-2-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "INTRODUCTION",
+          "METHODS",
+          "RESULTS",
+          "DISCUSSION",
+          "Conclusions",
+          "Disclaimer",
+          "Data Availability",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-2-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Case identification and confirmation\n\nLocal health departments in consultation with clinicians identified patients under investigation (PUI) for COVID-19 beginning January 17, 2020. PUI testing criteria changed during this period but included the presence of fever and/or lower respiratory symptoms (e.g., cough or shortness of breath) and at least one epidemiologic risk factor in the two weeks before symptom onset. During January 17\u201331, epidemiologic risk factors were history of travel from Wuhan City, close contact with an ill PUI, or close contact with a patient with laboratory-confirmed COVID-19.4,5 Beginning February 1, epidemiologic risk factors changed to close contact with a patient with confirmed COVID-19 or history of travel from mainland China.6 During both time periods, close contact was defined as being within 6 feet for a prolonged period of time7 or contact with respiratory secretions.8 Specimens from PUIs were tested for SARS-CoV-2 at the Centers for Disease Control and Prevention (CDC).\n\nUpper respiratory tract specimens (nasopharyngeal [NP], oropharyngeal [OP]) and available lower respiratory tract specimens (sputum) were collected and tested for SARS-CoV-2 RNA by real-time reverse-transcription polymerase chain reaction (rRT-PCR).3 A case of COVID-19 was defined as identification of laboratory-confirmed SARS-CoV-2 in \u2265 1 specimen from a patient. We included patients with COVID-19 who were confirmed by CDC during January 20\u2013February 5, 2020.\n\n### Data and follow-up specimen collection\n\nPatients with COVID-19 were interviewed by public health officials to collect information on demographics, exposures, travel history, and symptoms, including signs or symptoms before presentation. For all twelve patients, available medical records were reviewed. For hospitalized patients, clinicians systematically abstracted clinical data from the medical record.\n\nIllness day 1 was defined as the first day of reported COVID-19 signs and symptoms; collection date of the first SARS-CoV-2-positive specimen was used for one patient with no clear symptom onset date. When symptoms at onset or onset dates in the medical record differed from those reported from the public health interview, the latter were used. Results for virologic tests were reported relative to illness day 1. Duration of potential exposure to SARS-CoV-2 was defined as dates of travel to China or dates of first to last exposure to a U.S. patient with COVID-19. Fever was defined as subjective fever or temperature \u2265 100.4 \u00b0F.\n\nWe requested collection of NP swabs, OP swabs, sputum (if available), serum, urine, and stool from each patient initially for every 2\u20133 days for the first 17 days of illness for SARS-CoV-2 virologic testing.9\n\nFurther specimens were collected for testing if the patient continued to test positive for SARS-CoV-2 beyond day 17.\n\nCDC\u2019s Human Research Protection Office determined this work was exempt from human subjects\u2019 research regulations as it involved identificati"
+      },
+      {
+        "id": "reader-2-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "RESULTS"
+        },
+        "result": "### Epidemiologic and clinical characteristics\n\nTwelve patients with confirmed COVID-19 were identified in six states. Five patients received only outpatient care and were isolated at home (Patients 1\u20135), and seven were hospitalized (Patients 6\u201312) (Figure 1). Median patient age was 53 years (range: 21\u201368); eight patients were male (Table 1). Four of five patients with \u2265 1 underlying medical conditions were hospitalized (Tables 1 and 2).\n\n**Table 1:.** Demographic characteristics, exposure history, and clinical characteristics of the first 12 patients with COVID-19 in the United States, January\u2013February 2020\n\n**Table 2:.** Clinical characteristics of the first seven patients hospitalized with COVID-19 in the United States, January\u2013February 2020*\n\n**Figure 1:.** Timeline of illness onset, SARS-CoV-2 RNA detection, hospitalization, oxygen requirement, and reported symptom resolution among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Patients 1 \u2013 5 were not hospitalized and Patients 6 \u2013 12 were hospitalized. Days are sequential from day of symptom onset (Day 1). Light blue bars indicate time patients were under home isolation. Yellow bars indicate duration of hospitalization. Dark blue bars indicate duration of supplemental oxygen administration in hospital. The orange dashed bar indicates duration of intensive care-level monitoring for Patient 9. The black \u201c+\u201d indicates collection date of the earliest sample that tested positive for SARS-CoV-2 by rRT-PCR. The black asterisk indicates collection date of the latest sample to test positive for SARS-CoV-2 by rRT-PCR. The orange diamond indicates date of last report of COVID-19-related symptoms. The black square indicates the last day of isolation precautions; patients with no black square were still under isolation precautions as of February 22. The last date of specimen collection was February 21, and the last date of testing was February 22. Patient 1 reported a cough with initial onset in mid-December before the patient traveled to China. The patient reported no change in the cough from the initial onset until reported resolution on day 18. Because onset date was difficult to determine for this patient, we have used date of detection as Day 1 to assess viral RNA detection.\n\nDates of illness onset ranged from January 14 through 29. Ten patients traveled to mainland China in the two weeks before illness onset, including nine to Wuhan City. Two patients\u2019 only reported exposure was close contact with a previously identified U.S. patient with COVID-19. Among all patients, the duration of potential exposure ranged from 5 days to over 1 month; the time between last date of possible exposure and illness onset ranged from 0\u20135 days.\n\nThe most commonly reported signs or symptoms at illness onset were cough (n=8) and subjective or measured fever (n=7) (Table 1). Two patients reported neither fever nor cough at onset, though they did develop them subsequently: one reported diar"
+      },
+      {
+        "id": "reader-2-4",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "frequency of sampling SARS-CoV-2 RNA levels granularity"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-2-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Case identification and confirmation\n\nLocal health departments in consultation with clinicians identified patients under investigation (PUI) for COVID-19 beginning January 17, 2020. PUI testing criteria changed during this period but included the presence of fever and/or lower respiratory symptoms (e.g., cough or shortness of breath) and at least one epidemiologic risk factor in the two weeks before symptom onset. During January 17\u201331, epidemiologic risk factors were history of travel from Wuhan City, close contact with an ill PUI, or close contact with a patient with laboratory-confirmed COVID-19.4,5 Beginning February 1, epidemiologic risk factors changed to close contact with a patient with confirmed COVID-19 or history of travel from mainland China.6 During both time periods, close contact was defined as being within 6 feet for a prolonged period of time7 or contact with respiratory secretions.8 Specimens from PUIs were tested for SARS-CoV-2 at the Centers for Disease Control and Prevention (CDC).\n\nUpper respiratory tract specimens (nasopharyngeal [NP], oropharyngeal [OP]) and available lower respiratory tract specimens (sputum) were collected and tested for SARS-CoV-2 RNA by real-time reverse-transcription polymerase chain reaction (rRT-PCR).3 A case of COVID-19 was defined as identification of laboratory-confirmed SARS-CoV-2 in \u2265 1 specimen from a patient. We included patients with COVID-19 who were confirmed by CDC during January 20\u2013February 5, 2020.\n\n### Data and follow-up specimen collection\n\nPatients with COVID-19 were interviewed by public health officials to collect information on demographics, exposures, travel history, and symptoms, including signs or symptoms before presentation. For all twelve patients, available medical records were reviewed. For hospitalized patients, clinicians systematically abstracted clinical data from the medical record.\n\nIllness day 1 was defined as the first day of reported COVID-19 signs and symptoms; collection date of the first SARS-CoV-2-positive specimen was used for one patient with no clear symptom onset date. When symptoms at onset or onset dates in the medical record differed from those reported from the public health interview, the latter were used. Results for virologic tests were reported relative to illness day 1. Duration of potential exposure to SARS-CoV-2 was defined as dates of travel to China or dates of first to last exposure to a U.S. patient with COVID-19. Fever was defined as subjective fever or temperature \u2265 100.4 \u00b0F.\n\nWe requested collection of NP swabs, OP swabs, sputum (if available), serum, urine, and stool from each patient initially for every 2\u20133 days for the first 17 days of illness for SARS-CoV-2 virologic testing.9\n\nFurther specimens were collected for testing if the patient continued to test positive for SARS-CoV-2 beyond day 17.\n\nCDC\u2019s Human Research Protection Office determined this work was exempt from human subjects\u2019 research regulations as it involved identificati"
+      },
+      {
+        "id": "reader-2-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "RESULTS"
+        },
+        "result": "### Epidemiologic and clinical characteristics\n\nTwelve patients with confirmed COVID-19 were identified in six states. Five patients received only outpatient care and were isolated at home (Patients 1\u20135), and seven were hospitalized (Patients 6\u201312) (Figure 1). Median patient age was 53 years (range: 21\u201368); eight patients were male (Table 1). Four of five patients with \u2265 1 underlying medical conditions were hospitalized (Tables 1 and 2).\n\n**Table 1:.** Demographic characteristics, exposure history, and clinical characteristics of the first 12 patients with COVID-19 in the United States, January\u2013February 2020\n\n**Table 2:.** Clinical characteristics of the first seven patients hospitalized with COVID-19 in the United States, January\u2013February 2020*\n\n**Figure 1:.** Timeline of illness onset, SARS-CoV-2 RNA detection, hospitalization, oxygen requirement, and reported symptom resolution among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Patients 1 \u2013 5 were not hospitalized and Patients 6 \u2013 12 were hospitalized. Days are sequential from day of symptom onset (Day 1). Light blue bars indicate time patients were under home isolation. Yellow bars indicate duration of hospitalization. Dark blue bars indicate duration of supplemental oxygen administration in hospital. The orange dashed bar indicates duration of intensive care-level monitoring for Patient 9. The black \u201c+\u201d indicates collection date of the earliest sample that tested positive for SARS-CoV-2 by rRT-PCR. The black asterisk indicates collection date of the latest sample to test positive for SARS-CoV-2 by rRT-PCR. The orange diamond indicates date of last report of COVID-19-related symptoms. The black square indicates the last day of isolation precautions; patients with no black square were still under isolation precautions as of February 22. The last date of specimen collection was February 21, and the last date of testing was February 22. Patient 1 reported a cough with initial onset in mid-December before the patient traveled to China. The patient reported no change in the cough from the initial onset until reported resolution on day 18. Because onset date was difficult to determine for this patient, we have used date of detection as Day 1 to assess viral RNA detection.\n\nDates of illness onset ranged from January 14 through 29. Ten patients traveled to mainland China in the two weeks before illness onset, including nine to Wuhan City. Two patients\u2019 only reported exposure was close contact with a previously identified U.S. patient with COVID-19. Among all patients, the duration of potential exposure ranged from 5 days to over 1 month; the time between last date of possible exposure and illness onset ranged from 0\u20135 days.\n\nThe most commonly reported signs or symptoms at illness onset were cough (n=8) and subjective or measured fever (n=7) (Table 1). Two patients reported neither fever nor cough at onset, though they did develop them subsequently: one reported diar"
+      },
+      {
+        "id": "reader-2-7",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "quantification methods SARS-CoV-2 RNA"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-reconcile2-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 8
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1101/2020.03.09.20032896",
+            "title": "First 12 patients with coronavirus disease 2019 (COVID-19) in the United States"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "METHODS",
+                "quote": "Virus culture was attempted from early SARS-CoV-2-positive respiratory specimens (NP swabs, OP swabs, and sputum) from 9 patients.",
+                "score": 6.0
+              },
+              {
+                "section": "Title",
+                "quote": "First 12 patients with coronavirus disease 2019 (COVID-19) in the United States",
+                "score": 5.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Introduction.** More than 93,000 cases of coronavirus disease (COVID-19) have been reported worldwide.",
+                "score": 5.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "All patients had SARS-CoV-2 RNA detected in respiratory specimens, typically for 2\u20133 weeks after illness onset, with lowest rRT-PCR Ct values often detected in the first week.",
+                "score": 5.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Abstract",
+                "quote": "**Methods.** We collected demographic, exposure, and clinical information from 12 patients confirmed by CDC during January 20\u2013February 5, 2020 to have COVID-19.",
+                "score": 3.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Results.** Among the 12 patients, median age was 53 years (range: 21\u201368); 8 were male, 10 had traveled to China, and two were contacts of patients in this series.",
+                "score": 3.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Seven patients were hospitalized with radiographic evidence of pneumonia and demonstrated clinical or laboratory signs of worsening during the second week of illness.",
+                "score": 3.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "All patients had SARS-CoV-2 RNA detected in respiratory specimens, typically for 2\u20133 weeks after illness onset, with lowest rRT-PCR Ct values often detected in the first week.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "RESULTS",
+                "quote": "The black asterisk indicates collection date of the latest sample to test positive for SARS-CoV-2 by rRT-PCR.",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "**Figure 3.** SARS-CoV-2 rRT-PCR results by specimen type and day among the first 12 patients with COVID-19 in the United States, January\u2013February 2020 Specimen types tested include nasopharyngeal (NP) swab, oropharyngeal (OP) swab, sputum, serum, stool, and u",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Virus culture was attempted on selected respiratory specimens collected early in the course of illness. rRT-PCR results were reported as positive (all three targets positive), negative (all three targets negative), or inconclusive (only one or two positive tar",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Red squares surrounding black-filled circles indicate rRT-PCR-positive specimens from which virus culture was successful.",
+                "score": 6.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "DISCUSSION",
+                "quote": "In general, Ct values in upper respiratory tract specimens were lowest during the first week of illness (suggesting high RNA counts), consistent with previous reports.25\u201327 SARS-CoV-2 RNA was detected in respiratory tract specimens for 2\u20133 weeks in most patien",
+                "score": 0.5
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "SARS-CoV-2 RNA detection does not necessarily reflect the presence of infectious virus, and rRT-PCR Ct values may have varied due to specimen collection or handling.",
+                "score": 0.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "RESULTS",
+                "quote": "In seven patients who had SARS-CoV-2 RNA detected in stool, most detections occurred when viral RNA was still detectable in the respiratory tract.",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Among three patients who reported diarrhea, all had viral RNA detected in stool.",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Serial testing to determine duration of RNA detection and viral shedding is ongoing.",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The duration of viral RNA detection did not differ by hospitalization status or supplemental oxygen requirement.",
+                "score": 6.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "RESULTS",
+                "quote": "All hospitalized patients had oxygen saturation <94% on room air at some point during their illness, with the oxygen saturation nadir (range: 86\u201393%) occurring at a median of illness day 12 (range: 4\u201323) (Figure 2).",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Six of seven hospitalized patients had leukopenia (<4000 cells/\u00b5l), and the white blood cell count nadir occurred at a median of illness day 9 (range: 4\u201315) (Figure 1).",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Aminotransferase levels were elevated in all hospitalized patients: AST levels peaked (median peak value 129 U/L, range 46\u2013190 U/L) at a median of illness day 13 (range 7\u201319) and ALT levels peaked (median peak value 136 U/L, range 66\u2013389 U/L) at a median of il",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "All 12 patients had respiratory specimens collected between illness days 1\u20139 (median, day 4), and all tested positive in \u2265 2 specimen types (Figure 3).",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "METHODS",
+                "quote": "We requested collection of NP swabs, OP swabs, sputum (if available), serum, urine, and stool from each patient initially for every 2\u20133 days for the first 17 days of illness for SARS-CoV-2 virologic testing.9",
+                "score": 3.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "Further specimens were collected for testing if the patient continued to test positive for SARS-CoV-2 beyond day 17.",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Days are sequential from day of symptom onset (Day 1).",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The black square indicates the last day of isolation precautions; patients with no black square were still under isolation precautions as of February 22.",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "RESULTS",
+                "quote": "Patient 9 reported loose stool and rectal bleeding and had traveled in Mexico before illness onset; stool later tested positive for Giardia and Clostridiodes difficile.",
+                "score": 5.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Patient 9 had aminotransferase elevation at illness days 6\u20137 before starting remdesivir; aminotransferase levels started to decrease but increased again five days after starting remdesivir.",
+                "score": 5.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Patient 7 had an abnormal chest computed tomography scan on the day of the normal chest radiograph (day 7).",
+                "score": 5.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "In Patient 7, viral RNA was detected in sputum 17 days after the last positive OP specimen and \u2265 2 weeks after reported symptom resolution.",
+                "score": 5.5
+              }
+            ],
+            "DOI": []
+          }
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (Single cohort with clear methods and data availability statement.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 7 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 6 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 5 previews; 3 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "planner: study_type=cohort; run ['reader']; reflection: The previous attempt failed because the evidence did not specify the frequency or granularity of measurements; the next step is to identify sections of the paper that describe longitudinal sampling and quantification methods.",
+      "reader: 8 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 5 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "planner: study_type=cohort; run ['reader']; reflection: The previous attempt failed because the evidence did not specify the frequency or granularity of measurements; the next step is to identify sections of the paper that describe longitudinal sampling and quantification methods.",
+      "reader: 7 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 5 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "gate: ESCALATE: unsupported after re-plans: granularity; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1101_2020_03_09_20032896",
+    "doi": "10.1101/2020.03.09.20032896",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1101/2020.03.09.20032896"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "inspect",
+        "url": "https://doi.org/10.1101/2020.03.09.20032896",
+        "error": "source page HTTP 403: https://doi.org/10.1101/2020.03.09.20032896"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

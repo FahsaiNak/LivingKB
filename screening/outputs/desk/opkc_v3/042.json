@@ -1,0 +1,1626 @@
+{
+  "doi": "10.1016/j.antiviral.2020.104763",
+  "status": "pending_recovery",
+  "preparation": {
+    "doi": "10.1016/j.antiviral.2020.104763",
+    "requested_doi": "10.1016/j.antiviral.2020.104763",
+    "paper_id": "10_1016_j_antiviral_2020_104763",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": true,
+    "fidelity": 1.0,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1016_j_antiviral_2020_104763.json",
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1016_j_antiviral_2020_104763-c96197be",
+    "created_at": "2026-11-16T01:08:07+00:00",
+    "paper_id": "10_1016_j_antiviral_2020_104763",
+    "paper": {
+      "doi": "10.1016/j.antiviral.2020.104763",
+      "title": "Clinical and virological responses to a broad-spectrum human monoclonal antibody in an influenza virus challenge study",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "urn:sha256:c69cde1e4525211cc70bc5f8ffa50c384c8c7cb931b8562227024201cee3c417",
+      "retrieved_at": "2026-11-13T21:16:49Z",
+      "content_hash": "sha256:1ffef94a18ba3dbd8ff1a060302e69748255e57024e6be2d877ee8e72e9934c0"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: evidence or access verification unresolved"
+    },
+    "proposed_label": null,
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "required_fields",
+        "facts": [
+          "Pathogen",
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "detail": "Required fields unresolved after targeted retries: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies"
+      },
+      {
+        "code": "unsupported_facts",
+        "facts": [
+          "granularity"
+        ],
+        "detail": "unsupported after re-plans: granularity"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "granularity"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "recovery_needed",
+      "tasks": [
+        {
+          "type": "recover_field_evidence",
+          "fields": [
+            "Pathogen",
+            "TimeDays",
+            "Biomarker",
+            "BiomarkerQuantity",
+            "AssayType",
+            "Units",
+            "IndivID",
+            "IndivSpecies"
+          ],
+          "status": "queued",
+          "question": "Inspect selected source headers, footnotes and methods for: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies."
+        },
+        {
+          "type": "recover_deciding_evidence",
+          "fields": [
+            "granularity"
+          ],
+          "status": "queued",
+          "question": "Retrieve evidence for deciding facts: granularity."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-2"
+          },
+          {
+            "tool_call_id": "locator-0-7"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-6"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "This virus challenge study enrolled 46 subjects total (Fig. 1).",
+            "section": "Results"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "new_data",
+        "evidence": [
+          {
+            "quote": "Study VIS410-201 was a randomized, placebo-controlled, blinded Phase 2a single-center human challenge study conducted at SGS Life Sciences (Antwerp, Belgium) between April 2015 and February 2016.",
+            "section": "Materials and methods"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "individual_single_timepoint",
+        "evidence": [
+          {
+            "quote": "This virus challenge study enrolled 46 subjects total (Fig. 1).",
+            "section": "Results"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "missing",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.",
+          "error": "provide an exact source quote identifying the relevant data",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-3",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.",
+          "error": "provide an exact source quote identifying the relevant data",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** The VIS410-201 virus challenge study enrolled 46 subjects and consisted of three parts. Part 1 was the randomized, placebo-controlled portion of the study, and Parts 2 and 3 were open label to evaluate pretreatment regimens and VIS410 dose escalation. All subjects completed the study except one subject in Part 3 (*) who terminated early but was still included in safety and efficacy ana",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "No individual-level pathogen kinetics data; describes study enrollment and structure."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Virological Results from Study VIS410-201, Part 1. Mean viral shedding over time in subjects treated with VIS410 (2300 mg, teal hatched lines) or placebo (red lines), mITT population, as determined by (A) qRT-PCR or (B) virus culture. Median viral shedding over time in subjects treated with VIS410 (2300 mg, teal hatched lines) or placebo (red lines), mITT population, as determined by (",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "No individual-level pathogen kinetics data; describes group-level viral shedding over time."
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Clinical Symptoms of VIS410- and PlaceboTreated Infected Individuals. Mean daily symptom scores, including total symptoms (A) and upper respiratory tract (URT) symptoms (B), were plotted by treatment group versus study day (mITT, part 1). Error bars in all plots represent standard error of the mean. Kaplan-Meier analysis of time to resolution from peak of total symptoms (C) and URT sym",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "No individual-level pathogen kinetics data; describes group-level symptom scores and resolution."
+        },
+        {
+          "source_id": "paper-5",
+          "format": "figure",
+          "section": "Discussion",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** Analysis of Serum Cytokines in VIS410-201 Part 1. Study drug administration occurred at time 0 h, but for Part 1, the first post-infection (p.i.) measurement of cytokines was 12 h following infusion. Cytokines by treatment are presented in A, C, and E, for the mITT population and in B, D, and F for the ITT population. IFN\u03b3 (A and B), IL-8 (C and D), and TFN\u03b1 (E and F) serum concentrati",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "No individual-level pathogen kinetics data; describes group-level cytokine concentrations."
+        },
+        {
+          "source_id": "paper-6",
+          "format": "figure",
+          "section": "Discussion",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** Analysis of Serum Cytokines in VIS410-201 Parts 2 and 3. Study drug administration occurred at time 0 h, but for Parts 2 and 3, the first post-infection (p.i.) measurement of cytokines was 1 h post-infusion. Cytokines by VIS410 dose are presented in A and C for the ITT population and in B and D by subject reported GI AE severity (ITT). IL-8 (A and B) and TFN\u03b1 (C and D) serum concentrat",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure describes cytokine concentrations but does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-7",
+          "format": "figure",
+          "section": "Discussion",
+          "figure": "Figure 6",
+          "relevance_quote": "Figure 6.** VIS410 Administration does Not Impact Normal Immune Response to Influenza. (A) Serum collected at baseline (prior to infection and study drug dosing), 14 and 28 days following infection was measured for HAI activity against the challenge virus strain. Error bars represent standard error of the mean. Increased HAI titers associated with VIS410 treatment on Days 14 and 28 were not signif",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure describes HAI titers over time but does not provide individual-level pathogen kinetics data."
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.",
+          "head": [],
+          "error": "provide an exact source quote identifying the relevant data"
+        },
+        {
+          "source_id": "paper-3",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.",
+          "head": [],
+          "error": "provide an exact source quote identifying the relevant data"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** The VIS410-201 virus challenge study enrolled 46 subjects and consisted of three parts. Part 1 was the randomized, placebo-controlled portion of the study, and Parts 2 and 3 were open label to evaluate pretreatment regimens and VIS410 dose escalation. All subjects completed the study except one subject in Part 3 (*) who terminated early but was still included in safety and efficacy ana",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Virological Results from Study VIS410-201, Part 1. Mean viral shedding over time in subjects treated with VIS410 (2300 mg, teal hatched lines) or placebo (red lines), mITT population, as determined by (A) qRT-PCR or (B) virus culture. Median viral shedding over time in subjects treated with VIS410 (2300 mg, teal hatched lines) or placebo (red lines), mITT population, as determined by (",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Clinical Symptoms of VIS410- and PlaceboTreated Infected Individuals. Mean daily symptom scores, including total symptoms (A) and upper respiratory tract (URT) symptoms (B), were plotted by treatment group versus study day (mITT, part 1). Error bars in all plots represent standard error of the mean. Kaplan-Meier analysis of time to resolution from peak of total symptoms (C) and URT sym",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-5",
+          "format": "figure",
+          "section": "Discussion",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** Analysis of Serum Cytokines in VIS410-201 Part 1. Study drug administration occurred at time 0 h, but for Part 1, the first post-infection (p.i.) measurement of cytokines was 12 h following infusion. Cytokines by treatment are presented in A, C, and E, for the mITT population and in B, D, and F for the ITT population. IFN\u03b3 (A and B), IL-8 (C and D), and TFN\u03b1 (E and F) serum concentrati",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-6",
+          "format": "figure",
+          "section": "Discussion",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** Analysis of Serum Cytokines in VIS410-201 Parts 2 and 3. Study drug administration occurred at time 0 h, but for Parts 2 and 3, the first post-infection (p.i.) measurement of cytokines was 1 h post-infusion. Cytokines by VIS410 dose are presented in A and C for the ITT population and in B and D by subject reported GI AE severity (ITT). IL-8 (A and B) and TFN\u03b1 (C and D) serum concentrat",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-7",
+          "format": "figure",
+          "section": "Discussion",
+          "figure": "Figure 6",
+          "relevance_quote": "Figure 6.** VIS410 Administration does Not Impact Normal Immune Response to Influenza. (A) Serum collected at baseline (prior to infection and study drug dosing), 14 and 28 days following infection was measured for HAI activity against the challenge virus strain. Error bars represent standard error of the mean. Increased HAI titers associated with VIS410 treatment on Days 14 and 28 were not signif",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure describes the study design and enrollment but does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "individual_kinetics",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure presents mean viral shedding over time for individuals treated with VIS410 or placebo, but it aggregates data rather than providing individual-level measurements."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "individual_kinetics",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure shows mean daily symptom scores for individuals in different treatment groups, but it aggregates data rather than providing individual-level measurements."
+        },
+        {
+          "source_id": "paper-5",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure presents cytokine concentrations in serum for different treatment groups, but it aggregates data rather than providing individual-level measurements."
+        },
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "No individual-level pathogen kinetics data; describes study enrollment and structure."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "No individual-level pathogen kinetics data; describes group-level viral shedding over time."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "No individual-level pathogen kinetics data; describes group-level symptom scores and resolution."
+        },
+        {
+          "source_id": "paper-5",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "No individual-level pathogen kinetics data; describes group-level cytokine concentrations."
+        },
+        {
+          "source_id": "paper-6",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure describes cytokine concentrations but does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-7",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure describes HAI titers over time but does not provide individual-level pathogen kinetics data."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "candidate",
+            "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+            "discovered_from": "https://doi.org/10.1016/j.antiviral.2020.104763",
+            "error": "dataset URL must use HTTPS on a supported public repository host"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** The VIS410-201 virus challenge study enrolled 46 subjects and consisted of three parts. Part 1 was the randomized, placebo-controlled portion of the study, and Parts 2 and 3 were open label to evaluate pretreatment regimens and VIS410 dose escalation. All subjects completed the study except one subject in Part 3 (*) who terminated early but was still included in safety and efficacy ana"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 1",
+            "relevance_quote": "Table 1."
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** Virological Results from Study VIS410-201, Part 1. Mean viral shedding over time in subjects treated with VIS410 (2300 mg, teal hatched lines) or placebo (red lines), mITT population, as determined by (A) qRT-PCR or (B) virus culture. Median viral shedding over time in subjects treated with VIS410 (2300 mg, teal hatched lines) or placebo (red lines), mITT population, as determined by ("
+          },
+          {
+            "source_id": "paper-3",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 2",
+            "relevance_quote": "Table 2."
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** Clinical Symptoms of VIS410- and PlaceboTreated Infected Individuals. Mean daily symptom scores, including total symptoms (A) and upper respiratory tract (URT) symptoms (B), were plotted by treatment group versus study day (mITT, part 1). Error bars in all plots represent standard error of the mean. Kaplan-Meier analysis of time to resolution from peak of total symptoms (C) and URT sym"
+          },
+          {
+            "source_id": "paper-5",
+            "format": "figure",
+            "section": "Discussion",
+            "figure": "Figure 4",
+            "relevance_quote": "Figure 4.** Analysis of Serum Cytokines in VIS410-201 Part 1. Study drug administration occurred at time 0 h, but for Part 1, the first post-infection (p.i.) measurement of cytokines was 12 h following infusion. Cytokines by treatment are presented in A, C, and E, for the mITT population and in B, D, and F for the ITT population. IFN\u03b3 (A and B), IL-8 (C and D), and TFN\u03b1 (E and F) serum concentrati"
+          },
+          {
+            "source_id": "paper-6",
+            "format": "figure",
+            "section": "Discussion",
+            "figure": "Figure 5",
+            "relevance_quote": "Figure 5.** Analysis of Serum Cytokines in VIS410-201 Parts 2 and 3. Study drug administration occurred at time 0 h, but for Parts 2 and 3, the first post-infection (p.i.) measurement of cytokines was 1 h post-infusion. Cytokines by VIS410 dose are presented in A and C for the ITT population and in B and D by subject reported GI AE severity (ITT). IL-8 (A and B) and TFN\u03b1 (C and D) serum concentrat"
+          },
+          {
+            "source_id": "paper-7",
+            "format": "figure",
+            "section": "Discussion",
+            "figure": "Figure 6",
+            "relevance_quote": "Figure 6.** VIS410 Administration does Not Impact Normal Immune Response to Influenza. (A) Serum collected at baseline (prior to infection and study drug dosing), 14 and 28 days following infection was measured for HAI activity against the challenge virus strain. Error bars represent standard error of the mean. Increased HAI titers associated with VIS410 treatment on Days 14 and 28 were not signif"
+          }
+        ]
+      },
+      "last_replan": 1,
+      "last_new_previews": 2,
+      "followup_previews": 2,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [
+            "IndivID"
+          ],
+          "new_previews": 2
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+          "discovered_from": "https://doi.org/10.1016/j.antiviral.2020.104763",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {
+      "Pathogen": [
+        {
+          "quote": "Eligible subjects were admitted to the clinical unit and inoculated intranasally with 106 TCID50 of A/California/7/ 2009 H1N1 on Day \u22121.",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "Briefly, HEK293T17 cells (ATCC) were transiently transfected to express the H7 hemagglutinin (HA) from A/Anhui/01/2013 or A/Hong Kong/125/2016.",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "In this trial, we evaluated the safety, tolerability, pharmacokinetics and antiviral activity of VIS410 in otherwise healthy adult volunteers infected with A/California/07/2009 (H1N1) influenza virus.",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "TimeDays": [
+        {
+          "quote": "Twenty-four hours following inoculation on Day 0, subjects received either an IV infusion of VIS410 or placebo (0.9% sodium chloride).",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "VIS410-treated subjects reported higher total symptom scores prior to study drug dosing on Day 0 (Fig.",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "Mean HAI titers in mITT population for VIS410-treated subjects (Part 1) were higher than mean values in placebo-treated subjects on days 14 and 28 following infection (Fig.",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "Biomarker": [
+        {
+          "quote": "Virologic endpoints for both assays included virus AUC, peak viral load, and duration of viral shedding in subjects treated with VIS410.",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "Finally, analysis of virus shedding from Parts 2 and 3 (open-label, VIS410 treatment only), demonstrated consistently lower virus shedding by qRT-PCR and TCID50 for all VIS410-treatment arms versus placebo in all Parts of the study (Supplem",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "The remaining five non-mITT population study subjects did not have confirmed establishment of infection by viral RNA detection or seroconversion, despite low baseline HAI titers (Fig.",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "BiomarkerQuantity": [
+        {
+          "quote": "> b VL AUC units are h x log10 vp/mL for VL AUC by qRT-PCR and h x log10 TCID50/mL for VL AUC by virus culture.",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "> c PVL units are log10 vp/mL for PVL by qRT-PCR and log10 TCID50/mL for PVL by virus culture.",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "Eligible subjects were admitted to the clinical unit and inoculated intranasally with 106 TCID50 of A/California/7/ 2009 H1N1 on Day \u22121.",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "AssayType": [
+        {
+          "quote": "Similar VIS410 antiviral activity was observed by TCID50, with a 91% reduction in median VL AUC by TCID50 (p = 0.019, Table 2) and significantly lower PVL by TCID50 (p = 0.009, Table 2) for the VIS410 _vs_ . placebo group.",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "Virus levels were measured in nasopharyngeal (NP) swab samples by qRT-PCR and TCID50.",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "Viral load (VL) profiles by qRT-PCR and virus culture (TCID50) were",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "Units": [
+        {
+          "quote": "> b VL AUC units are h x log10 vp/mL for VL AUC by qRT-PCR and h x log10 TCID50/mL for VL AUC by virus culture.",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "> c PVL units are log10 vp/mL for PVL by qRT-PCR and log10 TCID50/mL for PVL by virus culture.",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "|Part I (mITT)|VL-Area Under the Curve (VL A(h x log10vp/mL)|UCb)|Peak Viral Load (PVLc)(log10vp/mL)|| |---|---|---|---|---| |VLaby qRT-PCR|VIS410 2300 mg (N = 13)|Placebo (N = 7)|VIS410 2300 mg (N = 13)|Placebo (N = 7)| |Minimum|0.00|157|0",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "DOI": [
+        {
+          "quote": "10.1016/j.antiviral.2020.104763",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "IndivSpecies": [
+        {
+          "quote": "Fifteen subjects were enrolled in the VIS410 open-label portion of the study; 11 received 2300 mg VIS410 (Part 2) and four received 4600 mg VIS410 (Part 3).",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "Eligible subjects were admitted to the clinical unit and inoculated intranasally with 106 TCID50 of A/California/7/ 2009 H1N1 on Day \u22121.",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "A prespecified interim analysis of the primary endpoint after randomization of 31 subjects led to termination of enrollment in Part 1 of the study because the primary endpoint had been met.",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ]
+    },
+    "identifier_assignments": {},
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {
+      "DOI": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "10.1016/j.antiviral.2020.104763",
+            "tool_call_id": "reader-reconcile0-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      }
+    },
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "Pathogen",
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "uncertain",
+        "label": "DME",
+        "rule": "Scientific eligibility evidence unresolved",
+        "deciding": [
+          "granularity"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "field",
+              "target": "IndivID",
+              "owner": "reader",
+              "reason": "The paper does not provide an explicit individual ID or a plan for assigning unique identifiers to distinguish individuals across samples.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "0b6ecfea0c92098df71948860f036edd2b8cdde47e6868df680a5c9dc93754d0"
+        }
+      ],
+      "stop_reason": "no_new_evidence"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "challenge",
+    "leads": [],
+    "open_questions": [
+      "granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "Necessary field Pathogen is missing",
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing",
+      "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies.; Retrieve evidence for deciding facts: granularity."
+    ],
+    "confidence": {
+      "score": 0.5,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 1,
+        "critic_agreed": null,
+        "unsupported_facts": 1,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "Required fields unresolved after targeted retries: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies",
+        "unsupported after re-plans: granularity",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies.; Retrieve evidence for deciding facts: granularity.",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 36,
+      "by_model": {
+        "qwen3:8b": 13,
+        "qwen3:14b": 21,
+        "qwen3.8:latest": 2
+      },
+      "prompt_tokens": 103987,
+      "output_tokens": 5127,
+      "seconds": 282.7379126548767
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 1,
+      "reflections": [
+        "The previous attempt failed because the paper does not provide an explicit individual ID or a plan for assigning unique identifiers, which is essential for OPKC."
+      ],
+      "debate": []
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": {
+          "error": "no section 'Methods'",
+          "sections": [
+            "Title",
+            "Introduction",
+            "Materials and methods",
+            "Results",
+            "Discussion",
+            "Acknowledgments",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Materials and methods"
+        },
+        "result": "### 2.1. Randomization and masking\n\nStudy VIS410-201 was a randomized, placebo-controlled, blinded Phase 2a single-center human challenge study conducted at SGS Life Sciences (Antwerp, Belgium) between April 2015 and February 2016. In the placebo-controlled arm of the trial (Part 1), a total of 31 subjects were randomized in a ratio of 7:5 to receive either a single dose of VIS410 2300 mg or placebo. Fifteen subjects were enrolled in the VIS410 open-label portion of the study; 11 received 2300 mg VIS410 (Part 2) and four received 4600 mg VIS410 (Part 3).\n\nHealthy subjects between 18 and 45 years of age, who had low serum titers (hemagglutination inhibition (HAI) titer \u226410) of neutralizing antibodies against the challenge virus, were eligible for participation in this study. Eligible subjects were admitted to the clinical unit and inoculated intranasally with 106 TCID50 of A/California/7/ 2009 H1N1 on Day \u22121. Twenty-four hours following inoculation on Day 0, subjects received either an IV infusion of VIS410 or placebo (0.9% sodium chloride). Subjects were confined to the clinical center for 10 days and three outpatient visits were conducted between Days 10-Day 84.\n\n### 2.2. Endpoint assessments\n\nSafety of VIS410 administration was determined through assessment of adverse events, vital signs, electrocardiographs, physical examinations, clinical laboratory values, and use of concomitant medications through the last follow-up visit. A symptom score card was completed by study personnel by interview. Total symptoms included (1) upper respiratory tract (URT) symptoms such as nasal congestion, sneezing, and sore throat, (2) lower respiratory tract symptoms such as\n\ncoughing and difficulty in breathing, and (3) generalized symptoms such as muscle aches, nausea, diarrhea, or fever. Virus levels were measured in nasopharyngeal (NP) swab samples by qRT-PCR and TCID50. Virologic endpoints for both assays included virus AUC, peak viral load, and duration of viral shedding in subjects treated with VIS410. For biological secondary endpoints, serum levels of cytokines and chemokines (TNF\u03b1, IFN\u03b3, IL-6, IL-8, and IL-10) were measured by ELISA and serum HAI titers were determined. VIS410 concentrations in serum and NP were measured by ELISA.\n\n### 2.3. Statistical analysis\n\nThe primary efficacy endpoint was virological, measured as the difference in viral AUC by qRT-PCR from nasopharyngeal swabs between VIS410 (2300 mg) and placebo in Part 1 of the study. A prespecified interim analysis of the primary endpoint after randomization of 31 subjects led to termination of enrollment in Part 1 of the study because the primary endpoint had been met.\n\nVirology and clinical efficacy endpoint assessments were limited to subjects within the mITT population, defined as subjects who were seronegative (strain specific HAI titer of \u22641:10) at baseline and had confirmed infection following viral challenge, demonstrated either by repeated positive viral qRT-PCR or by HAI seroconversio"
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### 3.1. Study overview\n\nThis virus challenge study enrolled 46 subjects total (Fig. 1). In randomized and placebo-controlled Part 1 of the study, 31 subjects were enrolled: 18 received VIS410 (2300 mg) and 13 received placebo. Two additional open-label, cohorts without placebo control were evaluated to assess the safety and tolerability of different pre-treatment regimens as well as a higher VIS410 dose (Part 2, VIS410-2300 mg and Part 3, VIS410-4600 mg). One subject in Part 3 discontinued study involvement during follow up but had completed treatment and is included in safety and efficacy analyses. All other subjects completed scheduled follow-up in the study.\n\nMost subjects were Caucasian, and about half were male, with an age range of 20\u201345 years (Table 1). Among the 46 study subjects inoculated with challenge virus, 72% (33/46) had confirmation of infection, in addition to HAI titers \u2264 1:10 at baseline (Table 1), constituting the mITT population. Eight study subjects had HAI\n\n**Figure 1.** The VIS410-201 virus challenge study enrolled 46 subjects and consisted of three parts. Part 1 was the randomized, placebo-controlled portion of the study, and Parts 2 and 3 were open label to evaluate pretreatment regimens and VIS410 dose escalation. All subjects completed the study except one subject in Part 3 (*) who terminated early but was still included in safety and efficacy analyses.\n\ntiters > 1:10 at baseline (8/46) and were excluded from the mITT population; among this group, detection of influenza RNA by qRT-PCR was confirmed for only 25% (2/8). The remaining five non-mITT population study subjects did not have confirmed establishment of infection by viral RNA detection or seroconversion, despite low baseline HAI titers (Fig. 1).\n\n### 3.2. Virological data\n\nViral load (VL) profiles by qRT-PCR and virus culture (TCID50) were\n\ncompared across treatment arms for Part 1 of the study. For subjects in the mITT population with confirmed infection, the VIS410-treatment group (2300 mg) demonstrated reduced mean and median viral shedding by qRT-PCR (Fig. 2A and C) and TCID50 (Fig. 2B and D) compared to placebo.\n\nVIS410 treatment was associated with a 76% reduction in median VL AUC by qRT-PCR (p = 0.024, Table 2) and significantly lower peak viral load (PVL) by qRT-PCR (p = 0.043, Table 2) compared to the placebo group. Similar VIS410 antiviral activity was observed by TCID50, with a 91% reduction in median VL AUC by TCID50 (p = 0.019, Table 2) and significantly lower PVL by TCID50 (p = 0.009, Table 2) for the VIS410 _vs_ . placebo group.\n\nViral load profiles were also evaluated for all Part1 subjects (ITT population, including those without confirmed virus infection) to eliminate potential bias from analysis of the mITT population subset alone. VIS410 treatment was associated with reduced mean viral shedding by qRT-PCR (Fig. 2E) and TCID50 (Fig. 2F).\n\nFinally, analysis of virus shedding from Parts 2 and 3 (open-label, VIS410 treatment only), demonstrated "
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Materials and methods"
+        },
+        "result": "### 2.1. Randomization and masking\n\nStudy VIS410-201 was a randomized, placebo-controlled, blinded Phase 2a single-center human challenge study conducted at SGS Life Sciences (Antwerp, Belgium) between April 2015 and February 2016. In the placebo-controlled arm of the trial (Part 1), a total of 31 subjects were randomized in a ratio of 7:5 to receive either a single dose of VIS410 2300 mg or placebo. Fifteen subjects were enrolled in the VIS410 open-label portion of the study; 11 received 2300 mg VIS410 (Part 2) and four received 4600 mg VIS410 (Part 3).\n\nHealthy subjects between 18 and 45 years of age, who had low serum titers (hemagglutination inhibition (HAI) titer \u226410) of neutralizing antibodies against the challenge virus, were eligible for participation in this study. Eligible subjects were admitted to the clinical unit and inoculated intranasally with 106 TCID50 of A/California/7/ 2009 H1N1 on Day \u22121. Twenty-four hours following inoculation on Day 0, subjects received either an IV infusion of VIS410 or placebo (0.9% sodium chloride). Subjects were confined to the clinical center for 10 days and three outpatient visits were conducted between Days 10-Day 84.\n\n### 2.2. Endpoint assessments\n\nSafety of VIS410 administration was determined through assessment of adverse events, vital signs, electrocardiographs, physical examinations, clinical laboratory values, and use of concomitant medications through the last follow-up visit. A symptom score card was completed by study personnel by interview. Total symptoms included (1) upper respiratory tract (URT) symptoms such as nasal congestion, sneezing, and sore throat, (2) lower respiratory tract symptoms such as\n\ncoughing and difficulty in breathing, and (3) generalized symptoms such as muscle aches, nausea, diarrhea, or fever. Virus levels were measured in nasopharyngeal (NP) swab samples by qRT-PCR and TCID50. Virologic endpoints for both assays included virus AUC, peak viral load, and duration of viral shedding in subjects treated with VIS410. For biological secondary endpoints, serum levels of cytokines and chemokines (TNF\u03b1, IFN\u03b3, IL-6, IL-8, and IL-10) were measured by ELISA and serum HAI titers were determined. VIS410 concentrations in serum and NP were measured by ELISA.\n\n### 2.3. Statistical analysis\n\nThe primary efficacy endpoint was virological, measured as the difference in viral AUC by qRT-PCR from nasopharyngeal swabs between VIS410 (2300 mg) and placebo in Part 1 of the study. A prespecified interim analysis of the primary endpoint after randomization of 31 subjects led to termination of enrollment in Part 1 of the study because the primary endpoint had been met.\n\nVirology and clinical efficacy endpoint assessments were limited to subjects within the mITT population, defined as subjects who were seronegative (strain specific HAI titer of \u22641:10) at baseline and had confirmed infection following viral challenge, demonstrated either by repeated positive viral qRT-PCR or by HAI seroconversio"
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Title",
+              "url": "https://clinicaltrials.gov/ct2/show/NCT02468115?"
+            },
+            {
+              "section": "Introduction",
+              "url": "https://doi.org/10.1016/j.antiviral.2020.104763"
+            },
+            {
+              "section": "Introduction",
+              "url": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1016/j.ijid.2016.05.013"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1128/AAC.02457-15"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1016/S2213-2600(19"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1016/"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1186/cc8208"
+            },
+            {
+              "section": "References",
+              "url": "https://doi"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1016/j.jcv.2013.05.011"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10"
+            },
+            {
+              "section": "References",
+              "url": "http://www"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1016/"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1016/j"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1086/314938"
+            },
+            {
+              "section": "References",
+              "url": "http://www.ncbi.nlm.nih.gov/pubmed/11075941"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1056/NEJMoa1716197"
+            },
+            {
+              "section": "References",
+              "url": "http://www.ncbi.nlm.nih.gov/pubmed/10517426"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1189/jlb.1108710"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1016/j.ebiom.2018.12.051"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1038/s41564-019-0609-0"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1016/S0140-6736(17"
+            },
+            {
+              "section": "References",
+              "url": "http://www.ncbi.nlm.nih.gov/"
+            },
+            {
+              "section": "References",
+              "url": "https://doi"
+            },
+            {
+              "section": "References",
+              "url": "https://www.ncbi.nlm.nih.gov/pubmed/7673729"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1128/AAC.01154-17"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/"
+            },
+            {
+              "section": "References",
+              "url": "https://doi"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.2807/1560-7917.ES.2019.24.12.1900170"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10"
+            },
+            {
+              "section": "References",
+              "url": "http://www.ncbi.nlm.nih.gov/"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.3851/IMP3212"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1016/j.coi.2018.04.026"
+            },
+            {
+              "section": "References",
+              "url": "https://www.who.int/influenza/global_influenza_strategy_2019_2030/en/"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1038/s41598019-53945-1"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1371/journal.pone"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://doi.org/10.1016/j.antiviral.2020.104763"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/j.antiviral.2020.104763",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### 3.1. Study overview\n\nThis virus challenge study enrolled 46 subjects total (Fig. 1). In randomized and placebo-controlled Part 1 of the study, 31 subjects were enrolled: 18 received VIS410 (2300 mg) and 13 received placebo. Two additional open-label, cohorts without placebo control were evaluated to assess the safety and tolerability of different pre-treatment regimens as well as a higher VIS410 dose (Part 2, VIS410-2300 mg and Part 3, VIS410-4600 mg). One subject in Part 3 discontinued study involvement during follow up but had completed treatment and is included in safety and efficacy analyses. All other subjects completed scheduled follow-up in the study.\n\nMost subjects were Caucasian, and about half were male, with an age range of 20\u201345 years (Table 1). Among the 46 study subjects inoculated with challenge virus, 72% (33/46) had confirmation of infection, in addition to HAI titers \u2264 1:10 at baseline (Table 1), constituting the mITT population. Eight study subjects had HAI\n\n**Figure 1.** The VIS410-201 virus challenge study enrolled 46 subjects and consisted of three parts. Part 1 was the randomized, placebo-controlled portion of the study, and Parts 2 and 3 were open label to evaluate pretreatment regimens and VIS410 dose escalation. All subjects completed the study except one subject in Part 3 (*) who terminated early but was still included in safety and efficacy analyses.\n\ntiters > 1:10 at baseline (8/46) and were excluded from the mITT population; among this group, detection of influenza RNA by qRT-PCR was confirmed for only 25% (2/8). The remaining five non-mITT population study subjects did not have confirmed establishment of infection by viral RNA detection or seroconversion, despite low baseline HAI titers (Fig. 1).\n\n### 3.2. Virological data\n\nViral load (VL) profiles by qRT-PCR and virus culture (TCID50) were\n\ncompared across treatment arms for Part 1 of the study. For subjects in the mITT population with confirmed infection, the VIS410-treatment group (2300 mg) demonstrated reduced mean and median viral shedding by qRT-PCR (Fig. 2A and C) and TCID50 (Fig. 2B and D) compared to placebo.\n\nVIS410 treatment was associated with a 76% reduction in median VL AUC by qRT-PCR (p = 0.024, Table 2) and significantly lower peak viral load (PVL) by qRT-PCR (p = 0.043, Table 2) compared to the placebo group. Similar VIS410 antiviral activity was observed by TCID50, with a 91% reduction in median VL AUC by TCID50 (p = 0.019, Table 2) and significantly lower PVL by TCID50 (p = 0.009, Table 2) for the VIS410 _vs_ . placebo group.\n\nViral load profiles were also evaluated for all Part1 subjects (ITT population, including those without confirmed virus infection) to eliminate potential bias from analysis of the mITT population subset alone. VIS410 treatment was associated with reduced mean viral shedding by qRT-PCR (Fig. 2E) and TCID50 (Fig. 2F).\n\nFinally, analysis of virus shedding from Parts 2 and 3 (open-label, VIS410 treatment only), demonstrated "
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Introduction",
+          "Materials and methods",
+          "Results",
+          "Discussion",
+          "Acknowledgments",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Materials and methods"
+        },
+        "result": "### 2.1. Randomization and masking\n\nStudy VIS410-201 was a randomized, placebo-controlled, blinded Phase 2a single-center human challenge study conducted at SGS Life Sciences (Antwerp, Belgium) between April 2015 and February 2016. In the placebo-controlled arm of the trial (Part 1), a total of 31 subjects were randomized in a ratio of 7:5 to receive either a single dose of VIS410 2300 mg or placebo. Fifteen subjects were enrolled in the VIS410 open-label portion of the study; 11 received 2300 mg VIS410 (Part 2) and four received 4600 mg VIS410 (Part 3).\n\nHealthy subjects between 18 and 45 years of age, who had low serum titers (hemagglutination inhibition (HAI) titer \u226410) of neutralizing antibodies against the challenge virus, were eligible for participation in this study. Eligible subjects were admitted to the clinical unit and inoculated intranasally with 106 TCID50 of A/California/7/ 2009 H1N1 on Day \u22121. Twenty-four hours following inoculation on Day 0, subjects received either an IV infusion of VIS410 or placebo (0.9% sodium chloride). Subjects were confined to the clinical center for 10 days and three outpatient visits were conducted between Days 10-Day 84.\n\n### 2.2. Endpoint assessments\n\nSafety of VIS410 administration was determined through assessment of adverse events, vital signs, electrocardiographs, physical examinations, clinical laboratory values, and use of concomitant medications through the last follow-up visit. A symptom score card was completed by study personnel by interview. Total symptoms included (1) upper respiratory tract (URT) symptoms such as nasal congestion, sneezing, and sore throat, (2) lower respiratory tract symptoms such as\n\ncoughing and difficulty in breathing, and (3) generalized symptoms such as muscle aches, nausea, diarrhea, or fever. Virus levels were measured in nasopharyngeal (NP) swab samples by qRT-PCR and TCID50. Virologic endpoints for both assays included virus AUC, peak viral load, and duration of viral shedding in subjects treated with VIS410. For biological secondary endpoints, serum levels of cytokines and chemokines (TNF\u03b1, IFN\u03b3, IL-6, IL-8, and IL-10) were measured by ELISA and serum HAI titers were determined. VIS410 concentrations in serum and NP were measured by ELISA.\n\n### 2.3. Statistical analysis\n\nThe primary efficacy endpoint was virological, measured as the difference in viral AUC by qRT-PCR from nasopharyngeal swabs between VIS410 (2300 mg) and placebo in Part 1 of the study. A prespecified interim analysis of the primary endpoint after randomization of 31 subjects led to termination of enrollment in Part 1 of the study because the primary endpoint had been met.\n\nVirology and clinical efficacy endpoint assessments were limited to subjects within the mITT population, defined as subjects who were seronegative (strain specific HAI titer of \u22641:10) at baseline and had confirmed infection following viral challenge, demonstrated either by repeated positive viral qRT-PCR or by HAI seroconversio"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### 3.1. Study overview\n\nThis virus challenge study enrolled 46 subjects total (Fig. 1). In randomized and placebo-controlled Part 1 of the study, 31 subjects were enrolled: 18 received VIS410 (2300 mg) and 13 received placebo. Two additional open-label, cohorts without placebo control were evaluated to assess the safety and tolerability of different pre-treatment regimens as well as a higher VIS410 dose (Part 2, VIS410-2300 mg and Part 3, VIS410-4600 mg). One subject in Part 3 discontinued study involvement during follow up but had completed treatment and is included in safety and efficacy analyses. All other subjects completed scheduled follow-up in the study.\n\nMost subjects were Caucasian, and about half were male, with an age range of 20\u201345 years (Table 1). Among the 46 study subjects inoculated with challenge virus, 72% (33/46) had confirmation of infection, in addition to HAI titers \u2264 1:10 at baseline (Table 1), constituting the mITT population. Eight study subjects had HAI\n\n**Figure 1.** The VIS410-201 virus challenge study enrolled 46 subjects and consisted of three parts. Part 1 was the randomized, placebo-controlled portion of the study, and Parts 2 and 3 were open label to evaluate pretreatment regimens and VIS410 dose escalation. All subjects completed the study except one subject in Part 3 (*) who terminated early but was still included in safety and efficacy analyses.\n\ntiters > 1:10 at baseline (8/46) and were excluded from the mITT population; among this group, detection of influenza RNA by qRT-PCR was confirmed for only 25% (2/8). The remaining five non-mITT population study subjects did not have confirmed establishment of infection by viral RNA detection or seroconversion, despite low baseline HAI titers (Fig. 1).\n\n### 3.2. Virological data\n\nViral load (VL) profiles by qRT-PCR and virus culture (TCID50) were\n\ncompared across treatment arms for Part 1 of the study. For subjects in the mITT population with confirmed infection, the VIS410-treatment group (2300 mg) demonstrated reduced mean and median viral shedding by qRT-PCR (Fig. 2A and C) and TCID50 (Fig. 2B and D) compared to placebo.\n\nVIS410 treatment was associated with a 76% reduction in median VL AUC by qRT-PCR (p = 0.024, Table 2) and significantly lower peak viral load (PVL) by qRT-PCR (p = 0.043, Table 2) compared to the placebo group. Similar VIS410 antiviral activity was observed by TCID50, with a 91% reduction in median VL AUC by TCID50 (p = 0.019, Table 2) and significantly lower PVL by TCID50 (p = 0.009, Table 2) for the VIS410 _vs_ . placebo group.\n\nViral load profiles were also evaluated for all Part1 subjects (ITT population, including those without confirmed virus infection) to eliminate potential bias from analysis of the mITT population subset alone. VIS410 treatment was associated with reduced mean viral shedding by qRT-PCR (Fig. 2E) and TCID50 (Fig. 2F).\n\nFinally, analysis of virus shedding from Parts 2 and 3 (open-label, VIS410 treatment only), demonstrated "
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Materials and methods"
+        },
+        "result": "### 2.1. Randomization and masking\n\nStudy VIS410-201 was a randomized, placebo-controlled, blinded Phase 2a single-center human challenge study conducted at SGS Life Sciences (Antwerp, Belgium) between April 2015 and February 2016. In the placebo-controlled arm of the trial (Part 1), a total of 31 subjects were randomized in a ratio of 7:5 to receive either a single dose of VIS410 2300 mg or placebo. Fifteen subjects were enrolled in the VIS410 open-label portion of the study; 11 received 2300 mg VIS410 (Part 2) and four received 4600 mg VIS410 (Part 3).\n\nHealthy subjects between 18 and 45 years of age, who had low serum titers (hemagglutination inhibition (HAI) titer \u226410) of neutralizing antibodies against the challenge virus, were eligible for participation in this study. Eligible subjects were admitted to the clinical unit and inoculated intranasally with 106 TCID50 of A/California/7/ 2009 H1N1 on Day \u22121. Twenty-four hours following inoculation on Day 0, subjects received either an IV infusion of VIS410 or placebo (0.9% sodium chloride). Subjects were confined to the clinical center for 10 days and three outpatient visits were conducted between Days 10-Day 84.\n\n### 2.2. Endpoint assessments\n\nSafety of VIS410 administration was determined through assessment of adverse events, vital signs, electrocardiographs, physical examinations, clinical laboratory values, and use of concomitant medications through the last follow-up visit. A symptom score card was completed by study personnel by interview. Total symptoms included (1) upper respiratory tract (URT) symptoms such as nasal congestion, sneezing, and sore throat, (2) lower respiratory tract symptoms such as\n\ncoughing and difficulty in breathing, and (3) generalized symptoms such as muscle aches, nausea, diarrhea, or fever. Virus levels were measured in nasopharyngeal (NP) swab samples by qRT-PCR and TCID50. Virologic endpoints for both assays included virus AUC, peak viral load, and duration of viral shedding in subjects treated with VIS410. For biological secondary endpoints, serum levels of cytokines and chemokines (TNF\u03b1, IFN\u03b3, IL-6, IL-8, and IL-10) were measured by ELISA and serum HAI titers were determined. VIS410 concentrations in serum and NP were measured by ELISA.\n\n### 2.3. Statistical analysis\n\nThe primary efficacy endpoint was virological, measured as the difference in viral AUC by qRT-PCR from nasopharyngeal swabs between VIS410 (2300 mg) and placebo in Part 1 of the study. A prespecified interim analysis of the primary endpoint after randomization of 31 subjects led to termination of enrollment in Part 1 of the study because the primary endpoint had been met.\n\nVirology and clinical efficacy endpoint assessments were limited to subjects within the mITT population, defined as subjects who were seronegative (strain specific HAI titer of \u22641:10) at baseline and had confirmed infection following viral challenge, demonstrated either by repeated positive viral qRT-PCR or by HAI seroconversio"
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### 3.1. Study overview\n\nThis virus challenge study enrolled 46 subjects total (Fig. 1). In randomized and placebo-controlled Part 1 of the study, 31 subjects were enrolled: 18 received VIS410 (2300 mg) and 13 received placebo. Two additional open-label, cohorts without placebo control were evaluated to assess the safety and tolerability of different pre-treatment regimens as well as a higher VIS410 dose (Part 2, VIS410-2300 mg and Part 3, VIS410-4600 mg). One subject in Part 3 discontinued study involvement during follow up but had completed treatment and is included in safety and efficacy analyses. All other subjects completed scheduled follow-up in the study.\n\nMost subjects were Caucasian, and about half were male, with an age range of 20\u201345 years (Table 1). Among the 46 study subjects inoculated with challenge virus, 72% (33/46) had confirmation of infection, in addition to HAI titers \u2264 1:10 at baseline (Table 1), constituting the mITT population. Eight study subjects had HAI\n\n**Figure 1.** The VIS410-201 virus challenge study enrolled 46 subjects and consisted of three parts. Part 1 was the randomized, placebo-controlled portion of the study, and Parts 2 and 3 were open label to evaluate pretreatment regimens and VIS410 dose escalation. All subjects completed the study except one subject in Part 3 (*) who terminated early but was still included in safety and efficacy analyses.\n\ntiters > 1:10 at baseline (8/46) and were excluded from the mITT population; among this group, detection of influenza RNA by qRT-PCR was confirmed for only 25% (2/8). The remaining five non-mITT population study subjects did not have confirmed establishment of infection by viral RNA detection or seroconversion, despite low baseline HAI titers (Fig. 1).\n\n### 3.2. Virological data\n\nViral load (VL) profiles by qRT-PCR and virus culture (TCID50) were\n\ncompared across treatment arms for Part 1 of the study. For subjects in the mITT population with confirmed infection, the VIS410-treatment group (2300 mg) demonstrated reduced mean and median viral shedding by qRT-PCR (Fig. 2A and C) and TCID50 (Fig. 2B and D) compared to placebo.\n\nVIS410 treatment was associated with a 76% reduction in median VL AUC by qRT-PCR (p = 0.024, Table 2) and significantly lower peak viral load (PVL) by qRT-PCR (p = 0.043, Table 2) compared to the placebo group. Similar VIS410 antiviral activity was observed by TCID50, with a 91% reduction in median VL AUC by TCID50 (p = 0.019, Table 2) and significantly lower PVL by TCID50 (p = 0.009, Table 2) for the VIS410 _vs_ . placebo group.\n\nViral load profiles were also evaluated for all Part1 subjects (ITT population, including those without confirmed virus infection) to eliminate potential bias from analysis of the mITT population subset alone. VIS410 treatment was associated with reduced mean viral shedding by qRT-PCR (Fig. 2E) and TCID50 (Fig. 2F).\n\nFinally, analysis of virus shedding from Parts 2 and 3 (open-label, VIS410 treatment only), demonstrated "
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Materials and methods"
+        },
+        "result": "### 2.1. Randomization and masking\n\nStudy VIS410-201 was a randomized, placebo-controlled, blinded Phase 2a single-center human challenge study conducted at SGS Life Sciences (Antwerp, Belgium) between April 2015 and February 2016. In the placebo-controlled arm of the trial (Part 1), a total of 31 subjects were randomized in a ratio of 7:5 to receive either a single dose of VIS410 2300 mg or placebo. Fifteen subjects were enrolled in the VIS410 open-label portion of the study; 11 received 2300 mg VIS410 (Part 2) and four received 4600 mg VIS410 (Part 3).\n\nHealthy subjects between 18 and 45 years of age, who had low serum titers (hemagglutination inhibition (HAI) titer \u226410) of neutralizing antibodies against the challenge virus, were eligible for participation in this study. Eligible subjects were admitted to the clinical unit and inoculated intranasally with 106 TCID50 of A/California/7/ 2009 H1N1 on Day \u22121. Twenty-four hours following inoculation on Day 0, subjects received either an IV infusion of VIS410 or placebo (0.9% sodium chloride). Subjects were confined to the clinical center for 10 days and three outpatient visits were conducted between Days 10-Day 84.\n\n### 2.2. Endpoint assessments\n\nSafety of VIS410 administration was determined through assessment of adverse events, vital signs, electrocardiographs, physical examinations, clinical laboratory values, and use of concomitant medications through the last follow-up visit. A symptom score card was completed by study personnel by interview. Total symptoms included (1) upper respiratory tract (URT) symptoms such as nasal congestion, sneezing, and sore throat, (2) lower respiratory tract symptoms such as\n\ncoughing and difficulty in breathing, and (3) generalized symptoms such as muscle aches, nausea, diarrhea, or fever. Virus levels were measured in nasopharyngeal (NP) swab samples by qRT-PCR and TCID50. Virologic endpoints for both assays included virus AUC, peak viral load, and duration of viral shedding in subjects treated with VIS410. For biological secondary endpoints, serum levels of cytokines and chemokines (TNF\u03b1, IFN\u03b3, IL-6, IL-8, and IL-10) were measured by ELISA and serum HAI titers were determined. VIS410 concentrations in serum and NP were measured by ELISA.\n\n### 2.3. Statistical analysis\n\nThe primary efficacy endpoint was virological, measured as the difference in viral AUC by qRT-PCR from nasopharyngeal swabs between VIS410 (2300 mg) and placebo in Part 1 of the study. A prespecified interim analysis of the primary endpoint after randomization of 31 subjects led to termination of enrollment in Part 1 of the study because the primary endpoint had been met.\n\nVirology and clinical efficacy endpoint assessments were limited to subjects within the mITT population, defined as subjects who were seronegative (strain specific HAI titer of \u22641:10) at baseline and had confirmed infection following viral challenge, demonstrated either by repeated positive viral qRT-PCR or by HAI seroconversio"
+      },
+      {
+        "id": "reader-0-7",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "pathogen load time assay"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/j.antiviral.2020.104763",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** The VIS410-201 virus challenge study enrolled 46 subjects and consisted of three parts. Part 1 was the randomized, placebo-controlled portion of the study, and Parts 2 and 3 were open label to evaluate pretreatment regimens and VIS410 dose escalation. All subjects completed the study except one subject in Part 3 (*) who terminated early but was still included in safety and efficacy ana"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 1",
+              "relevance_quote": "Table 1."
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Virological Results from Study VIS410-201, Part 1. Mean viral shedding over time in subjects treated with VIS410 (2300 mg, teal hatched lines) or placebo (red lines), mITT population, as determined by (A) qRT-PCR or (B) virus culture. Median viral shedding over time in subjects treated with VIS410 (2300 mg, teal hatched lines) or placebo (red lines), mITT population, as determined by ("
+            },
+            {
+              "source_id": "paper-3",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 2",
+              "relevance_quote": "Table 2."
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** Clinical Symptoms of VIS410- and PlaceboTreated Infected Individuals. Mean daily symptom scores, including total symptoms (A) and upper respiratory tract (URT) symptoms (B), were plotted by treatment group versus study day (mITT, part 1). Error bars in all plots represent standard error of the mean. Kaplan-Meier analysis of time to resolution from peak of total symptoms (C) and URT sym"
+            },
+            {
+              "source_id": "paper-5",
+              "format": "figure",
+              "section": "Discussion",
+              "figure": "Figure 4",
+              "relevance_quote": "Figure 4.** Analysis of Serum Cytokines in VIS410-201 Part 1. Study drug administration occurred at time 0 h, but for Part 1, the first post-infection (p.i.) measurement of cytokines was 12 h following infusion. Cytokines by treatment are presented in A, C, and E, for the mITT population and in B, D, and F for the ITT population. IFN\u03b3 (A and B), IL-8 (C and D), and TFN\u03b1 (E and F) serum concentrati"
+            },
+            {
+              "source_id": "paper-6",
+              "format": "figure",
+              "section": "Discussion",
+              "figure": "Figure 5",
+              "relevance_quote": "Figure 5.** Analysis of Serum Cytokines in VIS410-201 Parts 2 and 3. Study drug administration occurred at time 0 h, but for Parts 2 and 3, the first post-infection (p.i.) measurement of cytokines was 1 h post-infusion. Cytokines by VIS410 dose are presented in A and C for the ITT population and in B and D by subject reported GI AE severity (ITT). IL-8 (A and B) and TFN\u03b1 (C and D) serum concentrat"
+            },
+            {
+              "source_id": "paper-7",
+              "format": "figure",
+              "section": "Discussion",
+              "figure": "Figure 6",
+              "relevance_quote": "Figure 6.** VIS410 Administration does Not Impact Normal Immune Response to Influenza. (A) Serum collected at baseline (prior to infection and study drug dosing), 14 and 28 days following infection was measured for HAI activity against the challenge virus strain. Error bars represent standard error of the mean. Increased HAI titers associated with VIS410 treatment on Days 14 and 28 were not signif"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-inspect-2",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Virological Results from Study VIS410-201, Part 1. Mean viral shedding over time in subjects treated with VIS410 (2300 mg, teal hatched lines) or placebo (red lines), mITT population, as determined by (A) qRT-PCR or (B) virus culture. Median viral shedding over time in subjects treated with VIS410 (2300 mg, teal hatched lines) or placebo (red lines), mITT population, as determined by (",
+          "id_column": "",
+          "time_column": "",
+          "value_column": ""
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1016_j_antiviral_2020_104763",
+            "section": "Results",
+            "figure": "Figure 2"
+          },
+          "visual_inspection": {
+            "status": "rejected",
+            "reasons": [
+              "individual trajectories: no"
+            ],
+            "model": "qwen3.8:latest",
+            "answer": {
+              "figure_found": true,
+              "plot_type": "values_over_time",
+              "x_axis_label": "Study Day",
+              "x_axis_units": "Day",
+              "y_axis_label": "Mean Viral RNA (log10 copies/ml) / Mean Virus Titer (log10 TCID50/ml)",
+              "y_axis_units": "log10 copies/ml / log10 TCID50/ml",
+              "axes_readable": "yes",
+              "measured_observations": "yes",
+              "individual_trajectories": "no",
+              "digitizable": "yes",
+              "approx_individual_series": 0,
+              "panels": "A, B, C, D, E, F",
+              "notes": "The figure shows mean and median viral shedding over time for placebo and VIS410 groups in mITT and ITT populations, determined by qRT-PCR or virus culture. The data are presented as group summaries (mean/median) with error bars, not individual trajectories."
+            },
+            "image": {
+              "pdf_sha256": "c69cde1e4525211cc70bc5f8ffa50c384c8c7cb931b8562227024201cee3c417",
+              "page": 4,
+              "region": "figure_crop",
+              "clip": [
+                25.6,
+                41.3,
+                571.8,
+                454.7
+              ],
+              "image_sha256": "6e6e2ee14f732ebd502a24758c17c4ea4fe688e811c0c5eacd1e526be7d36416"
+            }
+          },
+          "reason": "visual inspection: individual trajectories: no"
+        }
+      },
+      {
+        "id": "locator-inspect-3",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Clinical Symptoms of VIS410- and PlaceboTreated Infected Individuals. Mean daily symptom scores, including total symptoms (A) and upper respiratory tract (URT) symptoms (B), were plotted by treatment group versus study day (mITT, part 1). Error bars in all plots represent standard error of the mean. Kaplan-Meier analysis of time to resolution from peak of total symptoms (C) and URT sym",
+          "id_column": "",
+          "time_column": "",
+          "value_column": ""
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1016_j_antiviral_2020_104763",
+            "section": "Results",
+            "figure": "Figure 3"
+          },
+          "visual_inspection": {
+            "status": "rejected",
+            "reasons": [
+              "measured observations: no",
+              "individual trajectories: no"
+            ],
+            "model": "qwen3.8:latest",
+            "answer": {
+              "figure_found": true,
+              "plot_type": "values_over_time",
+              "x_axis_label": "Study Day / Days from Peak / Hours from Peak",
+              "x_axis_units": "Day / Days / Hours",
+              "y_axis_label": "Total Symptom Score / URT Symptom Score / Percent Unresolved Subjects",
+              "y_axis_units": "Score / Percent",
+              "axes_readable": "yes",
+              "measured_observations": "no",
+              "individual_trajectories": "no",
+              "digitizable": "yes",
+              "approx_individual_series": 0,
+              "panels": "A: Mean Total Symptom Scores; B: Mean URT Symptom Scores; C: Time to Resolution of Total Symptoms; D: Time to Resolution of URT Symptoms",
+              "notes": "The figure displays group-level data. Panels A and B show mean scores with error bars (standard error of the mean) for two treatment groups (Placebo and VIS410). Panels C and D show Kaplan-Meier survival curves representing the percentage of subjects unresolved over time. No individual participant trajectories are plotted."
+            },
+            "image": {
+              "pdf_sha256": "c69cde1e4525211cc70bc5f8ffa50c384c8c7cb931b8562227024201cee3c417",
+              "page": 5,
+              "region": "figure_crop",
+              "clip": [
+                25.6,
+                41.3,
+                571.8,
+                298.9
+              ],
+              "image_sha256": "27ca342747bedca8060eb6245af8a8ac2c7dd5f3e4a626822dd9807eac4352d7"
+            }
+          },
+          "reason": "visual inspection: measured observations: no; individual trajectories: no"
+        }
+      },
+      {
+        "id": "reader-reconcile0-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1016/j.antiviral.2020.104763",
+            "title": "Clinical and virological responses to a broad-spectrum human monoclonal antibody in an influenza virus challenge study"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Materials and methods",
+                "quote": "Eligible subjects were admitted to the clinical unit and inoculated intranasally with 106 TCID50 of A/California/7/ 2009 H1N1 on Day \u22121.",
+                "score": 8.0
+              },
+              {
+                "section": "Materials and methods",
+                "quote": "Briefly, HEK293T17 cells (ATCC) were transiently transfected to express the H7 hemagglutinin (HA) from A/Anhui/01/2013 or A/Hong Kong/125/2016.",
+                "score": 8.0
+              },
+              {
+                "section": "Introduction",
+                "quote": "In this trial, we evaluated the safety, tolerability, pharmacokinetics and antiviral activity of VIS410 in otherwise healthy adult volunteers infected with A/California/07/2009 (H1N1) influenza virus.",
+                "score": 7.0
+              },
+              {
+                "section": "Results",
+                "quote": "In addition to direct virus neutralization, VIS410 elicits antibodydependent cellular cytotoxicity (ADCC), through broad recognition of influenza A HA, including HA from recent H7N9 strains (Fig.",
+                "score": 7.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Materials and methods",
+                "quote": "Fifteen subjects were enrolled in the VIS410 open-label portion of the study; 11 received 2300 mg VIS410 (Part 2) and four received 4600 mg VIS410 (Part 3).",
+                "score": 5.0
+              },
+              {
+                "section": "Materials and methods",
+                "quote": "Eligible subjects were admitted to the clinical unit and inoculated intranasally with 106 TCID50 of A/California/7/ 2009 H1N1 on Day \u22121.",
+                "score": 5.0
+              },
+              {
+                "section": "Materials and methods",
+                "quote": "A prespecified interim analysis of the primary endpoint after randomization of 31 subjects led to termination of enrollment in Part 1 of the study because the primary endpoint had been met.",
+                "score": 5.0
+              },
+              {
+                "section": "Materials and methods",
+                "quote": "Safety analyses were performed for all subjects who were inoculated with challenge virus (N = 46).",
+                "score": 5.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Results",
+                "quote": "Similar VIS410 antiviral activity was observed by TCID50, with a 91% reduction in median VL AUC by TCID50 (p = 0.019, Table 2) and significantly lower PVL by TCID50 (p = 0.009, Table 2) for the VIS410 _vs_ . placebo group.",
+                "score": 11.0
+              },
+              {
+                "section": "Materials and methods",
+                "quote": "Virus levels were measured in nasopharyngeal (NP) swab samples by qRT-PCR and TCID50.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Viral load (VL) profiles by qRT-PCR and virus culture (TCID50) were",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "VIS410 treatment was associated with a 76% reduction in median VL AUC by qRT-PCR (p = 0.024, Table 2) and significantly lower peak viral load (PVL) by qRT-PCR (p = 0.043, Table 2) compared to the placebo group.",
+                "score": 9.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Results",
+                "quote": "> b VL AUC units are h x log10 vp/mL for VL AUC by qRT-PCR and h x log10 TCID50/mL for VL AUC by virus culture.",
+                "score": 11.5
+              },
+              {
+                "section": "Results",
+                "quote": "> c PVL units are log10 vp/mL for PVL by qRT-PCR and log10 TCID50/mL for PVL by virus culture.",
+                "score": 11.5
+              },
+              {
+                "section": "Results",
+                "quote": "|Part I (mITT)|VL-Area Under the Curve (VL A(h x log10vp/mL)|UCb)|Peak Viral Load (PVLc)(log10vp/mL)|| |---|---|---|---|---| |VLaby qRT-PCR|VIS410 2300 mg (N = 13)|Placebo (N = 7)|VIS410 2300 mg (N = 13)|Placebo (N = 7)| |Minimum|0.00|157|0.00|5.36| |Maximum|9",
+                "score": 8.5
+              },
+              {
+                "section": "Materials and methods",
+                "quote": "Healthy subjects between 18 and 45 years of age, who had low serum titers (hemagglutination inhibition (HAI) titer \u226410) of neutralizing antibodies against the challenge virus, were eligible for participation in this study.",
+                "score": 3.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Materials and methods",
+                "quote": "Virologic endpoints for both assays included virus AUC, peak viral load, and duration of viral shedding in subjects treated with VIS410.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Finally, analysis of virus shedding from Parts 2 and 3 (open-label, VIS410 treatment only), demonstrated consistently lower virus shedding by qRT-PCR and TCID50 for all VIS410-treatment arms versus placebo in all Parts of the study (Supplemental Fig.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "The remaining five non-mITT population study subjects did not have confirmed establishment of infection by viral RNA detection or seroconversion, despite low baseline HAI titers (Fig.",
+                "score": 6.0
+              },
+              {
+                "section": "Results",
+                "quote": "Viral load (VL) profiles by qRT-PCR and virus culture (TCID50) were",
+                "score": 6.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "> b VL AUC units are h x log10 vp/mL for VL AUC by qRT-PCR and h x log10 TCID50/mL for VL AUC by virus culture.",
+                "score": 5.5
+              },
+              {
+                "section": "Results",
+                "quote": "> c PVL units are log10 vp/mL for PVL by qRT-PCR and log10 TCID50/mL for PVL by virus culture.",
+                "score": 5.5
+              },
+              {
+                "section": "Materials and methods",
+                "quote": "Eligible subjects were admitted to the clinical unit and inoculated intranasally with 106 TCID50 of A/California/7/ 2009 H1N1 on Day \u22121.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "VIS410 treatment was associated with a 76% reduction in median VL AUC by qRT-PCR (p = 0.024, Table 2) and significantly lower peak viral load (PVL) by qRT-PCR (p = 0.043, Table 2) compared to the placebo group.",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Materials and methods",
+                "quote": "Twenty-four hours following inoculation on Day 0, subjects received either an IV infusion of VIS410 or placebo (0.9% sodium chloride).",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "VIS410-treated subjects reported higher total symptom scores prior to study drug dosing on Day 0 (Fig.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "Mean HAI titers in mITT population for VIS410-treated subjects (Part 1) were higher than mean values in placebo-treated subjects on days 14 and 28 following infection (Fig.",
+                "score": 6.5
+              },
+              {
+                "section": "Materials and methods",
+                "quote": "Eligible subjects were admitted to the clinical unit and inoculated intranasally with 106 TCID50 of A/California/7/ 2009 H1N1 on Day \u22121.",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [],
+            "DOI": [
+              {
+                "section": "Introduction",
+                "quote": "dresses:_ zshriver@visterrainc.com, info@visterrainc.com (Z. Shriver).\n\nhttps://doi.org/10.1016/j.antiviral.2020.104763\n\nReceived 18 December 2019; Received in revised form 6 February 2020; Accepted 4 March 2020 Available online"
+              },
+              {
+                "section": "Introduction",
+                "quote": "_ zshriver@visterrainc.com, info@visterrainc.com (Z. Shriver).\n\nhttps://doi.org/10.1016/j.antiviral.2020.104763\n\nReceived 18 December 2019; Received in revised form 6 February 2020; Accepted 4 March 2020 Available online 07 Marc"
+              },
+              {
+                "section": "Acknowledgments",
+                "quote": "entary data\n\nSupplementary data to this article can be found online at https:// doi.org/10.1016/j.antiviral.2020.104763."
+              },
+              {
+                "section": "Acknowledgments",
+                "quote": "ata\n\nSupplementary data to this article can be found online at https:// doi.org/10.1016/j.antiviral.2020.104763."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "reader-1-1",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual ID identifier assignment plan"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-2",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "participant identification labeling"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": {
+          "error": "no section 'Methods'",
+          "sections": [
+            "Title",
+            "Introduction",
+            "Materials and methods",
+            "Results",
+            "Discussion",
+            "Acknowledgments",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "reader-1-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Materials and methods"
+        },
+        "result": "### 2.1. Randomization and masking\n\nStudy VIS410-201 was a randomized, placebo-controlled, blinded Phase 2a single-center human challenge study conducted at SGS Life Sciences (Antwerp, Belgium) between April 2015 and February 2016. In the placebo-controlled arm of the trial (Part 1), a total of 31 subjects were randomized in a ratio of 7:5 to receive either a single dose of VIS410 2300 mg or placebo. Fifteen subjects were enrolled in the VIS410 open-label portion of the study; 11 received 2300 mg VIS410 (Part 2) and four received 4600 mg VIS410 (Part 3).\n\nHealthy subjects between 18 and 45 years of age, who had low serum titers (hemagglutination inhibition (HAI) titer \u226410) of neutralizing antibodies against the challenge virus, were eligible for participation in this study. Eligible subjects were admitted to the clinical unit and inoculated intranasally with 106 TCID50 of A/California/7/ 2009 H1N1 on Day \u22121. Twenty-four hours following inoculation on Day 0, subjects received either an IV infusion of VIS410 or placebo (0.9% sodium chloride). Subjects were confined to the clinical center for 10 days and three outpatient visits were conducted between Days 10-Day 84.\n\n### 2.2. Endpoint assessments\n\nSafety of VIS410 administration was determined through assessment of adverse events, vital signs, electrocardiographs, physical examinations, clinical laboratory values, and use of concomitant medications through the last follow-up visit. A symptom score card was completed by study personnel by interview. Total symptoms included (1) upper respiratory tract (URT) symptoms such as nasal congestion, sneezing, and sore throat, (2) lower respiratory tract symptoms such as\n\ncoughing and difficulty in breathing, and (3) generalized symptoms such as muscle aches, nausea, diarrhea, or fever. Virus levels were measured in nasopharyngeal (NP) swab samples by qRT-PCR and TCID50. Virologic endpoints for both assays included virus AUC, peak viral load, and duration of viral shedding in subjects treated with VIS410. For biological secondary endpoints, serum levels of cytokines and chemokines (TNF\u03b1, IFN\u03b3, IL-6, IL-8, and IL-10) were measured by ELISA and serum HAI titers were determined. VIS410 concentrations in serum and NP were measured by ELISA.\n\n### 2.3. Statistical analysis\n\nThe primary efficacy endpoint was virological, measured as the difference in viral AUC by qRT-PCR from nasopharyngeal swabs between VIS410 (2300 mg) and placebo in Part 1 of the study. A prespecified interim analysis of the primary endpoint after randomization of 31 subjects led to termination of enrollment in Part 1 of the study because the primary endpoint had been met.\n\nVirology and clinical efficacy endpoint assessments were limited to subjects within the mITT population, defined as subjects who were seronegative (strain specific HAI titer of \u22641:10) at baseline and had confirmed infection following viral challenge, demonstrated either by repeated positive viral qRT-PCR or by HAI seroconversio"
+      },
+      {
+        "id": "reader-1-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### 3.1. Study overview\n\nThis virus challenge study enrolled 46 subjects total (Fig. 1). In randomized and placebo-controlled Part 1 of the study, 31 subjects were enrolled: 18 received VIS410 (2300 mg) and 13 received placebo. Two additional open-label, cohorts without placebo control were evaluated to assess the safety and tolerability of different pre-treatment regimens as well as a higher VIS410 dose (Part 2, VIS410-2300 mg and Part 3, VIS410-4600 mg). One subject in Part 3 discontinued study involvement during follow up but had completed treatment and is included in safety and efficacy analyses. All other subjects completed scheduled follow-up in the study.\n\nMost subjects were Caucasian, and about half were male, with an age range of 20\u201345 years (Table 1). Among the 46 study subjects inoculated with challenge virus, 72% (33/46) had confirmation of infection, in addition to HAI titers \u2264 1:10 at baseline (Table 1), constituting the mITT population. Eight study subjects had HAI\n\n**Figure 1.** The VIS410-201 virus challenge study enrolled 46 subjects and consisted of three parts. Part 1 was the randomized, placebo-controlled portion of the study, and Parts 2 and 3 were open label to evaluate pretreatment regimens and VIS410 dose escalation. All subjects completed the study except one subject in Part 3 (*) who terminated early but was still included in safety and efficacy analyses.\n\ntiters > 1:10 at baseline (8/46) and were excluded from the mITT population; among this group, detection of influenza RNA by qRT-PCR was confirmed for only 25% (2/8). The remaining five non-mITT population study subjects did not have confirmed establishment of infection by viral RNA detection or seroconversion, despite low baseline HAI titers (Fig. 1).\n\n### 3.2. Virological data\n\nViral load (VL) profiles by qRT-PCR and virus culture (TCID50) were\n\ncompared across treatment arms for Part 1 of the study. For subjects in the mITT population with confirmed infection, the VIS410-treatment group (2300 mg) demonstrated reduced mean and median viral shedding by qRT-PCR (Fig. 2A and C) and TCID50 (Fig. 2B and D) compared to placebo.\n\nVIS410 treatment was associated with a 76% reduction in median VL AUC by qRT-PCR (p = 0.024, Table 2) and significantly lower peak viral load (PVL) by qRT-PCR (p = 0.043, Table 2) compared to the placebo group. Similar VIS410 antiviral activity was observed by TCID50, with a 91% reduction in median VL AUC by TCID50 (p = 0.019, Table 2) and significantly lower PVL by TCID50 (p = 0.009, Table 2) for the VIS410 _vs_ . placebo group.\n\nViral load profiles were also evaluated for all Part1 subjects (ITT population, including those without confirmed virus infection) to eliminate potential bias from analysis of the mITT population subset alone. VIS410 treatment was associated with reduced mean viral shedding by qRT-PCR (Fig. 2E) and TCID50 (Fig. 2F).\n\nFinally, analysis of virus shedding from Parts 2 and 3 (open-label, VIS410 treatment only), demonstrated "
+      },
+      {
+        "id": "reader-1-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Materials and methods"
+        },
+        "result": "### 2.1. Randomization and masking\n\nStudy VIS410-201 was a randomized, placebo-controlled, blinded Phase 2a single-center human challenge study conducted at SGS Life Sciences (Antwerp, Belgium) between April 2015 and February 2016. In the placebo-controlled arm of the trial (Part 1), a total of 31 subjects were randomized in a ratio of 7:5 to receive either a single dose of VIS410 2300 mg or placebo. Fifteen subjects were enrolled in the VIS410 open-label portion of the study; 11 received 2300 mg VIS410 (Part 2) and four received 4600 mg VIS410 (Part 3).\n\nHealthy subjects between 18 and 45 years of age, who had low serum titers (hemagglutination inhibition (HAI) titer \u226410) of neutralizing antibodies against the challenge virus, were eligible for participation in this study. Eligible subjects were admitted to the clinical unit and inoculated intranasally with 106 TCID50 of A/California/7/ 2009 H1N1 on Day \u22121. Twenty-four hours following inoculation on Day 0, subjects received either an IV infusion of VIS410 or placebo (0.9% sodium chloride). Subjects were confined to the clinical center for 10 days and three outpatient visits were conducted between Days 10-Day 84.\n\n### 2.2. Endpoint assessments\n\nSafety of VIS410 administration was determined through assessment of adverse events, vital signs, electrocardiographs, physical examinations, clinical laboratory values, and use of concomitant medications through the last follow-up visit. A symptom score card was completed by study personnel by interview. Total symptoms included (1) upper respiratory tract (URT) symptoms such as nasal congestion, sneezing, and sore throat, (2) lower respiratory tract symptoms such as\n\ncoughing and difficulty in breathing, and (3) generalized symptoms such as muscle aches, nausea, diarrhea, or fever. Virus levels were measured in nasopharyngeal (NP) swab samples by qRT-PCR and TCID50. Virologic endpoints for both assays included virus AUC, peak viral load, and duration of viral shedding in subjects treated with VIS410. For biological secondary endpoints, serum levels of cytokines and chemokines (TNF\u03b1, IFN\u03b3, IL-6, IL-8, and IL-10) were measured by ELISA and serum HAI titers were determined. VIS410 concentrations in serum and NP were measured by ELISA.\n\n### 2.3. Statistical analysis\n\nThe primary efficacy endpoint was virological, measured as the difference in viral AUC by qRT-PCR from nasopharyngeal swabs between VIS410 (2300 mg) and placebo in Part 1 of the study. A prespecified interim analysis of the primary endpoint after randomization of 31 subjects led to termination of enrollment in Part 1 of the study because the primary endpoint had been met.\n\nVirology and clinical efficacy endpoint assessments were limited to subjects within the mITT population, defined as subjects who were seronegative (strain specific HAI titer of \u22641:10) at baseline and had confirmed infection following viral challenge, demonstrated either by repeated positive viral qRT-PCR or by HAI seroconversio"
+      },
+      {
+        "id": "reader-1-7",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### 3.1. Study overview\n\nThis virus challenge study enrolled 46 subjects total (Fig. 1). In randomized and placebo-controlled Part 1 of the study, 31 subjects were enrolled: 18 received VIS410 (2300 mg) and 13 received placebo. Two additional open-label, cohorts without placebo control were evaluated to assess the safety and tolerability of different pre-treatment regimens as well as a higher VIS410 dose (Part 2, VIS410-2300 mg and Part 3, VIS410-4600 mg). One subject in Part 3 discontinued study involvement during follow up but had completed treatment and is included in safety and efficacy analyses. All other subjects completed scheduled follow-up in the study.\n\nMost subjects were Caucasian, and about half were male, with an age range of 20\u201345 years (Table 1). Among the 46 study subjects inoculated with challenge virus, 72% (33/46) had confirmation of infection, in addition to HAI titers \u2264 1:10 at baseline (Table 1), constituting the mITT population. Eight study subjects had HAI\n\n**Figure 1.** The VIS410-201 virus challenge study enrolled 46 subjects and consisted of three parts. Part 1 was the randomized, placebo-controlled portion of the study, and Parts 2 and 3 were open label to evaluate pretreatment regimens and VIS410 dose escalation. All subjects completed the study except one subject in Part 3 (*) who terminated early but was still included in safety and efficacy analyses.\n\ntiters > 1:10 at baseline (8/46) and were excluded from the mITT population; among this group, detection of influenza RNA by qRT-PCR was confirmed for only 25% (2/8). The remaining five non-mITT population study subjects did not have confirmed establishment of infection by viral RNA detection or seroconversion, despite low baseline HAI titers (Fig. 1).\n\n### 3.2. Virological data\n\nViral load (VL) profiles by qRT-PCR and virus culture (TCID50) were\n\ncompared across treatment arms for Part 1 of the study. For subjects in the mITT population with confirmed infection, the VIS410-treatment group (2300 mg) demonstrated reduced mean and median viral shedding by qRT-PCR (Fig. 2A and C) and TCID50 (Fig. 2B and D) compared to placebo.\n\nVIS410 treatment was associated with a 76% reduction in median VL AUC by qRT-PCR (p = 0.024, Table 2) and significantly lower peak viral load (PVL) by qRT-PCR (p = 0.043, Table 2) compared to the placebo group. Similar VIS410 antiviral activity was observed by TCID50, with a 91% reduction in median VL AUC by TCID50 (p = 0.019, Table 2) and significantly lower PVL by TCID50 (p = 0.009, Table 2) for the VIS410 _vs_ . placebo group.\n\nViral load profiles were also evaluated for all Part1 subjects (ITT population, including those without confirmed virus infection) to eliminate potential bias from analysis of the mITT population subset alone. VIS410 treatment was associated with reduced mean viral shedding by qRT-PCR (Fig. 2E) and TCID50 (Fig. 2F).\n\nFinally, analysis of virus shedding from Parts 2 and 3 (open-label, VIS410 treatment only), demonstrated "
+      }
+    ],
+    "trace": [
+      "router: tier=small (Single experiment, clear methods, and data availability statement provided.) -> full agent loop",
+      "planner: study_type=challenge; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 7 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 7 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_longitudinal",
+      "inspect_data: 6 previews; 0 verified sources; budget_limited",
+      "resolve_provenance: 1 source origins; KB coverage=not_assessed",
+      "reconcile_fields: 8/9 fields supported; rejected []",
+      "review_sources: 0 source interpretations reviewed; 0 relevant call references",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "verifier: label DME (R6: data existence uncertain)",
+      "planner: study_type=challenge; run ['reader']; reflection: The previous attempt failed because the paper does not provide an explicit individual ID or a plan for assigning unique identifiers, which is essential for OPKC.",
+      "reader: 7 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 8 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "gate: ESCALATE: Required fields unresolved after targeted retries: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies; unsupported after re-plans: granularity; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1016_j_antiviral_2020_104763",
+    "doi": "10.1016/j.antiviral.2020.104763",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1016/j.antiviral.2020.104763"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "candidate",
+        "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+        "discovered_from": "https://doi.org/10.1016/j.antiviral.2020.104763",
+        "error": "dataset URL must use HTTPS on a supported public repository host"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

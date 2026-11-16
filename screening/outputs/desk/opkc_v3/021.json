@@ -1,0 +1,2056 @@
+{
+  "doi": "10.1093/cid/ciaa344",
+  "status": "pending_recovery",
+  "preparation": {
+    "doi": "10.1093/cid/ciaa344",
+    "requested_doi": "10.1093/cid/ciaa344",
+    "paper_id": "10_1093_cid_ciaa344",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": true,
+    "fidelity": 1.0,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1093_cid_ciaa344.json",
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1093_cid_ciaa344-ccb09480",
+    "created_at": "2026-11-15T23:43:43+00:00",
+    "paper_id": "10_1093_cid_ciaa344",
+    "paper": {
+      "doi": "10.1093/cid/ciaa344",
+      "title": "Antibody Responses to SARS-CoV-2 in Patients With Novel Coronavirus Disease 2019",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "urn:sha256:77b81946a90dffab149533fb6523f22a99f81b39eb076e41e5011224a628b8af",
+      "retrieved_at": "2026-11-13T21:15:27Z",
+      "content_hash": "sha256:01c70555a5c9c2705bc2115f6e6da5bb2a8c1abb8488c41cf5923dc79d8899d5"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: evidence or access verification unresolved"
+    },
+    "proposed_label": null,
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "unsupported_facts",
+        "facts": [
+          "granularity"
+        ],
+        "detail": "unsupported after re-plans: granularity"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "granularity"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "recovery_needed",
+      "tasks": [
+        {
+          "type": "recover_deciding_evidence",
+          "fields": [
+            "granularity"
+          ],
+          "status": "queued",
+          "question": "Retrieve evidence for deciding facts: granularity."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-7"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-4"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case.",
+            "section": "METHODS"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "new_data",
+        "evidence": [
+          {
+            "quote": "patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case.",
+            "section": "METHODS"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "individual_single_timepoint",
+        "evidence": [
+          {
+            "quote": "Of a total of 368 patients with COVID-19 admitted to the hospital (before 9 February 2020), 173 (47%) were enrolled in the study (Table 1).",
+            "section": "RESULTS"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "present",
+      "Biomarker": "present",
+      "BiomarkerQuantity": "present",
+      "AssayType": "present",
+      "Units": "present",
+      "DOI": "present",
+      "IndivID": "present",
+      "IndivSpecies": "present"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "RESULTS",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Demographic and Clinical Characteristics of Patients and Sample Cohort With COVID-19 in This Study",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Table 1 describes demographic and clinical characteristics but does not provide individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Cumulative incidence of seroconversion of antibodies against SARS-CoV-2 among patients with COVID-19 during the acute phase since illness onset. _A_ , Cumulative incidence of seroconversion of Ab, IgM, and IgG among 173 patients of this study. _P_ values were determined by log-rank test to compare different markers. _B_ , Profiling of sensitivity performance of RNA, Ab, IgM, and IgG in",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 1 presents cumulative incidence of seroconversion but does not provide individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "DISCUSSION",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Dynamic profiling of viral RNA and antibodies in representative patients with COVID-19 since onset of disease. The changes in the levels of RNA in upper respiratory specimens (nasal and/or throat swabs) and antibodies (Ab, IgM, and IgG) in plasma of 9 patients are presented. Among these cases, 6 were in normal to moderate illness condition ( _A_ ) and 3 were in critical condition ( _B_",
+          "error": null,
+          "status": "verified",
+          "relevance": "individual_kinetics",
+          "reason": null
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "DISCUSSION",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Average levels of antibodies against SARS-CoV-2 among patients with COVID-19 since illness onset. _A_ , Comparison of the average S/CO value between Ab, IgG, and IgM. Comparison of the average S/CO value ( _B_ ) and relative quantitative titer ( _C_ ) of the Ab test between critical and noncritical patients. The medians of antibody detection value (S/CO for tests of Ab, IgM, and IgG, f",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 3 presents average levels of antibodies but does not provide individual-level pathogen kinetics."
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "RESULTS",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Demographic and Clinical Characteristics of Patients and Sample Cohort With COVID-19 in This Study",
+          "head": [
+            [
+              "Total",
+              "Noncritical",
+              "Critical"
+            ],
+            [
+              "Number",
+              "173",
+              "141",
+              "32"
+            ],
+            [
+              "Gender, n (%)"
+            ],
+            [
+              "Male",
+              "84 (49)",
+              "63 (45)",
+              "21 (66)"
+            ],
+            [
+              "Female",
+              "89 (51)",
+              "78 (55)",
+              "11 (34)"
+            ],
+            [
+              "Age, median (IQR), years",
+              "48 (35\u201361)",
+              "41 (33\u201356)",
+              "64 (58\u201366)"
+            ],
+            [
+              "Epidemiological exposure (1 month), n (%)"
+            ],
+            [
+              "Been to Wuhan",
+              "116 (67)",
+              "92 (65)",
+              "24 (75)"
+            ],
+            [
+              "Unclear or others",
+              "57 (33)",
+              "49 (35)",
+              "8 (25)"
+            ],
+            [
+              "Comorbidities,an (%)",
+              "41 (24)",
+              "26 (18)",
+              "15 (47)"
+            ],
+            [
+              "Clinical outcome, n (%)"
+            ],
+            [
+              "Recovery",
+              "62 (36)",
+              "54 (38)",
+              "8 (25)"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Cumulative incidence of seroconversion of antibodies against SARS-CoV-2 among patients with COVID-19 during the acute phase since illness onset. _A_ , Cumulative incidence of seroconversion of Ab, IgM, and IgG among 173 patients of this study. _P_ values were determined by log-rank test to compare different markers. _B_ , Profiling of sensitivity performance of RNA, Ab, IgM, and IgG in",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "DISCUSSION",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Dynamic profiling of viral RNA and antibodies in representative patients with COVID-19 since onset of disease. The changes in the levels of RNA in upper respiratory specimens (nasal and/or throat swabs) and antibodies (Ab, IgM, and IgG) in plasma of 9 patients are presented. Among these cases, 6 were in normal to moderate illness condition ( _A_ ) and 3 were in critical condition ( _B_",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "DISCUSSION",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Average levels of antibodies against SARS-CoV-2 among patients with COVID-19 since illness onset. _A_ , Comparison of the average S/CO value between Ab, IgG, and IgM. Comparison of the average S/CO value ( _B_ ) and relative quantitative titer ( _C_ ) of the Ab test between critical and noncritical patients. The medians of antibody detection value (S/CO for tests of Ab, IgM, and IgG, f",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "Table 1 describes demographic and clinical characteristics but does not provide individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 1 presents cumulative incidence of seroconversion but does not provide individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "individual_kinetics",
+          "id_column": "Total",
+          "time_column": "Critical",
+          "value_column": "Noncritical",
+          "reason": "Figure 2 shows dynamic profiling of viral RNA and antibodies in representative patients, with individual-level measurements over time."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 3 presents average levels of antibodies but does not provide individual-level pathogen kinetics."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.1093/cid/ciaa344",
+            "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciaa344"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "table",
+            "section": "RESULTS",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** Demographic and Clinical Characteristics of Patients and Sample Cohort With COVID-19 in This Study"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Cumulative incidence of seroconversion of antibodies against SARS-CoV-2 among patients with COVID-19 during the acute phase since illness onset. _A_ , Cumulative incidence of seroconversion of Ab, IgM, and IgG among 173 patients of this study. _P_ values were determined by log-rank test to compare different markers. _B_ , Profiling of sensitivity performance of RNA, Ab, IgM, and IgG in"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "DISCUSSION",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** Dynamic profiling of viral RNA and antibodies in representative patients with COVID-19 since onset of disease. The changes in the levels of RNA in upper respiratory specimens (nasal and/or throat swabs) and antibodies (Ab, IgM, and IgG) in plasma of 9 patients are presented. Among these cases, 6 were in normal to moderate illness condition ( _A_ ) and 3 were in critical condition ( _B_"
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "DISCUSSION",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** Average levels of antibodies against SARS-CoV-2 among patients with COVID-19 since illness onset. _A_ , Comparison of the average S/CO value between Ab, IgG, and IgM. Comparison of the average S/CO value ( _B_ ) and relative quantitative titer ( _C_ ) of the Ab test between critical and noncritical patients. The medians of antibody detection value (S/CO for tests of Ab, IgM, and IgG, f"
+          }
+        ]
+      },
+      "last_replan": 2,
+      "last_new_previews": 0,
+      "followup_previews": 0,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [],
+          "new_previews": 0
+        },
+        {
+          "replan": 2,
+          "fields": [],
+          "new_previews": 0
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1093/cid/ciaa344",
+          "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciaa344"
+        }
+      ],
+      "verified_sources": 1
+    },
+    "necessary_evidence": {
+      "Pathogen": [
+        {
+          "quote": "A confirmed COVID-19 case and the clinical classification were defined based on the _New Coronavirus Pneumonia Prevention and Control Program_ (4th edition) published by the National Health Commission of China.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "All enrolled cases were confirmed to be infected with SARS-CoV-2 by use of real-time RT-PCR on samples from the respiratory tract.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "TimeDays": [
+        {
+          "quote": "Days after onset",
+          "tool_call_id": "locator-inspect-2"
+        },
+        {
+          "quote": "Days after onsetAb 173 163 99 30 6 1 1 1 0IgM 173 166 112 40 9 3 1 1 0IgG 173 167 119 49 13 6 2 1 0Cumulative seroconversion (%)<!-- End of picture text -->",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "The median time to Ab, IgM, and IgG seroconversion was 11, 12, and 14 days, respectively.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "One of 2 patients tested on the onset day was seropositive.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "Biomarker": [
+        {
+          "quote": "Relative Antibody Binding Signal (S/CO); RNA (qPCR CT value)",
+          "tool_call_id": "locator-inspect-2"
+        },
+        {
+          "quote": "Further analyses demonstrated that, in patients with undetectable RNA in their respiratory tract samples collected during day 1\u20133, day 4\u20137, day 8\u201314 and day 15\u201339 from onset, 28.6% (2/7), 53.6% (15/28), 98.2% (56/57), and 100% (30/30) had d",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Furthermore, combined use of the RNA and Ab test markedly improved the sensitivities of pathogenic diagnosis of COVID-19 in patients at different phases (Table 2).",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "In the early phase of illness within 7 day from onset, the RNA test had the highest sensitivity of 66.7%, whereas the antibody assays only had a positive rate of 38.3% (Table 2).",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "BiomarkerQuantity": [
+        {
+          "quote": "The median age of the study patients was 48 years (IQR, 35\u201361 years) and 51.4% were female.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "||Total|Noncritical|Critical| |---|---|---|---| |Number|173|141|32| |Gender, n (%)|||| |Male|84 (49)|63 (45)|21 (66)| |Female|89 (51)|78 (55)|11 (34)| |Age, median (IQR), years|48 (35\u201361)|41 (33\u201356)|64 (58\u201366)| |Epidemiological exposure (1 ",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "RNA negative samples are denoted with a CT of 45.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "AssayType": [
+        {
+          "quote": "immunosorbent assay (ELISA) kits supplied by Beijing Wantai Biological Pharmacy Enterprise Co, Ltd, according to the manufacturer\u2019s instructions.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Abbreviations: COVID-19, coronavirus disease 2019; CT, computed tomography; IQR, interquartile range; NS, nasal swabs; rRT-PCR, real-time reverse transcriptase\u2013polymerase chain reaction; TS, throat swabs. aComorbidities included hypertensio",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "The Ab, IgM antibody, and IgG antibody against SARSCoV-2 in plasma samples were tested using enzyme-linked",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "Units": [
+        {
+          "quote": "S/CO; CT value",
+          "tool_call_id": "locator-inspect-2"
+        },
+        {
+          "quote": "For further exploration, we determined the relative Ab titer of these samples (expressed as relative optical density) by serial dilution measurements of each sample.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "The cutoff values for antibody tests were S/CO = 1 (plotted at left _y_ axis) and CT = 40 for RNA detection (plotted at right _y_ axis).",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "RNA negative samples are denoted with a CT of 45.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "DOI": [
+        {
+          "quote": "10.1093/cid/ciaa344",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "IndivID": [
+        {
+          "quote": "The first positive time point of RNA tests appeared earlier than that of the Ab test in 7 of 9 patients, except for case 185 (Ab was detectable 2 days earlier than RNA) and case 111 (on the same day).",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Case 47 (25-year, female, non-critical) Case 111 (56-year, female, non-critical) Case 141 (66-year, female, non-critical)Ab IgM IgG RNA Ab IgM IgG RNA Ab IgM IgG RNA40 d5d6 50 40 d7/d7 50 40 d3 d6 5030 40 30 40 30 4030 30 3020 20 2020 20 20",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "IndivSpecies": [
+        {
+          "quote": "Patients were classified as being in a critical illness condition with the presence of ARDS or oxygen saturation less than 93% and who required mechanical ventilation either invasively or noninvasively.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "For all enrolled patients, the date of illness onset, clinical classification, RNA testing results during the hospitalization period, and personal demographic information were obtained from the clinical records.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Written informed consent was obtained from each enrolled patient.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ]
+    },
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Case numbers (e.g., case 185, case 111) are used to identify individual patients in the study.",
+        "evidence": [
+          {
+            "quote": "The first positive time point of RNA tests appeared earlier than that of the Ab test in 7 of 9 patients, except for case 185 (Ab was detectable 2 days earlier than RNA) and case 111 (on the same day).",
+            "section": "RESULTS"
+          },
+          {
+            "quote": "Case 47 (25-year, female, non-critical) Case 111 (56-year, female, non-critical) Case 141 (66-year, female, non-critical)Ab IgM IgG RNA Ab IgM IgG RNA Ab IgM IgG RNA40 d5d6 50 40 d7/d7 50 40 d3 d6 5030 40 30 40 30 4030 30 3020 20 2020 20 2010 10 10 10 10 100 0",
+            "section": "DISCUSSION"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "The study is identified by the DOI 10.1093/cid/ciaa344.",
+        "evidence": [
+          {
+            "quote": "10.1093/cid/ciaa344",
+            "section": "METHODS"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {
+      "Pathogen": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "A confirmed COVID-19 case and the clinical classification were defined based on the _New Coronavirus Pneumonia Prevention and Control Program_ (4th edition) published by the National Health Commission of China.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "All enrolled cases were confirmed to be infected with SARS-CoV-2 by use of real-time RT-PCR on samples from the respiratory tract.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "TimeDays": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Days after onset",
+            "tool_call_id": "locator-inspect-2"
+          },
+          {
+            "quote": "Days after onsetAb 173 163 99 30 6 1 1 1 0IgM 173 166 112 40 9 3 1 1 0IgG 173 167 119 49 13 6 2 1 0Cumulative seroconversion (%)<!-- End of picture text -->",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "The median time to Ab, IgM, and IgG seroconversion was 11, 12, and 14 days, respectively.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "One of 2 patients tested on the onset day was seropositive.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Biomarker": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Relative Antibody Binding Signal (S/CO); RNA (qPCR CT value)",
+            "tool_call_id": "locator-inspect-2"
+          },
+          {
+            "quote": "Further analyses demonstrated that, in patients with undetectable RNA in their respiratory tract samples collected during day 1\u20133, day 4\u20137, day 8\u201314 and day 15\u201339 from onset, 28.6% (2/7), 53.6% (15/28), 98.2% (56/57), and 100% (30/30) had d",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Furthermore, combined use of the RNA and Ab test markedly improved the sensitivities of pathogenic diagnosis of COVID-19 in patients at different phases (Table 2).",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "In the early phase of illness within 7 day from onset, the RNA test had the highest sensitivity of 66.7%, whereas the antibody assays only had a positive rate of 38.3% (Table 2).",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "BiomarkerQuantity": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "The median age of the study patients was 48 years (IQR, 35\u201361 years) and 51.4% were female.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "||Total|Noncritical|Critical| |---|---|---|---| |Number|173|141|32| |Gender, n (%)|||| |Male|84 (49)|63 (45)|21 (66)| |Female|89 (51)|78 (55)|11 (34)| |Age, median (IQR), years|48 (35\u201361)|41 (33\u201356)|64 (58\u201366)| |Epidemiological exposure (1 ",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "RNA negative samples are denoted with a CT of 45.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "AssayType": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "immunosorbent assay (ELISA) kits supplied by Beijing Wantai Biological Pharmacy Enterprise Co, Ltd, according to the manufacturer\u2019s instructions.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Abbreviations: COVID-19, coronavirus disease 2019; CT, computed tomography; IQR, interquartile range; NS, nasal swabs; rRT-PCR, real-time reverse transcriptase\u2013polymerase chain reaction; TS, throat swabs. aComorbidities included hypertensio",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "The Ab, IgM antibody, and IgG antibody against SARSCoV-2 in plasma samples were tested using enzyme-linked",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Units": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "S/CO; CT value",
+            "tool_call_id": "locator-inspect-2"
+          },
+          {
+            "quote": "For further exploration, we determined the relative Ab titer of these samples (expressed as relative optical density) by serial dilution measurements of each sample.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "The cutoff values for antibody tests were S/CO = 1 (plotted at left _y_ axis) and CT = 40 for RNA detection (plotted at right _y_ axis).",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "RNA negative samples are denoted with a CT of 45.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "DOI": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "10.1093/cid/ciaa344",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivID": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "The first positive time point of RNA tests appeared earlier than that of the Ab test in 7 of 9 patients, except for case 185 (Ab was detectable 2 days earlier than RNA) and case 111 (on the same day).",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Case 47 (25-year, female, non-critical) Case 111 (56-year, female, non-critical) Case 141 (66-year, female, non-critical)Ab IgM IgG RNA Ab IgM IgG RNA Ab IgM IgG RNA40 d5d6 50 40 d7/d7 50 40 d3 d6 5030 40 30 40 30 4030 30 3020 20 2020 20 20",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivSpecies": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Patients were classified as being in a critical illness condition with the presence of ARDS or oxygen saturation less than 93% and who required mechanical ventilation either invasively or noninvasively.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "For all enrolled patients, the date of illness onset, clinical classification, RNA testing results during the hospitalization period, and personal demographic information were obtained from the clinical records.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Written informed consent was obtained from each enrolled patient.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      }
+    },
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "ready",
+        "missing_fields": [],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "uncertain",
+        "label": "DME",
+        "rule": "Scientific eligibility evidence unresolved",
+        "deciding": [
+          "granularity"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "complete",
+      "new_context_hits": 7,
+      "rejected_fields": [],
+      "missing_reasons": {},
+      "context_tool_call_id": "reader-reconcile2-1",
+      "source_tool_call_ids": [
+        "locator-inspect-2"
+      ],
+      "evidence_choices": {
+        "Pathogen": [
+          {
+            "quote": "A confirmed COVID-19 case and the clinical classification were defined based on the _New Coronavirus Pneumonia Prevention and Control Program_ (4th edition) published by the National Health Commission of China.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Pathogen:0"
+          },
+          {
+            "quote": "Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Pathogen:1"
+          },
+          {
+            "quote": "All enrolled cases were confirmed to be infected with SARS-CoV-2 by use of real-time RT-PCR on samples from the respiratory tract.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Pathogen:2"
+          }
+        ],
+        "TimeDays": [
+          {
+            "quote": "Days after onset",
+            "tool_call_id": "locator-inspect-2",
+            "evidence_id": "TimeDays:0"
+          },
+          {
+            "quote": "Days after onsetAb 173 163 99 30 6 1 1 1 0IgM 173 166 112 40 9 3 1 1 0IgG 173 167 119 49 13 6 2 1 0Cumulative seroconversion (%)<!-- End of picture text -->",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "TimeDays:1"
+          },
+          {
+            "quote": "The median time to Ab, IgM, and IgG seroconversion was 11, 12, and 14 days, respectively.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "TimeDays:2"
+          },
+          {
+            "quote": "One of 2 patients tested on the onset day was seropositive.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "TimeDays:3"
+          }
+        ],
+        "Biomarker": [
+          {
+            "quote": "Relative Antibody Binding Signal (S/CO); RNA (qPCR CT value)",
+            "tool_call_id": "locator-inspect-2",
+            "evidence_id": "Biomarker:0"
+          },
+          {
+            "quote": "Further analyses demonstrated that, in patients with undetectable RNA in their respiratory tract samples collected during day 1\u20133, day 4\u20137, day 8\u201314 and day 15\u201339 from onset, 28.6% (2/7), 53.6% (15/28), 98.2% (56/57), and 100% (30/30) had d",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Biomarker:1"
+          },
+          {
+            "quote": "Furthermore, combined use of the RNA and Ab test markedly improved the sensitivities of pathogenic diagnosis of COVID-19 in patients at different phases (Table 2).",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Biomarker:2"
+          },
+          {
+            "quote": "In the early phase of illness within 7 day from onset, the RNA test had the highest sensitivity of 66.7%, whereas the antibody assays only had a positive rate of 38.3% (Table 2).",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Biomarker:3"
+          }
+        ],
+        "BiomarkerQuantity": [
+          {
+            "quote": "The median age of the study patients was 48 years (IQR, 35\u201361 years) and 51.4% were female.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "BiomarkerQuantity:0"
+          },
+          {
+            "quote": "||Total|Noncritical|Critical| |---|---|---|---| |Number|173|141|32| |Gender, n (%)|||| |Male|84 (49)|63 (45)|21 (66)| |Female|89 (51)|78 (55)|11 (34)| |Age, median (IQR), years|48 (35\u201361)|41 (33\u201356)|64 (58\u201366)| |Epidemiological exposure (1 ",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "BiomarkerQuantity:1"
+          },
+          {
+            "quote": "RNA negative samples are denoted with a CT of 45.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "BiomarkerQuantity:2"
+          }
+        ],
+        "AssayType": [
+          {
+            "quote": "immunosorbent assay (ELISA) kits supplied by Beijing Wantai Biological Pharmacy Enterprise Co, Ltd, according to the manufacturer\u2019s instructions.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "AssayType:0"
+          },
+          {
+            "quote": "Abbreviations: COVID-19, coronavirus disease 2019; CT, computed tomography; IQR, interquartile range; NS, nasal swabs; rRT-PCR, real-time reverse transcriptase\u2013polymerase chain reaction; TS, throat swabs. aComorbidities included hypertensio",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "AssayType:1"
+          },
+          {
+            "quote": "The Ab, IgM antibody, and IgG antibody against SARSCoV-2 in plasma samples were tested using enzyme-linked",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "AssayType:2"
+          }
+        ],
+        "Units": [
+          {
+            "quote": "S/CO; CT value",
+            "tool_call_id": "locator-inspect-2",
+            "evidence_id": "Units:0"
+          },
+          {
+            "quote": "For further exploration, we determined the relative Ab titer of these samples (expressed as relative optical density) by serial dilution measurements of each sample.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Units:1"
+          },
+          {
+            "quote": "The cutoff values for antibody tests were S/CO = 1 (plotted at left _y_ axis) and CT = 40 for RNA detection (plotted at right _y_ axis).",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Units:2"
+          },
+          {
+            "quote": "RNA negative samples are denoted with a CT of 45.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Units:3"
+          }
+        ],
+        "DOI": [
+          {
+            "quote": "10.1093/cid/ciaa344",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "DOI:0"
+          }
+        ],
+        "IndivID": [
+          {
+            "quote": "The first positive time point of RNA tests appeared earlier than that of the Ab test in 7 of 9 patients, except for case 185 (Ab was detectable 2 days earlier than RNA) and case 111 (on the same day).",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivID:0"
+          },
+          {
+            "quote": "Case 47 (25-year, female, non-critical) Case 111 (56-year, female, non-critical) Case 141 (66-year, female, non-critical)Ab IgM IgG RNA Ab IgM IgG RNA Ab IgM IgG RNA40 d5d6 50 40 d7/d7 50 40 d3 d6 5030 40 30 40 30 4030 30 3020 20 2020 20 20",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivID:1"
+          }
+        ],
+        "IndivSpecies": [
+          {
+            "quote": "Patients were classified as being in a critical illness condition with the presence of ARDS or oxygen saturation less than 93% and who required mechanical ventilation either invasively or noninvasively.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivSpecies:0"
+          },
+          {
+            "quote": "For all enrolled patients, the date of illness onset, clinical classification, RNA testing results during the hospitalization period, and personal demographic information were obtained from the clinical records.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivSpecies:1"
+          },
+          {
+            "quote": "Written informed consent was obtained from each enrolled patient.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivSpecies:2"
+          }
+        ]
+      }
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "conflicts with verified individual-level source locator-inspect-2",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "84296ff1503b9c330dd8b7b237bda6b5dcf696fbae3fe6c38c80ca40eef91d27"
+        },
+        {
+          "cycle": 2,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "conflicts with verified individual-level source locator-inspect-2",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "055abede6ef5052f60e33bd2aedaec412faf378708370a934e59539387e9464a"
+        }
+      ],
+      "stop_reason": "replan_budget_exhausted"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "granularity: conflicts with verified individual-level source locator-inspect-2",
+      "No supported label yet. Verification recovery queued; no final label. Retrieve evidence for deciding facts: granularity."
+    ],
+    "confidence": {
+      "score": 0.4,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 2,
+        "critic_agreed": null,
+        "unsupported_facts": 1,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "unsupported after re-plans: granularity",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "No supported label yet. Verification recovery queued; no final label. Retrieve evidence for deciding facts: granularity.",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 44,
+      "by_model": {
+        "qwen3:8b": 11,
+        "qwen3:14b": 32,
+        "qwen3.8:latest": 1
+      },
+      "prompt_tokens": 134138,
+      "output_tokens": 8772,
+      "seconds": 401.87699007987976
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 2,
+      "reflections": [
+        "The previous attempt failed because the granularity of the data may not align with verified individual-level source requirements; ensure that individual-level tracking and required fields are explicitly confirmed in the paper.",
+        "The previous attempt failed because the granularity of the data may not align with verified individual-level source requirements; ensure that individual-level tracking and required fields are explicitly confirmed in the paper."
+      ],
+      "debate": []
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Patients\n\nA confirmed COVID-19 case and the clinical classification were defined based on the _New Coronavirus Pneumonia Prevention and Control Program_ (4th edition) published by the National Health Commission of China. Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case. Patients were classified as being in a critical illness condition with the presence of ARDS or oxygen saturation less than 93% and who required mechanical ventilation either invasively or noninvasively. This study enrolled a total of 173 patients with COVID-19 who were admitted to the Shenzhen Third People\u2019s Hospital between 11 Janurary and 9 February 2020, and who were willing to donate their blood samples. All enrolled cases were confirmed to be infected with SARS-CoV-2 by use of real-time RT-PCR on samples from the respiratory tract. For all enrolled patients, the date of illness onset, clinical classification, RNA testing results during the hospitalization period, and personal demographic information were obtained from the clinical records. This study was reviewed and approved by the Medical Ethical Committee of Shenzhen Third People\u2019s Hospital (2020-0018). Written informed consent was obtained from each enrolled patient.\n\n### Antibody Measurement\n\nThe Ab, IgM antibody, and IgG antibody against SARSCoV-2 in plasma samples were tested using enzyme-linked\n\nimmunosorbent assay (ELISA) kits supplied by Beijing Wantai Biological Pharmacy Enterprise Co, Ltd, according to the manufacturer\u2019s instructions. Briefly, the ELISA for Ab detection was developed based on a double-antigen sandwich immunoassay (Ab-ELISA), using mammalian cell\u2013expressed recombinant antigens containing the receptor binding domain (RBD) of the spike protein of SARS-CoV-2 as the immobilized and horseradish peroxidase\u2013conjugated antigen. The IgM \u03bc-chain capture method (IgM-ELISA) was used to detect the IgM antibodies, using the same HRP-conjugate RBD antigen as the Ab-ELISA. The IgG antibodies were tested using an indirect ELISA kit (IgG-ELISA) based on a recombinant nucleoprotein. The specificity of the assays for Ab, IgM, and IgG was determined to be 99.1% (211/213), 98.6% (210/213), and 99.0% (195/197) by testing of samples collected from healthy individuals before the outbreak of SARS-CoV-2.\n\n### Statistical Analysis\n\nFor continuous variables, means with SDs were used for normally distributed data and medians with interquartile ranges (IQRs) were used for non\u2013normally distributed data. Cumulative seroconversion rates were calculated by using the Kaplan-Meier method. The association between antibody level and severity of illness was estimated by a generalized estimating equations (GEE) model with logit link function. All statistical analyses were conducted using SAS version 9.4 (SAS Institute, Cary, NC)."
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Characterization of Patients\n\nOf a total of 368 patients with COVID-19 admitted to the hospital (before 9 February 2020), 173 (47%) were enrolled in the study (Table 1). The median age of the study patients was 48 years (IQR, 35\u201361 years) and 51.4% were female. There were 116 (67%) patients who had a clear epidemiological travel/residence history in Wuhan. Among them, 32 (18.5%) were in a critical illness condition. By 19 February, a total of 62 patients (35.8%) had recovered and were discharged from the hospital and 2 (1.1%) patients had died with underlying chronic disease.\n\n### Seroconversion of Antibodies Against SARS-CoV-2 in Patients With COVID-19\n\nA total of 535 plasma samples collected during the hospitalization period of the 173 patients were tested for antibodies against SARS-CoV-2. The seroconversion rates for Ab, IgM, and IgG were 93.1% (161/173), 82.7% (143/173), and 64.7% (112/173), respectively (Table 1). Twelve patients who remained seronegative for Ab testing, possibly because their samples were all collected at the early stage of illness (10 samples earlier than day 10, the other 2 samples on days 11 and 13 after onset). The cumulative seroconversion curve showed that the rate for both Ab and IgM reached 100% at approximately 1 month after\n\n2028 \u2022 **cid 2020:71 (15 October)** \u2022 Zhao et al\n\n**Table 1.** Demographic and Clinical Characteristics of Patients and Sample Cohort With COVID-19 in This Study**\n\n||Total|Noncritical|Critical|\n|---|---|---|---|\n|Number|173|141|32|\n|Gender, n (%)||||\n|Male|84 (49)|63 (45)|21 (66)|\n|Female|89 (51)|78 (55)|11 (34)|\n|Age, median (IQR), years|48 (35\u201361)|41 (33\u201356)|64 (58\u201366)|\n|Epidemiological exposure (1 month), n (%)||||\n|Been to Wuhan|116 (67)|92 (65)|24 (75)|\n|Unclear or others|57 (33)|49 (35)|8 (25)|\n|Comorbidities,an (%)|41 (24)|26 (18)|15 (47)|\n|Clinical outcome, n (%)||||\n|Recovery|62 (36)|54 (38)|8 (25)|\n|Still in hospital|109 (63)|89 (62)|22 (69)|\n|Death|2 (1.2)|0|2 (6.3)|\n|RNA-confirmed time since onset, median (IQR),bdays|4 (3\u20136)|4 (3\u20136)|6 (4\u201310)|\n|Days since onset of first sample for antibody test, median (IQR)c|7 (5\u201310)|7 (5\u20139)|10 (6\u201316)|\n|RNA (TS/NS) at the involved first sample, n (%)||||\n|Positive|89 (51)|73 (52)|16 (50)|\n|Negative|65 (38)|55 (39)|10 (31)|\n|No data|19 (11)|13 (9.2)|6 (19)|\n|rRT-PCR CT, median (IQR)|29 (25\u201331)|29 (24\u201332)|29 (28\u201331)|\n|No. of antibody tested samples||||\n|Of each case, median (IQR)|3 (2\u20134)|3 (2\u20134)|4 (3\u20135)|\n|Total|535|404|131|\n\nData are presented as medians (IQRs) and n (%). Abbreviations: COVID-19, coronavirus disease 2019; CT, computed tomography; IQR, interquartile range; NS, nasal swabs; rRT-PCR, real-time reverse transcriptase\u2013polymerase chain reaction; TS, throat swabs. aComorbidities included hypertension (n = 20), diabetes (n = 11), coronary heart disease (n = 3), chronic hepatitis B infection (n = 5), tumors (n = 2), obstructive sleep apnea syndrome (n = 1), chronic bronchitis (n = 1), hyperlipidemia (n = 1), renal insufficiency (n = 1), "
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "References",
+              "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/situation-reports"
+            },
+            {
+              "section": "References",
+              "url": "https://doi"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1016/S01406736(20"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://doi.org/10.1093/cid/ciaa344"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1093/cid/ciaa344",
+              "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciaa344"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://doi.org/10.1093/cid/ciaa344",
+          "file": "Table 1",
+          "sheet": "Table 1"
+        },
+        "result": {
+          "error": "file is not an acquired artifact for this paper"
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "References",
+              "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/situation-reports"
+            },
+            {
+              "section": "References",
+              "url": "https://doi"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1016/S01406736(20"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Discussion"
+        },
+        "result": "The present data show that typical antibody responses to acute viral infection are wildly induced in patients with COVID-19. As expected, the Ab was first detected, followed by IgM and IgG. The seroconversion rate and the antibody levels increased rapidly during the first 2 weeks, the cumulative seropositive rate reached 50% on the 11th day and 100% on the 39th day. The seroconversion time of Ab and IgM and IgG antibodies appeared consecutively ( _P_ < .05), with a median seroconversion day of 11, 12, and 14, respectively. Due to the lack of blood samples collected from patients in the later stage of illness, how long the antibodies could last remains unknown. Our results demonstrate an excellent sensitivity of the Ab test in detection of patients\u2019 samples from 1 week after onset. Notably, even in the early stages of the illness within 1 week, some patients with undetectable RNA could be screened through Ab testing. Combining RNA and antibody tests significantly raised the sensitivity for detecting patients with SARS-CoV-2 ( _P_ < .001). These findings indicate that serological testing be an important supplement to RNA detection during the illness course.\n\nTo date, the confirmation of diagnosis of SARS-CoV-2 infection entirely depends on viral RNA testing. Even though it has high analytical sensitivity, the real-world performance of RNA test is not conclusive. Many suspected patients had to be tested for several days with multiple samples before a confirmed diagnosis was made, and during this waiting time they might not have been prioritized to receive relevant treatment and quarantine management [3]. These problems impede the timely diagnosis of SARS-CoV-2 infection, which is important for taking relevant actions to limit the damage of the current outbreak. Our study provided robust evidence that (1) the acute antibody response in patients with SARS-CoV-2 is very similar to many other acute viral infections, (2) serological testing can be a powerful approach in achieving timely diagnosis, and (3) the total antibody (Ab) test is more sensitive than IgM and IgG testing for detection of SARS-CoV-2 infection.\n\nThus, antibody testing might play vital roles in the following settings: (1) for suspected patients at the initial visit or clinically diagnosed patients who have not been confirmed by RNA testing, the positive result of antibody increases the confidence to make a COVID-19 diagnosis; (2) for healthy close contacts who are in the quarantine period, he/she should be deemed as a probable carriers if antibody positive, then the RNA should\n\nAntibody Responses in COVID-19 Patients \u2022 **cid 2020:71 (15 October)** \u2022 2031\n\n**A**\n\nCase 47 (25-year, female, non-critical) Case 111 (56-year, female, non-critical) Case 141 (66-year, female, non-critical)Ab IgM IgG RNA Ab IgM IgG RNA Ab IgM IgG RNA40 d5d6 50 40 d7/d7 50 40 d3 d6 5030 40 30 40 30 4030 30 3020 20 2020 20 2010 10 10 10 10 100 0 0 0 0 00 5 10 15 20 25 0 5 10 15 20 25 0 5 10 15 20 25Case 185 (73-y"
+      },
+      {
+        "id": "locator-0-8",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "References",
+              "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/situation-reports"
+            },
+            {
+              "section": "References",
+              "url": "https://doi"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/"
+            },
+            {
+              "section": "References",
+              "url": "https://doi.org/10.1016/S01406736(20"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "METHODS",
+          "RESULTS",
+          "DISCUSSION",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Patients\n\nA confirmed COVID-19 case and the clinical classification were defined based on the _New Coronavirus Pneumonia Prevention and Control Program_ (4th edition) published by the National Health Commission of China. Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case. Patients were classified as being in a critical illness condition with the presence of ARDS or oxygen saturation less than 93% and who required mechanical ventilation either invasively or noninvasively. This study enrolled a total of 173 patients with COVID-19 who were admitted to the Shenzhen Third People\u2019s Hospital between 11 Janurary and 9 February 2020, and who were willing to donate their blood samples. All enrolled cases were confirmed to be infected with SARS-CoV-2 by use of real-time RT-PCR on samples from the respiratory tract. For all enrolled patients, the date of illness onset, clinical classification, RNA testing results during the hospitalization period, and personal demographic information were obtained from the clinical records. This study was reviewed and approved by the Medical Ethical Committee of Shenzhen Third People\u2019s Hospital (2020-0018). Written informed consent was obtained from each enrolled patient.\n\n### Antibody Measurement\n\nThe Ab, IgM antibody, and IgG antibody against SARSCoV-2 in plasma samples were tested using enzyme-linked\n\nimmunosorbent assay (ELISA) kits supplied by Beijing Wantai Biological Pharmacy Enterprise Co, Ltd, according to the manufacturer\u2019s instructions. Briefly, the ELISA for Ab detection was developed based on a double-antigen sandwich immunoassay (Ab-ELISA), using mammalian cell\u2013expressed recombinant antigens containing the receptor binding domain (RBD) of the spike protein of SARS-CoV-2 as the immobilized and horseradish peroxidase\u2013conjugated antigen. The IgM \u03bc-chain capture method (IgM-ELISA) was used to detect the IgM antibodies, using the same HRP-conjugate RBD antigen as the Ab-ELISA. The IgG antibodies were tested using an indirect ELISA kit (IgG-ELISA) based on a recombinant nucleoprotein. The specificity of the assays for Ab, IgM, and IgG was determined to be 99.1% (211/213), 98.6% (210/213), and 99.0% (195/197) by testing of samples collected from healthy individuals before the outbreak of SARS-CoV-2.\n\n### Statistical Analysis\n\nFor continuous variables, means with SDs were used for normally distributed data and medians with interquartile ranges (IQRs) were used for non\u2013normally distributed data. Cumulative seroconversion rates were calculated by using the Kaplan-Meier method. The association between antibody level and severity of illness was estimated by a generalized estimating equations (GEE) model with logit link function. All statistical analyses were conducted using SAS version 9.4 (SAS Institute, Cary, NC)."
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "RESULTS"
+        },
+        "result": "### Characterization of Patients\n\nOf a total of 368 patients with COVID-19 admitted to the hospital (before 9 February 2020), 173 (47%) were enrolled in the study (Table 1). The median age of the study patients was 48 years (IQR, 35\u201361 years) and 51.4% were female. There were 116 (67%) patients who had a clear epidemiological travel/residence history in Wuhan. Among them, 32 (18.5%) were in a critical illness condition. By 19 February, a total of 62 patients (35.8%) had recovered and were discharged from the hospital and 2 (1.1%) patients had died with underlying chronic disease.\n\n### Seroconversion of Antibodies Against SARS-CoV-2 in Patients With COVID-19\n\nA total of 535 plasma samples collected during the hospitalization period of the 173 patients were tested for antibodies against SARS-CoV-2. The seroconversion rates for Ab, IgM, and IgG were 93.1% (161/173), 82.7% (143/173), and 64.7% (112/173), respectively (Table 1). Twelve patients who remained seronegative for Ab testing, possibly because their samples were all collected at the early stage of illness (10 samples earlier than day 10, the other 2 samples on days 11 and 13 after onset). The cumulative seroconversion curve showed that the rate for both Ab and IgM reached 100% at approximately 1 month after\n\n2028 \u2022 **cid 2020:71 (15 October)** \u2022 Zhao et al\n\n**Table 1.** Demographic and Clinical Characteristics of Patients and Sample Cohort With COVID-19 in This Study**\n\n||Total|Noncritical|Critical|\n|---|---|---|---|\n|Number|173|141|32|\n|Gender, n (%)||||\n|Male|84 (49)|63 (45)|21 (66)|\n|Female|89 (51)|78 (55)|11 (34)|\n|Age, median (IQR), years|48 (35\u201361)|41 (33\u201356)|64 (58\u201366)|\n|Epidemiological exposure (1 month), n (%)||||\n|Been to Wuhan|116 (67)|92 (65)|24 (75)|\n|Unclear or others|57 (33)|49 (35)|8 (25)|\n|Comorbidities,an (%)|41 (24)|26 (18)|15 (47)|\n|Clinical outcome, n (%)||||\n|Recovery|62 (36)|54 (38)|8 (25)|\n|Still in hospital|109 (63)|89 (62)|22 (69)|\n|Death|2 (1.2)|0|2 (6.3)|\n|RNA-confirmed time since onset, median (IQR),bdays|4 (3\u20136)|4 (3\u20136)|6 (4\u201310)|\n|Days since onset of first sample for antibody test, median (IQR)c|7 (5\u201310)|7 (5\u20139)|10 (6\u201316)|\n|RNA (TS/NS) at the involved first sample, n (%)||||\n|Positive|89 (51)|73 (52)|16 (50)|\n|Negative|65 (38)|55 (39)|10 (31)|\n|No data|19 (11)|13 (9.2)|6 (19)|\n|rRT-PCR CT, median (IQR)|29 (25\u201331)|29 (24\u201332)|29 (28\u201331)|\n|No. of antibody tested samples||||\n|Of each case, median (IQR)|3 (2\u20134)|3 (2\u20134)|4 (3\u20135)|\n|Total|535|404|131|\n\nData are presented as medians (IQRs) and n (%). Abbreviations: COVID-19, coronavirus disease 2019; CT, computed tomography; IQR, interquartile range; NS, nasal swabs; rRT-PCR, real-time reverse transcriptase\u2013polymerase chain reaction; TS, throat swabs. aComorbidities included hypertension (n = 20), diabetes (n = 11), coronary heart disease (n = 3), chronic hepatitis B infection (n = 5), tumors (n = 2), obstructive sleep apnea syndrome (n = 1), chronic bronchitis (n = 1), hyperlipidemia (n = 1), renal insufficiency (n = 1), "
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Patients\n\nA confirmed COVID-19 case and the clinical classification were defined based on the _New Coronavirus Pneumonia Prevention and Control Program_ (4th edition) published by the National Health Commission of China. Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case. Patients were classified as being in a critical illness condition with the presence of ARDS or oxygen saturation less than 93% and who required mechanical ventilation either invasively or noninvasively. This study enrolled a total of 173 patients with COVID-19 who were admitted to the Shenzhen Third People\u2019s Hospital between 11 Janurary and 9 February 2020, and who were willing to donate their blood samples. All enrolled cases were confirmed to be infected with SARS-CoV-2 by use of real-time RT-PCR on samples from the respiratory tract. For all enrolled patients, the date of illness onset, clinical classification, RNA testing results during the hospitalization period, and personal demographic information were obtained from the clinical records. This study was reviewed and approved by the Medical Ethical Committee of Shenzhen Third People\u2019s Hospital (2020-0018). Written informed consent was obtained from each enrolled patient.\n\n### Antibody Measurement\n\nThe Ab, IgM antibody, and IgG antibody against SARSCoV-2 in plasma samples were tested using enzyme-linked\n\nimmunosorbent assay (ELISA) kits supplied by Beijing Wantai Biological Pharmacy Enterprise Co, Ltd, according to the manufacturer\u2019s instructions. Briefly, the ELISA for Ab detection was developed based on a double-antigen sandwich immunoassay (Ab-ELISA), using mammalian cell\u2013expressed recombinant antigens containing the receptor binding domain (RBD) of the spike protein of SARS-CoV-2 as the immobilized and horseradish peroxidase\u2013conjugated antigen. The IgM \u03bc-chain capture method (IgM-ELISA) was used to detect the IgM antibodies, using the same HRP-conjugate RBD antigen as the Ab-ELISA. The IgG antibodies were tested using an indirect ELISA kit (IgG-ELISA) based on a recombinant nucleoprotein. The specificity of the assays for Ab, IgM, and IgG was determined to be 99.1% (211/213), 98.6% (210/213), and 99.0% (195/197) by testing of samples collected from healthy individuals before the outbreak of SARS-CoV-2.\n\n### Statistical Analysis\n\nFor continuous variables, means with SDs were used for normally distributed data and medians with interquartile ranges (IQRs) were used for non\u2013normally distributed data. Cumulative seroconversion rates were calculated by using the Kaplan-Meier method. The association between antibody level and severity of illness was estimated by a generalized estimating equations (GEE) model with logit link function. All statistical analyses were conducted using SAS version 9.4 (SAS Institute, Cary, NC)."
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "RESULTS"
+        },
+        "result": "### Characterization of Patients\n\nOf a total of 368 patients with COVID-19 admitted to the hospital (before 9 February 2020), 173 (47%) were enrolled in the study (Table 1). The median age of the study patients was 48 years (IQR, 35\u201361 years) and 51.4% were female. There were 116 (67%) patients who had a clear epidemiological travel/residence history in Wuhan. Among them, 32 (18.5%) were in a critical illness condition. By 19 February, a total of 62 patients (35.8%) had recovered and were discharged from the hospital and 2 (1.1%) patients had died with underlying chronic disease.\n\n### Seroconversion of Antibodies Against SARS-CoV-2 in Patients With COVID-19\n\nA total of 535 plasma samples collected during the hospitalization period of the 173 patients were tested for antibodies against SARS-CoV-2. The seroconversion rates for Ab, IgM, and IgG were 93.1% (161/173), 82.7% (143/173), and 64.7% (112/173), respectively (Table 1). Twelve patients who remained seronegative for Ab testing, possibly because their samples were all collected at the early stage of illness (10 samples earlier than day 10, the other 2 samples on days 11 and 13 after onset). The cumulative seroconversion curve showed that the rate for both Ab and IgM reached 100% at approximately 1 month after\n\n2028 \u2022 **cid 2020:71 (15 October)** \u2022 Zhao et al\n\n**Table 1.** Demographic and Clinical Characteristics of Patients and Sample Cohort With COVID-19 in This Study**\n\n||Total|Noncritical|Critical|\n|---|---|---|---|\n|Number|173|141|32|\n|Gender, n (%)||||\n|Male|84 (49)|63 (45)|21 (66)|\n|Female|89 (51)|78 (55)|11 (34)|\n|Age, median (IQR), years|48 (35\u201361)|41 (33\u201356)|64 (58\u201366)|\n|Epidemiological exposure (1 month), n (%)||||\n|Been to Wuhan|116 (67)|92 (65)|24 (75)|\n|Unclear or others|57 (33)|49 (35)|8 (25)|\n|Comorbidities,an (%)|41 (24)|26 (18)|15 (47)|\n|Clinical outcome, n (%)||||\n|Recovery|62 (36)|54 (38)|8 (25)|\n|Still in hospital|109 (63)|89 (62)|22 (69)|\n|Death|2 (1.2)|0|2 (6.3)|\n|RNA-confirmed time since onset, median (IQR),bdays|4 (3\u20136)|4 (3\u20136)|6 (4\u201310)|\n|Days since onset of first sample for antibody test, median (IQR)c|7 (5\u201310)|7 (5\u20139)|10 (6\u201316)|\n|RNA (TS/NS) at the involved first sample, n (%)||||\n|Positive|89 (51)|73 (52)|16 (50)|\n|Negative|65 (38)|55 (39)|10 (31)|\n|No data|19 (11)|13 (9.2)|6 (19)|\n|rRT-PCR CT, median (IQR)|29 (25\u201331)|29 (24\u201332)|29 (28\u201331)|\n|No. of antibody tested samples||||\n|Of each case, median (IQR)|3 (2\u20134)|3 (2\u20134)|4 (3\u20135)|\n|Total|535|404|131|\n\nData are presented as medians (IQRs) and n (%). Abbreviations: COVID-19, coronavirus disease 2019; CT, computed tomography; IQR, interquartile range; NS, nasal swabs; rRT-PCR, real-time reverse transcriptase\u2013polymerase chain reaction; TS, throat swabs. aComorbidities included hypertension (n = 20), diabetes (n = 11), coronary heart disease (n = 3), chronic hepatitis B infection (n = 5), tumors (n = 2), obstructive sleep apnea syndrome (n = 1), chronic bronchitis (n = 1), hyperlipidemia (n = 1), renal insufficiency (n = 1), "
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Patients\n\nA confirmed COVID-19 case and the clinical classification were defined based on the _New Coronavirus Pneumonia Prevention and Control Program_ (4th edition) published by the National Health Commission of China. Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case. Patients were classified as being in a critical illness condition with the presence of ARDS or oxygen saturation less than 93% and who required mechanical ventilation either invasively or noninvasively. This study enrolled a total of 173 patients with COVID-19 who were admitted to the Shenzhen Third People\u2019s Hospital between 11 Janurary and 9 February 2020, and who were willing to donate their blood samples. All enrolled cases were confirmed to be infected with SARS-CoV-2 by use of real-time RT-PCR on samples from the respiratory tract. For all enrolled patients, the date of illness onset, clinical classification, RNA testing results during the hospitalization period, and personal demographic information were obtained from the clinical records. This study was reviewed and approved by the Medical Ethical Committee of Shenzhen Third People\u2019s Hospital (2020-0018). Written informed consent was obtained from each enrolled patient.\n\n### Antibody Measurement\n\nThe Ab, IgM antibody, and IgG antibody against SARSCoV-2 in plasma samples were tested using enzyme-linked\n\nimmunosorbent assay (ELISA) kits supplied by Beijing Wantai Biological Pharmacy Enterprise Co, Ltd, according to the manufacturer\u2019s instructions. Briefly, the ELISA for Ab detection was developed based on a double-antigen sandwich immunoassay (Ab-ELISA), using mammalian cell\u2013expressed recombinant antigens containing the receptor binding domain (RBD) of the spike protein of SARS-CoV-2 as the immobilized and horseradish peroxidase\u2013conjugated antigen. The IgM \u03bc-chain capture method (IgM-ELISA) was used to detect the IgM antibodies, using the same HRP-conjugate RBD antigen as the Ab-ELISA. The IgG antibodies were tested using an indirect ELISA kit (IgG-ELISA) based on a recombinant nucleoprotein. The specificity of the assays for Ab, IgM, and IgG was determined to be 99.1% (211/213), 98.6% (210/213), and 99.0% (195/197) by testing of samples collected from healthy individuals before the outbreak of SARS-CoV-2.\n\n### Statistical Analysis\n\nFor continuous variables, means with SDs were used for normally distributed data and medians with interquartile ranges (IQRs) were used for non\u2013normally distributed data. Cumulative seroconversion rates were calculated by using the Kaplan-Meier method. The association between antibody level and severity of illness was estimated by a generalized estimating equations (GEE) model with logit link function. All statistical analyses were conducted using SAS version 9.4 (SAS Institute, Cary, NC)."
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1093/cid/ciaa344",
+              "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciaa344"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "table",
+              "section": "RESULTS",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Demographic and Clinical Characteristics of Patients and Sample Cohort With COVID-19 in This Study"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Cumulative incidence of seroconversion of antibodies against SARS-CoV-2 among patients with COVID-19 during the acute phase since illness onset. _A_ , Cumulative incidence of seroconversion of Ab, IgM, and IgG among 173 patients of this study. _P_ values were determined by log-rank test to compare different markers. _B_ , Profiling of sensitivity performance of RNA, Ab, IgM, and IgG in"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "DISCUSSION",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Dynamic profiling of viral RNA and antibodies in representative patients with COVID-19 since onset of disease. The changes in the levels of RNA in upper respiratory specimens (nasal and/or throat swabs) and antibodies (Ab, IgM, and IgG) in plasma of 9 patients are presented. Among these cases, 6 were in normal to moderate illness condition ( _A_ ) and 3 were in critical condition ( _B_"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "DISCUSSION",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** Average levels of antibodies against SARS-CoV-2 among patients with COVID-19 since illness onset. _A_ , Comparison of the average S/CO value between Ab, IgG, and IgM. Comparison of the average S/CO value ( _B_ ) and relative quantitative titer ( _C_ ) of the Ab test between critical and noncritical patients. The medians of antibody detection value (S/CO for tests of Ab, IgM, and IgG, f"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-inspect-2",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "DISCUSSION",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Dynamic profiling of viral RNA and antibodies in representative patients with COVID-19 since onset of disease. The changes in the levels of RNA in upper respiratory specimens (nasal and/or throat swabs) and antibodies (Ab, IgM, and IgG) in plasma of 9 patients are presented. Among these cases, 6 were in normal to moderate illness condition ( _A_ ) and 3 were in critical condition ( _B_",
+          "id_column": "Total",
+          "time_column": "Critical",
+          "value_column": "Noncritical"
+        },
+        "result": {
+          "status": "verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1093_cid_ciaa344",
+            "section": "DISCUSSION",
+            "figure": "Figure 2",
+            "page": 6
+          },
+          "preview": "Figure 2.** Dynamic profiling of viral RNA and antibodies in representative patients with COVID-19 since onset of disease. The changes in the levels of RNA in upper respiratory specimens (nasal and/or throat swabs) and antibodies (Ab, IgM, and IgG) in plasma of 9 patients are presented. Among these cases, 6 were in normal to moderate illness condition ( _A_ ) and 3 were in critical condition ( _B_",
+          "extraction_method": "digitize_figure",
+          "method_status": "visually_verified",
+          "verification_scope": "figure_image",
+          "reason": null,
+          "visual_inspection": {
+            "status": "verified",
+            "reasons": [],
+            "model": "qwen3.8:latest",
+            "answer": {
+              "figure_found": true,
+              "plot_type": "values_over_time",
+              "x_axis_label": "Days after onset",
+              "x_axis_units": "days",
+              "y_axis_label": "Relative Antibody Binding Signal (S/CO); RNA (qPCR CT value)",
+              "y_axis_units": "S/CO; CT value",
+              "axes_readable": "yes",
+              "measured_observations": "yes",
+              "individual_trajectories": "yes",
+              "digitizable": "yes",
+              "approx_individual_series": 9,
+              "panels": "Two main sections (A and B), each containing 3 individual patient plots (Case 47, 111, 141 in A; Case 185, 200, 202 in A; Case 14, 144, 156 in B).",
+              "notes": "The figure displays longitudinal data for 9 individual patients. Each panel tracks viral RNA (purple triangles) and antibody levels (red circles for Ab, blue circles for IgM, green circles for IgG) over time. The x-axis represents days after symptom onset. The y-axes show relative antibody binding signal (S/CO) on the left and qPCR CT values on the right."
+            },
+            "image": {
+              "pdf_sha256": "77b81946a90dffab149533fb6523f22a99f81b39eb076e41e5011224a628b8af",
+              "page": 6,
+              "region": "figure_crop",
+              "clip": [
+                37.1,
+                53.8,
+                558.8,
+                564.9
+              ],
+              "image_sha256": "b059880134dd0f85066968dbdfb8f3f4542a78f5740f2ab29c5efb52374d6809"
+            }
+          }
+        }
+      },
+      {
+        "id": "reader-reconcile0-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1093/cid/ciaa344",
+            "title": "Antibody Responses to SARS-CoV-2 in Patients With Novel Coronavirus Disease 2019"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "RESULTS",
+                "quote": "Abbreviations: Ab, total antibodies; COVID-19, coronavirus disease 2019; Ig, immunoglobulin; SARS-CoV-2, severe acute respiratory syndrome coronavirus 2.",
+                "score": 9.0
+              },
+              {
+                "section": "Title",
+                "quote": "Antibody Responses to SARS-CoV-2 in Patients With Novel Coronavirus Disease 2019",
+                "score": 8.0
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "If SARS-CoV-2 becomes a common respiratory transmission pathogen in humans, such as influenzas or other less-pathogenic coronaviruses, rather than being completely eradicated such as SARS-CoV-1, the",
+                "score": 7.0
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "Abbreviations: Ab, total antibodies; COVID-19, coronavirus disease 2019; Ig, immunoglobulin; rOD, relative optical density; SARSCoV-2, severe acute respiratory syndrome coronavirus 2.",
+                "score": 6.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "METHODS",
+                "quote": "This study enrolled a total of 173 patients with COVID-19 who were admitted to the Shenzhen Third People\u2019s Hospital between 11 Janurary and 9 February 2020, and who were willing to donate their blood samples.",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Of a total of 368 patients with COVID-19 admitted to the hospital (before 9 February 2020), 173 (47%) were enrolled in the study (Table 1).",
+                "score": 4.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The longitudinal changes in antibody and RNA in 9 representative patients, including 6 in the noncritical group (Figure 2A) and 3 in the critical group (Figure 2B), are",
+                "score": 4.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "METHODS",
+                "quote": "The IgG antibodies were tested using an indirect ELISA kit (IgG-ELISA) based on a recombinant nucleoprotein.",
+                "score": 9.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Briefly, the ELISA for Ab detection was developed based on a double-antigen sandwich immunoassay (Ab-ELISA), using mammalian cell\u2013expressed recombinant antigens containing the receptor binding domain (RBD) of the spike protein of SARS-CoV-2 as the immobilized ",
+                "score": 8.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "The IgM \u03bc-chain capture method (IgM-ELISA) was used to detect the IgM antibodies, using the same HRP-conjugate RBD antigen as the Ab-ELISA.",
+                "score": 8.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "All enrolled cases were confirmed to be infected with SARS-CoV-2 by use of real-time RT-PCR on samples from the respiratory tract.",
+                "score": 6.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "METHODS",
+                "quote": "Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case.",
+                "score": 5.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Abbreviations: COVID-19, coronavirus disease 2019; CT, computed tomography; IQR, interquartile range; NS, nasal swabs; rRT-PCR, real-time reverse transcriptase\u2013polymerase chain reaction; TS, throat swabs. aComorbidities included hypertension (n = 20), diabetes",
+                "score": 5.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "titers also revealed a significant difference ( _P_ = .004) between patients in the critical and noncritical groups (Figure 3C).",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Multivariate longitudinal GEE analyses suggested that age (\u03b2 = 0.139, _P_ < .001), gender (\u03b2 = 1.415, _P_ = .006), and Ab titer (\u03b2 = 0.336, _P_ = .006) were the independent factors strongly associated with the clinical classification based on the severity of i",
+                "score": 3.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "METHODS",
+                "quote": "Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case.",
+                "score": 3.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "For all enrolled patients, the date of illness onset, clinical classification, RNA testing results during the hospitalization period, and personal demographic information were obtained from the clinical records.",
+                "score": 3.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "In samples from patients during days 8\u201314 after onset, the sensitivities of Ab (89.6%), IgM (73.3%), and IgG (54.1%) were all higher than that of the RNA test (54.0%) (Table 2).",
+                "score": 3.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "In contrast, RNA was only detectable in 45.5% of samples on days 15\u201339.",
+                "score": 3.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "RESULTS",
+                "quote": "The median age of the study patients was 48 years (IQR, 35\u201361 years) and 51.4% were female.",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "||Total|Noncritical|Critical| |---|---|---|---| |Number|173|141|32| |Gender, n (%)|||| |Male|84 (49)|63 (45)|21 (66)| |Female|89 (51)|78 (55)|11 (34)| |Age, median (IQR), years|48 (35\u201361)|41 (33\u201356)|64 (58\u201366)| |Epidemiological exposure (1 month), n (%)|||| |B",
+                "score": 3.5
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "RNA negative samples are denoted with a CT of 45.",
+                "score": 0.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "DISCUSSION",
+                "quote": "A30Ab25 IgMIgG20151050BDays after onset40Non-critical35Critical30 P = .0202520151050C Days after onset120Non-criticalCritical90P = .00460300Days after onset1-3 4-6 7-910-1213-1516-1819-21 22-391-3 4-6 7-910-1213-1516-1819-21 22-391-3 4-6 7-9 10-1213-1516-1819-",
+                "score": 7.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Twelve patients who remained seronegative for Ab testing, possibly because their samples were all collected at the early stage of illness (10 samples earlier than day 10, the other 2 samples on days 11 and 13 after onset).",
+                "score": 6.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "In contrast, RNA was only detectable in 45.5% of samples on days 15\u201339.",
+                "score": 6.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "In the early phase of illness within 7 day from onset, the RNA test had the highest sensitivity of 66.7%, whereas the antibody assays only had a positive rate of 38.3% (Table 2).",
+                "score": 6.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "RESULTS",
+                "quote": "The first positive time point of RNA tests appeared earlier than that of the Ab test in 7 of 9 patients, except for case 185 (Ab was detectable 2 days earlier than RNA) and case 111 (on the same day).",
+                "score": 8.5
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "Case 47 (25-year, female, non-critical) Case 111 (56-year, female, non-critical) Case 141 (66-year, female, non-critical)Ab IgM IgG RNA Ab IgM IgG RNA Ab IgM IgG RNA40 d5d6 50 40 d7/d7 50 40 d3 d6 5030 40 30 40 30 4030 30 3020 20 2020 20 2010 10 10 10 10 100 0",
+                "score": 6.5
+              }
+            ],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "reader-1-1",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level data, longitudinal data, study design, data collection methods"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-2",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "METHODS",
+          "RESULTS",
+          "DISCUSSION",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-1-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Patients\n\nA confirmed COVID-19 case and the clinical classification were defined based on the _New Coronavirus Pneumonia Prevention and Control Program_ (4th edition) published by the National Health Commission of China. Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case. Patients were classified as being in a critical illness condition with the presence of ARDS or oxygen saturation less than 93% and who required mechanical ventilation either invasively or noninvasively. This study enrolled a total of 173 patients with COVID-19 who were admitted to the Shenzhen Third People\u2019s Hospital between 11 Janurary and 9 February 2020, and who were willing to donate their blood samples. All enrolled cases were confirmed to be infected with SARS-CoV-2 by use of real-time RT-PCR on samples from the respiratory tract. For all enrolled patients, the date of illness onset, clinical classification, RNA testing results during the hospitalization period, and personal demographic information were obtained from the clinical records. This study was reviewed and approved by the Medical Ethical Committee of Shenzhen Third People\u2019s Hospital (2020-0018). Written informed consent was obtained from each enrolled patient.\n\n### Antibody Measurement\n\nThe Ab, IgM antibody, and IgG antibody against SARSCoV-2 in plasma samples were tested using enzyme-linked\n\nimmunosorbent assay (ELISA) kits supplied by Beijing Wantai Biological Pharmacy Enterprise Co, Ltd, according to the manufacturer\u2019s instructions. Briefly, the ELISA for Ab detection was developed based on a double-antigen sandwich immunoassay (Ab-ELISA), using mammalian cell\u2013expressed recombinant antigens containing the receptor binding domain (RBD) of the spike protein of SARS-CoV-2 as the immobilized and horseradish peroxidase\u2013conjugated antigen. The IgM \u03bc-chain capture method (IgM-ELISA) was used to detect the IgM antibodies, using the same HRP-conjugate RBD antigen as the Ab-ELISA. The IgG antibodies were tested using an indirect ELISA kit (IgG-ELISA) based on a recombinant nucleoprotein. The specificity of the assays for Ab, IgM, and IgG was determined to be 99.1% (211/213), 98.6% (210/213), and 99.0% (195/197) by testing of samples collected from healthy individuals before the outbreak of SARS-CoV-2.\n\n### Statistical Analysis\n\nFor continuous variables, means with SDs were used for normally distributed data and medians with interquartile ranges (IQRs) were used for non\u2013normally distributed data. Cumulative seroconversion rates were calculated by using the Kaplan-Meier method. The association between antibody level and severity of illness was estimated by a generalized estimating equations (GEE) model with logit link function. All statistical analyses were conducted using SAS version 9.4 (SAS Institute, Cary, NC)."
+      },
+      {
+        "id": "reader-1-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "RESULTS"
+        },
+        "result": "### Characterization of Patients\n\nOf a total of 368 patients with COVID-19 admitted to the hospital (before 9 February 2020), 173 (47%) were enrolled in the study (Table 1). The median age of the study patients was 48 years (IQR, 35\u201361 years) and 51.4% were female. There were 116 (67%) patients who had a clear epidemiological travel/residence history in Wuhan. Among them, 32 (18.5%) were in a critical illness condition. By 19 February, a total of 62 patients (35.8%) had recovered and were discharged from the hospital and 2 (1.1%) patients had died with underlying chronic disease.\n\n### Seroconversion of Antibodies Against SARS-CoV-2 in Patients With COVID-19\n\nA total of 535 plasma samples collected during the hospitalization period of the 173 patients were tested for antibodies against SARS-CoV-2. The seroconversion rates for Ab, IgM, and IgG were 93.1% (161/173), 82.7% (143/173), and 64.7% (112/173), respectively (Table 1). Twelve patients who remained seronegative for Ab testing, possibly because their samples were all collected at the early stage of illness (10 samples earlier than day 10, the other 2 samples on days 11 and 13 after onset). The cumulative seroconversion curve showed that the rate for both Ab and IgM reached 100% at approximately 1 month after\n\n2028 \u2022 **cid 2020:71 (15 October)** \u2022 Zhao et al\n\n**Table 1.** Demographic and Clinical Characteristics of Patients and Sample Cohort With COVID-19 in This Study**\n\n||Total|Noncritical|Critical|\n|---|---|---|---|\n|Number|173|141|32|\n|Gender, n (%)||||\n|Male|84 (49)|63 (45)|21 (66)|\n|Female|89 (51)|78 (55)|11 (34)|\n|Age, median (IQR), years|48 (35\u201361)|41 (33\u201356)|64 (58\u201366)|\n|Epidemiological exposure (1 month), n (%)||||\n|Been to Wuhan|116 (67)|92 (65)|24 (75)|\n|Unclear or others|57 (33)|49 (35)|8 (25)|\n|Comorbidities,an (%)|41 (24)|26 (18)|15 (47)|\n|Clinical outcome, n (%)||||\n|Recovery|62 (36)|54 (38)|8 (25)|\n|Still in hospital|109 (63)|89 (62)|22 (69)|\n|Death|2 (1.2)|0|2 (6.3)|\n|RNA-confirmed time since onset, median (IQR),bdays|4 (3\u20136)|4 (3\u20136)|6 (4\u201310)|\n|Days since onset of first sample for antibody test, median (IQR)c|7 (5\u201310)|7 (5\u20139)|10 (6\u201316)|\n|RNA (TS/NS) at the involved first sample, n (%)||||\n|Positive|89 (51)|73 (52)|16 (50)|\n|Negative|65 (38)|55 (39)|10 (31)|\n|No data|19 (11)|13 (9.2)|6 (19)|\n|rRT-PCR CT, median (IQR)|29 (25\u201331)|29 (24\u201332)|29 (28\u201331)|\n|No. of antibody tested samples||||\n|Of each case, median (IQR)|3 (2\u20134)|3 (2\u20134)|4 (3\u20135)|\n|Total|535|404|131|\n\nData are presented as medians (IQRs) and n (%). Abbreviations: COVID-19, coronavirus disease 2019; CT, computed tomography; IQR, interquartile range; NS, nasal swabs; rRT-PCR, real-time reverse transcriptase\u2013polymerase chain reaction; TS, throat swabs. aComorbidities included hypertension (n = 20), diabetes (n = 11), coronary heart disease (n = 3), chronic hepatitis B infection (n = 5), tumors (n = 2), obstructive sleep apnea syndrome (n = 1), chronic bronchitis (n = 1), hyperlipidemia (n = 1), renal insufficiency (n = 1), "
+      },
+      {
+        "id": "reader-1-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Patients\n\nA confirmed COVID-19 case and the clinical classification were defined based on the _New Coronavirus Pneumonia Prevention and Control Program_ (4th edition) published by the National Health Commission of China. Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case. Patients were classified as being in a critical illness condition with the presence of ARDS or oxygen saturation less than 93% and who required mechanical ventilation either invasively or noninvasively. This study enrolled a total of 173 patients with COVID-19 who were admitted to the Shenzhen Third People\u2019s Hospital between 11 Janurary and 9 February 2020, and who were willing to donate their blood samples. All enrolled cases were confirmed to be infected with SARS-CoV-2 by use of real-time RT-PCR on samples from the respiratory tract. For all enrolled patients, the date of illness onset, clinical classification, RNA testing results during the hospitalization period, and personal demographic information were obtained from the clinical records. This study was reviewed and approved by the Medical Ethical Committee of Shenzhen Third People\u2019s Hospital (2020-0018). Written informed consent was obtained from each enrolled patient.\n\n### Antibody Measurement\n\nThe Ab, IgM antibody, and IgG antibody against SARSCoV-2 in plasma samples were tested using enzyme-linked\n\nimmunosorbent assay (ELISA) kits supplied by Beijing Wantai Biological Pharmacy Enterprise Co, Ltd, according to the manufacturer\u2019s instructions. Briefly, the ELISA for Ab detection was developed based on a double-antigen sandwich immunoassay (Ab-ELISA), using mammalian cell\u2013expressed recombinant antigens containing the receptor binding domain (RBD) of the spike protein of SARS-CoV-2 as the immobilized and horseradish peroxidase\u2013conjugated antigen. The IgM \u03bc-chain capture method (IgM-ELISA) was used to detect the IgM antibodies, using the same HRP-conjugate RBD antigen as the Ab-ELISA. The IgG antibodies were tested using an indirect ELISA kit (IgG-ELISA) based on a recombinant nucleoprotein. The specificity of the assays for Ab, IgM, and IgG was determined to be 99.1% (211/213), 98.6% (210/213), and 99.0% (195/197) by testing of samples collected from healthy individuals before the outbreak of SARS-CoV-2.\n\n### Statistical Analysis\n\nFor continuous variables, means with SDs were used for normally distributed data and medians with interquartile ranges (IQRs) were used for non\u2013normally distributed data. Cumulative seroconversion rates were calculated by using the Kaplan-Meier method. The association between antibody level and severity of illness was estimated by a generalized estimating equations (GEE) model with logit link function. All statistical analyses were conducted using SAS version 9.4 (SAS Institute, Cary, NC)."
+      },
+      {
+        "id": "reader-1-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "RESULTS"
+        },
+        "result": "### Characterization of Patients\n\nOf a total of 368 patients with COVID-19 admitted to the hospital (before 9 February 2020), 173 (47%) were enrolled in the study (Table 1). The median age of the study patients was 48 years (IQR, 35\u201361 years) and 51.4% were female. There were 116 (67%) patients who had a clear epidemiological travel/residence history in Wuhan. Among them, 32 (18.5%) were in a critical illness condition. By 19 February, a total of 62 patients (35.8%) had recovered and were discharged from the hospital and 2 (1.1%) patients had died with underlying chronic disease.\n\n### Seroconversion of Antibodies Against SARS-CoV-2 in Patients With COVID-19\n\nA total of 535 plasma samples collected during the hospitalization period of the 173 patients were tested for antibodies against SARS-CoV-2. The seroconversion rates for Ab, IgM, and IgG were 93.1% (161/173), 82.7% (143/173), and 64.7% (112/173), respectively (Table 1). Twelve patients who remained seronegative for Ab testing, possibly because their samples were all collected at the early stage of illness (10 samples earlier than day 10, the other 2 samples on days 11 and 13 after onset). The cumulative seroconversion curve showed that the rate for both Ab and IgM reached 100% at approximately 1 month after\n\n2028 \u2022 **cid 2020:71 (15 October)** \u2022 Zhao et al\n\n**Table 1.** Demographic and Clinical Characteristics of Patients and Sample Cohort With COVID-19 in This Study**\n\n||Total|Noncritical|Critical|\n|---|---|---|---|\n|Number|173|141|32|\n|Gender, n (%)||||\n|Male|84 (49)|63 (45)|21 (66)|\n|Female|89 (51)|78 (55)|11 (34)|\n|Age, median (IQR), years|48 (35\u201361)|41 (33\u201356)|64 (58\u201366)|\n|Epidemiological exposure (1 month), n (%)||||\n|Been to Wuhan|116 (67)|92 (65)|24 (75)|\n|Unclear or others|57 (33)|49 (35)|8 (25)|\n|Comorbidities,an (%)|41 (24)|26 (18)|15 (47)|\n|Clinical outcome, n (%)||||\n|Recovery|62 (36)|54 (38)|8 (25)|\n|Still in hospital|109 (63)|89 (62)|22 (69)|\n|Death|2 (1.2)|0|2 (6.3)|\n|RNA-confirmed time since onset, median (IQR),bdays|4 (3\u20136)|4 (3\u20136)|6 (4\u201310)|\n|Days since onset of first sample for antibody test, median (IQR)c|7 (5\u201310)|7 (5\u20139)|10 (6\u201316)|\n|RNA (TS/NS) at the involved first sample, n (%)||||\n|Positive|89 (51)|73 (52)|16 (50)|\n|Negative|65 (38)|55 (39)|10 (31)|\n|No data|19 (11)|13 (9.2)|6 (19)|\n|rRT-PCR CT, median (IQR)|29 (25\u201331)|29 (24\u201332)|29 (28\u201331)|\n|No. of antibody tested samples||||\n|Of each case, median (IQR)|3 (2\u20134)|3 (2\u20134)|4 (3\u20135)|\n|Total|535|404|131|\n\nData are presented as medians (IQRs) and n (%). Abbreviations: COVID-19, coronavirus disease 2019; CT, computed tomography; IQR, interquartile range; NS, nasal swabs; rRT-PCR, real-time reverse transcriptase\u2013polymerase chain reaction; TS, throat swabs. aComorbidities included hypertension (n = 20), diabetes (n = 11), coronary heart disease (n = 3), chronic hepatitis B infection (n = 5), tumors (n = 2), obstructive sleep apnea syndrome (n = 1), chronic bronchitis (n = 1), hyperlipidemia (n = 1), renal insufficiency (n = 1), "
+      },
+      {
+        "id": "reader-1-7",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Patients\n\nA confirmed COVID-19 case and the clinical classification were defined based on the _New Coronavirus Pneumonia Prevention and Control Program_ (4th edition) published by the National Health Commission of China. Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case. Patients were classified as being in a critical illness condition with the presence of ARDS or oxygen saturation less than 93% and who required mechanical ventilation either invasively or noninvasively. This study enrolled a total of 173 patients with COVID-19 who were admitted to the Shenzhen Third People\u2019s Hospital between 11 Janurary and 9 February 2020, and who were willing to donate their blood samples. All enrolled cases were confirmed to be infected with SARS-CoV-2 by use of real-time RT-PCR on samples from the respiratory tract. For all enrolled patients, the date of illness onset, clinical classification, RNA testing results during the hospitalization period, and personal demographic information were obtained from the clinical records. This study was reviewed and approved by the Medical Ethical Committee of Shenzhen Third People\u2019s Hospital (2020-0018). Written informed consent was obtained from each enrolled patient.\n\n### Antibody Measurement\n\nThe Ab, IgM antibody, and IgG antibody against SARSCoV-2 in plasma samples were tested using enzyme-linked\n\nimmunosorbent assay (ELISA) kits supplied by Beijing Wantai Biological Pharmacy Enterprise Co, Ltd, according to the manufacturer\u2019s instructions. Briefly, the ELISA for Ab detection was developed based on a double-antigen sandwich immunoassay (Ab-ELISA), using mammalian cell\u2013expressed recombinant antigens containing the receptor binding domain (RBD) of the spike protein of SARS-CoV-2 as the immobilized and horseradish peroxidase\u2013conjugated antigen. The IgM \u03bc-chain capture method (IgM-ELISA) was used to detect the IgM antibodies, using the same HRP-conjugate RBD antigen as the Ab-ELISA. The IgG antibodies were tested using an indirect ELISA kit (IgG-ELISA) based on a recombinant nucleoprotein. The specificity of the assays for Ab, IgM, and IgG was determined to be 99.1% (211/213), 98.6% (210/213), and 99.0% (195/197) by testing of samples collected from healthy individuals before the outbreak of SARS-CoV-2.\n\n### Statistical Analysis\n\nFor continuous variables, means with SDs were used for normally distributed data and medians with interquartile ranges (IQRs) were used for non\u2013normally distributed data. Cumulative seroconversion rates were calculated by using the Kaplan-Meier method. The association between antibody level and severity of illness was estimated by a generalized estimating equations (GEE) model with logit link function. All statistical analyses were conducted using SAS version 9.4 (SAS Institute, Cary, NC)."
+      },
+      {
+        "id": "reader-reconcile1-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 4
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1093/cid/ciaa344",
+            "title": "Antibody Responses to SARS-CoV-2 in Patients With Novel Coronavirus Disease 2019"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "DISCUSSION",
+                "quote": "If SARS-CoV-2 becomes a common respiratory transmission pathogen in humans, such as influenzas or other less-pathogenic coronaviruses, rather than being completely eradicated such as SARS-CoV-1, the",
+                "score": 7.0
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "Abbreviations: Ab, total antibodies; COVID-19, coronavirus disease 2019; Ig, immunoglobulin; rOD, relative optical density; SARSCoV-2, severe acute respiratory syndrome coronavirus 2.",
+                "score": 6.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "A confirmed COVID-19 case and the clinical classification were defined based on the _New Coronavirus Pneumonia Prevention and Control Program_ (4th edition) published by the National Health Commission of China.",
+                "score": 5.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case.",
+                "score": 5.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "RESULTS",
+                "quote": "The longitudinal changes in antibody and RNA in 9 representative patients, including 6 in the noncritical group (Figure 2A) and 3 in the critical group (Figure 2B), are",
+                "score": 4.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case.",
+                "score": 3.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Patients were classified as being in a critical illness condition with the presence of ARDS or oxygen saturation less than 93% and who required mechanical ventilation either invasively or noninvasively.",
+                "score": 3.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "For all enrolled patients, the date of illness onset, clinical classification, RNA testing results during the hospitalization period, and personal demographic information were obtained from the clinical records.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "METHODS",
+                "quote": "The IgM \u03bc-chain capture method (IgM-ELISA) was used to detect the IgM antibodies, using the same HRP-conjugate RBD antigen as the Ab-ELISA.",
+                "score": 8.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "All enrolled cases were confirmed to be infected with SARS-CoV-2 by use of real-time RT-PCR on samples from the respiratory tract.",
+                "score": 6.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "immunosorbent assay (ELISA) kits supplied by Beijing Wantai Biological Pharmacy Enterprise Co, Ltd, according to the manufacturer\u2019s instructions.",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Abbreviations: COVID-19, coronavirus disease 2019; CT, computed tomography; IQR, interquartile range; NS, nasal swabs; rRT-PCR, real-time reverse transcriptase\u2013polymerase chain reaction; TS, throat swabs. aComorbidities included hypertension (n = 20), diabetes",
+                "score": 6.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "RESULTS",
+                "quote": "titers also revealed a significant difference ( _P_ = .004) between patients in the critical and noncritical groups (Figure 3C).",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Multivariate longitudinal GEE analyses suggested that age (\u03b2 = 0.139, _P_ < .001), gender (\u03b2 = 1.415, _P_ = .006), and Ab titer (\u03b2 = 0.336, _P_ = .006) were the independent factors strongly associated with the clinical classification based on the severity of i",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "For further exploration, we determined the relative Ab titer of these samples (expressed as relative optical density) by serial dilution measurements of each sample.",
+                "score": 3.0
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "The cutoff values for antibody tests were S/CO = 1 (plotted at left _y_ axis) and CT = 40 for RNA detection (plotted at right _y_ axis).",
+                "score": 0.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "RESULTS",
+                "quote": "In samples from patients during days 8\u201314 after onset, the sensitivities of Ab (89.6%), IgM (73.3%), and IgG (54.1%) were all higher than that of the RNA test (54.0%) (Table 2).",
+                "score": 3.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "In contrast, RNA was only detectable in 45.5% of samples on days 15\u201339.",
+                "score": 3.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Further analyses demonstrated that, in patients with undetectable RNA in their respiratory tract samples collected during day 1\u20133, day 4\u20137, day 8\u201314 and day 15\u201339 from onset, 28.6% (2/7), 53.6% (15/28), 98.2% (56/57), and 100% (30/30) had detectable antibody i",
+                "score": 3.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Furthermore, combined use of the RNA and Ab test markedly improved the sensitivities of pathogenic diagnosis of COVID-19 in patients at different phases (Table 2).",
+                "score": 3.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "DISCUSSION",
+                "quote": "RNA negative samples are denoted with a CT of 45.",
+                "score": 0.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "RESULTS",
+                "quote": "In contrast, RNA was only detectable in 45.5% of samples on days 15\u201339.",
+                "score": 6.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "In the early phase of illness within 7 day from onset, the RNA test had the highest sensitivity of 66.7%, whereas the antibody assays only had a positive rate of 38.3% (Table 2).",
+                "score": 6.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Days after onsetAb 173 163 99 30 6 1 1 1 0IgM 173 166 112 40 9 3 1 1 0IgG 173 167 119 49 13 6 2 1 0Cumulative seroconversion (%)<!-- End of picture text -->",
+                "score": 6.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The median time to Ab, IgM, and IgG seroconversion was 11, 12, and 14 days, respectively.",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "RESULTS",
+                "quote": "The first positive time point of RNA tests appeared earlier than that of the Ab test in 7 of 9 patients, except for case 185 (Ab was detectable 2 days earlier than RNA) and case 111 (on the same day).",
+                "score": 8.5
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "Case 47 (25-year, female, non-critical) Case 111 (56-year, female, non-critical) Case 141 (66-year, female, non-critical)Ab IgM IgG RNA Ab IgM IgG RNA Ab IgM IgG RNA40 d5d6 50 40 d7/d7 50 40 d3 d6 5030 40 30 40 30 4030 30 3020 20 2020 20 2010 10 10 10 10 100 0",
+                "score": 6.5
+              }
+            ],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "reader-2-1",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level longitudinal data SARS-CoV-2 antibody responses time relative to infection biomarker type quantity units individual identifiers"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-2-2",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "METHODS",
+          "RESULTS",
+          "DISCUSSION",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-2-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Patients\n\nA confirmed COVID-19 case and the clinical classification were defined based on the _New Coronavirus Pneumonia Prevention and Control Program_ (4th edition) published by the National Health Commission of China. Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case. Patients were classified as being in a critical illness condition with the presence of ARDS or oxygen saturation less than 93% and who required mechanical ventilation either invasively or noninvasively. This study enrolled a total of 173 patients with COVID-19 who were admitted to the Shenzhen Third People\u2019s Hospital between 11 Janurary and 9 February 2020, and who were willing to donate their blood samples. All enrolled cases were confirmed to be infected with SARS-CoV-2 by use of real-time RT-PCR on samples from the respiratory tract. For all enrolled patients, the date of illness onset, clinical classification, RNA testing results during the hospitalization period, and personal demographic information were obtained from the clinical records. This study was reviewed and approved by the Medical Ethical Committee of Shenzhen Third People\u2019s Hospital (2020-0018). Written informed consent was obtained from each enrolled patient.\n\n### Antibody Measurement\n\nThe Ab, IgM antibody, and IgG antibody against SARSCoV-2 in plasma samples were tested using enzyme-linked\n\nimmunosorbent assay (ELISA) kits supplied by Beijing Wantai Biological Pharmacy Enterprise Co, Ltd, according to the manufacturer\u2019s instructions. Briefly, the ELISA for Ab detection was developed based on a double-antigen sandwich immunoassay (Ab-ELISA), using mammalian cell\u2013expressed recombinant antigens containing the receptor binding domain (RBD) of the spike protein of SARS-CoV-2 as the immobilized and horseradish peroxidase\u2013conjugated antigen. The IgM \u03bc-chain capture method (IgM-ELISA) was used to detect the IgM antibodies, using the same HRP-conjugate RBD antigen as the Ab-ELISA. The IgG antibodies were tested using an indirect ELISA kit (IgG-ELISA) based on a recombinant nucleoprotein. The specificity of the assays for Ab, IgM, and IgG was determined to be 99.1% (211/213), 98.6% (210/213), and 99.0% (195/197) by testing of samples collected from healthy individuals before the outbreak of SARS-CoV-2.\n\n### Statistical Analysis\n\nFor continuous variables, means with SDs were used for normally distributed data and medians with interquartile ranges (IQRs) were used for non\u2013normally distributed data. Cumulative seroconversion rates were calculated by using the Kaplan-Meier method. The association between antibody level and severity of illness was estimated by a generalized estimating equations (GEE) model with logit link function. All statistical analyses were conducted using SAS version 9.4 (SAS Institute, Cary, NC)."
+      },
+      {
+        "id": "reader-2-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "RESULTS"
+        },
+        "result": "### Characterization of Patients\n\nOf a total of 368 patients with COVID-19 admitted to the hospital (before 9 February 2020), 173 (47%) were enrolled in the study (Table 1). The median age of the study patients was 48 years (IQR, 35\u201361 years) and 51.4% were female. There were 116 (67%) patients who had a clear epidemiological travel/residence history in Wuhan. Among them, 32 (18.5%) were in a critical illness condition. By 19 February, a total of 62 patients (35.8%) had recovered and were discharged from the hospital and 2 (1.1%) patients had died with underlying chronic disease.\n\n### Seroconversion of Antibodies Against SARS-CoV-2 in Patients With COVID-19\n\nA total of 535 plasma samples collected during the hospitalization period of the 173 patients were tested for antibodies against SARS-CoV-2. The seroconversion rates for Ab, IgM, and IgG were 93.1% (161/173), 82.7% (143/173), and 64.7% (112/173), respectively (Table 1). Twelve patients who remained seronegative for Ab testing, possibly because their samples were all collected at the early stage of illness (10 samples earlier than day 10, the other 2 samples on days 11 and 13 after onset). The cumulative seroconversion curve showed that the rate for both Ab and IgM reached 100% at approximately 1 month after\n\n2028 \u2022 **cid 2020:71 (15 October)** \u2022 Zhao et al\n\n**Table 1.** Demographic and Clinical Characteristics of Patients and Sample Cohort With COVID-19 in This Study**\n\n||Total|Noncritical|Critical|\n|---|---|---|---|\n|Number|173|141|32|\n|Gender, n (%)||||\n|Male|84 (49)|63 (45)|21 (66)|\n|Female|89 (51)|78 (55)|11 (34)|\n|Age, median (IQR), years|48 (35\u201361)|41 (33\u201356)|64 (58\u201366)|\n|Epidemiological exposure (1 month), n (%)||||\n|Been to Wuhan|116 (67)|92 (65)|24 (75)|\n|Unclear or others|57 (33)|49 (35)|8 (25)|\n|Comorbidities,an (%)|41 (24)|26 (18)|15 (47)|\n|Clinical outcome, n (%)||||\n|Recovery|62 (36)|54 (38)|8 (25)|\n|Still in hospital|109 (63)|89 (62)|22 (69)|\n|Death|2 (1.2)|0|2 (6.3)|\n|RNA-confirmed time since onset, median (IQR),bdays|4 (3\u20136)|4 (3\u20136)|6 (4\u201310)|\n|Days since onset of first sample for antibody test, median (IQR)c|7 (5\u201310)|7 (5\u20139)|10 (6\u201316)|\n|RNA (TS/NS) at the involved first sample, n (%)||||\n|Positive|89 (51)|73 (52)|16 (50)|\n|Negative|65 (38)|55 (39)|10 (31)|\n|No data|19 (11)|13 (9.2)|6 (19)|\n|rRT-PCR CT, median (IQR)|29 (25\u201331)|29 (24\u201332)|29 (28\u201331)|\n|No. of antibody tested samples||||\n|Of each case, median (IQR)|3 (2\u20134)|3 (2\u20134)|4 (3\u20135)|\n|Total|535|404|131|\n\nData are presented as medians (IQRs) and n (%). Abbreviations: COVID-19, coronavirus disease 2019; CT, computed tomography; IQR, interquartile range; NS, nasal swabs; rRT-PCR, real-time reverse transcriptase\u2013polymerase chain reaction; TS, throat swabs. aComorbidities included hypertension (n = 20), diabetes (n = 11), coronary heart disease (n = 3), chronic hepatitis B infection (n = 5), tumors (n = 2), obstructive sleep apnea syndrome (n = 1), chronic bronchitis (n = 1), hyperlipidemia (n = 1), renal insufficiency (n = 1), "
+      },
+      {
+        "id": "reader-2-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Patients\n\nA confirmed COVID-19 case and the clinical classification were defined based on the _New Coronavirus Pneumonia Prevention and Control Program_ (4th edition) published by the National Health Commission of China. Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case. Patients were classified as being in a critical illness condition with the presence of ARDS or oxygen saturation less than 93% and who required mechanical ventilation either invasively or noninvasively. This study enrolled a total of 173 patients with COVID-19 who were admitted to the Shenzhen Third People\u2019s Hospital between 11 Janurary and 9 February 2020, and who were willing to donate their blood samples. All enrolled cases were confirmed to be infected with SARS-CoV-2 by use of real-time RT-PCR on samples from the respiratory tract. For all enrolled patients, the date of illness onset, clinical classification, RNA testing results during the hospitalization period, and personal demographic information were obtained from the clinical records. This study was reviewed and approved by the Medical Ethical Committee of Shenzhen Third People\u2019s Hospital (2020-0018). Written informed consent was obtained from each enrolled patient.\n\n### Antibody Measurement\n\nThe Ab, IgM antibody, and IgG antibody against SARSCoV-2 in plasma samples were tested using enzyme-linked\n\nimmunosorbent assay (ELISA) kits supplied by Beijing Wantai Biological Pharmacy Enterprise Co, Ltd, according to the manufacturer\u2019s instructions. Briefly, the ELISA for Ab detection was developed based on a double-antigen sandwich immunoassay (Ab-ELISA), using mammalian cell\u2013expressed recombinant antigens containing the receptor binding domain (RBD) of the spike protein of SARS-CoV-2 as the immobilized and horseradish peroxidase\u2013conjugated antigen. The IgM \u03bc-chain capture method (IgM-ELISA) was used to detect the IgM antibodies, using the same HRP-conjugate RBD antigen as the Ab-ELISA. The IgG antibodies were tested using an indirect ELISA kit (IgG-ELISA) based on a recombinant nucleoprotein. The specificity of the assays for Ab, IgM, and IgG was determined to be 99.1% (211/213), 98.6% (210/213), and 99.0% (195/197) by testing of samples collected from healthy individuals before the outbreak of SARS-CoV-2.\n\n### Statistical Analysis\n\nFor continuous variables, means with SDs were used for normally distributed data and medians with interquartile ranges (IQRs) were used for non\u2013normally distributed data. Cumulative seroconversion rates were calculated by using the Kaplan-Meier method. The association between antibody level and severity of illness was estimated by a generalized estimating equations (GEE) model with logit link function. All statistical analyses were conducted using SAS version 9.4 (SAS Institute, Cary, NC)."
+      },
+      {
+        "id": "reader-reconcile2-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 8
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1093/cid/ciaa344",
+            "title": "Antibody Responses to SARS-CoV-2 in Patients With Novel Coronavirus Disease 2019"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "METHODS",
+                "quote": "A confirmed COVID-19 case and the clinical classification were defined based on the _New Coronavirus Pneumonia Prevention and Control Program_ (4th edition) published by the National Health Commission of China.",
+                "score": 5.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Briefly, patients with acute respiratory infection syndromes and/or abnormalities on chest CT images accompanied by detectable SARS-CoV-2 RNA in respiratory samples since illness onset at least once were confirmed to be a COVID-19 case.",
+                "score": 5.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "All enrolled cases were confirmed to be infected with SARS-CoV-2 by use of real-time RT-PCR on samples from the respiratory tract.",
+                "score": 5.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "The Ab, IgM antibody, and IgG antibody against SARSCoV-2 in plasma samples were tested using enzyme-linked",
+                "score": 5.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "METHODS",
+                "quote": "Patients were classified as being in a critical illness condition with the presence of ARDS or oxygen saturation less than 93% and who required mechanical ventilation either invasively or noninvasively.",
+                "score": 3.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "For all enrolled patients, the date of illness onset, clinical classification, RNA testing results during the hospitalization period, and personal demographic information were obtained from the clinical records.",
+                "score": 3.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Written informed consent was obtained from each enrolled patient.",
+                "score": 3.0
+              },
+              {
+                "section": "Title",
+                "quote": "Antibody Responses to SARS-CoV-2 in Patients With Novel Coronavirus Disease 2019",
+                "score": 1.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "METHODS",
+                "quote": "immunosorbent assay (ELISA) kits supplied by Beijing Wantai Biological Pharmacy Enterprise Co, Ltd, according to the manufacturer\u2019s instructions.",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Abbreviations: COVID-19, coronavirus disease 2019; CT, computed tomography; IQR, interquartile range; NS, nasal swabs; rRT-PCR, real-time reverse transcriptase\u2013polymerase chain reaction; TS, throat swabs. aComorbidities included hypertension (n = 20), diabetes",
+                "score": 6.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "The Ab, IgM antibody, and IgG antibody against SARSCoV-2 in plasma samples were tested using enzyme-linked",
+                "score": 3.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "A total of 535 plasma samples collected during the hospitalization period of the 173 patients were tested for antibodies against SARS-CoV-2.",
+                "score": 3.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "RESULTS",
+                "quote": "For further exploration, we determined the relative Ab titer of these samples (expressed as relative optical density) by serial dilution measurements of each sample.",
+                "score": 3.0
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "The cutoff values for antibody tests were S/CO = 1 (plotted at left _y_ axis) and CT = 40 for RNA detection (plotted at right _y_ axis).",
+                "score": 0.5
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "RNA negative samples are denoted with a CT of 45.",
+                "score": 0.5
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "Abbreviations: Ab, total antibodies; COVID-19, coronavirus disease 2019; CT, computed tomography; Ig, immunoglobulin; qPCR, quantitative polymerase chain reaction.",
+                "score": 0.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "RESULTS",
+                "quote": "Further analyses demonstrated that, in patients with undetectable RNA in their respiratory tract samples collected during day 1\u20133, day 4\u20137, day 8\u201314 and day 15\u201339 from onset, 28.6% (2/7), 53.6% (15/28), 98.2% (56/57), and 100% (30/30) had detectable antibody i",
+                "score": 3.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Furthermore, combined use of the RNA and Ab test markedly improved the sensitivities of pathogenic diagnosis of COVID-19 in patients at different phases (Table 2).",
+                "score": 3.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "In the early phase of illness within 7 day from onset, the RNA test had the highest sensitivity of 66.7%, whereas the antibody assays only had a positive rate of 38.3% (Table 2).",
+                "score": 3.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "However, the sensitivity of Ab overtook that of the RNA test from day 8 after onset and reached over 90% by day 12 after onset (Figure 1B).",
+                "score": 3.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "RESULTS",
+                "quote": "The median age of the study patients was 48 years (IQR, 35\u201361 years) and 51.4% were female.",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "||Total|Noncritical|Critical| |---|---|---|---| |Number|173|141|32| |Gender, n (%)|||| |Male|84 (49)|63 (45)|21 (66)| |Female|89 (51)|78 (55)|11 (34)| |Age, median (IQR), years|48 (35\u201361)|41 (33\u201356)|64 (58\u201366)| |Epidemiological exposure (1 month), n (%)|||| |B",
+                "score": 3.5
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "RNA negative samples are denoted with a CT of 45.",
+                "score": 0.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "RESULTS",
+                "quote": "Days after onsetAb 173 163 99 30 6 1 1 1 0IgM 173 166 112 40 9 3 1 1 0IgG 173 167 119 49 13 6 2 1 0Cumulative seroconversion (%)<!-- End of picture text -->",
+                "score": 6.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The median time to Ab, IgM, and IgG seroconversion was 11, 12, and 14 days, respectively.",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "One of 2 patients tested on the onset day was seropositive.",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "In samples from patients during days 8\u201314 after onset, the sensitivities of Ab (89.6%), IgM (73.3%), and IgG (54.1%) were all higher than that of the RNA test (54.0%) (Table 2).",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "RESULTS",
+                "quote": "The first positive time point of RNA tests appeared earlier than that of the Ab test in 7 of 9 patients, except for case 185 (Ab was detectable 2 days earlier than RNA) and case 111 (on the same day).",
+                "score": 8.5
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "Case 47 (25-year, female, non-critical) Case 111 (56-year, female, non-critical) Case 141 (66-year, female, non-critical)Ab IgM IgG RNA Ab IgM IgG RNA Ab IgM IgG RNA40 d5d6 50 40 d7/d7 50 40 d3 d6 5030 40 30 40 30 4030 30 3020 20 2020 20 2010 10 10 10 10 100 0",
+                "score": 6.5
+              }
+            ],
+            "DOI": []
+          }
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (Single cohort with clear methods and data availability.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 8 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 6 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 4 previews; 1 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: conflicts with verified individual-level source locator-inspect-2",
+      "planner: study_type=cohort; run ['reader']; reflection: The previous attempt failed because the granularity of the data may not align with verified individual-level source requirements; ensure that individual-level tracking and required fields are explicitly confirmed in the paper.",
+      "reader: 7 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 4 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: conflicts with verified individual-level source locator-inspect-2",
+      "planner: study_type=cohort; run ['reader']; reflection: The previous attempt failed because the granularity of the data may not align with verified individual-level source requirements; ensure that individual-level tracking and required fields are explicitly confirmed in the paper.",
+      "reader: 5 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 4 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: conflicts with verified individual-level source locator-inspect-2",
+      "gate: ESCALATE: unsupported after re-plans: granularity; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1093_cid_ciaa344",
+    "doi": "10.1093/cid/ciaa344",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1093/cid/ciaa344"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "inspect",
+        "url": "https://doi.org/10.1093/cid/ciaa344",
+        "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciaa344"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

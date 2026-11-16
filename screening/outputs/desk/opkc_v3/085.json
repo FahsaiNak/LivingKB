@@ -1,0 +1,1307 @@
+{
+  "doi": "10.1186/1746-6148-2-3",
+  "status": "pending_recovery",
+  "preparation": {
+    "doi": "10.1186/1746-6148-2-3",
+    "paper_id": "10_1186_1746_6148_2_3",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.1186/1746-6148-2-3",
+    "version_checks": [],
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1186_1746_6148_2_3-60eb1ac4",
+    "created_at": "2026-11-16T03:27:56+00:00",
+    "paper_id": "10_1186_1746_6148_2_3",
+    "paper": {
+      "doi": "10.1186/1746-6148-2-3",
+      "title": "Topographic determinants of foot and mouth disease transmission in the UK 2001 epidemic",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1395309/fullTextXML",
+      "retrieved_at": "2026-11-13T19:39:55Z",
+      "content_hash": "sha256:4adb6d18441c27d8a636b166ac0d6d44abdeefd6ae13d7abe77bbf531eedd944"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: evidence or access verification unresolved"
+    },
+    "proposed_label": null,
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "required_fields",
+        "facts": [
+          "Pathogen",
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "detail": "Required fields unresolved after targeted retries: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies"
+      },
+      {
+        "code": "unsupported_facts",
+        "facts": [
+          "granularity"
+        ],
+        "detail": "unsupported after re-plans: granularity"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "granularity"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "recovery_needed",
+      "tasks": [
+        {
+          "type": "recover_field_evidence",
+          "fields": [
+            "Pathogen",
+            "TimeDays",
+            "Biomarker",
+            "BiomarkerQuantity",
+            "AssayType",
+            "Units",
+            "IndivID",
+            "IndivSpecies"
+          ],
+          "status": "queued",
+          "question": "Inspect selected source headers, footnotes and methods for: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies."
+        },
+        {
+          "type": "recover_deciding_evidence",
+          "fields": [
+            "granularity"
+          ],
+          "status": "queued",
+          "question": "Retrieve evidence for deciding facts: granularity."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-1"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-3"
+          },
+          {
+            "tool_call_id": "locator-0-6"
+          },
+          {
+            "tool_call_id": "locator-0-8"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "A key challenge for modelling infectious disease dynamics is to understand the spatial spread of infection in real landscapes. This ideally requires a parallel record of spatial epidemic spread and a detailed map of susceptible host density along with relevant transport links and geographical features.",
+            "section": "Abstract"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "reuses_others",
+        "evidence": [
+          {
+            "quote": "The data used in this paper were taken from the DEFRA FMD Data archive [9].",
+            "section": "Methods"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "aggregate",
+        "evidence": [
+          {
+            "quote": "Relevant information for the 2,026 mainland IPs were farmhouse coordinates and infection and slaughter dates.",
+            "section": "Methods"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "missing",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-5",
+          "format": "table",
+          "section": "Figures and Tables",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** List of regions and the counties used in the analysis.",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Table 1 lists regions and counties used in the analysis, but it does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-6",
+          "format": "table",
+          "section": "Figures and Tables",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** p -values for the test to see if shortest and quickest routes are better predictors of transmission risk than Euclidean distance and vice versa for the various regions and different parameter values. p -values below 0.05 are taken to mean a significantly better predictor. The default parameter values are latent period (l ) equal to 4 days and sheep and cattle transmissibility parameters",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Table 2 provides p-values for route predictors, but it does not include individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-7",
+          "format": "table",
+          "section": "Figures and Tables",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** As for Table 2 except that only IPs positively confirmed as infected are considered as IPs. IPs with a negative confirmation are treated as pre-emptive culls. Parameters are l = 4 and T s = T c .",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Table 3 provides p-values for route predictors, but it does not include individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Figures and Tables",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Euclidean-distance based kernel (black line) estimated from DEFRA contact tracing after 23rd February 2001. Shortest route (magenta line) and quickest route (green line) kernels estimated from the Euclidean-distance based kernel and the Devon demographic data.",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 1 shows kernel estimates based on contact tracing data, but it does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Figures and Tables",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Euclidean versus shortest route for non-transmissions (yellow closed circles), and possible transmissions (black open circles) for the Devon epidemic after 23rd February 2001.",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 2 shows Euclidean versus shortest route data for non-transmissions and possible transmissions, but it does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Figures and Tables",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** UK map of average ratio of shortest route to Euclidean distance for all pairs of livestock farms within 10 km of each other. Averages are taken over 3 \u00d7 3 km2 areas. Top inset: Solway Firth, middle inset: M6 Motorway in Cumbria, bottom inset: river Severn in Gloucestershire showing the M4/M48 and A40 roads that cross it. Grid lines on insets are spaced every 10 km. Light grey areas sho",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 3 shows a UK map of average ratios of shortest route to Euclidean distance, but it does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Figures and Tables",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** Percentage reduction in R 0 across the river Severn (A) and the Solway Firth (B) due to their presence. For every farm i , we calculate 1 - \u2211j S j K (r i ,j )/\u2211j S j K (ei ,j ), where j is in the set of all farms within 10 km of i and on the opposite side of the estuary to it, S j is the susceptibility of farm j given by S j = N s ,j + 10N c ,j [5] and e i ,j is Euclidean distance and ",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure describes the percentage reduction in R0 across geographical features, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Figures and Tables",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** True road distances between farmhouses and their entrances onto a road, taken from Ordnance Survey 1:50000 raster images, against the Euclidean distances between the farmhouses and their nearest nodes in our road network (circles). Linear regression through data with Euclidean distance to nearest node greater than 200 m gives y = -60 + 1.03x .",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure compares road distances with Euclidean distances, not individual-level pathogen kinetics."
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-5",
+          "format": "table",
+          "section": "Figures and Tables",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** List of regions and the counties used in the analysis.",
+          "head": [
+            [
+              "Region",
+              "Counties"
+            ],
+            [
+              "Devon",
+              "Devon"
+            ],
+            [
+              "Cumbria",
+              "Cumbria"
+            ],
+            [
+              "Dumfries and Galloway",
+              "Dumfries and Galloway"
+            ],
+            [
+              "Welsh Borders",
+              "Powys, Hereford and Worcester, Gloucestershire and Avon"
+            ],
+            [
+              "Settle",
+              "Lancashire and North Yorkshire"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-6",
+          "format": "table",
+          "section": "Figures and Tables",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** p -values for the test to see if shortest and quickest routes are better predictors of transmission risk than Euclidean distance and vice versa for the various regions and different parameter values. p -values below 0.05 are taken to mean a significantly better predictor. The default parameter values are latent period (l ) equal to 4 days and sheep and cattle transmissibility parameters",
+          "head": [
+            [
+              "",
+              "",
+              "p-value",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Region",
+              "Parameter",
+              "Shortest route better than Eucl. distance",
+              "Eucl. distance better than Shortest route",
+              "Quickest route better than Eucl. distance",
+              "Eucl. distance better than Quickest route",
+              "n"
+            ],
+            [
+              "Devon",
+              "l = 3",
+              "0.55",
+              "0.026",
+              "0.91",
+              "< 10-3",
+              "107"
+            ],
+            [
+              "",
+              "l = 4",
+              "0.68",
+              "0.029",
+              "0.93",
+              "< 10-3",
+              "104"
+            ],
+            [
+              "",
+              "l = 5",
+              "0.61",
+              "0.043",
+              "0.93",
+              "< 10-3",
+              "103"
+            ],
+            [
+              "",
+              "Ts/Tc = 10",
+              "0.71",
+              "0.027",
+              "0.92",
+              "< 10-3",
+              "104"
+            ],
+            [
+              "",
+              "Ts/Tc = 0.1",
+              "0.65",
+              "0.027",
+              "0.92",
+              "< 10-3",
+              "104"
+            ],
+            [
+              "Cumbria",
+              "l = 3",
+              "> 0.999",
+              "< 10-3",
+              "> 0.999",
+              "< 10-3",
+              "572"
+            ],
+            [
+              "",
+              "l = 4",
+              "0.999",
+              "< 10-3",
+              "0.999",
+              "< 10-3",
+              "562"
+            ],
+            [
+              "",
+              "l = 5",
+              "0.998",
+              "< 10-3",
+              "> 0.999",
+              "< 10-3",
+              "553"
+            ],
+            [
+              "",
+              "Ts/Tc = 10",
+              "0.998",
+              "< 10-3",
+              "0.999",
+              "< 10-3",
+              "562"
+            ],
+            [
+              "",
+              "Ts/Tc = 0.1",
+              "0.998",
+              "< 10-3",
+              "0.999",
+              "< 10-3",
+              "565"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-7",
+          "format": "table",
+          "section": "Figures and Tables",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** As for Table 2 except that only IPs positively confirmed as infected are considered as IPs. IPs with a negative confirmation are treated as pre-emptive culls. Parameters are l = 4 and T s = T c .",
+          "head": [
+            [
+              "",
+              "p-value",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Region",
+              "Shortest route better than Eucl. distance",
+              "Eucl. distance better than Shortest route",
+              "Quickest route better than Eucl. distance",
+              "Eucl. distance better than Quickest route",
+              "n"
+            ],
+            [
+              "Devon",
+              "0.55",
+              "0.19",
+              "0.79",
+              "0.008",
+              "41"
+            ],
+            [
+              "Cumbria",
+              "0.93",
+              "< 10-3",
+              "0.998",
+              "< 10-3",
+              "426"
+            ],
+            [
+              "D. and G.",
+              "0.25",
+              "0.055",
+              "0.43",
+              "0.005",
+              "37"
+            ],
+            [
+              "Welsh B.",
+              "0.13",
+              "0.53",
+              "0.18",
+              "0.33",
+              "14"
+            ],
+            [
+              "Settle",
+              "0.87",
+              "< 10-3",
+              "0.90",
+              "< 10-3",
+              "80"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Figures and Tables",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Euclidean-distance based kernel (black line) estimated from DEFRA contact tracing after 23rd February 2001. Shortest route (magenta line) and quickest route (green line) kernels estimated from the Euclidean-distance based kernel and the Devon demographic data.",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Figures and Tables",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Euclidean versus shortest route for non-transmissions (yellow closed circles), and possible transmissions (black open circles) for the Devon epidemic after 23rd February 2001.",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Figures and Tables",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** UK map of average ratio of shortest route to Euclidean distance for all pairs of livestock farms within 10 km of each other. Averages are taken over 3 \u00d7 3 km2 areas. Top inset: Solway Firth, middle inset: M6 Motorway in Cumbria, bottom inset: river Severn in Gloucestershire showing the M4/M48 and A40 roads that cross it. Grid lines on insets are spaced every 10 km. Light grey areas sho",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Figures and Tables",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** Percentage reduction in R 0 across the river Severn (A) and the Solway Firth (B) due to their presence. For every farm i , we calculate 1 - \u2211j S j K (r i ,j )/\u2211j S j K (ei ,j ), where j is in the set of all farms within 10 km of i and on the opposite side of the estuary to it, S j is the susceptibility of farm j given by S j = N s ,j + 10N c ,j [5] and e i ,j is Euclidean distance and ",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Figures and Tables",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** True road distances between farmhouses and their entrances onto a road, taken from Ordnance Survey 1:50000 raster images, against the Euclidean distances between the farmhouses and their nearest nodes in our road network (circles). Linear regression through data with Euclidean distance to nearest node greater than 200 m gives y = -60 + 1.03x .",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-5",
+          "relevance": "other",
+          "id_column": "Region",
+          "time_column": "",
+          "value_column": "Counties",
+          "reason": "Table 1 lists regions and counties used in the analysis, but it does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-6",
+          "relevance": "other",
+          "id_column": "Region",
+          "time_column": "Parameter",
+          "value_column": "Shortest route better than Eucl. distance",
+          "reason": "Table 2 provides p-values for route predictors, but it does not include individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-7",
+          "relevance": "other",
+          "id_column": "Region",
+          "time_column": "Shortest route better than Eucl. distance",
+          "value_column": "Eucl. distance better than Shortest route",
+          "reason": "Table 3 provides p-values for route predictors, but it does not include individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 1 shows kernel estimates based on contact tracing data, but it does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 2 shows Euclidean versus shortest route data for non-transmissions and possible transmissions, but it does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 3 shows a UK map of average ratios of shortest route to Euclidean distance, but it does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure describes the percentage reduction in R0 across geographical features, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure compares road distances with Euclidean distances, not individual-level pathogen kinetics."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.1186/1746-6148-2-3",
+            "error": "dataset URL must use HTTPS on a supported public repository host"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "Figures and Tables",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Euclidean-distance based kernel (black line) estimated from DEFRA contact tracing after 23rd February 2001. Shortest route (magenta line) and quickest route (green line) kernels estimated from the Euclidean-distance based kernel and the Devon demographic data."
+          },
+          {
+            "source_id": "paper-1",
+            "format": "figure",
+            "section": "Figures and Tables",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** Euclidean versus shortest route for non-transmissions (yellow closed circles), and possible transmissions (black open circles) for the Devon epidemic after 23rd February 2001."
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "Figures and Tables",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** UK map of average ratio of shortest route to Euclidean distance for all pairs of livestock farms within 10 km of each other. Averages are taken over 3 \u00d7 3 km2 areas. Top inset: Solway Firth, middle inset: M6 Motorway in Cumbria, bottom inset: river Severn in Gloucestershire showing the M4/M48 and A40 roads that cross it. Grid lines on insets are spaced every 10 km. Light grey areas sho"
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "Figures and Tables",
+            "figure": "Figure 4",
+            "relevance_quote": "Figure 4.** Percentage reduction in R 0 across the river Severn (A) and the Solway Firth (B) due to their presence. For every farm i , we calculate 1 - \u2211j S j K (r i ,j )/\u2211j S j K (ei ,j ), where j is in the set of all farms within 10 km of i and on the opposite side of the estuary to it, S j is the susceptibility of farm j given by S j = N s ,j + 10N c ,j [5] and e i ,j is Euclidean distance and "
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "Figures and Tables",
+            "figure": "Figure 5",
+            "relevance_quote": "Figure 5.** True road distances between farmhouses and their entrances onto a road, taken from Ordnance Survey 1:50000 raster images, against the Euclidean distances between the farmhouses and their nearest nodes in our road network (circles). Linear regression through data with Euclidean distance to nearest node greater than 200 m gives y = -60 + 1.03x ."
+          },
+          {
+            "source_id": "paper-5",
+            "format": "table",
+            "section": "Figures and Tables",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** List of regions and the counties used in the analysis."
+          },
+          {
+            "source_id": "paper-6",
+            "format": "table",
+            "section": "Figures and Tables",
+            "table": "Table 2",
+            "relevance_quote": "Table 2.** p -values for the test to see if shortest and quickest routes are better predictors of transmission risk than Euclidean distance and vice versa for the various regions and different parameter values. p -values below 0.05 are taken to mean a significantly better predictor. The default parameter values are latent period (l ) equal to 4 days and sheep and cattle transmissibility parameters"
+          },
+          {
+            "source_id": "paper-7",
+            "format": "table",
+            "section": "Figures and Tables",
+            "table": "Table 3",
+            "relevance_quote": "Table 3.** As for Table 2 except that only IPs positively confirmed as infected are considered as IPs. IPs with a negative confirmation are treated as pre-emptive culls. Parameters are l = 4 and T s = T c ."
+          }
+        ]
+      },
+      "last_replan": 1,
+      "last_new_previews": 2,
+      "followup_previews": 2,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [],
+          "new_previews": 2
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1186/1746-6148-2-3",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {},
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Not applicable; no individual-level identifiers are described in the paper.",
+        "evidence": [
+          {
+            "quote": "Relevant information for the 2,026 mainland IPs were farmhouse coordinates and infection and slaughter dates.",
+            "section": "Methods",
+            "tool_call_id": "reader-1-3"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "Not applicable; no StudyID is described in the paper.",
+        "evidence": [
+          {
+            "quote": "The data used in this paper were taken from the DEFRA FMD Data archive [9].",
+            "section": "Methods",
+            "tool_call_id": "reader-1-3"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {},
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "Pathogen",
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "uncertain",
+        "label": "DME",
+        "rule": "Scientific eligibility evidence unresolved",
+        "deciding": [
+          "granularity"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "quoted evidence does not describe how often or at what level samples were measured",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "38a2d6050552b7463e799cb6dc92c07de4c4e2818147a311a7f791ad952c6070"
+        }
+      ],
+      "stop_reason": "no_new_evidence"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [
+      {
+        "type": "REF",
+        "citation": "[9]",
+        "why": "data source of a re-analysis",
+        "quote": "The data used in this paper were taken from the DEFRA FMD Data archive [9]."
+      }
+    ],
+    "open_questions": [
+      "granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "Necessary field Pathogen is missing",
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing",
+      "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies.; Retrieve evidence for deciding facts: granularity."
+    ],
+    "confidence": {
+      "score": 0.5,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 1,
+        "critic_agreed": null,
+        "unsupported_facts": 1,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "Required fields unresolved after targeted retries: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies",
+        "unsupported after re-plans: granularity",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies.; Retrieve evidence for deciding facts: granularity.",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 32,
+      "by_model": {
+        "qwen3:8b": 12,
+        "qwen3:14b": 20
+      },
+      "prompt_tokens": 81450,
+      "output_tokens": 3827,
+      "seconds": 224.79477262496948
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 1,
+      "reflections": [
+        "The previous attempt failed because the evidence did not describe the granularity of measurements or individual-level data necessary for OPKC."
+      ],
+      "debate": []
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Premises data\n\nThe data used in this paper were taken from the DEFRA FMD Data archive [9]. Relevant information for the 2,026 mainland IPs were farmhouse coordinates and infection and slaughter dates. Thirteen IPs in this database that were confirmed on serology tests for antibodies to the virus do not have estimated infection dates; we assume that these IPs were infected 10 days before reporting, which is the period suggested by DEFRA in the database. Data for all other livestock holdings in the UK are an amalgam of 2001 census data and DEFRA's list of premises including all IPs and culled premises from the epidemic; in total 185,791 premises. Relevant information for each premises was farmhouse coordinates.\n\n### Road network\n\nThe UK road network was taken from the Digimap Meridian\u2122 2 Database [10]. In this database, road centre-lines are represented as links, and road intersections as nodes. A road link, which connects two nodes, comprises one or more line segments fixed positionally by a series of connected coordinate points. The coordinate system is the National Grid with a resolution of 1 m. The database distinguishes between Motorways, A roads, B roads and minor roads; it does not include private roads, tracks and some minor roads and cul-de-sacs of less than 200 m. We extract from this database the coordinates of all line segments of all road links. We create our own network of nodes and links, where each line segment is a link connected to two nodes. A node contains a list of all other nodes linked to it, and the Euclidean distance to each of these nodes calculated from the line segment coordinates.\n\nEach farmhouse is then assigned to its nearest node in the road network, under the assumption that this node is the closest node to the true farm entrance. The validity of this assumption was checked by hand for 150 randomly chosen premises in Devon, Wales and Cumbria by comparison to Ordnance Survey 1:50000 raster images. Of the 150 premises, 144 (96%) had correctly assigned nodes, the other 4% were assigned a node within 1 km of their correct node. Fig. 5 shows true road distances from the 150 farmhouses to their entrance on a road in our network, as estimated from the raster images, against the Euclidean distance of the farmhouses to their nearest node in the network (in general, the nearest node does not correspond to the position of farm entrance onto a road in our network). Premises can be categorised into two types: those with farmhouses adjacent to a road in the network, which tend to be less than 200 m away from their nearest node; and farmhouses some distance away from a road, which show a linear trend with their distance from their nearest node (these farmhouses are always connected to a road in our network by a road or track not represented in the Digimap Meridian\u2122 2 Database). We assume that farmhouses less than 200 m away from their nearest node are 0 m away from a road, and that farmhouses greater than 200 m away from their"
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "References",
+              "url": "http://footandmouth.csl.gov.uk"
+            },
+            {
+              "section": "References",
+              "url": "http://edina.ac.uk/digimap"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "http://footandmouth.csl.gov.uk"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1186/1746-6148-2-3",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Data Availability"
+        },
+        "result": {
+          "error": "no section 'Data Availability'",
+          "sections": [
+            "Title",
+            "Abstract",
+            "Background",
+            "Results and Discussion",
+            "Conclusion",
+            "Methods",
+            "Authors' contributions",
+            "Acknowledgements",
+            "Figures and Tables",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "References",
+              "url": "http://footandmouth.csl.gov.uk"
+            },
+            {
+              "section": "References",
+              "url": "http://edina.ac.uk/digimap"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "http://footandmouth.csl.gov.uk"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1186/1746-6148-2-3",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "References"
+        },
+        "result": "1. Alexandersen S Zhang Z Donaldson AI Garland AJM The pathogenesis and diagnosis of foot-and-mouth disease J Comp Path 2003 129 1 36 12859905 10.1016/S0021-9975(03)00041-0\n\n2. Anderson I Foot and mouth disease 2001: Lessons to be learned inquiry 2002 The Stationary Office, London\n\n3. Ferguson NM Donnelly CA Anderson RM The foot-and-mouth epidemic in Great Britain: Pattern of spread and impact of interventions Science 2001 292 1155 1160 11303090 10.1126/science.1061020\n\n4. Ferguson NM Donnelly CA Anderson RM Transmission intensity and impact of control policies on the foot and mouth epidemic in Great Britain Nature 2001 414 542 548 10.1038/35097116 11586365\n\n5. Keeling MJ Woolhouse MEJ Shaw DJ Matthews L Chase-Topping M Haydon DT Cornell SJ Kappey J Wilesmith J Grenfell BT Dynamics of the 2001 UK foot and mouth epidemic: Stochastic dispersal in a heterogeneous landscape Science 2001 294 813 817 11679661 10.1126/science.1065973\n\n6. Murray JD Mathematical Biology 1993 Springer-Verlag, London\n\n7. Gibbens JC Sharpe CE Wilesmith JW Mansley LM Michalopoulou E Ryan JBM Hudson M Descriptive epidemiology of the 2001 foot-and-mouth disease epidemic in great britain: the first five months Vet Rec 2001 149 729 743 11808655\n\n8. Kitching RP Hutber AM Thrusfield MV A review of foot-and-mouth disease with special consideration for the clinical and epidemiological factors relevant to predictive modelling of the disease Vet J 2005 169 197 209 15727911 10.1016/j.tvjl.2004.06.001\n\n9. DEFRA Department of Environment, Food and Rural Affairs FMD Data archive (http://footandmouth.csl.gov.uk)\n\n10. EDINA Digimap Service (http://edina.ac.uk/digimap)\n\n11. Floyd RW Algorithm 97 (SHORTEST PATH) Comms ACM 1962 5 345 10.1145/367766.368168\n\n12. Warshall S A theorem on boolean matrices J ACM 1962 9 11 12 10.1145/321105.321107\n\n13. Department for Transport, The Stationary Office Transport Statistics for Great Britain 2002\n\n14. Burrows R Excretion of foot-and-mouth disease virus prior to the development of lesions Vet Rec 1968 82 387 388\n\n15. Gibson CF Donaldson AI Exposure of sheep to natural aerosols of foot-and-mouth disease virus Res Vet Sci 1986 41 45 49 3020658\n\n16. Donaldson AI Gibson CF Oliver R Infection of cattle by airborne foot-and-mouth disease virus: minimal doses with O1 and SAT 2 strains Res Vet Sci 1987 43 339 346 2832913"
+      },
+      {
+        "id": "locator-0-8",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "http://footandmouth.csl.gov.uk"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1186/1746-6148-2-3",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Background",
+          "Results and Discussion",
+          "Conclusion",
+          "Methods",
+          "Authors' contributions",
+          "Acknowledgements",
+          "Figures and Tables",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Premises data\n\nThe data used in this paper were taken from the DEFRA FMD Data archive [9]. Relevant information for the 2,026 mainland IPs were farmhouse coordinates and infection and slaughter dates. Thirteen IPs in this database that were confirmed on serology tests for antibodies to the virus do not have estimated infection dates; we assume that these IPs were infected 10 days before reporting, which is the period suggested by DEFRA in the database. Data for all other livestock holdings in the UK are an amalgam of 2001 census data and DEFRA's list of premises including all IPs and culled premises from the epidemic; in total 185,791 premises. Relevant information for each premises was farmhouse coordinates.\n\n### Road network\n\nThe UK road network was taken from the Digimap Meridian\u2122 2 Database [10]. In this database, road centre-lines are represented as links, and road intersections as nodes. A road link, which connects two nodes, comprises one or more line segments fixed positionally by a series of connected coordinate points. The coordinate system is the National Grid with a resolution of 1 m. The database distinguishes between Motorways, A roads, B roads and minor roads; it does not include private roads, tracks and some minor roads and cul-de-sacs of less than 200 m. We extract from this database the coordinates of all line segments of all road links. We create our own network of nodes and links, where each line segment is a link connected to two nodes. A node contains a list of all other nodes linked to it, and the Euclidean distance to each of these nodes calculated from the line segment coordinates.\n\nEach farmhouse is then assigned to its nearest node in the road network, under the assumption that this node is the closest node to the true farm entrance. The validity of this assumption was checked by hand for 150 randomly chosen premises in Devon, Wales and Cumbria by comparison to Ordnance Survey 1:50000 raster images. Of the 150 premises, 144 (96%) had correctly assigned nodes, the other 4% were assigned a node within 1 km of their correct node. Fig. 5 shows true road distances from the 150 farmhouses to their entrance on a road in our network, as estimated from the raster images, against the Euclidean distance of the farmhouses to their nearest node in the network (in general, the nearest node does not correspond to the position of farm entrance onto a road in our network). Premises can be categorised into two types: those with farmhouses adjacent to a road in the network, which tend to be less than 200 m away from their nearest node; and farmhouses some distance away from a road, which show a linear trend with their distance from their nearest node (these farmhouses are always connected to a road in our network by a road or track not represented in the Digimap Meridian\u2122 2 Database). We assume that farmhouses less than 200 m away from their nearest node are 0 m away from a road, and that farmhouses greater than 200 m away from their"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Background",
+          "Results and Discussion",
+          "Conclusion",
+          "Methods",
+          "Authors' contributions",
+          "Acknowledgements",
+          "Figures and Tables",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results and Discussion"
+        },
+        "result": "We analyse the regional epidemics in Devon, Cumbria, Dumfries and Galloway, Settle and the Welsh borders. Counties included in the analyses are given in Table 1.\n\nShortest route versus Euclidean distance for the epidemic in Devon for all possible transmission events after 23rd February and within 10 km are shown as open black circles in Fig. 2. All non-transmissions in Devon after 23rd February and within 10 km are shown as yellow closed-circles.\n\nThe p-value for the null hypothesis that the difference in the mean shortest route between possible transmissions and the mean shortest route between non-transmissions could have arisen by chance is 0.55 (Table 2). Therefore we conclude that shortest route in Devon is no better a predictor of risk than Euclidean distance. Quickest route is similarly no better: p = 0.91. These conclusions are robust to assumptions about latent period and species transmissibilities (Table 2). Similar conclusions can be drawn for the other epidemics in the Welsh borders, Cumbria, Settle and Dumfries and Galloway. When the analysis is done with only those 65% of IPs that were positively confirmed as infected by the Institute of Animal Health at Pirbright, our conclusions remain unchanged (see Table 3).\n\nThese tests show that shortest and quickest routes are no better predictors of transmission risk than Euclidean distance. However, it does not prove that they are any worse. In order to test this we turn the analysis around and ask if Euclidean distance is a better predictor of transmission risk than shortest or quickest route. This requires the calculation of shortest and quickest route transmission kernels (see Methods and Fig. 1). The p-values for the null-hypothesis that the difference in the mean Euclidean distance between possible transmissions and the mean Euclidean distance between non-transmissions could have arisen by chance are given in Table 2. For all regions and all parameter values the p-values are significant, strongly suggesting that Euclidean distance is a better predictor of risk than shortest and quickest routes. When the analysis is done with only those IPs that were positively confirmed as infected the results are not significant for shortest route in Devon, Dumfries and Galloway and the Welsh Borders, and for quickest route in the Welsh Borders. This is most likely due to small sample sizes reducing the power of the test (see n in Table 3).\n\nThe above statistical test acts on the regional scale, therefore, distance-based risk associated with specific geographical features is lost when we analyse over a region with widely variable topography. Of particular interest are geographical features that act as barriers to direct FMDV transmission between farms. Such features include lakes, rivers, estuaries, hills, mountains, railway lines and major arterial roads. A key question is whether transmission across such features is better modelled using Euclidean-distance or some other distance measure; road-based m"
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Abstract"
+        },
+        "result": "**Background.** A key challenge for modelling infectious disease dynamics is to understand the spatial spread of infection in real landscapes. This ideally requires a parallel record of spatial epidemic spread and a detailed map of susceptible host density along with relevant transport links and geographical features.\n\n**Results.** Here we analyse the most detailed such data to date arising from the UK 2001 foot and mouth epidemic. We show that Euclidean distance between infectious and susceptible premises is a better predictor of transmission risk than shortest and quickest routes via road, except where major geographical features intervene.\n\n**Conclusion.** Thus, a simple spatial transmission kernel based on Euclidean distance suffices in most regions, probably reflecting the multiplicity of transmission routes during the epidemic."
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Background"
+        },
+        "result": "The UK 2001 epidemic of foot and mouth disease highlighted the need for national governments to have well thought out and workable contingency plans to control the spread of highly infectious animal diseases. These plans must be based on quantitative predictions of epidemic size and extent under various conditions which, in turn, must be based on an understanding of how disease spreads between livestock premises. For a disease like foot and mouth that has a multitude of transmission routes between premises, predicting the course of an epidemic is complicated by demographic and topographic heterogeneity. The UK 2001 foot and mouth epidemic has furnished us with unique data on the temporal and spatial spread of this disease. This, coupled with demographic data of livestock holdings within the UK, gives us the opportunity to study in detail the various risk factors associated with disease spread. In this paper we focus on the effect caused by geographical features within the UK landscape.\n\nFoot and mouth disease is a viral infection of mainly domesticated and wild cloven-hoofed animals. It is an acute, febrile disease typically associated with lesions on the feet and in the mouth [1]. There are seven serotypes of foot and mouth disease virus (FMDV) which may differ in their transmission characteristics [2]. The introduction of type O FMDV into the UK in early 2001 resulted in reported infection in livestock on 2,026 mainland premises. 4.2 million animals on over 10,000 premises were slaughtered in the ensuing operation to wipe out the disease [2]. Before the nationwide movement ban on 23rd February 2001, the disease was seeded across the UK by the transportation of infected sheep. After the ban, disease spread became more highly localised \u2013 about 50% of infections occurred within 3 km of an infectious infected premises (IP), and about 80% occurred within 10 km [3-5]. Early models of the epidemic quantified the risk of transmission using a simple concept called a transmission kernel [6]. The kernel encapsulated multiple and diverse transmission routes in a simple function of Euclidean distance between infectious and susceptible farms. An estimate of the kernel, based on the UK Government's Department of Environment, Food and Rural Affairs (DEFRA) contact tracing data, is shown as the black line in Fig. 1[3,5].\n\nUsing Euclidean distance between farms in the transmission kernel was a first approximation to quantify the effect of spatial separation on FMDV transmission. However, contact tracing of infection by DEFRA highlighted several important transmission routes that occurred via road after the movement ban. These included movement of vehicles, personnel, milk tankers, farm equipment and livestock [7]. Thus, road-based measures may be better predictors of transmission risk than just simple Euclidean distance, especially in areas where roads go around large geographical features such as hills, rivers and estuaries. Showing this, however, is complicate"
+      },
+      {
+        "id": "reader-0-7",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Conclusion"
+        },
+        "result": "Why does Euclidean distance work so well, given that some transmission was certainly caused by movement of livestock, people and vehicles between farms via the road network? We do not have a definitive answer, although possible explanations include: 1) farms with a common boundary have more potential routes of infection than just a main road, for example tracks and private roads that cross both farms that are not recorded in the Digimap Meridian\u2122 2 Database; 2) infection via social networks may be a significant confounding factor.\n\nIn conclusion, Euclidean distance between infectious and susceptible farms is a better predictor of transmission risk than shortest or quickest routes, except that is where major geographical features intervene; then shortest route is the preferable measure of distance. Thus, mathematical models of the UK 2001 epidemic were justified in using Euclidean distance as a risk factor. However, future models should take into account the many large estuaries around the UK coastline.\n\nIn this paper we have developed a statistical test that can detect risk associated with various measures of the spatial relationship between infectious agents over and above that of simple Euclidean distance. Its use on other economically important livestock diseases may help in understanding their spread in potential future outbreaks. This work stresses the importance of analysing parallel geographical and disease outbreak data in order to construct parsimonious models which capture the essence of disease dynamics and control."
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1186/1746-6148-2-3",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "Figures and Tables",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Euclidean-distance based kernel (black line) estimated from DEFRA contact tracing after 23rd February 2001. Shortest route (magenta line) and quickest route (green line) kernels estimated from the Euclidean-distance based kernel and the Devon demographic data."
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "Figures and Tables",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Euclidean versus shortest route for non-transmissions (yellow closed circles), and possible transmissions (black open circles) for the Devon epidemic after 23rd February 2001."
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Figures and Tables",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** UK map of average ratio of shortest route to Euclidean distance for all pairs of livestock farms within 10 km of each other. Averages are taken over 3 \u00d7 3 km2 areas. Top inset: Solway Firth, middle inset: M6 Motorway in Cumbria, bottom inset: river Severn in Gloucestershire showing the M4/M48 and A40 roads that cross it. Grid lines on insets are spaced every 10 km. Light grey areas sho"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "Figures and Tables",
+              "figure": "Figure 4",
+              "relevance_quote": "Figure 4.** Percentage reduction in R 0 across the river Severn (A) and the Solway Firth (B) due to their presence. For every farm i , we calculate 1 - \u2211j S j K (r i ,j )/\u2211j S j K (ei ,j ), where j is in the set of all farms within 10 km of i and on the opposite side of the estuary to it, S j is the susceptibility of farm j given by S j = N s ,j + 10N c ,j [5] and e i ,j is Euclidean distance and "
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Figures and Tables",
+              "figure": "Figure 5",
+              "relevance_quote": "Figure 5.** True road distances between farmhouses and their entrances onto a road, taken from Ordnance Survey 1:50000 raster images, against the Euclidean distances between the farmhouses and their nearest nodes in our road network (circles). Linear regression through data with Euclidean distance to nearest node greater than 200 m gives y = -60 + 1.03x ."
+            },
+            {
+              "source_id": "paper-5",
+              "format": "table",
+              "section": "Figures and Tables",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** List of regions and the counties used in the analysis."
+            },
+            {
+              "source_id": "paper-6",
+              "format": "table",
+              "section": "Figures and Tables",
+              "table": "Table 2",
+              "relevance_quote": "Table 2.** p -values for the test to see if shortest and quickest routes are better predictors of transmission risk than Euclidean distance and vice versa for the various regions and different parameter values. p -values below 0.05 are taken to mean a significantly better predictor. The default parameter values are latent period (l ) equal to 4 days and sheep and cattle transmissibility parameters"
+            },
+            {
+              "source_id": "paper-7",
+              "format": "table",
+              "section": "Figures and Tables",
+              "table": "Table 3",
+              "relevance_quote": "Table 3.** As for Table 2 except that only IPs positively confirmed as infected are considered as IPs. IPs with a negative confirmation are treated as pre-emptive culls. Parameters are l = 4 and T s = T c ."
+            }
+          ]
+        }
+      },
+      {
+        "id": "reader-1-1",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "granularity of measurements individual-level pathogen load over time"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-2",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Background",
+          "Results and Discussion",
+          "Conclusion",
+          "Methods",
+          "Authors' contributions",
+          "Acknowledgements",
+          "Figures and Tables",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-1-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Premises data\n\nThe data used in this paper were taken from the DEFRA FMD Data archive [9]. Relevant information for the 2,026 mainland IPs were farmhouse coordinates and infection and slaughter dates. Thirteen IPs in this database that were confirmed on serology tests for antibodies to the virus do not have estimated infection dates; we assume that these IPs were infected 10 days before reporting, which is the period suggested by DEFRA in the database. Data for all other livestock holdings in the UK are an amalgam of 2001 census data and DEFRA's list of premises including all IPs and culled premises from the epidemic; in total 185,791 premises. Relevant information for each premises was farmhouse coordinates.\n\n### Road network\n\nThe UK road network was taken from the Digimap Meridian\u2122 2 Database [10]. In this database, road centre-lines are represented as links, and road intersections as nodes. A road link, which connects two nodes, comprises one or more line segments fixed positionally by a series of connected coordinate points. The coordinate system is the National Grid with a resolution of 1 m. The database distinguishes between Motorways, A roads, B roads and minor roads; it does not include private roads, tracks and some minor roads and cul-de-sacs of less than 200 m. We extract from this database the coordinates of all line segments of all road links. We create our own network of nodes and links, where each line segment is a link connected to two nodes. A node contains a list of all other nodes linked to it, and the Euclidean distance to each of these nodes calculated from the line segment coordinates.\n\nEach farmhouse is then assigned to its nearest node in the road network, under the assumption that this node is the closest node to the true farm entrance. The validity of this assumption was checked by hand for 150 randomly chosen premises in Devon, Wales and Cumbria by comparison to Ordnance Survey 1:50000 raster images. Of the 150 premises, 144 (96%) had correctly assigned nodes, the other 4% were assigned a node within 1 km of their correct node. Fig. 5 shows true road distances from the 150 farmhouses to their entrance on a road in our network, as estimated from the raster images, against the Euclidean distance of the farmhouses to their nearest node in the network (in general, the nearest node does not correspond to the position of farm entrance onto a road in our network). Premises can be categorised into two types: those with farmhouses adjacent to a road in the network, which tend to be less than 200 m away from their nearest node; and farmhouses some distance away from a road, which show a linear trend with their distance from their nearest node (these farmhouses are always connected to a road in our network by a road or track not represented in the Digimap Meridian\u2122 2 Database). We assume that farmhouses less than 200 m away from their nearest node are 0 m away from a road, and that farmhouses greater than 200 m away from their"
+      },
+      {
+        "id": "reader-1-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results and Discussion"
+        },
+        "result": "We analyse the regional epidemics in Devon, Cumbria, Dumfries and Galloway, Settle and the Welsh borders. Counties included in the analyses are given in Table 1.\n\nShortest route versus Euclidean distance for the epidemic in Devon for all possible transmission events after 23rd February and within 10 km are shown as open black circles in Fig. 2. All non-transmissions in Devon after 23rd February and within 10 km are shown as yellow closed-circles.\n\nThe p-value for the null hypothesis that the difference in the mean shortest route between possible transmissions and the mean shortest route between non-transmissions could have arisen by chance is 0.55 (Table 2). Therefore we conclude that shortest route in Devon is no better a predictor of risk than Euclidean distance. Quickest route is similarly no better: p = 0.91. These conclusions are robust to assumptions about latent period and species transmissibilities (Table 2). Similar conclusions can be drawn for the other epidemics in the Welsh borders, Cumbria, Settle and Dumfries and Galloway. When the analysis is done with only those 65% of IPs that were positively confirmed as infected by the Institute of Animal Health at Pirbright, our conclusions remain unchanged (see Table 3).\n\nThese tests show that shortest and quickest routes are no better predictors of transmission risk than Euclidean distance. However, it does not prove that they are any worse. In order to test this we turn the analysis around and ask if Euclidean distance is a better predictor of transmission risk than shortest or quickest route. This requires the calculation of shortest and quickest route transmission kernels (see Methods and Fig. 1). The p-values for the null-hypothesis that the difference in the mean Euclidean distance between possible transmissions and the mean Euclidean distance between non-transmissions could have arisen by chance are given in Table 2. For all regions and all parameter values the p-values are significant, strongly suggesting that Euclidean distance is a better predictor of risk than shortest and quickest routes. When the analysis is done with only those IPs that were positively confirmed as infected the results are not significant for shortest route in Devon, Dumfries and Galloway and the Welsh Borders, and for quickest route in the Welsh Borders. This is most likely due to small sample sizes reducing the power of the test (see n in Table 3).\n\nThe above statistical test acts on the regional scale, therefore, distance-based risk associated with specific geographical features is lost when we analyse over a region with widely variable topography. Of particular interest are geographical features that act as barriers to direct FMDV transmission between farms. Such features include lakes, rivers, estuaries, hills, mountains, railway lines and major arterial roads. A key question is whether transmission across such features is better modelled using Euclidean-distance or some other distance measure; road-based m"
+      },
+      {
+        "id": "reader-1-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Abstract"
+        },
+        "result": "**Background.** A key challenge for modelling infectious disease dynamics is to understand the spatial spread of infection in real landscapes. This ideally requires a parallel record of spatial epidemic spread and a detailed map of susceptible host density along with relevant transport links and geographical features.\n\n**Results.** Here we analyse the most detailed such data to date arising from the UK 2001 foot and mouth epidemic. We show that Euclidean distance between infectious and susceptible premises is a better predictor of transmission risk than shortest and quickest routes via road, except where major geographical features intervene.\n\n**Conclusion.** Thus, a simple spatial transmission kernel based on Euclidean distance suffices in most regions, probably reflecting the multiplicity of transmission routes during the epidemic."
+      },
+      {
+        "id": "reader-1-6",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level pathogen load measurements repeated measurements"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-7",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results and Discussion"
+        },
+        "result": "We analyse the regional epidemics in Devon, Cumbria, Dumfries and Galloway, Settle and the Welsh borders. Counties included in the analyses are given in Table 1.\n\nShortest route versus Euclidean distance for the epidemic in Devon for all possible transmission events after 23rd February and within 10 km are shown as open black circles in Fig. 2. All non-transmissions in Devon after 23rd February and within 10 km are shown as yellow closed-circles.\n\nThe p-value for the null hypothesis that the difference in the mean shortest route between possible transmissions and the mean shortest route between non-transmissions could have arisen by chance is 0.55 (Table 2). Therefore we conclude that shortest route in Devon is no better a predictor of risk than Euclidean distance. Quickest route is similarly no better: p = 0.91. These conclusions are robust to assumptions about latent period and species transmissibilities (Table 2). Similar conclusions can be drawn for the other epidemics in the Welsh borders, Cumbria, Settle and Dumfries and Galloway. When the analysis is done with only those 65% of IPs that were positively confirmed as infected by the Institute of Animal Health at Pirbright, our conclusions remain unchanged (see Table 3).\n\nThese tests show that shortest and quickest routes are no better predictors of transmission risk than Euclidean distance. However, it does not prove that they are any worse. In order to test this we turn the analysis around and ask if Euclidean distance is a better predictor of transmission risk than shortest or quickest route. This requires the calculation of shortest and quickest route transmission kernels (see Methods and Fig. 1). The p-values for the null-hypothesis that the difference in the mean Euclidean distance between possible transmissions and the mean Euclidean distance between non-transmissions could have arisen by chance are given in Table 2. For all regions and all parameter values the p-values are significant, strongly suggesting that Euclidean distance is a better predictor of risk than shortest and quickest routes. When the analysis is done with only those IPs that were positively confirmed as infected the results are not significant for shortest route in Devon, Dumfries and Galloway and the Welsh Borders, and for quickest route in the Welsh Borders. This is most likely due to small sample sizes reducing the power of the test (see n in Table 3).\n\nThe above statistical test acts on the regional scale, therefore, distance-based risk associated with specific geographical features is lost when we analyse over a region with widely variable topography. Of particular interest are geographical features that act as barriers to direct FMDV transmission between farms. Such features include lakes, rivers, estuaries, hills, mountains, railway lines and major arterial roads. A key question is whether transmission across such features is better modelled using Euclidean-distance or some other distance measure; road-based m"
+      }
+    ],
+    "trace": [
+      "router: tier=small (The study focuses on a single epidemic with clear methods and data availability, analyzing spatial transmission factors without meta-analysis or complex data structures.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 8 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 7 tool calls -> in_domain=no, empirical=reuses_others, granularity=aggregate",
+      "inspect_data: 6 previews; 0 verified sources; budget_limited",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain); UNSUPPORTED granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "planner: study_type=cohort; run ['reader']; reflection: The previous attempt failed because the evidence did not describe the granularity of measurements or individual-level data necessary for OPKC.",
+      "reader: 7 tool calls -> in_domain=yes, empirical=reuses_others, granularity=aggregate",
+      "inspect_data: 8 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "gate: ESCALATE: Required fields unresolved after targeted retries: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies; unsupported after re-plans: granularity; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1186_1746_6148_2_3",
+    "doi": "10.1186/1746-6148-2-3",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1186/1746-6148-2-3"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "inspect",
+        "url": "https://doi.org/10.1186/1746-6148-2-3",
+        "error": "dataset URL must use HTTPS on a supported public repository host"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

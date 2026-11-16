@@ -1,0 +1,960 @@
+{
+  "doi": "10.1016/s0140-6736(03)13410-1",
+  "status": "pending_recovery",
+  "preparation": {
+    "doi": "10.1016/s0140-6736(03)13410-1",
+    "paper_id": "10_1016_s0140_6736_03_13410_1",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.1016/s0140-6736(03)13410-1",
+    "version_checks": [],
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1016_s0140_6736_03_13410_1-1a1e2c18",
+    "created_at": "2026-11-16T03:10:27+00:00",
+    "paper_id": "10_1016_s0140_6736_03_13410_1",
+    "paper": {
+      "doi": "10.1016/s0140-6736(03)13410-1",
+      "title": "Epidemiological determinants of spread of causal agent of severe acute respiratory syndrome in Hong Kong",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7112380.1/PMC7112380.1.pdf?md5=0e34df60d32a10a2bd9296789eabfa95",
+      "retrieved_at": "2026-11-13T19:39:05Z",
+      "content_hash": "sha256:f3947d289db6d87dc0a2abb961f45207f7c309c455fb213d7393b1f47fb14015"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: evidence or access verification unresolved"
+    },
+    "proposed_label": null,
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "required_fields",
+        "facts": [
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "detail": "Required fields unresolved after targeted retries: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies"
+      },
+      {
+        "code": "unsupported_facts",
+        "facts": [
+          "granularity"
+        ],
+        "detail": "unsupported after re-plans: granularity"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "granularity"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "recovery_needed",
+      "tasks": [
+        {
+          "type": "recover_field_evidence",
+          "fields": [
+            "TimeDays",
+            "Biomarker",
+            "BiomarkerQuantity",
+            "AssayType",
+            "Units",
+            "IndivID",
+            "IndivSpecies"
+          ],
+          "status": "queued",
+          "question": "Inspect selected source headers, footnotes and methods for: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies."
+        },
+        {
+          "type": "recover_deciding_evidence",
+          "fields": [
+            "granularity"
+          ],
+          "status": "queued",
+          "question": "Retrieve evidence for deciding facts: granularity."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-1"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-1"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "We analysed an integrated database, coordinated by the Department of Community Medicine, University of Hong Kong on behalf of the Health, Welfare and Food Bureau, derived from the Hong Kong Hospital Authority eSARS system, and the Department of Health's Master List, which contains details of all patients with confirmed or suspected SARS admitted to hospitals in Hong Kong since Feb 20, 2003.",
+            "section": "Methods"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "reuses_others",
+        "evidence": [
+          {
+            "quote": "We analysed an integrated database, coordinated by the Department of Community Medicine, University of Hong Kong on behalf of the Health, Welfare and Food Bureau, derived from the Hong Kong Hospital Authority eSARS system, and the Department of Health's Master List, which contains details of all patients with confirmed or suspected SARS admitted to hospitals in Hong Kong since Feb 20, 2003.",
+            "section": "Methods"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "aggregate",
+        "evidence": [
+          {
+            "quote": "The development of the epidemic (figure 1) features a period of exponential growth, beginning on March 10, after the formal announcement of the outbreak, followed by a period of comparative stability throughout early to mid April, with evidence of a slight decay over the week April 21\u201328. The geographical and age distributions of the cases are presented in figure 1. 57% of patients were female and 43% male.",
+            "section": "Results"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Epidemiological description of SARS epidemic in Hong Kong",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 1 describes epidemiological data but does not include individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Maximum likelihood estimates",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 2 presents maximum likelihood estimates but does not include individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Discussion",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Non-parametric and maximum-likelihood \ufffd probabilities of survival and discharge",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 3 discusses probabilities of survival and discharge but does not include individual-level pathogen kinetics."
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Epidemiological description of SARS epidemic in Hong Kong",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Maximum likelihood estimates",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Discussion",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Non-parametric and maximum-likelihood \ufffd probabilities of survival and discharge",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 1 describes epidemiological data but does not include individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 2 presents maximum likelihood estimates but does not include individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 3 discusses probabilities of survival and discharge but does not include individual-level pathogen kinetics."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "candidate",
+            "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+            "discovered_from": "https://doi.org/10.1016/s0140-6736(03)13410-1",
+            "error": "dataset URL must use HTTPS on a supported public repository host"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Epidemiological description of SARS epidemic in Hong Kong"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** Maximum likelihood estimates"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "Discussion",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** Non-parametric and maximum-likelihood \ufffd probabilities of survival and discharge"
+          }
+        ]
+      },
+      "last_replan": 1,
+      "last_new_previews": 0,
+      "followup_previews": 0,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [
+            "TimeDays",
+            "Biomarker",
+            "BiomarkerQuantity",
+            "AssayType",
+            "Units",
+            "IndivID",
+            "IndivSpecies"
+          ],
+          "new_previews": 0
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+          "discovered_from": "https://doi.org/10.1016/s0140-6736(03)13410-1",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {},
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Not applicable; individual-level data are not described in the paper.",
+        "evidence": [
+          {
+            "quote": "We analysed an integrated database, coordinated by the Department of Community Medicine, University of Hong Kong on behalf of the Health, Welfare and Food Bureau, derived from the Hong Kong Hospital Authority eSARS system, and the Department of Health's Master List, which contains details of all patients with confirmed or suspected SARS admitted to hospitals in Hong Kong since Feb 20, 2003.",
+            "section": "Methods",
+            "tool_call_id": "reader-1-1"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "Not applicable; StudyID is not described in the paper.",
+        "evidence": [
+          {
+            "quote": "We analysed an integrated database, coordinated by the Department of Community Medicine, University of Hong Kong on behalf of the Health, Welfare and Food Bureau, derived from the Hong Kong Hospital Authority eSARS system, and the Department of Health's Master List, which contains details of all patients with confirmed or suspected SARS admitted to hospitals in Hong Kong since Feb 20, 2003.",
+            "section": "Methods",
+            "tool_call_id": "reader-1-1"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {},
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "uncertain",
+        "label": "DME",
+        "rule": "Scientific eligibility evidence unresolved",
+        "deciding": [
+          "granularity"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "quoted evidence does not describe how often or at what level samples were measured",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "AssayType",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "Biomarker",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "BiomarkerQuantity",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "IndivID",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "IndivSpecies",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "TimeDays",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "Units",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "93ae7340a006ec1eb6bbf64f2c0987509f42c0aacbf2a663b0d2a08f045aa1e4"
+        }
+      ],
+      "stop_reason": "no_new_evidence"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing",
+      "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies.; Retrieve evidence for deciding facts: granularity."
+    ],
+    "confidence": {
+      "score": 0.5,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 1,
+        "critic_agreed": null,
+        "unsupported_facts": 1,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "Required fields unresolved after targeted retries: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies",
+        "unsupported after re-plans: granularity",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies.; Retrieve evidence for deciding facts: granularity.",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 29,
+      "by_model": {
+        "qwen3:8b": 11,
+        "qwen3:14b": 18
+      },
+      "prompt_tokens": 75942,
+      "output_tokens": 3758,
+      "seconds": 210.48374605178833
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 1,
+      "reflections": [
+        "The previous attempt failed because the evidence did not describe the granularity of measurements or include the required fields for individual-level pathogen kinetics."
+      ],
+      "debate": []
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Data sources\n\nWe analysed an integrated database, coordinated by the Department of Community Medicine, University of Hong Kong on behalf of the Health, Welfare and Food Bureau, derived from the Hong Kong Hospital Authority eSARS system, and the Department of Health\u2019s Master List, which contains details of all patients with confirmed or suspected SARS admitted to hospitals in Hong Kong since Feb 20, 2003. Primary health care in Hong Kong is provided by private practitioners (80%) and general outpatient departments operated by the public sector. The Hospital Authority also currently provides 95% of total inpatient bed-days.3 The Department of Health provides the public-health function, including the monitoring and control of communicable diseases.4 The eSARS system is designed as a registry and monitoring\n\nsystem. All patients admitted for investigation and observation into the SARS cohort wards in all the hospitals under the Hospital Authority of Hong Kong are recruited on entry. The patients on the registry are progressively classified into: patient under observation, patient suspected of SARS, patient with confirmed SARS, and not SARS. The criteria for inclusion in the eSARS register as a patient confirmed with SARS are radiographic evidence of infiltrates consistent with pneumonia, and current fever higher than 38\u00baC or history of such at any time in the past 2 days, and at least two of the following: history of chills in the past 2 days, cough (new or increased) or breathing difficulty, general malaise or myalgia, and known exposure. Patients are listed as suspected of having SARS if they do not fulfil this definition but are still thought to be likely cases of SARS on the basis of the collective evidence and clinical judgment. However, patients are excluded if an alternative diagnosis can fully explain their illness.\n\nA questionnaire was administered to all patients 24 h after confirmation of SARS by the Department of Health, initially by regional community-medicine teams and later by a central interviewing team of nurses, to record symptoms at presentation to hospital and to identify contacts and events of probable relevance to transmission. When possible, patients are classified into infection clusters by location (eg, housing estates), occupation (eg, health-care workers), and workplace (eg, hospitals and other buildings). In addition, we used demographic data on Hong Kong, which has a population size of 6\u00b77 million in 19 districts (figure 1).\n\n1762\n\nARTICLES\n\n### Statistical analysis\n\nTime-delay distributions (infection to onset, onset to admission, admission to death, and admission to discharge) were fitted to \ufffd distributions by maximum likelihood estimation methods, with allowance for censoring for incomplete observation of the disease process in all cases. Likelihood ratio statistics were used for tests of significance when comparing distributional parameters and for calculating CI.\n\nWhile the epidemic is continuing, the estimation "
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Summary",
+              "url": "http://image.thelancet.com/extras/03art4453web.pdf"
+            },
+            {
+              "section": "References",
+              "url": "http://www.who.int/mediacentre/releases/2003/pr31/en/"
+            },
+            {
+              "section": "References",
+              "url": "http://www.ha.org.hk"
+            },
+            {
+              "section": "References",
+              "url": "http://www.info.gov.hk/dh/"
+            },
+            {
+              "section": "References",
+              "url": "http://content.nejm.org/cgi/"
+            },
+            {
+              "section": "References",
+              "url": "http://www.who.int/csr/sarscountry/en/"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "http://image.thelancet.com/extras/03art4453web.pdf"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/s0140-6736(03)13410-1",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "The development of the epidemic (figure 1) features a period of exponential growth, beginning on March 10, after the formal announcement of the outbreak, followed by a period of comparative stability throughout early to mid April, with evidence of a slight decay over the week April 21\u201328. The geographical and age distributions of the cases are presented in figure 1. 57% of patients were female and 43% male.\n\nClinical symptoms at presentation were fully recorded for about 90% of the cases confirmed by the Department of Health. The frequency of self-reported symptoms is similar to that noted in the early cases.5 The most common reported symptom was fever (94%), with 51\u201372% of patients reporting general influenza-like symptoms, chills, malaise, loss of appetite, and myalgia. Gastrointestinal symptoms were less common at presentation, including diarrhoea (27%), vomiting (14%), and abdominal pain (13%). 88% reported fever plus any one other symptom, and 79% fever plus one of the five most common symptoms (table).\n\nInfection events cannot be observed, but for patients with short and defined periods of exposure to known SARS cases, data on the timing and duration of exposure can be used to estimate the distribution of the incubation period, the time from infection to the onset of clinical symptoms of SARS. The database contained 57 patients\n\nwith one exposure to SARS over a limited time scale with recorded start and end dates. The maximum likelihood estimate of the mean and variance of the time from infection to onset was 6\u00b737 days (95 CI 5\u00b729\u20137\u00b775) and 16\u00b769 days2 , respectively; therefore 95% of patients would experience the onset of symptoms within 14\u00b722 days of infection. The estimated distribution is presented in figure 2. However, this distribution is based on a limited number of observations to date, and has high variance and may reflect biases in reporting, different routes of transmission, or varying infectious doses of the virus.\n\nOnset and admission times are both observable events. However, allowance must be made in the analysis for censoring due to incomplete observation. If censoring is not taken into account, the distribution will be biased towards short onset-to-admission times, because patients are only eligible to be included in the hospital-based database on admission to hospital. Patients with recent onsets and long onset-to-admission times are less likely to have been admitted to hospital and thus be included.\n\nIn the analysis, patients were grouped by their week of clinical onset, and seven weekly time periods were analysed (Feb 26 to March 4, March 5\u201311, March 12\u201318, March 19\u201325, March 26 to April 1, April 2\u20138, and April 9\u201315). There were too few patients with clinical onset before Feb 26 for robust analysis and too little time has elapsed after onset to allow analysis of those with clinical onset after April 15. We assume that the recorded data are complete up to April 15. Estimated mean onset-toadmission times were obtained for "
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Summary",
+              "url": "http://image.thelancet.com/extras/03art4453web.pdf"
+            },
+            {
+              "section": "References",
+              "url": "http://www.who.int/mediacentre/releases/2003/pr31/en/"
+            },
+            {
+              "section": "References",
+              "url": "http://www.ha.org.hk"
+            },
+            {
+              "section": "References",
+              "url": "http://www.info.gov.hk/dh/"
+            },
+            {
+              "section": "References",
+              "url": "http://content.nejm.org/cgi/"
+            },
+            {
+              "section": "References",
+              "url": "http://www.who.int/csr/sarscountry/en/"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Supplementary Material"
+        },
+        "result": {
+          "error": "no section 'Supplementary Material'",
+          "sections": [
+            "Title",
+            "Summary",
+            "Introduction",
+            "Methods",
+            "Results",
+            "Discussion",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "http://image.thelancet.com/extras/03art4453web.pdf",
+          "file": "03art4453web.pdf",
+          "sheet": "Sheet1",
+          "row_offset": 0
+        },
+        "result": {
+          "error": "file is not an acquired artifact for this paper"
+        }
+      },
+      {
+        "id": "locator-0-8",
+        "agent": "locator",
+        "tool": "inspect_figure",
+        "args": {
+          "section": "Results",
+          "figure": "1",
+          "relevance_quote": "The development of the epidemic (figure 1) features a period of exponential growth, beginning on March 10, after the formal announcement of the outbreak, followed by a period of comparative stability throughout early to mid April, with evidence of a slight decay over the week April 21\u201328."
+        },
+        "result": {
+          "error": "named figure caption not found in the validated paper"
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Summary",
+          "Introduction",
+          "Methods",
+          "Results",
+          "Discussion",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Data sources\n\nWe analysed an integrated database, coordinated by the Department of Community Medicine, University of Hong Kong on behalf of the Health, Welfare and Food Bureau, derived from the Hong Kong Hospital Authority eSARS system, and the Department of Health\u2019s Master List, which contains details of all patients with confirmed or suspected SARS admitted to hospitals in Hong Kong since Feb 20, 2003. Primary health care in Hong Kong is provided by private practitioners (80%) and general outpatient departments operated by the public sector. The Hospital Authority also currently provides 95% of total inpatient bed-days.3 The Department of Health provides the public-health function, including the monitoring and control of communicable diseases.4 The eSARS system is designed as a registry and monitoring\n\nsystem. All patients admitted for investigation and observation into the SARS cohort wards in all the hospitals under the Hospital Authority of Hong Kong are recruited on entry. The patients on the registry are progressively classified into: patient under observation, patient suspected of SARS, patient with confirmed SARS, and not SARS. The criteria for inclusion in the eSARS register as a patient confirmed with SARS are radiographic evidence of infiltrates consistent with pneumonia, and current fever higher than 38\u00baC or history of such at any time in the past 2 days, and at least two of the following: history of chills in the past 2 days, cough (new or increased) or breathing difficulty, general malaise or myalgia, and known exposure. Patients are listed as suspected of having SARS if they do not fulfil this definition but are still thought to be likely cases of SARS on the basis of the collective evidence and clinical judgment. However, patients are excluded if an alternative diagnosis can fully explain their illness.\n\nA questionnaire was administered to all patients 24 h after confirmation of SARS by the Department of Health, initially by regional community-medicine teams and later by a central interviewing team of nurses, to record symptoms at presentation to hospital and to identify contacts and events of probable relevance to transmission. When possible, patients are classified into infection clusters by location (eg, housing estates), occupation (eg, health-care workers), and workplace (eg, hospitals and other buildings). In addition, we used demographic data on Hong Kong, which has a population size of 6\u00b77 million in 19 districts (figure 1).\n\n1762\n\nARTICLES\n\n### Statistical analysis\n\nTime-delay distributions (infection to onset, onset to admission, admission to death, and admission to discharge) were fitted to \ufffd distributions by maximum likelihood estimation methods, with allowance for censoring for incomplete observation of the disease process in all cases. Likelihood ratio statistics were used for tests of significance when comparing distributional parameters and for calculating CI.\n\nWhile the epidemic is continuing, the estimation "
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level longitudinal data pathogen load SARS"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Data sources\n\nWe analysed an integrated database, coordinated by the Department of Community Medicine, University of Hong Kong on behalf of the Health, Welfare and Food Bureau, derived from the Hong Kong Hospital Authority eSARS system, and the Department of Health\u2019s Master List, which contains details of all patients with confirmed or suspected SARS admitted to hospitals in Hong Kong since Feb 20, 2003. Primary health care in Hong Kong is provided by private practitioners (80%) and general outpatient departments operated by the public sector. The Hospital Authority also currently provides 95% of total inpatient bed-days.3 The Department of Health provides the public-health function, including the monitoring and control of communicable diseases.4 The eSARS system is designed as a registry and monitoring\n\nsystem. All patients admitted for investigation and observation into the SARS cohort wards in all the hospitals under the Hospital Authority of Hong Kong are recruited on entry. The patients on the registry are progressively classified into: patient under observation, patient suspected of SARS, patient with confirmed SARS, and not SARS. The criteria for inclusion in the eSARS register as a patient confirmed with SARS are radiographic evidence of infiltrates consistent with pneumonia, and current fever higher than 38\u00baC or history of such at any time in the past 2 days, and at least two of the following: history of chills in the past 2 days, cough (new or increased) or breathing difficulty, general malaise or myalgia, and known exposure. Patients are listed as suspected of having SARS if they do not fulfil this definition but are still thought to be likely cases of SARS on the basis of the collective evidence and clinical judgment. However, patients are excluded if an alternative diagnosis can fully explain their illness.\n\nA questionnaire was administered to all patients 24 h after confirmation of SARS by the Department of Health, initially by regional community-medicine teams and later by a central interviewing team of nurses, to record symptoms at presentation to hospital and to identify contacts and events of probable relevance to transmission. When possible, patients are classified into infection clusters by location (eg, housing estates), occupation (eg, health-care workers), and workplace (eg, hospitals and other buildings). In addition, we used demographic data on Hong Kong, which has a population size of 6\u00b77 million in 19 districts (figure 1).\n\n1762\n\nARTICLES\n\n### Statistical analysis\n\nTime-delay distributions (infection to onset, onset to admission, admission to death, and admission to discharge) were fitted to \ufffd distributions by maximum likelihood estimation methods, with allowance for censoring for incomplete observation of the disease process in all cases. Likelihood ratio statistics were used for tests of significance when comparing distributional parameters and for calculating CI.\n\nWhile the epidemic is continuing, the estimation "
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "The development of the epidemic (figure 1) features a period of exponential growth, beginning on March 10, after the formal announcement of the outbreak, followed by a period of comparative stability throughout early to mid April, with evidence of a slight decay over the week April 21\u201328. The geographical and age distributions of the cases are presented in figure 1. 57% of patients were female and 43% male.\n\nClinical symptoms at presentation were fully recorded for about 90% of the cases confirmed by the Department of Health. The frequency of self-reported symptoms is similar to that noted in the early cases.5 The most common reported symptom was fever (94%), with 51\u201372% of patients reporting general influenza-like symptoms, chills, malaise, loss of appetite, and myalgia. Gastrointestinal symptoms were less common at presentation, including diarrhoea (27%), vomiting (14%), and abdominal pain (13%). 88% reported fever plus any one other symptom, and 79% fever plus one of the five most common symptoms (table).\n\nInfection events cannot be observed, but for patients with short and defined periods of exposure to known SARS cases, data on the timing and duration of exposure can be used to estimate the distribution of the incubation period, the time from infection to the onset of clinical symptoms of SARS. The database contained 57 patients\n\nwith one exposure to SARS over a limited time scale with recorded start and end dates. The maximum likelihood estimate of the mean and variance of the time from infection to onset was 6\u00b737 days (95 CI 5\u00b729\u20137\u00b775) and 16\u00b769 days2 , respectively; therefore 95% of patients would experience the onset of symptoms within 14\u00b722 days of infection. The estimated distribution is presented in figure 2. However, this distribution is based on a limited number of observations to date, and has high variance and may reflect biases in reporting, different routes of transmission, or varying infectious doses of the virus.\n\nOnset and admission times are both observable events. However, allowance must be made in the analysis for censoring due to incomplete observation. If censoring is not taken into account, the distribution will be biased towards short onset-to-admission times, because patients are only eligible to be included in the hospital-based database on admission to hospital. Patients with recent onsets and long onset-to-admission times are less likely to have been admitted to hospital and thus be included.\n\nIn the analysis, patients were grouped by their week of clinical onset, and seven weekly time periods were analysed (Feb 26 to March 4, March 5\u201311, March 12\u201318, March 19\u201325, March 26 to April 1, April 2\u20138, and April 9\u201315). There were too few patients with clinical onset before Feb 26 for robust analysis and too little time has elapsed after onset to allow analysis of those with clinical onset after April 15. We assume that the recorded data are complete up to April 15. Estimated mean onset-toadmission times were obtained for "
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Discussion"
+        },
+        "result": "Our findings underline the importance of estimating the key epidemiological determinants of the epidemic, the infection-to-onset and onset-to-admission interval\n\n1764\n\nARTICLES\n\nNon-parametric probability of survivalNon-parametric probability of discharge\ufffd probability of survival\ufffd probability of dischargeNon-parametric estimate of discharge (1\u2013\ufffdF)\ufffd estimate of discharge (1\u2013\ufffdF)Patients <60 years1\u00b700\u00b780\u00b760\u00b740\u00b7200 10 20 30 40 50 60Number 1187 1108 683 132 15 1 0at riskPatients >60 years1\u00b700\u00b780\u00b760\u00b740\u00b7200 10 20 30 40 50 60Time from admission (days)Number 238 191 99 30 10 1 0at riskProbabilityProbability<!-- End of picture text -->\n\n**Figure 3.** Non-parametric and maximum-likelihood \ufffd probabilities of survival and discharge\n\ndistributions. The analysis of the onset-to-admission interval shows that over time there has been a progressive shortening of the time from clinical onset of symptoms to presentation at hospital.\n\nThe estimation of case fatality rates in the situation of an emerging epidemic is not straightforward. First, our estimates are derived from data on clinical cases that have been admitted to hospital and, hence, estimate the mortality rate only in this population. Second, the temporal evolution of the epidemic complicates analysis. Finally, the estimates of the case fatality may vary dependent on the methods used and their underlying assumptions, although the estimates we present have statistical validity. All these issues require further investigation as the epidemic evolves, and explain partly the wide range of mortality estimates reported to date.\n\nShortening the time between onset of clinical symptoms and admission to hospital does not seem to affect clinical outcome. However, shortening the time from clinical onset to admission expedites isolation and reduces the effective infectious period and, thus, the risk of onward transmission. Such changes were already evident in late March and early April, but any additional shortening of the time that symptomatic individuals are in the community will lead to further benefits at the population level. The extent to which this time needs to be shortened\n\nto reduce the generation of secondary cases from each primary case to less than one (the effective reproductive number, R0) in Hong Kong is the subject of a continuing analysis.\n\nGiven the likely benefits to the wider community from early presentation at hospital after the onset of symptoms, there should now be an intensive assessment of the different public-health interventions, including publicity campaigns in various media, to assess their impact on the early reporting of symptoms. The promotion of early reporting of all symptoms will challenge the health-care system in dealing with those caused by other pathogens and the so-called worried well. However, given the high need for intensive care of patients, the case fatality rate, and public alarm worldwide, use of stringent measures to limit the effective infectious period of probable SARS "
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/s0140-6736(03)13410-1",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Epidemiological description of SARS epidemic in Hong Kong"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Maximum likelihood estimates"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Discussion",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** Non-parametric and maximum-likelihood \ufffd probabilities of survival and discharge"
+            }
+          ]
+        }
+      },
+      {
+        "id": "reader-1-1",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Data sources\n\nWe analysed an integrated database, coordinated by the Department of Community Medicine, University of Hong Kong on behalf of the Health, Welfare and Food Bureau, derived from the Hong Kong Hospital Authority eSARS system, and the Department of Health\u2019s Master List, which contains details of all patients with confirmed or suspected SARS admitted to hospitals in Hong Kong since Feb 20, 2003. Primary health care in Hong Kong is provided by private practitioners (80%) and general outpatient departments operated by the public sector. The Hospital Authority also currently provides 95% of total inpatient bed-days.3 The Department of Health provides the public-health function, including the monitoring and control of communicable diseases.4 The eSARS system is designed as a registry and monitoring\n\nsystem. All patients admitted for investigation and observation into the SARS cohort wards in all the hospitals under the Hospital Authority of Hong Kong are recruited on entry. The patients on the registry are progressively classified into: patient under observation, patient suspected of SARS, patient with confirmed SARS, and not SARS. The criteria for inclusion in the eSARS register as a patient confirmed with SARS are radiographic evidence of infiltrates consistent with pneumonia, and current fever higher than 38\u00baC or history of such at any time in the past 2 days, and at least two of the following: history of chills in the past 2 days, cough (new or increased) or breathing difficulty, general malaise or myalgia, and known exposure. Patients are listed as suspected of having SARS if they do not fulfil this definition but are still thought to be likely cases of SARS on the basis of the collective evidence and clinical judgment. However, patients are excluded if an alternative diagnosis can fully explain their illness.\n\nA questionnaire was administered to all patients 24 h after confirmation of SARS by the Department of Health, initially by regional community-medicine teams and later by a central interviewing team of nurses, to record symptoms at presentation to hospital and to identify contacts and events of probable relevance to transmission. When possible, patients are classified into infection clusters by location (eg, housing estates), occupation (eg, health-care workers), and workplace (eg, hospitals and other buildings). In addition, we used demographic data on Hong Kong, which has a population size of 6\u00b77 million in 19 districts (figure 1).\n\n1762\n\nARTICLES\n\n### Statistical analysis\n\nTime-delay distributions (infection to onset, onset to admission, admission to death, and admission to discharge) were fitted to \ufffd distributions by maximum likelihood estimation methods, with allowance for censoring for incomplete observation of the disease process in all cases. Likelihood ratio statistics were used for tests of significance when comparing distributional parameters and for calculating CI.\n\nWhile the epidemic is continuing, the estimation "
+      },
+      {
+        "id": "reader-1-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "The development of the epidemic (figure 1) features a period of exponential growth, beginning on March 10, after the formal announcement of the outbreak, followed by a period of comparative stability throughout early to mid April, with evidence of a slight decay over the week April 21\u201328. The geographical and age distributions of the cases are presented in figure 1. 57% of patients were female and 43% male.\n\nClinical symptoms at presentation were fully recorded for about 90% of the cases confirmed by the Department of Health. The frequency of self-reported symptoms is similar to that noted in the early cases.5 The most common reported symptom was fever (94%), with 51\u201372% of patients reporting general influenza-like symptoms, chills, malaise, loss of appetite, and myalgia. Gastrointestinal symptoms were less common at presentation, including diarrhoea (27%), vomiting (14%), and abdominal pain (13%). 88% reported fever plus any one other symptom, and 79% fever plus one of the five most common symptoms (table).\n\nInfection events cannot be observed, but for patients with short and defined periods of exposure to known SARS cases, data on the timing and duration of exposure can be used to estimate the distribution of the incubation period, the time from infection to the onset of clinical symptoms of SARS. The database contained 57 patients\n\nwith one exposure to SARS over a limited time scale with recorded start and end dates. The maximum likelihood estimate of the mean and variance of the time from infection to onset was 6\u00b737 days (95 CI 5\u00b729\u20137\u00b775) and 16\u00b769 days2 , respectively; therefore 95% of patients would experience the onset of symptoms within 14\u00b722 days of infection. The estimated distribution is presented in figure 2. However, this distribution is based on a limited number of observations to date, and has high variance and may reflect biases in reporting, different routes of transmission, or varying infectious doses of the virus.\n\nOnset and admission times are both observable events. However, allowance must be made in the analysis for censoring due to incomplete observation. If censoring is not taken into account, the distribution will be biased towards short onset-to-admission times, because patients are only eligible to be included in the hospital-based database on admission to hospital. Patients with recent onsets and long onset-to-admission times are less likely to have been admitted to hospital and thus be included.\n\nIn the analysis, patients were grouped by their week of clinical onset, and seven weekly time periods were analysed (Feb 26 to March 4, March 5\u201311, March 12\u201318, March 19\u201325, March 26 to April 1, April 2\u20138, and April 9\u201315). There were too few patients with clinical onset before Feb 26 for robust analysis and too little time has elapsed after onset to allow analysis of those with clinical onset after April 15. We assume that the recorded data are complete up to April 15. Estimated mean onset-toadmission times were obtained for "
+      },
+      {
+        "id": "reader-1-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Data sources\n\nWe analysed an integrated database, coordinated by the Department of Community Medicine, University of Hong Kong on behalf of the Health, Welfare and Food Bureau, derived from the Hong Kong Hospital Authority eSARS system, and the Department of Health\u2019s Master List, which contains details of all patients with confirmed or suspected SARS admitted to hospitals in Hong Kong since Feb 20, 2003. Primary health care in Hong Kong is provided by private practitioners (80%) and general outpatient departments operated by the public sector. The Hospital Authority also currently provides 95% of total inpatient bed-days.3 The Department of Health provides the public-health function, including the monitoring and control of communicable diseases.4 The eSARS system is designed as a registry and monitoring\n\nsystem. All patients admitted for investigation and observation into the SARS cohort wards in all the hospitals under the Hospital Authority of Hong Kong are recruited on entry. The patients on the registry are progressively classified into: patient under observation, patient suspected of SARS, patient with confirmed SARS, and not SARS. The criteria for inclusion in the eSARS register as a patient confirmed with SARS are radiographic evidence of infiltrates consistent with pneumonia, and current fever higher than 38\u00baC or history of such at any time in the past 2 days, and at least two of the following: history of chills in the past 2 days, cough (new or increased) or breathing difficulty, general malaise or myalgia, and known exposure. Patients are listed as suspected of having SARS if they do not fulfil this definition but are still thought to be likely cases of SARS on the basis of the collective evidence and clinical judgment. However, patients are excluded if an alternative diagnosis can fully explain their illness.\n\nA questionnaire was administered to all patients 24 h after confirmation of SARS by the Department of Health, initially by regional community-medicine teams and later by a central interviewing team of nurses, to record symptoms at presentation to hospital and to identify contacts and events of probable relevance to transmission. When possible, patients are classified into infection clusters by location (eg, housing estates), occupation (eg, health-care workers), and workplace (eg, hospitals and other buildings). In addition, we used demographic data on Hong Kong, which has a population size of 6\u00b77 million in 19 districts (figure 1).\n\n1762\n\nARTICLES\n\n### Statistical analysis\n\nTime-delay distributions (infection to onset, onset to admission, admission to death, and admission to discharge) were fitted to \ufffd distributions by maximum likelihood estimation methods, with allowance for censoring for incomplete observation of the disease process in all cases. Likelihood ratio statistics were used for tests of significance when comparing distributional parameters and for calculating CI.\n\nWhile the epidemic is continuing, the estimation "
+      },
+      {
+        "id": "reader-1-4",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "sample collection frequency individual-level measurements"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-5",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Summary",
+          "Introduction",
+          "Methods",
+          "Results",
+          "Discussion",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-1-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Discussion"
+        },
+        "result": "Our findings underline the importance of estimating the key epidemiological determinants of the epidemic, the infection-to-onset and onset-to-admission interval\n\n1764\n\nARTICLES\n\nNon-parametric probability of survivalNon-parametric probability of discharge\ufffd probability of survival\ufffd probability of dischargeNon-parametric estimate of discharge (1\u2013\ufffdF)\ufffd estimate of discharge (1\u2013\ufffdF)Patients <60 years1\u00b700\u00b780\u00b760\u00b740\u00b7200 10 20 30 40 50 60Number 1187 1108 683 132 15 1 0at riskPatients >60 years1\u00b700\u00b780\u00b760\u00b740\u00b7200 10 20 30 40 50 60Time from admission (days)Number 238 191 99 30 10 1 0at riskProbabilityProbability<!-- End of picture text -->\n\n**Figure 3.** Non-parametric and maximum-likelihood \ufffd probabilities of survival and discharge\n\ndistributions. The analysis of the onset-to-admission interval shows that over time there has been a progressive shortening of the time from clinical onset of symptoms to presentation at hospital.\n\nThe estimation of case fatality rates in the situation of an emerging epidemic is not straightforward. First, our estimates are derived from data on clinical cases that have been admitted to hospital and, hence, estimate the mortality rate only in this population. Second, the temporal evolution of the epidemic complicates analysis. Finally, the estimates of the case fatality may vary dependent on the methods used and their underlying assumptions, although the estimates we present have statistical validity. All these issues require further investigation as the epidemic evolves, and explain partly the wide range of mortality estimates reported to date.\n\nShortening the time between onset of clinical symptoms and admission to hospital does not seem to affect clinical outcome. However, shortening the time from clinical onset to admission expedites isolation and reduces the effective infectious period and, thus, the risk of onward transmission. Such changes were already evident in late March and early April, but any additional shortening of the time that symptomatic individuals are in the community will lead to further benefits at the population level. The extent to which this time needs to be shortened\n\nto reduce the generation of secondary cases from each primary case to less than one (the effective reproductive number, R0) in Hong Kong is the subject of a continuing analysis.\n\nGiven the likely benefits to the wider community from early presentation at hospital after the onset of symptoms, there should now be an intensive assessment of the different public-health interventions, including publicity campaigns in various media, to assess their impact on the early reporting of symptoms. The promotion of early reporting of all symptoms will challenge the health-care system in dealing with those caused by other pathogens and the so-called worried well. However, given the high need for intensive care of patients, the case fatality rate, and public alarm worldwide, use of stringent measures to limit the effective infectious period of probable SARS "
+      }
+    ],
+    "trace": [
+      "router: tier=small (Clear methods, explicit data availability, and focused analysis on a single epidemic.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 8 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 6 tool calls -> in_domain=yes, empirical=reuses_others, granularity=aggregate",
+      "inspect_data: 3 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "planner: study_type=cohort; run ['reader']; reflection: The previous attempt failed because the evidence did not describe the granularity of measurements or include the required fields for individual-level pathogen kinetics.",
+      "reader: 6 tool calls -> in_domain=yes, empirical=reuses_others, granularity=aggregate",
+      "inspect_data: 3 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "gate: ESCALATE: Required fields unresolved after targeted retries: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies; unsupported after re-plans: granularity; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1016_s0140_6736_03_13410_1",
+    "doi": "10.1016/s0140-6736(03)13410-1",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1016/s0140-6736(03)13410-1"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "candidate",
+        "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+        "discovered_from": "https://doi.org/10.1016/s0140-6736(03)13410-1",
+        "error": "dataset URL must use HTTPS on a supported public repository host"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

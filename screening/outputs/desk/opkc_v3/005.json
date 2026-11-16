@@ -1,0 +1,3831 @@
+{
+  "doi": "10.1016/s2213-2600(22)00226-0",
+  "status": "screened",
+  "preparation": {
+    "doi": "10.1016/s2213-2600(22)00226-0",
+    "paper_id": "10_1016_s2213_2600_22_00226_0",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.1016/s2213-2600(22)00226-0",
+    "version_checks": [],
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1016_s2213_2600_22_00226_0-d1b2486c",
+    "created_at": "2026-11-15T22:19:13+00:00",
+    "paper_id": "10_1016_s2213_2600_22_00226_0",
+    "paper": {
+      "doi": "10.1016/s2213-2600(22)00226-0",
+      "title": "Onset and window of SARS-CoV-2 infectiousness and temporal correlation with symptom onset: a prospective, longitudinal, community cohort study",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9388060/fullTextXML",
+      "retrieved_at": "2026-11-13T19:10:18Z",
+      "content_hash": "sha256:ba1ca3989e6c0374396b4f4de51f52e4e38f1cb1344ccbfdabc6f8e5113c243d"
+    },
+    "label": {
+      "status": "DE",
+      "derived": "DE",
+      "rule": "R4: eligible data publicly accessible; extraction permitted"
+    },
+    "proposed_label": "DE",
+    "final_label": "DE",
+    "review_status": "not_required",
+    "review_reasons": [],
+    "verification_resolution": {
+      "route": "resolved",
+      "tasks": []
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "yes",
+        "owner": "locator",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-6"
+          },
+          {
+            "tool_call_id": "locator-inspect-4"
+          }
+        ]
+      },
+      "access": {
+        "value": "public",
+        "owner": "locator",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-6"
+          },
+          {
+            "tool_call_id": "locator-inspect-4"
+          }
+        ]
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "We quantified viral RNA load by RT-PCR and infectious viral shedding by enumerating cultivable virus daily across the course of infection.",
+            "section": "Abstract",
+            "tool_call_id": "reader-0-5"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "new_data",
+        "evidence": [
+          {
+            "quote": "The Assessment of Transmission and Contagiousness of COVID-19 in Contacts (ATACCC) study was a UK prospective, longitudinal, community cohort study of community contacts of newly diagnosed, PCR-confirmed SARS-CoV-2 index cases...",
+            "section": "Methods",
+            "tool_call_id": "reader-0-2"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "individual_longitudinal",
+        "evidence": [
+          {
+            "quote": "738 contacts provided at least one URT swab, of whom 173 (23%) were PCR positive for more than one timepoint, referred to here as cases.",
+            "section": "Results",
+            "tool_call_id": "reader-0-3"
+          },
+          {
+            "quote": "We quantified viral RNA load by RT-PCR and infectious viral shedding by enumerating cultivable virus daily across the course of infection.",
+            "section": "Abstract",
+            "tool_call_id": "reader-0-5"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "present",
+      "Biomarker": "present",
+      "BiomarkerQuantity": "present",
+      "AssayType": "present",
+      "Units": "present",
+      "DOI": "present",
+      "IndivID": "present",
+      "IndivSpecies": "present"
+    },
+    "data_access": {
+      "access": "public",
+      "status": "verified",
+      "sources": [
+        {
+          "status": "verified",
+          "location": {
+            "url": "https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics",
+            "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+            "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1016_s2213_2600_22_00226_0/10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+            "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1"
+          },
+          "preview": [
+            [
+              "participant",
+              "days_since_peak",
+              "day",
+              "copy",
+              "pfu",
+              "LFD",
+              "copy_exist",
+              "pfu_exist",
+              "LFD_exist",
+              "vaccinated",
+              "WGS"
+            ],
+            [
+              "1",
+              "-5",
+              "0",
+              "1",
+              "1",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-4",
+              "1",
+              "990.082763138518",
+              "20",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-3",
+              "2",
+              "1",
+              "1",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-2",
+              "3",
+              "1",
+              "1",
+              "NA",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-1",
+              "4",
+              "585380.31704999",
+              "2000",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "0",
+              "5",
+              "131707750.42642",
+              "40000",
+              "3",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "1",
+              "6",
+              "1",
+              "1",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "2",
+              "7",
+              "91920489.7063312",
+              "6000",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "3",
+              "8",
+              "12317868.113607",
+              "2500",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "4",
+              "9",
+              "28614.8572312831",
+              "20",
+              "2",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "5",
+              "10",
+              "2068549.83184871",
+              "1",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ]
+          ],
+          "extraction_method": "read_csv",
+          "method_status": "preview_verified",
+          "columns": {
+            "individual_id": "participant",
+            "time": "days_since_peak",
+            "measurement": "copy"
+          },
+          "verification_scope": "structure_only",
+          "access": "public",
+          "evidence_tool_call_id": "locator-0-6",
+          "scientific_relevance": "relevant",
+          "source_review_id": "locator-0-6"
+        },
+        {
+          "status": "verified",
+          "location": {
+            "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.csv",
+            "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+            "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1016_s2213_2600_22_00226_0/10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+            "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1"
+          },
+          "preview": [
+            [
+              "participant",
+              "days_since_peak",
+              "day",
+              "copy",
+              "pfu",
+              "LFD",
+              "copy_exist",
+              "pfu_exist",
+              "LFD_exist",
+              "vaccinated",
+              "WGS"
+            ],
+            [
+              "1",
+              "-5",
+              "0",
+              "1",
+              "1",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-4",
+              "1",
+              "990.082763138518",
+              "20",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-3",
+              "2",
+              "1",
+              "1",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-2",
+              "3",
+              "1",
+              "1",
+              "NA",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-1",
+              "4",
+              "585380.31704999",
+              "2000",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "0",
+              "5",
+              "131707750.42642",
+              "40000",
+              "3",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "1",
+              "6",
+              "1",
+              "1",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "2",
+              "7",
+              "91920489.7063312",
+              "6000",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "3",
+              "8",
+              "12317868.113607",
+              "2500",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "4",
+              "9",
+              "28614.8572312831",
+              "20",
+              "2",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "5",
+              "10",
+              "2068549.83184871",
+              "1",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ]
+          ],
+          "extraction_method": "read_csv",
+          "method_status": "preview_verified",
+          "columns": {
+            "individual_id": "participant",
+            "time": "days_since_peak",
+            "measurement": "copy"
+          },
+          "verification_scope": "structure_only",
+          "access": "public",
+          "evidence_tool_call_id": "locator-inspect-4",
+          "scientific_relevance": "relevant",
+          "source_review_id": "locator-inspect-4"
+        }
+      ],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "budget_limited",
+      "inventory": [
+        {
+          "source_id": "paper-3",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Summary statistics for Bayesian hierarchical modelled viral kinetics for cases, derived from RNA viral load data and plaque assays",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Summary statistics for Bayesian hierarchical modelled viral kinetics do not represent individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-5",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Performance of Innova LFD tests against RNA viral load determined by RT-PCR",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Performance metrics of LFD tests against PCR data do not represent individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-6",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Performance of Innova LFD tests against infectious virus determined by plaque assay",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Performance metrics of LFD tests against plaque assay data do not represent individual-level pathogen kinetics."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/part_order.xlsx",
+          "file": "10_1016_s2213_2600_22_00226_0/data/034f2abbe0e2a2bf-part_order.xlsx",
+          "sha256": "c5dfd09d2b6073fc3d1c60738085205e4d3e2bff34ff4623cdbaeb99b8a71212",
+          "format": ".xlsx",
+          "source_id": "file-1",
+          "sheet": "Sheet1",
+          "sheets": [
+            "Sheet1"
+          ],
+          "row_offset": 0,
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "This file contains participant identifiers and order information but lacks time and pathogen measurement data."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.csv",
+          "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+          "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1",
+          "format": ".csv",
+          "source_id": "file-3",
+          "sheet": null,
+          "sheets": [],
+          "row_offset": 0,
+          "error": null,
+          "status": "verified",
+          "relevance": "individual_kinetics",
+          "reason": "This file contains individual-level pathogen measurements (copy) over time (days_since_peak) for each participant."
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Study profile Flowchart illustrating derivation of the recently infected contacts included in subsequent analyses, from which the growth phase was serially captured. Samples from a total of 57 cases were used. ATACCC=Assessment of Transmission and Contagiousness of COVID-19 in Contacts. *PCR-positive contacts are referred to as cases throughout. \u2020Incident cases were PCR negative on the",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "This figure does not contain individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Window and kinetics of SARS-CoV-2 infectiousness in recently infected contacts Graphical summary illustrating the window and kinetics of SARS-CoV-2 infectiousness in recently infected contacts in whom the growth phase was serially captured. The blue curve depicts the typical viral RNA kinetics detected by combined nose and throat swabs, and the purple curve depicts the typical infectio",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** SARS-CoV-2 viral dynamics captured through daily sampling for cases infected with pre-alpha or alpha variants (unvaccinated), or the delta variant (vaccinated and unvaccinated) Samples from a total of 57 cases were used: 13 pre-alpha variant, unvaccinated; 12 alpha variant, unvaccinated; 7 delta variant, unvaccinated; and 25 delta variant, fully vaccinated. All vaccinated cases are den",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** Survival probability of infectious virus presence, as determined by plaque assays Curves of the survival probability of infectious virus presence, as determined by plaque assays of cases, are plotted according to Kaplan-Meier methods. (A) Survival probability from the day of the first positive PCR result (n=34; 16 vaccinated and 18 unvaccinated). (B) Survival probability from the day o",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-7",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** LFD reactivity in relation to the start and end of infectious viral shedding, as determined by plaque assays (A) Percentage of positive LFD tests in relation to the concentration of PFUs. Fractions indicate the sensitivity estimates for each bin. The two bins on the right were merged as only one case had a PFU concentration eligible for the last bin. Error bars represent 95% CIs. (B) N",
+          "status": "budget_limited"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388060/bin/mmc1.pdf",
+          "file": "10_1016_s2213_2600_22_00226_0/data/299365f51ba9bb2e-mmc1.pdf",
+          "sha256": "784172bdfb307a5f17fbc60887e7d9186bcae81b97027c77c914dbf4a509fecd",
+          "format": ".pdf",
+          "source_id": "file-0",
+          "status": "unsupported_format"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/symptoms.RDS",
+          "file": "10_1016_s2213_2600_22_00226_0/data/b201693936c34608-symptoms.RDS",
+          "sha256": "f0b7b54608701359a06300ca7c4804a574bd676c3f14d05d28290ed3172ab427",
+          "format": ".rds",
+          "source_id": "file-2",
+          "status": "unsupported_format"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.RDS",
+          "file": "10_1016_s2213_2600_22_00226_0/data/f1a0107206dccc98-trajectories.RDS",
+          "sha256": "89d2c3abc1da751cc4392b162d04e687f5fd5041390ada93ad2a0b2287e0533e",
+          "format": ".rds",
+          "source_id": "file-4",
+          "status": "unsupported_format"
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-3",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Summary statistics for Bayesian hierarchical modelled viral kinetics for cases, derived from RNA viral load data and plaque assays",
+          "head": [
+            [
+              "",
+              "Viral RNA shedding (n=57)",
+              "Infectious viral shedding (n=47)",
+              "Bayes factor"
+            ],
+            [
+              "Peak viral load, log10 RNA copies per mL or PFU per mL",
+              "8\u00b73 (6\u00b74\u20139\u00b76)",
+              "4.8 (1\u00b72\u20136\u00b73)",
+              ".."
+            ],
+            [
+              "Total amount of virus shed, area under the curve of trajectory",
+              "51 (19\u2013113)",
+              "9\u00b77 (0\u201320)",
+              ".."
+            ],
+            [
+              "Exponential growth rate, e-foldings per day",
+              "4\u00b79 (1\u00b73\u201336)",
+              "5\u00b70 (1\u00b74\u201329\u00b78)",
+              "1"
+            ],
+            [
+              "Exponential decline rate, e-foldings per day",
+              "1\u00b76 (0\u00b75\u20135\u00b73)",
+              "2\u00b76 (0\u00b77\u201310\u00b75)",
+              "250"
+            ],
+            [
+              "Growth phase duration, days",
+              "3\u00b76 (0\u00b75\u201311)",
+              "1\u00b76 (0\u00b73\u20134\u00b79)",
+              ".."
+            ],
+            [
+              "Decline phase duration, days",
+              "11 (2\u00b77\u201329)",
+              "2\u00b77 (0\u00b75\u20137\u00b72)",
+              ".."
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-5",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Performance of Innova LFD tests against RNA viral load determined by RT-PCR",
+          "head": [
+            [
+              "",
+              "Innova LFD result",
+              "Number PCR negative",
+              "Number PCR positive",
+              "Sensitivity",
+              "Specificity",
+              "PPV",
+              "NPV"
+            ],
+            [
+              "Total",
+              "Negative Positive",
+              "71/376 (19%) 7/276 (2\u00b75%)",
+              "305/376 (81%) 269/276 (97\u00b75%)",
+              "47% (43\u201351)",
+              "91% (82\u201396)",
+              "97% (95\u201399)",
+              "19% (15\u201323)"
+            ],
+            [
+              "Before the peak and including peak viral load",
+              "Negative Positive",
+              "40/159 (25%) 3/108 (3%)",
+              "119/159 (75%) 105/108 (97%)",
+              "47% (40\u201354)",
+              "93% (81\u201399)",
+              "97% (92\u201399)",
+              "25% (19\u201333)"
+            ],
+            [
+              "Post-peak viral load",
+              "Negative Positive",
+              "31/217 (14%) 4/168 (2%)",
+              "186/217 (86%) 164/168 (98%)",
+              "47% (42\u201352)",
+              "89% (73\u201397)",
+              "98% (94\u201399)",
+              "14% (10\u201320)"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-6",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Performance of Innova LFD tests against infectious virus determined by plaque assay",
+          "head": [
+            [
+              "",
+              "Innova LFD result",
+              "Plaque assay negative",
+              "Plaque assay positive",
+              "Sensitivity",
+              "Specificity",
+              "PPV",
+              "NPV"
+            ],
+            [
+              "Total",
+              "NegativePositive",
+              "243/297 (82%) 56/260 (21\u00b75%)",
+              "54/297 (18%) 204/260 (78\u00b75%)",
+              "79% (74\u201384)",
+              "81% (76\u201386)",
+              "78% (73\u201383)",
+              "82% (77\u201386)"
+            ],
+            [
+              "Before the peak and including peak viral load",
+              "NegativePositive",
+              "76/120 (63%) 9/100 (9%)",
+              "44/120 (37%) 91/100 (91%)",
+              "67% (59\u201375)",
+              "89% (81\u201395)",
+              "91% (84\u201396)",
+              "63% (54\u201372)"
+            ],
+            [
+              "Post-peak viral load",
+              "NegativePositive",
+              "167/177 (94%) 47/160 (29%)",
+              "10/177 (6%) 113/160 (71%)",
+              "92% (86\u201396)",
+              "78% (72\u201383)",
+              "71% (63\u201378)",
+              "94% (90\u201397)"
+            ],
+            [
+              "Post-infectious viral load",
+              "NegativePositive",
+              "147/147 (100%) 38/38 (100%)",
+              "0/147 (0%) 0/38 (0%)",
+              "NA*",
+              "79% (73\u201385)",
+              "NA*",
+              "NA*"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/part_order.xlsx",
+          "file": "10_1016_s2213_2600_22_00226_0/data/034f2abbe0e2a2bf-part_order.xlsx",
+          "sha256": "c5dfd09d2b6073fc3d1c60738085205e4d3e2bff34ff4623cdbaeb99b8a71212",
+          "format": ".xlsx",
+          "source_id": "file-1",
+          "sheet": "Sheet1",
+          "sheets": [
+            "Sheet1"
+          ],
+          "row_offset": 0,
+          "head": [
+            [
+              "id_sub",
+              "order"
+            ],
+            [
+              "ATA0029",
+              "1"
+            ],
+            [
+              "ATA0034",
+              "2"
+            ],
+            [
+              "ATA0039",
+              "3"
+            ],
+            [
+              "ATA0040",
+              "4"
+            ],
+            [
+              "ATA0042",
+              "5"
+            ],
+            [
+              "ATA0052",
+              "6"
+            ],
+            [
+              "ATA0054",
+              "7"
+            ],
+            [
+              "ATA0055",
+              "8"
+            ],
+            [
+              "ATA0075",
+              "9"
+            ],
+            [
+              "ATA0165",
+              "10"
+            ],
+            [
+              "ATA0167",
+              "11"
+            ]
+          ],
+          "error": null
+        },
+        {
+          "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.csv",
+          "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+          "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1",
+          "format": ".csv",
+          "source_id": "file-3",
+          "sheet": null,
+          "sheets": [],
+          "row_offset": 0,
+          "head": [
+            [
+              "participant",
+              "days_since_peak",
+              "day",
+              "copy",
+              "pfu",
+              "LFD",
+              "copy_exist",
+              "pfu_exist",
+              "LFD_exist",
+              "vaccinated",
+              "WGS"
+            ],
+            [
+              "1",
+              "-5",
+              "0",
+              "1",
+              "1",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-4",
+              "1",
+              "990.082763138518",
+              "20",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-3",
+              "2",
+              "1",
+              "1",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-2",
+              "3",
+              "1",
+              "1",
+              "NA",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-1",
+              "4",
+              "585380.31704999",
+              "2000",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "0",
+              "5",
+              "131707750.42642",
+              "40000",
+              "3",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "1",
+              "6",
+              "1",
+              "1",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "2",
+              "7",
+              "91920489.7063312",
+              "6000",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "3",
+              "8",
+              "12317868.113607",
+              "2500",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "4",
+              "9",
+              "28614.8572312831",
+              "20",
+              "2",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "5",
+              "10",
+              "2068549.83184871",
+              "1",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ]
+          ],
+          "error": null
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Study profile Flowchart illustrating derivation of the recently infected contacts included in subsequent analyses, from which the growth phase was serially captured. Samples from a total of 57 cases were used. ATACCC=Assessment of Transmission and Contagiousness of COVID-19 in Contacts. *PCR-positive contacts are referred to as cases throughout. \u2020Incident cases were PCR negative on the",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-3",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Summary statistics for Bayesian hierarchical modelled viral kinetics do not represent individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-5",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Performance metrics of LFD tests against PCR data do not represent individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-6",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Performance metrics of LFD tests against plaque assay data do not represent individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "file-1",
+          "relevance": "other",
+          "id_column": "id_sub",
+          "time_column": "order",
+          "value_column": "",
+          "reason": "This file contains participant identifiers and order information but lacks time and pathogen measurement data."
+        },
+        {
+          "source_id": "file-3",
+          "relevance": "individual_kinetics",
+          "id_column": "participant",
+          "time_column": "days_since_peak",
+          "value_column": "copy",
+          "reason": "This file contains individual-level pathogen measurements (copy) over time (days_since_peak) for each participant."
+        },
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "This figure does not contain individual-level pathogen kinetics data."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "candidate",
+            "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+            "discovered_from": "https://doi.org/10.1016/s2213-2600(22)00226-0",
+            "error": "dataset URL must use HTTPS on a supported public repository host"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388060/bin/mmc1.pdf",
+            "file": "10_1016_s2213_2600_22_00226_0/data/299365f51ba9bb2e-mmc1.pdf",
+            "sha256": "784172bdfb307a5f17fbc60887e7d9186bcae81b97027c77c914dbf4a509fecd",
+            "format": ".pdf",
+            "source_id": "file-0"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/part_order.xlsx",
+            "file": "10_1016_s2213_2600_22_00226_0/data/034f2abbe0e2a2bf-part_order.xlsx",
+            "sha256": "c5dfd09d2b6073fc3d1c60738085205e4d3e2bff34ff4623cdbaeb99b8a71212",
+            "format": ".xlsx",
+            "source_id": "file-1"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/symptoms.RDS",
+            "file": "10_1016_s2213_2600_22_00226_0/data/b201693936c34608-symptoms.RDS",
+            "sha256": "f0b7b54608701359a06300ca7c4804a574bd676c3f14d05d28290ed3172ab427",
+            "format": ".rds",
+            "source_id": "file-2"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.csv",
+            "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+            "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1",
+            "format": ".csv",
+            "source_id": "file-3"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.RDS",
+            "file": "10_1016_s2213_2600_22_00226_0/data/f1a0107206dccc98-trajectories.RDS",
+            "sha256": "89d2c3abc1da751cc4392b162d04e687f5fd5041390ada93ad2a0b2287e0533e",
+            "format": ".rds",
+            "source_id": "file-4"
+          },
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Study profile Flowchart illustrating derivation of the recently infected contacts included in subsequent analyses, from which the growth phase was serially captured. Samples from a total of 57 cases were used. ATACCC=Assessment of Transmission and Contagiousness of COVID-19 in Contacts. *PCR-positive contacts are referred to as cases throughout. \u2020Incident cases were PCR negative on the"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** Window and kinetics of SARS-CoV-2 infectiousness in recently infected contacts Graphical summary illustrating the window and kinetics of SARS-CoV-2 infectiousness in recently infected contacts in whom the growth phase was serially captured. The blue curve depicts the typical viral RNA kinetics detected by combined nose and throat swabs, and the purple curve depicts the typical infectio"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** SARS-CoV-2 viral dynamics captured through daily sampling for cases infected with pre-alpha or alpha variants (unvaccinated), or the delta variant (vaccinated and unvaccinated) Samples from a total of 57 cases were used: 13 pre-alpha variant, unvaccinated; 12 alpha variant, unvaccinated; 7 delta variant, unvaccinated; and 25 delta variant, fully vaccinated. All vaccinated cases are den"
+          },
+          {
+            "source_id": "paper-3",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** Summary statistics for Bayesian hierarchical modelled viral kinetics for cases, derived from RNA viral load data and plaque assays"
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 4",
+            "relevance_quote": "Figure 4.** Survival probability of infectious virus presence, as determined by plaque assays Curves of the survival probability of infectious virus presence, as determined by plaque assays of cases, are plotted according to Kaplan-Meier methods. (A) Survival probability from the day of the first positive PCR result (n=34; 16 vaccinated and 18 unvaccinated). (B) Survival probability from the day o"
+          },
+          {
+            "source_id": "paper-5",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 2",
+            "relevance_quote": "Table 2.** Performance of Innova LFD tests against RNA viral load determined by RT-PCR"
+          },
+          {
+            "source_id": "paper-6",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 3",
+            "relevance_quote": "Table 3.** Performance of Innova LFD tests against infectious virus determined by plaque assay"
+          },
+          {
+            "source_id": "paper-7",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 5",
+            "relevance_quote": "Figure 5.** LFD reactivity in relation to the start and end of infectious viral shedding, as determined by plaque assays (A) Percentage of positive LFD tests in relation to the concentration of PFUs. Fractions indicate the sensitivity estimates for each bin. The two bins on the right were merged as only one case had a PFU concentration eligible for the last bin. Error bars represent 95% CIs. (B) N"
+          }
+        ]
+      },
+      "last_replan": 0,
+      "last_new_previews": 6,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+          "discovered_from": "https://doi.org/10.1016/s2213-2600(22)00226-0",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "verified_sources": 1
+    },
+    "necessary_evidence": {
+      "Pathogen": [
+        {
+          "quote": "Our study provided a unique opportunity to triangulate the kinetics of SARS-CoV-2 RNA viral loads and infectious viral loads with viral antigen-detecting LFDs.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "TimeDays": [
+        {
+          "quote": "days_since_peak",
+          "tool_call_id": "locator-inspect-4"
+        }
+      ],
+      "Biomarker": [
+        {
+          "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained w",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "BiomarkerQuantity": [
+        {
+          "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained w",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "AssayType": [
+        {
+          "quote": "Each graph shows the temporal trends for combined nose and throat swab RNA viral load as measured by RT-PCR (orange dots) and infectious virus as measured by plaque assays (purple dots).",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "Units": [
+        {
+          "quote": "pfu_exist",
+          "tool_call_id": "locator-inspect-4"
+        }
+      ],
+      "DOI": [
+        {
+          "quote": "10.1016/s2213-2600(22)00226-0",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "IndivID": [
+        {
+          "quote": "participant",
+          "tool_call_id": "locator-inspect-4"
+        }
+      ],
+      "IndivSpecies": [
+        {
+          "quote": "Participants completed a daily diary to track the emergence of symptoms.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ]
+    },
+    "identifier_assignments": {},
+    "source_reviews": {
+      "locator-0-6": {
+        "status": "relevant",
+        "representative_call_id": "locator-0-6",
+        "reader": {
+          "source_id": "locator-0-6",
+          "relevance": "relevant",
+          "measurement_kind": "pathogen_load",
+          "biomarker": "SARS-CoV-2 RNA viral load",
+          "units": "RNA copies per mL",
+          "assay": "RT-PCR",
+          "reason": "The source provides individual-level longitudinal measurements of SARS-CoV-2 RNA viral load (copies) linked to participant IDs and time points (days since peak), measured via RT-PCR.",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "copy",
+                "tool_call_id": "locator-0-6"
+              }
+            ],
+            "units": [
+              {
+                "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained w",
+                "tool_call_id": "reader-source-context-0-18-1",
+                "section": "Results"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "Each graph shows the temporal trends for combined nose and throat swab RNA viral load as measured by RT-PCR (orange dots) and infectious virus as measured by plaque assays (purple dots).",
+                "tool_call_id": "reader-source-context-0-18-1",
+                "section": "Results"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "participant",
+                "tool_call_id": "locator-0-6"
+              },
+              {
+                "quote": "days_since_peak",
+                "tool_call_id": "locator-0-6"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-0-6/measurement/0"
+            ],
+            "units": [
+              "locator-0-6/units/0"
+            ],
+            "assay": [
+              "locator-0-6/assay/0"
+            ],
+            "individual_time": [
+              "locator-0-6/individual_time/0",
+              "locator-0-6/individual_time/1"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "critic": {
+          "source_id": "locator-0-6",
+          "relevance": "relevant",
+          "measurement_kind": "pathogen_load",
+          "biomarker": "SARS-CoV-2 RNA viral load",
+          "units": "RNA copies per mL",
+          "assay": "RT-PCR",
+          "reason": "The source provides individual-level longitudinal measurements of SARS-CoV-2 RNA viral load (copies) linked to participant IDs and time points (days since peak), measured via RT-PCR.",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "copy",
+                "tool_call_id": "locator-0-6"
+              }
+            ],
+            "units": [
+              {
+                "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained w",
+                "tool_call_id": "reader-source-context-0-18-1",
+                "section": "Results"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "Each graph shows the temporal trends for combined nose and throat swab RNA viral load as measured by RT-PCR (orange dots) and infectious virus as measured by plaque assays (purple dots).",
+                "tool_call_id": "reader-source-context-0-18-1",
+                "section": "Results"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "participant",
+                "tool_call_id": "locator-0-6"
+              },
+              {
+                "quote": "days_since_peak",
+                "tool_call_id": "locator-0-6"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-0-6/measurement/0"
+            ],
+            "units": [
+              "locator-0-6/units/0"
+            ],
+            "assay": [
+              "locator-0-6/assay/0"
+            ],
+            "individual_time": [
+              "locator-0-6/individual_time/0",
+              "locator-0-6/individual_time/1"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "last_replan": 0,
+        "attempts": 1,
+        "reason": "Reader and Critic evidence supports this selected source"
+      },
+      "locator-inspect-4": {
+        "status": "relevant",
+        "representative_call_id": "locator-inspect-4",
+        "reader": {
+          "source_id": "locator-inspect-4",
+          "relevance": "relevant",
+          "measurement_kind": "pathogen_load",
+          "biomarker": "SARS-CoV-2 RNA viral load",
+          "units": "RNA copies per mL",
+          "assay": "RT-PCR",
+          "reason": "The source provides individual-level longitudinal measurements of SARS-CoV-2 RNA viral load (copies) linked to participant IDs and time points (days since peak), measured via RT-PCR.",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "copy",
+                "tool_call_id": "locator-inspect-4"
+              }
+            ],
+            "units": [
+              {
+                "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained w",
+                "tool_call_id": "reader-source-context-0-18-1",
+                "section": "Results"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "Each graph shows the temporal trends for combined nose and throat swab RNA viral load as measured by RT-PCR (orange dots) and infectious virus as measured by plaque assays (purple dots).",
+                "tool_call_id": "reader-source-context-0-18-1",
+                "section": "Results"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "participant",
+                "tool_call_id": "locator-inspect-4"
+              },
+              {
+                "quote": "days_since_peak",
+                "tool_call_id": "locator-inspect-4"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-4/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-4/units/0"
+            ],
+            "assay": [
+              "locator-inspect-4/assay/0"
+            ],
+            "individual_time": [
+              "locator-inspect-4/individual_time/0",
+              "locator-inspect-4/individual_time/1"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "critic": {
+          "source_id": "locator-inspect-4",
+          "relevance": "relevant",
+          "measurement_kind": "pathogen_load",
+          "biomarker": "SARS-CoV-2 RNA viral load",
+          "units": "RNA copies per mL",
+          "assay": "RT-PCR",
+          "reason": "The source provides individual-level longitudinal measurements of SARS-CoV-2 RNA viral load (copies) linked to participant IDs and time points (days since peak), measured via RT-PCR.",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "copy",
+                "tool_call_id": "locator-inspect-4"
+              }
+            ],
+            "units": [
+              {
+                "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained w",
+                "tool_call_id": "reader-source-context-0-18-1",
+                "section": "Results"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "Each graph shows the temporal trends for combined nose and throat swab RNA viral load as measured by RT-PCR (orange dots) and infectious virus as measured by plaque assays (purple dots).",
+                "tool_call_id": "reader-source-context-0-18-1",
+                "section": "Results"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "participant",
+                "tool_call_id": "locator-inspect-4"
+              },
+              {
+                "quote": "days_since_peak",
+                "tool_call_id": "locator-inspect-4"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-4/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-4/units/0"
+            ],
+            "assay": [
+              "locator-inspect-4/assay/0"
+            ],
+            "individual_time": [
+              "locator-inspect-4/individual_time/0",
+              "locator-inspect-4/individual_time/1"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "last_replan": 0,
+        "attempts": 1,
+        "reason": "Reader and Critic evidence supports this selected source"
+      }
+    },
+    "data_provenance": {
+      "origin": "primary",
+      "additional_data": "yes",
+      "additions_evidence": [
+        {
+          "quote": "The Assessment of Transmission and Contagiousness of COVID-19 in Contacts (ATACCC) study was a UK prospective, longitudinal, community cohort study of community contacts of newly diagnosed, PCR-confirmed SARS-CoV-2 index cases...",
+          "section": "Methods",
+          "tool_call_id": "reader-0-2"
+        }
+      ],
+      "issues": [],
+      "sources": [
+        {
+          "source_id": "source-0",
+          "source_doi": "10.1016/s2213-2600(22)00226-0",
+          "dataset_id": "",
+          "cohort": "",
+          "scope": "Current-study empirical observations",
+          "contribution": "original",
+          "source_call_ids": [
+            "locator-0-6",
+            "locator-inspect-4"
+          ],
+          "evidence": [
+            {
+              "quote": "The Assessment of Transmission and Contagiousness of COVID-19 in Contacts (ATACCC) study was a UK prospective, longitudinal, community cohort study of community contacts of newly diagnosed, PCR-confirmed SARS-CoV-2 index cases...",
+              "section": "Methods",
+              "tool_call_id": "reader-0-2"
+            }
+          ]
+        }
+      ],
+      "basis_hash": "c09c98a4af88e2fb4cf1057b99a244f8769f6c402d9cfab7a3e8834672cca464"
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {
+      "Pathogen": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Our study provided a unique opportunity to triangulate the kinetics of SARS-CoV-2 RNA viral loads and infectious viral loads with viral antigen-detecting LFDs.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "TimeDays": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "days_since_peak",
+            "tool_call_id": "locator-inspect-4"
+          }
+        ],
+        "source_columns": [
+          {
+            "tool_call_id": "locator-inspect-4",
+            "column": "days_since_peak"
+          }
+        ],
+        "vocabulary_version": "1.1.0"
+      },
+      "Biomarker": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained w",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "BiomarkerQuantity": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained w",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "AssayType": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Each graph shows the temporal trends for combined nose and throat swab RNA viral load as measured by RT-PCR (orange dots) and infectious virus as measured by plaque assays (purple dots).",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Units": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "pfu_exist",
+            "tool_call_id": "locator-inspect-4"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "DOI": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "10.1016/s2213-2600(22)00226-0",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivID": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "participant",
+            "tool_call_id": "locator-inspect-4"
+          }
+        ],
+        "source_columns": [
+          {
+            "tool_call_id": "locator-inspect-4",
+            "column": "participant"
+          }
+        ],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivSpecies": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Participants completed a daily diary to track the emergence of symptoms.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      }
+    },
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "ready",
+        "missing_fields": [],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "eligible",
+        "label": null,
+        "rule": "Scientific inclusion established",
+        "deciding": []
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "public",
+        "status": "verified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "complete",
+      "new_context_hits": 0,
+      "rejected_fields": [],
+      "missing_reasons": {},
+      "context_tool_call_id": "reader-reconcile0-post-1",
+      "source_tool_call_ids": [
+        "locator-0-6",
+        "locator-inspect-4"
+      ],
+      "evidence_choices": {
+        "Pathogen": [
+          {
+            "quote": "**Findings.** Between Sept 13, 2020, and March 31, 2021, we enrolled 393 contacts from 327 households (the SARS-CoV-2 pre-alpha and alpha variant waves); and between May 24, 2021, and Oct 28, 2021, we enrolled 345 contacts from 215 househol",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Pathogen:0"
+          },
+          {
+            "quote": "Our study provided a unique opportunity to triangulate the kinetics of SARS-CoV-2 RNA viral loads and infectious viral loads with viral antigen-detecting LFDs.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Pathogen:1"
+          },
+          {
+            "quote": "**Figure 2.** Window and kinetics of SARS-CoV-2 infectiousness in recently infected contacts Graphical summary illustrating the window and kinetics of SARS-CoV-2 infectiousness in recently infected contacts in whom the growth phase was seri",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Pathogen:2"
+          }
+        ],
+        "TimeDays": [
+          {
+            "quote": "days_since_peak",
+            "tool_call_id": "locator-inspect-4",
+            "evidence_id": "TimeDays:0"
+          },
+          {
+            "quote": "days_since_peak",
+            "tool_call_id": "locator-0-6",
+            "evidence_id": "TimeDays:1"
+          },
+          {
+            "quote": "The mean log-infectious viral load relative to the peak viral load decreased by 43% on day 5 after symptom onset, and by 83% on day 7 after symptom onset (n=29 cases with symptom onset and infectious viral load data).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "TimeDays:2"
+          },
+          {
+            "quote": "All contacts underwent daily, longitudinal URT sampling for up to 20 days.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "TimeDays:3"
+          }
+        ],
+        "Biomarker": [
+          {
+            "quote": "Symptom onset was a median of 3 days before both peak viral RNA and peak infectious viral load (viral RNA IQR 3\u20135 days, n=38; plaque-forming units IQR 3\u20136 days, n=35).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Biomarker:0"
+          },
+          {
+            "quote": "LFD sensitivity was measured against infectious viral shedding during pre-peak to peak viral shedding (n=270 tests) and post-peak viral shedding (n=337 tests).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Biomarker:1"
+          },
+          {
+            "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained w",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Biomarker:2"
+          }
+        ],
+        "BiomarkerQuantity": [
+          {
+            "quote": "copy",
+            "tool_call_id": "locator-inspect-4",
+            "evidence_id": "BiomarkerQuantity:0"
+          },
+          {
+            "quote": "copy",
+            "tool_call_id": "locator-0-6",
+            "evidence_id": "BiomarkerQuantity:1"
+          },
+          {
+            "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained w",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "BiomarkerQuantity:2"
+          },
+          {
+            "quote": "The onset of infectious viral shedding was captured in 49 (96%) of 51 cases (two cases were culture positive from the day of enrolment, but with a low infectious viral load [<50 PFU per mL; figure 3, plots 12 and 45]).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "BiomarkerQuantity:3"
+          }
+        ],
+        "AssayType": [
+          {
+            "quote": "Each graph shows the temporal trends for combined nose and throat swab RNA viral load as measured by RT-PCR (orange dots) and infectious virus as measured by plaque assays (purple dots).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "AssayType:0"
+          },
+          {
+            "quote": "Of these PCR-positive samples, 542 (94%) were cultured for plaque assays and 257 (47%) were plaque assay positive.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "AssayType:1"
+          },
+          {
+            "quote": "| | Innova LFD result | Plaque assay negative | Plaque assay positive | Sensitivity | Specificity | PPV | NPV | |---|---|---|---|---|---|---|---| | Total | NegativePositive | 243/297 (82%) 56/260 (21\u00b75%) | 54/297 (18%) 204/260 (78\u00b75%) | 79%",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "AssayType:2"
+          }
+        ],
+        "Units": [
+          {
+            "quote": "pfu_exist",
+            "tool_call_id": "locator-inspect-4",
+            "evidence_id": "Units:0"
+          },
+          {
+            "quote": "pfu",
+            "tool_call_id": "locator-inspect-4",
+            "evidence_id": "Units:1"
+          },
+          {
+            "quote": "pfu_exist",
+            "tool_call_id": "locator-0-6",
+            "evidence_id": "Units:2"
+          },
+          {
+            "quote": "pfu",
+            "tool_call_id": "locator-0-6",
+            "evidence_id": "Units:3"
+          }
+        ],
+        "DOI": [
+          {
+            "quote": "10.1016/s2213-2600(22)00226-0",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "DOI:0"
+          }
+        ],
+        "IndivID": [
+          {
+            "quote": "participant",
+            "tool_call_id": "locator-inspect-4",
+            "evidence_id": "IndivID:0"
+          },
+          {
+            "quote": "participant",
+            "tool_call_id": "locator-0-6",
+            "evidence_id": "IndivID:1"
+          },
+          {
+            "quote": "To estimate values and uncertainties of the kinetic parameters, and account for test accuracy and sensitivity, individual fits of RNA viral load and infectious viral load trajectories were implemented using Bayesian hierarchical modelling, ",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivID:2"
+          }
+        ],
+        "IndivSpecies": [
+          {
+            "quote": "Participants completed a daily diary to track the emergence of symptoms.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivSpecies:0"
+          },
+          {
+            "quote": "### Study design and participants",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivSpecies:1"
+          },
+          {
+            "quote": "All participants had mild-to-moderate ambulatory illness, which did not require hospitalisation.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivSpecies:2"
+          }
+        ]
+      }
+    },
+    "recovery": {
+      "attempts": [],
+      "stop_reason": "no_remaining_targeted_gap"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [],
+    "confidence": {
+      "score": 1.0,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 0,
+        "critic_agreed": true,
+        "unsupported_facts": 0,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": false,
+      "reasons": [],
+      "question": null,
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "large",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3.6:27b",
+        "locator": "qwen3:14b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 25,
+      "by_model": {
+        "qwen3:8b": 1,
+        "qwen3:14b": 10,
+        "qwen3.6:27b": 12,
+        "gpt-oss:20b": 2
+      },
+      "prompt_tokens": 112551,
+      "output_tokens": 6793,
+      "seconds": 372.15833020210266
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 0,
+      "reflections": [],
+      "debate": [
+        {
+          "round": 0,
+          "cycle": 0,
+          "critic": [
+            {
+              "fact": "in_domain",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "The Assessment of Transmission and Contagiousness of COVID-19 in Contacts (ATACCC) study was a UK prospective, longitudinal, community cohort study of community contacts of newly diagnosed, PCR-confirmed SARS-CoV-2 index cases",
+                  "section": "Methods",
+                  "tool_call_id": "locator-0-1"
+                }
+              ],
+              "argument": "The study explicitly measures SARS-CoV-2 pathogen load in human contacts over time, satisfying the domain requirement."
+            },
+            {
+              "fact": "empirical",
+              "position": "agree",
+              "proposed_value": "new",
+              "evidence": [
+                {
+                  "quote": "We quantified viral RNA load by RT-PCR and infectious viral shedding by enumerating cultivable virus daily across the course of infection.",
+                  "section": "Abstract",
+                  "tool_call_id": "locator-0-1"
+                }
+              ],
+              "argument": "The study reports new, original longitudinal data rather than modeling only."
+            },
+            {
+              "fact": "granularity",
+              "position": "agree",
+              "proposed_value": "individual_longitudinal",
+              "evidence": [
+                {
+                  "quote": "All participants had mild-to-moderate ambulatory illness, which did not require hospitalisation. Participants completed a daily symptom diary. All contacts underwent daily, longitudinal URT sampling for up to 20 days.",
+                  "section": "Methods",
+                  "tool_call_id": "locator-0-1"
+                }
+              ],
+              "argument": "Data are collected at the individual level over multiple time points."
+            },
+            {
+              "fact": "data_exists",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "The file 'trajectories.csv' contains individual-level data with columns such as 'participant', 'days_since_peak', 'copy', 'pfu', and 'LFD', which align with the required fields for OPKC.",
+                  "section": "Data sharing",
+                  "tool_call_id": "locator-0-6"
+                }
+              ],
+              "argument": "The repository contains the raw individual-level dataset."
+            },
+            {
+              "fact": "access",
+              "position": "agree",
+              "proposed_value": "public",
+              "evidence": [
+                {
+                  "quote": "An anonymised, de-identified version of the dataset can be made available upon request to the corresponding author to allow all results to be reproduced. Modelling code will also be made publicly available on the GitHub repository (https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics).",
+                  "section": "Data Availability Statement",
+                  "tool_call_id": "locator-0-3"
+                }
+              ],
+              "argument": "The dataset is publicly hosted on GitHub, making it publicly accessible."
+            },
+            {
+              "fact": "kb_relation",
+              "position": "agree",
+              "proposed_value": "same_doi",
+              "evidence": [
+                {
+                  "quote": "The paper DOI is 10.1016/s2213-2600(22)00226-0 and the dataset repository is linked to this DOI.",
+                  "section": "Data Availability Statement",
+                  "tool_call_id": "locator-0-3"
+                }
+              ],
+              "argument": "The dataset and the paper share the same DOI, indicating a same_doi relationship."
+            }
+          ]
+        }
+      ]
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Study design and participants\n\nThe Assessment of Transmission and Contagiousness of COVID-19 in Contacts (ATACCC) study was a UK prospective, longitudinal, community cohort study of community contacts of newly diagnosed, PCR-confirmed SARS-CoV-2 index cases, as previously described and detailed (appendix p 11).9 ATACCC enrolment spanned two separate time periods: ATACCC1 enrolled contacts from Sept 13, 2020, to March 31, 2021, during the SARS-CoV-2 pre-alpha and alpha variant waves; and ATACCC2 enrolled contacts from May 24, 2021, to Oct 28, 2021, during the delta variant wave.\n\nPCR-positive contacts are hereafter referred to as cases. Household and non-household exposed contacts aged 5 years or older were eligible for recruitment if they could provide informed consent and agree to self-swabbing of the URT. Unvaccinated cases were defined as those who had not received any COVID-19 vaccination before index case symptom onset, our proxy for exposure. Fully vaccinated cases were defined as those who had received their second COVID-19 vaccination 14 days or more before index case symptom onset; none had received booster vaccinations. Cases who received only one dose of vaccine before index symptom onset were excluded.\n\nThe study was approved by the Health Research Authority (Research Ethics Committee reference 20/NW/0231) and samples were obtained with written informed consent. All data were housed within a secure research environment and accessed only by approved researchers (SH, JJ, JLB, KJM, SN, and AL).\n\n### Procedures\n\nAll participants had mild-to-moderate ambulatory illness, which did not require hospitalisation. Participants completed a daily symptom diary. We defined symptomatic cases as those experiencing any one of the three canonical COVID-19 symptoms (fever, cough, or a loss or change in smell or taste), or at least two of the following symptoms: muscle aches, headache, appetite loss, or sore throat, as per the criteria defined and validated by Houston and colleagues10 in the ATACCC cohort and a related community cohort.\n\nAll contacts underwent daily, longitudinal URT sampling for up to 20 days. For each contact, viral RNA load was quantified daily by RT-PCR and the ORF1ab cycle threshold (Ct) values were converted to viral genome copies, as previously described.9 Daily nose and throat swabs were placed in 3 mL viral transport medium (VTM) of two brands (Copan Diagnostics, Murrieta, CA, USA; or MANTACC, Guangdong, China). SARS-CoV-2 RT-PCR was done on VTM samples on the same day as sample collection by the UK Health Security Agency (UKHSA). Remaining VTMs were stored at \u201380\u00b0C.\n\nAll laboratory assays were done by a scientist (JZ) masked to the variant and vaccination status of the contact from which the samples were derived and their timepoint of infection (appendix p 11). Plaque assays were carried out on 90% (547 of 605) of the PCR-positive samples. Samples that were collected in MANTACC brand VTM were not cultured because the medium"
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "ATACCC1 enrolled 393 contacts from 327 households from Sept 13, 2020, to March 31, 2021, during the SARS-CoV-2 pre-alpha and alpha variant waves; and ATACCC2 enrolled 345 contacts from 215 households from May 24, 2021, to Oct 28, 2021, during the delta variant wave. 738 contacts provided at least one URT swab, of whom 173 (23%) were PCR positive for more than one timepoint, referred to here as cases. 40 (23%) of 173 cases tested PCR negative at enrolment and subsequently became PCR positive, denoted as incident cases. A further 17 cases were PCR positive at enrolment, but met all the following criteria for being captured within the viral growth phase, and are denoted as early prevalent cases: first, low viral load on the day of enrolment (an ORF1ab Ct of >29, corresponding to approximately 72 500 RNA copies per mL); second, an observable increase in viral load after enrolment; and third, PCR positive for three or more timepoints. Thus, in total, 57 cases comprised the final study population (figure 1).\n\n**Figure 1.** Study profile Flowchart illustrating derivation of the recently infected contacts included in subsequent analyses, from which the growth phase was serially captured. Samples from a total of 57 cases were used. ATACCC=Assessment of Transmission and Contagiousness of COVID-19 in Contacts. *PCR-positive contacts are referred to as cases throughout. \u2020Incident cases were PCR negative on the day of study enrolment and became PCR positive during the study. \u2021Prevalent cases were PCR positive from the day of recruitment. \u00a7Stringent criteria were applied to the prevalent cases to select only contacts in whom the growth phase was fully captured. \u00b613 cases pre-alpha variant, unvaccinated; 12 cases alpha variant, unvaccinated; 7 cases delta variant, unvaccinated; and 25 cases delta variant, fully vaccinated. In some analyses, not all 57 cases were included; see the appendix (p 3) for the full exclusion criteria.\n\n25 (44%) of 57 cases were fully vaccinated and were infected with the delta variant, confirmed by whole-genome sequencing. Of the 32 unvaccinated cases, 13 (41%) were infected with pre-alpha, 12 (38%) with alpha, and seven (22%) with delta SARS-CoV-2 variants, as confirmed by whole-genome sequencing. The final study population was mostly White (51 [89%] of 57), middle-aged (median 41 [IQR 29\u201349] years), of a healthy BMI (median 25\u00b72 [IQR 21\u00b72\u201328\u00b78] kg/m2), with few reporting comorbidities or pregnancy (13 [23%] of 57; appendix p 2). There were no significant differences in demographic characteristics between the unvaccinated and vaccinated groups.\n\n53 (93%) of 57 cases shed viral RNA for over 7 days (figure 2 and figure 3). 51 (93%) of 55 cases had infectious viral shedding detectable as quantifiable PFUs (two cases were not suitable for virus cultivation due to VTM toxicity; figure 3, plots 25 and 29). The onset of infectious viral shedding was captured in 49 (96%) of 51 cases (two cases were culture positive from the day of enrolment, "
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Data sharing",
+              "url": "https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics"
+            },
+            {
+              "section": "Data Availability Statement",
+              "url": "https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics"
+            },
+            {
+              "section": "Supplementary material",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388060/bin/mmc1.pdf"
+            }
+          ],
+          "data_availability_statement": "An anonymised, de-identified version of the dataset can be made available upon request to the corresponding author to allow all results to be reproduced. Modelling code will also be made publicly available on the GitHub repository (https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics).\n\nAn anonymised, de-identified version of the dataset can be made available upon request to the corresponding author to allow all results to be reproduced. Modelling code will also be made publicly available on the GitHub repository (https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics)."
+        }
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [
+            "10_1016_s2213_2600_22_00226_0/data/299365f51ba9bb2e-mmc1.pdf",
+            "10_1016_s2213_2600_22_00226_0/data/034f2abbe0e2a2bf-part_order.xlsx",
+            "10_1016_s2213_2600_22_00226_0/data/b201693936c34608-symptoms.RDS",
+            "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+            "10_1016_s2213_2600_22_00226_0/data/f1a0107206dccc98-trajectories.RDS"
+          ],
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/s2213-2600(22)00226-0",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "provenance": [
+            {
+              "file": "10_1016_s2213_2600_22_00226_0/data/299365f51ba9bb2e-mmc1.pdf",
+              "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388060/bin/mmc1.pdf"
+            },
+            {
+              "file": "10_1016_s2213_2600_22_00226_0/data/034f2abbe0e2a2bf-part_order.xlsx",
+              "source_url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/part_order.xlsx"
+            },
+            {
+              "file": "10_1016_s2213_2600_22_00226_0/data/b201693936c34608-symptoms.RDS",
+              "source_url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/symptoms.RDS"
+            },
+            {
+              "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+              "source_url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.csv"
+            },
+            {
+              "file": "10_1016_s2213_2600_22_00226_0/data/f1a0107206dccc98-trajectories.RDS",
+              "source_url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.RDS"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics",
+          "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv"
+        },
+        "result": {
+          "head": [
+            [
+              "participant",
+              "days_since_peak",
+              "day",
+              "copy",
+              "pfu",
+              "LFD",
+              "copy_exist",
+              "pfu_exist",
+              "LFD_exist",
+              "vaccinated",
+              "WGS"
+            ],
+            [
+              "1",
+              "-5",
+              "0",
+              "1",
+              "1",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-4",
+              "1",
+              "990.082763138518",
+              "20",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-3",
+              "2",
+              "1",
+              "1",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-2",
+              "3",
+              "1",
+              "1",
+              "NA",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-1",
+              "4",
+              "585380.31704999",
+              "2000",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "0",
+              "5",
+              "131707750.42642",
+              "40000",
+              "3",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "1",
+              "6",
+              "1",
+              "1",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "2",
+              "7",
+              "91920489.7063312",
+              "6000",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "3",
+              "8",
+              "12317868.113607",
+              "2500",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "4",
+              "9",
+              "28614.8572312831",
+              "20",
+              "2",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "5",
+              "10",
+              "2068549.83184871",
+              "1",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ]
+          ],
+          "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+          "preview_only": true,
+          "sheet": null,
+          "sheets": [],
+          "row_offset": 0,
+          "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1016_s2213_2600_22_00226_0/10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+          "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1"
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "url": "https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics",
+          "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+          "id_column": "participant",
+          "time_column": "days_since_peak",
+          "value_column": "copy",
+          "relevance_quote": "The file 'trajectories.csv' contains individual-level data with columns such as 'participant', 'days_since_peak', 'copy', 'pfu', and 'LFD', which align with the required fields for OPKC."
+        },
+        "result": {
+          "status": "verified",
+          "location": {
+            "url": "https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics",
+            "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+            "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1016_s2213_2600_22_00226_0/10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+            "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1"
+          },
+          "preview": [
+            [
+              "participant",
+              "days_since_peak",
+              "day",
+              "copy",
+              "pfu",
+              "LFD",
+              "copy_exist",
+              "pfu_exist",
+              "LFD_exist",
+              "vaccinated",
+              "WGS"
+            ],
+            [
+              "1",
+              "-5",
+              "0",
+              "1",
+              "1",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-4",
+              "1",
+              "990.082763138518",
+              "20",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-3",
+              "2",
+              "1",
+              "1",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-2",
+              "3",
+              "1",
+              "1",
+              "NA",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-1",
+              "4",
+              "585380.31704999",
+              "2000",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "0",
+              "5",
+              "131707750.42642",
+              "40000",
+              "3",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "1",
+              "6",
+              "1",
+              "1",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "2",
+              "7",
+              "91920489.7063312",
+              "6000",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "3",
+              "8",
+              "12317868.113607",
+              "2500",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "4",
+              "9",
+              "28614.8572312831",
+              "20",
+              "2",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "5",
+              "10",
+              "2068549.83184871",
+              "1",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ]
+          ],
+          "extraction_method": "read_csv",
+          "method_status": "preview_verified",
+          "columns": {
+            "individual_id": "participant",
+            "time": "days_since_peak",
+            "measurement": "copy"
+          },
+          "verification_scope": "structure_only",
+          "access": "public"
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Introduction",
+          "Methods",
+          "Results",
+          "Discussion",
+          "Data sharing",
+          "Declaration of interests",
+          "Acknowledgments",
+          "ATACCC study investigators",
+          "Contributors",
+          "Contributor Information",
+          "Supplementary Material",
+          "Associated Data",
+          "Data Availability Statement",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Study design and participants\n\nThe Assessment of Transmission and Contagiousness of COVID-19 in Contacts (ATACCC) study was a UK prospective, longitudinal, community cohort study of community contacts of newly diagnosed, PCR-confirmed SARS-CoV-2 index cases, as previously described and detailed (appendix p 11).9 ATACCC enrolment spanned two separate time periods: ATACCC1 enrolled contacts from Sept 13, 2020, to March 31, 2021, during the SARS-CoV-2 pre-alpha and alpha variant waves; and ATACCC2 enrolled contacts from May 24, 2021, to Oct 28, 2021, during the delta variant wave.\n\nPCR-positive contacts are hereafter referred to as cases. Household and non-household exposed contacts aged 5 years or older were eligible for recruitment if they could provide informed consent and agree to self-swabbing of the URT. Unvaccinated cases were defined as those who had not received any COVID-19 vaccination before index case symptom onset, our proxy for exposure. Fully vaccinated cases were defined as those who had received their second COVID-19 vaccination 14 days or more before index case symptom onset; none had received booster vaccinations. Cases who received only one dose of vaccine before index symptom onset were excluded.\n\nThe study was approved by the Health Research Authority (Research Ethics Committee reference 20/NW/0231) and samples were obtained with written informed consent. All data were housed within a secure research environment and accessed only by approved researchers (SH, JJ, JLB, KJM, SN, and AL).\n\n### Procedures\n\nAll participants had mild-to-moderate ambulatory illness, which did not require hospitalisation. Participants completed a daily symptom diary. We defined symptomatic cases as those experiencing any one of the three canonical COVID-19 symptoms (fever, cough, or a loss or change in smell or taste), or at least two of the following symptoms: muscle aches, headache, appetite loss, or sore throat, as per the criteria defined and validated by Houston and colleagues10 in the ATACCC cohort and a related community cohort.\n\nAll contacts underwent daily, longitudinal URT sampling for up to 20 days. For each contact, viral RNA load was quantified daily by RT-PCR and the ORF1ab cycle threshold (Ct) values were converted to viral genome copies, as previously described.9 Daily nose and throat swabs were placed in 3 mL viral transport medium (VTM) of two brands (Copan Diagnostics, Murrieta, CA, USA; or MANTACC, Guangdong, China). SARS-CoV-2 RT-PCR was done on VTM samples on the same day as sample collection by the UK Health Security Agency (UKHSA). Remaining VTMs were stored at \u201380\u00b0C.\n\nAll laboratory assays were done by a scientist (JZ) masked to the variant and vaccination status of the contact from which the samples were derived and their timepoint of infection (appendix p 11). Plaque assays were carried out on 90% (547 of 605) of the PCR-positive samples. Samples that were collected in MANTACC brand VTM were not cultured because the medium"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "ATACCC1 enrolled 393 contacts from 327 households from Sept 13, 2020, to March 31, 2021, during the SARS-CoV-2 pre-alpha and alpha variant waves; and ATACCC2 enrolled 345 contacts from 215 households from May 24, 2021, to Oct 28, 2021, during the delta variant wave. 738 contacts provided at least one URT swab, of whom 173 (23%) were PCR positive for more than one timepoint, referred to here as cases. 40 (23%) of 173 cases tested PCR negative at enrolment and subsequently became PCR positive, denoted as incident cases. A further 17 cases were PCR positive at enrolment, but met all the following criteria for being captured within the viral growth phase, and are denoted as early prevalent cases: first, low viral load on the day of enrolment (an ORF1ab Ct of >29, corresponding to approximately 72 500 RNA copies per mL); second, an observable increase in viral load after enrolment; and third, PCR positive for three or more timepoints. Thus, in total, 57 cases comprised the final study population (figure 1).\n\n**Figure 1.** Study profile Flowchart illustrating derivation of the recently infected contacts included in subsequent analyses, from which the growth phase was serially captured. Samples from a total of 57 cases were used. ATACCC=Assessment of Transmission and Contagiousness of COVID-19 in Contacts. *PCR-positive contacts are referred to as cases throughout. \u2020Incident cases were PCR negative on the day of study enrolment and became PCR positive during the study. \u2021Prevalent cases were PCR positive from the day of recruitment. \u00a7Stringent criteria were applied to the prevalent cases to select only contacts in whom the growth phase was fully captured. \u00b613 cases pre-alpha variant, unvaccinated; 12 cases alpha variant, unvaccinated; 7 cases delta variant, unvaccinated; and 25 cases delta variant, fully vaccinated. In some analyses, not all 57 cases were included; see the appendix (p 3) for the full exclusion criteria.\n\n25 (44%) of 57 cases were fully vaccinated and were infected with the delta variant, confirmed by whole-genome sequencing. Of the 32 unvaccinated cases, 13 (41%) were infected with pre-alpha, 12 (38%) with alpha, and seven (22%) with delta SARS-CoV-2 variants, as confirmed by whole-genome sequencing. The final study population was mostly White (51 [89%] of 57), middle-aged (median 41 [IQR 29\u201349] years), of a healthy BMI (median 25\u00b72 [IQR 21\u00b72\u201328\u00b78] kg/m2), with few reporting comorbidities or pregnancy (13 [23%] of 57; appendix p 2). There were no significant differences in demographic characteristics between the unvaccinated and vaccinated groups.\n\n53 (93%) of 57 cases shed viral RNA for over 7 days (figure 2 and figure 3). 51 (93%) of 55 cases had infectious viral shedding detectable as quantifiable PFUs (two cases were not suitable for virus cultivation due to VTM toxicity; figure 3, plots 25 and 29). The onset of infectious viral shedding was captured in 49 (96%) of 51 cases (two cases were culture positive from the day of enrolment, "
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "RT-qPCR viral load Ct value assay"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "viral load"
+        },
+        "result": [
+          {
+            "section": "Abstract",
+            "sentence": "We quantified viral RNA load by RT-PCR and infectious viral shedding by enumerating cultivable virus daily across the course of infection."
+          },
+          {
+            "section": "Abstract",
+            "sentence": "Symptom onset was a median of 3 days before both peak viral RNA and peak infectious viral load (viral RNA IQR 3\u20135 days, n=38; plaque-forming units IQR 3\u20136 days, n=35)."
+          },
+          {
+            "section": "Introduction",
+            "sentence": "Mathematical modelling based on scarce empirical evidence and key assumptions has substantially driven isolation and testing policy internationally.1, 2 Cross-sectional data have been extrapolated to impute infectiousness from RT-PCR viral load and antigen-detecting lateral flow device (LFD) results, with the assumption that these relationships stay the same throughout the course of infection.3 Very few studies have longitudinally assessed the presence of infectious SARS-CoV-2 through the course of infection, and none have serially quantified infectious virus in mild community cases, which account for most transmission globally.4, 5\n\nEvidence before this study\n\nA search of PubMed from database inception to March 10, 2022, for studies with the keywords \u201cindividuals\u201d or \u201cpersons\u201d, \u201cviral dynamics\u201d, and \u201cSARS-CoV-2\u201d in the title or abstract, without language or other restrictions, identified 19 results (with no duplicates)."
+          },
+          {
+            "section": "Methods",
+            "sentence": "For each contact, viral RNA load was quantified daily by RT-PCR and the ORF1ab cycle threshold (Ct) values were converted to viral genome copies, as previously described.9 Daily nose and throat swabs were placed in 3 mL viral transport medium (VTM) of two brands (Copan Diagnostics, Murrieta, CA, USA; or MANTACC, Guangdong, China)."
+          },
+          {
+            "section": "Methods",
+            "sentence": "Our study provided a unique opportunity to triangulate the kinetics of SARS-CoV-2 RNA viral loads and infectious viral loads with viral antigen-detecting LFDs."
+          },
+          {
+            "section": "Methods",
+            "sentence": "We compared the infectious virus kinetics (peak viral load, total amount of virus shed, exponential growth rate, exponential decline rate, growth phase duration, decline phase duration, and the ratio of plaque-forming units [PFU] to RNA copies per mL) between vaccinated and unvaccinated cases as a separate exploratory analysis."
+          },
+          {
+            "section": "Methods",
+            "sentence": "### Statistical analysis and modelling\n\nTo estimate values and uncertainties of the kinetic parameters, and account for test accuracy and sensitivity, individual fits of RNA viral load and infectious viral load trajectories were implemented using Bayesian hierarchical modelling, as previously described9 and further detailed in the appendix (pp 12\u201313)."
+          },
+          {
+            "section": "Results",
+            "sentence": "A further 17 cases were PCR positive at enrolment, but met all the following criteria for being captured within the viral growth phase, and are denoted as early prevalent cases: first, low viral load on the day of enrolment (an ORF1ab Ct of >29, corresponding to approximately 72 500 RNA copies per mL); second, an observable increase in viral load after enrolment; and third, PCR positive for three or more timepoints."
+          }
+        ]
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "Ct value plaque forming units days post symptom onset"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-0-7",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "RT-PCR"
+        },
+        "result": [
+          {
+            "section": "Abstract",
+            "sentence": "We quantified viral RNA load by RT-PCR and infectious viral shedding by enumerating cultivable virus daily across the course of infection."
+          },
+          {
+            "section": "Introduction",
+            "sentence": "Mathematical modelling based on scarce empirical evidence and key assumptions has substantially driven isolation and testing policy internationally.1, 2 Cross-sectional data have been extrapolated to impute infectiousness from RT-PCR viral load and antigen-detecting lateral flow device (LFD) results, with the assumption that these relationships stay the same throughout the course of infection.3 Very few studies have longitudinally assessed the presence of infectious SARS-CoV-2 through the course of infection, and none have serially quantified infectious virus in mild community cases, which account for most transmission globally.4, 5\n\nEvidence before this study\n\nA search of PubMed from database inception to March 10, 2022, for studies with the keywords \u201cindividuals\u201d or \u201cpersons\u201d, \u201cviral dynamics\u201d, and \u201cSARS-CoV-2\u201d in the title or abstract, without language or other restrictions, identified 19 results (with no duplicates)."
+          },
+          {
+            "section": "Introduction",
+            "sentence": "Only one cohort study, involving prospective surveillance of college-enrolled students, did daily RT-PCR in addition to measuring infectious virus by in vitro culture.A second search, from inception to March 10, 2022, using title or abstract terms \u201cviral kinetics\u201d, and \u201cSARS-CoV-2\u201d, without language or other restrictions, returned 46 results (with one duplicate result), 17 of which were deemed to be relevant."
+          },
+          {
+            "section": "Introduction",
+            "sentence": "Of these, eight made assumptions of infectiousness based on viral copy number quantified by RT-PCR."
+          },
+          {
+            "section": "Introduction",
+            "sentence": "The other three studies measured LFD sensitivity relative to in vitro cell culture (using binary viral culture success or failure rather than quantitative measures of infectiousness) and found higher sensitivity than when compared with RT-PCR, but crucially only evaluated LFDs cross-sectionally rather than across the course of infection.Finally, we reviewed the human challenge study in which SARS-CoV-2-naive healthy volunteers were inoculated with a standardised dose of a specific SARS-CoV-2 strain directly into the nares."
+          },
+          {
+            "section": "Introduction",
+            "sentence": "This study included both daily RT-PCR and viral culture of serial samples and found that infectious virus could be recovered from participants during a median period of 6\u00b75 days."
+          },
+          {
+            "section": "Introduction",
+            "sentence": "We did RT-PCR, in vitro cell culture-based quantitative plaque assays to enumerate infectious virus, and lateral flow antigen tests from the upper respiratory tract of 57 recently exposed cases in a real-world community setting, capturing the early viral growth phase during which most transmission occurs."
+          },
+          {
+            "section": "Methods",
+            "sentence": "For each contact, viral RNA load was quantified daily by RT-PCR and the ORF1ab cycle threshold (Ct) values were converted to viral genome copies, as previously described.9 Daily nose and throat swabs were placed in 3 mL viral transport medium (VTM) of two brands (Copan Diagnostics, Murrieta, CA, USA; or MANTACC, Guangdong, China)."
+          }
+        ]
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/s2213-2600(22)00226-0",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388060/bin/mmc1.pdf",
+              "file": "10_1016_s2213_2600_22_00226_0/data/299365f51ba9bb2e-mmc1.pdf",
+              "sha256": "784172bdfb307a5f17fbc60887e7d9186bcae81b97027c77c914dbf4a509fecd",
+              "format": ".pdf",
+              "source_id": "file-0"
+            },
+            {
+              "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/part_order.xlsx",
+              "file": "10_1016_s2213_2600_22_00226_0/data/034f2abbe0e2a2bf-part_order.xlsx",
+              "sha256": "c5dfd09d2b6073fc3d1c60738085205e4d3e2bff34ff4623cdbaeb99b8a71212",
+              "format": ".xlsx",
+              "source_id": "file-1"
+            },
+            {
+              "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/symptoms.RDS",
+              "file": "10_1016_s2213_2600_22_00226_0/data/b201693936c34608-symptoms.RDS",
+              "sha256": "f0b7b54608701359a06300ca7c4804a574bd676c3f14d05d28290ed3172ab427",
+              "format": ".rds",
+              "source_id": "file-2"
+            },
+            {
+              "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.csv",
+              "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+              "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1",
+              "format": ".csv",
+              "source_id": "file-3"
+            },
+            {
+              "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.RDS",
+              "file": "10_1016_s2213_2600_22_00226_0/data/f1a0107206dccc98-trajectories.RDS",
+              "sha256": "89d2c3abc1da751cc4392b162d04e687f5fd5041390ada93ad2a0b2287e0533e",
+              "format": ".rds",
+              "source_id": "file-4"
+            },
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Study profile Flowchart illustrating derivation of the recently infected contacts included in subsequent analyses, from which the growth phase was serially captured. Samples from a total of 57 cases were used. ATACCC=Assessment of Transmission and Contagiousness of COVID-19 in Contacts. *PCR-positive contacts are referred to as cases throughout. \u2020Incident cases were PCR negative on the"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Window and kinetics of SARS-CoV-2 infectiousness in recently infected contacts Graphical summary illustrating the window and kinetics of SARS-CoV-2 infectiousness in recently infected contacts in whom the growth phase was serially captured. The blue curve depicts the typical viral RNA kinetics detected by combined nose and throat swabs, and the purple curve depicts the typical infectio"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** SARS-CoV-2 viral dynamics captured through daily sampling for cases infected with pre-alpha or alpha variants (unvaccinated), or the delta variant (vaccinated and unvaccinated) Samples from a total of 57 cases were used: 13 pre-alpha variant, unvaccinated; 12 alpha variant, unvaccinated; 7 delta variant, unvaccinated; and 25 delta variant, fully vaccinated. All vaccinated cases are den"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Summary statistics for Bayesian hierarchical modelled viral kinetics for cases, derived from RNA viral load data and plaque assays"
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 4",
+              "relevance_quote": "Figure 4.** Survival probability of infectious virus presence, as determined by plaque assays Curves of the survival probability of infectious virus presence, as determined by plaque assays of cases, are plotted according to Kaplan-Meier methods. (A) Survival probability from the day of the first positive PCR result (n=34; 16 vaccinated and 18 unvaccinated). (B) Survival probability from the day o"
+            },
+            {
+              "source_id": "paper-5",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 2",
+              "relevance_quote": "Table 2.** Performance of Innova LFD tests against RNA viral load determined by RT-PCR"
+            },
+            {
+              "source_id": "paper-6",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 3",
+              "relevance_quote": "Table 3.** Performance of Innova LFD tests against infectious virus determined by plaque assay"
+            },
+            {
+              "source_id": "paper-7",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 5",
+              "relevance_quote": "Figure 5.** LFD reactivity in relation to the start and end of infectious viral shedding, as determined by plaque assays (A) Percentage of positive LFD tests in relation to the concentration of PFUs. Fractions indicate the sensitivity estimates for each bin. The two bins on the right were merged as only one case had a PFU concentration eligible for the last bin. Error bars represent 95% CIs. (B) N"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-inspect-2",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/part_order.xlsx",
+          "file": "10_1016_s2213_2600_22_00226_0/data/034f2abbe0e2a2bf-part_order.xlsx"
+        },
+        "result": {
+          "head": [
+            [
+              "id_sub",
+              "order"
+            ],
+            [
+              "ATA0029",
+              "1"
+            ],
+            [
+              "ATA0034",
+              "2"
+            ],
+            [
+              "ATA0039",
+              "3"
+            ],
+            [
+              "ATA0040",
+              "4"
+            ],
+            [
+              "ATA0042",
+              "5"
+            ],
+            [
+              "ATA0052",
+              "6"
+            ],
+            [
+              "ATA0054",
+              "7"
+            ],
+            [
+              "ATA0055",
+              "8"
+            ],
+            [
+              "ATA0075",
+              "9"
+            ],
+            [
+              "ATA0165",
+              "10"
+            ],
+            [
+              "ATA0167",
+              "11"
+            ]
+          ],
+          "file": "10_1016_s2213_2600_22_00226_0/data/034f2abbe0e2a2bf-part_order.xlsx",
+          "preview_only": true,
+          "sheet": "Sheet1",
+          "sheets": [
+            "Sheet1"
+          ],
+          "row_offset": 0,
+          "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1016_s2213_2600_22_00226_0/10_1016_s2213_2600_22_00226_0/data/034f2abbe0e2a2bf-part_order.xlsx",
+          "sha256": "c5dfd09d2b6073fc3d1c60738085205e4d3e2bff34ff4623cdbaeb99b8a71212"
+        }
+      },
+      {
+        "id": "locator-inspect-3",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.csv",
+          "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv"
+        },
+        "result": {
+          "head": [
+            [
+              "participant",
+              "days_since_peak",
+              "day",
+              "copy",
+              "pfu",
+              "LFD",
+              "copy_exist",
+              "pfu_exist",
+              "LFD_exist",
+              "vaccinated",
+              "WGS"
+            ],
+            [
+              "1",
+              "-5",
+              "0",
+              "1",
+              "1",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-4",
+              "1",
+              "990.082763138518",
+              "20",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-3",
+              "2",
+              "1",
+              "1",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-2",
+              "3",
+              "1",
+              "1",
+              "NA",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-1",
+              "4",
+              "585380.31704999",
+              "2000",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "0",
+              "5",
+              "131707750.42642",
+              "40000",
+              "3",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "1",
+              "6",
+              "1",
+              "1",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "2",
+              "7",
+              "91920489.7063312",
+              "6000",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "3",
+              "8",
+              "12317868.113607",
+              "2500",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "4",
+              "9",
+              "28614.8572312831",
+              "20",
+              "2",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "5",
+              "10",
+              "2068549.83184871",
+              "1",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ]
+          ],
+          "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+          "preview_only": true,
+          "sheet": null,
+          "sheets": [],
+          "row_offset": 0,
+          "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1016_s2213_2600_22_00226_0/10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+          "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1"
+        }
+      },
+      {
+        "id": "locator-inspect-4",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.csv",
+          "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+          "id_column": "participant",
+          "time_column": "days_since_peak",
+          "value_column": "copy"
+        },
+        "result": {
+          "status": "verified",
+          "location": {
+            "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.csv",
+            "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+            "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1016_s2213_2600_22_00226_0/10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+            "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1"
+          },
+          "preview": [
+            [
+              "participant",
+              "days_since_peak",
+              "day",
+              "copy",
+              "pfu",
+              "LFD",
+              "copy_exist",
+              "pfu_exist",
+              "LFD_exist",
+              "vaccinated",
+              "WGS"
+            ],
+            [
+              "1",
+              "-5",
+              "0",
+              "1",
+              "1",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-4",
+              "1",
+              "990.082763138518",
+              "20",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-3",
+              "2",
+              "1",
+              "1",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-2",
+              "3",
+              "1",
+              "1",
+              "NA",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "-1",
+              "4",
+              "585380.31704999",
+              "2000",
+              "0",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "0",
+              "5",
+              "131707750.42642",
+              "40000",
+              "3",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "1",
+              "6",
+              "1",
+              "1",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "2",
+              "7",
+              "91920489.7063312",
+              "6000",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "3",
+              "8",
+              "12317868.113607",
+              "2500",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "4",
+              "9",
+              "28614.8572312831",
+              "20",
+              "2",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ],
+            [
+              "1",
+              "5",
+              "10",
+              "2068549.83184871",
+              "1",
+              "1",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "Pre-Alpha"
+            ]
+          ],
+          "extraction_method": "read_csv",
+          "method_status": "preview_verified",
+          "columns": {
+            "individual_id": "participant",
+            "time": "days_since_peak",
+            "measurement": "copy"
+          },
+          "verification_scope": "structure_only",
+          "access": "public"
+        }
+      },
+      {
+        "id": "reader-reconcile0-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1016/s2213-2600(22)00226-0",
+            "title": "Onset and window of SARS-CoV-2 infectiousness and temporal correlation with symptom onset: a prospective, longitudinal, community cohort study"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Abstract",
+                "quote": "**Findings.** Between Sept 13, 2020, and March 31, 2021, we enrolled 393 contacts from 327 households (the SARS-CoV-2 pre-alpha and alpha variant waves); and between May 24, 2021, and Oct 28, 2021, we enrolled 345 contacts from 215 households (the delta varian",
+                "score": 6.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Our study provided a unique opportunity to triangulate the kinetics of SARS-CoV-2 RNA viral loads and infectious viral loads with viral antigen-detecting LFDs.",
+                "score": 6.0
+              },
+              {
+                "section": "Results",
+                "quote": "**Figure 2.** Window and kinetics of SARS-CoV-2 infectiousness in recently infected contacts Graphical summary illustrating the window and kinetics of SARS-CoV-2 infectiousness in recently infected contacts in whom the growth phase was serially captured.",
+                "score": 6.0
+              },
+              {
+                "section": "Title",
+                "quote": "Onset and window of SARS-CoV-2 infectiousness and temporal correlation with symptom onset: a prospective, longitudinal, community cohort study",
+                "score": 5.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Abstract",
+                "quote": "Participants completed a daily diary to track the emergence of symptoms.",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "### Study design and participants",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "All participants had mild-to-moderate ambulatory illness, which did not require hospitalisation.",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Participants completed a daily symptom diary.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Results",
+                "quote": "Each graph shows the temporal trends for combined nose and throat swab RNA viral load as measured by RT-PCR (orange dots) and infectious virus as measured by plaque assays (purple dots).",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Of these PCR-positive samples, 542 (94%) were cultured for plaque assays and 257 (47%) were plaque assay positive.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "| | Innova LFD result | Plaque assay negative | Plaque assay positive | Sensitivity | Specificity | PPV | NPV | |---|---|---|---|---|---|---|---| | Total | NegativePositive | 243/297 (82%) 56/260 (21\u00b75%) | 54/297 (18%) 204/260 (78\u00b75%) | 79% (74\u201384) | 81% (76\u20138",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "**Figure 4.** Survival probability of infectious virus presence, as determined by plaque assays Curves of the survival probability of infectious virus presence, as determined by plaque assays of cases, are plotted according to Kaplan-Meier methods.",
+                "score": 8.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Results",
+                "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained were fairly homogeneo",
+                "score": 12.5
+              },
+              {
+                "section": "Results",
+                "quote": "| | Viral RNA shedding (n=57) | Infectious viral shedding (n=47) | Bayes factor | |---|---|---|---| | Peak viral load, log10 RNA copies per mL or PFU per mL | 8\u00b73 (6\u00b74\u20139\u00b76) | 4.8 (1\u00b72\u20136\u00b73) | .. | | Total amount of virus shed, area under the curve of trajectory",
+                "score": 9.5
+              },
+              {
+                "section": "Results",
+                "quote": "The ratio of RNA copies per mL to detectable PFU per mL changed during infection (appendix pp 3, 10), with the log RNA copies per mL to PFU per mL ratio significantly increasing with time since the first positive PCR result (n=49 cases, regression gradient coe",
+                "score": 9.5
+              },
+              {
+                "section": "Methods",
+                "quote": "For each contact, viral RNA load was quantified daily by RT-PCR and the ORF1ab cycle threshold (Ct) values were converted to viral genome copies, as previously described.9 Daily nose and throat swabs were placed in 3 mL viral transport medium (VTM) of two bran",
+                "score": 8.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Abstract",
+                "quote": "Symptom onset was a median of 3 days before both peak viral RNA and peak infectious viral load (viral RNA IQR 3\u20135 days, n=38; plaque-forming units IQR 3\u20136 days, n=35).",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "LFD sensitivity was measured against infectious viral shedding during pre-peak to peak viral shedding (n=270 tests) and post-peak viral shedding (n=337 tests).",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained were fairly homogeneo",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "| | Viral RNA shedding (n=57) | Infectious viral shedding (n=47) | Bayes factor | |---|---|---|---| | Peak viral load, log10 RNA copies per mL or PFU per mL | 8\u00b73 (6\u00b74\u20139\u00b76) | 4.8 (1\u00b72\u20136\u00b73) | .. | | Total amount of virus shed, area under the curve of trajectory",
+                "score": 12.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained were fairly homogeneo",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "The onset of infectious viral shedding was captured in 49 (96%) of 51 cases (two cases were culture positive from the day of enrolment, but with a low infectious viral load [<50 PFU per mL; figure 3, plots 12 and 45]).",
+                "score": 5.5
+              },
+              {
+                "section": "Results",
+                "quote": "The final study population was mostly White (51 [89%] of 57), middle-aged (median 41 [IQR 29\u201349] years), of a healthy BMI (median 25\u00b72 [IQR 21\u00b72\u201328\u00b78] kg/m2), with few reporting comorbidities or pregnancy (13 [23%] of 57; appendix p 2).",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "We were able to characterise the window of infectiousness in 42 (82%) of 51 of cases (appendix p 3) and found that infectious virus was shed for a median of 5 (IQR 3\u20137) days (figure 2 and figure 3).",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Results",
+                "quote": "The mean log-infectious viral load relative to the peak viral load decreased by 43% on day 5 after symptom onset, and by 83% on day 7 after symptom onset (n=29 cases with symptom onset and infectious viral load data).",
+                "score": 9.5
+              },
+              {
+                "section": "Methods",
+                "quote": "All contacts underwent daily, longitudinal URT sampling for up to 20 days.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "Similarly, 22 (65%) of 34 cases (survival probability 67%) harboured infectious virus 5 days after symptom onset and eight (24%) of 34 cases (survival probability 35%) at 7 days.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "Red lines show the cumulative count of the number of potentially infectious cases from 7 days since first positive PCR or first symptom onset.",
+                "score": 6.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "Methods",
+                "quote": "To estimate values and uncertainties of the kinetic parameters, and account for test accuracy and sensitivity, individual fits of RNA viral load and infectious viral load trajectories were implemented using Bayesian hierarchical modelling, as previously descri",
+                "score": 3.0
+              }
+            ],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "reader-source-context-0-18-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [
+            "Units",
+            "AssayType",
+            "TimeDays",
+            "IndivID"
+          ],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1016/s2213-2600(22)00226-0",
+            "title": "Onset and window of SARS-CoV-2 infectiousness and temporal correlation with symptom onset: a prospective, longitudinal, community cohort study"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Abstract",
+                "quote": "**Findings.** Between Sept 13, 2020, and March 31, 2021, we enrolled 393 contacts from 327 households (the SARS-CoV-2 pre-alpha and alpha variant waves); and between May 24, 2021, and Oct 28, 2021, we enrolled 345 contacts from 215 households (the delta varian",
+                "score": 6.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Our study provided a unique opportunity to triangulate the kinetics of SARS-CoV-2 RNA viral loads and infectious viral loads with viral antigen-detecting LFDs.",
+                "score": 6.0
+              },
+              {
+                "section": "Results",
+                "quote": "**Figure 2.** Window and kinetics of SARS-CoV-2 infectiousness in recently infected contacts Graphical summary illustrating the window and kinetics of SARS-CoV-2 infectiousness in recently infected contacts in whom the growth phase was serially captured.",
+                "score": 6.0
+              },
+              {
+                "section": "Title",
+                "quote": "Onset and window of SARS-CoV-2 infectiousness and temporal correlation with symptom onset: a prospective, longitudinal, community cohort study",
+                "score": 5.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Abstract",
+                "quote": "Participants completed a daily diary to track the emergence of symptoms.",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "### Study design and participants",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "All participants had mild-to-moderate ambulatory illness, which did not require hospitalisation.",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Participants completed a daily symptom diary.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Results",
+                "quote": "Each graph shows the temporal trends for combined nose and throat swab RNA viral load as measured by RT-PCR (orange dots) and infectious virus as measured by plaque assays (purple dots).",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Of these PCR-positive samples, 542 (94%) were cultured for plaque assays and 257 (47%) were plaque assay positive.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "| | Innova LFD result | Plaque assay negative | Plaque assay positive | Sensitivity | Specificity | PPV | NPV | |---|---|---|---|---|---|---|---| | Total | NegativePositive | 243/297 (82%) 56/260 (21\u00b75%) | 54/297 (18%) 204/260 (78\u00b75%) | 79% (74\u201384) | 81% (76\u20138",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "**Figure 4.** Survival probability of infectious virus presence, as determined by plaque assays Curves of the survival probability of infectious virus presence, as determined by plaque assays of cases, are plotted according to Kaplan-Meier methods.",
+                "score": 8.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Results",
+                "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained were fairly homogeneo",
+                "score": 12.5
+              },
+              {
+                "section": "Results",
+                "quote": "| | Viral RNA shedding (n=57) | Infectious viral shedding (n=47) | Bayes factor | |---|---|---|---| | Peak viral load, log10 RNA copies per mL or PFU per mL | 8\u00b73 (6\u00b74\u20139\u00b76) | 4.8 (1\u00b72\u20136\u00b73) | .. | | Total amount of virus shed, area under the curve of trajectory",
+                "score": 9.5
+              },
+              {
+                "section": "Results",
+                "quote": "The ratio of RNA copies per mL to detectable PFU per mL changed during infection (appendix pp 3, 10), with the log RNA copies per mL to PFU per mL ratio significantly increasing with time since the first positive PCR result (n=49 cases, regression gradient coe",
+                "score": 9.5
+              },
+              {
+                "section": "Methods",
+                "quote": "For each contact, viral RNA load was quantified daily by RT-PCR and the ORF1ab cycle threshold (Ct) values were converted to viral genome copies, as previously described.9 Daily nose and throat swabs were placed in 3 mL viral transport medium (VTM) of two bran",
+                "score": 8.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Abstract",
+                "quote": "Symptom onset was a median of 3 days before both peak viral RNA and peak infectious viral load (viral RNA IQR 3\u20135 days, n=38; plaque-forming units IQR 3\u20136 days, n=35).",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "LFD sensitivity was measured against infectious viral shedding during pre-peak to peak viral shedding (n=270 tests) and post-peak viral shedding (n=337 tests).",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained were fairly homogeneo",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "| | Viral RNA shedding (n=57) | Infectious viral shedding (n=47) | Bayes factor | |---|---|---|---| | Peak viral load, log10 RNA copies per mL or PFU per mL | 8\u00b73 (6\u00b74\u20139\u00b76) | 4.8 (1\u00b72\u20136\u00b73) | .. | | Total amount of virus shed, area under the curve of trajectory",
+                "score": 12.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained were fairly homogeneo",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "The onset of infectious viral shedding was captured in 49 (96%) of 51 cases (two cases were culture positive from the day of enrolment, but with a low infectious viral load [<50 PFU per mL; figure 3, plots 12 and 45]).",
+                "score": 5.5
+              },
+              {
+                "section": "Results",
+                "quote": "The final study population was mostly White (51 [89%] of 57), middle-aged (median 41 [IQR 29\u201349] years), of a healthy BMI (median 25\u00b72 [IQR 21\u00b72\u201328\u00b78] kg/m2), with few reporting comorbidities or pregnancy (13 [23%] of 57; appendix p 2).",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "We were able to characterise the window of infectiousness in 42 (82%) of 51 of cases (appendix p 3) and found that infectious virus was shed for a median of 5 (IQR 3\u20137) days (figure 2 and figure 3).",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Results",
+                "quote": "The mean log-infectious viral load relative to the peak viral load decreased by 43% on day 5 after symptom onset, and by 83% on day 7 after symptom onset (n=29 cases with symptom onset and infectious viral load data).",
+                "score": 9.5
+              },
+              {
+                "section": "Methods",
+                "quote": "All contacts underwent daily, longitudinal URT sampling for up to 20 days.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "Similarly, 22 (65%) of 34 cases (survival probability 67%) harboured infectious virus 5 days after symptom onset and eight (24%) of 34 cases (survival probability 35%) at 7 days.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "Red lines show the cumulative count of the number of potentially infectious cases from 7 days since first positive PCR or first symptom onset.",
+                "score": 6.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "Methods",
+                "quote": "To estimate values and uncertainties of the kinetic parameters, and account for test accuracy and sensitivity, individual fits of RNA viral load and infectious viral load trajectories were implemented using Bayesian hierarchical modelling, as previously descri",
+                "score": 3.0
+              }
+            ],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "reader-reconcile0-post-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1016/s2213-2600(22)00226-0",
+            "title": "Onset and window of SARS-CoV-2 infectiousness and temporal correlation with symptom onset: a prospective, longitudinal, community cohort study"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Abstract",
+                "quote": "**Findings.** Between Sept 13, 2020, and March 31, 2021, we enrolled 393 contacts from 327 households (the SARS-CoV-2 pre-alpha and alpha variant waves); and between May 24, 2021, and Oct 28, 2021, we enrolled 345 contacts from 215 households (the delta varian",
+                "score": 6.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Our study provided a unique opportunity to triangulate the kinetics of SARS-CoV-2 RNA viral loads and infectious viral loads with viral antigen-detecting LFDs.",
+                "score": 6.0
+              },
+              {
+                "section": "Results",
+                "quote": "**Figure 2.** Window and kinetics of SARS-CoV-2 infectiousness in recently infected contacts Graphical summary illustrating the window and kinetics of SARS-CoV-2 infectiousness in recently infected contacts in whom the growth phase was serially captured.",
+                "score": 6.0
+              },
+              {
+                "section": "Title",
+                "quote": "Onset and window of SARS-CoV-2 infectiousness and temporal correlation with symptom onset: a prospective, longitudinal, community cohort study",
+                "score": 5.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Abstract",
+                "quote": "Participants completed a daily diary to track the emergence of symptoms.",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "### Study design and participants",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "All participants had mild-to-moderate ambulatory illness, which did not require hospitalisation.",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Participants completed a daily symptom diary.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Results",
+                "quote": "Each graph shows the temporal trends for combined nose and throat swab RNA viral load as measured by RT-PCR (orange dots) and infectious virus as measured by plaque assays (purple dots).",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Of these PCR-positive samples, 542 (94%) were cultured for plaque assays and 257 (47%) were plaque assay positive.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "| | Innova LFD result | Plaque assay negative | Plaque assay positive | Sensitivity | Specificity | PPV | NPV | |---|---|---|---|---|---|---|---| | Total | NegativePositive | 243/297 (82%) 56/260 (21\u00b75%) | 54/297 (18%) 204/260 (78\u00b75%) | 79% (74\u201384) | 81% (76\u20138",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "**Figure 4.** Survival probability of infectious virus presence, as determined by plaque assays Curves of the survival probability of infectious virus presence, as determined by plaque assays of cases, are plotted according to Kaplan-Meier methods.",
+                "score": 8.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Results",
+                "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained were fairly homogeneo",
+                "score": 12.5
+              },
+              {
+                "section": "Results",
+                "quote": "| | Viral RNA shedding (n=57) | Infectious viral shedding (n=47) | Bayes factor | |---|---|---|---| | Peak viral load, log10 RNA copies per mL or PFU per mL | 8\u00b73 (6\u00b74\u20139\u00b76) | 4.8 (1\u00b72\u20136\u00b73) | .. | | Total amount of virus shed, area under the curve of trajectory",
+                "score": 9.5
+              },
+              {
+                "section": "Results",
+                "quote": "The ratio of RNA copies per mL to detectable PFU per mL changed during infection (appendix pp 3, 10), with the log RNA copies per mL to PFU per mL ratio significantly increasing with time since the first positive PCR result (n=49 cases, regression gradient coe",
+                "score": 9.5
+              },
+              {
+                "section": "Methods",
+                "quote": "For each contact, viral RNA load was quantified daily by RT-PCR and the ORF1ab cycle threshold (Ct) values were converted to viral genome copies, as previously described.9 Daily nose and throat swabs were placed in 3 mL viral transport medium (VTM) of two bran",
+                "score": 8.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Abstract",
+                "quote": "Symptom onset was a median of 3 days before both peak viral RNA and peak infectious viral load (viral RNA IQR 3\u20135 days, n=38; plaque-forming units IQR 3\u20136 days, n=35).",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "LFD sensitivity was measured against infectious viral shedding during pre-peak to peak viral shedding (n=270 tests) and post-peak viral shedding (n=337 tests).",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained were fairly homogeneo",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "| | Viral RNA shedding (n=57) | Infectious viral shedding (n=47) | Bayes factor | |---|---|---|---| | Peak viral load, log10 RNA copies per mL or PFU per mL | 8\u00b73 (6\u00b74\u20139\u00b76) | 4.8 (1\u00b72\u20136\u00b73) | .. | | Total amount of virus shed, area under the curve of trajectory",
+                "score": 12.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained were fairly homogeneo",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "The onset of infectious viral shedding was captured in 49 (96%) of 51 cases (two cases were culture positive from the day of enrolment, but with a low infectious viral load [<50 PFU per mL; figure 3, plots 12 and 45]).",
+                "score": 5.5
+              },
+              {
+                "section": "Results",
+                "quote": "The final study population was mostly White (51 [89%] of 57), middle-aged (median 41 [IQR 29\u201349] years), of a healthy BMI (median 25\u00b72 [IQR 21\u00b72\u201328\u00b78] kg/m2), with few reporting comorbidities or pregnancy (13 [23%] of 57; appendix p 2).",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "We were able to characterise the window of infectiousness in 42 (82%) of 51 of cases (appendix p 3) and found that infectious virus was shed for a median of 5 (IQR 3\u20137) days (figure 2 and figure 3).",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Results",
+                "quote": "The mean log-infectious viral load relative to the peak viral load decreased by 43% on day 5 after symptom onset, and by 83% on day 7 after symptom onset (n=29 cases with symptom onset and infectious viral load data).",
+                "score": 9.5
+              },
+              {
+                "section": "Methods",
+                "quote": "All contacts underwent daily, longitudinal URT sampling for up to 20 days.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "Similarly, 22 (65%) of 34 cases (survival probability 67%) harboured infectious virus 5 days after symptom onset and eight (24%) of 34 cases (survival probability 35%) at 7 days.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "Red lines show the cumulative count of the number of potentially infectious cases from 7 days since first positive PCR or first symptom onset.",
+                "score": 6.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "Methods",
+                "quote": "To estimate values and uncertainties of the kinetic parameters, and account for test accuracy and sensitivity, individual fits of RNA viral load and infectious viral load trajectories were implemented using Bayesian hierarchical modelling, as previously descri",
+                "score": 3.0
+              }
+            ],
+            "DOI": []
+          }
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=large (Meta-analysis, multiple cohorts, data in figures, and complex design with viral kinetics and LFD analysis.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 6 tool calls -> data_exists=yes, access=public",
+      "reader: 7 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_longitudinal",
+      "inspect_data: 6 previews; 1 verified sources; budget_limited",
+      "resolve_provenance: 1 source origins; KB coverage=not_assessed",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: 2 source interpretations reviewed; 2 relevant call references",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "verifier: label DE (R4: eligible data publicly accessible; extraction permitted)",
+      "critic: agrees with all label-deciding facts",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: 0 source interpretations reviewed; 2 relevant call references",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "verifier: label DE (R4: eligible data publicly accessible; extraction permitted)",
+      "gate: auto-accept"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1016_s2213_2600_22_00226_0",
+    "doi": "10.1016/s2213-2600(22)00226-0",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1016/s2213-2600(22)00226-0",
+      "https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics",
+      "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/README.md"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "candidate",
+        "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+        "discovered_from": "https://doi.org/10.1016/s2213-2600(22)00226-0",
+        "error": "dataset URL must use HTTPS on a supported public repository host"
+      }
+    ],
+    "data_files_downloaded": 5,
+    "source_artifacts_downloaded": 5,
+    "artifacts": [
+      {
+        "downloaded": true,
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388060/bin/mmc1.pdf",
+        "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9388060.1/mmc1.pdf?md5=f8dfd69876cd3da1e5e396b49d33170d",
+        "file": "10_1016_s2213_2600_22_00226_0/data/299365f51ba9bb2e-mmc1.pdf",
+        "filename": "mmc1.pdf",
+        "media_type": "binary/octet-stream",
+        "size_bytes": 931557,
+        "sha256": "784172bdfb307a5f17fbc60887e7d9186bcae81b97027c77c914dbf4a509fecd",
+        "retrieved_at": "2026-11-15T22:15:59Z",
+        "discovered_from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388060/bin/mmc1.pdf",
+        "repository_revision": null,
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      },
+      {
+        "downloaded": true,
+        "source_url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/part_order.xlsx",
+        "download_url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/part_order.xlsx",
+        "file": "10_1016_s2213_2600_22_00226_0/data/034f2abbe0e2a2bf-part_order.xlsx",
+        "filename": "part_order.xlsx",
+        "media_type": "application/octet-stream",
+        "size_bytes": 10063,
+        "sha256": "c5dfd09d2b6073fc3d1c60738085205e4d3e2bff34ff4623cdbaeb99b8a71212",
+        "retrieved_at": "2026-11-15T22:15:59Z",
+        "discovered_from": "https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics",
+        "repository_revision": "0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c",
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      },
+      {
+        "downloaded": true,
+        "source_url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/symptoms.RDS",
+        "download_url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/symptoms.RDS",
+        "file": "10_1016_s2213_2600_22_00226_0/data/b201693936c34608-symptoms.RDS",
+        "filename": "symptoms.RDS",
+        "media_type": "application/octet-stream",
+        "size_bytes": 466,
+        "sha256": "f0b7b54608701359a06300ca7c4804a574bd676c3f14d05d28290ed3172ab427",
+        "retrieved_at": "2026-11-15T22:15:59Z",
+        "discovered_from": "https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics",
+        "repository_revision": "0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c",
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      },
+      {
+        "downloaded": true,
+        "source_url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.csv",
+        "download_url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.csv",
+        "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+        "filename": "trajectories.csv",
+        "media_type": "text/plain; charset=utf-8",
+        "size_bytes": 56231,
+        "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1",
+        "retrieved_at": "2026-11-15T22:16:00Z",
+        "discovered_from": "https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics",
+        "repository_revision": "0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c",
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      },
+      {
+        "downloaded": true,
+        "source_url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.RDS",
+        "download_url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.RDS",
+        "file": "10_1016_s2213_2600_22_00226_0/data/f1a0107206dccc98-trajectories.RDS",
+        "filename": "trajectories.RDS",
+        "media_type": "application/octet-stream",
+        "size_bytes": 6934,
+        "sha256": "89d2c3abc1da751cc4392b162d04e687f5fd5041390ada93ad2a0b2287e0533e",
+        "retrieved_at": "2026-11-15T22:16:00Z",
+        "discovered_from": "https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics",
+        "repository_revision": "0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c",
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      }
+    ],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

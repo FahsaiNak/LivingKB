@@ -1,0 +1,4566 @@
+{
+  "doi": "10.1038/s41564-025-01998-6",
+  "status": "pending_review",
+  "preparation": {
+    "doi": "10.1038/s41564-025-01998-6",
+    "paper_id": "10_1038_s41564_025_01998_6",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.1038/s41564-025-01998-6",
+    "version_checks": [],
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1038_s41564_025_01998_6-47bd6702",
+    "created_at": "2026-11-15T23:31:43+00:00",
+    "paper_id": "10_1038_s41564_025_01998_6",
+    "paper": {
+      "doi": "10.1038/s41564-025-01998-6",
+      "title": "Dairy cows develop protective immunity against reinfection with bovine H5N1 influenza virus",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12137113/fullTextXML",
+      "retrieved_at": "2026-11-13T19:26:10Z",
+      "content_hash": "sha256:a88d61651ba3bf6c3248b5d01209688b533beefcc336236dc77d0e551d6ff0a8"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R6: data existence uncertain"
+    },
+    "proposed_label": null,
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "review_required",
+        "facts": [
+          "data_exists",
+          "access"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "human_review",
+      "tasks": []
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-6"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "on_request",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-3"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "Cows were inoculated with 104 tissue culture infectious doses (TCID50) of A/dairy cattle/Texas/24-008749-002/2024 (bovine H5N1 virus) into each of the hindquarters of the udder via the teat canal.",
+            "section": "Results"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "new_data",
+        "evidence": [
+          {
+            "quote": "All data supporting the findings of this study are reported in the paper and are available in the online version. Source data are provided with this paper.",
+            "section": "Data availability"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "individual_longitudinal",
+        "evidence": [
+          {
+            "quote": "Three 6-year-old late-lactation cows (>300 days in milk) were acclimated to Contaminant Level 3 agriculture rooms before inoculation (Figs. 1 and 2a). Cows were inoculated with 104 tissue culture infectious doses (TCID50) of A/dairy cattle/Texas/24-008749-002/2024 (bovine H5N1 virus) into each of the hindquarters of the udder via the teat canal. Milk yield dropped drastically (>50%) beginning at 2 days post inoculation (DPI) reaching its lowest levels at 4 DPI. By 15 DPI, milk recovered to ~50% relative to Day 0 and remained consistently at this level throughout t",
+            "section": "Results"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "present",
+      "Biomarker": "present",
+      "BiomarkerQuantity": "present",
+      "AssayType": "present",
+      "Units": "present",
+      "DOI": "present",
+      "IndivID": "present",
+      "IndivSpecies": "present"
+    },
+    "data_access": {
+      "access": "on_request",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "budget_limited",
+      "inventory": [
+        {
+          "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM1_ESM.pdf",
+          "file": "10_1038_s41564_025_01998_6/data/08e6e20da7c46127-41564_2025_1998_MOESM1_ESM.pdf",
+          "sha256": "c8d74a4dfd90b3a89bf4b416ba690fc7f96e853fefb94f23511b5f6a9e0da8d1",
+          "format": ".pdf",
+          "source_id": "file-5",
+          "status": "duplicate"
+        },
+        {
+          "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM2_ESM.pdf",
+          "file": "10_1038_s41564_025_01998_6/data/38ab79ac0a8c20f0-41564_2025_1998_MOESM2_ESM.pdf",
+          "sha256": "31d2e06d8f20e7167d69f20e5e20480b9d24b60bd5dbf370ed505f3884d5442a",
+          "format": ".pdf",
+          "source_id": "file-6",
+          "status": "duplicate"
+        },
+        {
+          "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM3_ESM.pdf",
+          "file": "10_1038_s41564_025_01998_6/data/e102576c72b66a14-41564_2025_1998_MOESM3_ESM.pdf",
+          "sha256": "aba39db8806b648a0ca970a2b4dcb1676aee9aba16fc0748d86c86c3a24d316b",
+          "format": ".pdf",
+          "source_id": "file-7",
+          "status": "duplicate"
+        },
+        {
+          "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/dea0e076f086bc89-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27",
+          "format": ".xlsx",
+          "source_id": "file-8",
+          "status": "duplicate"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27",
+          "format": ".xlsx",
+          "source_id": "file-3",
+          "sheet": "Fig_2a",
+          "sheets": [
+            "Fig_2a",
+            "Fig_2c",
+            "Fig_2d",
+            "Fig_4b",
+            "Fig_4c",
+            "Fig_4d",
+            "Fig_4e",
+            "Fig_6a",
+            "Fig_6b",
+            "Fig_6c",
+            "Fig_6d",
+            "Fig_6e",
+            "Fig_6f",
+            "Fig_6g",
+            "Fig_6h",
+            "Extended Data Table 1",
+            "Extended Data Table 2",
+            "Extended Data Table 3"
+          ],
+          "row_offset": 0,
+          "error": null,
+          "sheet_scores": {
+            "Fig_2c": -1,
+            "Fig_2d": -1,
+            "Fig_4b": 3,
+            "Fig_4c": 3,
+            "Fig_4d": 3,
+            "Fig_4e": 3,
+            "Fig_6a": -1,
+            "Fig_6b": 0,
+            "Fig_6c": -1,
+            "Fig_6d": 0,
+            "Fig_6e": -1,
+            "Fig_6f": -1,
+            "Fig_6g": 0,
+            "Fig_6h": -1,
+            "Extended Data Table 1": 2,
+            "Extended Data Table 2": 3,
+            "Extended Data Table 3": -1
+          },
+          "status": "unverified",
+          "relevance": "individual_kinetics",
+          "reason": "individual, time and measurement must be distinct columns"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27",
+          "format": ".xlsx",
+          "source_id": "file-3-sheet-3",
+          "sheet": "Fig_4b",
+          "sheet_score": 3,
+          "sheets": [
+            "Fig_2a",
+            "Fig_2c",
+            "Fig_2d",
+            "Fig_4b",
+            "Fig_4c",
+            "Fig_4d",
+            "Fig_4e",
+            "Fig_6a",
+            "Fig_6b",
+            "Fig_6c",
+            "Fig_6d",
+            "Fig_6e",
+            "Fig_6f",
+            "Fig_6g",
+            "Fig_6h",
+            "Extended Data Table 1",
+            "Extended Data Table 2",
+            "Extended Data Table 3"
+          ],
+          "row_offset": 0,
+          "error": null,
+          "status": "unverified",
+          "relevance": "individual_kinetics",
+          "reason": "individual, time and measurement must be distinct columns"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27",
+          "format": ".xlsx",
+          "source_id": "file-3-sheet-4",
+          "sheet": "Fig_4c",
+          "sheet_score": 3,
+          "sheets": [
+            "Fig_2a",
+            "Fig_2c",
+            "Fig_2d",
+            "Fig_4b",
+            "Fig_4c",
+            "Fig_4d",
+            "Fig_4e",
+            "Fig_6a",
+            "Fig_6b",
+            "Fig_6c",
+            "Fig_6d",
+            "Fig_6e",
+            "Fig_6f",
+            "Fig_6g",
+            "Fig_6h",
+            "Extended Data Table 1",
+            "Extended Data Table 2",
+            "Extended Data Table 3"
+          ],
+          "row_offset": 0,
+          "error": null,
+          "status": "unverified",
+          "relevance": "individual_kinetics",
+          "reason": "individual, time and measurement must be distinct columns"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Fig. 1",
+          "relevance_quote": "Fig. 1.** Study design. a , Three late-lactation cows (>300 days in milk) were housed in VIDO Containment Level 3 large animal facility and acclimated for 14 days. At Day 0 (D0) all 3 cows were challenged with 104 TCID50 of bovine H5N1 virus in 1 ml volume inoculated into the teat canal of each hindquarter (b ). Blood and nasal secretions, urine and faeces were taken at regular intervals as indica",
+          "error": null,
+          "status": "caption_only"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Fig. 2",
+          "relevance_quote": "Fig. 2.** Clinical responses following primary inoculation and re-exposure. a , Cows were milked twice daily. Total milk yield (kg) per day is shown for each cow (#4, 6, 11) during the acclimation period, following bovine H5N1 virus inoculation into the hindquarters, and following re-exposure (DPSI) by inoculation into the forequarters. b , Top: representative milk sample from the hindquarter and ",
+          "error": null,
+          "status": "caption_only"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Fig. 3",
+          "relevance_quote": "Fig. 3.** Histological examination of the teat cistern and mammary alveoli following primary inoculation. Cow #6 was euthanized at 4 days post inoculation. Representative H&E staining is shown for the teat cistern and mammary alveoli for each quarter, including an intralobular duct from the forequarter and hindquarter. Inoculated hindquarters (HR, HL) show severe acute necrotic mastitis with alveo",
+          "error": null,
+          "status": "caption_only"
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Fig. 4",
+          "relevance_quote": "Fig. 4.** Immunohistochemical staining for influenza A following primary inoculation and virus detection in milk. a , Cow #6 was euthanized at 4 days post inoculation. Representative IHC staining (dark brown colour) for influenza A in the teat cistern and mammary alveoli. Cytoplasmic staining for influenza A indicated by black arrows. Sloughed cells in the mammary alveoli of the left hindquarter s",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Fig. 5",
+          "relevance_quote": "Fig. 5.** Histological examination of the teat cistern and mammary gland following re-exposure. Cow #4 and #11 were euthanized at 10 days post secondary inoculation (Day 41 post primary inoculation). Representative H&E staining of the teat cistern is shown for the hindquarters of both cows. Representative H&E images of the mammary alveoli from the hindquarters are pictured, showing multifocal lymp",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-5",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Fig. 6",
+          "relevance_quote": "Fig. 6.** Antibody responses. a ,c ,f , NP-reactive antibodies in serum (a ) and milk stripped from individual quarters (c ,f ) were measured using the IDEXX Influenza A Ab test; S/P ratios < 0.6 were deemed positive. Each data point represents the calculated S/P ratio. Virus-neutralizing (VN) antibody titres in serum (b ) and milk stripped from individual quarters (d ,g ) were quantified using th",
+          "status": "budget_limited"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM1_ESM.pdf",
+          "file": "10_1038_s41564_025_01998_6/data/0fb66604ed4e8ecd-41564_2025_1998_MOESM1_ESM.pdf",
+          "sha256": "c8d74a4dfd90b3a89bf4b416ba690fc7f96e853fefb94f23511b5f6a9e0da8d1",
+          "format": ".pdf",
+          "source_id": "file-0",
+          "status": "unsupported_format"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM2_ESM.pdf",
+          "file": "10_1038_s41564_025_01998_6/data/1a502a3062d8b82b-41564_2025_1998_MOESM2_ESM.pdf",
+          "sha256": "31d2e06d8f20e7167d69f20e5e20480b9d24b60bd5dbf370ed505f3884d5442a",
+          "format": ".pdf",
+          "source_id": "file-1",
+          "status": "unsupported_format"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM3_ESM.pdf",
+          "file": "10_1038_s41564_025_01998_6/data/461cc6a70d85f5b3-41564_2025_1998_MOESM3_ESM.pdf",
+          "sha256": "aba39db8806b648a0ca970a2b4dcb1676aee9aba16fc0748d86c86c3a24d316b",
+          "format": ".pdf",
+          "source_id": "file-2",
+          "status": "unsupported_format"
+        },
+        {
+          "url": "https://www.nature.com/articles/s41564-025-01998-6.pdf",
+          "file": "10_1038_s41564_025_01998_6/data/f1bb04fdc76c363a-s41564-025-01998-6.pdf",
+          "sha256": "f9b2676a1163d564f5ed7d862b64b67bc723213720736268b01f69b0c62a1c8b",
+          "format": ".pdf",
+          "source_id": "file-4",
+          "status": "unsupported_format"
+        }
+      ],
+      "previews": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27",
+          "format": ".xlsx",
+          "source_id": "file-3",
+          "sheet": "Fig_2a",
+          "sheets": [
+            "Fig_2a",
+            "Fig_2c",
+            "Fig_2d",
+            "Fig_4b",
+            "Fig_4c",
+            "Fig_4d",
+            "Fig_4e",
+            "Fig_6a",
+            "Fig_6b",
+            "Fig_6c",
+            "Fig_6d",
+            "Fig_6e",
+            "Fig_6f",
+            "Fig_6g",
+            "Fig_6h",
+            "Extended Data Table 1",
+            "Extended Data Table 2",
+            "Extended Data Table 3"
+          ],
+          "row_offset": 0,
+          "head": [
+            [
+              null,
+              "Daily milk yield (kg)",
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4",
+              "Cow #6",
+              "Cow #11"
+            ],
+            [
+              "D-14",
+              "7.73",
+              "23.56",
+              "14.02"
+            ],
+            [
+              "D-13",
+              "15.6",
+              "26.25",
+              "18.35"
+            ],
+            [
+              "D-12",
+              "16.25",
+              "27.9",
+              "17.6"
+            ],
+            [
+              "D-11",
+              "18.7",
+              "26",
+              "16.3"
+            ],
+            [
+              "D-10",
+              "15.85",
+              "23.2",
+              "17.15"
+            ],
+            [
+              "D-9",
+              "14.7",
+              "25",
+              "18.4"
+            ],
+            [
+              "D-8",
+              "16.4",
+              "23.75",
+              "16.85"
+            ],
+            [
+              "D-7",
+              "16.6",
+              "22.65",
+              "15.8"
+            ],
+            [
+              "D-6",
+              "15.45",
+              "23.45",
+              "14.75"
+            ],
+            [
+              "D-5",
+              "15.45",
+              "23.23",
+              "13.65"
+            ]
+          ],
+          "error": null,
+          "sheet_scores": {
+            "Fig_2c": -1,
+            "Fig_2d": -1,
+            "Fig_4b": 3,
+            "Fig_4c": 3,
+            "Fig_4d": 3,
+            "Fig_4e": 3,
+            "Fig_6a": -1,
+            "Fig_6b": 0,
+            "Fig_6c": -1,
+            "Fig_6d": 0,
+            "Fig_6e": -1,
+            "Fig_6f": -1,
+            "Fig_6g": 0,
+            "Fig_6h": -1,
+            "Extended Data Table 1": 2,
+            "Extended Data Table 2": 3,
+            "Extended Data Table 3": -1
+          }
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27",
+          "format": ".xlsx",
+          "source_id": "file-3-sheet-3",
+          "sheet": "Fig_4b",
+          "sheet_score": 3,
+          "sheets": [
+            "Fig_2a",
+            "Fig_2c",
+            "Fig_2d",
+            "Fig_4b",
+            "Fig_4c",
+            "Fig_4d",
+            "Fig_4e",
+            "Fig_6a",
+            "Fig_6b",
+            "Fig_6c",
+            "Fig_6d",
+            "Fig_6e",
+            "Fig_6f",
+            "Fig_6g",
+            "Fig_6h",
+            "Extended Data Table 1",
+            "Extended Data Table 2",
+            "Extended Data Table 3"
+          ],
+          "row_offset": 0,
+          "head": [
+            [
+              null,
+              "Viral RT-qPCR (TCID50 equivalent/ml)",
+              null,
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4 HL",
+              "Cow #4 FL",
+              "Cow #4 HR",
+              "Cow #4 FR"
+            ],
+            [
+              "Pre-challenge",
+              "28",
+              "28",
+              "28",
+              "28"
+            ],
+            [
+              "1 DPI",
+              "2981301.93",
+              "551.259566",
+              "2427046.32",
+              "1357.3577"
+            ],
+            [
+              "2",
+              "231564601",
+              "48.8093017",
+              "141344955",
+              "19"
+            ],
+            [
+              "3",
+              "423333429",
+              "238.883125",
+              "253433579",
+              "47.825804"
+            ],
+            [
+              "4",
+              "122908869",
+              "156.563394",
+              "106829406",
+              "71.9192173"
+            ],
+            [
+              "5",
+              "14150000",
+              "157.5",
+              "4965000",
+              "239.5"
+            ],
+            [
+              "6",
+              "6740000",
+              "25.4",
+              "12750000",
+              "40.85"
+            ],
+            [
+              "7",
+              "2925000",
+              "370.5",
+              "2690000",
+              "291.5"
+            ],
+            [
+              "8",
+              "1485000",
+              "144.85",
+              "1780000",
+              "119.6"
+            ],
+            [
+              "9",
+              "840500",
+              "178",
+              "277500",
+              "404"
+            ]
+          ],
+          "error": null
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27",
+          "format": ".xlsx",
+          "source_id": "file-3-sheet-4",
+          "sheet": "Fig_4c",
+          "sheet_score": 3,
+          "sheets": [
+            "Fig_2a",
+            "Fig_2c",
+            "Fig_2d",
+            "Fig_4b",
+            "Fig_4c",
+            "Fig_4d",
+            "Fig_4e",
+            "Fig_6a",
+            "Fig_6b",
+            "Fig_6c",
+            "Fig_6d",
+            "Fig_6e",
+            "Fig_6f",
+            "Fig_6g",
+            "Fig_6h",
+            "Extended Data Table 1",
+            "Extended Data Table 2",
+            "Extended Data Table 3"
+          ],
+          "row_offset": 0,
+          "head": [
+            [
+              null,
+              "Viral titer (TCID50/ml)",
+              null,
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4 HL",
+              "Cow #4 FL",
+              "Cow #4 HR",
+              "Cow #4 FR"
+            ],
+            [
+              "Pre-challenge",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "3 DPI",
+              "180000000",
+              "1",
+              "32000000",
+              "1"
+            ],
+            [
+              "5 DPI",
+              "320000",
+              "1",
+              "18000000",
+              "1"
+            ],
+            [
+              "7 DPI",
+              "32000",
+              "32",
+              "10000",
+              "1"
+            ],
+            [
+              "10 DPI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "28 DPI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "3 DPSI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "5 DPSI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "7 DPSI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "10 DPSI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ]
+          ],
+          "error": null
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Fig. 1",
+          "relevance_quote": "Fig. 1.** Study design. a , Three late-lactation cows (>300 days in milk) were housed in VIDO Containment Level 3 large animal facility and acclimated for 14 days. At Day 0 (D0) all 3 cows were challenged with 104 TCID50 of bovine H5N1 virus in 1 ml volume inoculated into the teat canal of each hindquarter (b ). Blood and nasal secretions, urine and faeces were taken at regular intervals as indica",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Fig. 2",
+          "relevance_quote": "Fig. 2.** Clinical responses following primary inoculation and re-exposure. a , Cows were milked twice daily. Total milk yield (kg) per day is shown for each cow (#4, 6, 11) during the acclimation period, following bovine H5N1 virus inoculation into the hindquarters, and following re-exposure (DPSI) by inoculation into the forequarters. b , Top: representative milk sample from the hindquarter and ",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Fig. 3",
+          "relevance_quote": "Fig. 3.** Histological examination of the teat cistern and mammary alveoli following primary inoculation. Cow #6 was euthanized at 4 days post inoculation. Representative H&E staining is shown for the teat cistern and mammary alveoli for each quarter, including an intralobular duct from the forequarter and hindquarter. Inoculated hindquarters (HR, HL) show severe acute necrotic mastitis with alveo",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [
+        {
+          "source_id": "file-3",
+          "reason": "individual, time and measurement must be distinct columns"
+        },
+        {
+          "source_id": "file-3",
+          "reason": "individual, time and measurement must be distinct columns"
+        },
+        {
+          "source_id": "file-3",
+          "reason": "individual, time and measurement must be distinct columns"
+        },
+        {
+          "source_id": "file-3-sheet-3",
+          "reason": "individual, time and measurement must be distinct columns"
+        },
+        {
+          "source_id": "file-3-sheet-3",
+          "reason": "individual, time and measurement must be distinct columns"
+        },
+        {
+          "source_id": "file-3-sheet-3",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      ],
+      "mapping_decisions": [
+        {
+          "source_id": "file-3-sheet-3",
+          "relevance": "individual_kinetics",
+          "id_column": "Cow #4 HL",
+          "time_column": "DAY",
+          "value_column": "Cow #4 HL",
+          "reason": "The sheet contains viral RT-qPCR measurements for Cow #4 HL, with time in days post-inoculation (DPI)."
+        },
+        {
+          "source_id": "file-3-sheet-3",
+          "relevance": "individual_kinetics",
+          "id_column": "Cow #4 FL",
+          "time_column": "DAY",
+          "value_column": "Cow #4 FL",
+          "reason": "The sheet contains viral RT-qPCR measurements for Cow #4 FL, with time in days post-inoculation (DPI)."
+        },
+        {
+          "source_id": "file-3-sheet-3",
+          "relevance": "individual_kinetics",
+          "id_column": "Cow #4 HR",
+          "time_column": "DAY",
+          "value_column": "Cow #4 HR",
+          "reason": "The sheet contains viral RT-qPCR measurements for Cow #4 HR, with time in days post-inoculation (DPI)."
+        },
+        {
+          "source_id": "file-3-sheet-3",
+          "relevance": "individual_kinetics",
+          "id_column": "Cow #4 FR",
+          "time_column": "DAY",
+          "value_column": "Cow #4 FR",
+          "reason": "The sheet contains viral RT-qPCR measurements for Cow #4 FR, with time in days post-inoculation (DPI)."
+        },
+        {
+          "source_id": "file-3-sheet-4",
+          "relevance": "individual_kinetics",
+          "id_column": "Cow #4 HL",
+          "time_column": "DAY",
+          "value_column": "Cow #4 HL",
+          "reason": "The sheet contains viral titer measurements for Cow #4 HL, with time in days post-inoculation (DPI)."
+        },
+        {
+          "source_id": "file-3-sheet-4",
+          "relevance": "individual_kinetics",
+          "id_column": "Cow #4 FL",
+          "time_column": "DAY",
+          "value_column": "Cow #4 FL",
+          "reason": "The sheet contains viral titer measurements for Cow #4 FL, with time in days post-inoculation (DPI)."
+        },
+        {
+          "source_id": "file-3",
+          "relevance": "individual_kinetics",
+          "id_column": "Cow #4",
+          "time_column": "DAY",
+          "value_column": "Cow #4",
+          "reason": "Cow #4 is an individual identifier, DAY is the time column, and Cow #4 is the value column for milk yield."
+        },
+        {
+          "source_id": "file-3",
+          "relevance": "individual_kinetics",
+          "id_column": "Cow #6",
+          "time_column": "DAY",
+          "value_column": "Cow #6",
+          "reason": "Cow #6 is an individual identifier, DAY is the time column, and Cow #6 is the value column for milk yield."
+        },
+        {
+          "source_id": "file-3",
+          "relevance": "individual_kinetics",
+          "id_column": "Cow #11",
+          "time_column": "DAY",
+          "value_column": "Cow #11",
+          "reason": "Cow #11 is an individual identifier, DAY is the time column, and Cow #11 is the value column for milk yield."
+        },
+        {
+          "source_id": "file-3-sheet-3",
+          "relevance": "individual_kinetics",
+          "id_column": "Cow #4 HL",
+          "time_column": "DAY",
+          "value_column": "Cow #4 HL",
+          "reason": "Cow #4 HL is an individual identifier, DAY is the time column, and Cow #4 HL is the value column for viral titer."
+        },
+        {
+          "source_id": "file-3-sheet-3",
+          "relevance": "individual_kinetics",
+          "id_column": "Cow #4 FL",
+          "time_column": "DAY",
+          "value_column": "Cow #4 FL",
+          "reason": "Cow #4 FL is an individual identifier, DAY is the time column, and Cow #4 FL is the value column for viral titer."
+        },
+        {
+          "source_id": "file-3-sheet-3",
+          "relevance": "individual_kinetics",
+          "id_column": "Cow #4 HR",
+          "time_column": "DAY",
+          "value_column": "Cow #4 HR",
+          "reason": "Cow #4 HR is an individual identifier, DAY is the time column, and Cow #4 HR is the value column for viral titer."
+        }
+      ],
+      "catalog": {
+        "status": "acquired",
+        "source_errors": [],
+        "sources": [
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM1_ESM.pdf",
+            "file": "10_1038_s41564_025_01998_6/data/0fb66604ed4e8ecd-41564_2025_1998_MOESM1_ESM.pdf",
+            "sha256": "c8d74a4dfd90b3a89bf4b416ba690fc7f96e853fefb94f23511b5f6a9e0da8d1",
+            "format": ".pdf",
+            "source_id": "file-0"
+          },
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM2_ESM.pdf",
+            "file": "10_1038_s41564_025_01998_6/data/1a502a3062d8b82b-41564_2025_1998_MOESM2_ESM.pdf",
+            "sha256": "31d2e06d8f20e7167d69f20e5e20480b9d24b60bd5dbf370ed505f3884d5442a",
+            "format": ".pdf",
+            "source_id": "file-1"
+          },
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM3_ESM.pdf",
+            "file": "10_1038_s41564_025_01998_6/data/461cc6a70d85f5b3-41564_2025_1998_MOESM3_ESM.pdf",
+            "sha256": "aba39db8806b648a0ca970a2b4dcb1676aee9aba16fc0748d86c86c3a24d316b",
+            "format": ".pdf",
+            "source_id": "file-2"
+          },
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+            "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27",
+            "format": ".xlsx",
+            "source_id": "file-3"
+          },
+          {
+            "url": "https://www.nature.com/articles/s41564-025-01998-6.pdf",
+            "file": "10_1038_s41564_025_01998_6/data/f1bb04fdc76c363a-s41564-025-01998-6.pdf",
+            "sha256": "f9b2676a1163d564f5ed7d862b64b67bc723213720736268b01f69b0c62a1c8b",
+            "format": ".pdf",
+            "source_id": "file-4"
+          },
+          {
+            "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM1_ESM.pdf",
+            "file": "10_1038_s41564_025_01998_6/data/08e6e20da7c46127-41564_2025_1998_MOESM1_ESM.pdf",
+            "sha256": "c8d74a4dfd90b3a89bf4b416ba690fc7f96e853fefb94f23511b5f6a9e0da8d1",
+            "format": ".pdf",
+            "source_id": "file-5"
+          },
+          {
+            "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM2_ESM.pdf",
+            "file": "10_1038_s41564_025_01998_6/data/38ab79ac0a8c20f0-41564_2025_1998_MOESM2_ESM.pdf",
+            "sha256": "31d2e06d8f20e7167d69f20e5e20480b9d24b60bd5dbf370ed505f3884d5442a",
+            "format": ".pdf",
+            "source_id": "file-6"
+          },
+          {
+            "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM3_ESM.pdf",
+            "file": "10_1038_s41564_025_01998_6/data/e102576c72b66a14-41564_2025_1998_MOESM3_ESM.pdf",
+            "sha256": "aba39db8806b648a0ca970a2b4dcb1676aee9aba16fc0748d86c86c3a24d316b",
+            "format": ".pdf",
+            "source_id": "file-7"
+          },
+          {
+            "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM4_ESM.xlsx",
+            "file": "10_1038_s41564_025_01998_6/data/dea0e076f086bc89-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27",
+            "format": ".xlsx",
+            "source_id": "file-8"
+          },
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Fig. 1",
+            "relevance_quote": "Fig. 1.** Study design. a , Three late-lactation cows (>300 days in milk) were housed in VIDO Containment Level 3 large animal facility and acclimated for 14 days. At Day 0 (D0) all 3 cows were challenged with 104 TCID50 of bovine H5N1 virus in 1 ml volume inoculated into the teat canal of each hindquarter (b ). Blood and nasal secretions, urine and faeces were taken at regular intervals as indica"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Fig. 2",
+            "relevance_quote": "Fig. 2.** Clinical responses following primary inoculation and re-exposure. a , Cows were milked twice daily. Total milk yield (kg) per day is shown for each cow (#4, 6, 11) during the acclimation period, following bovine H5N1 virus inoculation into the hindquarters, and following re-exposure (DPSI) by inoculation into the forequarters. b , Top: representative milk sample from the hindquarter and "
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Fig. 3",
+            "relevance_quote": "Fig. 3.** Histological examination of the teat cistern and mammary alveoli following primary inoculation. Cow #6 was euthanized at 4 days post inoculation. Representative H&E staining is shown for the teat cistern and mammary alveoli for each quarter, including an intralobular duct from the forequarter and hindquarter. Inoculated hindquarters (HR, HL) show severe acute necrotic mastitis with alveo"
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Fig. 4",
+            "relevance_quote": "Fig. 4.** Immunohistochemical staining for influenza A following primary inoculation and virus detection in milk. a , Cow #6 was euthanized at 4 days post inoculation. Representative IHC staining (dark brown colour) for influenza A in the teat cistern and mammary alveoli. Cytoplasmic staining for influenza A indicated by black arrows. Sloughed cells in the mammary alveoli of the left hindquarter s"
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Fig. 5",
+            "relevance_quote": "Fig. 5.** Histological examination of the teat cistern and mammary gland following re-exposure. Cow #4 and #11 were euthanized at 10 days post secondary inoculation (Day 41 post primary inoculation). Representative H&E staining of the teat cistern is shown for the hindquarters of both cows. Representative H&E images of the mammary alveoli from the hindquarters are pictured, showing multifocal lymp"
+          },
+          {
+            "source_id": "paper-5",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Fig. 6",
+            "relevance_quote": "Fig. 6.** Antibody responses. a ,c ,f , NP-reactive antibodies in serum (a ) and milk stripped from individual quarters (c ,f ) were measured using the IDEXX Influenza A Ab test; S/P ratios < 0.6 were deemed positive. Each data point represents the calculated S/P ratio. Virus-neutralizing (VN) antibody titres in serum (b ) and milk stripped from individual quarters (d ,g ) were quantified using th"
+          }
+        ]
+      },
+      "last_replan": 0,
+      "last_new_previews": 6,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "acquisition_status": "acquired",
+      "source_errors": [],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {
+      "Pathogen": [
+        {
+          "quote": "Dairy cows develop protective immunity against reinfection with bovine H5N1 influenza virus",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Infection of highly pathogenic avian influenza (HPAI) H5N1 clade 2.3.4.4b in dairy cows causes severe mastitis and milk production losses.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Subject terms: Influenza virus, Influenza virus",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "TimeDays": [
+        {
+          "quote": "Milk yield dropped drastically (>50%) beginning at 2 days post inoculation (DPI) reaching its lowest levels at 4 DPI.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Cow #6 was euthanized at 4 days post inoculation (DPI), Cows #4 and #11 were euthanized at 10 days post secondary inoculation (DPSI).",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "In the 2 cows maintained for secondary challenge, viral RNA in the inoculated hindquarters was detected at 1 DPI, peaked at 2\u20134 DPI and gradually declined to 103 TCID50 equivalent per ml by 20\u201321 DPI.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "Biomarker": [
+        {
+          "quote": "Inoculated cows displayed clinical responses consistent with affected dairy herds in the United States including virus shedding almost exclusively in inoculated hindquarters that peaked between Days 2\u20134 post inoculation and gradually declin",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Histologically, peak virus shedding in milk corresponded with severe acute necrotic mastitis in the inoculated hindquarters but not in the uninoculated forequarters.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Secondary inoculation did not result in clinical manifestations or virus shedding in milk.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "BiomarkerQuantity": [
+        {
+          "quote": "By contrast, 28 DPI forequarter milk neutralized bovine H5N1 virus up to 106 TCID50, except for Cow #4 right forequarter milk which neutralized up to 105 TCID50.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Infectious virus was recovered from the milk hindquarters at 3, 5 and 7 DPI, with peak titres reaching >108 TCID50 ml\u22121.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "At Day 0 (D0) all 3 cows were challenged with 104 TCID50 of bovine H5N1 virus in 1 ml volume inoculated into the teat canal of each hindquarter (b ).",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "AssayType": [
+        {
+          "quote": "RT\u2013qPCR was performed using the Luna qPCR kit (New England Biolabs (NEB), E3006L) and the StepOne Plus Real-Time PCR System (QuantStudio6, Applied Biosciences) using a primer probe set specific for influenza A virus M gene.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Each cell represents the average Ct value of duplicates for detection of bovine H5N1 (M gene) by RT-qPCR.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "By contrast, 28 DPI forequarter milk neutralized bovine H5N1 virus up to 106 TCID50, except for Cow #4 right forequarter milk which neutralized up to 105 TCID50.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "Units": [
+        {
+          "quote": "Viral RNA was detected in the inguinal/supra-mammary lymph node (Ct = 24.9), spleen (Ct = 32.3), liver (Ct = 35.9) and mesenteric lymph node (Ct = 36.6) but undetected in the mediastinal lymph node, lung and kidney.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Viral RNA was abundantly detected in the hindquarters (threshold cycle (Ct) < 12) in contrast to the forequarters (Ct > 36) (Extended Data Table 1).",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Each cell represents the average Ct value of duplicates for detection of bovine H5N1 (M gene) by RT-qPCR.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "DOI": [
+        {
+          "quote": "10.1038/s41564-025-01998-6",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "IndivID": [
+        {
+          "quote": "Cow #6 was euthanized at 4 days post inoculation (DPI), Cows #4 and #11 were euthanized at 10 days post secondary inoculation (DPSI).",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Total milk yield (kg) per day is shown for each cow (#4, 6, 11) during the acclimation period, following bovine H5N1 virus inoculation into the hindquarters, and following re-exposure (DPSI) by inoculation into the forequarters. b , Top: re",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Cows #4 and #11 were euthanized at 10 days post secondary inoculation (Day 41 post primary inoculation).",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "IndivSpecies": [
+        {
+          "quote": "Cow-to-cow transmission has been attributed to contaminated milking equipment and movement of infected cows from herd to herd, but other routes of transmission have not been ruled out.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Dairy cattle isolates characterized so far maintain a preference for \u03b12,3 sialic acid10, which is found abundantly in cow mammary glands, exhibit comparable virulence in mice and ferrets compared to other strains within the B3.13 genotype11",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "All 3 cows were inoculated with 104 TCID50 of HPAI H5N1 bovine virus in a 1-ml volume per quarter in both hindquarters per cow via the teat canal.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ]
+    },
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Cow IDs (e.g., Cow #4, Cow #6, Cow #11) are used to distinguish individual cows across samples and timepoints.",
+        "evidence": [
+          {
+            "quote": "Cow #6 was euthanized at 4 days post inoculation (DPI), Cows #4 and #11 were euthanized at 10 days post secondary inoculation (DPSI).",
+            "section": "Results"
+          },
+          {
+            "quote": "Total milk yield (kg) per day is shown for each cow (#4, 6, 11) during the acclimation period, following bovine H5N1 virus inoculation into the hindquarters, and following re-exposure (DPSI) by inoculation into the forequarters.",
+            "section": "Results"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "The study ID is not explicitly provided in the paper, but the DOI can be used as a unique identifier for the study.",
+        "evidence": [
+          {
+            "quote": "10.1038/s41564-025-01998-6",
+            "section": "Footnotes"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "primary",
+      "additional_data": "yes",
+      "additions_evidence": [
+        {
+          "quote": "All data supporting the findings of this study are reported in the paper and are available in the online version. Source data are provided with this paper.",
+          "section": "Data availability"
+        }
+      ],
+      "issues": [],
+      "sources": [
+        {
+          "source_id": "source-0",
+          "source_doi": "10.1038/s41564-025-01998-6",
+          "dataset_id": "",
+          "cohort": "",
+          "scope": "Current-study empirical observations",
+          "contribution": "original",
+          "source_call_ids": [],
+          "evidence": [
+            {
+              "quote": "All data supporting the findings of this study are reported in the paper and are available in the online version. Source data are provided with this paper.",
+              "section": "Data availability"
+            }
+          ]
+        }
+      ],
+      "basis_hash": "40b65bafcbc495c5d404ba522f8053edd089938f99224932d7258e022e3d885f"
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {
+      "Pathogen": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Dairy cows develop protective immunity against reinfection with bovine H5N1 influenza virus",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Infection of highly pathogenic avian influenza (HPAI) H5N1 clade 2.3.4.4b in dairy cows causes severe mastitis and milk production losses.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Subject terms: Influenza virus, Influenza virus",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "TimeDays": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Milk yield dropped drastically (>50%) beginning at 2 days post inoculation (DPI) reaching its lowest levels at 4 DPI.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Cow #6 was euthanized at 4 days post inoculation (DPI), Cows #4 and #11 were euthanized at 10 days post secondary inoculation (DPSI).",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "In the 2 cows maintained for secondary challenge, viral RNA in the inoculated hindquarters was detected at 1 DPI, peaked at 2\u20134 DPI and gradually declined to 103 TCID50 equivalent per ml by 20\u201321 DPI.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Biomarker": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Inoculated cows displayed clinical responses consistent with affected dairy herds in the United States including virus shedding almost exclusively in inoculated hindquarters that peaked between Days 2\u20134 post inoculation and gradually declin",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Histologically, peak virus shedding in milk corresponded with severe acute necrotic mastitis in the inoculated hindquarters but not in the uninoculated forequarters.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Secondary inoculation did not result in clinical manifestations or virus shedding in milk.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "BiomarkerQuantity": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "By contrast, 28 DPI forequarter milk neutralized bovine H5N1 virus up to 106 TCID50, except for Cow #4 right forequarter milk which neutralized up to 105 TCID50.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Infectious virus was recovered from the milk hindquarters at 3, 5 and 7 DPI, with peak titres reaching >108 TCID50 ml\u22121.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "At Day 0 (D0) all 3 cows were challenged with 104 TCID50 of bovine H5N1 virus in 1 ml volume inoculated into the teat canal of each hindquarter (b ).",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "AssayType": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "RT\u2013qPCR was performed using the Luna qPCR kit (New England Biolabs (NEB), E3006L) and the StepOne Plus Real-Time PCR System (QuantStudio6, Applied Biosciences) using a primer probe set specific for influenza A virus M gene.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Each cell represents the average Ct value of duplicates for detection of bovine H5N1 (M gene) by RT-qPCR.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "By contrast, 28 DPI forequarter milk neutralized bovine H5N1 virus up to 106 TCID50, except for Cow #4 right forequarter milk which neutralized up to 105 TCID50.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Units": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Viral RNA was detected in the inguinal/supra-mammary lymph node (Ct = 24.9), spleen (Ct = 32.3), liver (Ct = 35.9) and mesenteric lymph node (Ct = 36.6) but undetected in the mediastinal lymph node, lung and kidney.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Viral RNA was abundantly detected in the hindquarters (threshold cycle (Ct) < 12) in contrast to the forequarters (Ct > 36) (Extended Data Table 1).",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Each cell represents the average Ct value of duplicates for detection of bovine H5N1 (M gene) by RT-qPCR.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "DOI": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "10.1038/s41564-025-01998-6",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivID": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Cow #6 was euthanized at 4 days post inoculation (DPI), Cows #4 and #11 were euthanized at 10 days post secondary inoculation (DPSI).",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Total milk yield (kg) per day is shown for each cow (#4, 6, 11) during the acclimation period, following bovine H5N1 virus inoculation into the hindquarters, and following re-exposure (DPSI) by inoculation into the forequarters. b , Top: re",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Cows #4 and #11 were euthanized at 10 days post secondary inoculation (Day 41 post primary inoculation).",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivSpecies": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Cow-to-cow transmission has been attributed to contaminated milking equipment and movement of infected cows from herd to herd, but other routes of transmission have not been ruled out.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Dairy cattle isolates characterized so far maintain a preference for \u03b12,3 sialic acid10, which is found abundantly in cow mammary glands, exhibit comparable virulence in mice and ferrets compared to other strains within the B3.13 genotype11",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "All 3 cows were inoculated with 104 TCID50 of HPAI H5N1 bovine virus in a 1-ml volume per quarter in both hindquarters per cow via the teat canal.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      }
+    },
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "ready",
+        "missing_fields": [],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "eligible",
+        "label": null,
+        "rule": "Scientific inclusion established",
+        "deciding": []
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "on_request",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "complete",
+      "new_context_hits": 0,
+      "rejected_fields": [],
+      "missing_reasons": {},
+      "context_tool_call_id": "reader-reconcile0-post-1",
+      "source_tool_call_ids": [],
+      "evidence_choices": {
+        "Pathogen": [
+          {
+            "quote": "Dairy cows develop protective immunity against reinfection with bovine H5N1 influenza virus",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Pathogen:0"
+          },
+          {
+            "quote": "Infection of highly pathogenic avian influenza (HPAI) H5N1 clade 2.3.4.4b in dairy cows causes severe mastitis and milk production losses.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Pathogen:1"
+          },
+          {
+            "quote": "Subject terms: Influenza virus, Influenza virus",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Pathogen:2"
+          }
+        ],
+        "TimeDays": [
+          {
+            "quote": "Milk yield dropped drastically (>50%) beginning at 2 days post inoculation (DPI) reaching its lowest levels at 4 DPI.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "TimeDays:0"
+          },
+          {
+            "quote": "Cow #6 was euthanized at 4 days post inoculation (DPI), Cows #4 and #11 were euthanized at 10 days post secondary inoculation (DPSI).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "TimeDays:1"
+          },
+          {
+            "quote": "In the 2 cows maintained for secondary challenge, viral RNA in the inoculated hindquarters was detected at 1 DPI, peaked at 2\u20134 DPI and gradually declined to 103 TCID50 equivalent per ml by 20\u201321 DPI.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "TimeDays:2"
+          }
+        ],
+        "Biomarker": [
+          {
+            "quote": "Inoculated cows displayed clinical responses consistent with affected dairy herds in the United States including virus shedding almost exclusively in inoculated hindquarters that peaked between Days 2\u20134 post inoculation and gradually declin",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Biomarker:0"
+          },
+          {
+            "quote": "Histologically, peak virus shedding in milk corresponded with severe acute necrotic mastitis in the inoculated hindquarters but not in the uninoculated forequarters.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Biomarker:1"
+          },
+          {
+            "quote": "Secondary inoculation did not result in clinical manifestations or virus shedding in milk.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Biomarker:2"
+          }
+        ],
+        "BiomarkerQuantity": [
+          {
+            "quote": "By contrast, 28 DPI forequarter milk neutralized bovine H5N1 virus up to 106 TCID50, except for Cow #4 right forequarter milk which neutralized up to 105 TCID50.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "BiomarkerQuantity:0"
+          },
+          {
+            "quote": "Infectious virus was recovered from the milk hindquarters at 3, 5 and 7 DPI, with peak titres reaching >108 TCID50 ml\u22121.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "BiomarkerQuantity:1"
+          },
+          {
+            "quote": "At Day 0 (D0) all 3 cows were challenged with 104 TCID50 of bovine H5N1 virus in 1 ml volume inoculated into the teat canal of each hindquarter (b ).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "BiomarkerQuantity:2"
+          }
+        ],
+        "AssayType": [
+          {
+            "quote": "RT\u2013qPCR was performed using the Luna qPCR kit (New England Biolabs (NEB), E3006L) and the StepOne Plus Real-Time PCR System (QuantStudio6, Applied Biosciences) using a primer probe set specific for influenza A virus M gene.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "AssayType:0"
+          },
+          {
+            "quote": "Each cell represents the average Ct value of duplicates for detection of bovine H5N1 (M gene) by RT-qPCR.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "AssayType:1"
+          },
+          {
+            "quote": "By contrast, 28 DPI forequarter milk neutralized bovine H5N1 virus up to 106 TCID50, except for Cow #4 right forequarter milk which neutralized up to 105 TCID50.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "AssayType:2"
+          }
+        ],
+        "Units": [
+          {
+            "quote": "Viral RNA was detected in the inguinal/supra-mammary lymph node (Ct = 24.9), spleen (Ct = 32.3), liver (Ct = 35.9) and mesenteric lymph node (Ct = 36.6) but undetected in the mediastinal lymph node, lung and kidney.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Units:0"
+          },
+          {
+            "quote": "Viral RNA was abundantly detected in the hindquarters (threshold cycle (Ct) < 12) in contrast to the forequarters (Ct > 36) (Extended Data Table 1).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Units:1"
+          },
+          {
+            "quote": "Each cell represents the average Ct value of duplicates for detection of bovine H5N1 (M gene) by RT-qPCR.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Units:2"
+          }
+        ],
+        "DOI": [
+          {
+            "quote": "10.1038/s41564-025-01998-6",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "DOI:0"
+          }
+        ],
+        "IndivID": [
+          {
+            "quote": "Cow #6 was euthanized at 4 days post inoculation (DPI), Cows #4 and #11 were euthanized at 10 days post secondary inoculation (DPSI).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivID:0"
+          },
+          {
+            "quote": "Total milk yield (kg) per day is shown for each cow (#4, 6, 11) during the acclimation period, following bovine H5N1 virus inoculation into the hindquarters, and following re-exposure (DPSI) by inoculation into the forequarters. b , Top: re",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivID:1"
+          },
+          {
+            "quote": "Cows #4 and #11 were euthanized at 10 days post secondary inoculation (Day 41 post primary inoculation).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivID:2"
+          }
+        ],
+        "IndivSpecies": [
+          {
+            "quote": "Cow-to-cow transmission has been attributed to contaminated milking equipment and movement of infected cows from herd to herd, but other routes of transmission have not been ruled out.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivSpecies:0"
+          },
+          {
+            "quote": "Dairy cattle isolates characterized so far maintain a preference for \u03b12,3 sialic acid10, which is found abundantly in cow mammary glands, exhibit comparable virulence in mice and ferrets compared to other strains within the B3.13 genotype11",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivSpecies:1"
+          },
+          {
+            "quote": "All 3 cows were inoculated with 104 TCID50 of HPAI H5N1 bovine virus in a 1-ml volume per quarter in both hindquarters per cow via the teat canal.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivSpecies:2"
+          }
+        ]
+      }
+    },
+    "recovery": {
+      "attempts": [],
+      "stop_reason": "no_remaining_targeted_gap"
+    },
+    "human_tasks": [
+      {
+        "type": "curator_review",
+        "status": "pending",
+        "question": "No supported label yet (R6: data existence uncertain). Reason for review: uncertain eligibility, data or access; decision remains pending. Provide a supported label, or leave review pending.\nEvidence:\n- data_exists = maybe (owner: locator); evidence: [locator-0-6] peek_table({\"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM1_ESM.pdf\", \"file\": \"10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx\"}) -> {\"head\": [[null, \"Daily milk yield (kg)\", null, null], [\"DAY\", \"Cow #4\", \"Cow #6\", \"Cow #11\"], [\"D-14\", \"7.73\", \"23.56\", \"14.02\"], [\"D-13\", \"15.6\", \"26.25\", \"18.35\"], [\"D-12\", \"16.25\", \"27.9\", \"17.6\"], [\"D-11\", \"18.7\", \"26\", \"16.3\"], [\"D-10\", \"15.85\", \"23.2\", \"17.15\"], [\"D-9\", \"14.7\", \"25\", \"18.4\"],\n- access = on_request (owner: locator); evidence: [locator-0-3] find_data_links({}) -> {\"links\": [{\"section\": \"Main\", \"url\": \"https://www.cdc.gov/bird-flu/index.html\"}, {\"section\": \"Main\", \"url\": \"https://www.cdc.gov/bird-flu/index.html\"}, {\"section\": \"Methods\", \"url\": \"http://BioRender.com\"}, {\"section\": \"References\", \"url\": \"https://virological.org/t/preliminary-report-on-genomic-ep\nVerified data-coverage assessment: {\"mode\": \"creation\", \"status\": \"not_assessed\", \"kb_check\": \"skipped\", \"reason\": \"no_kb_index_provided\", \"verified\": false, \"critic_confirmed\": false, \"additional_data\": \"unknown\", \"matches\": [], \"issues\": []}"
+      }
+    ],
+    "tags": [],
+    "study_type": "animal",
+    "leads": [],
+    "open_questions": [
+      "No supported label yet (R6: data existence uncertain). Reason for review: uncertain eligibility, data or access; decision remains pending. Provide a supported label, or leave review pending."
+    ],
+    "confidence": {
+      "score": 1.0,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 0,
+        "critic_agreed": true,
+        "unsupported_facts": 0,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "No supported label yet (R6: data existence uncertain). Reason for review: uncertain eligibility, data or access; decision remains pending. Provide a supported label, or leave review pending.\nEvidence:\n- data_exists = maybe (owner: locator); evidence: [locator-0-6] peek_table({\"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM1_ESM.pdf\", \"file\": \"10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx\"}) -> {\"head\": [[null, \"Daily milk yield (kg)\", null, null], [\"DAY\", \"Cow #4\", \"Cow #6\", \"Cow #11\"], [\"D-14\", \"7.73\", \"23.56\", \"14.02\"], [\"D-13\", \"15.6\", \"26.25\", \"18.35\"], [\"D-12\", \"16.25\", \"27.9\", \"17.6\"], [\"D-11\", \"18.7\", \"26\", \"16.3\"], [\"D-10\", \"15.85\", \"23.2\", \"17.15\"], [\"D-9\", \"14.7\", \"25\", \"18.4\"],\n- access = on_request (owner: locator); evidence: [locator-0-3] find_data_links({}) -> {\"links\": [{\"section\": \"Main\", \"url\": \"https://www.cdc.gov/bird-flu/index.html\"}, {\"section\": \"Main\", \"url\": \"https://www.cdc.gov/bird-flu/index.html\"}, {\"section\": \"Methods\", \"url\": \"http://BioRender.com\"}, {\"section\": \"References\", \"url\": \"https://virological.org/t/preliminary-report-on-genomic-ep\nVerified data-coverage assessment: {\"mode\": \"creation\", \"status\": \"not_assessed\", \"kb_check\": \"skipped\", \"reason\": \"no_kb_index_provided\", \"verified\": false, \"critic_confirmed\": false, \"additional_data\": \"unknown\", \"matches\": [], \"issues\": []}",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 25,
+      "by_model": {
+        "qwen3:8b": 12,
+        "qwen3:14b": 12,
+        "gpt-oss:20b": 1
+      },
+      "prompt_tokens": 105274,
+      "output_tokens": 7237,
+      "seconds": 246.46774888038635
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 0,
+      "reflections": [],
+      "debate": [
+        {
+          "round": 0,
+          "cycle": 0,
+          "critic": [
+            {
+              "fact": "in_domain",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "Infection of highly pathogenic avian influenza (HPAI) H5N1 clade 2.3.4.4b in dairy cows causes severe mastitis and milk production losses.",
+                  "section": "Abstract"
+                }
+              ],
+              "argument": "The study reports pathogen (H5N1) measurements in individual dairy cows over time, satisfying the domain requirement."
+            },
+            {
+              "fact": "empirical",
+              "position": "agree",
+              "proposed_value": "reuses_others",
+              "evidence": [
+                {
+                  "quote": "All data supporting the findings of this study are reported in the paper and are available in the online version. Source data are provided with this paper.",
+                  "section": "Data availability"
+                }
+              ],
+              "argument": "The paper presents new experimental data collected from cows, not purely modeling, so it is empirical."
+            },
+            {
+              "fact": "granularity",
+              "position": "agree",
+              "proposed_value": "individual_longitudinal",
+              "evidence": [
+                {
+                  "quote": "Foremilk was collected daily from each quarter of the udder to quantify infectious virus, viral RNA and antibody titres.",
+                  "section": "Results"
+                }
+              ],
+              "argument": "Data are collected per individual cow and per quarter over time, meeting individual longitudinal granularity."
+            },
+            {
+              "fact": "data_exists",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "tool_call_id": "locator-0-6"
+                },
+                {
+                  "tool_call_id": "locator-0-4"
+                }
+              ],
+              "argument": "The supplementary Excel file contains individual-level measurements (e.g., viral RNA, TCID50) linked to cow IDs and time points, confirming data existence."
+            },
+            {
+              "fact": "access",
+              "position": "agree",
+              "proposed_value": "public",
+              "evidence": [
+                {
+                  "tool_call_id": "locator-0-4"
+                }
+              ],
+              "argument": "The source data files are publicly available in the article\u2019s supplementary materials, indicating public access."
+            },
+            {
+              "fact": "kb_relation",
+              "position": "agree",
+              "proposed_value": "same_doi",
+              "evidence": [
+                {
+                  "quote": "All data supporting the findings of this study are reported in the paper and are available in the online version. Source data are provided with this paper.",
+                  "section": "Data availability"
+                }
+              ],
+              "argument": "The data are part of the same publication (same DOI), so the relationship is same_doi."
+            }
+          ]
+        }
+      ]
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Biosafety and ethics statement\n\nWork with HPAI H5N1 was carried out in Vaccine and Infectious Disease Organization (VIDO) containment level 3 (CL3) and CL3 large animal facility, in compliance with the Canadian Biosafety Standard, 3rd edition, under the authority of the Public Health Agency of Canada and the Canadian Food Inspection Agency.\n\nAll animal experiments were completed at the University of Saskatchewan following guidelines provided by the Canadian Council on Animal Care and approved by the University of Saskatchewan Animal Care Committee (Protocol #20240042).\n\n### Cells and viruses\n\nMadin-Darby canine kidney (MDCK; ATCC, CRL-2936) cells were used for virus stock propagation and for viral titration. The MDCK cells were maintained in minimal essential medium (MEM) (Sigma-Aldrich, M4655) supplemented with 10% fetal bovine serum (FBS) (Thermo Fisher, 16000-044), and were kept in a humidified 5% CO2 incubator at 37 \u00b0C. HPAI H5N1 virus isolate A/dairy cattle/Texas/24-008749-002/2024 genotype B3.13 (referred to as bovine H5N1 virus herein) was obtained from the US Department of Agriculture. Virus stock was made by inoculating MDCK cells at a multiplicity of infection of 0.001 and culturing in viral growth media [MEM containing 0.2% bovine serum albumin (BSA) (Sigma-Aldrich, A7030) with 1 \u03bcg ml\u22121 l-[(toluene-4-sulphonamido)-2-phenyl] ethyl chloromethyl ketone (TPCK)-trypsin] for 3 days, when the complete cytopathogenic effect (CPE) was observed.\n\n### Animals, study design and sample collection\n\nThree 6-year-old late-stage lactation (>300 days in milk) Holstein cows were purchased from a local dairy farm in Saskatchewan, Canada. Cows were housed at the VIDO CL3 large animal facility. Due to the physical size of adult dairy cows, only 3 animals could be co-housed in a single CL3-agriculture room, hence sample size was restricted to n = 3 and no randomization occurred as all animals were assigned to the experimental challenge group. Cows were transitioned to an ad libitum diet consisting of alfalfa cube, pelleted ration (dairy ration, 16% protein) and water. Animal housing involved two interconnected CL3-agriculture rooms; one room served as the living quarters and the other served as a dedicated milking room.\n\nCows, milked twice daily, were brought into the milking room chute and the teats individually cleaned of visible material using a WypAll general-purpose wipe soaked with iodine-based disinfectant. Milk was hand stripped 2\u20133 times to allow milk let down before wiping one additional time with iodine-based solution. A portable milking machine dedicated for each cow was used for milking and disinfected after each milking by rinsing with hot water, detergent and sanitizer (12% sodium hypochlorite diluted to 200 ppm). Gloved hands were cleaned with Prevail disinfectant after handling inoculated quarters.\n\nCows were acclimated for 14 days before viral challenge (Fig. 1). All 3 cows were inoculated with 104 TCID50 of HPAI H5N1 bovine virus in a"
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Clinical observations\n\nThree 6-year-old late-lactation cows (>300 days in milk) were acclimated to Contaminant Level 3 agriculture rooms before inoculation (Figs. 1 and 2a). Cows were inoculated with 104 tissue culture infectious doses (TCID50) of A/dairy cattle/Texas/24-008749-002/2024 (bovine H5N1 virus) into each of the hindquarters of the udder via the teat canal. Milk yield dropped drastically (>50%) beginning at 2 days post inoculation (DPI) reaching its lowest levels at 4 DPI. By 15 DPI, milk recovered to ~50% relative to Day 0 and remained consistently at this level throughout the remainder of the study (Fig. 2a). Clinical mastitis was apparent in all cows by 3 DPI, including changes in hindquarter milk quality such as colour and consistency (thickened and yellow) and visibly abnormal or detectably painful udder; milk quality in the uninoculated forequarters was not affected (Fig. 2b). All cows had a persistent fever beginning at 2 DPI and resolving by 5 DPI (Fig. 2c). All cows were visually depressed within 48 h of challenge corresponding with the onset of pyrexia and anorexia. Cows were first positive for California mastitis test (CMT) in the hindquarters at 3 DPI and remained positive throughout the study, except for one cow that was temporarily negative between 25 and 28 DPI (Fig. 2d). Cow #11 developed severe mastitis in the hindquarters at 7 DPI, characterized by red-brown discoloured and clumped milk and was treated with Spectramast LC. Consistent with the CMT, qualitative observation of the milk leucocyte pellet following centrifugation of whole milk revealed a marked increase in leucocytes in milk from hindquarters but not from forequarters relative to 0 DPI. Milk leucocyte pellets were visually equivalent by 28 DPI. All cows were observed eating at 3 DPI, and feed consumption noticeably increased by 5 DPI. Temperatures and attitude (depression) scores returned to normal between 5 and 8 DPI (Supplementary Table 1). Visible differences in milk quality between hind and forequarters were decreased by 7 DPI and was indistinguishable by 21 DPI.\n\n**Fig. 1.** Study design. a , Three late-lactation cows (>300 days in milk) were housed in VIDO Containment Level 3 large animal facility and acclimated for 14 days. At Day 0 (D0) all 3 cows were challenged with 104 TCID50 of bovine H5N1 virus in 1 ml volume inoculated into the teat canal of each hindquarter (b ). Blood and nasal secretions, urine and faeces were taken at regular intervals as indicated. Foremilk was collected daily during the morning milking from each of the four quarters. D4 represented peak virus shedding in milk, at which time one cow was euthanized to determine viral tissue distribution and to perform gross and histological examination of tissues. On D31 post primary inoculation, the remaining two cows were inoculated with the same dose into the previously unaffected forequarters. At 10 days post secondary inoculation (DPSI), cows were euthanized and tissues collected "
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Main",
+              "url": "https://www.cdc.gov/bird-flu/index.html"
+            },
+            {
+              "section": "Main",
+              "url": "https://www.cdc.gov/bird-flu/index.html"
+            },
+            {
+              "section": "Methods",
+              "url": "http://BioRender.com"
+            },
+            {
+              "section": "References",
+              "url": "https://virological.org/t/preliminary-report-on-genomic-epidemiology-of-the-2024-h5n1-influenza-a-virus-outbreak-in-u-s-cattle-part-1-of-2/970"
+            },
+            {
+              "section": "Supplementary material",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM1_ESM.pdf"
+            },
+            {
+              "section": "Supplementary material",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM2_ESM.pdf"
+            },
+            {
+              "section": "Supplementary material",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM3_ESM.pdf"
+            },
+            {
+              "section": "Supplementary material",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx"
+            }
+          ],
+          "data_availability_statement": "All data supporting the findings of this study are reported in the paper and are available in the online version. Source data are provided with this paper."
+        }
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM1_ESM.pdf"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "acquired",
+          "files": [
+            "10_1038_s41564_025_01998_6/data/0fb66604ed4e8ecd-41564_2025_1998_MOESM1_ESM.pdf",
+            "10_1038_s41564_025_01998_6/data/1a502a3062d8b82b-41564_2025_1998_MOESM2_ESM.pdf",
+            "10_1038_s41564_025_01998_6/data/461cc6a70d85f5b3-41564_2025_1998_MOESM3_ESM.pdf",
+            "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "10_1038_s41564_025_01998_6/data/f1bb04fdc76c363a-s41564-025-01998-6.pdf",
+            "10_1038_s41564_025_01998_6/data/08e6e20da7c46127-41564_2025_1998_MOESM1_ESM.pdf",
+            "10_1038_s41564_025_01998_6/data/38ab79ac0a8c20f0-41564_2025_1998_MOESM2_ESM.pdf",
+            "10_1038_s41564_025_01998_6/data/e102576c72b66a14-41564_2025_1998_MOESM3_ESM.pdf",
+            "10_1038_s41564_025_01998_6/data/dea0e076f086bc89-41564_2025_1998_MOESM4_ESM.xlsx"
+          ],
+          "source_errors": [],
+          "provenance": [
+            {
+              "file": "10_1038_s41564_025_01998_6/data/0fb66604ed4e8ecd-41564_2025_1998_MOESM1_ESM.pdf",
+              "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM1_ESM.pdf"
+            },
+            {
+              "file": "10_1038_s41564_025_01998_6/data/1a502a3062d8b82b-41564_2025_1998_MOESM2_ESM.pdf",
+              "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM2_ESM.pdf"
+            },
+            {
+              "file": "10_1038_s41564_025_01998_6/data/461cc6a70d85f5b3-41564_2025_1998_MOESM3_ESM.pdf",
+              "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM3_ESM.pdf"
+            },
+            {
+              "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+              "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx"
+            },
+            {
+              "file": "10_1038_s41564_025_01998_6/data/f1bb04fdc76c363a-s41564-025-01998-6.pdf",
+              "source_url": "https://www.nature.com/articles/s41564-025-01998-6.pdf"
+            },
+            {
+              "file": "10_1038_s41564_025_01998_6/data/08e6e20da7c46127-41564_2025_1998_MOESM1_ESM.pdf",
+              "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM1_ESM.pdf"
+            },
+            {
+              "file": "10_1038_s41564_025_01998_6/data/38ab79ac0a8c20f0-41564_2025_1998_MOESM2_ESM.pdf",
+              "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM2_ESM.pdf"
+            },
+            {
+              "file": "10_1038_s41564_025_01998_6/data/e102576c72b66a14-41564_2025_1998_MOESM3_ESM.pdf",
+              "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM3_ESM.pdf"
+            },
+            {
+              "file": "10_1038_s41564_025_01998_6/data/dea0e076f086bc89-41564_2025_1998_MOESM4_ESM.xlsx",
+              "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM4_ESM.xlsx"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/art"
+        },
+        "result": {
+          "error": "source is not linked to this paper"
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM1_ESM.pdf",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx"
+        },
+        "result": {
+          "head": [
+            [
+              null,
+              "Daily milk yield (kg)",
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4",
+              "Cow #6",
+              "Cow #11"
+            ],
+            [
+              "D-14",
+              "7.73",
+              "23.56",
+              "14.02"
+            ],
+            [
+              "D-13",
+              "15.6",
+              "26.25",
+              "18.35"
+            ],
+            [
+              "D-12",
+              "16.25",
+              "27.9",
+              "17.6"
+            ],
+            [
+              "D-11",
+              "18.7",
+              "26",
+              "16.3"
+            ],
+            [
+              "D-10",
+              "15.85",
+              "23.2",
+              "17.15"
+            ],
+            [
+              "D-9",
+              "14.7",
+              "25",
+              "18.4"
+            ],
+            [
+              "D-8",
+              "16.4",
+              "23.75",
+              "16.85"
+            ],
+            [
+              "D-7",
+              "16.6",
+              "22.65",
+              "15.8"
+            ],
+            [
+              "D-6",
+              "15.45",
+              "23.45",
+              "14.75"
+            ],
+            [
+              "D-5",
+              "15.45",
+              "23.23",
+              "13.65"
+            ]
+          ],
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "preview_only": true,
+          "sheet": "Fig_2a",
+          "sheets": [
+            "Fig_2a",
+            "Fig_2c",
+            "Fig_2d",
+            "Fig_4b",
+            "Fig_4c",
+            "Fig_4d",
+            "Fig_4e",
+            "Fig_6a",
+            "Fig_6b",
+            "Fig_6c",
+            "Fig_6d",
+            "Fig_6e",
+            "Fig_6f",
+            "Fig_6g",
+            "Fig_6h",
+            "Extended Data Table 1",
+            "Extended Data Table 2",
+            "Extended Data Table 3"
+          ],
+          "row_offset": 0,
+          "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1038_s41564_025_01998_6/10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27"
+        }
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM1_ESM.pdf",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "section": "Methods",
+          "table": "Fig_2a",
+          "id_column": "Cow #4, Cow #6, Cow #11",
+          "time_column": "DAY",
+          "value_column": "Daily milk yield (kg)",
+          "relevance_quote": "Milk yield dropped drastically (>50%) beginning at 2 days post inoculation (DPI) reaching its lowest levels at 4 DPI."
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM1_ESM.pdf",
+            "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sheet": "Fig_2a",
+            "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1038_s41564_025_01998_6/10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27"
+          },
+          "preview": [
+            [
+              null,
+              "Daily milk yield (kg)",
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4",
+              "Cow #6",
+              "Cow #11"
+            ],
+            [
+              "D-14",
+              "7.73",
+              "23.56",
+              "14.02"
+            ],
+            [
+              "D-13",
+              "15.6",
+              "26.25",
+              "18.35"
+            ],
+            [
+              "D-12",
+              "16.25",
+              "27.9",
+              "17.6"
+            ],
+            [
+              "D-11",
+              "18.7",
+              "26",
+              "16.3"
+            ],
+            [
+              "D-10",
+              "15.85",
+              "23.2",
+              "17.15"
+            ],
+            [
+              "D-9",
+              "14.7",
+              "25",
+              "18.4"
+            ],
+            [
+              "D-8",
+              "16.4",
+              "23.75",
+              "16.85"
+            ],
+            [
+              "D-7",
+              "16.6",
+              "22.65",
+              "15.8"
+            ],
+            [
+              "D-6",
+              "15.45",
+              "23.45",
+              "14.75"
+            ],
+            [
+              "D-5",
+              "15.45",
+              "23.23",
+              "13.65"
+            ]
+          ],
+          "extraction_method": "read_spreadsheet",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Cow #4, Cow #6, Cow #11",
+            "time": "DAY",
+            "measurement": "Daily milk yield (kg)"
+          },
+          "verification_scope": "structure_only",
+          "reason": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Main",
+          "Results",
+          "Discussion",
+          "Methods",
+          "Supplementary information",
+          "Source data",
+          "Acknowledgements",
+          "Author contributions",
+          "Peer review",
+          "Competing interests",
+          "Footnotes",
+          "Associated Data",
+          "Data availability",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Biosafety and ethics statement\n\nWork with HPAI H5N1 was carried out in Vaccine and Infectious Disease Organization (VIDO) containment level 3 (CL3) and CL3 large animal facility, in compliance with the Canadian Biosafety Standard, 3rd edition, under the authority of the Public Health Agency of Canada and the Canadian Food Inspection Agency.\n\nAll animal experiments were completed at the University of Saskatchewan following guidelines provided by the Canadian Council on Animal Care and approved by the University of Saskatchewan Animal Care Committee (Protocol #20240042).\n\n### Cells and viruses\n\nMadin-Darby canine kidney (MDCK; ATCC, CRL-2936) cells were used for virus stock propagation and for viral titration. The MDCK cells were maintained in minimal essential medium (MEM) (Sigma-Aldrich, M4655) supplemented with 10% fetal bovine serum (FBS) (Thermo Fisher, 16000-044), and were kept in a humidified 5% CO2 incubator at 37 \u00b0C. HPAI H5N1 virus isolate A/dairy cattle/Texas/24-008749-002/2024 genotype B3.13 (referred to as bovine H5N1 virus herein) was obtained from the US Department of Agriculture. Virus stock was made by inoculating MDCK cells at a multiplicity of infection of 0.001 and culturing in viral growth media [MEM containing 0.2% bovine serum albumin (BSA) (Sigma-Aldrich, A7030) with 1 \u03bcg ml\u22121 l-[(toluene-4-sulphonamido)-2-phenyl] ethyl chloromethyl ketone (TPCK)-trypsin] for 3 days, when the complete cytopathogenic effect (CPE) was observed.\n\n### Animals, study design and sample collection\n\nThree 6-year-old late-stage lactation (>300 days in milk) Holstein cows were purchased from a local dairy farm in Saskatchewan, Canada. Cows were housed at the VIDO CL3 large animal facility. Due to the physical size of adult dairy cows, only 3 animals could be co-housed in a single CL3-agriculture room, hence sample size was restricted to n = 3 and no randomization occurred as all animals were assigned to the experimental challenge group. Cows were transitioned to an ad libitum diet consisting of alfalfa cube, pelleted ration (dairy ration, 16% protein) and water. Animal housing involved two interconnected CL3-agriculture rooms; one room served as the living quarters and the other served as a dedicated milking room.\n\nCows, milked twice daily, were brought into the milking room chute and the teats individually cleaned of visible material using a WypAll general-purpose wipe soaked with iodine-based disinfectant. Milk was hand stripped 2\u20133 times to allow milk let down before wiping one additional time with iodine-based solution. A portable milking machine dedicated for each cow was used for milking and disinfected after each milking by rinsing with hot water, detergent and sanitizer (12% sodium hypochlorite diluted to 200 ppm). Gloved hands were cleaned with Prevail disinfectant after handling inoculated quarters.\n\nCows were acclimated for 14 days before viral challenge (Fig. 1). All 3 cows were inoculated with 104 TCID50 of HPAI H5N1 bovine virus in a"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "pathogen load in milk longitudinal data"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Data availability"
+        },
+        "result": "All data supporting the findings of this study are reported in the paper and are available in the online version. Source data are provided with this paper."
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Clinical observations\n\nThree 6-year-old late-lactation cows (>300 days in milk) were acclimated to Contaminant Level 3 agriculture rooms before inoculation (Figs. 1 and 2a). Cows were inoculated with 104 tissue culture infectious doses (TCID50) of A/dairy cattle/Texas/24-008749-002/2024 (bovine H5N1 virus) into each of the hindquarters of the udder via the teat canal. Milk yield dropped drastically (>50%) beginning at 2 days post inoculation (DPI) reaching its lowest levels at 4 DPI. By 15 DPI, milk recovered to ~50% relative to Day 0 and remained consistently at this level throughout the remainder of the study (Fig. 2a). Clinical mastitis was apparent in all cows by 3 DPI, including changes in hindquarter milk quality such as colour and consistency (thickened and yellow) and visibly abnormal or detectably painful udder; milk quality in the uninoculated forequarters was not affected (Fig. 2b). All cows had a persistent fever beginning at 2 DPI and resolving by 5 DPI (Fig. 2c). All cows were visually depressed within 48 h of challenge corresponding with the onset of pyrexia and anorexia. Cows were first positive for California mastitis test (CMT) in the hindquarters at 3 DPI and remained positive throughout the study, except for one cow that was temporarily negative between 25 and 28 DPI (Fig. 2d). Cow #11 developed severe mastitis in the hindquarters at 7 DPI, characterized by red-brown discoloured and clumped milk and was treated with Spectramast LC. Consistent with the CMT, qualitative observation of the milk leucocyte pellet following centrifugation of whole milk revealed a marked increase in leucocytes in milk from hindquarters but not from forequarters relative to 0 DPI. Milk leucocyte pellets were visually equivalent by 28 DPI. All cows were observed eating at 3 DPI, and feed consumption noticeably increased by 5 DPI. Temperatures and attitude (depression) scores returned to normal between 5 and 8 DPI (Supplementary Table 1). Visible differences in milk quality between hind and forequarters were decreased by 7 DPI and was indistinguishable by 21 DPI.\n\n**Fig. 1.** Study design. a , Three late-lactation cows (>300 days in milk) were housed in VIDO Containment Level 3 large animal facility and acclimated for 14 days. At Day 0 (D0) all 3 cows were challenged with 104 TCID50 of bovine H5N1 virus in 1 ml volume inoculated into the teat canal of each hindquarter (b ). Blood and nasal secretions, urine and faeces were taken at regular intervals as indicated. Foremilk was collected daily during the morning milking from each of the four quarters. D4 represented peak virus shedding in milk, at which time one cow was euthanized to determine viral tissue distribution and to perform gross and histological examination of tissues. On D31 post primary inoculation, the remaining two cows were inoculated with the same dose into the previously unaffected forequarters. At 10 days post secondary inoculation (DPSI), cows were euthanized and tissues collected "
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Biosafety and ethics statement\n\nWork with HPAI H5N1 was carried out in Vaccine and Infectious Disease Organization (VIDO) containment level 3 (CL3) and CL3 large animal facility, in compliance with the Canadian Biosafety Standard, 3rd edition, under the authority of the Public Health Agency of Canada and the Canadian Food Inspection Agency.\n\nAll animal experiments were completed at the University of Saskatchewan following guidelines provided by the Canadian Council on Animal Care and approved by the University of Saskatchewan Animal Care Committee (Protocol #20240042).\n\n### Cells and viruses\n\nMadin-Darby canine kidney (MDCK; ATCC, CRL-2936) cells were used for virus stock propagation and for viral titration. The MDCK cells were maintained in minimal essential medium (MEM) (Sigma-Aldrich, M4655) supplemented with 10% fetal bovine serum (FBS) (Thermo Fisher, 16000-044), and were kept in a humidified 5% CO2 incubator at 37 \u00b0C. HPAI H5N1 virus isolate A/dairy cattle/Texas/24-008749-002/2024 genotype B3.13 (referred to as bovine H5N1 virus herein) was obtained from the US Department of Agriculture. Virus stock was made by inoculating MDCK cells at a multiplicity of infection of 0.001 and culturing in viral growth media [MEM containing 0.2% bovine serum albumin (BSA) (Sigma-Aldrich, A7030) with 1 \u03bcg ml\u22121 l-[(toluene-4-sulphonamido)-2-phenyl] ethyl chloromethyl ketone (TPCK)-trypsin] for 3 days, when the complete cytopathogenic effect (CPE) was observed.\n\n### Animals, study design and sample collection\n\nThree 6-year-old late-stage lactation (>300 days in milk) Holstein cows were purchased from a local dairy farm in Saskatchewan, Canada. Cows were housed at the VIDO CL3 large animal facility. Due to the physical size of adult dairy cows, only 3 animals could be co-housed in a single CL3-agriculture room, hence sample size was restricted to n = 3 and no randomization occurred as all animals were assigned to the experimental challenge group. Cows were transitioned to an ad libitum diet consisting of alfalfa cube, pelleted ration (dairy ration, 16% protein) and water. Animal housing involved two interconnected CL3-agriculture rooms; one room served as the living quarters and the other served as a dedicated milking room.\n\nCows, milked twice daily, were brought into the milking room chute and the teats individually cleaned of visible material using a WypAll general-purpose wipe soaked with iodine-based disinfectant. Milk was hand stripped 2\u20133 times to allow milk let down before wiping one additional time with iodine-based solution. A portable milking machine dedicated for each cow was used for milking and disinfected after each milking by rinsing with hot water, detergent and sanitizer (12% sodium hypochlorite diluted to 200 ppm). Gloved hands were cleaned with Prevail disinfectant after handling inoculated quarters.\n\nCows were acclimated for 14 days before viral challenge (Fig. 1). All 3 cows were inoculated with 104 TCID50 of HPAI H5N1 bovine virus in a"
+      },
+      {
+        "id": "reader-0-7",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Clinical observations\n\nThree 6-year-old late-lactation cows (>300 days in milk) were acclimated to Contaminant Level 3 agriculture rooms before inoculation (Figs. 1 and 2a). Cows were inoculated with 104 tissue culture infectious doses (TCID50) of A/dairy cattle/Texas/24-008749-002/2024 (bovine H5N1 virus) into each of the hindquarters of the udder via the teat canal. Milk yield dropped drastically (>50%) beginning at 2 days post inoculation (DPI) reaching its lowest levels at 4 DPI. By 15 DPI, milk recovered to ~50% relative to Day 0 and remained consistently at this level throughout the remainder of the study (Fig. 2a). Clinical mastitis was apparent in all cows by 3 DPI, including changes in hindquarter milk quality such as colour and consistency (thickened and yellow) and visibly abnormal or detectably painful udder; milk quality in the uninoculated forequarters was not affected (Fig. 2b). All cows had a persistent fever beginning at 2 DPI and resolving by 5 DPI (Fig. 2c). All cows were visually depressed within 48 h of challenge corresponding with the onset of pyrexia and anorexia. Cows were first positive for California mastitis test (CMT) in the hindquarters at 3 DPI and remained positive throughout the study, except for one cow that was temporarily negative between 25 and 28 DPI (Fig. 2d). Cow #11 developed severe mastitis in the hindquarters at 7 DPI, characterized by red-brown discoloured and clumped milk and was treated with Spectramast LC. Consistent with the CMT, qualitative observation of the milk leucocyte pellet following centrifugation of whole milk revealed a marked increase in leucocytes in milk from hindquarters but not from forequarters relative to 0 DPI. Milk leucocyte pellets were visually equivalent by 28 DPI. All cows were observed eating at 3 DPI, and feed consumption noticeably increased by 5 DPI. Temperatures and attitude (depression) scores returned to normal between 5 and 8 DPI (Supplementary Table 1). Visible differences in milk quality between hind and forequarters were decreased by 7 DPI and was indistinguishable by 21 DPI.\n\n**Fig. 1.** Study design. a , Three late-lactation cows (>300 days in milk) were housed in VIDO Containment Level 3 large animal facility and acclimated for 14 days. At Day 0 (D0) all 3 cows were challenged with 104 TCID50 of bovine H5N1 virus in 1 ml volume inoculated into the teat canal of each hindquarter (b ). Blood and nasal secretions, urine and faeces were taken at regular intervals as indicated. Foremilk was collected daily during the morning milking from each of the four quarters. D4 represented peak virus shedding in milk, at which time one cow was euthanized to determine viral tissue distribution and to perform gross and histological examination of tissues. On D31 post primary inoculation, the remaining two cows were inoculated with the same dose into the previously unaffected forequarters. At 10 days post secondary inoculation (DPSI), cows were euthanized and tissues collected "
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "acquired",
+          "source_errors": [],
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM1_ESM.pdf",
+              "file": "10_1038_s41564_025_01998_6/data/0fb66604ed4e8ecd-41564_2025_1998_MOESM1_ESM.pdf",
+              "sha256": "c8d74a4dfd90b3a89bf4b416ba690fc7f96e853fefb94f23511b5f6a9e0da8d1",
+              "format": ".pdf",
+              "source_id": "file-0"
+            },
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM2_ESM.pdf",
+              "file": "10_1038_s41564_025_01998_6/data/1a502a3062d8b82b-41564_2025_1998_MOESM2_ESM.pdf",
+              "sha256": "31d2e06d8f20e7167d69f20e5e20480b9d24b60bd5dbf370ed505f3884d5442a",
+              "format": ".pdf",
+              "source_id": "file-1"
+            },
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM3_ESM.pdf",
+              "file": "10_1038_s41564_025_01998_6/data/461cc6a70d85f5b3-41564_2025_1998_MOESM3_ESM.pdf",
+              "sha256": "aba39db8806b648a0ca970a2b4dcb1676aee9aba16fc0748d86c86c3a24d316b",
+              "format": ".pdf",
+              "source_id": "file-2"
+            },
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+              "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+              "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27",
+              "format": ".xlsx",
+              "source_id": "file-3"
+            },
+            {
+              "url": "https://www.nature.com/articles/s41564-025-01998-6.pdf",
+              "file": "10_1038_s41564_025_01998_6/data/f1bb04fdc76c363a-s41564-025-01998-6.pdf",
+              "sha256": "f9b2676a1163d564f5ed7d862b64b67bc723213720736268b01f69b0c62a1c8b",
+              "format": ".pdf",
+              "source_id": "file-4"
+            },
+            {
+              "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM1_ESM.pdf",
+              "file": "10_1038_s41564_025_01998_6/data/08e6e20da7c46127-41564_2025_1998_MOESM1_ESM.pdf",
+              "sha256": "c8d74a4dfd90b3a89bf4b416ba690fc7f96e853fefb94f23511b5f6a9e0da8d1",
+              "format": ".pdf",
+              "source_id": "file-5"
+            },
+            {
+              "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM2_ESM.pdf",
+              "file": "10_1038_s41564_025_01998_6/data/38ab79ac0a8c20f0-41564_2025_1998_MOESM2_ESM.pdf",
+              "sha256": "31d2e06d8f20e7167d69f20e5e20480b9d24b60bd5dbf370ed505f3884d5442a",
+              "format": ".pdf",
+              "source_id": "file-6"
+            },
+            {
+              "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM3_ESM.pdf",
+              "file": "10_1038_s41564_025_01998_6/data/e102576c72b66a14-41564_2025_1998_MOESM3_ESM.pdf",
+              "sha256": "aba39db8806b648a0ca970a2b4dcb1676aee9aba16fc0748d86c86c3a24d316b",
+              "format": ".pdf",
+              "source_id": "file-7"
+            },
+            {
+              "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM4_ESM.xlsx",
+              "file": "10_1038_s41564_025_01998_6/data/dea0e076f086bc89-41564_2025_1998_MOESM4_ESM.xlsx",
+              "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27",
+              "format": ".xlsx",
+              "source_id": "file-8"
+            },
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Fig. 1",
+              "relevance_quote": "Fig. 1.** Study design. a , Three late-lactation cows (>300 days in milk) were housed in VIDO Containment Level 3 large animal facility and acclimated for 14 days. At Day 0 (D0) all 3 cows were challenged with 104 TCID50 of bovine H5N1 virus in 1 ml volume inoculated into the teat canal of each hindquarter (b ). Blood and nasal secretions, urine and faeces were taken at regular intervals as indica"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Fig. 2",
+              "relevance_quote": "Fig. 2.** Clinical responses following primary inoculation and re-exposure. a , Cows were milked twice daily. Total milk yield (kg) per day is shown for each cow (#4, 6, 11) during the acclimation period, following bovine H5N1 virus inoculation into the hindquarters, and following re-exposure (DPSI) by inoculation into the forequarters. b , Top: representative milk sample from the hindquarter and "
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Fig. 3",
+              "relevance_quote": "Fig. 3.** Histological examination of the teat cistern and mammary alveoli following primary inoculation. Cow #6 was euthanized at 4 days post inoculation. Representative H&E staining is shown for the teat cistern and mammary alveoli for each quarter, including an intralobular duct from the forequarter and hindquarter. Inoculated hindquarters (HR, HL) show severe acute necrotic mastitis with alveo"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Fig. 4",
+              "relevance_quote": "Fig. 4.** Immunohistochemical staining for influenza A following primary inoculation and virus detection in milk. a , Cow #6 was euthanized at 4 days post inoculation. Representative IHC staining (dark brown colour) for influenza A in the teat cistern and mammary alveoli. Cytoplasmic staining for influenza A indicated by black arrows. Sloughed cells in the mammary alveoli of the left hindquarter s"
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Fig. 5",
+              "relevance_quote": "Fig. 5.** Histological examination of the teat cistern and mammary gland following re-exposure. Cow #4 and #11 were euthanized at 10 days post secondary inoculation (Day 41 post primary inoculation). Representative H&E staining of the teat cistern is shown for the hindquarters of both cows. Representative H&E images of the mammary alveoli from the hindquarters are pictured, showing multifocal lymp"
+            },
+            {
+              "source_id": "paper-5",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Fig. 6",
+              "relevance_quote": "Fig. 6.** Antibody responses. a ,c ,f , NP-reactive antibodies in serum (a ) and milk stripped from individual quarters (c ,f ) were measured using the IDEXX Influenza A Ab test; S/P ratios < 0.6 were deemed positive. Each data point represents the calculated S/P ratio. Virus-neutralizing (VN) antibody titres in serum (b ) and milk stripped from individual quarters (d ,g ) were quantified using th"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-inspect-2",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx"
+        },
+        "result": {
+          "head": [
+            [
+              null,
+              "Daily milk yield (kg)",
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4",
+              "Cow #6",
+              "Cow #11"
+            ],
+            [
+              "D-14",
+              "7.73",
+              "23.56",
+              "14.02"
+            ],
+            [
+              "D-13",
+              "15.6",
+              "26.25",
+              "18.35"
+            ],
+            [
+              "D-12",
+              "16.25",
+              "27.9",
+              "17.6"
+            ],
+            [
+              "D-11",
+              "18.7",
+              "26",
+              "16.3"
+            ],
+            [
+              "D-10",
+              "15.85",
+              "23.2",
+              "17.15"
+            ],
+            [
+              "D-9",
+              "14.7",
+              "25",
+              "18.4"
+            ],
+            [
+              "D-8",
+              "16.4",
+              "23.75",
+              "16.85"
+            ],
+            [
+              "D-7",
+              "16.6",
+              "22.65",
+              "15.8"
+            ],
+            [
+              "D-6",
+              "15.45",
+              "23.45",
+              "14.75"
+            ],
+            [
+              "D-5",
+              "15.45",
+              "23.23",
+              "13.65"
+            ]
+          ],
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "preview_only": true,
+          "sheet": "Fig_2a",
+          "sheets": [
+            "Fig_2a",
+            "Fig_2c",
+            "Fig_2d",
+            "Fig_4b",
+            "Fig_4c",
+            "Fig_4d",
+            "Fig_4e",
+            "Fig_6a",
+            "Fig_6b",
+            "Fig_6c",
+            "Fig_6d",
+            "Fig_6e",
+            "Fig_6f",
+            "Fig_6g",
+            "Fig_6h",
+            "Extended Data Table 1",
+            "Extended Data Table 2",
+            "Extended Data Table 3"
+          ],
+          "row_offset": 0,
+          "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1038_s41564_025_01998_6/10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27"
+        }
+      },
+      {
+        "id": "locator-inspect-3",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sheet": "Fig_4b"
+        },
+        "result": {
+          "head": [
+            [
+              null,
+              "Viral RT-qPCR (TCID50 equivalent/ml)",
+              null,
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4 HL",
+              "Cow #4 FL",
+              "Cow #4 HR",
+              "Cow #4 FR"
+            ],
+            [
+              "Pre-challenge",
+              "28",
+              "28",
+              "28",
+              "28"
+            ],
+            [
+              "1 DPI",
+              "2981301.93",
+              "551.259566",
+              "2427046.32",
+              "1357.3577"
+            ],
+            [
+              "2",
+              "231564601",
+              "48.8093017",
+              "141344955",
+              "19"
+            ],
+            [
+              "3",
+              "423333429",
+              "238.883125",
+              "253433579",
+              "47.825804"
+            ],
+            [
+              "4",
+              "122908869",
+              "156.563394",
+              "106829406",
+              "71.9192173"
+            ],
+            [
+              "5",
+              "14150000",
+              "157.5",
+              "4965000",
+              "239.5"
+            ],
+            [
+              "6",
+              "6740000",
+              "25.4",
+              "12750000",
+              "40.85"
+            ],
+            [
+              "7",
+              "2925000",
+              "370.5",
+              "2690000",
+              "291.5"
+            ],
+            [
+              "8",
+              "1485000",
+              "144.85",
+              "1780000",
+              "119.6"
+            ],
+            [
+              "9",
+              "840500",
+              "178",
+              "277500",
+              "404"
+            ]
+          ],
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "preview_only": true,
+          "sheet": "Fig_4b",
+          "sheets": [
+            "Fig_2a",
+            "Fig_2c",
+            "Fig_2d",
+            "Fig_4b",
+            "Fig_4c",
+            "Fig_4d",
+            "Fig_4e",
+            "Fig_6a",
+            "Fig_6b",
+            "Fig_6c",
+            "Fig_6d",
+            "Fig_6e",
+            "Fig_6f",
+            "Fig_6g",
+            "Fig_6h",
+            "Extended Data Table 1",
+            "Extended Data Table 2",
+            "Extended Data Table 3"
+          ],
+          "row_offset": 0,
+          "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1038_s41564_025_01998_6/10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27"
+        }
+      },
+      {
+        "id": "locator-inspect-4",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sheet": "Fig_4c"
+        },
+        "result": {
+          "head": [
+            [
+              null,
+              "Viral titer (TCID50/ml)",
+              null,
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4 HL",
+              "Cow #4 FL",
+              "Cow #4 HR",
+              "Cow #4 FR"
+            ],
+            [
+              "Pre-challenge",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "3 DPI",
+              "180000000",
+              "1",
+              "32000000",
+              "1"
+            ],
+            [
+              "5 DPI",
+              "320000",
+              "1",
+              "18000000",
+              "1"
+            ],
+            [
+              "7 DPI",
+              "32000",
+              "32",
+              "10000",
+              "1"
+            ],
+            [
+              "10 DPI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "28 DPI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "3 DPSI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "5 DPSI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "7 DPSI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "10 DPSI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ]
+          ],
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "preview_only": true,
+          "sheet": "Fig_4c",
+          "sheets": [
+            "Fig_2a",
+            "Fig_2c",
+            "Fig_2d",
+            "Fig_4b",
+            "Fig_4c",
+            "Fig_4d",
+            "Fig_4e",
+            "Fig_6a",
+            "Fig_6b",
+            "Fig_6c",
+            "Fig_6d",
+            "Fig_6e",
+            "Fig_6f",
+            "Fig_6g",
+            "Fig_6h",
+            "Extended Data Table 1",
+            "Extended Data Table 2",
+            "Extended Data Table 3"
+          ],
+          "row_offset": 0,
+          "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1038_s41564_025_01998_6/10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27"
+        }
+      },
+      {
+        "id": "locator-inspect-5",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sheet": "Fig_4b",
+          "id_column": "Cow #4 HL",
+          "time_column": "DAY",
+          "value_column": "Cow #4 HL"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+            "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sheet": "Fig_4b",
+            "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1038_s41564_025_01998_6/10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27"
+          },
+          "preview": [
+            [
+              null,
+              "Viral RT-qPCR (TCID50 equivalent/ml)",
+              null,
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4 HL",
+              "Cow #4 FL",
+              "Cow #4 HR",
+              "Cow #4 FR"
+            ],
+            [
+              "Pre-challenge",
+              "28",
+              "28",
+              "28",
+              "28"
+            ],
+            [
+              "1 DPI",
+              "2981301.93",
+              "551.259566",
+              "2427046.32",
+              "1357.3577"
+            ],
+            [
+              "2",
+              "231564601",
+              "48.8093017",
+              "141344955",
+              "19"
+            ],
+            [
+              "3",
+              "423333429",
+              "238.883125",
+              "253433579",
+              "47.825804"
+            ],
+            [
+              "4",
+              "122908869",
+              "156.563394",
+              "106829406",
+              "71.9192173"
+            ],
+            [
+              "5",
+              "14150000",
+              "157.5",
+              "4965000",
+              "239.5"
+            ],
+            [
+              "6",
+              "6740000",
+              "25.4",
+              "12750000",
+              "40.85"
+            ],
+            [
+              "7",
+              "2925000",
+              "370.5",
+              "2690000",
+              "291.5"
+            ],
+            [
+              "8",
+              "1485000",
+              "144.85",
+              "1780000",
+              "119.6"
+            ],
+            [
+              "9",
+              "840500",
+              "178",
+              "277500",
+              "404"
+            ]
+          ],
+          "extraction_method": "read_spreadsheet",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Cow #4 HL",
+            "time": "DAY",
+            "measurement": "Cow #4 HL"
+          },
+          "verification_scope": "structure_only",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      },
+      {
+        "id": "locator-inspect-6",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sheet": "Fig_4b",
+          "id_column": "Cow #4 FL",
+          "time_column": "DAY",
+          "value_column": "Cow #4 FL"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+            "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sheet": "Fig_4b",
+            "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1038_s41564_025_01998_6/10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27"
+          },
+          "preview": [
+            [
+              null,
+              "Viral RT-qPCR (TCID50 equivalent/ml)",
+              null,
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4 HL",
+              "Cow #4 FL",
+              "Cow #4 HR",
+              "Cow #4 FR"
+            ],
+            [
+              "Pre-challenge",
+              "28",
+              "28",
+              "28",
+              "28"
+            ],
+            [
+              "1 DPI",
+              "2981301.93",
+              "551.259566",
+              "2427046.32",
+              "1357.3577"
+            ],
+            [
+              "2",
+              "231564601",
+              "48.8093017",
+              "141344955",
+              "19"
+            ],
+            [
+              "3",
+              "423333429",
+              "238.883125",
+              "253433579",
+              "47.825804"
+            ],
+            [
+              "4",
+              "122908869",
+              "156.563394",
+              "106829406",
+              "71.9192173"
+            ],
+            [
+              "5",
+              "14150000",
+              "157.5",
+              "4965000",
+              "239.5"
+            ],
+            [
+              "6",
+              "6740000",
+              "25.4",
+              "12750000",
+              "40.85"
+            ],
+            [
+              "7",
+              "2925000",
+              "370.5",
+              "2690000",
+              "291.5"
+            ],
+            [
+              "8",
+              "1485000",
+              "144.85",
+              "1780000",
+              "119.6"
+            ],
+            [
+              "9",
+              "840500",
+              "178",
+              "277500",
+              "404"
+            ]
+          ],
+          "extraction_method": "read_spreadsheet",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Cow #4 FL",
+            "time": "DAY",
+            "measurement": "Cow #4 FL"
+          },
+          "verification_scope": "structure_only",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      },
+      {
+        "id": "locator-inspect-7",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sheet": "Fig_4b",
+          "id_column": "Cow #4 HR",
+          "time_column": "DAY",
+          "value_column": "Cow #4 HR"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+            "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sheet": "Fig_4b",
+            "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1038_s41564_025_01998_6/10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27"
+          },
+          "preview": [
+            [
+              null,
+              "Viral RT-qPCR (TCID50 equivalent/ml)",
+              null,
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4 HL",
+              "Cow #4 FL",
+              "Cow #4 HR",
+              "Cow #4 FR"
+            ],
+            [
+              "Pre-challenge",
+              "28",
+              "28",
+              "28",
+              "28"
+            ],
+            [
+              "1 DPI",
+              "2981301.93",
+              "551.259566",
+              "2427046.32",
+              "1357.3577"
+            ],
+            [
+              "2",
+              "231564601",
+              "48.8093017",
+              "141344955",
+              "19"
+            ],
+            [
+              "3",
+              "423333429",
+              "238.883125",
+              "253433579",
+              "47.825804"
+            ],
+            [
+              "4",
+              "122908869",
+              "156.563394",
+              "106829406",
+              "71.9192173"
+            ],
+            [
+              "5",
+              "14150000",
+              "157.5",
+              "4965000",
+              "239.5"
+            ],
+            [
+              "6",
+              "6740000",
+              "25.4",
+              "12750000",
+              "40.85"
+            ],
+            [
+              "7",
+              "2925000",
+              "370.5",
+              "2690000",
+              "291.5"
+            ],
+            [
+              "8",
+              "1485000",
+              "144.85",
+              "1780000",
+              "119.6"
+            ],
+            [
+              "9",
+              "840500",
+              "178",
+              "277500",
+              "404"
+            ]
+          ],
+          "extraction_method": "read_spreadsheet",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Cow #4 HR",
+            "time": "DAY",
+            "measurement": "Cow #4 HR"
+          },
+          "verification_scope": "structure_only",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      },
+      {
+        "id": "locator-inspect-8",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sheet": "Fig_4b",
+          "id_column": "Cow #4 FR",
+          "time_column": "DAY",
+          "value_column": "Cow #4 FR"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+            "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sheet": "Fig_4b",
+            "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1038_s41564_025_01998_6/10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27"
+          },
+          "preview": [
+            [
+              null,
+              "Viral RT-qPCR (TCID50 equivalent/ml)",
+              null,
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4 HL",
+              "Cow #4 FL",
+              "Cow #4 HR",
+              "Cow #4 FR"
+            ],
+            [
+              "Pre-challenge",
+              "28",
+              "28",
+              "28",
+              "28"
+            ],
+            [
+              "1 DPI",
+              "2981301.93",
+              "551.259566",
+              "2427046.32",
+              "1357.3577"
+            ],
+            [
+              "2",
+              "231564601",
+              "48.8093017",
+              "141344955",
+              "19"
+            ],
+            [
+              "3",
+              "423333429",
+              "238.883125",
+              "253433579",
+              "47.825804"
+            ],
+            [
+              "4",
+              "122908869",
+              "156.563394",
+              "106829406",
+              "71.9192173"
+            ],
+            [
+              "5",
+              "14150000",
+              "157.5",
+              "4965000",
+              "239.5"
+            ],
+            [
+              "6",
+              "6740000",
+              "25.4",
+              "12750000",
+              "40.85"
+            ],
+            [
+              "7",
+              "2925000",
+              "370.5",
+              "2690000",
+              "291.5"
+            ],
+            [
+              "8",
+              "1485000",
+              "144.85",
+              "1780000",
+              "119.6"
+            ],
+            [
+              "9",
+              "840500",
+              "178",
+              "277500",
+              "404"
+            ]
+          ],
+          "extraction_method": "read_spreadsheet",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Cow #4 FR",
+            "time": "DAY",
+            "measurement": "Cow #4 FR"
+          },
+          "verification_scope": "structure_only",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      },
+      {
+        "id": "locator-inspect-9",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sheet": "Fig_4c",
+          "id_column": "Cow #4 HL",
+          "time_column": "DAY",
+          "value_column": "Cow #4 HL"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+            "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sheet": "Fig_4c",
+            "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1038_s41564_025_01998_6/10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27"
+          },
+          "preview": [
+            [
+              null,
+              "Viral titer (TCID50/ml)",
+              null,
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4 HL",
+              "Cow #4 FL",
+              "Cow #4 HR",
+              "Cow #4 FR"
+            ],
+            [
+              "Pre-challenge",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "3 DPI",
+              "180000000",
+              "1",
+              "32000000",
+              "1"
+            ],
+            [
+              "5 DPI",
+              "320000",
+              "1",
+              "18000000",
+              "1"
+            ],
+            [
+              "7 DPI",
+              "32000",
+              "32",
+              "10000",
+              "1"
+            ],
+            [
+              "10 DPI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "28 DPI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "3 DPSI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "5 DPSI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "7 DPSI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "10 DPSI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ]
+          ],
+          "extraction_method": "read_spreadsheet",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Cow #4 HL",
+            "time": "DAY",
+            "measurement": "Cow #4 HL"
+          },
+          "verification_scope": "structure_only",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      },
+      {
+        "id": "locator-inspect-10",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sheet": "Fig_4c",
+          "id_column": "Cow #4 FL",
+          "time_column": "DAY",
+          "value_column": "Cow #4 FL"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+            "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sheet": "Fig_4c",
+            "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1038_s41564_025_01998_6/10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27"
+          },
+          "preview": [
+            [
+              null,
+              "Viral titer (TCID50/ml)",
+              null,
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4 HL",
+              "Cow #4 FL",
+              "Cow #4 HR",
+              "Cow #4 FR"
+            ],
+            [
+              "Pre-challenge",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "3 DPI",
+              "180000000",
+              "1",
+              "32000000",
+              "1"
+            ],
+            [
+              "5 DPI",
+              "320000",
+              "1",
+              "18000000",
+              "1"
+            ],
+            [
+              "7 DPI",
+              "32000",
+              "32",
+              "10000",
+              "1"
+            ],
+            [
+              "10 DPI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "28 DPI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "3 DPSI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "5 DPSI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "7 DPSI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "10 DPSI",
+              "1",
+              "1",
+              "1",
+              "1"
+            ]
+          ],
+          "extraction_method": "read_spreadsheet",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Cow #4 FL",
+            "time": "DAY",
+            "measurement": "Cow #4 FL"
+          },
+          "verification_scope": "structure_only",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      },
+      {
+        "id": "locator-inspect-11",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sheet": "Fig_2a",
+          "id_column": "Cow #4",
+          "time_column": "DAY",
+          "value_column": "Cow #4"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+            "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sheet": "Fig_2a",
+            "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1038_s41564_025_01998_6/10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27"
+          },
+          "preview": [
+            [
+              null,
+              "Daily milk yield (kg)",
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4",
+              "Cow #6",
+              "Cow #11"
+            ],
+            [
+              "D-14",
+              "7.73",
+              "23.56",
+              "14.02"
+            ],
+            [
+              "D-13",
+              "15.6",
+              "26.25",
+              "18.35"
+            ],
+            [
+              "D-12",
+              "16.25",
+              "27.9",
+              "17.6"
+            ],
+            [
+              "D-11",
+              "18.7",
+              "26",
+              "16.3"
+            ],
+            [
+              "D-10",
+              "15.85",
+              "23.2",
+              "17.15"
+            ],
+            [
+              "D-9",
+              "14.7",
+              "25",
+              "18.4"
+            ],
+            [
+              "D-8",
+              "16.4",
+              "23.75",
+              "16.85"
+            ],
+            [
+              "D-7",
+              "16.6",
+              "22.65",
+              "15.8"
+            ],
+            [
+              "D-6",
+              "15.45",
+              "23.45",
+              "14.75"
+            ],
+            [
+              "D-5",
+              "15.45",
+              "23.23",
+              "13.65"
+            ]
+          ],
+          "extraction_method": "read_spreadsheet",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Cow #4",
+            "time": "DAY",
+            "measurement": "Cow #4"
+          },
+          "verification_scope": "structure_only",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      },
+      {
+        "id": "locator-inspect-12",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sheet": "Fig_2a",
+          "id_column": "Cow #6",
+          "time_column": "DAY",
+          "value_column": "Cow #6"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+            "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sheet": "Fig_2a",
+            "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1038_s41564_025_01998_6/10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27"
+          },
+          "preview": [
+            [
+              null,
+              "Daily milk yield (kg)",
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4",
+              "Cow #6",
+              "Cow #11"
+            ],
+            [
+              "D-14",
+              "7.73",
+              "23.56",
+              "14.02"
+            ],
+            [
+              "D-13",
+              "15.6",
+              "26.25",
+              "18.35"
+            ],
+            [
+              "D-12",
+              "16.25",
+              "27.9",
+              "17.6"
+            ],
+            [
+              "D-11",
+              "18.7",
+              "26",
+              "16.3"
+            ],
+            [
+              "D-10",
+              "15.85",
+              "23.2",
+              "17.15"
+            ],
+            [
+              "D-9",
+              "14.7",
+              "25",
+              "18.4"
+            ],
+            [
+              "D-8",
+              "16.4",
+              "23.75",
+              "16.85"
+            ],
+            [
+              "D-7",
+              "16.6",
+              "22.65",
+              "15.8"
+            ],
+            [
+              "D-6",
+              "15.45",
+              "23.45",
+              "14.75"
+            ],
+            [
+              "D-5",
+              "15.45",
+              "23.23",
+              "13.65"
+            ]
+          ],
+          "extraction_method": "read_spreadsheet",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Cow #6",
+            "time": "DAY",
+            "measurement": "Cow #6"
+          },
+          "verification_scope": "structure_only",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      },
+      {
+        "id": "locator-inspect-13",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sheet": "Fig_2a",
+          "id_column": "Cow #11",
+          "time_column": "DAY",
+          "value_column": "Cow #11"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+            "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sheet": "Fig_2a",
+            "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1038_s41564_025_01998_6/10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27"
+          },
+          "preview": [
+            [
+              null,
+              "Daily milk yield (kg)",
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4",
+              "Cow #6",
+              "Cow #11"
+            ],
+            [
+              "D-14",
+              "7.73",
+              "23.56",
+              "14.02"
+            ],
+            [
+              "D-13",
+              "15.6",
+              "26.25",
+              "18.35"
+            ],
+            [
+              "D-12",
+              "16.25",
+              "27.9",
+              "17.6"
+            ],
+            [
+              "D-11",
+              "18.7",
+              "26",
+              "16.3"
+            ],
+            [
+              "D-10",
+              "15.85",
+              "23.2",
+              "17.15"
+            ],
+            [
+              "D-9",
+              "14.7",
+              "25",
+              "18.4"
+            ],
+            [
+              "D-8",
+              "16.4",
+              "23.75",
+              "16.85"
+            ],
+            [
+              "D-7",
+              "16.6",
+              "22.65",
+              "15.8"
+            ],
+            [
+              "D-6",
+              "15.45",
+              "23.45",
+              "14.75"
+            ],
+            [
+              "D-5",
+              "15.45",
+              "23.23",
+              "13.65"
+            ]
+          ],
+          "extraction_method": "read_spreadsheet",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Cow #11",
+            "time": "DAY",
+            "measurement": "Cow #11"
+          },
+          "verification_scope": "structure_only",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      },
+      {
+        "id": "locator-inspect-14",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sheet": "Fig_4b",
+          "id_column": "Cow #4 HL",
+          "time_column": "DAY",
+          "value_column": "Cow #4 HL"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+            "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sheet": "Fig_4b",
+            "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1038_s41564_025_01998_6/10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27"
+          },
+          "preview": [
+            [
+              null,
+              "Viral RT-qPCR (TCID50 equivalent/ml)",
+              null,
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4 HL",
+              "Cow #4 FL",
+              "Cow #4 HR",
+              "Cow #4 FR"
+            ],
+            [
+              "Pre-challenge",
+              "28",
+              "28",
+              "28",
+              "28"
+            ],
+            [
+              "1 DPI",
+              "2981301.93",
+              "551.259566",
+              "2427046.32",
+              "1357.3577"
+            ],
+            [
+              "2",
+              "231564601",
+              "48.8093017",
+              "141344955",
+              "19"
+            ],
+            [
+              "3",
+              "423333429",
+              "238.883125",
+              "253433579",
+              "47.825804"
+            ],
+            [
+              "4",
+              "122908869",
+              "156.563394",
+              "106829406",
+              "71.9192173"
+            ],
+            [
+              "5",
+              "14150000",
+              "157.5",
+              "4965000",
+              "239.5"
+            ],
+            [
+              "6",
+              "6740000",
+              "25.4",
+              "12750000",
+              "40.85"
+            ],
+            [
+              "7",
+              "2925000",
+              "370.5",
+              "2690000",
+              "291.5"
+            ],
+            [
+              "8",
+              "1485000",
+              "144.85",
+              "1780000",
+              "119.6"
+            ],
+            [
+              "9",
+              "840500",
+              "178",
+              "277500",
+              "404"
+            ]
+          ],
+          "extraction_method": "read_spreadsheet",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Cow #4 HL",
+            "time": "DAY",
+            "measurement": "Cow #4 HL"
+          },
+          "verification_scope": "structure_only",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      },
+      {
+        "id": "locator-inspect-15",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sheet": "Fig_4b",
+          "id_column": "Cow #4 FL",
+          "time_column": "DAY",
+          "value_column": "Cow #4 FL"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+            "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sheet": "Fig_4b",
+            "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1038_s41564_025_01998_6/10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27"
+          },
+          "preview": [
+            [
+              null,
+              "Viral RT-qPCR (TCID50 equivalent/ml)",
+              null,
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4 HL",
+              "Cow #4 FL",
+              "Cow #4 HR",
+              "Cow #4 FR"
+            ],
+            [
+              "Pre-challenge",
+              "28",
+              "28",
+              "28",
+              "28"
+            ],
+            [
+              "1 DPI",
+              "2981301.93",
+              "551.259566",
+              "2427046.32",
+              "1357.3577"
+            ],
+            [
+              "2",
+              "231564601",
+              "48.8093017",
+              "141344955",
+              "19"
+            ],
+            [
+              "3",
+              "423333429",
+              "238.883125",
+              "253433579",
+              "47.825804"
+            ],
+            [
+              "4",
+              "122908869",
+              "156.563394",
+              "106829406",
+              "71.9192173"
+            ],
+            [
+              "5",
+              "14150000",
+              "157.5",
+              "4965000",
+              "239.5"
+            ],
+            [
+              "6",
+              "6740000",
+              "25.4",
+              "12750000",
+              "40.85"
+            ],
+            [
+              "7",
+              "2925000",
+              "370.5",
+              "2690000",
+              "291.5"
+            ],
+            [
+              "8",
+              "1485000",
+              "144.85",
+              "1780000",
+              "119.6"
+            ],
+            [
+              "9",
+              "840500",
+              "178",
+              "277500",
+              "404"
+            ]
+          ],
+          "extraction_method": "read_spreadsheet",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Cow #4 FL",
+            "time": "DAY",
+            "measurement": "Cow #4 FL"
+          },
+          "verification_scope": "structure_only",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      },
+      {
+        "id": "locator-inspect-16",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+          "sheet": "Fig_4b",
+          "id_column": "Cow #4 HR",
+          "time_column": "DAY",
+          "value_column": "Cow #4 HR"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+            "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sheet": "Fig_4b",
+            "local_path": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_v3/data/10_1038_s41564_025_01998_6/10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+            "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27"
+          },
+          "preview": [
+            [
+              null,
+              "Viral RT-qPCR (TCID50 equivalent/ml)",
+              null,
+              null,
+              null
+            ],
+            [
+              "DAY",
+              "Cow #4 HL",
+              "Cow #4 FL",
+              "Cow #4 HR",
+              "Cow #4 FR"
+            ],
+            [
+              "Pre-challenge",
+              "28",
+              "28",
+              "28",
+              "28"
+            ],
+            [
+              "1 DPI",
+              "2981301.93",
+              "551.259566",
+              "2427046.32",
+              "1357.3577"
+            ],
+            [
+              "2",
+              "231564601",
+              "48.8093017",
+              "141344955",
+              "19"
+            ],
+            [
+              "3",
+              "423333429",
+              "238.883125",
+              "253433579",
+              "47.825804"
+            ],
+            [
+              "4",
+              "122908869",
+              "156.563394",
+              "106829406",
+              "71.9192173"
+            ],
+            [
+              "5",
+              "14150000",
+              "157.5",
+              "4965000",
+              "239.5"
+            ],
+            [
+              "6",
+              "6740000",
+              "25.4",
+              "12750000",
+              "40.85"
+            ],
+            [
+              "7",
+              "2925000",
+              "370.5",
+              "2690000",
+              "291.5"
+            ],
+            [
+              "8",
+              "1485000",
+              "144.85",
+              "1780000",
+              "119.6"
+            ],
+            [
+              "9",
+              "840500",
+              "178",
+              "277500",
+              "404"
+            ]
+          ],
+          "extraction_method": "read_spreadsheet",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Cow #4 HR",
+            "time": "DAY",
+            "measurement": "Cow #4 HR"
+          },
+          "verification_scope": "structure_only",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      },
+      {
+        "id": "reader-reconcile0-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1038/s41564-025-01998-6",
+            "title": "Dairy cows develop protective immunity against reinfection with bovine H5N1 influenza virus"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Title",
+                "quote": "Dairy cows develop protective immunity against reinfection with bovine H5N1 influenza virus",
+                "score": 9.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Infection of highly pathogenic avian influenza (HPAI) H5N1 clade 2.3.4.4b in dairy cows causes severe mastitis and milk production losses.",
+                "score": 9.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Subject terms: Influenza virus, Influenza virus",
+                "score": 9.0
+              },
+              {
+                "section": "Methods",
+                "quote": "HPAI H5N1 virus isolate A/dairy cattle/Texas/24-008749-002/2024 genotype B3.13 (referred to as bovine H5N1 virus herein) was obtained from the US Department of Agriculture.",
+                "score": 9.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Main",
+                "quote": "Cow-to-cow transmission has been attributed to contaminated milking equipment and movement of infected cows from herd to herd, but other routes of transmission have not been ruled out.",
+                "score": 9.0
+              },
+              {
+                "section": "Main",
+                "quote": "Dairy cattle isolates characterized so far maintain a preference for \u03b12,3 sialic acid10, which is found abundantly in cow mammary glands, exhibit comparable virulence in mice and ferrets compared to other strains within the B3.13 genotype11, and recent studies",
+                "score": 9.0
+              },
+              {
+                "section": "Methods",
+                "quote": "All 3 cows were inoculated with 104 TCID50 of HPAI H5N1 bovine virus in a 1-ml volume per quarter in both hindquarters per cow via the teat canal.",
+                "score": 8.0
+              },
+              {
+                "section": "Methods",
+                "quote": "The antibody titres in the forequarters (two cows \u00d7 two forequarters, n = 4) and hindquarters (two cows \u00d7 two hindquarters, n = 4) were grouped together and an unpaired Mann\u2013Whitney test was then performed.",
+                "score": 8.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Methods",
+                "quote": "RT\u2013qPCR was performed using the Luna qPCR kit (New England Biolabs (NEB), E3006L) and the StepOne Plus Real-Time PCR System (QuantStudio6, Applied Biosciences) using a primer probe set specific for influenza A virus M gene.",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "Each cell represents the average Ct value of duplicates for detection of bovine H5N1 (M gene) by RT-qPCR.",
+                "score": 8.0
+              },
+              {
+                "section": "Results",
+                "quote": "By contrast, 28 DPI forequarter milk neutralized bovine H5N1 virus up to 106 TCID50, except for Cow #4 right forequarter milk which neutralized up to 105 TCID50.",
+                "score": 8.0
+              },
+              {
+                "section": "Results",
+                "quote": "Each cell represents average Ct value of duplicates for detection of bovine H5N1 (Matrix 1 gene) by RT-qPCR.",
+                "score": 8.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Results",
+                "quote": "Viral RNA was detected in the inguinal/supra-mammary lymph node (Ct = 24.9), spleen (Ct = 32.3), liver (Ct = 35.9) and mesenteric lymph node (Ct = 36.6) but undetected in the mediastinal lymph node, lung and kidney.",
+                "score": 11.5
+              },
+              {
+                "section": "Results",
+                "quote": "Viral RNA was abundantly detected in the hindquarters (threshold cycle (Ct) < 12) in contrast to the forequarters (Ct > 36) (Extended Data Table 1).",
+                "score": 8.5
+              },
+              {
+                "section": "Results",
+                "quote": "Each cell represents the average Ct value of duplicates for detection of bovine H5N1 (M gene) by RT-qPCR.",
+                "score": 5.5
+              },
+              {
+                "section": "Results",
+                "quote": "Viral RNA was not detected in faeces, but low levels were detected in blood, nasal secretions and urine (Ct > 33) (Supplementary Table 2).",
+                "score": 5.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Abstract",
+                "quote": "Inoculated cows displayed clinical responses consistent with affected dairy herds in the United States including virus shedding almost exclusively in inoculated hindquarters that peaked between Days 2\u20134 post inoculation and gradually declined by Day 21.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Histologically, peak virus shedding in milk corresponded with severe acute necrotic mastitis in the inoculated hindquarters but not in the uninoculated forequarters.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Secondary inoculation did not result in clinical manifestations or virus shedding in milk.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "We also detected HPAI H5N1 viral RNA in air samples from animal rooms during routine husbandry activity.",
+                "score": 6.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "By contrast, 28 DPI forequarter milk neutralized bovine H5N1 virus up to 106 TCID50, except for Cow #4 right forequarter milk which neutralized up to 105 TCID50.",
+                "score": 8.5
+              },
+              {
+                "section": "Results",
+                "quote": "Infectious virus was recovered from the milk hindquarters at 3, 5 and 7 DPI, with peak titres reaching >108 TCID50 ml\u22121.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "At Day 0 (D0) all 3 cows were challenged with 104 TCID50 of bovine H5N1 virus in 1 ml volume inoculated into the teat canal of each hindquarter (b ).",
+                "score": 5.5
+              },
+              {
+                "section": "Results",
+                "quote": "At 31 DPI, the cows were re-exposed to A/dairy cattle/Texas/24-008749-002/2024 strain by inoculating the previously uninoculated forequarters with 104 TCID50 of bovine H5N1 virus into each of the forequarters of the udder via the teat canal.",
+                "score": 5.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Results",
+                "quote": "Milk yield dropped drastically (>50%) beginning at 2 days post inoculation (DPI) reaching its lowest levels at 4 DPI.",
+                "score": 12.5
+              },
+              {
+                "section": "Results",
+                "quote": "Cow #6 was euthanized at 4 days post inoculation (DPI), Cows #4 and #11 were euthanized at 10 days post secondary inoculation (DPSI).",
+                "score": 12.5
+              },
+              {
+                "section": "Results",
+                "quote": "In the 2 cows maintained for secondary challenge, viral RNA in the inoculated hindquarters was detected at 1 DPI, peaked at 2\u20134 DPI and gradually declined to 103 TCID50 equivalent per ml by 20\u201321 DPI.",
+                "score": 11.5
+              },
+              {
+                "section": "Results",
+                "quote": "By 15 DPI, milk recovered to ~50% relative to Day 0 and remained consistently at this level throughout the remainder of the study (Fig.",
+                "score": 9.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "Results",
+                "quote": "Cow #6 was euthanized at 4 days post inoculation (DPI), Cows #4 and #11 were euthanized at 10 days post secondary inoculation (DPSI).",
+                "score": 11.5
+              },
+              {
+                "section": "Results",
+                "quote": "Total milk yield (kg) per day is shown for each cow (#4, 6, 11) during the acclimation period, following bovine H5N1 virus inoculation into the hindquarters, and following re-exposure (DPSI) by inoculation into the forequarters. b , Top: representative milk sa",
+                "score": 9.5
+              },
+              {
+                "section": "Results",
+                "quote": "Cows #4 and #11 were euthanized at 10 days post secondary inoculation (Day 41 post primary inoculation).",
+                "score": 8.5
+              },
+              {
+                "section": "Results",
+                "quote": "Cow #4 and #11 were euthanized at 10 days post secondary inoculation (Day 41 post primary inoculation).",
+                "score": 8.5
+              }
+            ],
+            "DOI": [
+              {
+                "section": "Footnotes",
+                "quote": "### Extended data\n\nis available for this paper at 10.1038/s41564-025-01998-6.\n\n### Supplementary information\n\nThe online version contains supplementary material available at 10.1038/s41564-025-01998"
+              },
+              {
+                "section": "Footnotes",
+                "quote": "ry information\n\nThe online version contains supplementary material available at 10.1038/s41564-025-01998-6."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "reader-reconcile0-post-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1038/s41564-025-01998-6",
+            "title": "Dairy cows develop protective immunity against reinfection with bovine H5N1 influenza virus"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Title",
+                "quote": "Dairy cows develop protective immunity against reinfection with bovine H5N1 influenza virus",
+                "score": 9.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Infection of highly pathogenic avian influenza (HPAI) H5N1 clade 2.3.4.4b in dairy cows causes severe mastitis and milk production losses.",
+                "score": 9.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Subject terms: Influenza virus, Influenza virus",
+                "score": 9.0
+              },
+              {
+                "section": "Methods",
+                "quote": "HPAI H5N1 virus isolate A/dairy cattle/Texas/24-008749-002/2024 genotype B3.13 (referred to as bovine H5N1 virus herein) was obtained from the US Department of Agriculture.",
+                "score": 9.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Main",
+                "quote": "Cow-to-cow transmission has been attributed to contaminated milking equipment and movement of infected cows from herd to herd, but other routes of transmission have not been ruled out.",
+                "score": 9.0
+              },
+              {
+                "section": "Main",
+                "quote": "Dairy cattle isolates characterized so far maintain a preference for \u03b12,3 sialic acid10, which is found abundantly in cow mammary glands, exhibit comparable virulence in mice and ferrets compared to other strains within the B3.13 genotype11, and recent studies",
+                "score": 9.0
+              },
+              {
+                "section": "Methods",
+                "quote": "All 3 cows were inoculated with 104 TCID50 of HPAI H5N1 bovine virus in a 1-ml volume per quarter in both hindquarters per cow via the teat canal.",
+                "score": 8.0
+              },
+              {
+                "section": "Methods",
+                "quote": "The antibody titres in the forequarters (two cows \u00d7 two forequarters, n = 4) and hindquarters (two cows \u00d7 two hindquarters, n = 4) were grouped together and an unpaired Mann\u2013Whitney test was then performed.",
+                "score": 8.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Methods",
+                "quote": "RT\u2013qPCR was performed using the Luna qPCR kit (New England Biolabs (NEB), E3006L) and the StepOne Plus Real-Time PCR System (QuantStudio6, Applied Biosciences) using a primer probe set specific for influenza A virus M gene.",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "Each cell represents the average Ct value of duplicates for detection of bovine H5N1 (M gene) by RT-qPCR.",
+                "score": 8.0
+              },
+              {
+                "section": "Results",
+                "quote": "By contrast, 28 DPI forequarter milk neutralized bovine H5N1 virus up to 106 TCID50, except for Cow #4 right forequarter milk which neutralized up to 105 TCID50.",
+                "score": 8.0
+              },
+              {
+                "section": "Results",
+                "quote": "Each cell represents average Ct value of duplicates for detection of bovine H5N1 (Matrix 1 gene) by RT-qPCR.",
+                "score": 8.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Results",
+                "quote": "Viral RNA was detected in the inguinal/supra-mammary lymph node (Ct = 24.9), spleen (Ct = 32.3), liver (Ct = 35.9) and mesenteric lymph node (Ct = 36.6) but undetected in the mediastinal lymph node, lung and kidney.",
+                "score": 11.5
+              },
+              {
+                "section": "Results",
+                "quote": "Viral RNA was abundantly detected in the hindquarters (threshold cycle (Ct) < 12) in contrast to the forequarters (Ct > 36) (Extended Data Table 1).",
+                "score": 8.5
+              },
+              {
+                "section": "Results",
+                "quote": "Each cell represents the average Ct value of duplicates for detection of bovine H5N1 (M gene) by RT-qPCR.",
+                "score": 5.5
+              },
+              {
+                "section": "Results",
+                "quote": "Viral RNA was not detected in faeces, but low levels were detected in blood, nasal secretions and urine (Ct > 33) (Supplementary Table 2).",
+                "score": 5.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Abstract",
+                "quote": "Inoculated cows displayed clinical responses consistent with affected dairy herds in the United States including virus shedding almost exclusively in inoculated hindquarters that peaked between Days 2\u20134 post inoculation and gradually declined by Day 21.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Histologically, peak virus shedding in milk corresponded with severe acute necrotic mastitis in the inoculated hindquarters but not in the uninoculated forequarters.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Secondary inoculation did not result in clinical manifestations or virus shedding in milk.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "We also detected HPAI H5N1 viral RNA in air samples from animal rooms during routine husbandry activity.",
+                "score": 6.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "By contrast, 28 DPI forequarter milk neutralized bovine H5N1 virus up to 106 TCID50, except for Cow #4 right forequarter milk which neutralized up to 105 TCID50.",
+                "score": 8.5
+              },
+              {
+                "section": "Results",
+                "quote": "Infectious virus was recovered from the milk hindquarters at 3, 5 and 7 DPI, with peak titres reaching >108 TCID50 ml\u22121.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "At Day 0 (D0) all 3 cows were challenged with 104 TCID50 of bovine H5N1 virus in 1 ml volume inoculated into the teat canal of each hindquarter (b ).",
+                "score": 5.5
+              },
+              {
+                "section": "Results",
+                "quote": "At 31 DPI, the cows were re-exposed to A/dairy cattle/Texas/24-008749-002/2024 strain by inoculating the previously uninoculated forequarters with 104 TCID50 of bovine H5N1 virus into each of the forequarters of the udder via the teat canal.",
+                "score": 5.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Results",
+                "quote": "Milk yield dropped drastically (>50%) beginning at 2 days post inoculation (DPI) reaching its lowest levels at 4 DPI.",
+                "score": 12.5
+              },
+              {
+                "section": "Results",
+                "quote": "Cow #6 was euthanized at 4 days post inoculation (DPI), Cows #4 and #11 were euthanized at 10 days post secondary inoculation (DPSI).",
+                "score": 12.5
+              },
+              {
+                "section": "Results",
+                "quote": "In the 2 cows maintained for secondary challenge, viral RNA in the inoculated hindquarters was detected at 1 DPI, peaked at 2\u20134 DPI and gradually declined to 103 TCID50 equivalent per ml by 20\u201321 DPI.",
+                "score": 11.5
+              },
+              {
+                "section": "Results",
+                "quote": "By 15 DPI, milk recovered to ~50% relative to Day 0 and remained consistently at this level throughout the remainder of the study (Fig.",
+                "score": 9.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "Results",
+                "quote": "Cow #6 was euthanized at 4 days post inoculation (DPI), Cows #4 and #11 were euthanized at 10 days post secondary inoculation (DPSI).",
+                "score": 11.5
+              },
+              {
+                "section": "Results",
+                "quote": "Total milk yield (kg) per day is shown for each cow (#4, 6, 11) during the acclimation period, following bovine H5N1 virus inoculation into the hindquarters, and following re-exposure (DPSI) by inoculation into the forequarters. b , Top: representative milk sa",
+                "score": 9.5
+              },
+              {
+                "section": "Results",
+                "quote": "Cows #4 and #11 were euthanized at 10 days post secondary inoculation (Day 41 post primary inoculation).",
+                "score": 8.5
+              },
+              {
+                "section": "Results",
+                "quote": "Cow #4 and #11 were euthanized at 10 days post secondary inoculation (Day 41 post primary inoculation).",
+                "score": 8.5
+              }
+            ],
+            "DOI": [
+              {
+                "section": "Footnotes",
+                "quote": "### Extended data\n\nis available for this paper at 10.1038/s41564-025-01998-6.\n\n### Supplementary information\n\nThe online version contains supplementary material available at 10.1038/s41564-025-01998"
+              },
+              {
+                "section": "Footnotes",
+                "quote": "ry information\n\nThe online version contains supplementary material available at 10.1038/s41564-025-01998-6."
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (Single experiment with clear methods and data availability statement.) -> full agent loop",
+      "planner: study_type=animal; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 7 tool calls -> data_exists=maybe, access=on_request",
+      "reader: 7 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_longitudinal",
+      "inspect_data: 6 previews; 0 verified sources; budget_limited",
+      "resolve_provenance: 1 source origins; KB coverage=not_assessed",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: 0 source interpretations reviewed; 0 relevant call references",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "verifier: label DME (R6: data existence uncertain)",
+      "critic: agrees with all label-deciding facts",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: 0 source interpretations reviewed; 0 relevant call references",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "verifier: label DME (R6: data existence uncertain)",
+      "gate: ESCALATE: uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1038_s41564_025_01998_6",
+    "doi": "10.1038/s41564-025-01998-6",
+    "status": "acquired",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1038/s41564-025-01998-6"
+    ],
+    "remaining_sources": [],
+    "source_errors": [],
+    "data_files_downloaded": 9,
+    "source_artifacts_downloaded": 9,
+    "artifacts": [
+      {
+        "downloaded": true,
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM1_ESM.pdf",
+        "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12137113.1/41564_2025_1998_MOESM1_ESM.pdf?md5=5ec46635bc78bbe5e3312a919b1e7acc",
+        "file": "10_1038_s41564_025_01998_6/data/0fb66604ed4e8ecd-41564_2025_1998_MOESM1_ESM.pdf",
+        "filename": "41564_2025_1998_MOESM1_ESM.pdf",
+        "media_type": "binary/octet-stream",
+        "size_bytes": 372393,
+        "sha256": "c8d74a4dfd90b3a89bf4b416ba690fc7f96e853fefb94f23511b5f6a9e0da8d1",
+        "retrieved_at": "2026-11-15T23:28:30Z",
+        "discovered_from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM1_ESM.pdf",
+        "repository_revision": null,
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      },
+      {
+        "downloaded": true,
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM2_ESM.pdf",
+        "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12137113.1/41564_2025_1998_MOESM2_ESM.pdf?md5=422cb4d26761db1e2469b86d17eaacd8",
+        "file": "10_1038_s41564_025_01998_6/data/1a502a3062d8b82b-41564_2025_1998_MOESM2_ESM.pdf",
+        "filename": "41564_2025_1998_MOESM2_ESM.pdf",
+        "media_type": "binary/octet-stream",
+        "size_bytes": 1572553,
+        "sha256": "31d2e06d8f20e7167d69f20e5e20480b9d24b60bd5dbf370ed505f3884d5442a",
+        "retrieved_at": "2026-11-15T23:28:30Z",
+        "discovered_from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM2_ESM.pdf",
+        "repository_revision": null,
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      },
+      {
+        "downloaded": true,
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM3_ESM.pdf",
+        "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12137113.1/41564_2025_1998_MOESM3_ESM.pdf?md5=04e668d0ae58d21fc60bbecad47df10b",
+        "file": "10_1038_s41564_025_01998_6/data/461cc6a70d85f5b3-41564_2025_1998_MOESM3_ESM.pdf",
+        "filename": "41564_2025_1998_MOESM3_ESM.pdf",
+        "media_type": "binary/octet-stream",
+        "size_bytes": 256020,
+        "sha256": "aba39db8806b648a0ca970a2b4dcb1676aee9aba16fc0748d86c86c3a24d316b",
+        "retrieved_at": "2026-11-15T23:28:30Z",
+        "discovered_from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM3_ESM.pdf",
+        "repository_revision": null,
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      },
+      {
+        "downloaded": true,
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+        "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12137113.1/41564_2025_1998_MOESM4_ESM.xlsx?md5=878c4b4021c155166f137b3c03813fb4",
+        "file": "10_1038_s41564_025_01998_6/data/f2b57b79fb8e8969-41564_2025_1998_MOESM4_ESM.xlsx",
+        "filename": "41564_2025_1998_MOESM4_ESM.xlsx",
+        "media_type": "binary/octet-stream",
+        "size_bytes": 34314,
+        "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27",
+        "retrieved_at": "2026-11-15T23:28:30Z",
+        "discovered_from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137113/bin/41564_2025_1998_MOESM4_ESM.xlsx",
+        "repository_revision": null,
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      },
+      {
+        "downloaded": true,
+        "source_url": "https://www.nature.com/articles/s41564-025-01998-6.pdf",
+        "download_url": "https://www.nature.com/articles/s41564-025-01998-6.pdf",
+        "file": "10_1038_s41564_025_01998_6/data/f1bb04fdc76c363a-s41564-025-01998-6.pdf",
+        "filename": "s41564-025-01998-6.pdf",
+        "media_type": "application/pdf",
+        "size_bytes": 5874399,
+        "sha256": "f9b2676a1163d564f5ed7d862b64b67bc723213720736268b01f69b0c62a1c8b",
+        "retrieved_at": "2026-11-15T23:28:30Z",
+        "discovered_from": "https://doi.org/10.1038/s41564-025-01998-6",
+        "repository_revision": null,
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      },
+      {
+        "downloaded": true,
+        "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM1_ESM.pdf",
+        "download_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM1_ESM.pdf",
+        "file": "10_1038_s41564_025_01998_6/data/08e6e20da7c46127-41564_2025_1998_MOESM1_ESM.pdf",
+        "filename": "41564_2025_1998_MOESM1_ESM.pdf",
+        "media_type": "application/pdf",
+        "size_bytes": 372393,
+        "sha256": "c8d74a4dfd90b3a89bf4b416ba690fc7f96e853fefb94f23511b5f6a9e0da8d1",
+        "retrieved_at": "2026-11-15T23:28:30Z",
+        "discovered_from": "https://doi.org/10.1038/s41564-025-01998-6",
+        "repository_revision": null,
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      },
+      {
+        "downloaded": true,
+        "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM2_ESM.pdf",
+        "download_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM2_ESM.pdf",
+        "file": "10_1038_s41564_025_01998_6/data/38ab79ac0a8c20f0-41564_2025_1998_MOESM2_ESM.pdf",
+        "filename": "41564_2025_1998_MOESM2_ESM.pdf",
+        "media_type": "application/pdf",
+        "size_bytes": 1572553,
+        "sha256": "31d2e06d8f20e7167d69f20e5e20480b9d24b60bd5dbf370ed505f3884d5442a",
+        "retrieved_at": "2026-11-15T23:28:30Z",
+        "discovered_from": "https://doi.org/10.1038/s41564-025-01998-6",
+        "repository_revision": null,
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      },
+      {
+        "downloaded": true,
+        "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM3_ESM.pdf",
+        "download_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM3_ESM.pdf",
+        "file": "10_1038_s41564_025_01998_6/data/e102576c72b66a14-41564_2025_1998_MOESM3_ESM.pdf",
+        "filename": "41564_2025_1998_MOESM3_ESM.pdf",
+        "media_type": "application/pdf",
+        "size_bytes": 256020,
+        "sha256": "aba39db8806b648a0ca970a2b4dcb1676aee9aba16fc0748d86c86c3a24d316b",
+        "retrieved_at": "2026-11-15T23:28:31Z",
+        "discovered_from": "https://doi.org/10.1038/s41564-025-01998-6",
+        "repository_revision": null,
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      },
+      {
+        "downloaded": true,
+        "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM4_ESM.xlsx",
+        "download_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-025-01998-6/MediaObjects/41564_2025_1998_MOESM4_ESM.xlsx",
+        "file": "10_1038_s41564_025_01998_6/data/dea0e076f086bc89-41564_2025_1998_MOESM4_ESM.xlsx",
+        "filename": "41564_2025_1998_MOESM4_ESM.xlsx",
+        "media_type": "application/octet-stream",
+        "size_bytes": 34314,
+        "sha256": "1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27",
+        "retrieved_at": "2026-11-15T23:28:31Z",
+        "discovered_from": "https://doi.org/10.1038/s41564-025-01998-6",
+        "repository_revision": null,
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      }
+    ],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

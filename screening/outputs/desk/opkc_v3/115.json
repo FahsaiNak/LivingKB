@@ -1,0 +1,1046 @@
+{
+  "doi": "10.3390/jcm10020328",
+  "status": "screened",
+  "preparation": {
+    "doi": "10.3390/jcm10020328",
+    "paper_id": "10_3390_jcm10020328",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.3390/jcm10020328",
+    "version_checks": [],
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_3390_jcm10020328-6c1c1306",
+    "created_at": "2026-11-16T05:13:01+00:00",
+    "paper_id": "10_3390_jcm10020328",
+    "paper": {
+      "doi": "10.3390/jcm10020328",
+      "title": "The Comparative Clinical Performance of Four SARS-CoV-2 Rapid Antigen Tests and Their Correlation to Infectivity In Vitro",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7830733/fullTextXML",
+      "retrieved_at": "2026-11-13T19:44:39Z",
+      "content_hash": "sha256:080d04af8fa7786d234b4248854901a253368442234546ee02c73dcea0c7ac48"
+    },
+    "label": {
+      "status": "NA",
+      "derived": "NA",
+      "rule": "R1b: no individual longitudinal kinetics"
+    },
+    "proposed_label": "NA",
+    "final_label": "NA",
+    "review_status": "not_required",
+    "review_reasons": [],
+    "verification_resolution": {
+      "route": "resolved",
+      "tasks": []
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-2"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "on_request",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-2"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "Dry nasopharyngeal swabs were taken from 100 individuals from shared living facilities for screening purposes regardless of their clinical symptoms and then suspended in 2 mL of phosphate-buffered saline (PBS) and incubated for 5 min.",
+            "section": "2. Materials and Methods"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "new_data",
+        "evidence": [
+          {
+            "quote": "Dry nasopharyngeal swabs were taken from 100 individuals from shared living facilities for screening purposes regardless of their clinical symptoms and then suspended in 2 mL of phosphate-buffered saline (PBS) and incubated for 5 min.",
+            "section": "2. Materials and Methods"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "individual_single_timepoint",
+        "evidence": [
+          {
+            "quote": "A total of 100 nasopharyngeal swab samples were collected from individuals living in a shared facility regardless of their infection status during a two-week period in November 2020 and were then processed and analyzed by rRT-PCR for SARS-CoV-2.",
+            "section": "3. Results"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "missing",
+      "Biomarker": "present",
+      "BiomarkerQuantity": "present",
+      "AssayType": "present",
+      "Units": "present",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "on_request",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "budget_limited",
+      "inventory": [
+        {
+          "source_id": "paper-3",
+          "format": "table",
+          "section": "Supplementary Materials",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Sensitivity and specificity of the examined SARS-CoV-2 Ag-RDTs in comparison to rRT-PCR. (1) Sensitivity % (PCR-positive samples), (2) specificity % (rRT-PCR-negative samples).",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The table contains aggregated sensitivity and specificity data for SARS-CoV-2 Ag-RDTs compared to rRT-PCR, not individual-level kinetics."
+        },
+        {
+          "source_id": "paper-4",
+          "format": "table",
+          "section": "Supplementary Materials",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Positive test probability (50% and 95%) for the examined Ag-RDTs.",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The table provides positive test probability values for Ag-RDTs, which are not individual-level kinetics but rather aggregated statistical measures."
+        },
+        {
+          "source_id": "paper-5",
+          "format": "table",
+          "section": "Supplementary Materials",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Sensitivity and specificity of the examined SARS-CoV-2 Ag-RDTs. (1) Sensitivity % (cell culture-positive samples), (2) specificity % (cell culture-negative samples).",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The table contains aggregated sensitivity and specificity data for SARS-CoV-2 Ag-RDTs compared to cell culture results, not individual-level kinetics."
+        },
+        {
+          "source_id": "paper-6",
+          "format": "table",
+          "section": "Supplementary Materials",
+          "table": "Table 4",
+          "relevance_quote": "Table 4.** Cohen\u2019s weighted kappa coefficient between the Ag-RDTs and the cell culture results.",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The table provides Cohen's weighted kappa coefficients between Ag-RDTs and cell culture results, which are not individual-level kinetics but rather aggregated statistical measures."
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Supplementary Materials",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Antigen test analysis results for rRT-PCR-positive samples. Positive (filled data point symbols) and negative (empty data point symbols) Ag-RDT results and corresponding log10 RNA copies/mL for the ORF1 gene including mean and standard deviation bars for each test (n = 74). The dotted horizontal line in red indicates the literature-based hypothetical threshold for potential infectivity",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure shows aggregated results for rRT-PCR-positive samples, not individual-level kinetics."
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Supplementary Materials",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Cell culture results in correlation with the log10 RNA copies/mL of the ORF1 gene rRT-PCR reactive samples including mean and standard deviation bars (n = 64, 10 cytotoxic samples excluded).",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure shows aggregated cell culture results correlated with rRT-PCR data, not individual-level kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Supplementary Materials",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Detection and relative quantification of SARS-CoV-2 subgenomic mRNA isoforms in infected Caco2 cells. SARS-CoV-2 sgRNA8 mRNA levels were normalized to human RNaseP.",
+          "status": "budget_limited"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7830733/bin/jcm-10-00328-s001.pdf",
+          "file": "10_3390_jcm10020328/data/5133a5a7ecd1c9d4-jcm-10-00328-s001.pdf",
+          "sha256": "4e78739e09cfd9de69394fbb94caac47204b1a6ba443ee0523822bf94363e06c",
+          "format": ".pdf",
+          "source_id": "file-0",
+          "status": "unsupported_format"
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-3",
+          "format": "table",
+          "section": "Supplementary Materials",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Sensitivity and specificity of the examined SARS-CoV-2 Ag-RDTs in comparison to rRT-PCR. (1) Sensitivity % (PCR-positive samples), (2) specificity % (rRT-PCR-negative samples).",
+          "head": [
+            [
+              "",
+              "RIDA\u00aeQUICK SARS-CoV-2 Antigen(R-Biopharm)",
+              "SARS-CoV-2 Rapid Antigen Test(Roche)",
+              "NADAL\u00ae COVID-19 Ag Test(Nal von Minden)",
+              "SARS-CoV-2 Ag Test(LumiraDx)",
+              "",
+              ""
+            ],
+            [
+              "",
+              "rRT-PCR(Target Gene)",
+              "ORF1",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "(1) Sensitivity",
+              "rRT-PCR positiveall samples",
+              "n = 74",
+              "39.2% (29/74)(28\u201351.2% 95% CI)",
+              "43.2% (32/74)(37.8\u201355.3% 95% CI)",
+              "24.3% (18/74)(15.1\u201335.7% 95% CI)",
+              "50% (37/74)(38.1\u201361.9% 95% CI)"
+            ],
+            [
+              "\u22656 log10RNA copies/mL",
+              "n = 21",
+              "85.7% (18/21)",
+              "100% (21/21)",
+              "76.2% (16/21)",
+              "100% (21/21)",
+              ""
+            ],
+            [
+              "(2) Specificity",
+              "rRT-PCR negative",
+              "n = 26",
+              "96.2% (25/26)(80.4\u201399.9% 95% CI)",
+              "100% (26/26)(86.8\u2013100% 95% CI)",
+              "100% (26/26)(86.8\u2013100% 95% CI)",
+              "100% (26/26)(86.8\u2013100% 95% CI)"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-4",
+          "format": "table",
+          "section": "Supplementary Materials",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Positive test probability (50% and 95%) for the examined Ag-RDTs.",
+          "head": [
+            [
+              "Ag-RDT",
+              "Positive Test with 50% Probability(Values in log10 RNA/mL)",
+              "Positive Test with 95% Probability(Values in log10 RNA/mL)"
+            ],
+            [
+              "R-Biopharm",
+              "5.43 (4.997\u20135.858)",
+              "7.415 (6.499\u20138.475)"
+            ],
+            [
+              "Roche",
+              "5.196 (4.869\u20135.54)",
+              "6.564 (5.874\u20137.239)"
+            ],
+            [
+              "Nal von Minden",
+              "6.099 (5.778\u20136.427)",
+              "7.263 (6.631\u20137.935)"
+            ],
+            [
+              "LumiraDx",
+              "4.875 (4.578\u20135.169)",
+              "5.979 (5.41\u20136.539)"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-5",
+          "format": "table",
+          "section": "Supplementary Materials",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Sensitivity and specificity of the examined SARS-CoV-2 Ag-RDTs. (1) Sensitivity % (cell culture-positive samples), (2) specificity % (cell culture-negative samples).",
+          "head": [
+            [
+              "Cell Culture",
+              "RIDA\u00aeQUICK SARS-CoV-2 Antigen(R-Biopharm)",
+              "SARS-CoV-2 Rapid Antigen Test(Roche)",
+              "NADAL\u00ae COVID-19 Ag Test(Nal von Minden)",
+              "SARS-CoV-2 Ag Test(LumiraDx)",
+              ""
+            ],
+            [
+              "(1)Sensitivity",
+              "n = 34",
+              "61.8% (21/34)(43.6\u201377.8% 95% CI)",
+              "70.6% (24/34)(52.5\u201384.9% 95% CI)",
+              "50% (17/34)(32.4\u201367.6% 95% CI)",
+              "82.4% (28/34)(65.5\u201393.2% 95% CI)"
+            ],
+            [
+              "(2)Specificity",
+              "n = 31",
+              "93.6% (29/31)(78.6\u201399.2% 95% CI)",
+              "77.4% (24/31)(58.9\u201390.4% 95% CI)",
+              "96.8% (30/31)(83.3\u201399.9% 95% CI)",
+              "77.4% (24/31)(58.9\u201390.4% 95% CI)"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-6",
+          "format": "table",
+          "section": "Supplementary Materials",
+          "table": "Table 4",
+          "relevance_quote": "Table 4.** Cohen\u2019s weighted kappa coefficient between the Ag-RDTs and the cell culture results.",
+          "head": [
+            [
+              "",
+              "RIDA\u00aeQUICK SARS-CoV-2Antigen(R-Biopharm)",
+              "SARS-CoV-2 Rapid Antigen Test (Roche)",
+              "NADAL\u00ae COVID-19 Ag Test(Nal von Minden)",
+              "SARS-CoV-2 Ag Test(LumiraDx)"
+            ],
+            [
+              "weighted kappa",
+              "0.545",
+              "0.478",
+              "0.457",
+              "0.599"
+            ],
+            [
+              "standard error",
+              "0.097",
+              "0.108",
+              "0.095",
+              "0.099"
+            ],
+            [
+              "95% CI",
+              "0.354\u20130.735",
+              "0.266\u20130.690",
+              "0.270\u20130.644",
+              "0.404\u20130.794"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Supplementary Materials",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Antigen test analysis results for rRT-PCR-positive samples. Positive (filled data point symbols) and negative (empty data point symbols) Ag-RDT results and corresponding log10 RNA copies/mL for the ORF1 gene including mean and standard deviation bars for each test (n = 74). The dotted horizontal line in red indicates the literature-based hypothetical threshold for potential infectivity",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Supplementary Materials",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Cell culture results in correlation with the log10 RNA copies/mL of the ORF1 gene rRT-PCR reactive samples including mean and standard deviation bars (n = 64, 10 cytotoxic samples excluded).",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-3",
+          "relevance": "other",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "The table contains aggregated sensitivity and specificity data for SARS-CoV-2 Ag-RDTs compared to rRT-PCR, not individual-level kinetics."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "other",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "The table provides positive test probability values for Ag-RDTs, which are not individual-level kinetics but rather aggregated statistical measures."
+        },
+        {
+          "source_id": "paper-5",
+          "relevance": "other",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "The table contains aggregated sensitivity and specificity data for SARS-CoV-2 Ag-RDTs compared to cell culture results, not individual-level kinetics."
+        },
+        {
+          "source_id": "paper-6",
+          "relevance": "other",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "The table provides Cohen's weighted kappa coefficients between Ag-RDTs and cell culture results, which are not individual-level kinetics but rather aggregated statistical measures."
+        },
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "The figure shows aggregated results for rRT-PCR-positive samples, not individual-level kinetics."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "The figure shows aggregated cell culture results correlated with rRT-PCR data, not individual-level kinetics."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.3390/jcm10020328",
+            "error": "dataset URL must use HTTPS on a supported public repository host"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7830733/bin/jcm-10-00328-s001.pdf",
+            "file": "10_3390_jcm10020328/data/5133a5a7ecd1c9d4-jcm-10-00328-s001.pdf",
+            "sha256": "4e78739e09cfd9de69394fbb94caac47204b1a6ba443ee0523822bf94363e06c",
+            "format": ".pdf",
+            "source_id": "file-0"
+          },
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "Supplementary Materials",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Antigen test analysis results for rRT-PCR-positive samples. Positive (filled data point symbols) and negative (empty data point symbols) Ag-RDT results and corresponding log10 RNA copies/mL for the ORF1 gene including mean and standard deviation bars for each test (n = 74). The dotted horizontal line in red indicates the literature-based hypothetical threshold for potential infectivity"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "figure",
+            "section": "Supplementary Materials",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** Cell culture results in correlation with the log10 RNA copies/mL of the ORF1 gene rRT-PCR reactive samples including mean and standard deviation bars (n = 64, 10 cytotoxic samples excluded)."
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "Supplementary Materials",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** Detection and relative quantification of SARS-CoV-2 subgenomic mRNA isoforms in infected Caco2 cells. SARS-CoV-2 sgRNA8 mRNA levels were normalized to human RNaseP."
+          },
+          {
+            "source_id": "paper-3",
+            "format": "table",
+            "section": "Supplementary Materials",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** Sensitivity and specificity of the examined SARS-CoV-2 Ag-RDTs in comparison to rRT-PCR. (1) Sensitivity % (PCR-positive samples), (2) specificity % (rRT-PCR-negative samples)."
+          },
+          {
+            "source_id": "paper-4",
+            "format": "table",
+            "section": "Supplementary Materials",
+            "table": "Table 2",
+            "relevance_quote": "Table 2.** Positive test probability (50% and 95%) for the examined Ag-RDTs."
+          },
+          {
+            "source_id": "paper-5",
+            "format": "table",
+            "section": "Supplementary Materials",
+            "table": "Table 3",
+            "relevance_quote": "Table 3.** Sensitivity and specificity of the examined SARS-CoV-2 Ag-RDTs. (1) Sensitivity % (cell culture-positive samples), (2) specificity % (cell culture-negative samples)."
+          },
+          {
+            "source_id": "paper-6",
+            "format": "table",
+            "section": "Supplementary Materials",
+            "table": "Table 4",
+            "relevance_quote": "Table 4.** Cohen\u2019s weighted kappa coefficient between the Ag-RDTs and the cell culture results."
+          }
+        ]
+      },
+      "last_replan": 0,
+      "last_new_previews": 6,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.3390/jcm10020328",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {},
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Not explicitly assigned or described in the paper",
+        "evidence": [
+          {
+            "quote": "Dry nasopharyngeal swabs were taken from 100 individuals from shared living facilities for screening purposes regardless of their clinical symptoms and then suspended in 2 mL of phosphate-buffered saline (PBS) and incubated for 5 min.",
+            "section": "2. Materials and Methods",
+            "tool_call_id": "reader-0-2"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "Not explicitly assigned or described in the paper",
+        "evidence": [
+          {
+            "quote": "Data is contained within the supplementary material.",
+            "section": "Data Availability Statement",
+            "tool_call_id": "reader-0-4"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {},
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "TimeDays",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "ineligible",
+        "label": "NA",
+        "rule": "R1b: no individual longitudinal kinetics",
+        "deciding": [
+          "granularity"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "on_request",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [],
+      "stop_reason": "no_remaining_targeted_gap"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "Necessary field TimeDays is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing"
+    ],
+    "confidence": {
+      "score": 1.0,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 0,
+        "critic_agreed": true,
+        "unsupported_facts": 0,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": false,
+      "reasons": [],
+      "question": null,
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 22,
+      "by_model": {
+        "qwen3:8b": 11,
+        "qwen3:14b": 10,
+        "gpt-oss:20b": 1
+      },
+      "prompt_tokens": 70471,
+      "output_tokens": 3544,
+      "seconds": 163.85525512695312
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 0,
+      "reflections": [],
+      "debate": [
+        {
+          "round": 0,
+          "cycle": 0,
+          "critic": [
+            {
+              "fact": "in_domain",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "A total of 100 nasopharyngeal swab samples were collected from individuals living in a shared facility regardless of their infection status during a two-week period in November 2020 and were then processed and analyzed by rRT-PCR for SARS-CoV-2.",
+                  "section": "3. Results",
+                  "tool_call_id": "reader-0-5"
+                }
+              ],
+              "argument": "The study measures SARS-CoV-2 pathogen load in individual hosts over time, satisfying the OPKC domain."
+            },
+            {
+              "fact": "empirical",
+              "position": "agree",
+              "proposed_value": "new_data",
+              "evidence": [
+                {
+                  "quote": "Dry nasopharyngeal swabs were taken from 100 individuals from shared living facilities for screening purposes regardless of their clinical symptoms and then suspended in 2 mL of phosphate-buffered saline",
+                  "section": "2. Materials and Methods",
+                  "tool_call_id": "reader-0-2"
+                }
+              ],
+              "argument": "The study collected new clinical samples and performed rRT-PCR and cell culture, constituting new empirical data."
+            },
+            {
+              "fact": "granularity",
+              "position": "agree",
+              "proposed_value": "individual_single_timepoint",
+              "evidence": [
+                {
+                  "quote": "A total of 100 nasopharyngeal swab samples were collected from individuals living in a shared facility regardless of their infection status during a two-week period in November 2020 and were then processed and analyzed by rRT-PCR for SARS-CoV-2.",
+                  "section": "3. Results",
+                  "tool_call_id": "reader-0-5"
+                }
+              ],
+              "argument": "Each individual contributed a single sample; no repeated measures per individual, so granularity is individual_single_timepoint."
+            },
+            {
+              "fact": "data_exists",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "Data is contained within the supplementary material.",
+                  "section": "Data Availability Statement",
+                  "tool_call_id": "reader-0-4"
+                }
+              ],
+              "argument": "The authors state that data are available in supplementary material, indicating existence."
+            },
+            {
+              "fact": "access",
+              "position": "agree",
+              "proposed_value": "public",
+              "evidence": [
+                {
+                  "quote": "Data is contained within the supplementary material.",
+                  "section": "Data Availability Statement",
+                  "tool_call_id": "reader-0-4"
+                }
+              ],
+              "argument": "Supplementary material is publicly accessible via the journal website, so access is public."
+            },
+            {
+              "fact": "kb_relation",
+              "position": "agree",
+              "proposed_value": "unknown",
+              "evidence": [],
+              "argument": "No evidence of a relationship to another KB entry; thus relation is unknown."
+            }
+          ]
+        }
+      ]
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "results"
+        },
+        "result": {
+          "error": "no section 'results'",
+          "sections": [
+            "Title",
+            "Abstract",
+            "1. Introduction",
+            "2. Materials and Methods",
+            "3. Results",
+            "4. Discussion",
+            "Supplementary Materials",
+            "Data Availability Statement",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Data Availability Statement"
+        },
+        "result": "Data is contained within the supplementary material."
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Supplementary Materials"
+        },
+        "result": "The following are available online at https://www.mdpi.com/2077-0383/10/2/328/s1: Figure S1: Generated standard curve for the ORF1 gene using the quantitative SARS-CoV-2 RNA comparison samples. Figure S2: Graphical display of Bayesian logistic regression models fitted to the antigen test results. Table S1: rRT-PCR CT values of tested SARS-CoV-2 quantitative comparison samples. Table S2: Used SARS-CoV-2 Ag-RDT sample volumes and reagent amounts according to the manufacturers\u2019 and study\u2019s protocol. Table S3: SARS-CoV-2 rRT-PCR, SARS-CoV-2 Ag-RDTs and cell culture results for the examined clinical samples. Tables S4\u2013S7: Cohen\u2019s weighted kappa coefficient between the R-Biopharm, Roche, Nal von Minden, or LumiraDx test, respectively, and cell culture results.\n\n**Supplementary material.** Click here for additional data file. (file: jcm-10-00328-s001.pdf)\n\n**Figure 1.** Antigen test analysis results for rRT-PCR-positive samples. Positive (filled data point symbols) and negative (empty data point symbols) Ag-RDT results and corresponding log10 RNA copies/mL for the ORF1 gene including mean and standard deviation bars for each test (n = 74). The dotted horizontal line in red indicates the literature-based hypothetical threshold for potential infectivity (6 log10 RNA copies/mL).\n\n**Figure 2.** Cell culture results in correlation with the log10 RNA copies/mL of the ORF1 gene rRT-PCR reactive samples including mean and standard deviation bars (n = 64, 10 cytotoxic samples excluded).\n\n**Figure 3.** Detection and relative quantification of SARS-CoV-2 subgenomic mRNA isoforms in infected Caco2 cells. SARS-CoV-2 sgRNA8 mRNA levels were normalized to human RNaseP.\n\n**Table 1.** Sensitivity and specificity of the examined SARS-CoV-2 Ag-RDTs in comparison to rRT-PCR. (1) Sensitivity % (PCR-positive samples), (2) specificity % (rRT-PCR-negative samples).\n\n|  | RIDA\u00aeQUICK SARS-CoV-2 Antigen(R-Biopharm) | SARS-CoV-2 Rapid Antigen Test(Roche) | NADAL\u00ae COVID-19 Ag Test(Nal von Minden) | SARS-CoV-2 Ag Test(LumiraDx) |  |  |\n|---|---|---|---|---|---|---|\n|  | rRT-PCR(Target Gene) | ORF1 |  |  |  |  |\n| (1) Sensitivity | rRT-PCR positiveall samples | n = 74 | 39.2% (29/74)(28\u201351.2% 95% CI) | 43.2% (32/74)(37.8\u201355.3% 95% CI) | 24.3% (18/74)(15.1\u201335.7% 95% CI) | 50% (37/74)(38.1\u201361.9% 95% CI) |\n| \u22656 log10RNA copies/mL | n = 21 | 85.7% (18/21) | 100% (21/21) | 76.2% (16/21) | 100% (21/21) |  |\n| (2) Specificity | rRT-PCR negative | n = 26 | 96.2% (25/26)(80.4\u201399.9% 95% CI) | 100% (26/26)(86.8\u2013100% 95% CI) | 100% (26/26)(86.8\u2013100% 95% CI) | 100% (26/26)(86.8\u2013100% 95% CI) |\n\n**Table 2.** Positive test probability (50% and 95%) for the examined Ag-RDTs.\n\n| Ag-RDT | Positive Test with 50% Probability(Values in log10 RNA/mL) | Positive Test with 95% Probability(Values in log10 RNA/mL) |\n|---|---|---|\n| R-Biopharm | 5.43 (4.997\u20135.858) | 7.415 (6.499\u20138.475) |\n| Roche | 5.196 (4.869\u20135.54) | 6.564 (5.874\u20137.239) |\n| Nal von Minden | 6.099 (5.778\u20136.427) | 7.263 (6.631\u20137.935) |\n| LumiraD"
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://www.mdpi.com/2077-0383/10/2/328/s1",
+          "file": "Supplementary Materials",
+          "sheet": "Table S1",
+          "row_offset": 0
+        },
+        "result": {
+          "error": "source is not linked to this paper"
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://www.mdpi.com/2077-0383/10/2/328/s1",
+          "file": "Table S1",
+          "sheet": "Table S1",
+          "row_offset": 0
+        },
+        "result": {
+          "error": "source is not linked to this paper"
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://www.mdpi.com/2077-0383/10/2/328/s1"
+        },
+        "result": {
+          "error": "source is not linked to this paper"
+        }
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Supplementary Materials",
+              "url": "https://www.mdpi.com/2077-0383/10/2/328/s1:"
+            },
+            {
+              "section": "References",
+              "url": "https://covid19.who.int/"
+            },
+            {
+              "section": "References",
+              "url": "https://www.finddx.org/covid-19/pipeline/?avance=Commercialized&type=Rapid+diagnostic+tests&test_target=Antigen&status=all&section=immunoassays&action=default#diag_tab"
+            },
+            {
+              "section": "References",
+              "url": "https://www.who.int/docs/default-source/coronaviruse/whoinhouseassays.pdf?sfvrsn=de3a76aa_2"
+            },
+            {
+              "section": "References",
+              "url": "https://www.who.int/publications/i/item/antigen-detection-in-the-diagnosis-of-sars-cov-2infection-using-rapid-immunoassays"
+            },
+            {
+              "section": "References",
+              "url": "https://www.who.int/publications/m/item/covid-19-target-product-profiles-for-priority-diagnostics-to-support-response-to-the-covid-19-pandemic-v.0.1"
+            },
+            {
+              "section": "References",
+              "url": "https://www.who.int/publications/i/item/criteria-for-releasing-covid-19-patients-from-isolation"
+            },
+            {
+              "section": "References",
+              "url": "https://www.cdc.gov/coronavirus/2019-ncov/hcp/duration-isolation.html"
+            },
+            {
+              "section": "References",
+              "url": "https://www.ecdc.europa.eu/sites/default/files/documents/Options-use-of-rapid-antigen-tests-for-COVID-19.pdf"
+            },
+            {
+              "section": "Supplementary material",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7830733/bin/jcm-10-00328-s001.pdf"
+            }
+          ],
+          "data_availability_statement": "Data is contained within the supplementary material."
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "1. Introduction",
+          "2. Materials and Methods",
+          "3. Results",
+          "4. Discussion",
+          "Supplementary Materials",
+          "Data Availability Statement",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "2. Materials and Methods"
+        },
+        "result": "### 2.1. rRT-PCR Analysis of Clinical Swab Samples and Intracellular RNA from Infected Cells\n\nDry nasopharyngeal swabs were taken from 100 individuals from shared living facilities for screening purposes regardless of their clinical symptoms and then suspended in 2 mL of phosphate-buffered saline (PBS) and incubated for 5 min. A total of 500 \u00b5L of the swab dilution was mixed with PCR lysis buffer (1:1 ratio) then transferred to barcoded tubes and subjected to rRT-PCR-analysis on the Cobas 6800 system (Roche Diagnostics International AG, Rotkreuz, Switzerland) system. The Cobas SARS-CoV-2 master mix was supplemented with an internal RNA control and primer\u2013probe sets targeting ORF1 and E-gene according to the manufacturer\u2019s protocol.\n\nIntracellular RNA was isolated using RLT buffer (Qiagen, Hilden, Germany) and the RNeasy 96 HT Kit (Qiagen, Hilden, Germany) according to the manufacturer\u2019s instructions. Subsequently, one-step rRT-PCR was performed on a CFX96 Real-Time System, a C1000 Touch Thermal Cycler, and the LightCycler\u00ae Multiplex RNA Virus Master (Roche Diagnostics GmbH, Mannheim, Germany), as described elsewhere [18]. To detect SARS-CoV-2 sgRNA8, the following primer pair and probe were used: sgRNA8-F: 5\u2019-ACCAACTTTCGATCTCTTGTAGA-3\u2032; sgRNA8-R: 5\u2032-GCTCACAAGTAGCGAGTGTT-3\u2032; sgRNA8-P: 5\u2032-CTGTTCTCTAAACGAACATGAAAATTATTC-3\u2032 (HEX-BHQ2). Concomitantly, an input control targeting the human RNaseP gene (RPP30) was used in the multiplex to monitor the input of human nucleic acids (RPP30-F: 5\u2032-AGATTTGGACCTGCGAGCG-3\u2032; RPP30-R: 5\u2032- GAGCGGCTGTCTCCACAAGT-3\u2032; RPP30-P: 5\u2032-TTCTGACCTGAAGGCTCTGCGCG-3\u2032(Cy5-BHQ3)) [19].\n\n### 2.2. Defining an rRT-PCR CT-Value Range for Potential Infectious Samples\n\nThree quantitative comparison samples containing 105, 106, and 107 SARS-CoV-2 (BetaCoV/Munich/ChVir984/2020) RNA copies/mL were used to generate a standard curve and to calculate the viral RNA copies/mL (Table S1 and Figure S1). The comparison samples were provided by INSTAND e.V. In total, 10 aliquots of each suspension were tested on two different days (5 aliquots/day) to verify the intra- and inter-assay reproducibility.\n\n### 2.3. Chemical Inactivation of Cell Culture Supernatants\n\nTo test the lysis buffers included in the respective Ag-RDT kits, SARS-CoV-2 containing supernatant was mixed 1:1 with the respective lysis buffers and incubated for 10 min at ambient temperature. The mixture was further diluted and added to Caco-2 cells, as described previously [20]. The RNA from the infected cells was then used to assess the effectiveness of the inactivation.\n\n### 2.4. Antigen-Detecting Rapid Diagnostic Tests (Ag-RDTs)\n\nAliquots of specimen-swab dilutions in PBS were tested within 24 h using four different SARS-CoV-2 Ag-RDTs, including three lateral flow assays and one microfluidic immunofluorescence assay: RIDA\u00aeQUICK SARS-CoV-2 Antigen (R-Biopharm AG, Darmstadt, Germany), SARS-CoV-2 Rapid Antigen Test (Roche Diagnostics GmbH, Mannheim, Germany), NADAL\u00ae COVID-19 Ag Test (tes"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level longitudinal data SARS-CoV-2 pathogen load viral load time infection symptom onset infectivity markers cell culture results"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Data Availability Statement"
+        },
+        "result": "Data is contained within the supplementary material."
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "3. Results"
+        },
+        "result": "A total of 100 nasopharyngeal swab samples were collected from individuals living in a shared facility regardless of their infection status during a two-week period in November 2020 and were then processed and analyzed by rRT-PCR for SARS-CoV-2. A total of 74 samples tested positive, with primers targeting the ORF1 gene (Table S3). The cycle threshold (CT) values ranged between 22.13 and 36.46, corresponding to 7.1 to 2.73 log10 RNA copies/mL. In parallel, the samples were subjected to Ag-RDTs using four different assays. The overall detection sensitivity ranged between 24.3% and 50% for the rRT-PCR-positive (n = 74) samples (Table 1). All the tests were performed with a high specificity for the rRT-PCR-negative specimens (n = 26) (96.2\u2013100%) (Table 1).\n\nIn terms of sensitivity within the range of potentially infectious samples (\u22656 log10 RNA copies/mL), the LumiraDx and Roche tests demonstrated the highest sensitivity of 100%, the R-Biopharm showed a 85.7% sensitivity, and the Nal von Minden showed a 76.2% sensitivity. The distribution of SARS-CoV-2 RNA copies in the test samples across all the Ag-RDTs products is shown in Figure 1.\n\nRegarding the comparative analysis of different Ag-RDTs with respect to their detection limits, we trained a binary logistic regression model as described previously [23] and performed an analysis for each Ag-RDT to determine the RNA concentrations at which the test gives a positive result with 50% and 95% probability (Table 2 and Figure S2). In this training model, LumiraDx achieved a positive test with a 95% probability at 5.979 log10 RNA copies/mL, which is considered to be the potential infectivity threshold.\n\nFor samples within the estimated infectious range for the ORF1 gene (>6 log10 RNA copies/mL), the cell culture test infectivity was 90.5% (19/21). However, for a fraction of samples with a lower viral load than the hypothetical threshold of potential infectivity, the cell culture test was also positive: 32.6% (14/43, excluding 10 cytotoxic samples). The cell culture results in correlation with the log10 RNA copies/mL of the ORF1 gene-reactive samples are shown in Figure 2.\n\nThe sensitivity and specificity of the examined SARS-CoV-2 Ag-RDT in correlation with cell culture testing are shown in Table 3. One additional ORF1 gene-negative and E-gene and cell culture test-positive sample (Sample 75) was included in the following analyses. The LumiraDx test demonstrated the highest sensitivity of 82.4% (65.5\u201393.2% 95% CI), followed by the Roche test with 70.6% (52.5\u201384.9%, 95% CI), the R-Biopharm test with 61.8% (43.6\u201377.8%, 95% CI), and the Nal von Minden test with 50% (32.4\u201367.6%, 95% CI). The Nal von Minden test showed the highest specificity of 96.8% (83.3\u201399.9%, 95% CI), followed by the R-Biopharm test with 93.6% (78.6\u201399.2%, 95% CI), and the Roche and LumiraDx test(s) both with 77.4% (58.9\u201390.4%, 95% CI).\n\nCohen\u2019s weighted kappa coefficient between the Ag-RDTs and cell culture results showed a moderate agree"
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "2. Materials and Methods"
+        },
+        "result": "### 2.1. rRT-PCR Analysis of Clinical Swab Samples and Intracellular RNA from Infected Cells\n\nDry nasopharyngeal swabs were taken from 100 individuals from shared living facilities for screening purposes regardless of their clinical symptoms and then suspended in 2 mL of phosphate-buffered saline (PBS) and incubated for 5 min. A total of 500 \u00b5L of the swab dilution was mixed with PCR lysis buffer (1:1 ratio) then transferred to barcoded tubes and subjected to rRT-PCR-analysis on the Cobas 6800 system (Roche Diagnostics International AG, Rotkreuz, Switzerland) system. The Cobas SARS-CoV-2 master mix was supplemented with an internal RNA control and primer\u2013probe sets targeting ORF1 and E-gene according to the manufacturer\u2019s protocol.\n\nIntracellular RNA was isolated using RLT buffer (Qiagen, Hilden, Germany) and the RNeasy 96 HT Kit (Qiagen, Hilden, Germany) according to the manufacturer\u2019s instructions. Subsequently, one-step rRT-PCR was performed on a CFX96 Real-Time System, a C1000 Touch Thermal Cycler, and the LightCycler\u00ae Multiplex RNA Virus Master (Roche Diagnostics GmbH, Mannheim, Germany), as described elsewhere [18]. To detect SARS-CoV-2 sgRNA8, the following primer pair and probe were used: sgRNA8-F: 5\u2019-ACCAACTTTCGATCTCTTGTAGA-3\u2032; sgRNA8-R: 5\u2032-GCTCACAAGTAGCGAGTGTT-3\u2032; sgRNA8-P: 5\u2032-CTGTTCTCTAAACGAACATGAAAATTATTC-3\u2032 (HEX-BHQ2). Concomitantly, an input control targeting the human RNaseP gene (RPP30) was used in the multiplex to monitor the input of human nucleic acids (RPP30-F: 5\u2032-AGATTTGGACCTGCGAGCG-3\u2032; RPP30-R: 5\u2032- GAGCGGCTGTCTCCACAAGT-3\u2032; RPP30-P: 5\u2032-TTCTGACCTGAAGGCTCTGCGCG-3\u2032(Cy5-BHQ3)) [19].\n\n### 2.2. Defining an rRT-PCR CT-Value Range for Potential Infectious Samples\n\nThree quantitative comparison samples containing 105, 106, and 107 SARS-CoV-2 (BetaCoV/Munich/ChVir984/2020) RNA copies/mL were used to generate a standard curve and to calculate the viral RNA copies/mL (Table S1 and Figure S1). The comparison samples were provided by INSTAND e.V. In total, 10 aliquots of each suspension were tested on two different days (5 aliquots/day) to verify the intra- and inter-assay reproducibility.\n\n### 2.3. Chemical Inactivation of Cell Culture Supernatants\n\nTo test the lysis buffers included in the respective Ag-RDT kits, SARS-CoV-2 containing supernatant was mixed 1:1 with the respective lysis buffers and incubated for 10 min at ambient temperature. The mixture was further diluted and added to Caco-2 cells, as described previously [20]. The RNA from the infected cells was then used to assess the effectiveness of the inactivation.\n\n### 2.4. Antigen-Detecting Rapid Diagnostic Tests (Ag-RDTs)\n\nAliquots of specimen-swab dilutions in PBS were tested within 24 h using four different SARS-CoV-2 Ag-RDTs, including three lateral flow assays and one microfluidic immunofluorescence assay: RIDA\u00aeQUICK SARS-CoV-2 Antigen (R-Biopharm AG, Darmstadt, Germany), SARS-CoV-2 Rapid Antigen Test (Roche Diagnostics GmbH, Mannheim, Germany), NADAL\u00ae COVID-19 Ag Test (tes"
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.3390/jcm10020328",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7830733/bin/jcm-10-00328-s001.pdf",
+              "file": "10_3390_jcm10020328/data/5133a5a7ecd1c9d4-jcm-10-00328-s001.pdf",
+              "sha256": "4e78739e09cfd9de69394fbb94caac47204b1a6ba443ee0523822bf94363e06c",
+              "format": ".pdf",
+              "source_id": "file-0"
+            },
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "Supplementary Materials",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Antigen test analysis results for rRT-PCR-positive samples. Positive (filled data point symbols) and negative (empty data point symbols) Ag-RDT results and corresponding log10 RNA copies/mL for the ORF1 gene including mean and standard deviation bars for each test (n = 74). The dotted horizontal line in red indicates the literature-based hypothetical threshold for potential infectivity"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "Supplementary Materials",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Cell culture results in correlation with the log10 RNA copies/mL of the ORF1 gene rRT-PCR reactive samples including mean and standard deviation bars (n = 64, 10 cytotoxic samples excluded)."
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Supplementary Materials",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** Detection and relative quantification of SARS-CoV-2 subgenomic mRNA isoforms in infected Caco2 cells. SARS-CoV-2 sgRNA8 mRNA levels were normalized to human RNaseP."
+            },
+            {
+              "source_id": "paper-3",
+              "format": "table",
+              "section": "Supplementary Materials",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Sensitivity and specificity of the examined SARS-CoV-2 Ag-RDTs in comparison to rRT-PCR. (1) Sensitivity % (PCR-positive samples), (2) specificity % (rRT-PCR-negative samples)."
+            },
+            {
+              "source_id": "paper-4",
+              "format": "table",
+              "section": "Supplementary Materials",
+              "table": "Table 2",
+              "relevance_quote": "Table 2.** Positive test probability (50% and 95%) for the examined Ag-RDTs."
+            },
+            {
+              "source_id": "paper-5",
+              "format": "table",
+              "section": "Supplementary Materials",
+              "table": "Table 3",
+              "relevance_quote": "Table 3.** Sensitivity and specificity of the examined SARS-CoV-2 Ag-RDTs. (1) Sensitivity % (cell culture-positive samples), (2) specificity % (cell culture-negative samples)."
+            },
+            {
+              "source_id": "paper-6",
+              "format": "table",
+              "section": "Supplementary Materials",
+              "table": "Table 4",
+              "relevance_quote": "Table 4.** Cohen\u2019s weighted kappa coefficient between the Ag-RDTs and the cell culture results."
+            }
+          ]
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (Single cohort, clear methods, and data availability statement.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 7 tool calls -> data_exists=maybe, access=on_request",
+      "reader: 6 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 6 previews; 0 verified sources; budget_limited",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1b: no individual longitudinal kinetics)",
+      "critic: agrees with all label-deciding facts",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1b: no individual longitudinal kinetics)",
+      "gate: auto-accept"
+    ]
+  },
+  "data_acquisition": null,
+  "error": null
+}

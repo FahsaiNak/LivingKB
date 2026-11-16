@@ -1,0 +1,1198 @@
+{
+  "doi": "10.1126/science.1086616",
+  "status": "pending_recovery",
+  "preparation": {
+    "doi": "10.1126/science.1086616",
+    "requested_doi": "10.1126/science.1086616",
+    "paper_id": "10_1126_science_1086616",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": true,
+    "fidelity": 1.0,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1126_science_1086616.json",
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1126_science_1086616-2557bf6c",
+    "created_at": "2026-11-16T03:06:56+00:00",
+    "paper_id": "10_1126_science_1086616",
+    "paper": {
+      "doi": "10.1126/science.1086616",
+      "title": "Transmission dynamics and control of severe acute respiratory syndrome",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "urn:sha256:25d95b1849142e940bd9e6f6297dc4c8cf5745927e3c0ffbb2dcc74e35b68478",
+      "retrieved_at": "2026-11-13T22:26:28Z",
+      "content_hash": "sha256:f9940f7d124b9986ae08f8966056411e6b20dfcc0a32f4b4c9f089271532ab9f"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: evidence or access verification unresolved"
+    },
+    "proposed_label": null,
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "required_fields",
+        "facts": [
+          "Pathogen",
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "detail": "Required fields unresolved after targeted retries: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies"
+      },
+      {
+        "code": "unsupported_facts",
+        "facts": [
+          "empirical",
+          "granularity",
+          "in_domain"
+        ],
+        "detail": "unsupported after re-plans: in_domain, empirical, granularity"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "empirical",
+          "granularity",
+          "in_domain"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "recovery_needed",
+      "tasks": [
+        {
+          "type": "recover_field_evidence",
+          "fields": [
+            "Pathogen",
+            "TimeDays",
+            "Biomarker",
+            "BiomarkerQuantity",
+            "AssayType",
+            "Units",
+            "IndivID",
+            "IndivSpecies"
+          ],
+          "status": "queued",
+          "question": "Inspect selected source headers, footnotes and methods for: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies."
+        },
+        {
+          "type": "recover_deciding_evidence",
+          "fields": [
+            "empirical",
+            "granularity",
+            "in_domain"
+          ],
+          "status": "queued",
+          "question": "Retrieve evidence for deciding facts: empirical, granularity, in_domain."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-6"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-6"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "no",
+        "evidence": [
+          {
+            "quote": "This study focuses on the transmission dynamics and control of SARS, using mathematical modeling and epidemiological data to analyze the spread of the disease.",
+            "section": "Abstract",
+            "tool_call_id": "reader-reconcile1-1"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "model_only",
+        "evidence": [
+          {
+            "quote": "The study uses mathematical models to simulate the transmission of SARS and evaluate control strategies, without presenting new empirical data on pathogen levels in hosts or vectors.",
+            "section": "Abstract",
+            "tool_call_id": "reader-reconcile1-1"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "aggregate",
+        "evidence": [
+          {
+            "quote": "The study analyzes aggregated epidemiological data, such as case counts and transmission rates, rather than individual-level measurements or longitudinal data.",
+            "section": "Abstract",
+            "tool_call_id": "reader-reconcile1-1"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "missing",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Title",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** 90% credible intervals for the value of _R_ from stochastic simulations for four target values. Technical details are given in ( _11_ ).",
+          "error": "preview needs a header and repeated measurements",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Quantitative epidemiology of SARS as reported from Singapore. ( **A** ) Epidemic curve for cases reported up to 5 May 2003. ( **B** ) The number of secondary cases infected by an index case reported by week (mean indicated by circles; minimum and maximum indicated by error bars); horizontal line indicates 1, the minimum for epidemic growth. ( **C** ) Time from onset of symptoms until h",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 1 describes epidemiological data rather than individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Estimated values of the reproductive number for SARS in the absence of specific control measures for a range of serial intervals from 4 to 15 days (SOM Text). Figure assumes _f_ \ufffd 0.3 or 0.7; see fig. S1 for sensitivity analysis for different values of _f_ . Green represents estimated _R_ values for _Y_ (41 days) \ufffd 425; red, _Y_ (63 days) \ufffd 1358; magenta, _Y_ (185 days) \ufffd 7919; and blu",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 2 presents estimated reproductive numbers and sensitivity analysis, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Marginal posterior distribution of _R_ under the Bayesian procedure ( _11_ ) for _Y_ (41 days) \ufffd 425 based on 1000 simulations for each candidate value of _R_ . The most notable feature of the posterior distribution is the considerable right skew, so that although the 90% credible interval spans (1.5, 7.7), the mode is about 2.2 and the expected value is 3.5. Thus, the mode is somewhat",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 3 discusses Bayesian posterior distributions of the reproductive number, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** The probability of an outbreak of SARS in a susceptible population for a range of values of _R_ , approximated by the probability of nonextinction of a branching process ( _22_ ) in which the number of secondary cases is given by a negative binomial distribution with a mean of _R_ and a variance-to-mean ratio ranging from 1 (for which the negative binomial reduces to the Poisson distri",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 4 describes outbreak probabilities and branching processes, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-5",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** Mathematical model for SARS transmission. Susceptible individuals are infected by infectious, undetected individuals and become infectious themselves after a stage of latency. Infectious individuals lose infectiousness by death, recovery, or isolation. No births or deaths from non-SARS causes are considered. When quarantine is implemented, a proportion, _q_ , of new infections are quar",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 5 outlines a mathematical model for SARS transmission, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-6",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 6",
+          "relevance_quote": "Figure 6.** Modeled public-health impact of interventions against SARS including isolation and quarantine. ( **A** ) Contour plot showing values of the reproductive number with interventions, _R_ int, as a function of the proportion of contacts effectively quarantined ( _q_ ) and the reduction in infectiousness achieved by infection control and isolation. The aim of these interventions is to curta",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The source describes a modeled public-health impact of interventions against SARS but does not provide individual-level pathogen kinetics data."
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Title",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** 90% credible intervals for the value of _R_ from stochastic simulations for four target values. Technical details are given in ( _11_ ).",
+          "head": [],
+          "error": "preview needs a header and repeated measurements"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Quantitative epidemiology of SARS as reported from Singapore. ( **A** ) Epidemic curve for cases reported up to 5 May 2003. ( **B** ) The number of secondary cases infected by an index case reported by week (mean indicated by circles; minimum and maximum indicated by error bars); horizontal line indicates 1, the minimum for epidemic growth. ( **C** ) Time from onset of symptoms until h",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Estimated values of the reproductive number for SARS in the absence of specific control measures for a range of serial intervals from 4 to 15 days (SOM Text). Figure assumes _f_ \ufffd 0.3 or 0.7; see fig. S1 for sensitivity analysis for different values of _f_ . Green represents estimated _R_ values for _Y_ (41 days) \ufffd 425; red, _Y_ (63 days) \ufffd 1358; magenta, _Y_ (185 days) \ufffd 7919; and blu",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Marginal posterior distribution of _R_ under the Bayesian procedure ( _11_ ) for _Y_ (41 days) \ufffd 425 based on 1000 simulations for each candidate value of _R_ . The most notable feature of the posterior distribution is the considerable right skew, so that although the 90% credible interval spans (1.5, 7.7), the mode is about 2.2 and the expected value is 3.5. Thus, the mode is somewhat",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** The probability of an outbreak of SARS in a susceptible population for a range of values of _R_ , approximated by the probability of nonextinction of a branching process ( _22_ ) in which the number of secondary cases is given by a negative binomial distribution with a mean of _R_ and a variance-to-mean ratio ranging from 1 (for which the negative binomial reduces to the Poisson distri",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-5",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** Mathematical model for SARS transmission. Susceptible individuals are infected by infectious, undetected individuals and become infectious themselves after a stage of latency. Infectious individuals lose infectiousness by death, recovery, or isolation. No births or deaths from non-SARS causes are considered. When quarantine is implemented, a proportion, _q_ , of new infections are quar",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-6",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 6",
+          "relevance_quote": "Figure 6.** Modeled public-health impact of interventions against SARS including isolation and quarantine. ( **A** ) Contour plot showing values of the reproductive number with interventions, _R_ int, as a function of the proportion of contacts effectively quarantined ( _q_ ) and the reduction in infectiousness achieved by infection control and isolation. The aim of these interventions is to curta",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 1 describes epidemiological data rather than individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 2 presents estimated reproductive numbers and sensitivity analysis, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 3 discusses Bayesian posterior distributions of the reproductive number, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 4 describes outbreak probabilities and branching processes, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-5",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 5 outlines a mathematical model for SARS transmission, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-6",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The source describes a modeled public-health impact of interventions against SARS but does not provide individual-level pathogen kinetics data."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.1126/science.1086616",
+            "error": "source page HTTP 403: https://doi.org/10.1126/science.1086616"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Quantitative epidemiology of SARS as reported from Singapore. ( **A** ) Epidemic curve for cases reported up to 5 May 2003. ( **B** ) The number of secondary cases infected by an index case reported by week (mean indicated by circles; minimum and maximum indicated by error bars); horizontal line indicates 1, the minimum for epidemic growth. ( **C** ) Time from onset of symptoms until h"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "table",
+            "section": "Title",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** 90% credible intervals for the value of _R_ from stochastic simulations for four target values. Technical details are given in ( _11_ )."
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** Estimated values of the reproductive number for SARS in the absence of specific control measures for a range of serial intervals from 4 to 15 days (SOM Text). Figure assumes _f_ \ufffd 0.3 or 0.7; see fig. S1 for sensitivity analysis for different values of _f_ . Green represents estimated _R_ values for _Y_ (41 days) \ufffd 425; red, _Y_ (63 days) \ufffd 1358; magenta, _Y_ (185 days) \ufffd 7919; and blu"
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** Marginal posterior distribution of _R_ under the Bayesian procedure ( _11_ ) for _Y_ (41 days) \ufffd 425 based on 1000 simulations for each candidate value of _R_ . The most notable feature of the posterior distribution is the considerable right skew, so that although the 90% credible interval spans (1.5, 7.7), the mode is about 2.2 and the expected value is 3.5. Thus, the mode is somewhat"
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 4",
+            "relevance_quote": "Figure 4.** The probability of an outbreak of SARS in a susceptible population for a range of values of _R_ , approximated by the probability of nonextinction of a branching process ( _22_ ) in which the number of secondary cases is given by a negative binomial distribution with a mean of _R_ and a variance-to-mean ratio ranging from 1 (for which the negative binomial reduces to the Poisson distri"
+          },
+          {
+            "source_id": "paper-5",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 5",
+            "relevance_quote": "Figure 5.** Mathematical model for SARS transmission. Susceptible individuals are infected by infectious, undetected individuals and become infectious themselves after a stage of latency. Infectious individuals lose infectiousness by death, recovery, or isolation. No births or deaths from non-SARS causes are considered. When quarantine is implemented, a proportion, _q_ , of new infections are quar"
+          },
+          {
+            "source_id": "paper-6",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 6",
+            "relevance_quote": "Figure 6.** Modeled public-health impact of interventions against SARS including isolation and quarantine. ( **A** ) Contour plot showing values of the reproductive number with interventions, _R_ int, as a function of the proportion of contacts effectively quarantined ( _q_ ) and the reduction in infectiousness achieved by infection control and isolation. The aim of these interventions is to curta"
+          }
+        ]
+      },
+      "last_replan": 1,
+      "last_new_previews": 1,
+      "followup_previews": 1,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [],
+          "new_previews": 1
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1126/science.1086616",
+          "error": "source page HTTP 403: https://doi.org/10.1126/science.1086616"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {
+      "DOI": [
+        {
+          "quote": "10.1126/science.1086616",
+          "tool_call_id": "reader-reconcile1-1"
+        }
+      ]
+    },
+    "identifier_assignments": {},
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {
+      "DOI": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "10.1126/science.1086616",
+            "tool_call_id": "reader-reconcile1-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      }
+    },
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "Pathogen",
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "uncertain",
+        "label": "DME",
+        "rule": "Scientific eligibility evidence unresolved",
+        "deciding": [
+          "empirical",
+          "granularity",
+          "in_domain"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "complete",
+      "new_context_hits": 0,
+      "rejected_fields": [],
+      "missing_reasons": {
+        "Pathogen": "The paper does not explicitly identify the pathogen measured in hosts or vectors.",
+        "TimeDays": "The paper does not provide event-relative time measurements for samples.",
+        "Biomarker": "The paper does not describe any specific biomarker measured in hosts or vectors.",
+        "BiomarkerQuantity": "The paper does not report any numeric measurements of biomarkers.",
+        "AssayType": "The paper does not describe any specific assays used for biomarker measurements.",
+        "Units": "The paper does not provide units or scales for any measured biomarkers.",
+        "IndivID": "The paper does not provide individual-level identifiers for hosts or vectors.",
+        "IndivSpecies": "The paper does not explicitly identify the species of hosts or vectors."
+      },
+      "context_tool_call_id": "reader-reconcile1-1",
+      "source_tool_call_ids": [],
+      "evidence_choices": {
+        "Pathogen": [],
+        "TimeDays": [],
+        "Biomarker": [],
+        "BiomarkerQuantity": [],
+        "AssayType": [],
+        "Units": [],
+        "DOI": [
+          {
+            "quote": "10.1126/science.1086616",
+            "tool_call_id": "reader-reconcile1-1",
+            "evidence_id": "DOI:0"
+          }
+        ],
+        "IndivID": [],
+        "IndivSpecies": []
+      }
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "quoted evidence does not describe how often or at what level samples were measured",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "10da67009e0c67c8d2f4055613b5d8ca9a45f4e7c3de720dd68ea17fa4da96e2"
+        }
+      ],
+      "stop_reason": "no_new_evidence"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "in_domain: quote not found in paper: \"This study focuses on the transmission dynamics and control of SARS, using mathe\"",
+      "empirical: quote not found in paper: \"The study uses mathematical models to simulate the transmission of SARS and eval\"",
+      "granularity: quote not found in paper: \"The study analyzes aggregated epidemiological data, such as case counts and tran\"",
+      "Necessary field Pathogen is missing",
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing",
+      "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies.; Retrieve evidence for deciding facts: empirical, granularity, in_domain."
+    ],
+    "confidence": {
+      "score": 0.0,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 1,
+        "critic_agreed": null,
+        "unsupported_facts": 3,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "Required fields unresolved after targeted retries: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies",
+        "unsupported after re-plans: in_domain, empirical, granularity",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies.; Retrieve evidence for deciding facts: empirical, granularity, in_domain.",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 38,
+      "by_model": {
+        "qwen3:8b": 12,
+        "qwen3:14b": 24,
+        "gpt-oss:20b": 2
+      },
+      "prompt_tokens": 106553,
+      "output_tokens": 5084,
+      "seconds": 287.05528020858765
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 1,
+      "reflections": [
+        "The previous attempt failed because the evidence did not specify the frequency or level of sample measurements, which are essential for determining granularity and individual-level data."
+      ],
+      "debate": []
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "abstract"
+        },
+        "result": {
+          "error": "no section 'abstract'",
+          "sections": [
+            "Title"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Title"
+        },
+        "result": "# Transmission dynamics and control of severe acute respiratory syndrome\n\n9. Hong Kong Police Department, _Selection of Daily Reports of SARS Cases_ (unpublished).\n\n### References and Notes\n\n1. J. S. Peiris _et al_ ., _Lancet_ **361** , 1319 (2003).\n\n10. C. A. Donnelly _et al_ ., _Lancet_ , published online 7 May 2003 (http://image.thelancet.com/extras/03art4453web.pdf).\n\n2. N. Lee _et al_ ., _N. Engl. J. Med._ **348** , 1986 (2003).\n\n3. S. M. Poutanen _et al_ ., _N. Engl. J. Med._ **348** , 1995 (2003).\n\n11. See supporting data on _Science_ Online.\n\n12. J. S. M. Peiris _et al_ ., _Lancet_ , published online 9 May 2003 (http://image.thelancet.com/extras/03art4432web.pdf).\n\n4. T. G. Ksiazek _et al_ ., _N. Engl. J. Med._ **348** , 1953 (2003).\n\n5. Michael Smith Genome Sciences Centre (www. bcgsc.ca/bioinfo/SARS).\n\n13. N. M. Ferguson, S. Mallett, H. Jackson, N. Roberts, P. Ward, _J. Antimicrob. Chemother._ **51** , 977 (2003).\n\n6. M. A. Marra _et al_ ., _Science_ **300** , 1399 (2003); published online 1 May 2003 (10.1126/science.1085953).\n\n14. _Outbreak of Severe Acute Respiratory Syndrome (SARS) at Amoy Gardens, Kowloon Bay, Hong Kong, Main Findings of the Investigation_ (Hong Kong Department of Health, 2003).\n\n7. R. M. Anderson, R. M. May, _Infectious Diseases of Humans: Dynamics and Control_ (Oxford Univ. Press, Oxford, 1991).\n\n15. World Health Organization, Communicable Disease Surveillance & Response (www.who.int/csr/sars/ guidelines/en).\n\n8. O. Diekmann, J. A. P. Heesterbeck, _Mathematical Epidemiology of Infectious Diseases: Model Building, Analysis and Interpretation_ ( Wiley, New York, 2002).\n\n16. Supported by the Howard Hughes Medical Institute (S.R., N.M.F.), the Royal Society (A.C.G., N.M.F.), the\n\n### Transmission Dynamics and Control of Severe Acute Respiratory Syndrome\n\nMarc Lipsitch,1 Ted Cohen,1 Ben Cooper,1 James M. Robins,1 Stefan Ma,2 Lyn James,2 Gowri Gopalakrishna,2 Suok Kai Chew,2 Chorh Chuan Tan,2 Matthew H. Samore,3 David Fisman,4,5 Megan Murray1,6 *\n\nSevere acute respiratory syndrome (SARS) is a recently described illness of humans that has spread widely over the past 6 months. With the use of detailed epidemiologic data from Singapore and epidemic curves from other settings, we estimated the reproductive number for SARS in the absence of interventions and in the presence of control efforts. We estimate that a single infectious case of SARS will infect about three secondary cases in a population that has not yet instituted control measures. Public-health efforts to reduce transmission are expected to have a substantial impact on reducing the size of the epidemic.\n\nSARS is a recently described illness of humans with a high case-fatality rate ( _1_ ) that has spread widely since November 2002. Probable cases have been reported in 31 countries, with extensive ongoing transmission in Taiwan and China, continuing transmission in Hong Kong, and major outbreaks that are now under control in Singapore (Fig. 1A) and Vietnam ( _2_ )"
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Title",
+              "url": "http://image.thelancet.com/extras/03art4453web.pdf"
+            },
+            {
+              "section": "Title",
+              "url": "http://image.thelancet.com/extras/03art4432web.pdf"
+            },
+            {
+              "section": "Title",
+              "url": "https://www.science.org/doi/10.1126/science.1086616"
+            },
+            {
+              "section": "Title",
+              "url": "https://www.science.org/help/reprints-and-permissions"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "References and Notes"
+        },
+        "result": {
+          "error": "no section 'References and Notes'",
+          "sections": [
+            "Title"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Title",
+              "url": "http://image.thelancet.com/extras/03art4453web.pdf"
+            },
+            {
+              "section": "Title",
+              "url": "http://image.thelancet.com/extras/03art4432web.pdf"
+            },
+            {
+              "section": "Title",
+              "url": "https://www.science.org/doi/10.1126/science.1086616"
+            },
+            {
+              "section": "Title",
+              "url": "https://www.science.org/help/reprints-and-permissions"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://www.science.org/doi/10.1126/science.1086616"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1126/science.1086616",
+              "error": "source page HTTP 403: https://doi.org/10.1126/science.1086616"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Title",
+              "url": "http://image.thelancet.com/extras/03art4453web.pdf"
+            },
+            {
+              "section": "Title",
+              "url": "http://image.thelancet.com/extras/03art4432web.pdf"
+            },
+            {
+              "section": "Title",
+              "url": "https://www.science.org/doi/10.1126/science.1086616"
+            },
+            {
+              "section": "Title",
+              "url": "https://www.science.org/help/reprints-and-permissions"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-8",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Title"
+        },
+        "result": "# Transmission dynamics and control of severe acute respiratory syndrome\n\n9. Hong Kong Police Department, _Selection of Daily Reports of SARS Cases_ (unpublished).\n\n### References and Notes\n\n1. J. S. Peiris _et al_ ., _Lancet_ **361** , 1319 (2003).\n\n10. C. A. Donnelly _et al_ ., _Lancet_ , published online 7 May 2003 (http://image.thelancet.com/extras/03art4453web.pdf).\n\n2. N. Lee _et al_ ., _N. Engl. J. Med._ **348** , 1986 (2003).\n\n3. S. M. Poutanen _et al_ ., _N. Engl. J. Med._ **348** , 1995 (2003).\n\n11. See supporting data on _Science_ Online.\n\n12. J. S. M. Peiris _et al_ ., _Lancet_ , published online 9 May 2003 (http://image.thelancet.com/extras/03art4432web.pdf).\n\n4. T. G. Ksiazek _et al_ ., _N. Engl. J. Med._ **348** , 1953 (2003).\n\n5. Michael Smith Genome Sciences Centre (www. bcgsc.ca/bioinfo/SARS).\n\n13. N. M. Ferguson, S. Mallett, H. Jackson, N. Roberts, P. Ward, _J. Antimicrob. Chemother._ **51** , 977 (2003).\n\n6. M. A. Marra _et al_ ., _Science_ **300** , 1399 (2003); published online 1 May 2003 (10.1126/science.1085953).\n\n14. _Outbreak of Severe Acute Respiratory Syndrome (SARS) at Amoy Gardens, Kowloon Bay, Hong Kong, Main Findings of the Investigation_ (Hong Kong Department of Health, 2003).\n\n7. R. M. Anderson, R. M. May, _Infectious Diseases of Humans: Dynamics and Control_ (Oxford Univ. Press, Oxford, 1991).\n\n15. World Health Organization, Communicable Disease Surveillance & Response (www.who.int/csr/sars/ guidelines/en).\n\n8. O. Diekmann, J. A. P. Heesterbeck, _Mathematical Epidemiology of Infectious Diseases: Model Building, Analysis and Interpretation_ ( Wiley, New York, 2002).\n\n16. Supported by the Howard Hughes Medical Institute (S.R., N.M.F.), the Royal Society (A.C.G., N.M.F.), the\n\n### Transmission Dynamics and Control of Severe Acute Respiratory Syndrome\n\nMarc Lipsitch,1 Ted Cohen,1 Ben Cooper,1 James M. Robins,1 Stefan Ma,2 Lyn James,2 Gowri Gopalakrishna,2 Suok Kai Chew,2 Chorh Chuan Tan,2 Matthew H. Samore,3 David Fisman,4,5 Megan Murray1,6 *\n\nSevere acute respiratory syndrome (SARS) is a recently described illness of humans that has spread widely over the past 6 months. With the use of detailed epidemiologic data from Singapore and epidemic curves from other settings, we estimated the reproductive number for SARS in the absence of interventions and in the presence of control efforts. We estimate that a single infectious case of SARS will infect about three secondary cases in a population that has not yet instituted control measures. Public-health efforts to reduce transmission are expected to have a substantial impact on reducing the size of the epidemic.\n\nSARS is a recently described illness of humans with a high case-fatality rate ( _1_ ) that has spread widely since November 2002. Probable cases have been reported in 31 countries, with extensive ongoing transmission in Taiwan and China, continuing transmission in Hong Kong, and major outbreaks that are now under control in Singapore (Fig. 1A) and Vietnam ( _2_ )"
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Title"
+        },
+        "result": "# Transmission dynamics and control of severe acute respiratory syndrome\n\n9. Hong Kong Police Department, _Selection of Daily Reports of SARS Cases_ (unpublished).\n\n### References and Notes\n\n1. J. S. Peiris _et al_ ., _Lancet_ **361** , 1319 (2003).\n\n10. C. A. Donnelly _et al_ ., _Lancet_ , published online 7 May 2003 (http://image.thelancet.com/extras/03art4453web.pdf).\n\n2. N. Lee _et al_ ., _N. Engl. J. Med._ **348** , 1986 (2003).\n\n3. S. M. Poutanen _et al_ ., _N. Engl. J. Med._ **348** , 1995 (2003).\n\n11. See supporting data on _Science_ Online.\n\n12. J. S. M. Peiris _et al_ ., _Lancet_ , published online 9 May 2003 (http://image.thelancet.com/extras/03art4432web.pdf).\n\n4. T. G. Ksiazek _et al_ ., _N. Engl. J. Med._ **348** , 1953 (2003).\n\n5. Michael Smith Genome Sciences Centre (www. bcgsc.ca/bioinfo/SARS).\n\n13. N. M. Ferguson, S. Mallett, H. Jackson, N. Roberts, P. Ward, _J. Antimicrob. Chemother._ **51** , 977 (2003).\n\n6. M. A. Marra _et al_ ., _Science_ **300** , 1399 (2003); published online 1 May 2003 (10.1126/science.1085953).\n\n14. _Outbreak of Severe Acute Respiratory Syndrome (SARS) at Amoy Gardens, Kowloon Bay, Hong Kong, Main Findings of the Investigation_ (Hong Kong Department of Health, 2003).\n\n7. R. M. Anderson, R. M. May, _Infectious Diseases of Humans: Dynamics and Control_ (Oxford Univ. Press, Oxford, 1991).\n\n15. World Health Organization, Communicable Disease Surveillance & Response (www.who.int/csr/sars/ guidelines/en).\n\n8. O. Diekmann, J. A. P. Heesterbeck, _Mathematical Epidemiology of Infectious Diseases: Model Building, Analysis and Interpretation_ ( Wiley, New York, 2002).\n\n16. Supported by the Howard Hughes Medical Institute (S.R., N.M.F.), the Royal Society (A.C.G., N.M.F.), the\n\n### Transmission Dynamics and Control of Severe Acute Respiratory Syndrome\n\nMarc Lipsitch,1 Ted Cohen,1 Ben Cooper,1 James M. Robins,1 Stefan Ma,2 Lyn James,2 Gowri Gopalakrishna,2 Suok Kai Chew,2 Chorh Chuan Tan,2 Matthew H. Samore,3 David Fisman,4,5 Megan Murray1,6 *\n\nSevere acute respiratory syndrome (SARS) is a recently described illness of humans that has spread widely over the past 6 months. With the use of detailed epidemiologic data from Singapore and epidemic curves from other settings, we estimated the reproductive number for SARS in the absence of interventions and in the presence of control efforts. We estimate that a single infectious case of SARS will infect about three secondary cases in a population that has not yet instituted control measures. Public-health efforts to reduce transmission are expected to have a substantial impact on reducing the size of the epidemic.\n\nSARS is a recently described illness of humans with a high case-fatality rate ( _1_ ) that has spread widely since November 2002. Probable cases have been reported in 31 countries, with extensive ongoing transmission in Taiwan and China, continuing transmission in Hong Kong, and major outbreaks that are now under control in Singapore (Fig. 1A) and Vietnam ( _2_ )"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title"
+        ]
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": {
+          "error": "no section 'Methods'",
+          "sections": [
+            "Title"
+          ]
+        }
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "References and Notes"
+        },
+        "result": {
+          "error": "no section 'References and Notes'",
+          "sections": [
+            "Title"
+          ]
+        }
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level pathogen load measurements over time"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-0-7",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Title"
+        },
+        "result": "# Transmission dynamics and control of severe acute respiratory syndrome\n\n9. Hong Kong Police Department, _Selection of Daily Reports of SARS Cases_ (unpublished).\n\n### References and Notes\n\n1. J. S. Peiris _et al_ ., _Lancet_ **361** , 1319 (2003).\n\n10. C. A. Donnelly _et al_ ., _Lancet_ , published online 7 May 2003 (http://image.thelancet.com/extras/03art4453web.pdf).\n\n2. N. Lee _et al_ ., _N. Engl. J. Med._ **348** , 1986 (2003).\n\n3. S. M. Poutanen _et al_ ., _N. Engl. J. Med._ **348** , 1995 (2003).\n\n11. See supporting data on _Science_ Online.\n\n12. J. S. M. Peiris _et al_ ., _Lancet_ , published online 9 May 2003 (http://image.thelancet.com/extras/03art4432web.pdf).\n\n4. T. G. Ksiazek _et al_ ., _N. Engl. J. Med._ **348** , 1953 (2003).\n\n5. Michael Smith Genome Sciences Centre (www. bcgsc.ca/bioinfo/SARS).\n\n13. N. M. Ferguson, S. Mallett, H. Jackson, N. Roberts, P. Ward, _J. Antimicrob. Chemother._ **51** , 977 (2003).\n\n6. M. A. Marra _et al_ ., _Science_ **300** , 1399 (2003); published online 1 May 2003 (10.1126/science.1085953).\n\n14. _Outbreak of Severe Acute Respiratory Syndrome (SARS) at Amoy Gardens, Kowloon Bay, Hong Kong, Main Findings of the Investigation_ (Hong Kong Department of Health, 2003).\n\n7. R. M. Anderson, R. M. May, _Infectious Diseases of Humans: Dynamics and Control_ (Oxford Univ. Press, Oxford, 1991).\n\n15. World Health Organization, Communicable Disease Surveillance & Response (www.who.int/csr/sars/ guidelines/en).\n\n8. O. Diekmann, J. A. P. Heesterbeck, _Mathematical Epidemiology of Infectious Diseases: Model Building, Analysis and Interpretation_ ( Wiley, New York, 2002).\n\n16. Supported by the Howard Hughes Medical Institute (S.R., N.M.F.), the Royal Society (A.C.G., N.M.F.), the\n\n### Transmission Dynamics and Control of Severe Acute Respiratory Syndrome\n\nMarc Lipsitch,1 Ted Cohen,1 Ben Cooper,1 James M. Robins,1 Stefan Ma,2 Lyn James,2 Gowri Gopalakrishna,2 Suok Kai Chew,2 Chorh Chuan Tan,2 Matthew H. Samore,3 David Fisman,4,5 Megan Murray1,6 *\n\nSevere acute respiratory syndrome (SARS) is a recently described illness of humans that has spread widely over the past 6 months. With the use of detailed epidemiologic data from Singapore and epidemic curves from other settings, we estimated the reproductive number for SARS in the absence of interventions and in the presence of control efforts. We estimate that a single infectious case of SARS will infect about three secondary cases in a population that has not yet instituted control measures. Public-health efforts to reduce transmission are expected to have a substantial impact on reducing the size of the epidemic.\n\nSARS is a recently described illness of humans with a high case-fatality rate ( _1_ ) that has spread widely since November 2002. Probable cases have been reported in 31 countries, with extensive ongoing transmission in Taiwan and China, continuing transmission in Hong Kong, and major outbreaks that are now under control in Singapore (Fig. 1A) and Vietnam ( _2_ )"
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1126/science.1086616",
+              "error": "source page HTTP 403: https://doi.org/10.1126/science.1086616"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Quantitative epidemiology of SARS as reported from Singapore. ( **A** ) Epidemic curve for cases reported up to 5 May 2003. ( **B** ) The number of secondary cases infected by an index case reported by week (mean indicated by circles; minimum and maximum indicated by error bars); horizontal line indicates 1, the minimum for epidemic growth. ( **C** ) Time from onset of symptoms until h"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "table",
+              "section": "Title",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** 90% credible intervals for the value of _R_ from stochastic simulations for four target values. Technical details are given in ( _11_ )."
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Estimated values of the reproductive number for SARS in the absence of specific control measures for a range of serial intervals from 4 to 15 days (SOM Text). Figure assumes _f_ \ufffd 0.3 or 0.7; see fig. S1 for sensitivity analysis for different values of _f_ . Green represents estimated _R_ values for _Y_ (41 days) \ufffd 425; red, _Y_ (63 days) \ufffd 1358; magenta, _Y_ (185 days) \ufffd 7919; and blu"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** Marginal posterior distribution of _R_ under the Bayesian procedure ( _11_ ) for _Y_ (41 days) \ufffd 425 based on 1000 simulations for each candidate value of _R_ . The most notable feature of the posterior distribution is the considerable right skew, so that although the 90% credible interval spans (1.5, 7.7), the mode is about 2.2 and the expected value is 3.5. Thus, the mode is somewhat"
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 4",
+              "relevance_quote": "Figure 4.** The probability of an outbreak of SARS in a susceptible population for a range of values of _R_ , approximated by the probability of nonextinction of a branching process ( _22_ ) in which the number of secondary cases is given by a negative binomial distribution with a mean of _R_ and a variance-to-mean ratio ranging from 1 (for which the negative binomial reduces to the Poisson distri"
+            },
+            {
+              "source_id": "paper-5",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 5",
+              "relevance_quote": "Figure 5.** Mathematical model for SARS transmission. Susceptible individuals are infected by infectious, undetected individuals and become infectious themselves after a stage of latency. Infectious individuals lose infectiousness by death, recovery, or isolation. No births or deaths from non-SARS causes are considered. When quarantine is implemented, a proportion, _q_ , of new infections are quar"
+            },
+            {
+              "source_id": "paper-6",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 6",
+              "relevance_quote": "Figure 6.** Modeled public-health impact of interventions against SARS including isolation and quarantine. ( **A** ) Contour plot showing values of the reproductive number with interventions, _R_ int, as a function of the proportion of contacts effectively quarantined ( _q_ ) and the reduction in infectiousness achieved by infection control and isolation. The aim of these interventions is to curta"
+            }
+          ]
+        }
+      },
+      {
+        "id": "reader-provenance-0-16-1",
+        "agent": "reader",
+        "tool": "read_data_provenance_context",
+        "args": {},
+        "result": {
+          "paper": {
+            "doi": "10.1126/science.1086616",
+            "title": "Transmission dynamics and control of severe acute respiratory syndrome"
+          },
+          "sections": {
+            "Title": "# Transmission dynamics and control of severe acute respiratory syndrome\n\n9. Hong Kong Police Department, _Selection of Daily Reports of SARS Cases_ (unpublished).\n\n### References and Notes\n\n1. J. S. Peiris _et al_ ., _Lancet_ **361** , 1319 (2003).\n\n10. C. A. Donnelly _et al_ ., _Lancet_ , published online 7 May 2003 (http://image.thelancet.com/extras/03art4453web.pdf).\n\n2. N. Lee _et al_ ., _N. Engl. J. Med._ **348** , 1986 (2003).\n\n3. S. M. Poutanen _et al_ ., _N. Engl. J. Med._ **348** , 1995 (2003).\n\n11. See supporting data on _Science_ Online.\n\n12. J. S. M. Peiris _et al_ ., _Lancet_ , published online 9 May 2003 (http://image.thelancet.com/extras/03art4432web.pdf).\n\n4. T. G. Ksiazek _et al_ ., _N. Engl. J. Med._ **348** , 1953 (2003).\n\n5. Michael Smith Genome Sciences Centre (www. bcgsc.ca/bioinfo/SARS).\n\n13. N. M. Ferguson, S. Mallett, H. Jackson, N. Roberts, P. Ward, _J. Antimicrob. Chemother._ **51** , 977 (2003).\n\n6. M. A. Marra _et al_ ., _Science_ **300** , 1399 (2003); published online 1 May 2003 (10.1126/science.1085953).\n\n14. _Outbreak of Severe Acute Respiratory Syndrome (SARS) at Amoy Gardens, Kowloon Bay, Hong Kong, Main Findings of the Investigation_ (Hong Kong Department of Health, 2003).\n\n7. R. M. Anderson, R. M. May, _Infectious Diseases of Humans: Dynamics and Control_ (Oxford Univ. Press, Oxford, 1991).\n\n15. World Health Organization, Communicable Disease Surveillance & Response (www.who.int/csr/sars/ guidelines/en).\n\n8. O. Diekmann, J. A. P. Heesterbeck, _Mathematical Epidemiology of Infectious Diseases: Model Building, Analysis and Interpretation_ ( Wiley, New York, 2002).\n\n16. Supported by the Howard Hughes Medical Institute (S.R., N.M.F.), the Royal Society (A.C.G., N.M.F.), the\n\n### Transmission Dynamics and Control of Severe Acute Respiratory Syndrome\n\nMarc Lipsitch,1 Ted Cohen,1 Ben Cooper,1 James M. Robins,1 Stefan Ma,2 Lyn James,2 Gowri Gopalakrishna,2 Suok Kai Chew,2 Chorh Chuan Tan,2 Matthew H. Samore,3 David Fisman,4,5 Megan Murray1,6 *\n\nSevere acute respiratory syndrome (SARS) is a recently described illness of humans that has spread widely over the past 6 months. With the use of detailed epidemiologic data from Singapore and epidemic curves from other settings, we estimated the reproductive number for SARS in the absence of interventions and in the presence of control efforts. We estimate that a single infectious case of SARS will infect about three secondary cases in a population that has not yet instituted control measures. Public-health efforts to reduce transmission are expected to have a substantial impact on reducing the size of the epidemic.\n\nSARS is a recently described illness of humans with a high case-fatality rate ( _1_ ) that has spread widely since November 2002. Probable cases have been reported in 31 countries, with extensive ongoing transmission in Taiwan and China, continuing transmission in Hong Kong, and major outbreaks that are now under control in Singapore (Fig. 1A) and Vietnam ( _2_ ). The causative agent of SARS appears to be a novel coronavirus ( _3\u20135_ ).\n\nto assess the likelihood of an outbreak when a case is introduced into a susceptible population, and to draw preliminary conclusions about the impact of control measures.\n\nThe basic reproductive number of an infection, _R_ 0, is defined as the expected number of secondary infectious cases generated by an average infectious case in an entirely susceptible population. This quantity determines the potential for an infectious agent to start an outbreak, the extent of transmission in the absence of control measures, and the ability of control measures to reduce spread. _R_ 0 can be expressed as _R_ 0 \ufffd _kbD_ , where _k_ is the number of contacts each infectious individual has per unit time, _b_ is the probability of transmission per contact between an infectious case and a susceptible person, and _D_ is the mean duration of infectiousness. In contrast to _R_ 0, the effective reproductive number, _R_ , measures the number of secondary cases generated by an infectious case once an epidemic is underway. In the absence of control measures, _R_ \ufffd _R_ 0 _x_ , where _x_ is the proportion of the population susceptible. During the course of an epidemic, _R_ declines because of the depletion of susceptibles in the population and the implementation of specific\n\nWe have used mathematical models of SARS transmission to estimate the infectiousness of SARS from the rate of increase of cases,\n\n1Department of Epidemiology, Harvard School of Public Health, 677 Huntington Avenue, Boston, MA 02115, USA.2 Epidemiology and Disease Control Division, Ministry of Health, College of Medicine Building, 16 College Road, Singapore 169854.3 Department of Medicine, University of Utah, Salt Lake City, UT 84132, USA.4 Department of Clinical Epidemiology and Biostatistics, McMaster University, Hamilton, Ontario L8N 3Z5, Canada. 5City of Hamilton Public Health and Community Service Department, Hamilton, Ontario L8R 3L5, Canada. 6Infectious Disease Unit, Massachusetts General Hospital, 55 Fruit Street, Boston, MA 02114, USA.\n\n*To whom correspondence should be addressed. E- mail: mmurray@hsph.harvard.edu\n\nMedical Research Council (C.F., L.J.A.-R., N.M.F.), and the Wellcome Trust (R.M.A.). We thank the Health, Welfare and Food Bureau, the Department of Health, and the Hospital Authority for primary data collection, collation, and facilitation. Above all, we pay tribute to all frontline health care workers who have been working around the clock at great personal risk to care for SARS patients and keep health records of importance to epidemiological analysis.\n\n### Supporting Online Material\n\nwww.sciencemag.org/cgi/content/full/1086478/DC1 SOM Text References\n\n6 May 2003; accepted 22 May 2003 Published online 23 May 2003; 10.1126/science.1086478\n\nInclude this information when citing this paper.\n\ncontrol measures. To stop an outbreak, _R_ must be maintained below 1.\n\nWe analyzed data on the first 205 probable cases of SARS reported in Singapore to obtain relevant epidemiologic parameters ( _6_ ). The number of secondary SARS cases per index case was highly variable (Fig. 1B) in each week but fell from a mean of 7 for index cases with symptom onset in the first week of the Singapore outbreak to a mean of 1.6 in the second week to a mean below 1 in most weeks thereafter (Fig. 1B) ( _P_ \ufffd .04, Cuzick test for trend). This decline in secondary cases coincided with the application of control measures, including isolation of SARS cases and quarantine of their asymptomatic contacts. Enhanced surveillance of contacts for the development of symptoms resulted in a decline in the time from symptom onset until hospital isolation (Fig. 1C). Because control measures were rapidly applied, there are too few data from Singapore to provide a reliable estimate of _R_ from the period before the institution of control measures.\n\nWe therefore used an alternate approach, estimating _R_ from the rate of exponential growth in the number of cases in several other settings and with the use of data from Singapore on the mean serial interval, defined as the time from the onset of symptoms in an index case to the onset of symptoms in a subsequent case infected by the index patient ( _7_ ). The mean serial interval ( _8_ ) in Singapore was 8.4 days (SD \ufffd 3.8) (Fig. 1E), although, as expected, it was higher for episodes of transmission in which the index case had onset of symptoms in the first 2 weeks of the outbreak before full-scale interventions were in place (Fig. 1F; mean for first 2 weeks was 10.0 days; SD \ufffd 2.8 days).\n\nWith the use of these estimates, we estimated values of _R_ on the basis of the number of cases that had been reported by a particular time, _Y_ ( _t_ ), under four assumptions: (i) _Y_ ( _t_ ) \ufffd 1358 cases reported in Hong Kong on 19 April, _t_ \ufffd 63 days after the first case on 15 February ( _2_ ); (ii) _Y_ ( _t_ ) \ufffd 425 cases reported in Hong Kong on 28 March ( _2_ ), just before the ap"
+          },
+          "source_passages": [
+            "pidemic, of the first 201 probable cases reported, 103 were infected by just five source cases (6). We used the Singapore data and a stochastic transmission model to quantify our uncertainty concerning _R_ attributable to the large variance of the distribution of the number of secondary cases infected by each source case and the uncertainty in that distribution and the serial interval distribution due to sampling variability ( _11_ ). We found that the credible intervals surrounding our deterministic approximations were wide (Table 1 and Fig. 3). This happens in part because superspreading can have a large influence on the early course of the epidemic. Moreover, the occurrence of index cases that produce large numbers of secondary cases is a rare event\n\nwhose frequency is impossible to estimate precisely when the epidemic is in its early phases.\n\nIf there is large variation in the number of secondary cases generated by each index case, the probability that a single introduction of an infectious case into a popu",
+            " (1990).\n\n20. S. F. Dowell, _Emerg. Infect. Dis._ **7** , 369 (2002).\n\n21. M. Lipsitch _et al_ ., unpublished data.\n\n22. S. Karlin, H. M. Taylor, _A First Course in Stochastic Processes_ (Academic Press, San Diego, 1975).\n\n23. We thank N. Gay and the WHO SARS modeling working group for their support, S. Lambert of WHO for facilitating our collaboration, B. Bloom for guidance and encouragement in many aspects of this work, K. McIntosh for an introduction to coronaviruses, and R. Malley for helpful comments. Supported by the Ellison Medical Foundation (M.L.) and NIH grants R01 AI 48935 (M.L.), R21 AI 55825 (M.L. and B.C.), T32 AI07433 ( T.C.), R01 AI 32475 (J.M.R.), and R01 AI 46669(M.M.). The views expressed in this paper do not necessarily represent those of the City of Hamilton.\n\n### Supporting Online Material\n\nwww.sciencemag.org/cgi/content/full/1086616/DC1 SOM Text Figs. S1 and S2 Table S1\n\n8 May 2003; accepted 22 May 2003 Published online 23 May 2003; 10.1126/science.1086616 Include this informa"
+          ],
+          "source_references": [],
+          "candidate_dois": [
+            "10.1126/science.1085953",
+            "10.1126/science.1086478",
+            "10.1126/science.1086616"
+          ]
+        }
+      },
+      {
+        "id": "reader-reconcile0-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1126/science.1086616",
+            "title": "Transmission dynamics and control of severe acute respiratory syndrome"
+          },
+          "snippets": {
+            "Pathogen": [],
+            "IndivSpecies": [],
+            "AssayType": [],
+            "Units": [],
+            "Biomarker": [],
+            "BiomarkerQuantity": [],
+            "TimeDays": [],
+            "IndivID": [],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "reader-1-1",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level measurements pathogen load over time"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-2",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title"
+        ]
+      },
+      {
+        "id": "reader-1-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": {
+          "error": "no section 'Methods'",
+          "sections": [
+            "Title"
+          ]
+        }
+      },
+      {
+        "id": "reader-1-4",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level measurements pathogen load over time"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-5",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title"
+        ]
+      },
+      {
+        "id": "reader-1-6",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level measurements pathogen load over time"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-7",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "pathogen load measurements"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-provenance-1-25-1",
+        "agent": "reader",
+        "tool": "read_data_provenance_context",
+        "args": {},
+        "result": {
+          "paper": {
+            "doi": "10.1126/science.1086616",
+            "title": "Transmission dynamics and control of severe acute respiratory syndrome"
+          },
+          "sections": {
+            "Title": "# Transmission dynamics and control of severe acute respiratory syndrome\n\n9. Hong Kong Police Department, _Selection of Daily Reports of SARS Cases_ (unpublished).\n\n### References and Notes\n\n1. J. S. Peiris _et al_ ., _Lancet_ **361** , 1319 (2003).\n\n10. C. A. Donnelly _et al_ ., _Lancet_ , published online 7 May 2003 (http://image.thelancet.com/extras/03art4453web.pdf).\n\n2. N. Lee _et al_ ., _N. Engl. J. Med._ **348** , 1986 (2003).\n\n3. S. M. Poutanen _et al_ ., _N. Engl. J. Med._ **348** , 1995 (2003).\n\n11. See supporting data on _Science_ Online.\n\n12. J. S. M. Peiris _et al_ ., _Lancet_ , published online 9 May 2003 (http://image.thelancet.com/extras/03art4432web.pdf).\n\n4. T. G. Ksiazek _et al_ ., _N. Engl. J. Med._ **348** , 1953 (2003).\n\n5. Michael Smith Genome Sciences Centre (www. bcgsc.ca/bioinfo/SARS).\n\n13. N. M. Ferguson, S. Mallett, H. Jackson, N. Roberts, P. Ward, _J. Antimicrob. Chemother._ **51** , 977 (2003).\n\n6. M. A. Marra _et al_ ., _Science_ **300** , 1399 (2003); published online 1 May 2003 (10.1126/science.1085953).\n\n14. _Outbreak of Severe Acute Respiratory Syndrome (SARS) at Amoy Gardens, Kowloon Bay, Hong Kong, Main Findings of the Investigation_ (Hong Kong Department of Health, 2003).\n\n7. R. M. Anderson, R. M. May, _Infectious Diseases of Humans: Dynamics and Control_ (Oxford Univ. Press, Oxford, 1991).\n\n15. World Health Organization, Communicable Disease Surveillance & Response (www.who.int/csr/sars/ guidelines/en).\n\n8. O. Diekmann, J. A. P. Heesterbeck, _Mathematical Epidemiology of Infectious Diseases: Model Building, Analysis and Interpretation_ ( Wiley, New York, 2002).\n\n16. Supported by the Howard Hughes Medical Institute (S.R., N.M.F.), the Royal Society (A.C.G., N.M.F.), the\n\n### Transmission Dynamics and Control of Severe Acute Respiratory Syndrome\n\nMarc Lipsitch,1 Ted Cohen,1 Ben Cooper,1 James M. Robins,1 Stefan Ma,2 Lyn James,2 Gowri Gopalakrishna,2 Suok Kai Chew,2 Chorh Chuan Tan,2 Matthew H. Samore,3 David Fisman,4,5 Megan Murray1,6 *\n\nSevere acute respiratory syndrome (SARS) is a recently described illness of humans that has spread widely over the past 6 months. With the use of detailed epidemiologic data from Singapore and epidemic curves from other settings, we estimated the reproductive number for SARS in the absence of interventions and in the presence of control efforts. We estimate that a single infectious case of SARS will infect about three secondary cases in a population that has not yet instituted control measures. Public-health efforts to reduce transmission are expected to have a substantial impact on reducing the size of the epidemic.\n\nSARS is a recently described illness of humans with a high case-fatality rate ( _1_ ) that has spread widely since November 2002. Probable cases have been reported in 31 countries, with extensive ongoing transmission in Taiwan and China, continuing transmission in Hong Kong, and major outbreaks that are now under control in Singapore (Fig. 1A) and Vietnam ( _2_ ). The causative agent of SARS appears to be a novel coronavirus ( _3\u20135_ ).\n\nto assess the likelihood of an outbreak when a case is introduced into a susceptible population, and to draw preliminary conclusions about the impact of control measures.\n\nThe basic reproductive number of an infection, _R_ 0, is defined as the expected number of secondary infectious cases generated by an average infectious case in an entirely susceptible population. This quantity determines the potential for an infectious agent to start an outbreak, the extent of transmission in the absence of control measures, and the ability of control measures to reduce spread. _R_ 0 can be expressed as _R_ 0 \ufffd _kbD_ , where _k_ is the number of contacts each infectious individual has per unit time, _b_ is the probability of transmission per contact between an infectious case and a susceptible person, and _D_ is the mean duration of infectiousness. In contrast to _R_ 0, the effective reproductive number, _R_ , measures the number of secondary cases generated by an infectious case once an epidemic is underway. In the absence of control measures, _R_ \ufffd _R_ 0 _x_ , where _x_ is the proportion of the population susceptible. During the course of an epidemic, _R_ declines because of the depletion of susceptibles in the population and the implementation of specific\n\nWe have used mathematical models of SARS transmission to estimate the infectiousness of SARS from the rate of increase of cases,\n\n1Department of Epidemiology, Harvard School of Public Health, 677 Huntington Avenue, Boston, MA 02115, USA.2 Epidemiology and Disease Control Division, Ministry of Health, College of Medicine Building, 16 College Road, Singapore 169854.3 Department of Medicine, University of Utah, Salt Lake City, UT 84132, USA.4 Department of Clinical Epidemiology and Biostatistics, McMaster University, Hamilton, Ontario L8N 3Z5, Canada. 5City of Hamilton Public Health and Community Service Department, Hamilton, Ontario L8R 3L5, Canada. 6Infectious Disease Unit, Massachusetts General Hospital, 55 Fruit Street, Boston, MA 02114, USA.\n\n*To whom correspondence should be addressed. E- mail: mmurray@hsph.harvard.edu\n\nMedical Research Council (C.F., L.J.A.-R., N.M.F.), and the Wellcome Trust (R.M.A.). We thank the Health, Welfare and Food Bureau, the Department of Health, and the Hospital Authority for primary data collection, collation, and facilitation. Above all, we pay tribute to all frontline health care workers who have been working around the clock at great personal risk to care for SARS patients and keep health records of importance to epidemiological analysis.\n\n### Supporting Online Material\n\nwww.sciencemag.org/cgi/content/full/1086478/DC1 SOM Text References\n\n6 May 2003; accepted 22 May 2003 Published online 23 May 2003; 10.1126/science.1086478\n\nInclude this information when citing this paper.\n\ncontrol measures. To stop an outbreak, _R_ must be maintained below 1.\n\nWe analyzed data on the first 205 probable cases of SARS reported in Singapore to obtain relevant epidemiologic parameters ( _6_ ). The number of secondary SARS cases per index case was highly variable (Fig. 1B) in each week but fell from a mean of 7 for index cases with symptom onset in the first week of the Singapore outbreak to a mean of 1.6 in the second week to a mean below 1 in most weeks thereafter (Fig. 1B) ( _P_ \ufffd .04, Cuzick test for trend). This decline in secondary cases coincided with the application of control measures, including isolation of SARS cases and quarantine of their asymptomatic contacts. Enhanced surveillance of contacts for the development of symptoms resulted in a decline in the time from symptom onset until hospital isolation (Fig. 1C). Because control measures were rapidly applied, there are too few data from Singapore to provide a reliable estimate of _R_ from the period before the institution of control measures.\n\nWe therefore used an alternate approach, estimating _R_ from the rate of exponential growth in the number of cases in several other settings and with the use of data from Singapore on the mean serial interval, defined as the time from the onset of symptoms in an index case to the onset of symptoms in a subsequent case infected by the index patient ( _7_ ). The mean serial interval ( _8_ ) in Singapore was 8.4 days (SD \ufffd 3.8) (Fig. 1E), although, as expected, it was higher for episodes of transmission in which the index case had onset of symptoms in the first 2 weeks of the outbreak before full-scale interventions were in place (Fig. 1F; mean for first 2 weeks was 10.0 days; SD \ufffd 2.8 days).\n\nWith the use of these estimates, we estimated values of _R_ on the basis of the number of cases that had been reported by a particular time, _Y_ ( _t_ ), under four assumptions: (i) _Y_ ( _t_ ) \ufffd 1358 cases reported in Hong Kong on 19 April, _t_ \ufffd 63 days after the first case on 15 February ( _2_ ); (ii) _Y_ ( _t_ ) \ufffd 425 cases reported in Hong Kong on 28 March ( _2_ ), just before the ap"
+          },
+          "source_passages": [
+            "pidemic, of the first 201 probable cases reported, 103 were infected by just five source cases (6). We used the Singapore data and a stochastic transmission model to quantify our uncertainty concerning _R_ attributable to the large variance of the distribution of the number of secondary cases infected by each source case and the uncertainty in that distribution and the serial interval distribution due to sampling variability ( _11_ ). We found that the credible intervals surrounding our deterministic approximations were wide (Table 1 and Fig. 3). This happens in part because superspreading can have a large influence on the early course of the epidemic. Moreover, the occurrence of index cases that produce large numbers of secondary cases is a rare event\n\nwhose frequency is impossible to estimate precisely when the epidemic is in its early phases.\n\nIf there is large variation in the number of secondary cases generated by each index case, the probability that a single introduction of an infectious case into a popu",
+            " (1990).\n\n20. S. F. Dowell, _Emerg. Infect. Dis._ **7** , 369 (2002).\n\n21. M. Lipsitch _et al_ ., unpublished data.\n\n22. S. Karlin, H. M. Taylor, _A First Course in Stochastic Processes_ (Academic Press, San Diego, 1975).\n\n23. We thank N. Gay and the WHO SARS modeling working group for their support, S. Lambert of WHO for facilitating our collaboration, B. Bloom for guidance and encouragement in many aspects of this work, K. McIntosh for an introduction to coronaviruses, and R. Malley for helpful comments. Supported by the Ellison Medical Foundation (M.L.) and NIH grants R01 AI 48935 (M.L.), R21 AI 55825 (M.L. and B.C.), T32 AI07433 ( T.C.), R01 AI 32475 (J.M.R.), and R01 AI 46669(M.M.). The views expressed in this paper do not necessarily represent those of the City of Hamilton.\n\n### Supporting Online Material\n\nwww.sciencemag.org/cgi/content/full/1086616/DC1 SOM Text Figs. S1 and S2 Table S1\n\n8 May 2003; accepted 22 May 2003 Published online 23 May 2003; 10.1126/science.1086616 Include this informa"
+          ],
+          "source_references": [],
+          "candidate_dois": [
+            "10.1126/science.1085953",
+            "10.1126/science.1086478",
+            "10.1126/science.1086616"
+          ]
+        }
+      },
+      {
+        "id": "reader-reconcile1-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 4
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1126/science.1086616",
+            "title": "Transmission dynamics and control of severe acute respiratory syndrome"
+          },
+          "snippets": {
+            "Pathogen": [],
+            "IndivSpecies": [],
+            "AssayType": [],
+            "Units": [],
+            "Biomarker": [],
+            "BiomarkerQuantity": [],
+            "TimeDays": [],
+            "IndivID": [],
+            "DOI": []
+          }
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (Clear methods, explicit data availability, and focused analysis on a single disease.) -> full agent loop",
+      "planner: study_type=other; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 8 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 7 tool calls -> in_domain=unknown, empirical=unknown, granularity=unknown",
+      "inspect_data: 6 previews; 0 verified sources; budget_limited",
+      "resolve_provenance: 0 source origins; KB coverage=not_assessed",
+      "reconcile_fields: 1/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain); UNSUPPORTED granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "planner: study_type=cohort; run ['reader']; reflection: The previous attempt failed because the evidence did not specify the frequency or level of sample measurements, which are essential for determining granularity and individual-level data.",
+      "reader: 7 tool calls -> in_domain=unknown, empirical=unknown, granularity=unknown",
+      "inspect_data: 7 previews; 0 verified sources; complete",
+      "resolve_provenance: 0 source origins; KB coverage=not_assessed",
+      "reconcile_fields: 1/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED in_domain: quote not found in paper: \"This study focuses on the transmission dynamics and control of SARS, using mathe\"; empirical: quote not found in paper: \"The study uses mathematical models to simulate the transmission of SARS and eval\"; granularity: quote not found in paper: \"The study analyzes aggregated epidemiological data, such as case counts and tran\"",
+      "gate: ESCALATE: Required fields unresolved after targeted retries: Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies; unsupported after re-plans: in_domain, empirical, granularity; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1126_science_1086616",
+    "doi": "10.1126/science.1086616",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1126/science.1086616"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "inspect",
+        "url": "https://doi.org/10.1126/science.1086616",
+        "error": "source page HTTP 403: https://doi.org/10.1126/science.1086616"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

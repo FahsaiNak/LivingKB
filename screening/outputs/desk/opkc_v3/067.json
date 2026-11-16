@@ -1,0 +1,672 @@
+{
+  "doi": "10.1093/cid/ciq028",
+  "status": "screened",
+  "preparation": {
+    "doi": "10.1093/cid/ciq028",
+    "requested_doi": "10.1093/cid/ciq028",
+    "paper_id": "10_1093_cid_ciq028",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": true,
+    "fidelity": 1.0,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1093_cid_ciq028.json",
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1093_cid_ciq028-966a6b38",
+    "created_at": "2026-11-16T02:31:27+00:00",
+    "paper_id": "10_1093_cid_ciq028",
+    "paper": {
+      "doi": "10.1093/cid/ciq028",
+      "title": "Serial intervals and the temporal distribution of secondary infections within households of 2009 pandemic influenza A (H1N1): implications for influenza control recommendations",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "urn:sha256:34ec948c9eaa518166568d9f3d536fe818b4ebd94fe2736707cd3cf518c29dc1",
+      "retrieved_at": "2026-11-13T21:20:28Z",
+      "content_hash": "sha256:d16f572af50663629369300f05f83581670365393062789d7114ffe8ef63133a"
+    },
+    "label": {
+      "status": "NA",
+      "derived": "NA",
+      "rule": "R1b: no individual longitudinal kinetics"
+    },
+    "proposed_label": "NA",
+    "final_label": "NA",
+    "review_status": "not_required",
+    "review_reasons": [],
+    "verification_resolution": {
+      "route": "resolved",
+      "tasks": []
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-1"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-4"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "The data analyzed are clinically apparent serial intervals identified in 7 studies with independently collected data on household transmission.",
+            "section": "METHODS"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "reuses_others",
+        "evidence": [
+          {
+            "quote": "The data analyzed are clinically apparent serial intervals identified in 7 studies with independently collected data on household transmission.",
+            "section": "METHODS"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "aggregate",
+        "evidence": [
+          {
+            "quote": "Combining data from the 7 studies, there were data on 277 clinically apparent ARI serial intervals, of which 261 were <7 days in length.",
+            "section": "RESULTS"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "missing",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** The distribution of the clinically apparent serial interval by study based on acute respiratory illness (ARI) (a) and on influenza-like illness (ILI) (b), and the combined distribution of the ARI clinically apparent serial interval based on all studies (c).",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure describes the distribution of serial intervals but does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** The maximum likelihood Weibull distributions for the true serial interval conditional on it being between 1 and Dmax inclusive (a) and the corresponding unconditional distributions (b): for the primary analysis (based on acute respiratory illness [ARI] assuming Dmax 5 7 days) and accompanying analyses (based on ARI assuming Dmax 5 10 days and based on influenza-like illness [ILI] assum",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure presents maximum likelihood Weibull distributions for serial intervals, which are statistical models rather than individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** The estimated distribution of transmission events, relative to the onset of clinical symptoms on the index case obtained from the deconvolution of the maximum likelihood Weibull serial interval distribution: for the primary analysis (based on acute respiratory illness [ARI] assuming Dmax 5 7 days), and accompanying analyses (based on ARI assuming Dmax 5 10 days and based on influenza-l",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure describes the estimated distribution of transmission events relative to symptom onset, which is not individual-level pathogen kinetics."
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** The distribution of the clinically apparent serial interval by study based on acute respiratory illness (ARI) (a) and on influenza-like illness (ILI) (b), and the combined distribution of the ARI clinically apparent serial interval based on all studies (c).",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** The maximum likelihood Weibull distributions for the true serial interval conditional on it being between 1 and Dmax inclusive (a) and the corresponding unconditional distributions (b): for the primary analysis (based on acute respiratory illness [ARI] assuming Dmax 5 7 days) and accompanying analyses (based on ARI assuming Dmax 5 10 days and based on influenza-like illness [ILI] assum",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** The estimated distribution of transmission events, relative to the onset of clinical symptoms on the index case obtained from the deconvolution of the maximum likelihood Weibull serial interval distribution: for the primary analysis (based on acute respiratory illness [ARI] assuming Dmax 5 7 days), and accompanying analyses (based on ARI assuming Dmax 5 10 days and based on influenza-l",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure describes the distribution of serial intervals but does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure presents maximum likelihood Weibull distributions for serial intervals, which are statistical models rather than individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure describes the estimated distribution of transmission events relative to symptom onset, which is not individual-level pathogen kinetics."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.1093/cid/ciq028",
+            "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciq028"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** The distribution of the clinically apparent serial interval by study based on acute respiratory illness (ARI) (a) and on influenza-like illness (ILI) (b), and the combined distribution of the ARI clinically apparent serial interval based on all studies (c)."
+          },
+          {
+            "source_id": "paper-1",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** The maximum likelihood Weibull distributions for the true serial interval conditional on it being between 1 and Dmax inclusive (a) and the corresponding unconditional distributions (b): for the primary analysis (based on acute respiratory illness [ARI] assuming Dmax 5 7 days) and accompanying analyses (based on ARI assuming Dmax 5 10 days and based on influenza-like illness [ILI] assum"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** The estimated distribution of transmission events, relative to the onset of clinical symptoms on the index case obtained from the deconvolution of the maximum likelihood Weibull serial interval distribution: for the primary analysis (based on acute respiratory illness [ARI] assuming Dmax 5 7 days), and accompanying analyses (based on ARI assuming Dmax 5 10 days and based on influenza-l"
+          }
+        ]
+      },
+      "last_replan": 0,
+      "last_new_previews": 3,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1093/cid/ciq028",
+          "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciq028"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {},
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Not applicable; individual-level data are not described in the paper.",
+        "evidence": [
+          {
+            "quote": "The data analyzed are clinically apparent serial intervals identified in 7 studies with independently collected data on household transmission.",
+            "section": "METHODS",
+            "tool_call_id": "reader-0-2"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "Not applicable; StudyID is not described in the paper.",
+        "evidence": [
+          {
+            "quote": "The data analyzed are clinically apparent serial intervals identified in 7 studies with independently collected data on household transmission.",
+            "section": "METHODS",
+            "tool_call_id": "reader-0-2"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {},
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "Pathogen",
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "ineligible",
+        "label": "NA",
+        "rule": "R1b: no individual longitudinal kinetics",
+        "deciding": [
+          "granularity"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [],
+      "stop_reason": "no_remaining_targeted_gap"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "Necessary field Pathogen is missing",
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing"
+    ],
+    "confidence": {
+      "score": 1.0,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 0,
+        "critic_agreed": true,
+        "unsupported_facts": 0,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": false,
+      "reasons": [],
+      "question": null,
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 15,
+      "by_model": {
+        "qwen3:8b": 8,
+        "qwen3:14b": 6,
+        "gpt-oss:20b": 1
+      },
+      "prompt_tokens": 47181,
+      "output_tokens": 2292,
+      "seconds": 113.32140707969666
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 0,
+      "reflections": [],
+      "debate": [
+        {
+          "round": 0,
+          "cycle": 0,
+          "critic": [
+            {
+              "fact": "in_domain",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "The data analyzed are clinically apparent serial intervals identified in 7 studies with independently collected data on household transmission.",
+                  "section": "METHODS",
+                  "tool_call_id": "locator-0-1"
+                }
+              ],
+              "argument": "The study explicitly analyzes serial intervals between index and secondary cases in households, which is pathogen load measured over time in individual hosts."
+            },
+            {
+              "fact": "empirical",
+              "position": "agree",
+              "proposed_value": "new_data",
+              "evidence": [
+                {
+                  "quote": "Combining data from the 7 studies, there were data on 277 clinically apparent ARI serial intervals, of which 261 were <7 days in length.",
+                  "section": "RESULTS",
+                  "tool_call_id": "locator-0-2"
+                }
+              ],
+              "argument": "The paper reports newly collected serial interval data from seven household studies, not a model-only analysis."
+            },
+            {
+              "fact": "granularity",
+              "position": "agree",
+              "proposed_value": "individual_longitudinal",
+              "evidence": [
+                {
+                  "quote": "The data analyzed are clinically apparent serial intervals identified in 7 studies with independently collected data on household transmission.",
+                  "section": "METHODS",
+                  "tool_call_id": "locator-0-1"
+                },
+                {
+                  "quote": "Combining data from the 7 studies, there were data on 277 clinically apparent ARI serial intervals, of which 261 were <7 days in length.",
+                  "section": "RESULTS",
+                  "tool_call_id": "locator-0-2"
+                }
+              ],
+              "argument": "Serial intervals link specific infector\u2013infectee pairs over time, satisfying individual-level longitudinal criteria."
+            },
+            {
+              "fact": "data_exists",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "Combining data from the 7 studies, there were data on 277 clinically apparent ARI serial intervals, of which 261 were <7 days in length.",
+                  "section": "RESULTS",
+                  "tool_call_id": "locator-0-2"
+                }
+              ],
+              "argument": "The paper reports the existence of individual-level serial interval data, even though it is not publicly available."
+            },
+            {
+              "fact": "access",
+              "position": "agree",
+              "proposed_value": "on_request",
+              "evidence": [
+                {
+                  "quote": "The data analyzed are clinically apparent serial intervals identified in 7 studies with independently collected data on household transmission.",
+                  "section": "METHODS",
+                  "tool_call_id": "locator-0-1"
+                }
+              ],
+              "argument": "No public repository or supplementary table is cited; data availability is likely on request."
+            },
+            {
+              "fact": "kb_relation",
+              "position": "agree",
+              "proposed_value": "unknown",
+              "evidence": [
+                {
+                  "quote": "The paper cites several references but does not link to a prior KB entry with the same DOI.",
+                  "section": "References"
+                }
+              ],
+              "argument": "There is no evidence of a prior KB entry; relation is unknown."
+            }
+          ]
+        }
+      ]
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Study Designs \u2013 Case Finding and Data Collection\n\nThe data analyzed are clinically apparent serial intervals identified in 7 studies with independently collected data on household transmission. The sample size given below for each study is the number of clinically apparent serial intervals recorded, excluding any .10 days. (Data from studies .10 days in length become less comparable because of variable durations of followup. This threshold was judged sufficiently long on the basis of the results subsequently obtained.) The observations in which the contact experienced the onset of symptoms on the same day as the onset of symptoms in the index individual (sometimes termed co-primary infections) were also excluded.\n\nAn ARI was defined by the presence of >2 of the following symptoms: fever or feverishness, cough, sore throat, and runny nose. There was no systematic laboratory confirmation of either ARI or ILI among ill contacts. Given that infection with the pH1N1 virus often produced mild illness, the primary analysis was of ARI, with supplementary analyses performed for the data with the stricter ILI definition. (Note that on the basis of our definitions, ILI is a subset of ARI.)\n\nStudy 1: Household Transmission Study Based on Case Report Forms Submitted to CDC (ILI, n 5 66; non-ILI ARI, n 5 18). Early in the epidemic (29 April to 25 May 2009), US state health departments were asked to report all laboratoryconfirmed cases of pH1N1 influenza to the CDC. Persons with illness that met the definition of a confirmed or probable (as acute febrile respiratory illness in a person who tested positive for influenza A virus but negative for human H1 and H3 serotypes, as assessed with the use of reverse-transcriptase polymerase chain reaction) case were interviewed on the basis of the standardized case-report form that included requests for information on the (index) individual\u2019s symptoms and date of the onset of symptoms. Information on symptoms and date of symptom onset (that occurred within 7 days before or after the onset of symptoms in the index individual) was also requested for household members, defined to include any person who had stayed overnight in the house >1 night within 7 days before or after the date of symptom onset in the index individual. A detailed analysis of these data has been published previously [20].\n\nStudy 2: New York City Study of Households of School Students, Faculty, and Staff with Confirmed pH1N1 or ILI (ILI, n 5 73). Household contacts of index cases were surveyed to characterize transmission of pH1N1 within households and to identify potential risk factors for transmission [26]. Index cases were school students, faculty, and staff who had\n\nS124 d CID 2011:52 (Suppl 1) d Donnelly et al.\n\nlaboratory-confirmed pH1N1 infection with onset between 22 April and 30 April or who had an ILI with onset during the peak of the school outbreak, 22 April to 25 April. Letters were sent from the school inviting all households of index ca"
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "Combining data from the 7 studies, there were data on 277 clinically apparent ARI serial intervals, of which 261 were <7 days in length. There were 244 clinically apparent ILI serial intervals, of which 230 were <7 days in length. Figures 1A, 1B, and 1C show the frequency distributions of the clinically apparent serial intervals observed in the 7 studies.\n\n### Primary Analysis: ARI Assuming Dmax 5 7 Days\n\nLikelihood-based goodness-of-fit tests indicated that all 3 parametric forms fitted the observed data well, compared to a single\n\nS126 d CID 2011:52 (Suppl 1) d Donnelly et al.\n\nnonparametric model fitted to all the data sets simultaneously (P . .3). Assuming the Weibull parametric form (which produced a greater maximized likelihood value than did the c or lognormal distributions), the likelihood ratio tests indicated no significant pairwise difference between the studies. The proportion of transmission that arose from sources outside the household was estimated to be 23% (95% CI, 0\u201338%; P 5 .11). The maximum likelihood estimate of the distribution of true serial intervals (conditional on them being >1 day),\n\n**Figure 1.** The distribution of the clinically apparent serial interval by study based on acute respiratory illness (ARI) (a) and on influenza-like illness (ILI) (b), and the combined distribution of the ARI clinically apparent serial interval based on all studies (c).\n\nsimultaneously fitted to the 7 ARI datasets, is presented in Figure 2A. The mean serial interval was 2.9 days (95% CI, 2.6\u20133.3 days).\n\n### Temporal Distribution of Secondary Infections within Households\n\nWhen deconvoluted using a discretized incubation period distribution, the resulting distribution of transmission events by day, relative to symptom onset in the index case, demonstrated that only 18% of within-household transmission happens .2 days after the onset of clinical symptoms and only 5% happens .3 days after onset (Figure 3). Finally, the unconditional distribution of the true serial intervals (ie, the distribution allowing for secondary cases that onset on the same day as the index case or even possibly before the index case) was reconstructed from convolution of the distribution of transmission events and the assumed incubation period (Figure 2B). The mean of the unconditional serial interval distribution was 2.8 days.\n\n**Figure 2.** The maximum likelihood Weibull distributions for the true serial interval conditional on it being between 1 and Dmax inclusive (a) and the corresponding unconditional distributions (b): for the primary analysis (based on acute respiratory illness [ARI] assuming Dmax 5 7 days) and accompanying analyses (based on ARI assuming Dmax 5 10 days and based on influenza-like illness [ILI] assuming Dmax 5 7 days).\n\nPandemic Influenza Serial Intervals d CID 2011:52 (Suppl 1) d S127\n\n**Figure 3.** The estimated distribution of transmission events, relative to the onset of clinical symptoms on the index case obtained from the deconvolution of t"
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "inspect_figure",
+        "args": {
+          "section": "Results",
+          "figure": "1A, 1B, and 1C"
+        },
+        "result": {
+          "error": "named figure caption not found in the validated paper"
+        }
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "References",
+              "url": "http://www.who.int/csr/don/2009_05_"
+            },
+            {
+              "section": "References",
+              "url": "http://www.cdc.gov/H1N1flu/guidance/exclusion.htm"
+            },
+            {
+              "section": "References",
+              "url": "http://www.cdc.gov/h1n1flu/schools/schoolguidance.htm"
+            },
+            {
+              "section": "References",
+              "url": "http://www.cdc.gov/EID/content/16/5/783.htm"
+            },
+            {
+              "section": "References",
+              "url": "http://flusurvey.org.uk"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "METHODS",
+          "RESULTS",
+          "DISCUSSION",
+          "Acknowledgments",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Study Designs \u2013 Case Finding and Data Collection\n\nThe data analyzed are clinically apparent serial intervals identified in 7 studies with independently collected data on household transmission. The sample size given below for each study is the number of clinically apparent serial intervals recorded, excluding any .10 days. (Data from studies .10 days in length become less comparable because of variable durations of followup. This threshold was judged sufficiently long on the basis of the results subsequently obtained.) The observations in which the contact experienced the onset of symptoms on the same day as the onset of symptoms in the index individual (sometimes termed co-primary infections) were also excluded.\n\nAn ARI was defined by the presence of >2 of the following symptoms: fever or feverishness, cough, sore throat, and runny nose. There was no systematic laboratory confirmation of either ARI or ILI among ill contacts. Given that infection with the pH1N1 virus often produced mild illness, the primary analysis was of ARI, with supplementary analyses performed for the data with the stricter ILI definition. (Note that on the basis of our definitions, ILI is a subset of ARI.)\n\nStudy 1: Household Transmission Study Based on Case Report Forms Submitted to CDC (ILI, n 5 66; non-ILI ARI, n 5 18). Early in the epidemic (29 April to 25 May 2009), US state health departments were asked to report all laboratoryconfirmed cases of pH1N1 influenza to the CDC. Persons with illness that met the definition of a confirmed or probable (as acute febrile respiratory illness in a person who tested positive for influenza A virus but negative for human H1 and H3 serotypes, as assessed with the use of reverse-transcriptase polymerase chain reaction) case were interviewed on the basis of the standardized case-report form that included requests for information on the (index) individual\u2019s symptoms and date of the onset of symptoms. Information on symptoms and date of symptom onset (that occurred within 7 days before or after the onset of symptoms in the index individual) was also requested for household members, defined to include any person who had stayed overnight in the house >1 night within 7 days before or after the date of symptom onset in the index individual. A detailed analysis of these data has been published previously [20].\n\nStudy 2: New York City Study of Households of School Students, Faculty, and Staff with Confirmed pH1N1 or ILI (ILI, n 5 73). Household contacts of index cases were surveyed to characterize transmission of pH1N1 within households and to identify potential risk factors for transmission [26]. Index cases were school students, faculty, and staff who had\n\nS124 d CID 2011:52 (Suppl 1) d Donnelly et al.\n\nlaboratory-confirmed pH1N1 infection with onset between 22 April and 30 April or who had an ILI with onset during the peak of the school outbreak, 22 April to 25 April. Letters were sent from the school inviting all households of index ca"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "RESULTS"
+        },
+        "result": "Combining data from the 7 studies, there were data on 277 clinically apparent ARI serial intervals, of which 261 were <7 days in length. There were 244 clinically apparent ILI serial intervals, of which 230 were <7 days in length. Figures 1A, 1B, and 1C show the frequency distributions of the clinically apparent serial intervals observed in the 7 studies.\n\n### Primary Analysis: ARI Assuming Dmax 5 7 Days\n\nLikelihood-based goodness-of-fit tests indicated that all 3 parametric forms fitted the observed data well, compared to a single\n\nS126 d CID 2011:52 (Suppl 1) d Donnelly et al.\n\nnonparametric model fitted to all the data sets simultaneously (P . .3). Assuming the Weibull parametric form (which produced a greater maximized likelihood value than did the c or lognormal distributions), the likelihood ratio tests indicated no significant pairwise difference between the studies. The proportion of transmission that arose from sources outside the household was estimated to be 23% (95% CI, 0\u201338%; P 5 .11). The maximum likelihood estimate of the distribution of true serial intervals (conditional on them being >1 day),\n\n**Figure 1.** The distribution of the clinically apparent serial interval by study based on acute respiratory illness (ARI) (a) and on influenza-like illness (ILI) (b), and the combined distribution of the ARI clinically apparent serial interval based on all studies (c).\n\nsimultaneously fitted to the 7 ARI datasets, is presented in Figure 2A. The mean serial interval was 2.9 days (95% CI, 2.6\u20133.3 days).\n\n### Temporal Distribution of Secondary Infections within Households\n\nWhen deconvoluted using a discretized incubation period distribution, the resulting distribution of transmission events by day, relative to symptom onset in the index case, demonstrated that only 18% of within-household transmission happens .2 days after the onset of clinical symptoms and only 5% happens .3 days after onset (Figure 3). Finally, the unconditional distribution of the true serial intervals (ie, the distribution allowing for secondary cases that onset on the same day as the index case or even possibly before the index case) was reconstructed from convolution of the distribution of transmission events and the assumed incubation period (Figure 2B). The mean of the unconditional serial interval distribution was 2.8 days.\n\n**Figure 2.** The maximum likelihood Weibull distributions for the true serial interval conditional on it being between 1 and Dmax inclusive (a) and the corresponding unconditional distributions (b): for the primary analysis (based on acute respiratory illness [ARI] assuming Dmax 5 7 days) and accompanying analyses (based on ARI assuming Dmax 5 10 days and based on influenza-like illness [ILI] assuming Dmax 5 7 days).\n\nPandemic Influenza Serial Intervals d CID 2011:52 (Suppl 1) d S127\n\n**Figure 3.** The estimated distribution of transmission events, relative to the onset of clinical symptoms on the index case obtained from the deconvolution of t"
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1093/cid/ciq028",
+              "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciq028"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** The distribution of the clinically apparent serial interval by study based on acute respiratory illness (ARI) (a) and on influenza-like illness (ILI) (b), and the combined distribution of the ARI clinically apparent serial interval based on all studies (c)."
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** The maximum likelihood Weibull distributions for the true serial interval conditional on it being between 1 and Dmax inclusive (a) and the corresponding unconditional distributions (b): for the primary analysis (based on acute respiratory illness [ARI] assuming Dmax 5 7 days) and accompanying analyses (based on ARI assuming Dmax 5 10 days and based on influenza-like illness [ILI] assum"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** The estimated distribution of transmission events, relative to the onset of clinical symptoms on the index case obtained from the deconvolution of the maximum likelihood Weibull serial interval distribution: for the primary analysis (based on acute respiratory illness [ARI] assuming Dmax 5 7 days), and accompanying analyses (based on ARI assuming Dmax 5 10 days and based on influenza-l"
+            }
+          ]
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (Single cohort with clear methods and data availability.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 4 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 3 tool calls -> in_domain=yes, empirical=reuses_others, granularity=aggregate",
+      "inspect_data: 3 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1b: no individual longitudinal kinetics)",
+      "critic: agrees with all label-deciding facts",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1b: no individual longitudinal kinetics)",
+      "gate: auto-accept"
+    ]
+  },
+  "data_acquisition": null,
+  "error": null
+}

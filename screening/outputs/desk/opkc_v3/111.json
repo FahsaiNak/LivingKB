@@ -1,0 +1,54 @@
+{
+  "doi": "10.1016/j.sste.2022.100497",
+  "status": "awaiting_full_text",
+  "preparation": {
+    "doi": "10.1016/j.sste.2022.100497",
+    "paper_id": "10_1016_j_sste_2022_100497",
+    "title": "Computationally efficient parameter estimation for spatial individual-level models of infectious disease transmission",
+    "delivered": false,
+    "routes_available": [
+      "pdf",
+      "publisher_pdf"
+    ],
+    "attempts": [
+      {
+        "route": "pdf",
+        "fidelity": 0.429,
+        "chars": 111842,
+        "source_url": "https://atrium.lib.uoguelph.ca/bitstreams/94553d47-db84-4292-8ce1-a5dd93efad09/download",
+        "issues": [
+          {
+            "code": "R2",
+            "severity": "warning",
+            "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+          },
+          {
+            "code": "FIDELITY",
+            "severity": "error",
+            "message": "only 43% of abstract sentences survive verbatim; the screener will reject quotes from damaged text"
+          }
+        ],
+        "failure_type": "content_validation_failed"
+      },
+      {
+        "route": "publisher_pdf",
+        "failure_type": "no_source_found",
+        "error": "no exact-DOI linked publisher PDF found"
+      }
+    ],
+    "failure_types": [
+      "content_validation_failed",
+      "no_source_found"
+    ],
+    "reason": "available full-text routes exhausted; see attempts",
+    "cached": false,
+    "requested_doi": "10.1016/j.sste.2022.100497",
+    "version_checks": [],
+    "status": "awaiting_full_text",
+    "human_request_file": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1016_j_sste_2022_100497.json",
+    "human_question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision)."
+  },
+  "record": null,
+  "data_acquisition": null,
+  "error": "available full-text routes exhausted; see attempts"
+}

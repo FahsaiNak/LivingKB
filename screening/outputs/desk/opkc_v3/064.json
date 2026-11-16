@@ -1,0 +1,1452 @@
+{
+  "doi": "10.1007/978-1-4684-5239-6_7",
+  "status": "pending_review",
+  "preparation": {
+    "doi": "10.1007/978-1-4684-5239-6_7",
+    "requested_doi": "10.1007/978-1-4684-5239-6_7",
+    "paper_id": "10_1007_978_1_4684_5239_6_7",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": true,
+    "fidelity": null,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1007_978_1_4684_5239_6_7.json",
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1007_978_1_4684_5239_6_7-d10cd7c4",
+    "created_at": "2026-11-16T02:23:48+00:00",
+    "paper_id": "10_1007_978_1_4684_5239_6_7",
+    "paper": {
+      "doi": "10.1007/978-1-4684-5239-6_7",
+      "title": "Influenza in Man",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "urn:sha256:98ea48abc774d365e262c448f51a486dc7008f766b1be8b663829b355aaefb78",
+      "retrieved_at": "2026-11-13T22:16:30Z",
+      "content_hash": "sha256:0f2be254258acee62d30313687b96afd867f61c6dba1656848f099dc14043f52"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: unresolved evidence or exclusion; curator must decide"
+    },
+    "proposed_label": "NA",
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "critic_disagreement",
+        "facts": [
+          "in_domain"
+        ],
+        "detail": "rejection label NA without Critic agreement"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "in_domain"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "human_review",
+      "tasks": [
+        {
+          "type": "recover_deciding_evidence",
+          "fields": [
+            "data_exists",
+            "granularity"
+          ],
+          "status": "queued",
+          "question": "Retrieve evidence for deciding facts: data_exists, granularity."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "no",
+        "evidence": [
+          {
+            "tool_call_id": "locator-1-2"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-1-2"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "no",
+        "evidence": [
+          {
+            "quote": "The clinical expression of infection with influenza virus is variable and is partially influenced by the nature of the infecting virus but to a greater extent is modulated by the age, physiological state, and immunologic experience of the host.",
+            "section": "Title"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "model_only",
+        "evidence": [
+          {
+            "quote": "The clinical expression of infection with influenza virus is variable and is partially influenced by the nature of the infecting virus but to a greater extent is modulated by the age, physiological state, and immunologic experience of the host.",
+            "section": "Title"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "aggregate",
+        "evidence": [
+          {
+            "quote": "The clinical expression of infection with influenza virus is variable and is partially influenced by the nature of the infecting virus but to a greater extent is modulated by the age, physiological state, and immunologic experience of the host.",
+            "section": "Title"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 7",
+          "relevance_quote": "Figure 7.** -3. The severity of influenza is the resultant of interacting host and viral determinants.",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 7",
+          "relevance_quote": "Figure 7.** -6. Frequency of signs and symptoms of influenza B in children and young adults. (Data of Le nnon cl aI., 1983; DeStefano, 1982; Wright et aI., 1980; Clark et aI., 1970.)",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 7",
+          "relevance_quote": "Figure 7.** -7. Clinical manifestations of influenza C in a childrens' home. Cases are listed in order of onset. (From Katagiri et al., 1983. Reproduced with permission, _from]. Infect. Dis._ 148:52. Copyright <l'l 1983 by The University of Chicago Press.)",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-5",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 7",
+          "relevance_quote": "Figure 7.** -9. Tracheal epithelium 1 day after the onset of symptoms of influenza. Desquamation of epithelium and exposure of the basement membrane have occurred in some areas. There are \"hyalinization\" and thickening of the basement membrane (arrow), a sparse mononuclear infiltrate, and eosinophilia of the elastic tissue. (From Burch et al. , 1961. Reproduced with permission, from _Am. Rev. Resp",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-6",
+          "format": "table",
+          "section": "Title",
+          "table": "Table 7",
+          "relevance_quote": "Table 7.** -3. Cross-Reactive Iml11unity in Influenza' A Glossary",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-7",
+          "format": "table",
+          "section": "Title",
+          "table": "Table 7",
+          "relevance_quote": "Table 7.** -4. Specificity and Cross Reactivity in Anlibody-Mediated and Cell~Mediated Immune Response in Influenza from Available Data from Human and Mouse Studies",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-8",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 7",
+          "relevance_quote": "Figure 7.** -11. Hemagglutinin antibody response of children to the A/Alaska/6/77(H3N2) cold-adapted reassortant virus, showing kinetics of systemic and secretory antibody response to attenuated influenza virus infection. (From Murphy et aI., 1982. Reproduced with permission, from Infect. Immun. 36:1104 .)",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-9",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 7",
+          "relevance_quote": "Figure 7.** -12. Appearance of factors in antiviral responses in relation to pulmonary virus titers (mouse model). (From Iwasaki and Nozima, 1977. Reproduced with permission, from _J. Immunol. 118:262.)_",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-10",
+          "format": "table",
+          "section": "Title",
+          "table": "Table 7",
+          "relevance_quote": "Table 7.** -5. Relation of Initial Homologous Serum Neutralizing Antibody Titer to Resistance to a Standard Challenge Dose of H3N2 Influenza Virusa",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-11",
+          "format": "table",
+          "section": "Title",
+          "table": "Table 7",
+          "relevance_quote": "Table 7.** -6 illustrates that homologous immunity prevents disease but may not prevent reinfection and that antibody response broadens in specificity following second infection, an observation made earlier in experimental animals (Henle and Lief, 1963).",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-12",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 7",
+          "relevance_quote": "Figure 7.** \u00b713.** (A) Trachea . Normal ciliated epithelium. Hematoxoylin-eosin , x960 . (B) Trachea. **In** patient with influenza virus pneumonia after 2 days of illness, epithelium is only half normal thickness. New epithelial surface has been formed by desquamation of necrotic cells. Acid hydrolysis-thionine SOz-PAS, x 960. (C) Trachea. Only basal cells reo main as epithelial lining; duration ",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-13",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 7",
+          "relevance_quote": "Figure 7.** -13.** **_(Continued)_** perficial flattened cells show cilia. Degeneration of other cells is visible. Influenza virus pneumonia and staphylococcal bronchopneumonia; duration of illness 16 days. Acid hydrolysis-thionine SOz-PAS, x 960. (From Mulder and Hers, 1972. Reproduced with permission, from _Influenza-The Air Passages_ in _Fatal Human Influenza,_ pp. 12, 15, 16, and 49, Wolters-N",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-14",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 7",
+          "relevance_quote": "Figure 7.** -14.** (A) Normal uninfected mouse tracheal epithelium visualized by scanning electron microscopy (x 1050). (B) Tracheal epithelium 24 hr after infection. The scanning electron micrograph reveals loss of serous and ciliated cells; cell debris is seen lying on the epithelial surface, and the basal cell layer is exposed (x 800). (e) Scanning electron micrograph of tracheal epithelium 36 ",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-15",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 7",
+          "relevance_quote": "Figure 7.** -14. _{Continued}_",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-16",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 7",
+          "relevance_quote": "Figure 7.** -15.** Primary influenza virus pneumonia. Hyaline acellular membrane lining alveolar ducts and alveoli of the right upper lobe. Note the relative paucity of inflammatory cells or erythrocytes in the alveoli. Hematoxylin and eosin, x 180. (From Louria et aI. , 1959. Reproduced with permission, from _J. c/in. Invest. 38:236 .)_",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "table",
+          "section": "Title",
+          "table": "Table 7",
+          "relevance_quote": "Table 7.** -1. The Association of Underlying Disease with Pulmonary Complications of Influenza: The Importance of Antecedent Cardiac Disease",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The 'DIseasesyndrome' column likely represents the disease syndrome, which may be used to identify individual cases, while 'of0:umber\\\\,lthCVdIsease' appears to be a count of cases, which are not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 7",
+          "relevance_quote": "Figure 7.** -1. Clinical characteristics of a naturally occurring case of influenza caused by infection of a normal 28-year-old man by AlVictoria(H3N2) influenza virus. The height of each shaded curve is proportional to the magnitude of the corresponding symptom. (From Dolin, 1976. Reproduced with permission, from _Am. Fam. Physician 14:74._",
+          "error": null,
+          "status": "caption_only"
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-2",
+          "format": "table",
+          "section": "Title",
+          "table": "Table 7",
+          "relevance_quote": "Table 7.** -1. The Association of Underlying Disease with Pulmonary Complications of Influenza: The Importance of Antecedent Cardiac Disease",
+          "head": [
+            [
+              "InCIdenceofunderlymgdIsease\""
+            ],
+            [
+              "DIseasesyndrome",
+              ":-.lumberofpallents",
+              "Totalnumberpatients",
+              "of0:umber\\\\,lthCVdIsease",
+              ":\\umber\\\\,lthRHO"
+            ],
+            [
+              "Influenzacomplicatedbybactenalpneumonia",
+              "15",
+              "8\"",
+              "3",
+              "3"
+            ],
+            [
+              "ConcomitantinfluenzaVIruSandbactenalpneumonra",
+              "9",
+              "7\"",
+              "5",
+              "3"
+            ],
+            [
+              "PrrmarymfluenzavIruspneumonra",
+              "6",
+              "6",
+              "6",
+              "-+"
+            ],
+            [
+              "Totals",
+              "30",
+              "21",
+              "14",
+              "10"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 7",
+          "relevance_quote": "Figure 7.** -1. Clinical characteristics of a naturally occurring case of influenza caused by infection of a normal 28-year-old man by AlVictoria(H3N2) influenza virus. The height of each shaded curve is proportional to the magnitude of the corresponding symptom. (From Dolin, 1976. Reproduced with permission, from _Am. Fam. Physician 14:74._",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "DIseasesyndrome",
+          "time_column": "",
+          "value_column": ":-.lumberofpallents",
+          "reason": "The 'DIseasesyndrome' column likely represents the disease syndrome, which may be used to identify individual cases, while ':-.lumberofpallents' appears to represent the number of patients, which is not a pathogen measurement."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "of0:umber\\\\,lthCVdIsease",
+          "time_column": "",
+          "value_column": ":\\umber\\\\,lthRHO",
+          "reason": "The 'of0:umber\\\\,lthCVdIsease' column may represent a count of cases, and ':\\umber\\\\,lthRHO' appears to be a count of patients, which are not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "Totalnumberpatients",
+          "time_column": "",
+          "value_column": "of0:umber\\\\,lthCVdIsease",
+          "reason": "The 'Totalnumberpatients' column likely represents the total number of patients, and 'of0:umber\\\\,lthCVdIsease' appears to be a count of cases, which are not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "of0:umber\\\\,lthCVdIsease",
+          "time_column": "",
+          "value_column": "Totalnumberpatients",
+          "reason": "The 'of0:umber\\\\,lthCVdIsease' column may represent a count of cases, and 'Totalnumberpatients' likely represents the total number of patients, which are not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "DIseasesyndrome",
+          "time_column": "",
+          "value_column": "Totalnumberpatients",
+          "reason": "The 'DIseasesyndrome' column likely represents the disease syndrome, which may be used to identify individual cases, while 'Totalnumberpatients' likely represents the total number of patients, which are not individual-level pathogen kinetic"
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "DIseasesyndrome",
+          "time_column": "",
+          "value_column": "of0:umber\\\\,lthCVdIsease",
+          "reason": "The 'DIseasesyndrome' column likely represents the disease syndrome, which may be used to identify individual cases, while 'of0:umber\\\\,lthCVdIsease' appears to be a count of cases, which are not individual-level pathogen kinetics."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.1007/978-1-4684-5239-6_7",
+            "error": "dataset URL must use HTTPS on a supported public repository host"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 7",
+            "relevance_quote": "Figure 7.** -1. Clinical characteristics of a naturally occurring case of influenza caused by infection of a normal 28-year-old man by AlVictoria(H3N2) influenza virus. The height of each shaded curve is proportional to the magnitude of the corresponding symptom. (From Dolin, 1976. Reproduced with permission, from _Am. Fam. Physician 14:74._"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 7",
+            "relevance_quote": "Figure 7.** -3. The severity of influenza is the resultant of interacting host and viral determinants."
+          },
+          {
+            "source_id": "paper-2",
+            "format": "table",
+            "section": "Title",
+            "table": "Table 7",
+            "relevance_quote": "Table 7.** -1. The Association of Underlying Disease with Pulmonary Complications of Influenza: The Importance of Antecedent Cardiac Disease"
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 7",
+            "relevance_quote": "Figure 7.** -6. Frequency of signs and symptoms of influenza B in children and young adults. (Data of Le nnon cl aI., 1983; DeStefano, 1982; Wright et aI., 1980; Clark et aI., 1970.)"
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 7",
+            "relevance_quote": "Figure 7.** -7. Clinical manifestations of influenza C in a childrens' home. Cases are listed in order of onset. (From Katagiri et al., 1983. Reproduced with permission, _from]. Infect. Dis._ 148:52. Copyright <l'l 1983 by The University of Chicago Press.)"
+          },
+          {
+            "source_id": "paper-5",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 7",
+            "relevance_quote": "Figure 7.** -9. Tracheal epithelium 1 day after the onset of symptoms of influenza. Desquamation of epithelium and exposure of the basement membrane have occurred in some areas. There are \"hyalinization\" and thickening of the basement membrane (arrow), a sparse mononuclear infiltrate, and eosinophilia of the elastic tissue. (From Burch et al. , 1961. Reproduced with permission, from _Am. Rev. Resp"
+          },
+          {
+            "source_id": "paper-6",
+            "format": "table",
+            "section": "Title",
+            "table": "Table 7",
+            "relevance_quote": "Table 7.** -3. Cross-Reactive Iml11unity in Influenza' A Glossary"
+          },
+          {
+            "source_id": "paper-7",
+            "format": "table",
+            "section": "Title",
+            "table": "Table 7",
+            "relevance_quote": "Table 7.** -4. Specificity and Cross Reactivity in Anlibody-Mediated and Cell~Mediated Immune Response in Influenza from Available Data from Human and Mouse Studies"
+          },
+          {
+            "source_id": "paper-8",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 7",
+            "relevance_quote": "Figure 7.** -11. Hemagglutinin antibody response of children to the A/Alaska/6/77(H3N2) cold-adapted reassortant virus, showing kinetics of systemic and secretory antibody response to attenuated influenza virus infection. (From Murphy et aI., 1982. Reproduced with permission, from Infect. Immun. 36:1104 .)"
+          },
+          {
+            "source_id": "paper-9",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 7",
+            "relevance_quote": "Figure 7.** -12. Appearance of factors in antiviral responses in relation to pulmonary virus titers (mouse model). (From Iwasaki and Nozima, 1977. Reproduced with permission, from _J. Immunol. 118:262.)_"
+          },
+          {
+            "source_id": "paper-10",
+            "format": "table",
+            "section": "Title",
+            "table": "Table 7",
+            "relevance_quote": "Table 7.** -5. Relation of Initial Homologous Serum Neutralizing Antibody Titer to Resistance to a Standard Challenge Dose of H3N2 Influenza Virusa"
+          },
+          {
+            "source_id": "paper-11",
+            "format": "table",
+            "section": "Title",
+            "table": "Table 7",
+            "relevance_quote": "Table 7.** -6 illustrates that homologous immunity prevents disease but may not prevent reinfection and that antibody response broadens in specificity following second infection, an observation made earlier in experimental animals (Henle and Lief, 1963)."
+          },
+          {
+            "source_id": "paper-12",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 7",
+            "relevance_quote": "Figure 7.** \u00b713.** (A) Trachea . Normal ciliated epithelium. Hematoxoylin-eosin , x960 . (B) Trachea. **In** patient with influenza virus pneumonia after 2 days of illness, epithelium is only half normal thickness. New epithelial surface has been formed by desquamation of necrotic cells. Acid hydrolysis-thionine SOz-PAS, x 960. (C) Trachea. Only basal cells reo main as epithelial lining; duration "
+          },
+          {
+            "source_id": "paper-13",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 7",
+            "relevance_quote": "Figure 7.** -13.** **_(Continued)_** perficial flattened cells show cilia. Degeneration of other cells is visible. Influenza virus pneumonia and staphylococcal bronchopneumonia; duration of illness 16 days. Acid hydrolysis-thionine SOz-PAS, x 960. (From Mulder and Hers, 1972. Reproduced with permission, from _Influenza-The Air Passages_ in _Fatal Human Influenza,_ pp. 12, 15, 16, and 49, Wolters-N"
+          },
+          {
+            "source_id": "paper-14",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 7",
+            "relevance_quote": "Figure 7.** -14.** (A) Normal uninfected mouse tracheal epithelium visualized by scanning electron microscopy (x 1050). (B) Tracheal epithelium 24 hr after infection. The scanning electron micrograph reveals loss of serous and ciliated cells; cell debris is seen lying on the epithelial surface, and the basal cell layer is exposed (x 800). (e) Scanning electron micrograph of tracheal epithelium 36 "
+          },
+          {
+            "source_id": "paper-15",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 7",
+            "relevance_quote": "Figure 7.** -14. _{Continued}_"
+          },
+          {
+            "source_id": "paper-16",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 7",
+            "relevance_quote": "Figure 7.** -15.** Primary influenza virus pneumonia. Hyaline acellular membrane lining alveolar ducts and alveoli of the right upper lobe. Note the relative paucity of inflammatory cells or erythrocytes in the alveoli. Hematoxylin and eosin, x 180. (From Louria et aI. , 1959. Reproduced with permission, from _J. c/in. Invest. 38:236 .)_"
+          }
+        ]
+      },
+      "last_replan": 1,
+      "last_new_previews": 0,
+      "followup_previews": 0,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [
+            "TimeDays",
+            "Biomarker",
+            "BiomarkerQuantity",
+            "AssayType",
+            "Units",
+            "IndivID",
+            "IndivSpecies"
+          ],
+          "new_previews": 0
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1007/978-1-4684-5239-6_7",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {
+      "Pathogen": [
+        {
+          "quote": "Influenza in Man",
+          "tool_call_id": "reader-reconcile1-1"
+        }
+      ],
+      "DOI": [
+        {
+          "quote": "10.1007/978-1-4684-5239-6_7",
+          "tool_call_id": "reader-reconcile1-1"
+        }
+      ]
+    },
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "No individual-level identifiers are present in the paper or source previews.",
+        "evidence": [
+          {
+            "quote": "The clinical expression of infection with influenza virus is variable and is partially influenced by the nature of the infecting virus but to a greater extent is modulated by the age, physiological state, and immunologic experience of the host.",
+            "section": "Title"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "No study-level identifiers are present in the paper or source previews.",
+        "evidence": [
+          {
+            "quote": "The clinical expression of infection with influenza virus is variable and is partially influenced by the nature of the infecting virus but to a greater extent is modulated by the age, physiological state, and immunologic experience of the host.",
+            "section": "Title"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {
+      "Pathogen": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Influenza in Man",
+            "tool_call_id": "reader-reconcile1-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "DOI": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "10.1007/978-1-4684-5239-6_7",
+            "tool_call_id": "reader-reconcile1-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      }
+    },
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "uncertain",
+        "label": "DME",
+        "rule": "Scientific eligibility evidence unresolved",
+        "deciding": [
+          "granularity"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "complete",
+      "new_context_hits": 0,
+      "rejected_fields": [],
+      "missing_reasons": {
+        "TimeDays": "No evidence of time relative to a documented event was found in the paper or source previews.",
+        "Biomarker": "No evidence of a specific biomarker was found in the paper or source previews.",
+        "BiomarkerQuantity": "No evidence of a specific biomarker quantity was found in the paper or source previews.",
+        "AssayType": "No evidence of an assay type was found in the paper or source previews.",
+        "Units": "No evidence of units for the biomarker quantity was found in the paper or source previews.",
+        "IndivID": "No evidence of individual-level identifiers was found in the paper or source previews.",
+        "IndivSpecies": "No evidence of the species of the measured individual was found in the paper or source previews."
+      },
+      "context_tool_call_id": "reader-reconcile1-1",
+      "source_tool_call_ids": [],
+      "evidence_choices": {
+        "Pathogen": [
+          {
+            "quote": "Influenza in Man",
+            "tool_call_id": "reader-reconcile1-1",
+            "evidence_id": "Pathogen:0"
+          }
+        ],
+        "TimeDays": [],
+        "Biomarker": [],
+        "BiomarkerQuantity": [],
+        "AssayType": [],
+        "Units": [],
+        "DOI": [
+          {
+            "quote": "10.1007/978-1-4684-5239-6_7",
+            "tool_call_id": "reader-reconcile1-1",
+            "evidence_id": "DOI:0"
+          }
+        ],
+        "IndivID": [],
+        "IndivSpecies": []
+      }
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "data_exists",
+              "owner": "locator",
+              "reason": "absence of usable data needs an explicit statement in the paper; failed searches or unusable figures only show where the data are not",
+              "tools": [
+                "read_section",
+                "list_data_sources",
+                "peek_table",
+                "verify_data_access"
+              ]
+            },
+            {
+              "kind": "fact",
+              "target": "empirical",
+              "owner": "reader",
+              "reason": "no evidence",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "no evidence",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "fact",
+              "target": "in_domain",
+              "owner": "reader",
+              "reason": "no evidence",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "AssayType",
+              "owner": "reader",
+              "reason": "No information is provided about the assay used for the biomarker measurement (e.g., RT-qPCR, plaque assay, etc.).",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "Biomarker",
+              "owner": "reader",
+              "reason": "No information is provided about the specific biomarker measured (e.g., viral load, IgG titer, etc.).",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "BiomarkerQuantity",
+              "owner": "reader",
+              "reason": "No information is provided about the measured value of the biomarker (e.g., Ct, RNA load/mL, etc.).",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "IndivID",
+              "owner": "reader",
+              "reason": "No individual-level identifiers are explicitly described in the paper or verified source previews.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "IndivSpecies",
+              "owner": "reader",
+              "reason": "No information is provided about the species of the measured individual (e.g., human, cattle, etc.).",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "TimeDays",
+              "owner": "reader",
+              "reason": "No information is provided about the time of sampling relative to a documented event (e.g., illness day, enrollment, etc.).",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "Units",
+              "owner": "reader",
+              "reason": "No information is provided about the units or measurement scale for the biomarker quantity (e.g., Ct, log10 copies/mL, etc.).",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "2e89699894bff82c659f37421e5c57b4280c97238723c596f82242c772c94e9e"
+        }
+      ],
+      "stop_reason": "no_new_evidence"
+    },
+    "human_tasks": [
+      {
+        "type": "curator_review",
+        "status": "pending",
+        "question": "Proposed label NA (R0: unresolved evidence or exclusion; curator must decide). Reason for review: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending. Accept NA, or give the correct label?\nEvidence:\n- in_domain = no (owner: reader); evidence: quote: \"The clinical expression of infection with influenza virus is variable and is partially influenced by the nature of the infecting virus but to a greater extent is modulated by the age, physiological state, and immunologic experience of the host.\"\nVerified data-coverage assessment: {\"mode\": \"creation\", \"status\": \"not_assessed\", \"kb_check\": \"skipped\", \"reason\": \"no_kb_index_provided\", \"verified\": false, \"critic_confirmed\": false, \"additional_data\": \"unknown\", \"matches\": [], \"issues\": []}"
+      }
+    ],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "data_exists: absence of usable data needs an explicit statement in the paper; failed searches or unusable figures only show where the data are not",
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing",
+      "Proposed label NA (R0: unresolved evidence or exclusion; curator must decide). Reason for review: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending. Accept NA, or give the correct label?"
+    ],
+    "confidence": {
+      "score": 0.2,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 1,
+        "critic_agreed": null,
+        "unsupported_facts": 2,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "rejection label NA without Critic agreement",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "Proposed label NA (R0: unresolved evidence or exclusion; curator must decide). Reason for review: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending. Accept NA, or give the correct label?\nEvidence:\n- in_domain = no (owner: reader); evidence: quote: \"The clinical expression of infection with influenza virus is variable and is partially influenced by the nature of the infecting virus but to a greater extent is modulated by the age, physiological state, and immunologic experience of the host.\"\nVerified data-coverage assessment: {\"mode\": \"creation\", \"status\": \"not_assessed\", \"kb_check\": \"skipped\", \"reason\": \"no_kb_index_provided\", \"verified\": false, \"critic_confirmed\": false, \"additional_data\": \"unknown\", \"matches\": [], \"issues\": []}",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 37,
+      "by_model": {
+        "qwen3:8b": 15,
+        "qwen3:14b": 21,
+        "gpt-oss:20b": 1
+      },
+      "prompt_tokens": 110481,
+      "output_tokens": 5829,
+      "seconds": 288.9304459095001
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 1,
+      "reflections": [
+        "The previous attempt failed because the paper was not thoroughly checked for explicit statements about data existence and the required fields were not confirmed."
+      ],
+      "debate": []
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": {
+          "error": "no section 'Methods'",
+          "sections": [
+            "Title",
+            "REFERENCES"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "REFERENCES"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Title"
+        },
+        "result": "# Influenza in Man\n\n### Influenza in Man\n\n### CLINICAL RESPONSE TO INFECTION\n\nThe clinical expression of infection with influenza virus is variable and is partially influenced by the nature of the infecting virus but to a greater extent is modulated by the age, physiological state, and immunologic experience of the host. Depending on these factors, influenza infection may occur without symptoms, may kill, or, most frequently, may cause an acute, prostrating febrile illness attended by cough and myalgia (Fig. 7-1). Typically, the onset of the disease is rapid, and the degree of prostration and constitutional symptoms are out of proportion to the severity of the respiratory symptoms. Characteristically also, fever is short-lived (3-4 days), and recovery is rapid and uneventful. In its classical form influenza is \"an unvarying disease caused by a varying virus\" (Kilbourne, 1980) and as such has been recognized through the centuries. However, even the typical case is diagnosed most easily in the context of an epidemic, and, indeed, epidemicity (simultaneous occurrence of other cases) is an important diagnostic clue.\n\nThe pattern of symptoms has remained remarkably constant in epidemics caused by all of the human subtype viruses (HINl, H2N2, and H3N2). A composite rendition of symptom frequency in a number of epidemics since 1957 is presented in Fig. 7-2. Ninety percent or more of patients suffer cough, fever, and moderate prostration. Throbbing, nonlocalized headache is a common complaint, followed in frequency by generalized aching, lumbosacral backache, and myalgia. \"Raspy\" or \"burning\" sore throat is remarked by 50% of patients; sharp or stinging substernal pain, although somewhat less frequent, is an important indication of the primary involvement of the trachea in this infection (see Pathogenesis, below). In only one out of three patients is the cough productive, and it should be noted that productive cough does not necessarily indicate secondary bacterial infection.\n\nOther commonly encountered symptoms are extraocular myalgia, chilliness, and nasal and conjunctival burning and discharge. Less common, but diagnostically significant, is epistaxis. Gastrointestinal symptoms are uncommon in adults.\n\n**157**\n\n103  r-0-~w  102 t- V>a:  V>:::>  wI-- Za:  Q. w ~  100 - 0 :::! u..  ....w  I--I-- w...J 0  98  -DAYS AFTER ONSET0  1  2  3  4  5  6  7  8OF  ILLNESSCoryzaSore Throat  .A' ~ ~~ ~Myalgia~ ~ ~ ~Headache\u00a3,~ ~'-Cough~ ~\"\"~  \"\"\"\"AnorexiaMalaise  ~ ~ ~Virus Shed in Throat3.0  4.5  5.0  4.5  3.0  1.0Washing  (log,.  TCID .. Il ml8Serum  Antibody (HI) Titer  < 4  ~(64  atday 211<!-- End of picture text -->\n\n**Figure 7.** -1. Clinical characteristics of a naturally occurring case of influenza caused by infection of a normal 28-year-old man by AlVictoria(H3N2) influenza virus. The height of each shaded curve is proportional to the magnitude of the corresponding symptom. (From Dolin, 1976. Reproduced with permission, from _Am. Fam. Physician 14:74._\n\n###"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "REFERENCES"
+        },
+        "result": "Albrecht, P., Blaskovic, D., Styk, Boo et al . 1963, Course of A2 influenza in intranasally infected mice examined by the fluorescent antibody technique, _Acta VIral. 7:405-413._\n\n- Alexander, R. E , 1982, Salicylates and Reye's syndrome' Epidemiologic data as a basis of action, _] A_ M A 248:722-723.\n\nAlford, R H., Kasel, J. A., Gerone, P. J ' el aI., 1966, Human influenza resulting from aerosol inhalation, _Prac Soc. Exp BIOI Med 122:800-804._\n\nAnders, M. E., Peppard, P \"'1., Burns, W H , et aI., 1979, _In vitro_ antibody response to influenza vi-\n\nrus. I. T cell dependence of secondary response to hemagglutinin, _J. Immunol._ 123: 1356-1361. Anders, M. E., Katz. J 1\\1., Jackson, DC, et al , 1981, In vitro antibody response to influenza virus II Specificity of helper T cells recognizing hemagglutinin, _] Immul1ol. 127:669-672._\n\n- Anders, M. E., Scalzo, A. A., and White, D.O., 1984, Influenza viruses are T cell-independent B cell mitogens, _J. VIral. 50:960-963._\n\n- Armstrong. R. B . Butchko, G. Moo Kiley, S. C , et al , 1981, Mitogenicity of lIlfluenza hemagglutinin glycoproteins and influenza viruses bearing H2-hemagglutinin, _Infect. Immun._ 34: 140-143.\n\n- Armstrong, W. G., 1919, Report on the influenza epidemic in New South Wales, _PublIC Health Rep_ 144-172\n\n- Astry, C L., and Jakab, G. J ' 1984, Influenza virus-induced immune complexes suppress alveolar macrophage phagocytosis, _J. Viral. 50:287-292._\n\n- Astry, C L., Yolken, R. H., and Jakab, G. J., 1984, Dynamics of viral growth, viral enzymatic activ- _Ity,_ and antigenicity in murine lungs during the course of influenza pneumonia, _] Med VIral._ 14:81-90.\n\n- Austin, D. F., Karp, S., Dworsky, R, et aI., 1975, Excess leukemia in cohorts of children born following influenza epidemics, _Am. J. EpidemIOI. 101:77-83._\n\nBaine, W. B., Luby, J. P., and Martin, S. M., 1980, Severe illness with influenza B, _Am. ] Med._ 68:181-189.\n\nBanks, R. A., and Tinker, J., 1977, Fulminating haemorrhagic influenza, _Br. Med. J. 1:1325._\n\nBarrett, M J., Hurwitz, E. S., Rogers, M. F , et aI., 1984, The national Reye syndrome surveillance\n\nsystem, 1983, _MorbId Mortal Weekly Rep._ 33:9SS-13SS.\n\n- Barton, L L., and Chalhub, E. G., 1975, Myositis associated with influenza A infection, _] Pedzatr._ 87:1003-1004.\n\nBasarab, 0, and Smith, H., 1969, Quantitative studies on the tissue localization of influenza virus\n\nin ferrets after intranasal and intravenous or intracardial inoculation, _Br J. Exp. Pathol. 50:612-618._ Bauer, C. R, Elie, K., Spence, L, et aI., 1973, Hong Kong influenza in a neonatal unit, _]_ AM A 223: 1233-1235.\n\n- Bennett, A. E., and Turk, R E., 1957, Acute encephalitis and death following Asian influenza, _CaM Med. 87:411_\n\n- Bennink, J. R, Yewdell, J. W., and Gerhard, W., 1982, A viral polymerase involved in recognition of influenza VIrus-infected cells by a cytotoxic T cell clone, _Nature 296:75-76_\n\n- Bentley, D. M., Watson, S R, and Morris, R. E., 1983, Age-related loss of Lyt-l,2 cells in _C"
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level longitudinal data influenza pathogen load"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "REFERENCES"
+        ]
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1007/978-1-4684-5239-6_7",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 7",
+              "relevance_quote": "Figure 7.** -1. Clinical characteristics of a naturally occurring case of influenza caused by infection of a normal 28-year-old man by AlVictoria(H3N2) influenza virus. The height of each shaded curve is proportional to the magnitude of the corresponding symptom. (From Dolin, 1976. Reproduced with permission, from _Am. Fam. Physician 14:74._"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 7",
+              "relevance_quote": "Figure 7.** -3. The severity of influenza is the resultant of interacting host and viral determinants."
+            },
+            {
+              "source_id": "paper-2",
+              "format": "table",
+              "section": "Title",
+              "table": "Table 7",
+              "relevance_quote": "Table 7.** -1. The Association of Underlying Disease with Pulmonary Complications of Influenza: The Importance of Antecedent Cardiac Disease"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 7",
+              "relevance_quote": "Figure 7.** -6. Frequency of signs and symptoms of influenza B in children and young adults. (Data of Le nnon cl aI., 1983; DeStefano, 1982; Wright et aI., 1980; Clark et aI., 1970.)"
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 7",
+              "relevance_quote": "Figure 7.** -7. Clinical manifestations of influenza C in a childrens' home. Cases are listed in order of onset. (From Katagiri et al., 1983. Reproduced with permission, _from]. Infect. Dis._ 148:52. Copyright <l'l 1983 by The University of Chicago Press.)"
+            },
+            {
+              "source_id": "paper-5",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 7",
+              "relevance_quote": "Figure 7.** -9. Tracheal epithelium 1 day after the onset of symptoms of influenza. Desquamation of epithelium and exposure of the basement membrane have occurred in some areas. There are \"hyalinization\" and thickening of the basement membrane (arrow), a sparse mononuclear infiltrate, and eosinophilia of the elastic tissue. (From Burch et al. , 1961. Reproduced with permission, from _Am. Rev. Resp"
+            },
+            {
+              "source_id": "paper-6",
+              "format": "table",
+              "section": "Title",
+              "table": "Table 7",
+              "relevance_quote": "Table 7.** -3. Cross-Reactive Iml11unity in Influenza' A Glossary"
+            },
+            {
+              "source_id": "paper-7",
+              "format": "table",
+              "section": "Title",
+              "table": "Table 7",
+              "relevance_quote": "Table 7.** -4. Specificity and Cross Reactivity in Anlibody-Mediated and Cell~Mediated Immune Response in Influenza from Available Data from Human and Mouse Studies"
+            },
+            {
+              "source_id": "paper-8",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 7",
+              "relevance_quote": "Figure 7.** -11. Hemagglutinin antibody response of children to the A/Alaska/6/77(H3N2) cold-adapted reassortant virus, showing kinetics of systemic and secretory antibody response to attenuated influenza virus infection. (From Murphy et aI., 1982. Reproduced with permission, from Infect. Immun. 36:1104 .)"
+            },
+            {
+              "source_id": "paper-9",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 7",
+              "relevance_quote": "Figure 7.** -12. Appearance of factors in antiviral responses in relation to pulmonary virus titers (mouse model). (From Iwasaki and Nozima, 1977. Reproduced with permission, from _J. Immunol. 118:262.)_"
+            },
+            {
+              "source_id": "paper-10",
+              "format": "table",
+              "section": "Title",
+              "table": "Table 7",
+              "relevance_quote": "Table 7.** -5. Relation of Initial Homologous Serum Neutralizing Antibody Titer to Resistance to a Standard Challenge Dose of H3N2 Influenza Virusa"
+            },
+            {
+              "source_id": "paper-11",
+              "format": "table",
+              "section": "Title",
+              "table": "Table 7",
+              "relevance_quote": "Table 7.** -6 illustrates that homologous immunity prevents disease but may not prevent reinfection and that antibody response broadens in specificity following second infection, an observation made earlier in experimental animals (Henle and Lief, 1963)."
+            },
+            {
+              "source_id": "paper-12",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 7",
+              "relevance_quote": "Figure 7.** \u00b713.** (A) Trachea . Normal ciliated epithelium. Hematoxoylin-eosin , x960 . (B) Trachea. **In** patient with influenza virus pneumonia after 2 days of illness, epithelium is only half normal thickness. New epithelial surface has been formed by desquamation of necrotic cells. Acid hydrolysis-thionine SOz-PAS, x 960. (C) Trachea. Only basal cells reo main as epithelial lining; duration "
+            },
+            {
+              "source_id": "paper-13",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 7",
+              "relevance_quote": "Figure 7.** -13.** **_(Continued)_** perficial flattened cells show cilia. Degeneration of other cells is visible. Influenza virus pneumonia and staphylococcal bronchopneumonia; duration of illness 16 days. Acid hydrolysis-thionine SOz-PAS, x 960. (From Mulder and Hers, 1972. Reproduced with permission, from _Influenza-The Air Passages_ in _Fatal Human Influenza,_ pp. 12, 15, 16, and 49, Wolters-N"
+            },
+            {
+              "source_id": "paper-14",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 7",
+              "relevance_quote": "Figure 7.** -14.** (A) Normal uninfected mouse tracheal epithelium visualized by scanning electron microscopy (x 1050). (B) Tracheal epithelium 24 hr after infection. The scanning electron micrograph reveals loss of serous and ciliated cells; cell debris is seen lying on the epithelial surface, and the basal cell layer is exposed (x 800). (e) Scanning electron micrograph of tracheal epithelium 36 "
+            },
+            {
+              "source_id": "paper-15",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 7",
+              "relevance_quote": "Figure 7.** -14. _{Continued}_"
+            },
+            {
+              "source_id": "paper-16",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 7",
+              "relevance_quote": "Figure 7.** -15.** Primary influenza virus pneumonia. Hyaline acellular membrane lining alveolar ducts and alveoli of the right upper lobe. Note the relative paucity of inflammatory cells or erythrocytes in the alveoli. Hematoxylin and eosin, x 180. (From Louria et aI. , 1959. Reproduced with permission, from _J. c/in. Invest. 38:236 .)_"
+            }
+          ]
+        }
+      },
+      {
+        "id": "reader-provenance-0-8-1",
+        "agent": "reader",
+        "tool": "read_data_provenance_context",
+        "args": {},
+        "result": {
+          "paper": {
+            "doi": "10.1007/978-1-4684-5239-6_7",
+            "title": "Influenza in Man"
+          },
+          "sections": {
+            "Title": "# Influenza in Man\n\n### Influenza in Man\n\n### CLINICAL RESPONSE TO INFECTION\n\nThe clinical expression of infection with influenza virus is variable and is partially influenced by the nature of the infecting virus but to a greater extent is modulated by the age, physiological state, and immunologic experience of the host. Depending on these factors, influenza infection may occur without symptoms, may kill, or, most frequently, may cause an acute, prostrating febrile illness attended by cough and myalgia (Fig. 7-1). Typically, the onset of the disease is rapid, and the degree of prostration and constitutional symptoms are out of proportion to the severity of the respiratory symptoms. Characteristically also, fever is short-lived (3-4 days), and recovery is rapid and uneventful. In its classical form influenza is \"an unvarying disease caused by a varying virus\" (Kilbourne, 1980) and as such has been recognized through the centuries. However, even the typical case is diagnosed most easily in the context of an epidemic, and, indeed, epidemicity (simultaneous occurrence of other cases) is an important diagnostic clue.\n\nThe pattern of symptoms has remained remarkably constant in epidemics caused by all of the human subtype viruses (HINl, H2N2, and H3N2). A composite rendition of symptom frequency in a number of epidemics since 1957 is presented in Fig. 7-2. Ninety percent or more of patients suffer cough, fever, and moderate prostration. Throbbing, nonlocalized headache is a common complaint, followed in frequency by generalized aching, lumbosacral backache, and myalgia. \"Raspy\" or \"burning\" sore throat is remarked by 50% of patients; sharp or stinging substernal pain, although somewhat less frequent, is an important indication of the primary involvement of the trachea in this infection (see Pathogenesis, below). In only one out of three patients is the cough productive, and it should be noted that productive cough does not necessarily indicate secondary bacterial infection.\n\nOther commonly encountered symptoms are extraocular myalgia, chilliness, and nasal and conjunctival burning and discharge. Less common, but diagnostically significant, is epistaxis. Gastrointestinal symptoms are uncommon in adults.\n\n**157**\n\n103  r-0-~w  102 t- V>a:  V>:::>  wI-- Za:  Q. w ~  100 - 0 :::! u..  ....w  I--I-- w...J 0  98  -DAYS AFTER ONSET0  1  2  3  4  5  6  7  8OF  ILLNESSCoryzaSore Throat  .A' ~ ~~ ~Myalgia~ ~ ~ ~Headache\u00a3,~ ~'-Cough~ ~\"\"~  \"\"\"\"AnorexiaMalaise  ~ ~ ~Virus Shed in Throat3.0  4.5  5.0  4.5  3.0  1.0Washing  (log,.  TCID .. Il ml8Serum  Antibody (HI) Titer  < 4  ~(64  atday 211<!-- End of picture text -->\n\n**Figure 7.** -1. Clinical characteristics of a naturally occurring case of influenza caused by infection of a normal 28-year-old man by AlVictoria(H3N2) influenza virus. The height of each shaded curve is proportional to the magnitude of the corresponding symptom. (From Dolin, 1976. Reproduced with permission, from _Am. Fam. Physician 14:74._\n\n### Findings on Physical Examination\n\nPatients show evidence of malaise and prostration and manifest facial flush and conjunctival injection. Signs referable to the upper respiratory tract include nasal obstruction or discharge and pharygeal injection in one-half to three-quarters of patients. Hoarseness occurs in a few patients. Nontender cervical adenopathy is found in about 25% of patients, and splenomegaly is rare.\n\nFever is a constant finding. On the average, maximal temperature is 101.3\u00b0F (Kilbourne and Loge, 1950), but in some patients it may reach 106\u00b0F. A diphasic M-shaped fever curve has been described and, although infrequent, is useful diagnostically when found (Stuart-Harris in Stuart-Harris and Schild, 1976). Pulse rate may be elevated concordant with fever, but relative bradycardia occasionally occurs.\n\nOrdinarily, signs of lower respiratory tract disease are rare, but roughened breath sounds or rales can be found in 1-5% of patients subjected to careful auscultation.\n\n**159**\n\n%  < 10 <20 <30  <40  <50 <60 <70  <80  <90  100<!-- End of picture text -->\n\n**Figure** 7-2. Frequency of signs and symptoms of influenza A in adults. (Data of StuarlHarris, 1961; Kilbourne and Loge, 1950; Jordan et a!., 1958; Krylov et a!., 1973; Gill, 1973.)\n\nThe clinical course of uncomplicated influenza is characterized by prompt defervescence followed by more gradual abatement of respiratory and myalgic symptoms (Fig. 7-1) . The febrile period is usually 3 days in adults, and acute symptoms rarely persist beyond 1 week. Protracted postinfluenza asthenia has been described frequently, but its reality and significance are open to question (Imboden et aI., 1961). Complete recovery from influenza is the rule.\n\n### Host-Determined Variation in Disease Expression and Severity\n\nThe same virus that produces a 3-day fever in one patient can kill another in apparent previous good health through generalized involvement of the lungs with primary influenza virus pneumonia. The risk of serious and fatal disease is much higher, however, in the very young or the elderly or in patients with certain well-defined preexisting underlying conditions. These conditions, which are described below, predispose not to the risk of acquiring influenza virus infection but to the risk of suffering severe disease once infection is established. Thus, in general, the severity of influenza is the reciprocal of host susceptibility as influenced by a complex of immunologic, anatomic, and physiological factors (Fig. 7-3).\n\n### Variation in Symptoms Related to Age\n\n### Influenza in Children\n\nInfluenza is a common and potentially serious disease in children. During epidemics, it displaces the usual viral respiratory infections as a leading cause of hospitalization for croup and lower respiratory tract disease (Kim et aI., 1979; Glezen et aI. , 1980).\n\n**Figure 7.** -3. The severity of influenza is the resultant of interacting host and viral determinants.\n\nIn children less than 5 years of age, the pattern of symptoms differs from that observed in older children and adults (Fig. 7-4). Fever and rhinitis predominate, and vomiting and diarrhea become a significant part of the presenting symptom complex.\n\nConvulsions associated with high fever may lead to hospitalization of children 1-3 years old. Signs of bronchopulmonary disease may occur in one-third of hospitalized patients. As pointed out by Wright and his colleagues (1980), the incidence of systemic symptoms cannot be elicited reliably in infants and young children. Therefore, absence of such characteristic adult symptoms as myalgia cannot be assumed. Delayed recovery from influenza with more protracted excretion of virus has been reported (Hall and Douglas, 1975), but the patients studied had underlying disease predisposing to the development of lower respiratory tract infection.\n\nAs in the adult disease, recovery from influenza in children is usually prompt following a brief period of incapacitation. In a Houston study, the average period of absence from school during an influenza B epidemic was 3 days (Glezen, 1980). However, more than 1 % of influenza A and B cases require hospitalization, 50% with disease manifestation such as convulsions, encephalopathy, abdominal pain, and other symptoms not directly referable to involvement of the respiratory tract (reviewed by Glezen, 1980).\n\n### Influenza in Infants\n\nBecause perception of disease in infants depends primarily on objective, visibly manifest signs, and since reliable data have been obtained principally on infants ill enough to require hospitalization, influenza in babies is often unrecognizable in its clinical presentation (Fig. 7-5). Evidence of rhinitis may be the sole clue to respiratory involvement, and fever and prostration simulate neonatal sepsis in early infancy (Meibalane et al., 1977; Dagan and Hall, 1984). In these pa-\n\n**161**\n\n%  10  20  30  40  50  60  70  80  90<!-- End of picture text -->\n\n**Figure** 7-4. Profile of influenza sympto",
+            "REFERENCES": "Albrecht, P., Blaskovic, D., Styk, Boo et al . 1963, Course of A2 influenza in intranasally infected mice examined by the fluorescent antibody technique, _Acta VIral. 7:405-413._\n\n- Alexander, R. E , 1982, Salicylates and Reye's syndrome' Epidemiologic data as a basis of action, _] A_ M A 248:722-723.\n\nAlford, R H., Kasel, J. A., Gerone, P. J ' el aI., 1966, Human influenza resulting from aerosol inhalation, _Prac Soc. Exp BIOI Med 122:800-804._\n\nAnders, M. E., Peppard, P \"'1., Burns, W H , et aI., 1979, _In vitro_ antibody response to influenza vi-\n\nrus. I. T cell dependence of secondary response to hemagglutinin, _J. Immunol._ 123: 1356-1361. Anders, M. E., Katz. J 1\\1., Jackson, DC, et al , 1981, In vitro antibody response to influenza virus II Specificity of helper T cells recognizing hemagglutinin, _] Immul1ol. 127:669-672._\n\n- Anders, M. E., Scalzo, A. A., and White, D.O., 1984, Influenza viruses are T cell-independent B cell mitogens, _J. VIral. 50:960-963._\n\n- Armstrong. R. B . Butchko, G. Moo Kiley, S. C , et al , 1981, Mitogenicity of lIlfluenza hemagglutinin glycoproteins and influenza viruses bearing H2-hemagglutinin, _Infect. Immun._ 34: 140-143.\n\n- Armstrong, W. G., 1919, Report on the influenza epidemic in New South Wales, _PublIC Health Rep_ 144-172\n\n- Astry, C L., and Jakab, G. J ' 1984, Influenza virus-induced immune complexes suppress alveolar macrophage phagocytosis, _J. Viral. 50:287-292._\n\n- Astry, C L., Yolken, R. H., and Jakab, G. J., 1984, Dynamics of viral growth, viral enzymatic activ- _Ity,_ and antigenicity in murine lungs during the course of influenza pneumonia, _] Med VIral._ 14:81-90.\n\n- Austin, D. F., Karp, S., Dworsky, R, et aI., 1975, Excess leukemia in cohorts of children born following influenza epidemics, _Am. J. EpidemIOI. 101:77-83._\n\nBaine, W. B., Luby, J. P., and Martin, S. M., 1980, Severe illness with influenza B, _Am. ] Med._ 68:181-189.\n\nBanks, R. A., and Tinker, J., 1977, Fulminating haemorrhagic influenza, _Br. Med. J. 1:1325._\n\nBarrett, M J., Hurwitz, E. S., Rogers, M. F , et aI., 1984, The national Reye syndrome surveillance\n\nsystem, 1983, _MorbId Mortal Weekly Rep._ 33:9SS-13SS.\n\n- Barton, L L., and Chalhub, E. G., 1975, Myositis associated with influenza A infection, _] Pedzatr._ 87:1003-1004.\n\nBasarab, 0, and Smith, H., 1969, Quantitative studies on the tissue localization of influenza virus\n\nin ferrets after intranasal and intravenous or intracardial inoculation, _Br J. Exp. Pathol. 50:612-618._ Bauer, C. R, Elie, K., Spence, L, et aI., 1973, Hong Kong influenza in a neonatal unit, _]_ AM A 223: 1233-1235.\n\n- Bennett, A. E., and Turk, R E., 1957, Acute encephalitis and death following Asian influenza, _CaM Med. 87:411_\n\n- Bennink, J. R, Yewdell, J. W., and Gerhard, W., 1982, A viral polymerase involved in recognition of influenza VIrus-infected cells by a cytotoxic T cell clone, _Nature 296:75-76_\n\n- Bentley, D. M., Watson, S R, and Morris, R. E., 1983, Age-related loss of Lyt-l,2 cells in _C58_ mice results in susceptibility to lactic dehydrogenase virus-induced polioencephalomyelitis, _Infect Immun.41:1389-1390._\n\n- Biddison, WE, Sharrow, S. 0., and Shearer, G. M., 1981, T cell subpopulations required for the human cytotoxic T lymphocyte response to influenza virus: Evidence for T cell help, _] Immunol_ 127:487-491\n\n- Bisno, A. L., Griffin, J. P., Van Epps, K. A., et aI., 1971, Pneumonia and Hong Kong influenza: A prospective study of the 1968-1969 epidemic, _Am. J. Med. Sci 261:251-263._\n\n- Braciale, T ]., 1977, Immunologic recognition of influenza virus-infected cells. II. Expression of influenza a matrix protein on the infected cell surface and its role in recognition by cross-reactive cytotoxic T cells, _J. Exp. Med. 146:673-689._\n\n**206**\n\nBrill, S. **J.,** and Gilfillan, R. F., 1977, Acute parotitis associated with influenza type A, N. _Engl._ J. _Med_ 296:1391-1392.\n\nBrocklebank, J. T., Court, S. D. M., McQuillin, J., et ai., 1972, Influenza-A infection in children, _Lancet_ 2:497-500.\n\n- Brown, T. A., Murphy, B. R., Radl, **J.,** et ai., 1985, Subclass distribution and molecular form of immunoglobulin A hemagglutinin antibodies in sera and nasal secretions after experimental secondary infection with influenza A virus in humans, J. _Clin. Microbiol. 22:259-264._\n\n- Buchner, Y. **1.,** Heath, R. B., Collins, J. V., et ai., 1977, Serum IgM antibody and influenza A infection, J. _Clin. Pathol. 30:723-727._\n\n- Bukrinskaya, A. G., Vorkunova, N. K., Kornilayeva, G. V., et ai., 1982, Influenza virus un coating in infected cells and effect of rimantadine, J. _Gen. Virol. 60:49-59._\n\n- Bukrinskaya, A. G., Vorkunova, G. K., Liosner, A. L., et ai., 1985, Matrix proteins of influenza A and B viruses possess common antigenic determinants, _Lancet 1:276-277._\n\n- Burch, G. E., Walsh, **J. J.,** and Mogabgab, W., 1961, A study of the response of the cardiovascular system to Asian influenza, _Am. Rev. Respir._ Dzs. 83(2):68-78.\n\n- Burk, R. F., Schaffner, W., and Koenig, M. G., 1971, Severe influenza virus pneumonia in the pandemic of 1968-1969, _Arch. Intern. Med. 127:1122._\n\n- Burlington, B. D., Clements, M. L., Meiklejohn, G., et ai., 1983, Hemagglutinin-specific antibody responses in immunoglobulin G, A, and M isotypes as measured by enzyme-linked immunosorbent assay after primary or secondary infection of humans with influenza A virus, _Infect. Immun._ 41:540-545.\n\nButchko, G. M., Armstrong, R. B., Martin, W. **J.,** et ai., 1978, Influenza A viruses of the H2N2 subtype are lymphocyte mitogens, _Nature 271:66-67._\n\n- Carson, J. L., Collier, A. M., and Hu, S.-C. S., 1985, Acquired ciliary defects in nasal epithelium of children with acute viral upper respiratory infections, N. _Engl._ J. _Med. 312:463-468._\n\n- Chakraverty, P., Adhami, Z., Wise, R., et ai., 1984, Influenza C virus in the United Kingdom, J. _Infect.8:177-179._\n\n- Chen, S.-H., Huang, C.-H., Yang, Y.-J., et ai., 1973, Comparison of influenza virus hemagglutinin, neuraminidase and their antibody responses in infected patients, J. _Formosan Med. Assoc._ 72:319-324.\n\n- Clark, P. S., Feltz, E. T., List-Young, B., et ai., 1970, An influenza B epidemic within a remote Alaska community. Serologic, epidemiologic, and clinical observations, _J.A.M.A. 214:507-512._\n\n- Cochran, K. W., Maassab, H. R., Tsunoda, A., et ai., 1965, Studies on the antiviral activity of amantadine hydrochloride, _Ann._ N. _Y. Acad. Sci. 130:432-439._\n\nCoffey, V. P., and Jessop, W. J. E., 1963, Maternal influenza and congenital deformities: A followup study, _Lancet 1:748-751._\n\nCommittee on Acute Respiratory Diseases, 1945, A study of a food-borne epidemic of tonsillitis and\n\npharyngitis due to B-hemolytic streptococcus, type 5, _Bull. Johns Hopkins Hosp. 77:143-210._\n\nConnor, E., and Powell, K., 1985, Fulminant pneumonia caused by concomitant infection with influenza B virus and _Staphylococcus aureus,_ J. _Pediatr. 106:447-450._\n\nConsensus Conference, 1981, Diagnosis and treatment of Reye's syndrome, _J.A.M.A. 246:2441-2444._\n\nCorey, L., Rubin, R. **J.,** Hattwick, M. A. W., et ai., 1976, A nationwide outbreak of Reye's syndrome. Its epidemiologic relationship to influenza B, _Am._ J. _Med. 61:615-625._\n\nCouch, R. B., and Kasel, J. A., 1983, Immunity to influenza in man, _Annu. Rev. Microbiol. 37:529-549._\n\nCouch, R. B., Douglas, R. G., Fedson, D. S., et ai., 1971, Correlated studies of a recombinant influenza-\n\nvirus vaccine. III. Protection against experimental influenza in man, in: J. _Infect. Dis. 124:473-480._ Couch, R. B., Kasel, J. A., Six, H. R., et ai., 1984, Immunological reactions and resistance to infec-\n\ntion with influenza virus, in: _The Molecular Virology and Epidemiology of Influenza_ (C. Stuart-Harris and C. W. Potter, eds.), Academic Press, London, pp. 119-152.\n\n- Cretescu, L., Beare, A. S., and Schild, G. C., 1978, Formation of antibody to matrix protein in experimental human influenza A virus infections, _Infect. Immun. 22:322-327._\n\n- Criswell, B."
+          },
+          "source_passages": [
+            "y of influenza in pregnancy is shifted up a notch at all levels of disease expression. Only careful prospective studies can answer this question. Mullooly et al. (1986) found excess acute respiratory disease in young pregnant women in 1978 with a reappearance of HINI virus.\n\n### Underlying Cardiovascular Disease\n\nThe association of underlying cardiovascular disease with serious pulmonary manifestations of influenza was first clearly shown in the pandemic of 1957 (Table 7-1). In a study of patients admitted to the New York Hospital with influenza with pulmonary manifestations, 21 of 33 had underlying disease or pregnancy; 14 of the 21 had cardiovascular disease, and of the 14, ten had rheumatic heart disease (Louria et al., 1959). When patients with the diffuse lung involvement of primary influenza virus pneumonia were considered as a separate group, the association with underlying cardiovascular disease was even more striking. In 11 of 15 of such patients, underlying cardiovascular disease was present, w",
+            "l descriptions to provide assurance that symptoms are truly absent and not simply unreported.)\n\nThe published data do suggest that nasal discharge, abdominal pain, and gastrointestinal symptoms are more common in influenza B, but these symptoms also occur in influenza A, and the frequency of their occurrence is also inversely related to age (Fig. 7-2).\n\nAlthough less severe in their manifestations than influenza A viruses in older subjects, influenza B viruses also have the potential to cause severe and even fatal illness in both young and older patients (Baine et al., 1980) and also have been associated with excess mortality rates (Nolan et al., 1980).\n\n_Influenza_ C. Because isolations of influenza C viruses have been remarkably few, and well-defined epidemics rare, little is known about the clinical expression of infection with this virus. Identification of epidemic disease as influenza C virus related has been further confounded, even in its first description (Francis et al., 1953), by the simul",
+            "have suggested that influenza C is milder than either influenza A or B, a suggestion confirmed by a prospective study of a children's residence in Yamagata prefecture, Japan (Katagiri et al., 1983). This study appears\n\nVariable occu rrence  aQe  undiffer-entiated  ocu lar  symptoms ,substernal pain and  ep istaxiS%  ~ I O  ~20  ~30 ~40  ~50  ~ 60  ~ 70  ~80 ~90  100<!-- End of picture text -->\n\n**Figure 7.** -6. Frequency of signs and symptoms of influenza B in children and young adults. (Data of Le nnon cl aI., 1983; DeStefano, 1982; Wright et aI., 1980; Clark et aI., 1970.)\n\nto be unique in its unambiguous etiology and its detailed definition of clinical manifestations and course of illness in both children and adults (Fig. 7-7).\n\nIn these very young children, the disease was characterized by a 2- to 3-day fever of 38-40\u00b0C and a protracted (2-week) period of coryza. Cough was present in half the children. The two adult patients described had similar but briefer illnesses accompanied by headache, mala",
+            "illation (Verel et al., 1976). Often, other evidence of myocarditis is not manifest or sought. In a prospective study of an influenza epidemic in military conscripts, it was found that six of 41 patients with serologically verified influenza had ST segment and T wave changes on serial ECGs that were not responsive to (3 blockade. In these patients, regional myocardial dysfunction was revealed by multidirectional echocardiography; cardiospecific creatine phosphokinase was increased in the serum of three patients. Taken together, these findings were felt to be diagnostic of acute myocarditis (Karjalainen et al., 1980).\n\nThe role of acute myocarditis in influenza fatalities is not readily separated from the contribution of viral pneumonia. However, cases have been described of sudden death in which the degree of cardiac damage alone was consistent with a lethal outcome (Oseasohn et al., 1959; Verel et al., 1976).\n\nPericarditis has also been reported as an unusual manifestation of influenza (Edelen et al.,"
+          ],
+          "source_references": [
+            "Baine, W. B., Luby, J. P., and Martin, S. M., 1980, Severe illness with influenza B, _Am. ] Med._ 68:181-189.",
+            "Dykes, A. C., Cherry, J. D., and Nolan, C. E., 1980, A clinical, epidemiologic, serologic, and virologic study of influenza C virus infection, _Arch. Intern. Med._ **140:** 1295-1298.",
+            "Francis, T., Jr., Davenport, F. M., and Hennessy, A. V., 1953, A serological recapitulation of human infection with different strains of influenza virus, _Trans. Assoc. Am. Physicians 66:231-239._ Frank, A. L., and Taber, L. H , 1983, Variation in frequency of natural reinfection with influenza A viruses, _J. Med. Viral._ **12:** 17 -23.",
+            "- Karjalainen, J., Nieminen, M. S., and Heikkila, J., 1980, Influenza Al myocarditis in conscripts, _Acta Med. Scand. 207:27-30._",
+            "- Katagiri, S., Ohizumi, A., and Homma, M., 1983, An outbreak of type C influenza in a children's home, J. _Infect. Dis. 148:51-56._",
+            "- Louria, D. B., Blumenfeld, H. 1., Ellis, l T., et aI., 1959, Studies of influenza in the pandemic of 1957-1958. II. Pulmonary complications of influenza,]. _CZin. Invest. 38:213-265._"
+          ],
+          "candidate_dois": []
+        }
+      },
+      {
+        "id": "reader-reconcile0-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1007/978-1-4684-5239-6_7",
+            "title": "Influenza in Man"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Title",
+                "quote": "Influenza in Man",
+                "score": 5.0
+              }
+            ],
+            "IndivSpecies": [],
+            "AssayType": [],
+            "Units": [],
+            "Biomarker": [],
+            "BiomarkerQuantity": [],
+            "TimeDays": [],
+            "IndivID": [],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "locator-1-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": {
+          "error": "no section 'Methods'",
+          "sections": [
+            "Title",
+            "REFERENCES"
+          ]
+        }
+      },
+      {
+        "id": "locator-1-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Title"
+        },
+        "result": "# Influenza in Man\n\n### Influenza in Man\n\n### CLINICAL RESPONSE TO INFECTION\n\nThe clinical expression of infection with influenza virus is variable and is partially influenced by the nature of the infecting virus but to a greater extent is modulated by the age, physiological state, and immunologic experience of the host. Depending on these factors, influenza infection may occur without symptoms, may kill, or, most frequently, may cause an acute, prostrating febrile illness attended by cough and myalgia (Fig. 7-1). Typically, the onset of the disease is rapid, and the degree of prostration and constitutional symptoms are out of proportion to the severity of the respiratory symptoms. Characteristically also, fever is short-lived (3-4 days), and recovery is rapid and uneventful. In its classical form influenza is \"an unvarying disease caused by a varying virus\" (Kilbourne, 1980) and as such has been recognized through the centuries. However, even the typical case is diagnosed most easily in the context of an epidemic, and, indeed, epidemicity (simultaneous occurrence of other cases) is an important diagnostic clue.\n\nThe pattern of symptoms has remained remarkably constant in epidemics caused by all of the human subtype viruses (HINl, H2N2, and H3N2). A composite rendition of symptom frequency in a number of epidemics since 1957 is presented in Fig. 7-2. Ninety percent or more of patients suffer cough, fever, and moderate prostration. Throbbing, nonlocalized headache is a common complaint, followed in frequency by generalized aching, lumbosacral backache, and myalgia. \"Raspy\" or \"burning\" sore throat is remarked by 50% of patients; sharp or stinging substernal pain, although somewhat less frequent, is an important indication of the primary involvement of the trachea in this infection (see Pathogenesis, below). In only one out of three patients is the cough productive, and it should be noted that productive cough does not necessarily indicate secondary bacterial infection.\n\nOther commonly encountered symptoms are extraocular myalgia, chilliness, and nasal and conjunctival burning and discharge. Less common, but diagnostically significant, is epistaxis. Gastrointestinal symptoms are uncommon in adults.\n\n**157**\n\n103  r-0-~w  102 t- V>a:  V>:::>  wI-- Za:  Q. w ~  100 - 0 :::! u..  ....w  I--I-- w...J 0  98  -DAYS AFTER ONSET0  1  2  3  4  5  6  7  8OF  ILLNESSCoryzaSore Throat  .A' ~ ~~ ~Myalgia~ ~ ~ ~Headache\u00a3,~ ~'-Cough~ ~\"\"~  \"\"\"\"AnorexiaMalaise  ~ ~ ~Virus Shed in Throat3.0  4.5  5.0  4.5  3.0  1.0Washing  (log,.  TCID .. Il ml8Serum  Antibody (HI) Titer  < 4  ~(64  atday 211<!-- End of picture text -->\n\n**Figure 7.** -1. Clinical characteristics of a naturally occurring case of influenza caused by infection of a normal 28-year-old man by AlVictoria(H3N2) influenza virus. The height of each shaded curve is proportional to the magnitude of the corresponding symptom. (From Dolin, 1976. Reproduced with permission, from _Am. Fam. Physician 14:74._\n\n###"
+      },
+      {
+        "id": "locator-1-3",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Abstract"
+        },
+        "result": {
+          "error": "no section 'Abstract'",
+          "sections": [
+            "Title",
+            "REFERENCES"
+          ]
+        }
+      },
+      {
+        "id": "locator-1-4",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "REFERENCES"
+        },
+        "result": "Albrecht, P., Blaskovic, D., Styk, Boo et al . 1963, Course of A2 influenza in intranasally infected mice examined by the fluorescent antibody technique, _Acta VIral. 7:405-413._\n\n- Alexander, R. E , 1982, Salicylates and Reye's syndrome' Epidemiologic data as a basis of action, _] A_ M A 248:722-723.\n\nAlford, R H., Kasel, J. A., Gerone, P. J ' el aI., 1966, Human influenza resulting from aerosol inhalation, _Prac Soc. Exp BIOI Med 122:800-804._\n\nAnders, M. E., Peppard, P \"'1., Burns, W H , et aI., 1979, _In vitro_ antibody response to influenza vi-\n\nrus. I. T cell dependence of secondary response to hemagglutinin, _J. Immunol._ 123: 1356-1361. Anders, M. E., Katz. J 1\\1., Jackson, DC, et al , 1981, In vitro antibody response to influenza virus II Specificity of helper T cells recognizing hemagglutinin, _] Immul1ol. 127:669-672._\n\n- Anders, M. E., Scalzo, A. A., and White, D.O., 1984, Influenza viruses are T cell-independent B cell mitogens, _J. VIral. 50:960-963._\n\n- Armstrong. R. B . Butchko, G. Moo Kiley, S. C , et al , 1981, Mitogenicity of lIlfluenza hemagglutinin glycoproteins and influenza viruses bearing H2-hemagglutinin, _Infect. Immun._ 34: 140-143.\n\n- Armstrong, W. G., 1919, Report on the influenza epidemic in New South Wales, _PublIC Health Rep_ 144-172\n\n- Astry, C L., and Jakab, G. J ' 1984, Influenza virus-induced immune complexes suppress alveolar macrophage phagocytosis, _J. Viral. 50:287-292._\n\n- Astry, C L., Yolken, R. H., and Jakab, G. J., 1984, Dynamics of viral growth, viral enzymatic activ- _Ity,_ and antigenicity in murine lungs during the course of influenza pneumonia, _] Med VIral._ 14:81-90.\n\n- Austin, D. F., Karp, S., Dworsky, R, et aI., 1975, Excess leukemia in cohorts of children born following influenza epidemics, _Am. J. EpidemIOI. 101:77-83._\n\nBaine, W. B., Luby, J. P., and Martin, S. M., 1980, Severe illness with influenza B, _Am. ] Med._ 68:181-189.\n\nBanks, R. A., and Tinker, J., 1977, Fulminating haemorrhagic influenza, _Br. Med. J. 1:1325._\n\nBarrett, M J., Hurwitz, E. S., Rogers, M. F , et aI., 1984, The national Reye syndrome surveillance\n\nsystem, 1983, _MorbId Mortal Weekly Rep._ 33:9SS-13SS.\n\n- Barton, L L., and Chalhub, E. G., 1975, Myositis associated with influenza A infection, _] Pedzatr._ 87:1003-1004.\n\nBasarab, 0, and Smith, H., 1969, Quantitative studies on the tissue localization of influenza virus\n\nin ferrets after intranasal and intravenous or intracardial inoculation, _Br J. Exp. Pathol. 50:612-618._ Bauer, C. R, Elie, K., Spence, L, et aI., 1973, Hong Kong influenza in a neonatal unit, _]_ AM A 223: 1233-1235.\n\n- Bennett, A. E., and Turk, R E., 1957, Acute encephalitis and death following Asian influenza, _CaM Med. 87:411_\n\n- Bennink, J. R, Yewdell, J. W., and Gerhard, W., 1982, A viral polymerase involved in recognition of influenza VIrus-infected cells by a cytotoxic T cell clone, _Nature 296:75-76_\n\n- Bentley, D. M., Watson, S R, and Morris, R. E., 1983, Age-related loss of Lyt-l,2 cells in _C"
+      },
+      {
+        "id": "locator-1-5",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Introduction"
+        },
+        "result": {
+          "error": "no section 'Introduction'",
+          "sections": [
+            "Title",
+            "REFERENCES"
+          ]
+        }
+      },
+      {
+        "id": "locator-1-6",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Title"
+        },
+        "result": "# Influenza in Man\n\n### Influenza in Man\n\n### CLINICAL RESPONSE TO INFECTION\n\nThe clinical expression of infection with influenza virus is variable and is partially influenced by the nature of the infecting virus but to a greater extent is modulated by the age, physiological state, and immunologic experience of the host. Depending on these factors, influenza infection may occur without symptoms, may kill, or, most frequently, may cause an acute, prostrating febrile illness attended by cough and myalgia (Fig. 7-1). Typically, the onset of the disease is rapid, and the degree of prostration and constitutional symptoms are out of proportion to the severity of the respiratory symptoms. Characteristically also, fever is short-lived (3-4 days), and recovery is rapid and uneventful. In its classical form influenza is \"an unvarying disease caused by a varying virus\" (Kilbourne, 1980) and as such has been recognized through the centuries. However, even the typical case is diagnosed most easily in the context of an epidemic, and, indeed, epidemicity (simultaneous occurrence of other cases) is an important diagnostic clue.\n\nThe pattern of symptoms has remained remarkably constant in epidemics caused by all of the human subtype viruses (HINl, H2N2, and H3N2). A composite rendition of symptom frequency in a number of epidemics since 1957 is presented in Fig. 7-2. Ninety percent or more of patients suffer cough, fever, and moderate prostration. Throbbing, nonlocalized headache is a common complaint, followed in frequency by generalized aching, lumbosacral backache, and myalgia. \"Raspy\" or \"burning\" sore throat is remarked by 50% of patients; sharp or stinging substernal pain, although somewhat less frequent, is an important indication of the primary involvement of the trachea in this infection (see Pathogenesis, below). In only one out of three patients is the cough productive, and it should be noted that productive cough does not necessarily indicate secondary bacterial infection.\n\nOther commonly encountered symptoms are extraocular myalgia, chilliness, and nasal and conjunctival burning and discharge. Less common, but diagnostically significant, is epistaxis. Gastrointestinal symptoms are uncommon in adults.\n\n**157**\n\n103  r-0-~w  102 t- V>a:  V>:::>  wI-- Za:  Q. w ~  100 - 0 :::! u..  ....w  I--I-- w...J 0  98  -DAYS AFTER ONSET0  1  2  3  4  5  6  7  8OF  ILLNESSCoryzaSore Throat  .A' ~ ~~ ~Myalgia~ ~ ~ ~Headache\u00a3,~ ~'-Cough~ ~\"\"~  \"\"\"\"AnorexiaMalaise  ~ ~ ~Virus Shed in Throat3.0  4.5  5.0  4.5  3.0  1.0Washing  (log,.  TCID .. Il ml8Serum  Antibody (HI) Titer  < 4  ~(64  atday 211<!-- End of picture text -->\n\n**Figure 7.** -1. Clinical characteristics of a naturally occurring case of influenza caused by infection of a normal 28-year-old man by AlVictoria(H3N2) influenza virus. The height of each shaded curve is proportional to the magnitude of the corresponding symptom. (From Dolin, 1976. Reproduced with permission, from _Am. Fam. Physician 14:74._\n\n###"
+      },
+      {
+        "id": "locator-1-7",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "REFERENCES"
+        },
+        "result": "Albrecht, P., Blaskovic, D., Styk, Boo et al . 1963, Course of A2 influenza in intranasally infected mice examined by the fluorescent antibody technique, _Acta VIral. 7:405-413._\n\n- Alexander, R. E , 1982, Salicylates and Reye's syndrome' Epidemiologic data as a basis of action, _] A_ M A 248:722-723.\n\nAlford, R H., Kasel, J. A., Gerone, P. J ' el aI., 1966, Human influenza resulting from aerosol inhalation, _Prac Soc. Exp BIOI Med 122:800-804._\n\nAnders, M. E., Peppard, P \"'1., Burns, W H , et aI., 1979, _In vitro_ antibody response to influenza vi-\n\nrus. I. T cell dependence of secondary response to hemagglutinin, _J. Immunol._ 123: 1356-1361. Anders, M. E., Katz. J 1\\1., Jackson, DC, et al , 1981, In vitro antibody response to influenza virus II Specificity of helper T cells recognizing hemagglutinin, _] Immul1ol. 127:669-672._\n\n- Anders, M. E., Scalzo, A. A., and White, D.O., 1984, Influenza viruses are T cell-independent B cell mitogens, _J. VIral. 50:960-963._\n\n- Armstrong. R. B . Butchko, G. Moo Kiley, S. C , et al , 1981, Mitogenicity of lIlfluenza hemagglutinin glycoproteins and influenza viruses bearing H2-hemagglutinin, _Infect. Immun._ 34: 140-143.\n\n- Armstrong, W. G., 1919, Report on the influenza epidemic in New South Wales, _PublIC Health Rep_ 144-172\n\n- Astry, C L., and Jakab, G. J ' 1984, Influenza virus-induced immune complexes suppress alveolar macrophage phagocytosis, _J. Viral. 50:287-292._\n\n- Astry, C L., Yolken, R. H., and Jakab, G. J., 1984, Dynamics of viral growth, viral enzymatic activ- _Ity,_ and antigenicity in murine lungs during the course of influenza pneumonia, _] Med VIral._ 14:81-90.\n\n- Austin, D. F., Karp, S., Dworsky, R, et aI., 1975, Excess leukemia in cohorts of children born following influenza epidemics, _Am. J. EpidemIOI. 101:77-83._\n\nBaine, W. B., Luby, J. P., and Martin, S. M., 1980, Severe illness with influenza B, _Am. ] Med._ 68:181-189.\n\nBanks, R. A., and Tinker, J., 1977, Fulminating haemorrhagic influenza, _Br. Med. J. 1:1325._\n\nBarrett, M J., Hurwitz, E. S., Rogers, M. F , et aI., 1984, The national Reye syndrome surveillance\n\nsystem, 1983, _MorbId Mortal Weekly Rep._ 33:9SS-13SS.\n\n- Barton, L L., and Chalhub, E. G., 1975, Myositis associated with influenza A infection, _] Pedzatr._ 87:1003-1004.\n\nBasarab, 0, and Smith, H., 1969, Quantitative studies on the tissue localization of influenza virus\n\nin ferrets after intranasal and intravenous or intracardial inoculation, _Br J. Exp. Pathol. 50:612-618._ Bauer, C. R, Elie, K., Spence, L, et aI., 1973, Hong Kong influenza in a neonatal unit, _]_ AM A 223: 1233-1235.\n\n- Bennett, A. E., and Turk, R E., 1957, Acute encephalitis and death following Asian influenza, _CaM Med. 87:411_\n\n- Bennink, J. R, Yewdell, J. W., and Gerhard, W., 1982, A viral polymerase involved in recognition of influenza VIrus-infected cells by a cytotoxic T cell clone, _Nature 296:75-76_\n\n- Bentley, D. M., Watson, S R, and Morris, R. E., 1983, Age-related loss of Lyt-l,2 cells in _C"
+      },
+      {
+        "id": "locator-1-8",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "CLINICAL RESPONSE TO INFECTION"
+        },
+        "result": {
+          "error": "no section 'CLINICAL RESPONSE TO INFECTION'",
+          "sections": [
+            "Title",
+            "REFERENCES"
+          ]
+        }
+      },
+      {
+        "id": "reader-1-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "REFERENCES"
+        ]
+      },
+      {
+        "id": "reader-1-2",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level longitudinal pathogen load data"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Title"
+        },
+        "result": "# Influenza in Man\n\n### Influenza in Man\n\n### CLINICAL RESPONSE TO INFECTION\n\nThe clinical expression of infection with influenza virus is variable and is partially influenced by the nature of the infecting virus but to a greater extent is modulated by the age, physiological state, and immunologic experience of the host. Depending on these factors, influenza infection may occur without symptoms, may kill, or, most frequently, may cause an acute, prostrating febrile illness attended by cough and myalgia (Fig. 7-1). Typically, the onset of the disease is rapid, and the degree of prostration and constitutional symptoms are out of proportion to the severity of the respiratory symptoms. Characteristically also, fever is short-lived (3-4 days), and recovery is rapid and uneventful. In its classical form influenza is \"an unvarying disease caused by a varying virus\" (Kilbourne, 1980) and as such has been recognized through the centuries. However, even the typical case is diagnosed most easily in the context of an epidemic, and, indeed, epidemicity (simultaneous occurrence of other cases) is an important diagnostic clue.\n\nThe pattern of symptoms has remained remarkably constant in epidemics caused by all of the human subtype viruses (HINl, H2N2, and H3N2). A composite rendition of symptom frequency in a number of epidemics since 1957 is presented in Fig. 7-2. Ninety percent or more of patients suffer cough, fever, and moderate prostration. Throbbing, nonlocalized headache is a common complaint, followed in frequency by generalized aching, lumbosacral backache, and myalgia. \"Raspy\" or \"burning\" sore throat is remarked by 50% of patients; sharp or stinging substernal pain, although somewhat less frequent, is an important indication of the primary involvement of the trachea in this infection (see Pathogenesis, below). In only one out of three patients is the cough productive, and it should be noted that productive cough does not necessarily indicate secondary bacterial infection.\n\nOther commonly encountered symptoms are extraocular myalgia, chilliness, and nasal and conjunctival burning and discharge. Less common, but diagnostically significant, is epistaxis. Gastrointestinal symptoms are uncommon in adults.\n\n**157**\n\n103  r-0-~w  102 t- V>a:  V>:::>  wI-- Za:  Q. w ~  100 - 0 :::! u..  ....w  I--I-- w...J 0  98  -DAYS AFTER ONSET0  1  2  3  4  5  6  7  8OF  ILLNESSCoryzaSore Throat  .A' ~ ~~ ~Myalgia~ ~ ~ ~Headache\u00a3,~ ~'-Cough~ ~\"\"~  \"\"\"\"AnorexiaMalaise  ~ ~ ~Virus Shed in Throat3.0  4.5  5.0  4.5  3.0  1.0Washing  (log,.  TCID .. Il ml8Serum  Antibody (HI) Titer  < 4  ~(64  atday 211<!-- End of picture text -->\n\n**Figure 7.** -1. Clinical characteristics of a naturally occurring case of influenza caused by infection of a normal 28-year-old man by AlVictoria(H3N2) influenza virus. The height of each shaded curve is proportional to the magnitude of the corresponding symptom. (From Dolin, 1976. Reproduced with permission, from _Am. Fam. Physician 14:74._\n\n###"
+      },
+      {
+        "id": "reader-1-4",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "REFERENCES"
+        ]
+      },
+      {
+        "id": "reader-1-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "REFERENCES"
+        },
+        "result": "Albrecht, P., Blaskovic, D., Styk, Boo et al . 1963, Course of A2 influenza in intranasally infected mice examined by the fluorescent antibody technique, _Acta VIral. 7:405-413._\n\n- Alexander, R. E , 1982, Salicylates and Reye's syndrome' Epidemiologic data as a basis of action, _] A_ M A 248:722-723.\n\nAlford, R H., Kasel, J. A., Gerone, P. J ' el aI., 1966, Human influenza resulting from aerosol inhalation, _Prac Soc. Exp BIOI Med 122:800-804._\n\nAnders, M. E., Peppard, P \"'1., Burns, W H , et aI., 1979, _In vitro_ antibody response to influenza vi-\n\nrus. I. T cell dependence of secondary response to hemagglutinin, _J. Immunol._ 123: 1356-1361. Anders, M. E., Katz. J 1\\1., Jackson, DC, et al , 1981, In vitro antibody response to influenza virus II Specificity of helper T cells recognizing hemagglutinin, _] Immul1ol. 127:669-672._\n\n- Anders, M. E., Scalzo, A. A., and White, D.O., 1984, Influenza viruses are T cell-independent B cell mitogens, _J. VIral. 50:960-963._\n\n- Armstrong. R. B . Butchko, G. Moo Kiley, S. C , et al , 1981, Mitogenicity of lIlfluenza hemagglutinin glycoproteins and influenza viruses bearing H2-hemagglutinin, _Infect. Immun._ 34: 140-143.\n\n- Armstrong, W. G., 1919, Report on the influenza epidemic in New South Wales, _PublIC Health Rep_ 144-172\n\n- Astry, C L., and Jakab, G. J ' 1984, Influenza virus-induced immune complexes suppress alveolar macrophage phagocytosis, _J. Viral. 50:287-292._\n\n- Astry, C L., Yolken, R. H., and Jakab, G. J., 1984, Dynamics of viral growth, viral enzymatic activ- _Ity,_ and antigenicity in murine lungs during the course of influenza pneumonia, _] Med VIral._ 14:81-90.\n\n- Austin, D. F., Karp, S., Dworsky, R, et aI., 1975, Excess leukemia in cohorts of children born following influenza epidemics, _Am. J. EpidemIOI. 101:77-83._\n\nBaine, W. B., Luby, J. P., and Martin, S. M., 1980, Severe illness with influenza B, _Am. ] Med._ 68:181-189.\n\nBanks, R. A., and Tinker, J., 1977, Fulminating haemorrhagic influenza, _Br. Med. J. 1:1325._\n\nBarrett, M J., Hurwitz, E. S., Rogers, M. F , et aI., 1984, The national Reye syndrome surveillance\n\nsystem, 1983, _MorbId Mortal Weekly Rep._ 33:9SS-13SS.\n\n- Barton, L L., and Chalhub, E. G., 1975, Myositis associated with influenza A infection, _] Pedzatr._ 87:1003-1004.\n\nBasarab, 0, and Smith, H., 1969, Quantitative studies on the tissue localization of influenza virus\n\nin ferrets after intranasal and intravenous or intracardial inoculation, _Br J. Exp. Pathol. 50:612-618._ Bauer, C. R, Elie, K., Spence, L, et aI., 1973, Hong Kong influenza in a neonatal unit, _]_ AM A 223: 1233-1235.\n\n- Bennett, A. E., and Turk, R E., 1957, Acute encephalitis and death following Asian influenza, _CaM Med. 87:411_\n\n- Bennink, J. R, Yewdell, J. W., and Gerhard, W., 1982, A viral polymerase involved in recognition of influenza VIrus-infected cells by a cytotoxic T cell clone, _Nature 296:75-76_\n\n- Bentley, D. M., Watson, S R, and Morris, R. E., 1983, Age-related loss of Lyt-l,2 cells in _C"
+      },
+      {
+        "id": "reader-1-6",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "REFERENCES"
+        ]
+      },
+      {
+        "id": "reader-reconcile1-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [
+            "TimeDays",
+            "Biomarker",
+            "BiomarkerQuantity",
+            "AssayType",
+            "Units",
+            "IndivID",
+            "IndivSpecies"
+          ],
+          "offset": 4
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1007/978-1-4684-5239-6_7",
+            "title": "Influenza in Man"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Title",
+                "quote": "Influenza in Man",
+                "score": 5.0
+              }
+            ],
+            "IndivSpecies": [],
+            "AssayType": [],
+            "Units": [],
+            "Biomarker": [],
+            "BiomarkerQuantity": [],
+            "TimeDays": [],
+            "IndivID": [],
+            "DOI": []
+          }
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (The provided text is a list of references to scientific articles and studies related to influenza, primarily focusing on its effects, complications, and immune responses. These references are formatted in a standard academic citation style,) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 2 tool calls -> data_exists=no, access=unknown",
+      "reader: 5 tool calls -> in_domain=unknown, empirical=unknown, granularity=unknown",
+      "inspect_data: 2 previews; 0 verified sources; complete",
+      "resolve_provenance: 0 source origins; KB coverage=not_assessed",
+      "reconcile_fields: 2/9 fields supported; rejected []",
+      "review_sources: 0 source interpretations reviewed; 0 relevant call references",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED in_domain: no evidence; empirical: no evidence; granularity: no evidence; data_exists: absence of usable data needs an explicit statement in the paper; failed searches or unusable figures only show where the data are not",
+      "planner: study_type=cohort; run ['locator', 'reader']; reflection: The previous attempt failed because the paper was not thoroughly checked for explicit statements about data existence and the required fields were not confirmed.",
+      "locator: 8 tool calls -> data_exists=no, access=unknown",
+      "reader: 6 tool calls -> in_domain=unknown, empirical=unknown, granularity=unknown",
+      "inspect_data: 2 previews; 0 verified sources; complete",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "reconcile_fields: 2/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain); UNSUPPORTED granularity: quoted evidence does not describe how often or at what level samples were measured; data_exists: absence of usable data needs an explicit statement in the paper; failed searches or unusable figures only show where the data are not",
+      "gate: ESCALATE: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1007_978_1_4684_5239_6_7",
+    "doi": "10.1007/978-1-4684-5239-6_7",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1007/978-1-4684-5239-6_7"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "inspect",
+        "url": "https://doi.org/10.1007/978-1-4684-5239-6_7",
+        "error": "dataset URL must use HTTPS on a supported public repository host"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

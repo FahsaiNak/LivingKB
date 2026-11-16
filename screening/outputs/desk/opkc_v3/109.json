@@ -1,0 +1,69 @@
+{
+  "doi": "10.1016/j.sste.2024.100664",
+  "status": "awaiting_full_text",
+  "preparation": {
+    "doi": "10.1016/j.sste.2024.100664",
+    "paper_id": "10_1016_j_sste_2024_100664",
+    "title": "Individual-level models of disease transmission incorporating piecewise spatial risk functions",
+    "delivered": false,
+    "routes_available": [
+      "pdf",
+      "publisher_pdf"
+    ],
+    "attempts": [
+      {
+        "route": "pdf",
+        "fidelity": 0.857,
+        "chars": 63129,
+        "source_url": "https://arxiv.org/pdf/2405.00835",
+        "issues": [
+          {
+            "code": "R2",
+            "severity": "warning",
+            "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+          },
+          {
+            "code": "FIDELITY",
+            "severity": "error",
+            "message": "only 86% of abstract sentences survive verbatim; the screener will reject quotes from damaged text"
+          },
+          {
+            "code": "VERSION",
+            "severity": "error",
+            "message": "the open PDF is the preprint (unknown), not this journal version; retrieve the preprint DOI instead if that version is acceptable"
+          }
+        ],
+        "failure_type": "wrong_version"
+      },
+      {
+        "route": "publisher_pdf",
+        "failure_type": "no_source_found",
+        "error": "no exact-DOI linked publisher PDF found"
+      }
+    ],
+    "failure_types": [
+      "no_source_found",
+      "wrong_version"
+    ],
+    "reason": "available full-text routes exhausted; see attempts",
+    "cached": false,
+    "requested_doi": "10.1016/j.sste.2024.100664",
+    "version_checks": [
+      {
+        "requested_doi": "10.1016/j.sste.2024.100664",
+        "resolved_doi": "10.1016/j.sste.2024.100664",
+        "provider": "arxiv",
+        "relation": "no_newer_doi",
+        "revision": "2405.00835v1",
+        "verified": true,
+        "evidence_url": "https://export.arxiv.org/api/query?id_list=2405.00835"
+      }
+    ],
+    "status": "awaiting_full_text",
+    "human_request_file": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1016_j_sste_2024_100664.json",
+    "human_question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision)."
+  },
+  "record": null,
+  "data_acquisition": null,
+  "error": "available full-text routes exhausted; see attempts"
+}

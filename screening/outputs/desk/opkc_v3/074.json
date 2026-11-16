@@ -1,0 +1,1333 @@
+{
+  "doi": "10.1093/cid/ciac510",
+  "status": "pending_recovery",
+  "preparation": {
+    "doi": "10.1093/cid/ciac510",
+    "requested_doi": "10.1093/cid/ciac510",
+    "paper_id": "10_1093_cid_ciac510",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": true,
+    "fidelity": 0.909,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1093_cid_ciac510.json",
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1093_cid_ciac510-ad8b1668",
+    "created_at": "2026-11-16T02:56:27+00:00",
+    "paper_id": "10_1093_cid_ciac510",
+    "paper": {
+      "doi": "10.1093/cid/ciac510",
+      "title": "Viral Dynamics of Omicron and Delta Severe Acute Respiratory Syndrome Coronavirus 2 (SARS-CoV-2) Variants With Implications for Timing of Release from Isolation: A Longitudinal Cohort Study",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "urn:sha256:ed5add17161f71bf5e152d0eb5bafdf8280eb7c26e942633e98d1f0e851420f3",
+      "retrieved_at": "2026-11-13T21:21:46Z",
+      "content_hash": "sha256:def644370d9f32adfc36932fa3f9ff911b28e1cec15c8c021efa6d773540bc51"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: evidence or access verification unresolved"
+    },
+    "proposed_label": null,
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "required_fields",
+        "facts": [
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "detail": "Required fields unresolved after targeted retries: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies"
+      },
+      {
+        "code": "unsupported_facts",
+        "facts": [
+          "granularity"
+        ],
+        "detail": "unsupported after re-plans: granularity"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "granularity"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "recovery_needed",
+      "tasks": [
+        {
+          "type": "recover_field_evidence",
+          "fields": [
+            "TimeDays",
+            "Biomarker",
+            "BiomarkerQuantity",
+            "AssayType",
+            "Units",
+            "IndivID",
+            "IndivSpecies"
+          ],
+          "status": "queued",
+          "question": "Inspect selected source headers, footnotes and methods for: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies."
+        },
+        {
+          "type": "recover_deciding_evidence",
+          "fields": [
+            "granularity"
+          ],
+          "status": "queued",
+          "question": "Retrieve evidence for deciding facts: granularity."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-2"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-4"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "The SARS-CoV-2 Viral Dynamics Post-vaccination Study is an observational cohort study that, beginning in November 2021, has been enrolling Boston University (BU) students, faculty, and staff.",
+            "section": "Methods",
+            "tool_call_id": "reader-1-2"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "reuses_others",
+        "evidence": [
+          {
+            "quote": "The SARS-CoV-2 Viral Dynamics Post-vaccination Study is an observational cohort study that, beginning in November 2021, has been enrolling Boston University (BU) students, faculty, and staff.",
+            "section": "Methods",
+            "tool_call_id": "reader-1-2"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "aggregate",
+        "evidence": [
+          {
+            "quote": "Of 92 SARS-CoV-2 RT-PCR\u2013positive participants enrolled in the study, 17 (18.5%) were infected with the SARS-CoV-2 Delta variant and 75 (81.5%) with Omicron (Ta",
+            "section": "Results",
+            "tool_call_id": "reader-1-6"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "METHODS",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Characteristics of Participants Overall and by Severe Acute Respiratory Syndrome Coronavirus 2 Variant",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Table 1 contains demographic characteristics of participants, but no individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "RESULTS",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Culture Positivity When Calculated from Day of Diagnosis Compared With Day of Symptom Onset",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Table 2 provides time from diagnosis and symptom onset, but no individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-5",
+          "format": "table",
+          "section": "DISCUSSION",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Sensitivity and Specificity of Rapid Antigen Testing When Compared With Culture Growth at Days 4 Through 6 from Severe Acute Respiratory Syndrome Coronavirus 2 Diagnosis",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Table 5 provides sensitivity and specificity data, but no individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Progression of polymerase chain reaction N1 cycle threshold values from diagnosis _(A)_ and symptom onset _(B)_ , and culture growth from diagnosis _(C)_ and symptom onset _(D)_ . Abbreviation: Ct, cycle threshold.",
+          "error": null,
+          "status": "uncertain",
+          "relevance": "uncertain",
+          "reason": "Figure 1 shows PCR cycle threshold values and culture growth, but no individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "DISCUSSION",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Kaplan\u2013Meier curves indicating days from diagnosis to negative viral culture for all participants _(A)_ and by severe acute respiratory syndrome coronavirus 2 variant and vaccination status _(B)_ .",
+          "error": null,
+          "status": "uncertain",
+          "relevance": "uncertain",
+          "reason": "Figure 2 shows Kaplan-Meier curves for culture negativity, but no individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "DISCUSSION",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Polymerase chain reaction N1 cycle threshold at days since symptom onset for all participants _(A)_ ; Delta-infected, fully vaccinated participants _(B)_ ; Omicroninfected, fully vaccinated participants _(C)_ ; and Omicron-infected, boosted participants _(D)_ . Abbreviation: Ct, cycle threshold.",
+          "error": null,
+          "status": "uncertain",
+          "relevance": "uncertain",
+          "reason": "Figure 4 shows PCR cycle threshold values by symptom onset, but no individual-level pathogen kinetics data."
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "METHODS",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Characteristics of Participants Overall and by Severe Acute Respiratory Syndrome Coronavirus 2 Variant",
+          "head": [
+            [
+              "Characteristic",
+              "Total(N=92)",
+              "Delta(n=17)",
+              "Omicron(n=75)",
+              "_P_Value"
+            ],
+            [
+              "Age,",
+              "",
+              "",
+              "",
+              ".485"
+            ],
+            [
+              "mean (standard deviation), years",
+              "22 (3)",
+              "22 (2)",
+              "22 (3)"
+            ],
+            [
+              "Range",
+              "18\u201333",
+              "19\u201325",
+              "18\u201333"
+            ],
+            [
+              "Sex, N (%)",
+              "",
+              "",
+              "",
+              ".396"
+            ],
+            [
+              "Male",
+              "35 (38.0)",
+              "8 (47.1)",
+              "27 (36.0)"
+            ],
+            [
+              "Female",
+              "57 (62.0)",
+              "9 (52.9)",
+              "48 (64.0)"
+            ],
+            [
+              "Race, N (%)",
+              "",
+              "",
+              "",
+              ".730"
+            ],
+            [
+              "White",
+              "51 (56.0)",
+              "9 (52.9)",
+              "42 (56.8)"
+            ],
+            [
+              "Black",
+              "6 (6.6)",
+              "2 (11.8)",
+              "4 (5.4)"
+            ],
+            [
+              "Asian",
+              "29 (31.9)",
+              "5 (29.4)",
+              "24 (32.4)"
+            ],
+            [
+              "Multiracial",
+              "5 (5.5)",
+              "1 (5.9)",
+              "4 (5.4)"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "RESULTS",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Culture Positivity When Calculated from Day of Diagnosis Compared With Day of Symptom Onset",
+          "head": [
+            [
+              "Time FromDiagnosis(N=92)",
+              "Time FromSymptomOnset (N=92)",
+              "_P_Value"
+            ],
+            [
+              "Individuals with a culturable isolate>5 days"
+            ],
+            [
+              "Culture converted by day 6, N (%)",
+              "77 (84)",
+              "65 (71)",
+              ".05"
+            ],
+            [
+              "Culture positive>5 days, N (%)",
+              "10 (11)",
+              "16 (17)",
+              ".38"
+            ],
+            [
+              "Missing, N (%)",
+              "5 (5)",
+              "11 (12)",
+              ".19"
+            ],
+            [
+              "Last culturable day, days",
+              "15",
+              "12"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-5",
+          "format": "table",
+          "section": "DISCUSSION",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Sensitivity and Specificity of Rapid Antigen Testing When Compared With Culture Growth at Days 4 Through 6 from Severe Acute Respiratory Syndrome Coronavirus 2 Diagnosis",
+          "head": [
+            [
+              "Days Since Diagnostic Test",
+              "N",
+              "True Positive",
+              "True Negative",
+              "False Positive",
+              "False Negative",
+              "Sensitivity",
+              "Specificity"
+            ],
+            [
+              "Day 4",
+              "10",
+              "2",
+              "6",
+              "2",
+              "0",
+              "1",
+              "0.75"
+            ],
+            [
+              "Day 5",
+              "12",
+              "2",
+              "9",
+              "1",
+              "0",
+              "1",
+              "0.9"
+            ],
+            [
+              "Day 6",
+              "10",
+              "0",
+              "9",
+              "1",
+              "0",
+              "NA",
+              "0.9"
+            ],
+            [
+              "Overall",
+              "32",
+              "4",
+              "24",
+              "4",
+              "0",
+              "1",
+              "0.86"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Progression of polymerase chain reaction N1 cycle threshold values from diagnosis _(A)_ and symptom onset _(B)_ , and culture growth from diagnosis _(C)_ and symptom onset _(D)_ . Abbreviation: Ct, cycle threshold.",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "DISCUSSION",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Kaplan\u2013Meier curves indicating days from diagnosis to negative viral culture for all participants _(A)_ and by severe acute respiratory syndrome coronavirus 2 variant and vaccination status _(B)_ .",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "DISCUSSION",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Polymerase chain reaction N1 cycle threshold at days since symptom onset for all participants _(A)_ ; Delta-infected, fully vaccinated participants _(B)_ ; Omicroninfected, fully vaccinated participants _(C)_ ; and Omicron-infected, boosted participants _(D)_ . Abbreviation: Ct, cycle threshold.",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "Total(N=92)",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Table 1 contains demographic characteristics of participants, but no individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "Time FromDiagnosis(N=92)",
+          "time_column": "Time FromDiagnosis(N=92)",
+          "value_column": "Time FromSymptomOnset (N=92)",
+          "reason": "Table 2 provides time from diagnosis and symptom onset, but no individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-5",
+          "relevance": "other",
+          "id_column": "Days Since Diagnostic Test",
+          "time_column": "Days Since Diagnostic Test",
+          "value_column": "True Positive",
+          "reason": "Table 5 provides sensitivity and specificity data, but no individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "uncertain",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 1 shows PCR cycle threshold values and culture growth, but no individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "uncertain",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 2 shows Kaplan-Meier curves for culture negativity, but no individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "uncertain",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 4 shows PCR cycle threshold values by symptom onset, but no individual-level pathogen kinetics data."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.1093/cid/ciac510",
+            "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciac510"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "table",
+            "section": "METHODS",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** Characteristics of Participants Overall and by Severe Acute Respiratory Syndrome Coronavirus 2 Variant"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "table",
+            "section": "RESULTS",
+            "table": "Table 2",
+            "relevance_quote": "Table 2.** Culture Positivity When Calculated from Day of Diagnosis Compared With Day of Symptom Onset"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Progression of polymerase chain reaction N1 cycle threshold values from diagnosis _(A)_ and symptom onset _(B)_ , and culture growth from diagnosis _(C)_ and symptom onset _(D)_ . Abbreviation: Ct, cycle threshold."
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "DISCUSSION",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** Kaplan\u2013Meier curves indicating days from diagnosis to negative viral culture for all participants _(A)_ and by severe acute respiratory syndrome coronavirus 2 variant and vaccination status _(B)_ ."
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "DISCUSSION",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** Polymerase chain reaction N1 cycle threshold at days since symptom onset for all participants _(A)_ ; Delta-infected, fully vaccinated participants _(B)_ ; Omicroninfected, fully vaccinated participants _(C)_ ; and Omicron-infected, boosted participants _(D)_ . Abbreviation: Ct, cycle threshold."
+          },
+          {
+            "source_id": "paper-5",
+            "format": "table",
+            "section": "DISCUSSION",
+            "table": "Table 3",
+            "relevance_quote": "Table 3.** Sensitivity and Specificity of Rapid Antigen Testing When Compared With Culture Growth at Days 4 Through 6 from Severe Acute Respiratory Syndrome Coronavirus 2 Diagnosis"
+          }
+        ]
+      },
+      "last_replan": 1,
+      "last_new_previews": 0,
+      "followup_previews": 0,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [
+            "BiomarkerQuantity"
+          ],
+          "new_previews": 0
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1093/cid/ciac510",
+          "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciac510"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {
+      "Pathogen": [
+        {
+          "quote": "Viral Dynamics of Omicron and Delta Severe Acute Respiratory Syndrome Coronavirus 2 (SARS-CoV-2) Variants With Implications for Timing of Release from Isolation: A Longitudinal Cohort Study",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "The presence of SARS-CoV-2 viral nucleic acid in the sample is determined by SARS-CoV-2 CDC N1 RT-PCR and 200 \u00b5L of sample are incubated with Caco2 cells for 4 days.",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "At the end of culturing, cells are fixed, and the presence or absence of SARS-CoV-2 viral replication is determined through indirect immunofluorescence microscopy using an antibody that recognizes the SARS-CoV-2 N protein.",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "TimeDays": [
+        {
+          "quote": "Next, we considered the impact of calculating the isolation period as days from diagnosis (common in large institutional settings such as universities) compared with days from symptom onset (CDC guidance) [2] on viral dynamics at release fr",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "Similarly, adjusting the viral culture results from days since diagnosis (Figure 1 _C_ ) to days from symptom onset (Figure 1 _D_ ) reveals a considerable drop in culture positivity following day 4 with an associated reduction in the maximu",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "Those who provide verbal assent are provided with 3 Abbott BinaxNOW kits to self-perform according to the manufacturer\u2019s directions on days 4\u20136 from diagnosis.",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "Biomarker": [
+        {
+          "quote": "In comparison to within-host viral load decay over time from diagnosis (Figure 1 _A_ ), the mixed-effect model of within-host viral load decay from symptom onset (Figure 1 _B_ ) shows a plateau in the presymptomatic period (days \u20133 to 0) fo",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "The trends for within-host viral load decay over time were similar in those who completed the",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "However, for participants who had received a COVID-19 booster vaccination, there was a trend toward slower with-in host viral load decay (Figure 3 _D_ ), though daily culture conversion rates were similar (Figure 2 _B_ ) and RT-PCR Ct was h",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "AssayType": [
+        {
+          "quote": "RT-PCR Ct values were higher in those who tested negative on the RDT (Supplementary Figure 3).",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "Diagnostic isolates are tested with reverse-transcription quantitative PCR (RT-qPCR) using a 2-target SARS-CoV-2 assay with RNase P control [1] as a part of the BU SARS-CoV-2 surveillance program at the BU Clinical Testing Laboratory [3].",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "The presence of SARS-CoV-2 viral nucleic acid in the sample is determined by SARS-CoV-2 CDC N1 RT-PCR and 200 \u00b5L of sample are incubated with Caco2 cells for 4 days.",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "Units": [
+        {
+          "quote": "For the purposes of all cycle threshold (Ct) comparisons, we used the N1 genes from both assays.",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "Abbreviation: Ct, cycle threshold.",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "mixed models with random intercept and a cubic B-spline with 4 knots to incorporate individual participant\u2019s Ct trajectories.",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "DOI": [
+        {
+          "quote": "10.1093/cid/ciac510",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "IndivID": [
+        {
+          "quote": "mixed models with random intercept and a cubic B-spline with 4 knots to incorporate individual participant\u2019s Ct trajectories.",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "IndivSpecies": [
+        {
+          "quote": "Participants are enrolled after a verbal assent or electronic self-consent process following diagnosis with SARS-CoV-2 by polymerase chain reaction (PCR) testing as a part of the BU SARS-CoV-2 screening program that includes regular testing",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "Of 92 SARS-CoV-2 RT-PCR\u2013positive participants enrolled in the study, 17 (18.5%) were infected with the SARS-CoV-2",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "Participants answer an initial clinical questionnaire and thereafter self-perform daily symptom screens and self-collect anterior nasal swabs, with",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ]
+    },
+    "identifier_assignments": {
+      "StudyID": {
+        "basis": "Not applicable; no StudyID is provided in the paper.",
+        "evidence": [
+          {
+            "quote": "The SARS-CoV-2 Viral Dynamics Post-vaccination Study is an observational cohort study that, beginning in November 2021, has been enrolling Boston University (BU) students, faculty, and staff.",
+            "section": "Methods",
+            "tool_call_id": "reader-1-2"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {
+      "Pathogen": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Viral Dynamics of Omicron and Delta Severe Acute Respiratory Syndrome Coronavirus 2 (SARS-CoV-2) Variants With Implications for Timing of Release from Isolation: A Longitudinal Cohort Study",
+            "tool_call_id": "reader-reconcile0-1"
+          },
+          {
+            "quote": "The presence of SARS-CoV-2 viral nucleic acid in the sample is determined by SARS-CoV-2 CDC N1 RT-PCR and 200 \u00b5L of sample are incubated with Caco2 cells for 4 days.",
+            "tool_call_id": "reader-reconcile0-1"
+          },
+          {
+            "quote": "At the end of culturing, cells are fixed, and the presence or absence of SARS-CoV-2 viral replication is determined through indirect immunofluorescence microscopy using an antibody that recognizes the SARS-CoV-2 N protein.",
+            "tool_call_id": "reader-reconcile0-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "DOI": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "10.1093/cid/ciac510",
+            "tool_call_id": "reader-reconcile0-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      }
+    },
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "uncertain",
+        "label": "DME",
+        "rule": "Scientific eligibility evidence unresolved",
+        "deciding": [
+          "granularity"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "field",
+              "target": "BiomarkerQuantity",
+              "owner": "reader",
+              "reason": "The paper does not provide individual-level numeric measurements of the biomarker (e.g., viral load, Ct values) linked to specific individuals and time points. The data provided are aggregated or not,",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "cebbe599bca1833556c5375aa071a1ca8980a39e140f65e323c7c207777f31b3"
+        }
+      ],
+      "stop_reason": "no_new_evidence"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "granularity: quote not found in paper: \"Of 92 SARS-CoV-2 RT-PCR\u2013positive participants enrolled in the study, 17 (18.5%) \"",
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing",
+      "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies.; Retrieve evidence for deciding facts: granularity."
+    ],
+    "confidence": {
+      "score": 0.5,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 1,
+        "critic_agreed": null,
+        "unsupported_facts": 1,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "Required fields unresolved after targeted retries: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies",
+        "unsupported after re-plans: granularity",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies.; Retrieve evidence for deciding facts: granularity.",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 26,
+      "by_model": {
+        "qwen3:8b": 11,
+        "qwen3:14b": 15
+      },
+      "prompt_tokens": 73563,
+      "output_tokens": 4792,
+      "seconds": 210.41292071342468
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 1,
+      "reflections": [
+        "The previous attempt failed because the paper does not provide individual-level numeric measurements of the biomarker linked to specific individuals and time points."
+      ],
+      "debate": []
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "The SARS-CoV-2 Viral Dynamics Post-vaccination Study is an observational cohort study that, beginning in November 2021, has been enrolling Boston University (BU) students, faculty, and staff. Participants are enrolled after a verbal assent or electronic self-consent process following diagnosis with SARS-CoV-2 by polymerase chain reaction (PCR) testing as a part of the BU SARS-CoV-2 screening program that includes regular testing 1\u20132 times per week. Participants answer an initial clinical questionnaire and thereafter self-perform daily symptom screens and self-collect anterior nasal swabs, with\n\nelectronic medical record and diagnostic specimen laboratory data abstraction performed by study staff.\n\nFollowing study enrollment, participants can also opt into an antigen RDT substudy. Those who provide verbal assent are provided with 3 Abbott BinaxNOW kits to self-perform according to the manufacturer\u2019s directions on days 4\u20136 from diagnosis. Participants are asked to upload a photograph of the test strip at the time it is read into our REDCap database (version 12.1.1, Vanderbilt University), where study staff then interpret the results.\n\nDiagnostic isolates are tested with reverse-transcription quantitative PCR (RT-qPCR) using a 2-target SARS-CoV-2 assay with RNase P control [1] as a part of the BU SARS-CoV-2 surveillance program at the BU Clinical Testing Laboratory [3]. Positive samples are then transferred to the National Emerging Infectious Diseases Laboratories, where viral genomes are sequenced using a modified ARTIC primer\u2013based protocol for amplification and the Illumina platform for sequencing [14]. For participants for whom diagnostic isolate sequencing was not yet available (N = 32), variant determination was made based on the timing of the diagnostic isolate: all infections after 28 December 2021 were considered Omicron because BU sequencing surveillance activities detected <1% Delta circulating [11]. Study isolates are collected in viral transport media and frozen following collection. Samples are then analyzed in 2 ways. The presence of SARS-CoV-2 viral nucleic acid in the sample is determined by SARS-CoV-2 CDC N1 RT-PCR and 200 \u00b5L of sample are incubated with Caco2 cells for 4 days. At the end of culturing, cells are fixed, and the presence or absence of SARS-CoV-2 viral replication is determined through indirect immunofluorescence microscopy using an antibody that recognizes the SARS-CoV-2 N protein. Cultures are determined to be positive for viral growth if they show a cytoplasmrestricted fluorescence signal above background.\n\nIn this analysis, we compared demographic and clinical characteristics of participants infected with the Delta and Omicron SARS-CoV-2 variants. Fully vaccinated individuals had completed an initial vaccine series with either a single vector or 2 messenger RNA (mRNA) vaccines listed for emergency use by the World Health Organization (WHO), with the exception of 1 participant who received a non-WHO\u2013listed vaccine "
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "Of 92 SARS-CoV-2 RT-PCR\u2013positive participants enrolled in the study, 17 (18.5%) were infected with the SARS-CoV-2\n\n**Table 2.** Culture Positivity When Calculated from Day of Diagnosis Compared With Day of Symptom Onset**\n\n||Time FromDiagnosis(N=92)|Time FromSymptomOnset (N=92)|_P_Value|\n|---|---|---|---|\n|Individuals with a culturable isolate>5 days||||\n|Culture converted by day 6, N (%)|77 (84)|65 (71)|.05|\n|Culture positive>5 days, N (%)|10 (11)|16 (17)|.38|\n|Missing, N (%)|5 (5)|11 (12)|.19|\n|Last culturable day, days|15|12||\n\nDelta variant and 75 (81.5%) with Omicron (Table 1). Most participants (N = 65, 69.1%) had symptoms at the time of diagnosis. While a greater proportion of individuals infected with Omicron had received a booster vaccine compared with those infected with Delta (42.7%, n = 32 vs 5.9%; n = 1; _P_ = 0.004; Table 1), all participants had completed the initial SARS-CoV-2 vaccine series (Table 1). The median number of days from most recent vaccination to infection was 245 (interquartile range [IQR], 202\u2013282) for fully vaccinated, not boosted participants and 42 (IQR, 30\u201355) for fully vaccinated, boosted participants (Supplementary Figure 1).\n\nOverall, 84% of participants from diagnostic test and 71% of participants from symptom onset had culture-converted (no growth) by day 6 (Table 2). Overall, 48% (N = 44) of participants never had a culture-positive research isolate. Next, we considered the impact of calculating the isolation period as days from diagnosis (common in large institutional settings such as universities) compared with days from symptom onset (CDC guidance) [2] on viral dynamics at release from isolation. In this cohort, almost half of the participants were diagnosed after symptom onset (N = 38, 41.3%), while 10 (10.9%) tested positive while presymptomatic. Use of time from symptom onset rather than time from diagnosis shifted the axis right for those diagnosed after symptom onset and left for presymptomatic participants. In comparison to within-host viral load decay over time from diagnosis (Figure 1 _A_ ), the mixed-effect model of within-host viral load decay from symptom onset (Figure 1 _B_ ) shows a plateau in the presymptomatic period (days \u20133 to 0) followed by a more gradual viral decline. Similarly, adjusting the viral culture results from days since diagnosis (Figure 1 _C_ ) to days from symptom onset (Figure 1 _D_ ) reveals a considerable drop in culture positivity following day 4 with an associated reduction in the maximum duration of culture positivity of 3 days (from 15 days to 12 days; Table 2).\n\nThere were no significant differences in time to viral culture conversion between Delta and Omicron variants, even when stratified based on whether participants had received a COVID-19 booster vaccination or had only completed the initial vaccine series (Figure 2 _B_ ). The trends for within-host viral load decay over time were similar in those who completed the\n\nOmicron and Delta SARS-CoV-2 Dynamics \u2022 **C"
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Title",
+              "url": "https://doi.org/10.1093/cid/ciac510"
+            },
+            {
+              "section": "References",
+              "url": "https://www.cdc.gov/coronavirus/2019-ncov/hcp/durationisolation.html"
+            },
+            {
+              "section": "References",
+              "url": "https://www.cdc.gov/media/releases/2021/s1227isolation-quarantine-guidance.html"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://doi.org/10.1093/cid/ciac510"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1093/cid/ciac510",
+              "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciac510"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://doi.org/10.1093/cid/ciac510",
+          "file": "Table 2",
+          "sheet": "",
+          "row_offset": 0
+        },
+        "result": {
+          "error": "file is not an acquired artifact for this paper"
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Discussion"
+        },
+        "result": "Our findings suggest that the majority of young, healthy, vaccinated adults have a limited infectious period for SARS-CoV-2 based on culturable virus and rapid viral decay. We found that beyond 5 days from symptom onset, only 17% remained culture-positive. Our median time to Omicron culture conversion was 2 days (IQR, 1\u20135) for boosted participants with\n\nOmicron; 3 days (IQR, 1\u20135) for vaccinated, unboosted participants with Omicron; and 3 days (IQR, 1\u20136.5) for participants with Delta. This is notably earlier than the median 6 days to culture conversion reported in an older cohort with more medical comorbidities [15]. Our results are similar to data from a National Basketball Association cohort that showed that 40% with cycle thresholds of less than 30 at day 5, though this study did not examine culture positivity [16].\n\nWhether we calculated days to culture clearance from date of diagnosis or from symptom onset led to differences in the likelihood that individuals released from isolation would still be infectious and how quickly some were released. Reliance on time from diagnosis for determining duration of isolation kept 41% of people in isolation longer than necessary (using culture conversion as a measure of noninfectiousness). Additionally, the 10 (11%) who were presymptomatic at the time of diagnosis were released from isolation before they had reached the CDC-recommended 5-day point, although only 2 (20%) remained culture-positive at that point, which was similar to the overall cohort fraction. It is much easier programmatically for large institutions with serial testing programs to rely on time from diagnosis, a number they capture through these programs, rather than symptom development, which requires additional follow-up for those without symptoms and honest reporting of those diagnosed. It is reassuring to see that only 17% of our cohort failed to culture-convert by day 6; however,\n\ne230 \u2022 **CID 2023:76 (1 February)** \u2022 Bouton et al\n\n**Figure 2.** Kaplan\u2013Meier curves indicating days from diagnosis to negative viral culture for all participants _(A)_ and by severe acute respiratory syndrome coronavirus 2 variant and vaccination status _(B)_ .\n\nit will be key to continue to reinforce strict masking for days 6\u2013 10 from symptom onset, especially in scenarios with asymptomatic screening strategies where symptoms may develop after testing.\n\nWe found no major differences in culture conversion or viral load decay between the Delta and Omicron variants. This is consistent with previous data that showed no major differences in Omicron infection duration when compared with Delta [16] or time to culture or PCR conversion between the 2 variants [15]. Similar to the findings of Boucau et al [15], we found no significant difference in culture or PCR conversion in boosted participants when compared with those who were fully\n\nvaccinated. This suggests that the population-level protection provided by COVID-19 booster vaccination doses against Omicron [17,"
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "METHODS",
+          "RESULTS",
+          "DISCUSSION",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "The SARS-CoV-2 Viral Dynamics Post-vaccination Study is an observational cohort study that, beginning in November 2021, has been enrolling Boston University (BU) students, faculty, and staff. Participants are enrolled after a verbal assent or electronic self-consent process following diagnosis with SARS-CoV-2 by polymerase chain reaction (PCR) testing as a part of the BU SARS-CoV-2 screening program that includes regular testing 1\u20132 times per week. Participants answer an initial clinical questionnaire and thereafter self-perform daily symptom screens and self-collect anterior nasal swabs, with\n\nelectronic medical record and diagnostic specimen laboratory data abstraction performed by study staff.\n\nFollowing study enrollment, participants can also opt into an antigen RDT substudy. Those who provide verbal assent are provided with 3 Abbott BinaxNOW kits to self-perform according to the manufacturer\u2019s directions on days 4\u20136 from diagnosis. Participants are asked to upload a photograph of the test strip at the time it is read into our REDCap database (version 12.1.1, Vanderbilt University), where study staff then interpret the results.\n\nDiagnostic isolates are tested with reverse-transcription quantitative PCR (RT-qPCR) using a 2-target SARS-CoV-2 assay with RNase P control [1] as a part of the BU SARS-CoV-2 surveillance program at the BU Clinical Testing Laboratory [3]. Positive samples are then transferred to the National Emerging Infectious Diseases Laboratories, where viral genomes are sequenced using a modified ARTIC primer\u2013based protocol for amplification and the Illumina platform for sequencing [14]. For participants for whom diagnostic isolate sequencing was not yet available (N = 32), variant determination was made based on the timing of the diagnostic isolate: all infections after 28 December 2021 were considered Omicron because BU sequencing surveillance activities detected <1% Delta circulating [11]. Study isolates are collected in viral transport media and frozen following collection. Samples are then analyzed in 2 ways. The presence of SARS-CoV-2 viral nucleic acid in the sample is determined by SARS-CoV-2 CDC N1 RT-PCR and 200 \u00b5L of sample are incubated with Caco2 cells for 4 days. At the end of culturing, cells are fixed, and the presence or absence of SARS-CoV-2 viral replication is determined through indirect immunofluorescence microscopy using an antibody that recognizes the SARS-CoV-2 N protein. Cultures are determined to be positive for viral growth if they show a cytoplasmrestricted fluorescence signal above background.\n\nIn this analysis, we compared demographic and clinical characteristics of participants infected with the Delta and Omicron SARS-CoV-2 variants. Fully vaccinated individuals had completed an initial vaccine series with either a single vector or 2 messenger RNA (mRNA) vaccines listed for emergency use by the World Health Organization (WHO), with the exception of 1 participant who received a non-WHO\u2013listed vaccine "
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1093/cid/ciac510",
+              "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciac510"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "table",
+              "section": "METHODS",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Characteristics of Participants Overall and by Severe Acute Respiratory Syndrome Coronavirus 2 Variant"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "table",
+              "section": "RESULTS",
+              "table": "Table 2",
+              "relevance_quote": "Table 2.** Culture Positivity When Calculated from Day of Diagnosis Compared With Day of Symptom Onset"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Progression of polymerase chain reaction N1 cycle threshold values from diagnosis _(A)_ and symptom onset _(B)_ , and culture growth from diagnosis _(C)_ and symptom onset _(D)_ . Abbreviation: Ct, cycle threshold."
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "DISCUSSION",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Kaplan\u2013Meier curves indicating days from diagnosis to negative viral culture for all participants _(A)_ and by severe acute respiratory syndrome coronavirus 2 variant and vaccination status _(B)_ ."
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "DISCUSSION",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** Polymerase chain reaction N1 cycle threshold at days since symptom onset for all participants _(A)_ ; Delta-infected, fully vaccinated participants _(B)_ ; Omicroninfected, fully vaccinated participants _(C)_ ; and Omicron-infected, boosted participants _(D)_ . Abbreviation: Ct, cycle threshold."
+            },
+            {
+              "source_id": "paper-5",
+              "format": "table",
+              "section": "DISCUSSION",
+              "table": "Table 3",
+              "relevance_quote": "Table 3.** Sensitivity and Specificity of Rapid Antigen Testing When Compared With Culture Growth at Days 4 Through 6 from Severe Acute Respiratory Syndrome Coronavirus 2 Diagnosis"
+            }
+          ]
+        }
+      },
+      {
+        "id": "reader-reconcile0-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1093/cid/ciac510",
+            "title": "Viral Dynamics of Omicron and Delta Severe Acute Respiratory Syndrome Coronavirus 2 (SARS-CoV-2) Variants With Implications for Timing of Release from Isolation: A Longitudinal Cohort Study"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Title",
+                "quote": "Viral Dynamics of Omicron and Delta Severe Acute Respiratory Syndrome Coronavirus 2 (SARS-CoV-2) Variants With Implications for Timing of Release from Isolation: A Longitudinal Cohort Study",
+                "score": 9.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "The presence of SARS-CoV-2 viral nucleic acid in the sample is determined by SARS-CoV-2 CDC N1 RT-PCR and 200 \u00b5L of sample are incubated with Caco2 cells for 4 days.",
+                "score": 9.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "At the end of culturing, cells are fixed, and the presence or absence of SARS-CoV-2 viral replication is determined through indirect immunofluorescence microscopy using an antibody that recognizes the SARS-CoV-2 N protein.",
+                "score": 9.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Participants are enrolled after a verbal assent or electronic self-consent process following diagnosis with SARS-CoV-2 by polymerase chain reaction (PCR) testing as a part of the BU SARS-CoV-2 screening program that includes regular testing 1\u20132 times per week.",
+                "score": 8.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "METHODS",
+                "quote": "Participants are enrolled after a verbal assent or electronic self-consent process following diagnosis with SARS-CoV-2 by polymerase chain reaction (PCR) testing as a part of the BU SARS-CoV-2 screening program that includes regular testing 1\u20132 times per week.",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Of 92 SARS-CoV-2 RT-PCR\u2013positive participants enrolled in the study, 17 (18.5%) were infected with the SARS-CoV-2",
+                "score": 4.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Participants answer an initial clinical questionnaire and thereafter self-perform daily symptom screens and self-collect anterior nasal swabs, with",
+                "score": 3.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Following study enrollment, participants can also opt into an antigen RDT substudy.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "RESULTS",
+                "quote": "RT-PCR Ct values were higher in those who tested negative on the RDT (Supplementary Figure 3).",
+                "score": 9.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Diagnostic isolates are tested with reverse-transcription quantitative PCR (RT-qPCR) using a 2-target SARS-CoV-2 assay with RNase P control [1] as a part of the BU SARS-CoV-2 surveillance program at the BU Clinical Testing Laboratory [3].",
+                "score": 6.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "The presence of SARS-CoV-2 viral nucleic acid in the sample is determined by SARS-CoV-2 CDC N1 RT-PCR and 200 \u00b5L of sample are incubated with Caco2 cells for 4 days.",
+                "score": 6.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Finally, for the antigen RDT substudy, we calculated the sensitivity and specificity of the Abbott BinaxNow compared with culture positivity at days 4\u20136 from diagnosis and plotted Ct values by day from diagnosis and RDT result.",
+                "score": 6.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "METHODS",
+                "quote": "For the purposes of all cycle threshold (Ct) comparisons, we used the N1 genes from both assays.",
+                "score": 8.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Abbreviation: Ct, cycle threshold.",
+                "score": 8.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "mixed models with random intercept and a cubic B-spline with 4 knots to incorporate individual participant\u2019s Ct trajectories.",
+                "score": 5.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "Finally, for the antigen RDT substudy, we calculated the sensitivity and specificity of the Abbott BinaxNow compared with culture positivity at days 4\u20136 from diagnosis and plotted Ct values by day from diagnosis and RDT result.",
+                "score": 5.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "RESULTS",
+                "quote": "In comparison to within-host viral load decay over time from diagnosis (Figure 1 _A_ ), the mixed-effect model of within-host viral load decay from symptom onset (Figure 1 _B_ ) shows a plateau in the presymptomatic period (days \u20133 to 0) followed by a more gra",
+                "score": 9.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The trends for within-host viral load decay over time were similar in those who completed the",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "However, for participants who had received a COVID-19 booster vaccination, there was a trend toward slower with-in host viral load decay (Figure 3 _D_ ), though daily culture conversion rates were similar (Figure 2 _B_ ) and RT-PCR Ct was higher in those boost",
+                "score": 6.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "We plotted scatter plots and fitted mixed-effect models to assess the relationship between Ct values and time since diagnosis and symptom onset and by variant and vaccination status.",
+                "score": 5.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "METHODS",
+                "quote": "|Characteristic|Total(N=92)|Delta(n=17)|Omicron(n=75)|_P_Value| |---|---|---|---|---| |Age,||||.485| |mean (standard deviation), years|22 (3)|22 (2)|22 (3)|| |Range|18\u201333|19\u201325|18\u201333|| |Sex, N (%)||||.396| |Male|35 (38.0)|8 (47.1)|27 (36.0)|| |Female|57 (62.0)",
+                "score": 1.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "RESULTS",
+                "quote": "Next, we considered the impact of calculating the isolation period as days from diagnosis (common in large institutional settings such as universities) compared with days from symptom onset (CDC guidance) [2] on viral dynamics at release from isolation.",
+                "score": 9.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Similarly, adjusting the viral culture results from days since diagnosis (Figure 1 _C_ ) to days from symptom onset (Figure 1 _D_ ) reveals a considerable drop in culture positivity following day 4 with an associated reduction in the maximum duration of cultur",
+                "score": 9.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "Those who provide verbal assent are provided with 3 Abbott BinaxNOW kits to self-perform according to the manufacturer\u2019s directions on days 4\u20136 from diagnosis.",
+                "score": 6.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "Finally, for the antigen RDT substudy, we calculated the sensitivity and specificity of the Abbott BinaxNow compared with culture positivity at days 4\u20136 from diagnosis and plotted Ct values by day from diagnosis and RDT result.",
+                "score": 6.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "METHODS",
+                "quote": "mixed models with random intercept and a cubic B-spline with 4 knots to incorporate individual participant\u2019s Ct trajectories.",
+                "score": 3.5
+              }
+            ],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "reader-1-1",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level measurements viral load Ct values specific individuals time points"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "The SARS-CoV-2 Viral Dynamics Post-vaccination Study is an observational cohort study that, beginning in November 2021, has been enrolling Boston University (BU) students, faculty, and staff. Participants are enrolled after a verbal assent or electronic self-consent process following diagnosis with SARS-CoV-2 by polymerase chain reaction (PCR) testing as a part of the BU SARS-CoV-2 screening program that includes regular testing 1\u20132 times per week. Participants answer an initial clinical questionnaire and thereafter self-perform daily symptom screens and self-collect anterior nasal swabs, with\n\nelectronic medical record and diagnostic specimen laboratory data abstraction performed by study staff.\n\nFollowing study enrollment, participants can also opt into an antigen RDT substudy. Those who provide verbal assent are provided with 3 Abbott BinaxNOW kits to self-perform according to the manufacturer\u2019s directions on days 4\u20136 from diagnosis. Participants are asked to upload a photograph of the test strip at the time it is read into our REDCap database (version 12.1.1, Vanderbilt University), where study staff then interpret the results.\n\nDiagnostic isolates are tested with reverse-transcription quantitative PCR (RT-qPCR) using a 2-target SARS-CoV-2 assay with RNase P control [1] as a part of the BU SARS-CoV-2 surveillance program at the BU Clinical Testing Laboratory [3]. Positive samples are then transferred to the National Emerging Infectious Diseases Laboratories, where viral genomes are sequenced using a modified ARTIC primer\u2013based protocol for amplification and the Illumina platform for sequencing [14]. For participants for whom diagnostic isolate sequencing was not yet available (N = 32), variant determination was made based on the timing of the diagnostic isolate: all infections after 28 December 2021 were considered Omicron because BU sequencing surveillance activities detected <1% Delta circulating [11]. Study isolates are collected in viral transport media and frozen following collection. Samples are then analyzed in 2 ways. The presence of SARS-CoV-2 viral nucleic acid in the sample is determined by SARS-CoV-2 CDC N1 RT-PCR and 200 \u00b5L of sample are incubated with Caco2 cells for 4 days. At the end of culturing, cells are fixed, and the presence or absence of SARS-CoV-2 viral replication is determined through indirect immunofluorescence microscopy using an antibody that recognizes the SARS-CoV-2 N protein. Cultures are determined to be positive for viral growth if they show a cytoplasmrestricted fluorescence signal above background.\n\nIn this analysis, we compared demographic and clinical characteristics of participants infected with the Delta and Omicron SARS-CoV-2 variants. Fully vaccinated individuals had completed an initial vaccine series with either a single vector or 2 messenger RNA (mRNA) vaccines listed for emergency use by the World Health Organization (WHO), with the exception of 1 participant who received a non-WHO\u2013listed vaccine "
+      },
+      {
+        "id": "reader-1-3",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "METHODS",
+          "RESULTS",
+          "DISCUSSION",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-1-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "RESULTS"
+        },
+        "result": "Of 92 SARS-CoV-2 RT-PCR\u2013positive participants enrolled in the study, 17 (18.5%) were infected with the SARS-CoV-2\n\n**Table 2.** Culture Positivity When Calculated from Day of Diagnosis Compared With Day of Symptom Onset**\n\n||Time FromDiagnosis(N=92)|Time FromSymptomOnset (N=92)|_P_Value|\n|---|---|---|---|\n|Individuals with a culturable isolate>5 days||||\n|Culture converted by day 6, N (%)|77 (84)|65 (71)|.05|\n|Culture positive>5 days, N (%)|10 (11)|16 (17)|.38|\n|Missing, N (%)|5 (5)|11 (12)|.19|\n|Last culturable day, days|15|12||\n\nDelta variant and 75 (81.5%) with Omicron (Table 1). Most participants (N = 65, 69.1%) had symptoms at the time of diagnosis. While a greater proportion of individuals infected with Omicron had received a booster vaccine compared with those infected with Delta (42.7%, n = 32 vs 5.9%; n = 1; _P_ = 0.004; Table 1), all participants had completed the initial SARS-CoV-2 vaccine series (Table 1). The median number of days from most recent vaccination to infection was 245 (interquartile range [IQR], 202\u2013282) for fully vaccinated, not boosted participants and 42 (IQR, 30\u201355) for fully vaccinated, boosted participants (Supplementary Figure 1).\n\nOverall, 84% of participants from diagnostic test and 71% of participants from symptom onset had culture-converted (no growth) by day 6 (Table 2). Overall, 48% (N = 44) of participants never had a culture-positive research isolate. Next, we considered the impact of calculating the isolation period as days from diagnosis (common in large institutional settings such as universities) compared with days from symptom onset (CDC guidance) [2] on viral dynamics at release from isolation. In this cohort, almost half of the participants were diagnosed after symptom onset (N = 38, 41.3%), while 10 (10.9%) tested positive while presymptomatic. Use of time from symptom onset rather than time from diagnosis shifted the axis right for those diagnosed after symptom onset and left for presymptomatic participants. In comparison to within-host viral load decay over time from diagnosis (Figure 1 _A_ ), the mixed-effect model of within-host viral load decay from symptom onset (Figure 1 _B_ ) shows a plateau in the presymptomatic period (days \u20133 to 0) followed by a more gradual viral decline. Similarly, adjusting the viral culture results from days since diagnosis (Figure 1 _C_ ) to days from symptom onset (Figure 1 _D_ ) reveals a considerable drop in culture positivity following day 4 with an associated reduction in the maximum duration of culture positivity of 3 days (from 15 days to 12 days; Table 2).\n\nThere were no significant differences in time to viral culture conversion between Delta and Omicron variants, even when stratified based on whether participants had received a COVID-19 booster vaccination or had only completed the initial vaccine series (Figure 2 _B_ ). The trends for within-host viral load decay over time were similar in those who completed the\n\nOmicron and Delta SARS-CoV-2 Dynamics \u2022 **C"
+      },
+      {
+        "id": "reader-1-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "The SARS-CoV-2 Viral Dynamics Post-vaccination Study is an observational cohort study that, beginning in November 2021, has been enrolling Boston University (BU) students, faculty, and staff. Participants are enrolled after a verbal assent or electronic self-consent process following diagnosis with SARS-CoV-2 by polymerase chain reaction (PCR) testing as a part of the BU SARS-CoV-2 screening program that includes regular testing 1\u20132 times per week. Participants answer an initial clinical questionnaire and thereafter self-perform daily symptom screens and self-collect anterior nasal swabs, with\n\nelectronic medical record and diagnostic specimen laboratory data abstraction performed by study staff.\n\nFollowing study enrollment, participants can also opt into an antigen RDT substudy. Those who provide verbal assent are provided with 3 Abbott BinaxNOW kits to self-perform according to the manufacturer\u2019s directions on days 4\u20136 from diagnosis. Participants are asked to upload a photograph of the test strip at the time it is read into our REDCap database (version 12.1.1, Vanderbilt University), where study staff then interpret the results.\n\nDiagnostic isolates are tested with reverse-transcription quantitative PCR (RT-qPCR) using a 2-target SARS-CoV-2 assay with RNase P control [1] as a part of the BU SARS-CoV-2 surveillance program at the BU Clinical Testing Laboratory [3]. Positive samples are then transferred to the National Emerging Infectious Diseases Laboratories, where viral genomes are sequenced using a modified ARTIC primer\u2013based protocol for amplification and the Illumina platform for sequencing [14]. For participants for whom diagnostic isolate sequencing was not yet available (N = 32), variant determination was made based on the timing of the diagnostic isolate: all infections after 28 December 2021 were considered Omicron because BU sequencing surveillance activities detected <1% Delta circulating [11]. Study isolates are collected in viral transport media and frozen following collection. Samples are then analyzed in 2 ways. The presence of SARS-CoV-2 viral nucleic acid in the sample is determined by SARS-CoV-2 CDC N1 RT-PCR and 200 \u00b5L of sample are incubated with Caco2 cells for 4 days. At the end of culturing, cells are fixed, and the presence or absence of SARS-CoV-2 viral replication is determined through indirect immunofluorescence microscopy using an antibody that recognizes the SARS-CoV-2 N protein. Cultures are determined to be positive for viral growth if they show a cytoplasmrestricted fluorescence signal above background.\n\nIn this analysis, we compared demographic and clinical characteristics of participants infected with the Delta and Omicron SARS-CoV-2 variants. Fully vaccinated individuals had completed an initial vaccine series with either a single vector or 2 messenger RNA (mRNA) vaccines listed for emergency use by the World Health Organization (WHO), with the exception of 1 participant who received a non-WHO\u2013listed vaccine "
+      },
+      {
+        "id": "reader-1-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "RESULTS"
+        },
+        "result": "Of 92 SARS-CoV-2 RT-PCR\u2013positive participants enrolled in the study, 17 (18.5%) were infected with the SARS-CoV-2\n\n**Table 2.** Culture Positivity When Calculated from Day of Diagnosis Compared With Day of Symptom Onset**\n\n||Time FromDiagnosis(N=92)|Time FromSymptomOnset (N=92)|_P_Value|\n|---|---|---|---|\n|Individuals with a culturable isolate>5 days||||\n|Culture converted by day 6, N (%)|77 (84)|65 (71)|.05|\n|Culture positive>5 days, N (%)|10 (11)|16 (17)|.38|\n|Missing, N (%)|5 (5)|11 (12)|.19|\n|Last culturable day, days|15|12||\n\nDelta variant and 75 (81.5%) with Omicron (Table 1). Most participants (N = 65, 69.1%) had symptoms at the time of diagnosis. While a greater proportion of individuals infected with Omicron had received a booster vaccine compared with those infected with Delta (42.7%, n = 32 vs 5.9%; n = 1; _P_ = 0.004; Table 1), all participants had completed the initial SARS-CoV-2 vaccine series (Table 1). The median number of days from most recent vaccination to infection was 245 (interquartile range [IQR], 202\u2013282) for fully vaccinated, not boosted participants and 42 (IQR, 30\u201355) for fully vaccinated, boosted participants (Supplementary Figure 1).\n\nOverall, 84% of participants from diagnostic test and 71% of participants from symptom onset had culture-converted (no growth) by day 6 (Table 2). Overall, 48% (N = 44) of participants never had a culture-positive research isolate. Next, we considered the impact of calculating the isolation period as days from diagnosis (common in large institutional settings such as universities) compared with days from symptom onset (CDC guidance) [2] on viral dynamics at release from isolation. In this cohort, almost half of the participants were diagnosed after symptom onset (N = 38, 41.3%), while 10 (10.9%) tested positive while presymptomatic. Use of time from symptom onset rather than time from diagnosis shifted the axis right for those diagnosed after symptom onset and left for presymptomatic participants. In comparison to within-host viral load decay over time from diagnosis (Figure 1 _A_ ), the mixed-effect model of within-host viral load decay from symptom onset (Figure 1 _B_ ) shows a plateau in the presymptomatic period (days \u20133 to 0) followed by a more gradual viral decline. Similarly, adjusting the viral culture results from days since diagnosis (Figure 1 _C_ ) to days from symptom onset (Figure 1 _D_ ) reveals a considerable drop in culture positivity following day 4 with an associated reduction in the maximum duration of culture positivity of 3 days (from 15 days to 12 days; Table 2).\n\nThere were no significant differences in time to viral culture conversion between Delta and Omicron variants, even when stratified based on whether participants had received a COVID-19 booster vaccination or had only completed the initial vaccine series (Figure 2 _B_ ). The trends for within-host viral load decay over time were similar in those who completed the\n\nOmicron and Delta SARS-CoV-2 Dynamics \u2022 **C"
+      }
+    ],
+    "trace": [
+      "router: tier=small (Clear methods, data availability statement, and single cohort study.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 6 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 2 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_longitudinal",
+      "inspect_data: 6 previews; 0 verified sources; complete",
+      "resolve_provenance: 1 source origins; KB coverage=not_assessed",
+      "reconcile_fields: 8/9 fields supported; rejected []",
+      "review_sources: 0 source interpretations reviewed; 0 relevant call references",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "verifier: label DME (R6: data existence uncertain)",
+      "planner: study_type=cohort; run ['reader']; reflection: The previous attempt failed because the paper does not provide individual-level numeric measurements of the biomarker linked to specific individuals and time points.",
+      "reader: 6 tool calls -> in_domain=yes, empirical=reuses_others, granularity=aggregate",
+      "inspect_data: 6 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: quote not found in paper: \"Of 92 SARS-CoV-2 RT-PCR\u2013positive participants enrolled in the study, 17 (18.5%) \"",
+      "gate: ESCALATE: Required fields unresolved after targeted retries: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies; unsupported after re-plans: granularity; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1093_cid_ciac510",
+    "doi": "10.1093/cid/ciac510",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1093/cid/ciac510"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "inspect",
+        "url": "https://doi.org/10.1093/cid/ciac510",
+        "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciac510"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

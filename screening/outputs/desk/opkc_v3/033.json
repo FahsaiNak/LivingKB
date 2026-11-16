@@ -1,0 +1,33 @@
+{
+  "doi": "10.7326/0003-4819-151-7-200910060-00142",
+  "status": "awaiting_full_text",
+  "preparation": {
+    "doi": "10.7326/0003-4819-151-7-200910060-00142",
+    "paper_id": "10_7326_0003_4819_151_7_200910060_00142",
+    "title": "Facemasks and hand hygiene to prevent influenza transmission in households: a cluster randomized trial",
+    "delivered": false,
+    "routes_available": [
+      "publisher_pdf"
+    ],
+    "attempts": [
+      {
+        "route": "publisher_pdf",
+        "failure_type": "unsupported_source",
+        "error": "ValueError: dataset URL must use HTTPS on a supported public repository host"
+      }
+    ],
+    "failure_types": [
+      "unsupported_source"
+    ],
+    "reason": "available full-text routes exhausted; see attempts",
+    "cached": false,
+    "requested_doi": "10.7326/0003-4819-151-7-200910060-00142",
+    "version_checks": [],
+    "status": "awaiting_full_text",
+    "human_request_file": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_7326_0003_4819_151_7_200910060_00142.json",
+    "human_question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision)."
+  },
+  "record": null,
+  "data_acquisition": null,
+  "error": "available full-text routes exhausted; see attempts"
+}

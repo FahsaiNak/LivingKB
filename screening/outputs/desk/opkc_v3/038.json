@@ -1,0 +1,93 @@
+{
+  "doi": "10.1093/biostatistics/kxaa009",
+  "status": "awaiting_full_text",
+  "preparation": {
+    "doi": "10.1093/biostatistics/kxaa009",
+    "paper_id": "10_1093_biostatistics_kxaa009",
+    "title": "Geographically dependent individual-level models for infectious diseases transmission",
+    "delivered": false,
+    "routes_available": [
+      "pdf",
+      "publisher_pdf"
+    ],
+    "attempts": [
+      {
+        "route": "pdf",
+        "fidelity": 0.9,
+        "chars": 67289,
+        "source_url": "http://arxiv.org/pdf/1908.06822",
+        "issues": [
+          {
+            "code": "R2",
+            "severity": "warning",
+            "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+          },
+          {
+            "code": "FIDELITY_APPROXIMATE",
+            "severity": "warning",
+            "message": "3 of 10 abstract sentences match only approximately (reference abstract worded differently, or minor conversion damage)"
+          },
+          {
+            "code": "VERSION",
+            "severity": "error",
+            "message": "the open PDF is the preprint (unknown), not this journal version; retrieve the preprint DOI instead if that version is acceptable"
+          }
+        ],
+        "failure_type": "wrong_version"
+      },
+      {
+        "route": "pdf",
+        "fidelity": 0.9,
+        "chars": 67289,
+        "source_url": "https://arxiv.org/pdf/1908.06822",
+        "issues": [
+          {
+            "code": "R2",
+            "severity": "warning",
+            "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+          },
+          {
+            "code": "FIDELITY_APPROXIMATE",
+            "severity": "warning",
+            "message": "3 of 10 abstract sentences match only approximately (reference abstract worded differently, or minor conversion damage)"
+          },
+          {
+            "code": "VERSION",
+            "severity": "error",
+            "message": "the open PDF is the preprint (unknown), not this journal version; retrieve the preprint DOI instead if that version is acceptable"
+          }
+        ],
+        "failure_type": "wrong_version"
+      },
+      {
+        "route": "publisher_pdf",
+        "failure_type": "download_blocked",
+        "error": "ValueError: HTTP 403 from https://doi.org/10.1093/biostatistics/kxaa009"
+      }
+    ],
+    "failure_types": [
+      "download_blocked",
+      "wrong_version"
+    ],
+    "reason": "available full-text routes exhausted; see attempts",
+    "cached": false,
+    "requested_doi": "10.1093/biostatistics/kxaa009",
+    "version_checks": [
+      {
+        "requested_doi": "10.1093/biostatistics/kxaa009",
+        "resolved_doi": "10.1093/biostatistics/kxaa009",
+        "provider": "arxiv",
+        "relation": "no_newer_doi",
+        "revision": "1908.06822v1",
+        "verified": true,
+        "evidence_url": "https://export.arxiv.org/api/query?id_list=1908.06822"
+      }
+    ],
+    "status": "awaiting_full_text",
+    "human_request_file": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1093_biostatistics_kxaa009.json",
+    "human_question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision)."
+  },
+  "record": null,
+  "data_acquisition": null,
+  "error": "available full-text routes exhausted; see attempts"
+}
