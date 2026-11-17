@@ -13,8 +13,12 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import prompts
-from .paper import load_paper, quote_in_paper
-from .rules import derive_label
+from . import recovery
+from .kb import enabled as kb_enabled, creation_coverage
+from .data_access import assess_access
+from .vocabulary import VOCABULARY, accepted_mappings
+from .paper import load_paper, normalize, quote_in_paper
+from .rules import derive_label, assess_compatibility, assess_eligibility
 from .schema import (DEFEND_SCHEMA, FACT_OWNER, FACT_VALUES, OWNERS, PLAN_SCHEMA,
                      ROUTER_SCHEMA, VERDICTS_SCHEMA, facts_of, owner_schema, step_schema)
 from .tools import ROLE_TOOLS, ToolBox, valid_tool_ref
@@ -24,7 +28,9 @@ def init_state(paper_id):
         "paper_id": paper_id, "route": None, "router_labels": [], "router_mode": None,
         "router_confidence": None, "tier": "small", "plan": {},
         "owners_to_run": [], "owners_ran": 0, "replans": 0, "reflections": [],
-        "facts": {}, "necessary": {}, "tool_log": [],
+        "facts": {}, "necessary": {}, "tool_log": [], "data_access": {}, "inspection": {}, "missing_fields": [], "necessary_evidence": {}, "reconciliation": {},
+        "identifier_assignments": {}, "check_results": {}, "source_reviews": {},
+        "data_provenance": {}, "data_coverage": {}, "recovery": {"attempts": []},
         "unsupported": [], "label": None, "rule": None, "deciding": [],
         "debate_round": 0, "debate": [], "challenges": {}, "critic_agreed": None,
         "defended": [], "flips_without_evidence": [], "unresolved": [],
@@ -34,8 +40,13 @@ def init_state(paper_id):
 
 
 @lru_cache(maxsize=None)
-def _paper(paper_id):
+def _fixture_paper(paper_id):
     return load_paper(paper_id)
+
+
+def _paper(paper_id, ctx):
+    root = getattr(ctx, 'papers_dir', None)
+    return load_paper(paper_id, fixtures=root, verify=True) if root is not None else _fixture_paper(paper_id)
 
 
 def _done(name, msg):
@@ -47,7 +58,19 @@ def _values(facts):
 
 
 def _fmt_tool(entry, limit=600):
-    res = json.dumps(entry["result"])
+    result = entry["result"]
+    if entry["tool"] == "verify_data_access" and isinstance(result, dict):
+        # Keep mapped values visible to the Critic instead of spending its preview
+        # on long artifact paths or unrelated spreadsheet columns.
+        result = {k: result[k] for k in ('status', 'columns', 'method_status', 'reason') if k in result}
+        raw = entry["result"].get('preview')
+        if isinstance(raw, list) and raw and isinstance(raw[0], list):
+            header = [str(x or '').strip() for x in raw[0]]
+            indices = {k: header.index(v) for k, v in result.get('columns', {}).items() if v in header}
+            result['sample'] = [{k: row[i] for k, i in indices.items() if i < len(row)} for row in raw[1:4]]
+        elif isinstance(raw, str):
+            result['preview'] = raw[:300]
+    res = json.dumps(result)
     return f"[{entry['id']}] {entry['tool']}({json.dumps(entry['args'])}) -> {res[:limit]}"
 
 
@@ -70,77 +93,36 @@ def evidence_ok(items, paper, tool_log):
 # ===================================================================== steps
 
 def router(state, ctx):
-    """Cheap by default, the full loop on exception.
-
-    confidence: one screen; the token probability of the label-deciding facts
-                decides the route (Jev/Browserbase-style threshold).
-    vote:       ReAct's CoT-SC backoff, 3 screens, unanimous -> fast path.
-    off:        always the full loop (A/B baseline).
-    The Router also picks the model tier once per paper.
-    """
+    """Select a model tier only; all papers take the full evidence path."""
     cfg = ctx.cfg
-    if cfg.router_mode == "off":
+    if cfg.router_mode not in {"tier", "off"}:
+        raise ValueError("router_mode must be 'tier' or 'off'; all papers use the full path")
+    if cfg.router_mode == "off" or not cfg.tiering:
         return {"route": "full", "router_mode": "off", "tier": cfg.default_tier,
-                **_done("router", f"off -> full agent loop, tier={cfg.default_tier}")}
-    p = _paper(state["paper_id"])
-    vote = cfg.router_mode == "vote"
-    n = cfg.router_samples if vote else 1
-    samples, labels, decidings = [], [], []
-    for _ in range(n):
-        out = ctx.llm.complete("router", p["id"], prompts.ROUTER, p["text"], ROUTER_SCHEMA,
-                               temperature=cfg.router_temperature if vote else 0.0,
-                               tier="small", want_probs=not vote)
-        vals = {f: v["value"] for f, v in out["facts"].items()}
-        vals["kb_relation"] = "new"  # unknown until the KB Librarian checks
-        label, _, deciding = derive_label(vals, out.get("necessary", {}))
-        samples.append(out)
-        labels.append(label)
-        decidings.append(deciding)
-    s0 = samples[0]
-    s0.setdefault("_value_probs", None)
-    tier = s0.get("tier", "small") if cfg.tiering else cfg.default_tier
-    if vote:
-        conf = sum(l == labels[0] for l in labels) / len(labels)
-        fast = len(set(labels)) == 1
-        why = f"labels {labels}"
-    elif not s0.get("_value_probs"):
-        # This Ollama build/model returned no token log-probs: fall back to voting.
-        for _ in range(cfg.router_samples - 1):
-            out = ctx.llm.complete("router", p["id"], prompts.ROUTER, p["text"], ROUTER_SCHEMA,
-                                   temperature=cfg.router_temperature, tier="small")
-            vals = {f: v["value"] for f, v in out["facts"].items()}
-            vals["kb_relation"] = "new"
-            labels.append(derive_label(vals, out.get("necessary", {}))[0])
-        conf = sum(l == labels[0] for l in labels) / len(labels)
-        fast = len(set(labels)) == 1
-        why = f"no log-probs, fell back to vote: labels {labels}"
-    else:
-        probs = s0.pop("_value_probs", {}) or {}
-        conf = min((probs.get(f, 0.0) for f in decidings[0]), default=0.0)
-        fast = conf >= cfg.router_confidence
-        why = (f"label {labels[0]}, confidence {conf:.2f} on "
-               f"{decidings[0]} (threshold {cfg.router_confidence})")
-    upd = {"router_labels": labels, "router_mode": cfg.router_mode, "router_confidence": round(conf, 3),
-           "tier": tier, "route": "fast" if fast else "full",
-           **_done("router", f"{why} -> {'fast path' if fast else 'full agent loop'}; tier={tier}"
-                   + (f" ({s0.get('tier_reason', '')})" if cfg.tiering and s0.get("tier_reason") else ""))}
-    s0.pop("_value_probs", None)
-    if fast:
-        upd["facts"] = {f: {**v, "owner": FACT_OWNER[f]} for f, v in s0["facts"].items()}
-        upd["necessary"] = s0.get("necessary", {})
-    return upd
+                **_done("router", f"fixed tier={cfg.default_tier} -> full agent loop")}
+    p = _paper(state["paper_id"], ctx)
+    out = ctx.llm.complete("router", p["id"], prompts.ROUTER, p["text"], ROUTER_SCHEMA,
+                           temperature=0.0, tier="small")
+    tier = out["tier"]
+    if tier not in {"small", "large"}:
+        raise ValueError(f"invalid model tier: {tier!r}")
+    return {"router_mode": "tier", "tier": tier, "route": "full",
+            **_done("router", f"tier={tier} ({out['tier_reason']}) -> full agent loop")}
 
 
 def planner(state, ctx):
-    p = _paper(state["paper_id"])
+    p = _paper(state["paper_id"], ctx)
     replan = state["owners_ran"] > 0
     user = f"Title: {p['meta']['title']}\n\nAbstract:\n{p['sections'].get('Abstract', '')}"
+    targeted = recovery.requests(state) if replan else []
     if replan:
+        user += "\nTARGETED RECOVERY (existing owners/tools; no new budget):\n" + json.dumps(targeted)
         reasons = "; ".join(f"{u['fact']}: {u['reason']}" for u in state["unsupported"])
+        reasons += "; required fields: " + ", ".join(state.get("missing_fields", []))
         user += f"\n\nThe previous attempt failed verification: {reasons}"
     out = ctx.llm.complete("planner", p["id"], prompts.PLANNER, user, PLAN_SCHEMA, tier=state["tier"])
     if replan:
-        owners = sorted({FACT_OWNER[u["fact"]] for u in state["unsupported"]})
+        owners = sorted({request["owner"] for request in targeted})
     else:
         owners = list(OWNERS)
     upd = {"plan": out, "owners_to_run": owners, "owners_ran": state["owners_ran"] + 1,
@@ -149,6 +131,9 @@ def planner(state, ctx):
                    + (f"; reflection: {out['reflection']}" if replan else ""))}
     if replan:
         upd["replans"] = state["replans"] + 1
+        upd.update(debate_round=0, challenges={}, critic_agreed=None)
+        upd["recovery"] = {"attempts": state.get("recovery", {}).get("attempts", []) + [
+            {"cycle": state["replans"] + 1, "requests": targeted, "evidence_before": recovery.evidence_signature(state)}]}
         upd["reflections"] = [out["reflection"]]
     return upd
 
@@ -181,13 +166,22 @@ def _react(ctx, p, owner, role, system, task, box, max_steps, tier):
 
 def owner_step(state, ctx, owner):
     """Reader-Extractor / Data Locator / KB Librarian. In debate, answers the Critic."""
+    if owner == 'librarian' and not kb_enabled(ctx):
+        return {'facts':{'kb_relation':{'value':'unknown','owner':'librarian','evidence':[]}},
+                **_done('librarian','KB duplicate assessment skipped: no index provided')}
     if state["debate_round"] == 1:
         return defend(state, ctx, owner)
-    p = _paper(state["paper_id"])
-    box = ToolBox(p, owner, state["replans"])
+    p = _paper(state["paper_id"], ctx)
+    box = ToolBox(p, owner, state["replans"], backend=getattr(ctx, "tool_backend", None),
+                  ctx=ctx if owner == "locator" else None, tier=state.get("tier", "small"))
     plan = state.get("plan") or {}
     task = (f"Paper: {p['meta']['title']} (DOI {p['meta']['doi']})\n"
             f"Study type: {plan.get('study_type', 'unknown')}\nFocus: {plan.get('focus', '')}")
+    attempts = state.get("recovery", {}).get("attempts", [])
+    if attempts:
+        mine = [request for request in attempts[-1]["requests"] if request["owner"] == owner]
+        task += "\nTARGETED RECOVERY: " + json.dumps(mine)
+        task += "\nUse a targeted tool action to resolve each gap. Reuse existing evidence when sufficient; do not repeat broad searches."
     if state["reflections"]:
         task += "\nLessons from earlier attempts: " + " | ".join(state["reflections"][-3:])
     transcript = _react(ctx, p, owner, owner, prompts.OWNER_STEP[owner], task, box,
@@ -206,14 +200,111 @@ def owner_step(state, ctx, owner):
                    + ", ".join(f"{f}={v['value']}" for f, v in facts.items()))}
     if owner == "reader":
         upd["necessary"] = final.get("necessary", {})
+        upd["identifier_assignments"] = final.get("identifier_assignments", {})
     return upd
+
+
+# Values that exclude a paper (NA/MO) or deny data existence need evidence about THIS study.
+EXCLUSION_VALUES = {'in_domain': {'no'}, 'empirical': {'model_only'},
+                    'granularity': {'aggregate', 'individual_single_timepoint'}, 'data_exists': {'no'}}
+BACKGROUND_HEADING = re.compile(
+    r'(?i)^\W*(?:\d+(?:\.\d+)*\.?\s*)?(?:introduction|background|related work|references?|bibliography|'
+    r'literature cited|acknowledg\w*|elife assessment|public reviews?|peer review\w*|reviewer\w*|'
+    r'recommendations for the authors|author response)\b')
+
+
+@lru_cache(maxsize=64)
+def _heading_blocks(text):
+    """(nearest heading of any level, normalized text) blocks of a paper."""
+    blocks, heading, lines = [], 'Title', []
+    for line in text.splitlines():
+        m = re.match(r'^#{1,6}\s+(.*)', line)
+        if m:
+            blocks.append((heading, normalize('\n'.join(lines))))
+            heading, lines = m.group(1).strip(), []
+        else:
+            lines.append(line)
+    blocks.append((heading, normalize('\n'.join(lines))))
+    return tuple(blocks)
+
+
+def quote_headings(quote, paper):
+    q = normalize(quote).rstrip('.')
+    return [h for h, body in _heading_blocks(paper['text']) if q and q in body]
+
+
+def _unseen_sheets(inspection):
+    seen, known = {}, {}
+    for p in inspection.get('previews', []):
+        key = (p.get('url'), p.get('file'))
+        if p.get('sheets'):
+            known[key] = set(p['sheets'])
+            seen.setdefault(key, set()).add(p.get('sheet'))
+    return sum(len(known[k] - seen.get(k, set())) for k in known)
+
+
+SAMPLING_TERMS = re.compile(
+    r'(?i)\bsingle\b|\bonce\b|\bone (?:sample|specimen|time ?point|measurement|visit|swab)|cross.?sectional|'
+    r'\bbaseline\b|\bpool(?:ed|s|ing)?\b|\bmean\b|\bmedian\b|\baverage|aggregat|summar|per (?:group|cohort|week|day)|'
+    r'\bweekly\b|\bincidence\b|\bprevalence\b|\bproportion|\bcounts?\b|at (?:admission|enrol?lment|diagnosis|presentation)|'
+    r'first (?:positive )?(?:sample|specimen|test)|\bindividual|\bper (?:patient|participant|animal)|\brepeated\b|\bserial\b|'
+    r'\blongitudinal\b|\bdaily\b|time ?points?|follow.?up|\bsampling\b|each (?:day|week|visit)|every (?:day|week|\d+)|'
+    r'(?:samples?|specimens?|swabs?) (?:were |was )?(?:collected|taken|obtained|tested)|'
+    # study designs that by themselves describe the level of the data
+    r'meta.?analys|systematic review|\breview\b|sensitivity|specificity|diagnostic accuracy|predictive value|'
+    r'(?:cases|deaths) (?:were |have been )?reported|included studies|\bstudies\b')
+NO_DATA_STATEMENT = re.compile(
+    r'(?i)not (?:publicly )?(?:available|shared|deposited|provided|reported|collected|measured)|'
+    r'no (?:individual|raw|patient.level|participant.level)[- ]?(?:level )?data|unavailable|cannot be shared|'
+    r'were not (?:quantified|measured|collected)|only (?:summary|aggregate)|'
+    r'no (?:new )?(?:samples?|data|measurements?|specimens?) (?:were|was) (?:collected|generated|obtained|measured)')
+
+
+def exclusion_issue(fact, value, evidence, paper, state):
+    """Why an excluding fact value is not established for this study, or None."""
+    if value not in EXCLUSION_VALUES.get(fact, ()):
+        return None
+    quotes = [e for e in evidence if e.get('quote')]
+    if quotes and not any(e.get('tool_call_id') for e in evidence):
+        places = [quote_headings(e['quote'], paper) for e in quotes]
+        if all(p and all(BACKGROUND_HEADING.match(h) for h in p) for p in places):
+            where = ', '.join(sorted({h for p in places for h in p}))
+            return (f'quoted only from {where}, which describes background or other work; '
+                    "cite this study's own methods or results")
+    if fact == 'granularity':
+        # Verification itself (table preview or figure image) checks repeated individual measurements;
+        # source review never runs once a paper is excluded, so it cannot be required here.
+        conflict = [e['id'] for e in state.get('tool_log', []) if e.get('tool') == 'verify_data_access'
+                    and e.get('result', {}).get('status') == 'verified']
+        if conflict:
+            return f'conflicts with verified individual-level source {conflict[0]}'
+        if quotes and not any(SAMPLING_TERMS.search(e['quote']) for e in quotes):
+            return 'quoted evidence does not describe how often or at what level samples were measured'
+    if fact == 'data_exists':
+        # Failed searches or rejected figures do not show absence; an explicit statement does.
+        if not any(NO_DATA_STATEMENT.search(e.get('quote', '')) for e in quotes):
+            return ('absence of usable data needs an explicit statement in the paper; failed searches or '
+                    'unusable figures only show where the data are not')
+        inspection = state.get('inspection') or {}
+        gaps = [f"inspection {inspection['status']}"] if inspection.get('status') in ('budget_limited', 'blocked') else []
+        if (unseen := _unseen_sheets(inspection)):
+            gaps.append(f'{unseen} workbook sheets not previewed')
+        if gaps:
+            return 'absence of usable data is not established: ' + '; '.join(gaps)
+    return None
 
 
 def verifier(state, ctx):
     """No LLM: check every piece of evidence, then derive the label by rules."""
-    p = _paper(state["paper_id"])
+    p = _paper(state["paper_id"], ctx)
+    from .inspection import validated_identifier_assignments
+    assignments = validated_identifier_assignments(state.get("identifier_assignments", {}), p, state["tool_log"])
+    necessary = dict(state["necessary"])
+    if necessary.get("IndivID") == "assignable" and "IndivID" not in assignments:
+        necessary["IndivID"] = "missing"
     unsupported = []
     for f, allowed in FACT_VALUES.items():
+        if f == "kb_relation" and not kb_enabled(ctx):continue
         d = state["facts"].get(f)
         if d is None:
             unsupported.append({"fact": f, "reason": "not reported"})
@@ -224,11 +315,40 @@ def verifier(state, ctx):
         ok, why = evidence_ok(d.get("evidence", []), p, state["tool_log"])
         if not ok:
             unsupported.append({"fact": f, "reason": why})
-    label, rule, deciding = derive_label(_values(state["facts"]), state["necessary"])
+        elif (issue := exclusion_issue(f, d.get("value"), d.get("evidence", []), p, state)):
+            unsupported.append({"fact": f, "reason": issue})
+    access_check = assess_access(state["facts"], state["tool_log"], state.get("source_reviews", {}))
+    from .provenance import remaining_access
+    coverage = state.get("data_coverage") if kb_enabled(ctx) else creation_coverage()
+    access_check = remaining_access(access_check, state.get("data_provenance", {}), coverage or {})
+    label, rule, deciding = derive_label(_values(state["facts"]), necessary, coverage)
+    if label not in {"NA", "MO", "DAI"} and not any(
+            u['fact'] in {'in_domain', 'empirical', 'granularity'} for u in unsupported):
+        unsupported.extend({"fact": "access", "reason": reason} for reason in access_check['issues'])
+    dai_gaps = label == "DAI" and any(u["fact"] in {"in_domain", "empirical", "granularity", "kb_relation"}
+                                          for u in unsupported)
+    if (label in {"DE", "DE-NEA"} and unsupported) or dai_gaps or any(u["fact"] in deciding for u in unsupported):
+        label, rule = "DME", "R0: evidence or access verification unresolved"
+        deciding = sorted({u['fact'] for u in unsupported})
+    compatibility = assess_compatibility(necessary)
+    missing_fields = compatibility["missing_fields"]
+    eligibility = assess_eligibility(_values(state["facts"]))
+    scientific_gaps = sorted({u["fact"] for u in unsupported
+                              if u["fact"] in {"in_domain", "empirical", "granularity"}})
+    if scientific_gaps:
+        eligibility = {"status": "uncertain", "label": "DME",
+                       "rule": "Scientific eligibility evidence unresolved", "deciding": scientific_gaps}
+    checks = {"opkc_compatibility": compatibility,
+              "screening_eligibility": eligibility,
+              "database_coverage": coverage or {"status":"unknown", "verified":False},
+              "access_policy": {k: access_check[k] for k in ("access", "status", "contact_basis", "issues")}}
+    if label in {"NA", "MO", "DAI"}:
+        missing_fields = []
     msg = f"label {label} ({rule})"
     if unsupported:
         msg += "; UNSUPPORTED " + "; ".join(f"{u['fact']}: {u['reason']}" for u in unsupported)
-    return {"unsupported": unsupported, "label": label, "rule": rule, "deciding": deciding,
+    return {"necessary": necessary, "identifier_assignments": assignments,
+            "check_results": checks, "data_coverage":coverage, "missing_fields": missing_fields, "data_access": access_check, "unsupported": unsupported, "label": label, "rule": rule, "deciding": deciding,
             **_done("verifier", msg)}
 
 
@@ -244,11 +364,13 @@ def _deciding_view(state):
             elif it.get("tool_call_id") in tl:
                 ev.append(_fmt_tool(tl[it["tool_call_id"]], 300))
         lines.append(f"- {f} = {d['value']} (owner: {d['owner']}); evidence: " + " | ".join(ev))
+    if state.get("data_coverage"):
+        lines.append("Verified data-coverage assessment: " + json.dumps(state["data_coverage"]))
     return "\n".join(lines)
 
 
 def critic(state, ctx):
-    p = _paper(state["paper_id"])
+    p = _paper(state["paper_id"], ctx)
     tools = "\n".join(_fmt_tool(e, 300) for e in state["tool_log"]) or "(none)"
     if state["debate_round"] == 0:
         user = (f"PAPER:\n{p['text']}\n\nTOOL LOG:\n{tools}\n\nLABEL-DECIDING FACTS "
@@ -270,10 +392,10 @@ def critic(state, ctx):
         return {"challenges": challenges, "critic_agreed": not challenges and not dropped,
                 "unresolved": dropped,
                 "debate_round": 1 if challenges else 3,
-                "debate": [{"round": 0, "critic": out["verdicts"]}], **_done("critic", msg)}
+                "debate": [{"round": 0, "cycle": state["replans"], "critic": out["verdicts"]}], **_done("critic", msg)}
 
     # final round (debate_round == 2)
-    responses = [r for d in state["debate"] if d.get("round") == 1 for r in d["responses"]]
+    responses = [r for d in state["debate"] if d.get("round") == 1 and d.get("cycle", 0) == state["replans"] for r in d["responses"]]
     user = (f"PAPER:\n{p['text']}\n\nTOOL LOG:\n{tools}\n\nYOUR CHALLENGES:\n"
             + json.dumps(state["challenges"], indent=1)
             + "\n\nOWNER RESPONSES:\n" + json.dumps(responses, indent=1))
@@ -291,15 +413,16 @@ def critic(state, ctx):
                     or state["facts"][f]["value"] != v.get("proposed_value")):
                 unresolved.append(f)
     return {"unresolved": unresolved, "debate_round": 3,
-            "debate": [{"round": 2, "critic": out["verdicts"]}],
+            "debate": [{"round": 2, "cycle": state["replans"], "critic": out["verdicts"]}],
             **_done("critic", "final: " + (f"still disputes {unresolved}" if unresolved else "all challenges resolved"))}
 
 
 def defend(state, ctx, owner):
     """An owner answers the Critic, optionally re-checking with its tools."""
-    p = _paper(state["paper_id"])
+    p = _paper(state["paper_id"], ctx)
     mine = {f: c for f, c in state["challenges"].items() if FACT_OWNER[f] == owner}
-    box = ToolBox(p, owner, "d")
+    box = ToolBox(p, owner, "d" if state["replans"] == 0 else f"d{state['replans']}", backend=getattr(ctx, "tool_backend", None),
+                  ctx=ctx if owner == "locator" else None, tier=state.get("tier", "small"))
     task = ("CHALLENGES TO YOUR FACTS:\n" + json.dumps(mine, indent=1)
             + "\n\nYOUR CURRENT FACTS:\n"
             + json.dumps({f: state["facts"][f] for f in mine}, indent=1))
@@ -330,29 +453,40 @@ def defend(state, ctx, owner):
             notes.append(f"{f}: kept {old['value']}")
     return {"facts": facts, "tool_log": box.calls, "flips_without_evidence": flips,
             "defended": [owner], "debate_round": 2,
-            "debate": [{"round": 1, "owner": owner, "responses": out["responses"]}],
+            "debate": [{"round": 1, "cycle": state["replans"], "owner": owner, "responses": out["responses"]}],
             **_done(f"{owner}(defend)", "; ".join(notes) or "no response")}
 
 
 def gate(state, ctx):
-    """Decide: auto-accept the record, or send one question to the curator."""
+    """Keep supported decisions, queue technical recovery, or request curator judgment."""
     reasons = []
-    if state["unsupported"]:
-        reasons.append("unsupported after re-plans: " + ", ".join(u["fact"] for u in state["unsupported"]))
+    if state.get("missing_fields"):
+        reasons.append("Required fields unresolved after targeted retries: " + ", ".join(state["missing_fields"]))
+    relevant_unsupported = [u for u in state["unsupported"] if state["label"] not in {"NA","MO"} or u["fact"] in state["deciding"]]
+    if relevant_unsupported:
+        reasons.append("unsupported after re-plans: " + ", ".join(u["fact"] for u in relevant_unsupported))
     rel = state["facts"].get("kb_relation", {}).get("value")
-    if rel and rel != "new":
+    if state["label"] not in {"NA","MO"} and kb_enabled(ctx) and rel and rel not in {"new", "unknown"}:
         reasons.append(f"KB match (kb_relation={rel}); KB matches are always reviewed")
+    if state.get("data_coverage", {}).get("status") == "all":
+        reasons.append("Verified source-data inclusion; DAI requires curator review")
+    if state.get("data_coverage", {}).get("issues"):
+        reasons.extend(state["data_coverage"]["issues"])
     if state["unresolved"]:
         reasons.append("Unresolved Critic review on " + ", ".join(state["unresolved"]))
     if state["flips_without_evidence"]:
         reasons.append("changed without new evidence: " + ", ".join(state["flips_without_evidence"]))
     if state["label"] in ("NA", "MO") and not state["critic_agreed"]:
         reasons.append(f"rejection label {state['label']} without Critic agreement")
-    if (state["rule"] or "").startswith("R5b"):
-        missing = [k for k, v in state["necessary"].items() if v == "missing"]
-        reasons.append("Necessary field missing: " + ", ".join(missing))
-    if state["label"] == "DME*":
-        reasons.append("no access route found")
+    proposed = state["label"] if state["label"] != "DME" else None
+    label, rule = state["label"], state["rule"]
+    if state["unresolved"] or state["flips_without_evidence"] or (
+            label in {"NA", "MO"} and not state["critic_agreed"]):
+        label, rule = "DME", "R0: unresolved evidence or exclusion; curator must decide"
+    if state.get('data_access', {}).get('status') == 'source_verified':
+        reasons.append("figure location verified; extraction method needs visual confirmation")
+    if label == "DME":
+        reasons.append("uncertain eligibility, data or access; decision remains pending")
 
     signals = {"router_unanimous": state["route"] == "fast", "replans": state["replans"],
                "critic_agreed": state["critic_agreed"], "unsupported_facts": len(state["unsupported"]),
@@ -361,11 +495,29 @@ def gate(state, ctx):
         - 0.3 * len(state["unsupported"]) - 0.2 * len(state["unresolved"])
     question = None
     if reasons:
-        question = (f"Proposed label {state['label']} ({state['rule']}). Reason for review: "
-                    f"{reasons[0]}. Accept {state['label']}, or give the correct label?\n"
+        heading = f"Proposed label {proposed}" if proposed else "No supported label yet"
+        action = f"Accept {proposed}, or give the correct label?" if proposed else "Provide a supported label, or leave review pending."
+        question = (f"{heading} ({rule}). Reason for review: "
+                    f"{'; '.join(reasons)}. {action}\n"
                     f"Evidence:\n{_deciding_view(state)}")
-    return {"escalate_reasons": reasons, "question": question,
-            "confidence": {"score": round(max(0.0, min(1.0, score)), 2), "signals": signals},
+    structured = []
+    for reason in reasons:
+        code, facts = ('review_required', list(state['deciding']))
+        if reason.startswith('Required fields'):code, facts = 'required_fields', list(state.get('missing_fields',[]))
+        elif reason.startswith('unsupported'):code, facts = 'unsupported_facts', sorted({u['fact'] for u in relevant_unsupported})
+        elif reason in state.get('data_coverage',{}).get('issues',[]):code, facts = 'kb_coverage', ['kb_relation']
+        elif reason.startswith('KB match') or reason.startswith('Verified source-data'):code, facts = 'kb_match', ['kb_relation']
+        elif reason.startswith('figure'):code, facts = 'visual_confirmation', ['access']
+        elif 'Critic' in reason:code = 'critic_disagreement'
+        elif reason.startswith('changed'):code = 'changed_without_evidence'
+        structured.append({'code':code,'facts':facts,'detail':reason})
+    resolution = verification_resolution({**state, "label": label, "review_reasons": structured}, bool(reasons))
+    if resolution["route"] == "recovery_needed":
+        question = heading + ". Verification recovery queued; no final label. " + "; ".join(task["question"] for task in resolution["tasks"])
+    return {"label": label, "proposed_label":proposed, "review_reasons":structured,
+            "rule": rule, "escalate_reasons": reasons, "question": question,
+            "confidence": {"score": round(max(0.0, min(1.0, score)), 2), "signals": signals,
+                           "kind":"heuristic", "calibrated":False, "used_for_review":False},
             **_done("gate", ("ESCALATE: " + "; ".join(reasons)) if reasons else "auto-accept")}
 
 
@@ -374,12 +526,16 @@ def parse_curator_answer(answer, proposed):
     from .schema import LABELS
     if isinstance(answer, dict):
         label = answer.get("label") or proposed
+        if label not in LABELS:
+            raise ValueError(f"invalid or retired label {label!r}; use DME for uncertainty")
         return {"decision": "accept" if label == proposed else "override",
                 "label": label, "note": answer.get("note", "")}
     text = (answer or "").strip()
     first = text.split()[0].rstrip(".,:;") if text else ""
     if not text or first.lower() in ("accept", "yes", "y", "ok"):
         return {"decision": "accept", "label": proposed, "note": text}
+    if first.upper() == "DME*":
+        raise ValueError("DME* is retired; use DME for uncertainty")
     if first.upper() in LABELS:
         label = first.upper()
         return {"decision": "accept" if label == proposed else "override", "label": label,
@@ -387,7 +543,7 @@ def parse_curator_answer(answer, proposed):
     return {"decision": "accept", "label": proposed, "note": text}
 
 
-RECORD_SCHEMA_VERSION = "1.0"
+RECORD_SCHEMA_VERSION = "1.6"
 _CORE = Path(__file__).resolve().parent
 
 
@@ -397,6 +553,16 @@ def _short_hash(text):
 
 def _kb_match(state):
     """The KB record behind kb_relation, read from the Librarian's cited kb_lookup results."""
+    coverage = state.get("data_coverage", {})
+    if coverage.get("mode") == "creation":return None
+    if coverage.get("matches"):
+        match = coverage["matches"][0]
+        row = next((r for r in coverage.get("kb_records",[]) if r["record_id"]==match["kb_record_id"]), {})
+        return {"study_id":row.get("study_id"), "doi":row.get("doi"), "title":row.get("title"),
+                "cohort":row.get("cohort") or None, "kb_status":None,
+                "relation":state["facts"].get("kb_relation",{}).get("value", "unknown"),
+                "found_by":next((c["id"] for c in state["tool_log"] if c["tool"]=="kb_lookup"
+                    and any(m.get("record_id")==match["kb_record_id"] for m in c["result"].get("matches",[]))), None)}
     fact = state["facts"].get("kb_relation") or {}
     if fact.get("value") in (None, "new"):
         return None
@@ -434,11 +600,37 @@ def _open_questions(state):
     return qs
 
 
+def verification_resolution(state, pending):
+    """Route technical gaps to queued recovery, without claiming they are resolved."""
+    if not pending:
+        return {'route': 'resolved', 'tasks': []}
+    tasks = []
+    if state.get('missing_fields'):
+        tasks.append({'type': 'recover_field_evidence', 'fields': state['missing_fields'],
+                      'status': 'queued', 'question': 'Inspect selected source headers, footnotes and methods for: ' + ', '.join(state['missing_fields']) + '.'})
+    unsupported = sorted({item['fact'] for item in state.get('unsupported', [])
+                          if state['label'] not in {'NA', 'MO'} or item['fact'] in state['deciding']})
+    if unsupported:
+        tasks.append({'type': 'recover_deciding_evidence', 'fields': unsupported,
+                      'status': 'queued', 'question': 'Retrieve evidence for deciding facts: ' + ', '.join(unsupported) + '.'})
+    if state.get('data_access', {}).get('status') == 'source_verified':
+        tasks.append({'type': 'inspect_figure', 'fields': ['access'], 'status': 'queued',
+                      'question': 'Inspect figure axes, units, empirical observations and individual time linkage.'})
+    judgment = any(reason['code'] in {'critic_disagreement', 'changed_without_evidence', 'kb_match', 'kb_coverage'}
+                   for reason in state.get('review_reasons', []))
+    return {'route': 'human_review' if judgment or not tasks else 'recovery_needed', 'tasks': tasks}
+
+
 def finalize(state, ctx):
-    p = _paper(state["paper_id"])
+    p = _paper(state["paper_id"], ctx)
     ans = state["curator_answer"]
     final_label = ans["label"] if ans else state["label"]
+    if final_label == "DAI" and not kb_enabled(ctx):
+        raise ValueError("DAI requires an explicitly configured KB index and verified coverage.")
     meta = p["meta"]
+    proposed = state.get('proposed_label',state['label'] if state['label']!='DME' else None)
+    pending = bool(state['escalate_reasons']) and ans is None or final_label=='DME'
+    resolution = verification_resolution(state, pending)
     record = {
         "schema_version": RECORD_SCHEMA_VERSION,
         "record_id": f"scr-{p['id']}-{uuid.uuid4().hex[:8]}",
@@ -449,9 +641,32 @@ def finalize(state, ctx):
                   "retrieved_at": meta.get("retrieved_at"),
                   "content_hash": "sha256:" + hashlib.sha256(p["text"].encode()).hexdigest()},
         "label": {"status": final_label, "derived": state["label"], "rule": state["rule"]},
+        "proposed_label":proposed,
+        "final_label":None if pending else final_label,
+        "review_status":"pending" if pending else "resolved" if ans else "not_required",
+        "review_reasons":state.get('review_reasons',[]),
+        "verification_resolution":resolution,
         "kb_match": _kb_match(state),
         "facts": state["facts"],
         "necessary_fields": state["necessary"],
+        "data_access": state.get("data_access", {}),
+        "inspection": state.get("inspection", {}),
+        "necessary_evidence": state.get("necessary_evidence", {}),
+        "identifier_assignments": state.get("identifier_assignments", {}),
+        "source_reviews": state.get("source_reviews", {}),
+        "data_provenance": state.get("data_provenance", {}),
+        "data_coverage": state.get("data_coverage", {}),
+        "schema_vocabulary": {"version":VOCABULARY["version"], "source":VOCABULARY["source"]},
+        "field_mappings": accepted_mappings(state["necessary"],state.get("necessary_evidence",{}),p,state["tool_log"]),
+        "check_results": state.get("check_results", {}),
+        "reconciliation": state.get("reconciliation", {}),
+        "recovery": {**state.get("recovery", {"attempts": []}), "stop_reason": recovery.stop_reason(state, ctx.cfg)},
+        "human_tasks": ([{"type": "request_data", "status": "pending",
+                          "question": "Contact the authors/data holder to request the individual longitudinal data.",
+                          "contact_basis": state.get("data_access", {}).get("contact_basis")}]
+                        if final_label == "DE-NEA" else [])
+                       + ([{"type": "curator_review", "status": "pending", "question": state["question"]}]
+                          if pending and resolution['route'] == 'human_review' else []),
         "tags": [],
         "study_type": (state.get("plan") or {}).get("study_type"),
         "leads": _leads(state),
@@ -465,6 +680,7 @@ def finalize(state, ctx):
             "framework": "langgraph",
             "prompts": _short_hash((_CORE / "prompts.py").read_text()),
             "rules": _short_hash((_CORE / "rules.py").read_text()),
+            "vocabulary": _short_hash((_CORE.parent / "vocabulary/opkc_fields.json").read_text()),
             "models": dict(ctx.cfg.models.get(state["tier"], {})),
         },
         "usage": json.loads(json.dumps(getattr(ctx.llm, "usage", {}))),
@@ -482,18 +698,27 @@ def finalize(state, ctx):
 # The transition graph from the spec's figure, as plain functions. LangGraph
 # uses them as conditional edges.
 
-def after_router(state):
-    return ["librarian"] if state["route"] == "fast" else ["planner"]
-
-
 def after_planner(state):
     return list(state["owners_to_run"])
 
 
 def after_verifier(state, cfg):
-    if state["unsupported"] and state["debate_round"] == 0:
-        if state["route"] == "fast" and state["owners_ran"] == 0:
-            return "planner"  # fast path failed verification -> full loop
+    if not state.get("inspection"):
+        return "inspect_data"
+    if recovery.requests(state):
+        attempts = state.get("recovery", {}).get("attempts", [])
+        if (attempts and attempts[-1]["cycle"] == state["replans"]
+                and state["unresolved"] and state["debate_round"] == 0
+                and not state["unsupported"] and not state.get("missing_fields")
+                and attempts[-1]["evidence_before"] != recovery.evidence_signature(state)):
+            return "critic"  # Review the last allowed recovery too; this does not spend another replan.
+        if recovery.stop_reason(state, cfg) in {"no_new_evidence", "replan_budget_exhausted"}:
+            return "gate"
+        no_new = (state["replans"] > 0 and state["inspection"].get("last_replan", -1) == state["replans"]
+                  and state["inspection"].get("last_new_previews") == 0
+                  and state.get("reconciliation", {}).get("new_context_hits") == 0)
+        if no_new and not state.get("recovery", {}).get("attempts"):
+            return "gate"
         if state["replans"] < cfg.max_replans:
             return "planner"  # Reflexion-style re-plan
         return "gate"
@@ -505,8 +730,9 @@ def after_verifier(state, cfg):
 def after_critic(state):
     if state["debate_round"] == 1:
         return sorted({FACT_OWNER[f] for f in state["challenges"]})  # fact owners defend
-    return ["verifier"]
+    return ["resolve_provenance"]
 
 
 def after_gate(state):
-    return "curator" if state["escalate_reasons"] else "finalize"
+    route = verification_resolution(state, bool(state["escalate_reasons"]))["route"]
+    return "curator" if route == "human_review" else "finalize"

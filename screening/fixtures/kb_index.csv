@@ -1,4 +1,4 @@
-study_id,doi,title,cohort,status
-Doe2025,10.0000/synthetic.doe2025-journal,Household viral load kinetics in the FICTCOHORT study,FICTCOHORT,DIGESTED
-Roe2024,10.0000/synthetic.roe2024,Daily saliva sampling in a university cohort,CAMPUSCOHORT,DIGESTED
-Poe2023,10.0000/synthetic.poe2023,Viral shedding in experimentally infected macaques,,DE
+study_id,doi,title,cohort,status,dataset_id,data_scope
+Doe2025,10.0000/synthetic.doe2025-journal,Household viral load kinetics in the FICTCOHORT study,FICTCOHORT,DIGESTED,FICTCOHORT-VL,All daily nasal-swab viral loads from 85 FICTCOHORT participants over 14 days.
+Roe2024,10.0000/synthetic.roe2024,Daily saliva sampling in a university cohort,CAMPUSCOHORT,DIGESTED,,
+Poe2023,10.0000/synthetic.poe2023,Viral shedding in experimentally infected macaques,,DE,,

@@ -1,0 +1,296 @@
+"""Trace empirical data sources and verify inclusion against a target-KB snapshot."""
+import hashlib
+import json
+import re
+from .inspection import field_evidence_ok
+from .rules import assess_eligibility
+from .tools import ToolBox
+from .kb import enabled as kb_enabled, creation_coverage
+from .paper import normalize
+from .llm import LLMError, LLMBackendError
+
+UNKNOWN = {'status':'unknown', 'verified':False, 'critic_confirmed':False,
+           'additional_data':'unknown', 'matches':[], 'issues':[]}
+
+
+def _source_schema(call_ids, evidence_ids, source_keys):
+    selection = {'type':'array','maxItems':3,'items':{'enum':list(evidence_ids) or ['__none__']}}
+    return {'type':'object','properties':{
+        'origin':{'enum':['primary','reused','mixed','unknown']}, 'origin_evidence_ids':selection,
+        'additional_data':{'enum':['yes','no','unknown']},'additions_evidence_ids':selection,
+        'sources':{'type':'array','maxItems':4,'items':{'type':'object','properties':{
+            'source_key':{'enum':list(source_keys)},
+            **{k:{'type':'string','maxLength':240} for k in ('cohort','scope')},
+            'contribution':{'enum':['original','reused','unknown']},
+            'source_call_ids':{'type':'array','maxItems':4,'items':{'enum':call_ids or ['__none__']}},
+            'evidence_ids':selection},
+            'required':['source_key','cohort','scope','contribution','source_call_ids','evidence_ids'],
+            'additionalProperties':False}}},
+        'required':['origin','origin_evidence_ids','additional_data','additions_evidence_ids','sources'],
+        'additionalProperties':False}
+
+
+def provenance_choices(paper, context, log):
+    """The harness owns identifiers, quotations and their original tool references."""
+    choices = {}
+    bodies = list(context['result'].get('source_passages',[]))
+    bodies += list(context['result'].get('sections',{}).values())
+    bodies += list(context['result'].get('source_references',[]))
+    for body in bodies:
+        for sentence in re.split(r'(?<=[.!?])\s+|\n+',body):
+            sentence = sentence.strip()[:240]
+            if len(sentence)<12 or any(e['quote']==sentence for e in choices.values()):continue
+            choices[f'e{len(choices)}']={'quote':sentence,'tool_call_id':context['id']}
+            if len(choices)>=48:break
+        if len(choices)>=48:break
+    candidates = {'current':{'source_doi':paper['meta']['doi'],'dataset_id':''}}
+    for doi in context['result'].get('candidate_dois',[]):
+        doi = doi.rstrip('.,;')
+        if doi.lower()!=paper['meta']['doi'].lower():
+            candidates[f'doi-{len(candidates)}']={'source_doi':doi,'dataset_id':''}
+    for accession in dict.fromkeys(re.findall(r'\b(?:NCT\d{8}|GSE\d+|PRJ[A-Z]{2}\d+)\b',paper['text'])):
+        if len(candidates)>=24:break
+        candidates[f'dataset-{len(candidates)}']={'source_doi':'','dataset_id':accession}
+    return choices,candidates
+
+
+def expand_trace(out, choices, candidates):
+    def proof(ids):return [dict(choices[eid]) for eid in ids if eid in choices]
+    sources = []
+    for source in out.get('sources',[]):
+        key = source.get('source_key');ids = source.get('evidence_ids',[])
+        invalid = ([] if key in candidates else ['unknown_source_key'])
+        if any(eid not in choices for eid in ids):invalid.append('unknown_evidence_id')
+        sources.append({**source,**candidates.get(key,{'source_doi':'','dataset_id':''}),
+                        'evidence':proof(ids),'selection_errors':invalid})
+    origin_ids = out.get('origin_evidence_ids',[]);addition_ids=out.get('additions_evidence_ids',[])
+    return {**out,'sources':sources,'origin_evidence':proof(origin_ids),
+            'additions_evidence':proof(addition_ids),
+            'selection_issues':['unknown_evidence_id'] if any(i not in choices for i in origin_ids+addition_ids) else []}
+
+
+def validate_sources(out, paper, log):
+    """Keep only real identifiers and exact source-relationship evidence."""
+    sources, issues, rejected = [], list(out.get('selection_issues',[])), []
+    if len(out.get('sources',[])) > 4:issues.append('source_budget_exceeded')
+    calls = {c['id']:c for c in log if c['tool']=='verify_data_access'
+             and c['result'].get('status') in {'verified','source_verified'}}
+    for index,source in enumerate(out.get('sources',[])[:4]):
+        doi = re.sub(r'^https?://(?:dx\.)?doi.org/', '', source.get('source_doi','').strip(), flags=re.I).lower().rstrip('.,;')
+        dataset = source.get('dataset_id','').strip()
+        doi_present = normalize(doi)==normalize(paper['meta']['doi']) or bool(re.search(
+            r'(?<![\w/])'+re.escape(normalize(doi))+r'(?![\w/(-]|\.[\w])',normalize(paper['text'])))
+        errors = list(source.get('selection_errors',[]))
+        if not doi and not dataset:errors.append('source_identifier_missing')
+        if doi and (not re.fullmatch(r'10\.\d{4,9}/\S+',doi) or not doi_present):errors.append('doi_not_in_source')
+        if dataset and (len(dataset)<4 or dataset.lower() not in paper['text'].lower()):errors.append('dataset_not_in_source')
+        if not source.get('scope'):errors.append('scope_missing')
+        if not field_evidence_ok(source.get('evidence',[]),paper,log):errors.append('invalid_evidence_reference')
+        if any(cid not in calls for cid in source.get('source_call_ids',[])):errors.append('invalid_artifact_binding')
+        if errors:
+            rejected.append({'candidate':source,'reasons':errors});issues.extend(errors);continue
+        sources.append({**{k:v for k,v in source.items() if k!='selection_errors'},
+                        'source_id':f'source-{index}','source_doi':doi})
+    additional = out.get('additional_data','unknown');additions = out.get('additions_evidence',[])
+    if additional!='unknown' and not field_evidence_ok(additions,paper,log):
+        additional='unknown';issues.append('invalid_additions_evidence')
+    return {'origin':out.get('origin','unknown'),'origin_evidence':out.get('origin_evidence',[]),
+            'sources':sources,'additional_data':additional,'additions_evidence':additions,
+            'rejected_candidates':rejected,'issues':list(dict.fromkeys(issues))}
+
+
+def validate_coverage(proposal, provenance, matches, critic_confirmed=False):
+    """Candidate identities cannot stand in for evidence of observation coverage."""
+    sources = {s['source_id']:s for s in provenance['sources']}
+    accepted, issues = [], []
+    pairs = set()
+    for item in proposal.get('matches',[]):
+        pair = (item.get('source_id'),item.get('kb_record_id'))
+        if pair in pairs:
+            issues.append('Duplicate or contradictory source/KB coverage comparison.');continue
+        pairs.add(pair)
+        source = sources.get(item.get('source_id'));hit = matches.get(item.get('kb_record_id'))
+        if (not source or not hit or not hit.get('data_scope') or item.get('source_quote') not in
+                [e['quote'] for e in source['evidence']] or item.get('kb_quote') != hit['data_scope']):
+            issues.append('Coverage match lacks source evidence or a real KB data-scope quote.');continue
+        same_identifier = ((source.get('source_doi') and source['source_doi'] in (hit.get('doi'),hit.get('source_doi')))
+                           or (source.get('dataset_id') and source['dataset_id']==hit.get('dataset_id')))
+        if not same_identifier and item.get('coverage') != 'none':
+            issues.append('Coverage match has no exact source DOI or dataset identifier.');continue
+        accepted.append(item)
+    status = proposal.get('status','unknown')
+    all_ids = {m['source_id'] for m in accepted if m.get('coverage')=='all'}
+    if not critic_confirmed:
+        issues.append('Critic has not independently confirmed the coverage assessment.')
+    if status == 'all' and (not sources or all_ids!=set(sources) or provenance['additional_data']!='no'):
+        issues.append('Complete inclusion requires every source covered and evidenced absence of additional observations.')
+    if status == 'partial' and (not any(m.get('coverage') in {'all','partial'} for m in accepted)
+                                or provenance['additional_data']!='yes'):
+        issues.append('Partial overlap requires evidenced additional observations and at least one supported overlap.')
+    if status == 'none':
+        negative = {(m['source_id'],m['kb_record_id']) for m in accepted if m['coverage']=='none'}
+        if negative != {(sid,kid) for sid in sources for kid in matches}:
+            issues.append('No coverage requires supported non-overlap comparisons for every source/candidate pair.')
+    if status not in {'all','partial','none','unknown'}:issues.append('Invalid coverage status.')
+    if status == 'partial' and not any(s.get('contribution') == 'original' and s['source_id'] not in all_ids for s in sources.values()):
+        issues.append('Additional observations need a distinguishable original-source scope.')
+    if status == 'unknown':issues.append(proposal.get('reason') or 'Coverage assessment unresolved.')
+    if provenance['issues']:issues.extend(provenance['issues'])
+    return {'status':status if not issues else 'unknown', 'verified':not issues and status!='unknown',
+            'critic_confirmed':critic_confirmed, 'additional_data':provenance['additional_data'],
+            'matches':accepted, 'issues':issues}
+
+
+def resolve_provenance(state, ctx):
+    from .steps import _paper, _done
+    values = {k:v['value'] for k,v in state['facts'].items()}
+    if assess_eligibility(values)['status']=='ineligible':
+        return {'data_provenance':{'origin':'not_applicable','sources':[],'additional_data':'unknown','additions_evidence':[],'issues':[]},
+                'data_coverage':{**UNKNOWN,'mode':'snapshot','issues':[]} if kb_enabled(ctx) else creation_coverage(),
+                **_done('resolve_provenance','scientific exclusion; no DAI assessment')}
+    paper = _paper(state['paper_id'],ctx)
+    kb = ToolBox(paper,'librarian',f"provenance-{state['replans']}-{len(state['tool_log'])}",backend=getattr(ctx,'tool_backend',None))
+    current = kb.call('kb_lookup',{'query':paper['meta']['doi']}) if kb_enabled(ctx) else {'result':{'status':'skipped'}}
+    signature = hashlib.sha256(json.dumps({'values':{k:values.get(k) for k in ('in_domain','empirical','granularity','kb_relation')},'snapshot':current['result'].get('snapshot_sha256'),'kb_enabled':kb_enabled(ctx),
+        'sources':[c['id'] for c in state['tool_log'] if c['tool']=='verify_data_access']},sort_keys=True).encode()).hexdigest()
+    previous = state.get('data_provenance',{})
+    if previous.get('basis_hash')==signature:
+        return {'tool_log':kb.calls, **_done('resolve_provenance','reuse source/coverage assessment for unchanged evidence and KB snapshot')}
+    prior_calls = [c for c in state['tool_log'] if c['tool']=='kb_lookup'
+                        and c['result'].get('snapshot_sha256') == current['result'].get('snapshot_sha256')
+                        and c['result'].get('matches')]
+    prior_candidates = [c['result'] for c in prior_calls]
+    needs_trace = bool(prior_candidates) or values.get('empirical')!='new_data' or (kb_enabled(ctx) and current['result'].get('record_count')!=0 and values.get('kb_relation') not in (None,'new')) or current['result'].get('matches')
+    reader = ToolBox(paper,'reader',f"provenance-{state['replans']}-{len(state['tool_log'])}")
+    if needs_trace:
+        context = reader.call('read_data_provenance_context',{})
+        ids = [c['id'] for c in state['tool_log'] if c['tool']=='verify_data_access' and c['result'].get('status') in {'verified','source_verified'}]
+        previews = []
+        for call in state['tool_log']:
+            if call['id'] not in ids:continue
+            result = call['result'];head = result.get('preview',[])
+            if isinstance(head,list) and head:
+                columns = list(map(str,head[0]));indices = [columns.index(str(v)) for v in result.get('columns',{}).values() if str(v) in columns]
+                head = [[str(row[i])[:100] for i in indices if i<len(row)] for row in head[:3]]
+            elif isinstance(head,str):head = head[:600]
+            previews.append({'id':call['id'], 'location':{k:v for k,v in result.get('location',{}).items() if k in {'url','file','sheet'}},
+                             'columns':result.get('columns',{}), 'preview':head})
+            if len(previews)==6:break
+        choices,candidates = provenance_choices(paper,context,state['tool_log'])
+        try:
+            out = ctx.llm.complete('reader.provenance',paper['id'],
+                'Trace the origins of the specific empirical observations relevant to screening. Reuse is not ineligibility. '
+                'Identify source-study DOIs/dataset accessions with exact evidence connecting them to these observations, '
+                'not merely unrelated bibliography citations. Separate reused observations from new patients, measurements '
+                'or follow-up. State whether additional observations exist only with an exact supporting quote. '
+                'A secondary analysis is not necessarily modeling-only. No reference labels or guessed identifiers. '
+                'source_call_ids must bind each source to actual verified artifact calls where available; use [] otherwise. '
+                'Select evidence IDs and source keys supplied by the harness; never generate quotations or tool IDs. '
+                'Current-study primary observations use source_key=current. A reference to an earlier cohort or '
+                'assay is not proof these observations are reused. Do not invent evidence of no additions. '
+                'Unknown origins remain unresolved. At most four sources.',
+                json.dumps({'context':context, 'reader_fact':state['facts'].get('empirical'),
+                            'verified_sources':previews,'evidence_choices':choices,'source_candidates':candidates, 'omitted_verified_calls':max(0,len(ids)-len(previews))},ensure_ascii=False),
+                _source_schema(ids,choices,candidates),tier=state['tier'])
+            provenance = validate_sources(expand_trace(out,choices,candidates),paper,state['tool_log']+reader.calls)
+            review_schema = {'type':'object','properties':{
+                'origin_confirmed':{'type':'boolean'},'additional_data_confirmed':{'type':'boolean'},
+                'confirmed_source_ids':{'type':'array','items':{'enum':[s['source_id'] for s in provenance['sources']] or ['__none__']}},
+                'reason':{'type':'string','maxLength':400}},
+                'required':['origin_confirmed','additional_data_confirmed','confirmed_source_ids','reason'],'additionalProperties':False}
+            review = ctx.llm.complete('critic.provenance',paper['id'],
+                'Independently verify the meaning of the selected evidence for these exact observations. '
+                'The current publication can be their original source. Resolve disagreements with the Reader fact using '
+                'the supplied context, not by assuming the Reader or trace is right. An assay-development or enrolment '
+                'sentence alone cannot prove no additional observations. Unrelated references and a matching DOI alone '
+                'do not prove a source relationship. Confirm each source only when its observation scope, contribution '
+                'and artifact binding are supported. Return only the supplied source IDs; explain uncertainty.',
+                json.dumps({'trace':provenance,'context':context,'reader_fact':state['facts'].get('empirical'),
+                            'verified_sources':previews}),review_schema,tier=state['tier'])
+            provenance['semantic_review']=review
+            if not review['origin_confirmed']:
+                provenance['origin']='unknown';provenance['issues'].append('origin_not_confirmed')
+            if provenance['additional_data']!='unknown' and not review['additional_data_confirmed']:
+                provenance['additional_data']='unknown';provenance['issues'].append('additions_claim_not_confirmed')
+            accepted=[]
+            for source in provenance['sources']:
+                if source['source_id'] in review['confirmed_source_ids']:accepted.append(source)
+                else:
+                    provenance['rejected_candidates'].append({'candidate':source,'reasons':['source_relationship_not_confirmed']})
+                    provenance['issues'].append('source_relationship_not_confirmed')
+            provenance['sources']=accepted
+        except LLMBackendError:
+            raise
+        except LLMError as exc:
+            provenance = {'origin':'unknown','sources':[],'additional_data':'unknown','additions_evidence':[],
+                          'issues':['provenance_response_invalid'],'response_error':str(exc)}
+
+    else:
+        evidence = state['facts'].get('empirical',{}).get('evidence',[])
+        provenance = {'origin':'primary','additional_data':'yes','additions_evidence':evidence,'issues':[],
+            'sources':[{'source_id':'source-0','source_doi':paper['meta']['doi'],'dataset_id':'','cohort':'',
+                        'scope':'Current-study empirical observations','contribution':'original',
+                        'source_call_ids':[c['id'] for c in state['tool_log'] if c['tool']=='verify_data_access' and c['result'].get('status') in {'verified','source_verified'}],
+                        'evidence':evidence}]}
+    provenance['basis_hash'] = signature
+    queries = list(dict.fromkeys(identifier for s in provenance['sources'] for identifier in
+                                (s.get('source_doi'),s.get('dataset_id'),s.get('cohort')) if identifier and identifier!=paper['meta']['doi']))
+    if kb_enabled(ctx):
+        for query in queries[:12]:kb.call('kb_lookup',{'query':query})
+    results = [c['result'] for c in kb.calls]
+    snapshots = {r.get('snapshot_sha256') for r in results}
+    available = all(r.get('status')=='available' and not r.get('truncated') for r in results) and len(snapshots)==1 and all(isinstance(h,str) and re.fullmatch(r'[a-f0-9]{64}',h) for h in snapshots)
+    matches = {m['record_id']:m for result in results+prior_candidates for m in result.get('matches',[])}
+    coverage = {**UNKNOWN,'additional_data':provenance['additional_data']}
+    if not kb_enabled(ctx):
+        coverage = creation_coverage()
+    elif available and current['result'].get('record_count')==0:
+        coverage.update(status='none',verified=True,basis='empty_snapshot',issues=[])
+    elif not available:
+        coverage['issues'] = ['Target KB unavailable, truncated, or changed snapshot; no-match cannot be asserted.']
+    elif not provenance['sources'] or provenance['issues'] or provenance['origin']=='unknown':
+        coverage['issues'] = ['Relevant source-data origins are not fully established.'] + provenance['issues']
+    elif not matches:
+        coverage.update(status='none',verified=True,issues=[],critic_confirmed=False)
+    else:
+        edge = {'type':'object','properties':{'source_id':{'enum':[s['source_id'] for s in provenance['sources']]},
+            'kb_record_id':{'enum':list(matches)},'coverage':{'enum':['all','partial','none','unknown']},
+            'source_quote':{'type':'string','maxLength':240},'kb_quote':{'type':'string','maxLength':1000}},
+            'required':['source_id','kb_record_id','coverage','source_quote','kb_quote'],'additionalProperties':False}
+        schema = {'type':'object','properties':{'status':{'enum':['all','partial','none','unknown']},
+            'matches':{'type':'array','maxItems':8,'items':edge},'reason':{'type':'string','maxLength':240}},
+            'required':['status','matches','reason'],'additionalProperties':False}
+        system = ('Compare the specific source observations with actual KB record data_scope. DOI/cohort/preprint '
+            'identity alone is only a candidate. Return all only if every relevant observation is included and no '
+            'new patients/measurements/follow-up exist. For mixed data return partial with identified additions. '
+            'Return none for related candidates only with an explicit non-overlap comparison for every source/candidate pair. '
+            'Missing KB scope or uncertain comparison is unknown. Quote source evidence and exact KB data_scope; '
+            'do not invent matches or use a screening/reference label as inclusion proof.')
+        payload = json.dumps({'provenance':provenance,'kb_matches':matches},ensure_ascii=False)
+        proposal = ctx.llm.complete('librarian.coverage',paper['id'],system,payload,schema,tier=state['tier'])
+        review_schema = {'type':'object','properties':{'confirmed':{'type':'boolean'},'reason':{'type':'string','maxLength':240}},
+                         'required':['confirmed','reason'],'additionalProperties':False}
+        review = ctx.llm.complete('critic.coverage',paper['id'],system+' Independently challenge the proposed coverage; '
+            'confirm only if identifiers, observation scope, additions and every edge are supported.',
+            payload+'\nProposal:\n'+json.dumps(proposal),review_schema,tier=state['tier'])
+        coverage = validate_coverage(proposal,provenance,matches,review.get('confirmed') is True)
+        coverage.update(librarian_assessment=proposal,critic_assessment=review)
+    if kb_enabled(ctx):coverage['mode']='snapshot'
+    coverage.update(snapshot_sha256=next(iter(snapshots)) if available else None,
+                    lookup_tool_call_ids=list(dict.fromkeys(c['id'] for c in kb.calls+prior_calls)),kb_records=list(matches.values()))
+    return {'data_provenance':provenance,'data_coverage':coverage,'tool_log':reader.calls+kb.calls,
+            **_done('resolve_provenance',f"{len(provenance['sources'])} source origins; KB coverage={coverage['status']}")}
+
+
+def remaining_access(access, provenance, coverage):
+    """Partial overlap only hands off sources bound to the uncovered observations."""
+    if coverage.get('status')!='partial' or access['access']!='public':return access
+    included = {m['source_id'] for m in coverage['matches'] if m['coverage']=='all'}
+    remaining = [s for s in provenance['sources'] if s['source_id'] not in included]
+    calls = {cid for s in remaining for cid in s.get('source_call_ids',[])}
+    sources = [{**s,'observation_scope':[{'source_id':p['source_id'],'scope':p.get('scope',''),
+                'evidence':p.get('evidence',[])} for p in remaining if s.get('evidence_tool_call_id') in p.get('source_call_ids',[])]}
+               for s in access['sources'] if s.get('evidence_tool_call_id') in calls]
+    issues = list(access['issues'])
+    if not sources:issues.append('Additional observations after partial KB overlap lack a verified source binding.')
+    return {**access,'sources':sources,'issues':issues,'status':access['status'] if sources else 'unverified'}

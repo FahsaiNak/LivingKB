@@ -4,3 +4,12 @@ __pycache__/
 *.pyc
 screening/outputs/
 screening/docs/
+retrieval/outputs/
+retrieval/.cache/
+outputs/
+doc/
+
+# Local API keys
+.env
+.env.*
+!.env.example

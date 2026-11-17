@@ -7,12 +7,12 @@ core.rules derives the label.
 
 # Atomic facts and their allowed values (spec: "Atomic facts the agents must establish").
 FACT_VALUES = {
-    "in_domain": ["yes", "no"],
-    "empirical": ["new_data", "reuses_others", "model_only"],
-    "granularity": ["individual_longitudinal", "individual_single_timepoint", "aggregate", "unknown"],
+    "in_domain": ["yes", "no", "unknown"],
+    "empirical": ["new_data", "reuses_others", "model_only", "unknown"],
+    "granularity": ["individual_longitudinal", "pooled_vector", "individual_single_timepoint", "aggregate", "unknown"],
     "data_exists": ["yes", "maybe", "no"],
-    "access": ["open_machine_readable", "extract_from_figure", "on_request", "unknown"],
-    "kb_relation": ["new", "same_doi", "same_cohort", "preprint_of", "sub_study_of"],
+    "access": ["public", "on_request", "unknown"],
+    "kb_relation": ["unknown", "new", "same_doi", "same_cohort", "preprint_of", "sub_study_of"],
 }
 
 # Which agent owns each fact (spec: "Who the Critic argues with").
@@ -31,23 +31,35 @@ def facts_of(owner):
     return [f for f, o in FACT_OWNER.items() if o == owner]
 
 
-# Necessary fields from OPKC data/README.md (simplified: status only in the demo).
-NECESSARY_FIELDS = [
-    "pathogen",
-    "time_relative_to_day0",
-    "pathogen_load",
-    "units",
-    "assay_type",
-    "study_identifier",
-    "individual_id_and_species",
-]
+# OPKC Essential fields; keys match code/ingest_studies/schema.py columns.
+from .vocabulary import VOCABULARY
+
+ESSENTIAL_DEFINITIONS = {k: v['definition'] for k, v in VOCABULARY['fields'].items()}
+NECESSARY_FIELDS = list(ESSENTIAL_DEFINITIONS)
 NECESSARY_STATUS = ["present", "derivable", "missing"]
+
+
+def field_status_schema(name):
+    return {"type": "string", "enum": NECESSARY_STATUS + (["assignable"] if name == "IndivID" else []),
+            "description": ESSENTIAL_DEFINITIONS[name]}
+
+
+IDENTIFIER_ASSIGNMENTS = {
+    "type": "object",
+    "properties": {key: {"type": "object", "properties": {
+        "basis": {"type": "string", "minLength": 1, "maxLength": 240},
+        "evidence": {"type": "array", "minItems": 1, "items": {"type": "object", "properties": {
+            "quote": {"type": "string"}, "section": {"type": "string"}, "tool_call_id": {"type": "string"}},
+            "required": ["quote"]}},
+    }, "required": ["basis", "evidence"], "additionalProperties": False} for key in ("IndivID", "StudyID")},
+    "additionalProperties": False,
+}
 
 
 STUDY_TYPES = ["cohort", "challenge", "trial", "animal", "vector_surveillance",
                "meta_analysis", "modeling", "other"]
 
-LABELS = ["DE", "DE-NEA", "DME", "DME*", "NA", "MO", "DAI"]
+LABELS = ["DE", "DE-NEA", "DME", "NA", "MO", "DAI"]
 
 # ---------------------------------------------------------------- JSON schemas
 # Kept flat (no oneOf) so small local models can follow them via Ollama `format`.
@@ -89,10 +101,11 @@ def facts_schema(fact_names, with_necessary=False):
     if with_necessary:
         props["necessary"] = {
             "type": "object",
-            "properties": {k: {"type": "string", "enum": NECESSARY_STATUS} for k in NECESSARY_FIELDS},
+            "properties": {k: field_status_schema(k) for k in NECESSARY_FIELDS},
             "required": NECESSARY_FIELDS,
         }
-        required.append("necessary")
+        props["identifier_assignments"] = IDENTIFIER_ASSIGNMENTS
+        required.extend(["necessary", "identifier_assignments"])
     return {"type": "object", "properties": props, "required": required}
 
 
@@ -105,14 +118,16 @@ def owner_schema(owner):
     return schema
 
 
-# Router: one-shot screen of every fact the paper text can support (kb_relation
-# needs the KB tools, so the fast path still runs the KB Librarian).
-ROUTER_FACTS = [f for f in FACT_VALUES if f != "kb_relation"]
-ROUTER_SCHEMA = facts_schema(ROUTER_FACTS, with_necessary=True)
-# The Router also picks the model tier once per paper (model router in the harness).
-ROUTER_SCHEMA["properties"]["tier"] = {"type": "string", "enum": ["small", "large"]}
-ROUTER_SCHEMA["properties"]["tier_reason"] = {"type": "string"}
-ROUTER_SCHEMA["required"] += ["tier", "tier_reason"]
+# Resource selection only: screening facts come from the evidence agents.
+ROUTER_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "tier": {"type": "string", "enum": ["small", "large"]},
+        "tier_reason": {"type": "string", "maxLength": 240},
+    },
+    "required": ["tier", "tier_reason"],
+    "additionalProperties": False,
+}
 
 PLAN_SCHEMA = {
     "type": "object",
