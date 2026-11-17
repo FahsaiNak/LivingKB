@@ -130,15 +130,22 @@ def run_screened(screening_dir, key, allow_demo=False, interactive=False):
     item = intake.load_intake(screening_dir, key, allow_demo)
     thread_id = _new_thread(f"kb-{item.record['record_id']}")
     config = _config(thread_id)
-    result = graph.invoke({
+    state = {
         "paper_path": str(item.record_path),
         "paper_text": item.paper_text,
         "screening": item.record,
         "screening_dir": str(screening_dir),
-        "screening_key": key,
+        "screening_key": item.key,
         "screening_record_id": item.record["record_id"],
         "attempt": 0, "max_attempts": 3, "agent_feedback": [], "status": "running",
-    }, config)
+    }
+    if item.envelope:
+        state["envelope"] = item.envelope
+    if item.data_acquisition:
+        state["data_acquisition"] = item.data_acquisition
+    if item.preparation:
+        state["preparation"] = item.preparation
+    result = graph.invoke(state, config)
     if interactive:
         result = _ask_human(result, config)
     _finish(result, thread_id)
@@ -146,10 +153,19 @@ def run_screened(screening_dir, key, allow_demo=False, interactive=False):
 
 
 def run_standalone(paper_path, interactive=False):
-    thread_id = _new_thread(Path(paper_path).stem)
+    p = Path(paper_path)
+    if p.suffix.lower() == ".json":
+        try:
+            import json as _json
+            raw = _json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(raw, dict) and ("record" in raw or "schema_version" in raw or "record_id" in raw):
+                return run_screened(str(p.parent), p.name, allow_demo=True, interactive=interactive)
+        except Exception:
+            pass
+    thread_id = _new_thread(p.stem)
     config = _config(thread_id)
     result = graph.invoke({
-        "paper_path": paper_path, "paper_text": Path(paper_path).read_text(encoding="utf-8"),
+        "paper_path": str(paper_path), "paper_text": p.read_text(encoding="utf-8"),
         "attempt": 0, "max_attempts": 3, "agent_feedback": [], "status": "running",
     }, config)
     if interactive:
@@ -201,7 +217,12 @@ def main():
         if a.all:
             keys = intake.list_ready(a.screening_dir, a.allow_demo)[0]
         elif a.key:
-            keys = [a.key]
+            key_path = Path(a.key)
+            if key_path.is_file():
+                keys = [key_path.name]
+                a.screening_dir = str(key_path.parent)
+            else:
+                keys = [a.key]
         else:
             ap.error("give a KEY or --all")
         for key in keys:

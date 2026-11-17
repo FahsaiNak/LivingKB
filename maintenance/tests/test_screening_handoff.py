@@ -212,3 +212,32 @@ def test_p4_revise_of_an_existing_row_validates_against_the_live_kb(screener_out
                   changes=[_ch("Biomarker Quantity", "6.9", "7.1", ["e1"])])
     errors, _ = _validate(screener_output, "p4", stale)
     assert any("does not match the KB value '7.0'" in e for e in errors)
+
+
+# ------------------------------------------------------------ Screened paper output envelope handoff
+def test_handoff_with_screened_paper_envelope_fixture(opkc_kb):
+    fixture_path = Path(__file__).parent / "fixtures" / "screening_outputs" / "000.json"
+    item = intake.load_intake(fixture_path)
+
+    # 1. Proposal links populated from screening envelope
+    links = intake.proposal_links(item.envelope)
+    assert links["screening_record_id"] == "scr-10_1038_s41564_022_01105_z-d7aca998"
+    assert links["source_doi"] == "10.1038/s41564-022-01105-z"
+
+    # 2. Screening context contains sources and previews
+    ctx = intake.screening_context(item.envelope)
+    assert "Saliva_Ct" in ctx
+    assert "VERIFIED DATA SOURCES:" in ctx
+
+    # 3. Validation with evidence from the screened paper's necessary_evidence and tool log
+    ev_quote = item.record["necessary_evidence"]["Pathogen"][0]["quote"]
+    tool_id = item.record["necessary_evidence"]["BiomarkerQuantity"][0]["tool_call_id"]
+    p = _prop("recruit",
+              [_ev("e1", ev_quote), _ev("e2", tool=tool_id)],
+              changes=[_ch("Pathogen", None, "SARS-CoV-2", ["e1"]),
+                       _ch("Units", None, "Ct", ["e2"])],
+              source_doi=links["source_doi"])
+
+    errors, warnings = checks.validate(p, item.paper_text, item.record)
+    assert errors == []
+

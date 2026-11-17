@@ -36,8 +36,8 @@ proposal_llm = structured(llm, KBChangeProposal)
 
 
 def _screening_text(state) -> str:
-    record = state.get("screening")
-    return screening_context(record) if record else ""
+    target = state.get("envelope") or state.get("screening")
+    return screening_context(target) if target else ""
 
 
 def _tool_steps(messages) -> int:

@@ -20,6 +20,9 @@ class AgentState(TypedDict, total=False):
     screening_dir: str
     screening_key: str              # key in paper_status_index.json
     screening_record_id: str
+    envelope: dict | None           # full screening agent output envelope
+    data_acquisition: dict | None   # data acquisition section from the screener
+    preparation: dict | None        # paper preparation metadata
 
     # Agent messages (add_messages appends instead of overwriting)
     messages: Annotated[list, add_messages]
