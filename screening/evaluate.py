@@ -1,8 +1,7 @@
 """A/B evaluation of routing strategies (after LangChain's "model router in the harness").
 
 Compares, on the same papers:
-  A  router: confidence (one screen + token-probability threshold) + model tiers   <- proposed
-  B  router: 3-screen vote + model tiers                                            <- ablation
+  A  tier-only router; every paper takes the full evidence loop                    <- proposed
   C  no router: always the full loop on the large models                            <- control
 
 Reports per configuration:
@@ -29,8 +28,7 @@ from core.paper import list_paper_ids, load_paper
 from run_demo import ROOT, run
 
 CONFIGS = {
-    "A_confidence_router": dict(router_mode="confidence", tiering=True),
-    "B_vote_router": dict(router_mode="vote", tiering=True),
+    "A_tier_router": dict(router_mode="tier", tiering=True),
     "C_full_loop_large": dict(router_mode="off", tiering=False, default_tier="large"),
 }
 CONTROL = "C_full_loop_large"
@@ -86,7 +84,7 @@ def evaluate(mode, paper_ids, repeats, out_dir):
             "units_med": statistics.median(units), "units_p90": p90(units),
             "consistency": sum(consistent) / len(consistent),
         }
-        if mode == "ollama":
+        if mode != "mock":
             toks = [rec["usage"]["prompt_tokens"] + rec["usage"]["output_tokens"] for rec in all_recs]
             secs = [rec["usage"]["seconds"] for rec in all_recs]
             row.update(tokens_med=statistics.median(toks), seconds_med=round(statistics.median(secs), 1))
@@ -113,7 +111,7 @@ def to_markdown(rows, mode, n_papers, repeats):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mode", choices=["mock", "ollama"], default="mock")
+    ap.add_argument("--mode", choices=["mock", "ollama", "hybrid"], default="mock")
     ap.add_argument("--repeats", type=int, default=1)
     a = ap.parse_args()
     ids = list_paper_ids()
