@@ -43,8 +43,14 @@ def test_index_and_records_agree(screener_output):
 
 
 def test_labels_match_the_peers_gold_labels(screener_output):
+    # The peer's gold labels are coarse. The screener now refines "data exists" into
+    # DE (openly machine-readable) vs DE-NEA (exists, needs a request), so a DE-NEA
+    # record satisfies a DE gold label. Everything else must match exactly.
+    refines = {"DE": {"DE", "DE-NEA"}}
     for pid, meta in helpers.papers(screener_output).items():
-        assert helpers.record(screener_output, pid)["label"]["status"] == meta["gold_label"]
+        got = helpers.record(screener_output, pid)["label"]["status"]
+        gold = meta["gold_label"]
+        assert got in refines.get(gold, {gold}), f"{pid}: label {got!r} does not match gold {gold!r}"
 
 
 def test_content_hash_matches_the_real_paper_text(screener_output):

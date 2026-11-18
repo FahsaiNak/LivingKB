@@ -2,6 +2,9 @@
 
   OPKC_KB_PATH             the KB CSV                 (default data/kb/opkc.csv)
   OPKC_SCHEMA_PATH         the OPKC schema JSON       (default schemas/opkc_schema.json)
+  OPKC_CORPUS_DIR          screening/retrieval reference JSON+CSV (kb_index.csv,
+                           opkc_papers.csv, data_manifest.json, corpus.json;
+                           default: ../retrieval/fixtures/opkc)
   KB_MAX_ROWS_PER_TARGET   widest row match allowed   (default 1000)
   KB_NUM_PREDICT           cap on tokens per answer   (default 2048)
   KB_NUM_CTX               context window in tokens   (default 16384; Ollama only)
@@ -41,6 +44,21 @@ def kb_path() -> Path:
 
 def schema_path() -> Path:
     return Path(os.environ.get("OPKC_SCHEMA_PATH", "schemas/opkc_schema.json"))
+
+
+def corpus_dir():
+    """Folder of retrieval/screening reference JSON/CSV (kb_index.csv, opkc_papers.csv,
+    data_manifest.json, corpus.json). Default: the sibling retrieval project's fixtures.
+    Returns None if it cannot be found, so corpus lookups degrade to 'unknown'."""
+    env = os.environ.get("OPKC_CORPUS_DIR")
+    if env:
+        p = Path(env)
+        return p if p.is_dir() else None
+    here = Path(__file__).resolve().parents[2]   # .../LivingKB
+    for cand in (here / "retrieval" / "fixtures" / "opkc",):
+        if cand.is_dir():
+            return cand
+    return None
 
 
 # >>> NEW: provider / model / key / url, per role ("main" = agent + proposer, "verifier")

@@ -42,6 +42,14 @@ class AgentState(TypedDict, total=False):
 
     agent_feedback: list[str]
 
+    # Set by proposal_node for one turn when the model's structured output did not
+    # parse; validation_node turns it into a failed validation, then it is cleared.
+    proposal_parse_errors: list[str] | None
+
+    # Warnings from the deterministic repair of a fresh proposal (dropped evidence /
+    # changes); validation_node surfaces them to the verifier and human reviewer.
+    repair_warnings: list[str]
+
     # Final state
     status: str
     failure: list[str]

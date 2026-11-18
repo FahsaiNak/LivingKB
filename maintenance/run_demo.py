@@ -12,6 +12,12 @@
   python run_demo.py --mode full  --provider ollama --verifier-provider openai
   python run_demo.py --mode light --provider openai --base-url http://localhost:1234/v1 --model my-model
 
+  # >>> NEW: run against the REAL screener output (opkc_v3 desk run) instead of the screener's mock demo.
+  python run_demo.py --screening-dir ../screening/outputs/desk/opkc_v3 --check          # list READY papers
+  python run_demo.py --screening-dir ../screening/outputs/desk/opkc_v3 --mode mock       # scripted, all READY
+  python run_demo.py --screening-dir ../screening/outputs/desk/opkc_v3 --mode light --provider openai
+  python run_demo.py --screening-dir ../screening/outputs/desk/opkc_v3 --paper 10.7554/elife.81849 --mode full
+
 What it does
   1. copies the screener project into data/demo/ and runs ITS mock demo there, so it
      consumes real screener output without touching the screener's own files
@@ -30,6 +36,12 @@ What it does
   recruit   p1 (DE, new data)        -> flagged: a recruit needs essential columns; saved for manual apply
   dai       p4 (DAI)                 -> flagged: the screener's KB study is not in the real CSV
   revise    p4 re-pointed at a real study -> one real cell is changed, nothing else
+
+--screening-dir points the demo at an existing screener output folder (e.g. the opkc_v3 desk
+run) instead of running the screener's own mock demo. Those papers are keyed by DOI and are
+real DE papers, so each READY paper gets a scripted recruit proposal (mock) or the real model
+(light/full). --paper then takes a DOI key or "all" (the READY set). The folder is copied first;
+the real output is never modified.
 
 Needs data/kb/opkc.csv and schemas/opkc_schema.json (or --kb / --schema, or OPKC_KB_PATH / OPKC_SCHEMA_PATH).
 The screener project is found at ../screening (or --screening-project / SCREENING_PROJECT).
@@ -116,9 +128,49 @@ def screener_output(project, dest):
     need_file(dest / "outputs" / "paper_status_index.json", "screener output", "The screener wrote nothing.")
 
 
+# >>> NEW: use an existing screener output folder (e.g. opkc_v3) instead of the screener's mock demo.
+def prepare_screening_dir(src, dest):
+    """Copy an existing screener output folder and seed its status index.
+
+    The opkc_v3 desk run is raw envelopes with no paper_status_index.json. Seeding it
+    once (from intake's scan) lets the agent resolve every DOI key across sequential
+    runs; without it, load_index stops scanning after the first status write-back."""
+    from agent import intake
+    src = Path(src)
+    if not src.is_dir() or not any(src.glob("*.json")):
+        raise SystemExit(f"No screener output at {src} (expected *.json envelopes). Set --screening-dir.")
+    shutil.copytree(src, dest, ignore=shutil.ignore_patterns(
+        ".venv", "venv", "__pycache__", ".pytest_cache"))
+    index = intake.load_index(str(dest))
+    index_path = (dest / "outputs" / "paper_status_index.json") if (dest / "outputs").is_dir() \
+        else (dest / "paper_status_index.json")
+    index_path.parent.mkdir(parents=True, exist_ok=True)
+    if not index_path.exists():
+        index_path.write_text(json.dumps(index, indent=2))
+    return index
+
+
+def ready_keys(sd, requested):
+    """READY DOI keys for an opkc_v3-style folder; 'all' = every READY paper."""
+    from agent import intake
+    ready, skipped = intake.list_ready(str(sd))
+    if requested and requested != "all":
+        if requested not in ready:
+            why = dict(skipped).get(requested, "not in the READY set")
+            raise SystemExit(f"{requested}: not ready for maintenance ({why}). "
+                             f"READY keys:\n  " + "\n  ".join(ready))
+        return [requested]
+    if not ready:
+        raise SystemExit("No READY papers in this screener output (nothing labelled DE and auto-accepted).")
+    return ready
+
+
 # ------------------------------------------------------------ driving the agent
 def index_of(sd):
-    return json.loads((sd / "outputs" / "paper_status_index.json").read_text())
+    for path in (sd / "outputs" / "paper_status_index.json", sd / "paper_status_index.json"):
+        if path.exists():
+            return json.loads(path.read_text())
+    return json.loads((sd / "outputs" / "paper_status_index.json").read_text())   # raise the usual error
 
 
 def key_of(sd, paper_id):
@@ -183,15 +235,32 @@ def run_ollama(rm, sd, paper, interactive):
         drive(rm, sd, key_of(sd, pid), interactive)
 
 
-def run_light(sd, a, model):
+# >>> NEW: opkc_v3-style folder (DOI keys, real DE papers) for each model mode.
+def run_opkc_v3_mock(rm, mg, sd, keys, interactive):
+    from agent import intake, scripted
+    for i, key in enumerate(keys, 1):
+        item = intake.load_intake(str(sd), key)
+        say(f"READY paper {i} of {len(keys)}: {key}  (label {item.record['label']['status']}, scripted recruit)")
+        scripted.install(mg, [scripted.recruit_proposal(item.record)])
+        drive(rm, sd, key, interactive)
+
+
+def run_opkc_v3_ollama(rm, sd, keys, interactive):
+    for i, key in enumerate(keys, 1):
+        say(f"The real model on READY paper {i} of {len(keys)}: {key}")
+        drive(rm, sd, key, interactive)
+
+
+def run_light(sd, a, model, keys=None):
     from agent import light, settings   # >>> CHANGED: + settings
     # >>> CHANGED: was light.ollama_ask(...). make_ask picks the provider; num_ctx / threads only apply to Ollama.
     ask = light.make_ask(num_ctx=a.num_ctx or 4096, max_tokens=a.max_tokens, threads=a.threads)
-    papers = ["p1", "p4"] if a.paper == "all" else [a.paper]
+    # >>> NEW: opkc_v3 passes DOI keys directly; the synthetic demo maps p1/p4 to keys.
+    targets = keys if keys is not None else [key_of(sd, pid) for pid in (["p1", "p4"] if a.paper == "all" else [a.paper])]
     try:
-        for pid in papers:
-            say(f"The real model ({model}), light run on {pid}")
-            out = light.run_light(sd, key_of(sd, pid), ask=ask, attempts=a.attempts, interactive=a.interactive,
+        for key in targets:
+            say(f"The real model ({model}), light run on {key}")
+            out = light.run_light(sd, key, ask=ask, attempts=a.attempts, interactive=a.interactive,
                                   proposals_dir=SCRATCH / "proposals")
             u = out["usage"]
             print(f"\n[light] cost: {u['calls']} model call(s), {u['prompt_tokens']:,} prompt + "
@@ -202,12 +271,20 @@ def run_light(sd, a, model):
             print(f"\n[light] unloaded {model} from memory")
 
 
-def summarize(sd, kb_src, kb_work, live_kb):
+def summarize(sd, kb_src, kb_work, live_kb, highlight=("p1", "p4"), only_keys=None):
     from agent import database as db
     say("Summary")
-    for key, e in index_of(sd).items():
-        if e["processing_status"] != "screened" or e["paper_id"] in ("p1", "p4"):
-            print(f"  {e['paper_id']:<4} screened as {e['screening_label']:<7} -> {e['processing_status']}")
+    index = index_of(sd)
+    # opkc_v3: report only the papers we acted on (the folder also holds many
+    # not-ready papers from intake's scan, which we never touched).
+    keys = only_keys if only_keys is not None else list(index)
+    for key in keys:
+        e = index.get(key)
+        if e is None:
+            continue
+        if only_keys is not None or e["processing_status"] != "screened" or e.get("paper_id") in highlight:
+            name = e.get("paper_id") or e.get("doi") or key
+            print(f"  {name:<28} screened as {e.get('screening_label'):<7} -> {e['processing_status']}")
     proposals = sorted((SCRATCH / "proposals").glob("*.json")) if (SCRATCH / "proposals").exists() else []
     print("\nProposals saved:", *[f"\n  {p}" for p in proposals] if proposals else ["(none)"])
     if live_kb:
@@ -225,8 +302,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mode", choices=["mock", "light", "full", "ollama"], default="mock",
                     help="'full' (alias 'ollama') = the full agent with tools and verifier")   # >>> CHANGED: + full
-    ap.add_argument("--paper", choices=["p1", "p4", "all"], default=None,
-                    help="light/ollama modes (default: p1 for light, all for ollama)")
+    ap.add_argument("--paper", default=None,
+                    help="p1/p4/all for the synthetic demo; a DOI key or 'all' with --screening-dir "
+                         "(default: p1 for light, all otherwise)")
     # >>> NEW: provider flags (keys are never flags: use agent/keys.py or the environment)
     ap.add_argument("--provider", choices=["ollama", "openai", "anthropic"], help="default: $KB_PROVIDER or ollama")
     ap.add_argument("--base-url", help="custom endpoint: OpenAI-compatible server or remote Ollama")
@@ -241,11 +319,15 @@ def main():
     ap.add_argument("--kb", help="KB CSV (default data/kb/opkc.csv)")
     ap.add_argument("--schema", help="schema JSON (default schemas/opkc_schema.json)")
     ap.add_argument("--screening-project", help="screener project folder (default ../screening)")
+    ap.add_argument("--screening-dir", help="use an existing screener output folder (e.g. "
+                                            "../screening/outputs/desk/opkc_v3) instead of the screener's mock demo")
     ap.add_argument("--interactive", action="store_true", help="you approve or reject each proposal")
     ap.add_argument("--live-kb", action="store_true", help="edit the REAL KB file (forces --interactive)")
     ap.add_argument("--check", action="store_true", help="preflight only; no model, no langgraph needed")
     a = ap.parse_args()
     a.paper = a.paper or ("p1" if a.mode == "light" else "all")
+    if not a.screening_dir and a.paper not in ("p1", "p4", "all"):
+        ap.error("--paper must be p1, p4 or all for the synthetic demo (use --screening-dir to run by DOI key)")
     if a.mode == "ollama":                  # >>> NEW: "ollama" is the old name of "full"
         a.mode = "full"
     for value, env in ((a.provider, "KB_PROVIDER"), (a.model, "KB_MODEL"), (a.base_url, "KB_BASE_URL"),
@@ -280,10 +362,21 @@ def main():
 
     df = overview()
     sd = SCRATCH / "screening"
-    say("Screener output (its own mock demo, run in a scratch copy)")
-    screener_output(project, sd)
-    for e in index_of(sd).values():
-        print(f"  {e['paper_id']:<4} {e['screening_label']:<7} review={e['review_status']}")
+    v3_keys = None
+    if a.screening_dir:
+        src = pick(a.screening_dir, "SCREENING_DIR", a.screening_dir)
+        say(f"Screener output (copied from {src})")
+        prepare_screening_dir(src, sd)
+        v3_keys = ready_keys(sd, a.paper)
+        index = index_of(sd)
+        print(f"  {len(index)} papers; {len(v3_keys)} READY to act on:")
+        for key in v3_keys:
+            print(f"    {key}  ({index[key]['screening_label']}, review={index[key]['review_status']})")
+    else:
+        say("Screener output (its own mock demo, run in a scratch copy)")
+        screener_output(project, sd)
+        for e in index_of(sd).values():
+            print(f"  {e['paper_id']:<4} {e['screening_label']:<7} review={e['review_status']}")
     if a.check:
         print("\nPreflight OK: KB, schema and screener output are all readable.")
         return
@@ -299,15 +392,20 @@ def main():
         else:
             print(f"\n[demo] model: {llm.describe('main')}")
     if a.mode == "light":
-        run_light(sd, a, settings.model_name())
+        run_light(sd, a, settings.model_name(), keys=v3_keys)
     else:
         import maintain_graph
         import run_maintenance
-        if a.mode == "mock":
+        if v3_keys is not None:
+            if a.mode == "mock":
+                run_opkc_v3_mock(run_maintenance, maintain_graph, sd, v3_keys, a.interactive)
+            else:
+                run_opkc_v3_ollama(run_maintenance, sd, v3_keys, a.interactive)
+        elif a.mode == "mock":
             run_mock(run_maintenance, maintain_graph, sd, df, a.interactive)
         else:
             run_ollama(run_maintenance, sd, a.paper, a.interactive)
-    summarize(sd, kb_src, kb_work, a.live_kb)
+    summarize(sd, kb_src, kb_work, a.live_kb, only_keys=v3_keys)
 
 
 if __name__ == "__main__":

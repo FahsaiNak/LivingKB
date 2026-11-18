@@ -31,6 +31,18 @@ def test_quote_normalisation():
     assert not checks.quote_in_paper("Viral load measured every day with PCR in forty people", PAPER)
 
 
+def test_quote_tolerates_truncated_source_text():
+    """Screener-synthesised paper text can cut a sentence short. A quote whose long
+    verbatim prefix is present is accepted; a fabricated or short quote is not."""
+    truncated = "Viral load was measured daily by RT-PCR in 40 participants using a nasal sw"
+    full = "Viral load was measured daily by RT-PCR in 40 participants using a nasal swab from each person."
+    assert checks.quote_in_paper(full, truncated)                        # prefix matches the stored text
+    assert not checks.quote_in_paper("A completely different fabricated sentence here.", truncated)
+    assert not checks.quote_in_paper("daily", truncated)                 # below the min length
+    # A long quote whose prefix is NOT in the paper is still rejected.
+    assert not checks.quote_in_paper("Monkeys were observed daily by RT-PCR in 40 participants using a nasal swab here.", truncated)
+
+
 def test_valid_revise(kb):
     p = prop("revise", evidence=[ev("e1", QUOTE)], target_rows=[NS(match={"Patient Identifier": "P1"})],
              changes=[ch("Load", "3.2", "3.5", ["e1"])])
@@ -62,12 +74,49 @@ def test_unverifiable_evidence_and_missing_ids(kb):
     errors, _ = run(p)
     assert sum("not verifiable" in e for e in errors) == 2
     assert any("has no evidence_ids" in e for e in errors)
-    assert any("missing evidence e9" in e for e in errors)
+    assert any("references evidence 'e9'" in e and "not in the 'evidence' list" in e for e in errors)
 
 
 def test_tool_call_id_evidence_ok(kb):
     p = prop("recruit", evidence=[ev("e2", tool="locator-0-1")], changes=[ch("Load", None, "1", ["e2"])])
     assert run(p)[0] == []
+
+
+def test_repair_drops_unverifiable_evidence_and_its_change(kb):
+    """repair_proposal keeps supported changes, drops ones backed only by a bad quote."""
+    p = prop("recruit",
+             evidence=[ev("e1", QUOTE), ev("e2", "A fabricated sentence absent from the paper here.")],
+             changes=[ch("Load", None, "1", ["e1"]),
+                      ch("Time", None, "0", ["e2"])])
+    repaired, warnings = checks.repair_proposal(p, PAPER, REC)
+    kept = [c.field for c in repaired.changes]
+    assert kept == ["Load"]                                      # the e2-only change is gone
+    assert any("Time" in w and "could not be verified" in w for w in warnings)
+    assert checks.validate(repaired, PAPER, REC)[0] == []        # what remains is valid
+
+
+def test_repair_keeps_a_change_with_a_valid_tool_fallback(kb):
+    """A change citing both a bad quote and a real tool call survives (tool backs it)."""
+    p = prop("recruit",
+             evidence=[ev("e1", "A fabricated sentence absent from the paper here."),
+                       ev("e2", tool="locator-0-1")],
+             changes=[ch("Load", None, "1", ["e1", "e2"])])
+    repaired, _ = checks.repair_proposal(p, PAPER, REC)
+    assert [c.field for c in repaired.changes] == ["Load"]
+    assert checks.validate(repaired, PAPER, REC)[0] == []
+
+
+def test_a_tool_call_id_in_evidence_ids_is_linked_not_rejected(kb):
+    """The common LLM mistake: put an upstream tool-call id straight in evidence_ids.
+    A real tool id is linked (synthesized Evidence); a fabricated one is still rejected."""
+    good = prop("recruit", evidence=[], changes=[ch("Load", None, "1", ["locator-0-1"])])
+    assert run(good)[0] == []                                  # locator-0-1 is a real upstream call
+
+    fake = prop("recruit", evidence=[], changes=[ch("Load", None, "1", ["locator-9-9"])])
+    assert any("locator-9-9" in e for e in run(fake)[0])       # fabricated id: rejected
+
+    errored = prop("recruit", evidence=[], changes=[ch("Load", None, "1", ["locator-0-2"])])
+    assert any("locator-0-2" in e for e in run(errored)[0])    # tool call errored upstream: not usable
 
 
 def test_recruit_duplicate_warning(kb):

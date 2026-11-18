@@ -1,7 +1,9 @@
 import json
+import re
 
 from langchain.tools import tool
 
+from agent import corpus, paper_context
 from agent.columns import annotate_schema, load_schema
 from agent.database import duplicate_summary, get_record, load_kb, search_kb
 
@@ -46,9 +48,115 @@ def get_opkc_schema() -> str:
     return json.dumps(annotate_schema(load_schema(), load_kb()))
 
 
+# ------------------------------------------------------------ reading the paper / screening record
+def _sentences(text: str):
+    """Rough sentence/line units from the (possibly fragmentary) paper text."""
+    units = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        # split a line into sentences but keep each piece as it appears
+        start = 0
+        for m in re.finditer(r"(?<=[.!?])\s+", line):
+            units.append(line[start:m.start()].strip())
+            start = m.end()
+        tail = line[start:].strip()
+        if tail:
+            units.append(tail)
+    return [u for u in units if u]
+
+
+@tool
+def search_paper(query: str, max_hits: int = 5) -> str:
+    """Search the SOURCE PAPER text for a word or phrase and return the exact
+    sentences that contain it, VERBATIM. Copy one of these sentences into a
+    change's Evidence 'quote' (do not edit it). Use this to ground a value in
+    the paper before proposing it."""
+    text = paper_context.paper_text()
+    if not text:
+        return json.dumps({"error": "no paper loaded"})
+    q = (query or "").strip().lower()
+    if not q:
+        return json.dumps({"error": "give a word or phrase to search for"})
+    hits = [s for s in _sentences(text) if q in s.lower()]
+    return json.dumps({"query": query, "total": len(hits), "sentences": hits[:max_hits]}, ensure_ascii=False)
+
+
+@tool
+def get_field_evidence(field: str = "") -> str:
+    """Return the screening agent's already-verified evidence for OPKC fields
+    (Pathogen, TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, DOI,
+    IndivID, IndivSpecies, ...). Each item is a 'quote' from the paper or a
+    'tool_call_id' you can cite directly as Evidence. Pass a field name for one
+    field, or leave empty for all. Prefer this evidence: it is known to verify."""
+    rec = paper_context.record()
+    nec = (rec.get("necessary_evidence") or {}) if isinstance(rec, dict) else {}
+    if not nec:
+        return json.dumps({"error": "no necessary_evidence in this record; use search_paper instead"})
+    want = (field or "").strip().lower()
+    out = {}
+    for name, evs in nec.items():
+        if want and want not in name.lower():
+            continue
+        items = []
+        for e in (evs if isinstance(evs, list) else []):
+            if e.get("quote"):
+                items.append({"quote": e["quote"], "section": e.get("section")})
+            elif e.get("tool_call_id"):
+                items.append({"tool_call_id": e["tool_call_id"]})
+        if items:
+            out[name] = items[:4]
+    if not out:
+        return json.dumps({"error": f"no evidence for {field!r}", "available_fields": list(nec)})
+    return json.dumps(out, ensure_ascii=False, indent=1)
+
+
+@tool
+def get_verified_data_source() -> str:
+    """Return the individual-level data source the screening agent verified for
+    this paper: its location, the column mapping (which raw column is the
+    individual id, the time, the measurement) and a preview of real rows.
+    Use the MAPPED meaning, not the raw column name, as a value (e.g. the
+    individual id column holds ids, it is not itself the species or pathogen)."""
+    rec = paper_context.record()
+    sources = (rec.get("data_access") or {}).get("sources", []) if isinstance(rec, dict) else []
+    verified = [s for s in sources if s.get("status") == "verified"] or sources
+    if not verified:
+        return json.dumps({"error": "no verified data source in this record"})
+    out = []
+    for s in verified[:3]:
+        loc = s.get("location") or {}
+        out.append({
+            "status": s.get("status"),
+            "extraction_method": s.get("extraction_method"),
+            "file": loc.get("file") or loc.get("url"),
+            "column_mapping": s.get("columns"),
+            "preview": (s.get("preview") or [])[:4],
+        })
+    return json.dumps({"sources": out}, ensure_ascii=False, indent=1)
+
+
+@tool
+def lookup_corpus(doi: str = "") -> str:
+    """Look up a paper's DOI in the retrieval/screening reference data (the wider
+    pipeline's output). Tells you whether the paper is already DIGESTED into the KB
+    and under which study_id, its verified data repository and file hashes, and its
+    canonical title. Use this to decide recruit vs revise/no_action and to confirm a
+    data source. With no doi, uses the paper under review."""
+    doi = (doi or "").strip() or (paper_context.record().get("paper") or {}).get("doi", "")
+    if not doi:
+        return json.dumps({"error": "no DOI given and none on the paper under review"})
+    return json.dumps(corpus.lookup(doi), ensure_ascii=False, indent=1)
+
+
 TOOLS = [
     search_opkc,
     get_opkc_record,
     find_opkc_duplicates,
     get_opkc_schema,
+    search_paper,
+    get_field_evidence,
+    get_verified_data_source,
+    lookup_corpus,
 ]

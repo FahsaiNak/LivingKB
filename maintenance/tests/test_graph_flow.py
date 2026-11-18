@@ -98,16 +98,52 @@ def test_tool_results_reach_the_model_and_a_clean_no_action_skips_review(flow):
     assert entry["processing_status"] == "kb_no_change"                    # no human needed
 
 
+def _unsupported_recruit():
+    """A recruit whose only change rests on a fabricated quote and no tool call, so
+    the repair step drops the change and validation fails (nothing verifiable left)."""
+    from agent.models import Evidence, FieldChange, KBChangeProposal
+    return KBChangeProposal(
+        action="recruit", confidence=0.8, reasoning_summary="new data",
+        evidence=[Evidence(evidence_id="e1", quote=BAD_QUOTE)],
+        changes=[FieldChange(field="Pathogen", new_value="Influenza", evidence_ids=["e1"])])
+
+
 def test_validation_failure_is_fed_back_and_retried(flow):
-    _, proposer = flow.install([recruit_p1(flow.root, quote=BAD_QUOTE), recruit_p1(flow.root)])
+    _, proposer = flow.install([_unsupported_recruit(), recruit_p1(flow.root)])
     key, entry = flow.run("p1")
     assert len(proposer.prompts) == 2
-    assert "not verifiable" in proposer.prompts[1]
+    assert "verifiable" in proposer.prompts[1]                             # evidence/drop feedback
     assert entry["processing_status"] == "kb_review_pending"
 
 
+def test_unparseable_model_output_is_fed_back_not_crashed(flow, monkeypatch):
+    """A structured-output ValidationError (e.g. the model omits a required field)
+    must become a retry, not an uncaught traceback that kills the whole run."""
+    from pydantic import ValidationError
+
+    class RaisingThenGood:
+        def __init__(self):
+            self.prompts = []
+
+        def invoke(self, prompt):
+            self.prompts.append(prompt)
+            if len(self.prompts) == 1:
+                raise ValidationError.from_exception_data(
+                    "KBChangeProposal", [{"type": "missing", "loc": ("evidence", 0, "claim"), "input": {}}])
+            return recruit_p1(flow.root)
+
+    flow.install([scripted.no_action_proposal()])     # scripts the agent + verifier
+    proposer = RaisingThenGood()
+    monkeypatch.setattr(flow.mg, "proposal_llm", proposer)   # override just the proposer
+
+    key, entry = flow.run("p1")
+    assert len(proposer.prompts) == 2                                     # retried after the parse error
+    assert "did not match the required format" in proposer.prompts[1]     # actionable feedback
+    assert entry["processing_status"] == "kb_review_pending"             # recovered to a real proposal
+
+
 def test_agent_gives_up_after_three_bad_proposals(flow):
-    _, proposer = flow.install([recruit_p1(flow.root, quote=BAD_QUOTE)])
+    _, proposer = flow.install([_unsupported_recruit()])
     key, entry = flow.run("p1")
     assert len(proposer.prompts) == 3                                      # attempts count proposals
     assert entry["processing_status"] == "kb_agent_failed"

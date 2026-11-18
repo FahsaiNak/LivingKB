@@ -3,6 +3,8 @@ import os
 import sqlite3
 from pathlib import Path
 
+from pydantic import ValidationError
+
 from langchain_core.messages import (
     HumanMessage,
     SystemMessage,
@@ -14,8 +16,8 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.prebuilt import ToolNode
 from langgraph.types import interrupt
 
-from agent import settings
-from agent.checks import validate
+from agent import corpus, paper_context, settings
+from agent.checks import repair_proposal, validate
 from agent.columns import normalize_proposal
 from agent.database import apply_proposal, compact, kb_columns, select
 from agent.intake import proposal_links, screening_context
@@ -40,7 +42,20 @@ proposal_llm = structured(llm, KBChangeProposal)
 
 def _screening_text(state) -> str:
     target = state.get("envelope") or state.get("screening")
-    return screening_context(target) if target else ""
+    text = screening_context(target) if target else ""
+    # Cross-source reference from the screening/retrieval stages (already-in-KB status,
+    # canonical study_id, verified repository). Helps both the proposal and the verifier.
+    record = state.get("screening") or {}
+    doi = ((record.get("paper") or {}).get("doi")
+           or (state.get("envelope") or {}).get("doi"))
+    if doi:
+        try:
+            note = corpus.recommendation_note(doi)
+            if note:
+                text = (text + "\n\n" if text else "") + "CORPUS REFERENCE (screening + retrieval)\n" + note
+        except Exception:
+            pass
+    return text
 
 
 def _tool_steps(messages) -> int:
@@ -61,6 +76,10 @@ def _tool_steps(messages) -> int:
 def agent_node(state: AgentState):
     messages = state.get("messages") or []
 
+    # Make the paper and its screening record available to the paper-reading tools
+    # for this run (search_paper / get_field_evidence / get_verified_data_source).
+    paper_context.set_paper(state.get("paper_text", ""), state.get("screening"))
+
     if not messages:
         context = _screening_text(state)
         prompt = (
@@ -68,7 +87,9 @@ def agent_node(state: AgentState):
             + (f"{SCREENING_NOTE}\n{context}\n\n" if context else "")
             + "Determine the appropriate OPKC knowledge-base action.\n\n"
               "You must inspect the schema and search the existing database "
-              "before proposing a change.\n\n"
+              "before proposing a change. Use get_field_evidence and "
+              "get_verified_data_source to pull real values and citable evidence "
+              "from this paper; use search_paper to copy an exact sentence.\n\n"
               "Do not directly modify the database.\n"
         )
         messages = [SystemMessage(content=SYSTEM_PROMPT), HumanMessage(content=prompt)]
@@ -131,23 +152,47 @@ PREVIOUS FEEDBACK (fix these)
 
 Return only the structured proposal.
 
-Be conservative. Do not invent values.
+Be conservative. Do not invent values. A new_value is a short cell value for
+one column, never a sentence; put explanations and quotes in Evidence items.
 
-Every change needs evidence_ids, and every Evidence item needs either an
-exact "quote" from the paper or an upstream "tool_call_id".
+Build the 'evidence' list first: each item has an evidence_id YOU choose (e1,
+e2, ...) and either an exact "quote" from the paper or an upstream
+"tool_call_id" (e.g. "locator-0-2"). Each change's "evidence_ids" must name
+those evidence_id values. Never put a tool_call_id directly in a change's
+evidence_ids.
 """
-    proposal = proposal_llm.invoke(prompt)
+    attempt = state.get("attempt", 0) + 1
+    try:
+        proposal = proposal_llm.invoke(prompt)
+    except ValidationError as e:
+        # The model returned JSON that does not fit KBChangeProposal (e.g. a required
+        # field omitted). Turn it into a failed validation so the graph retries or
+        # stops cleanly, instead of crashing the whole run with a traceback.
+        issues = "; ".join(f"{'.'.join(str(p) for p in err['loc'])}: {err['msg']}"
+                           for err in e.errors()[:10])
+        placeholder = KBChangeProposal(action="no_action", confidence=0.0,
+                                       reasoning_summary="model output did not parse")
+        return {"proposal": placeholder, "attempt": attempt,
+                "proposal_parse_errors": [
+                    f"Your response did not match the required format. Fix these fields "
+                    f"and return the whole proposal again: {issues}"]}
+
+    # Deterministic clean-up: link tool-call ids put in evidence_ids, and drop evidence
+    # (and changes) that cannot be verified against the paper or a real tool call. This
+    # keeps a sound proposal alive instead of failing it over a few over-reached fields.
+    record = state.get("screening")
+    proposal, repair_warnings = repair_proposal(proposal, state["paper_text"], record)
 
     # Speak the CSV's vocabulary from here on ("Time" -> TimeDays), whatever the model wrote.
     proposal, _ = normalize_proposal(proposal, kb_columns())
 
     # Link to the screening record deterministically; never trust the LLM for ids.
-    record = state.get("screening")
     if record:
         proposal = proposal.model_copy(update=proposal_links(record))
 
     # One proposal = one attempt (previously every tool round counted).
-    return {"proposal": proposal, "attempt": state.get("attempt", 0) + 1}
+    return {"proposal": proposal, "attempt": attempt,
+            "repair_warnings": repair_warnings}
 
 
 # ==========================================================
@@ -155,7 +200,14 @@ exact "quote" from the paper or an upstream "tool_call_id".
 # ==========================================================
 
 def validation_node(state: AgentState):
+    # The model's structured output did not parse this turn: report that as a failed
+    # validation (so the graph retries or stops cleanly) and clear the flag.
+    parse_errors = state.get("proposal_parse_errors")
+    if parse_errors:
+        return {"validation": ValidationResult(valid=False, errors=parse_errors),
+                "proposal_parse_errors": None}
     errors, warnings = validate(state["proposal"], state["paper_text"], state.get("screening"))
+    warnings = (state.get("repair_warnings") or []) + warnings
     return {"validation": ValidationResult(valid=not errors, errors=errors, warnings=warnings)}
 
 

@@ -15,7 +15,10 @@ Action = Literal[
 class Evidence(BaseModel):
     evidence_id: str
 
-    claim: str
+    # Optional: a short description of what this evidence shows. Not used for
+    # validation, and models often omit it, so it must not be required (a missing
+    # required field makes the whole structured output fail to parse).
+    claim: str = ""
 
     source_document: str = ""
 
