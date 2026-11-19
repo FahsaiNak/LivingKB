@@ -23,7 +23,11 @@ def get_opkc_record(
     study_id: str | None = None,
     time: str | None = None,
 ) -> str:
-    """Retrieve specific OPKC rows (at most 20, with the total count).
+    """Retrieve specific OPKC rows (at most 20, with the total count). Use this
+    before a REVISE: each row includes its exact current cell values and a
+    'revise_target' you copy into target_rows[].match. Set the change's old_value
+    to the row's current value and new_value to the correction; only include a
+    field if its value actually changes.
     patient_id is a GlobalIndivID such as 'Study2024_12' (a study-local IndivID
     also works); time is in days (TimeDays). Give at least one argument."""
     return json.dumps(get_record(patient_id=patient_id, doi=doi, study_id=study_id, time=time), indent=1)

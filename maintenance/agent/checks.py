@@ -39,6 +39,13 @@ MIN_QUOTE_CHARS = 12
 MIN_PREFIX_CHARS = 40
 
 
+def _norm_num(value, numeric):
+    """Canonical form for de-duplicating current values: numbers compare by value."""
+    if numeric and is_number(value):
+        return float(value)
+    return "" if value is None else str(value)
+
+
 def quote_in_paper(quote, paper_text):
     """Grounded-quote check, like the screener's but tolerant of truncated source text.
 
@@ -145,6 +152,44 @@ def repair_proposal(proposal, paper_text, record=None):
     return proposal, warnings
 
 
+# Numeric columns the KB keeps STRICTLY numeric: a non-numeric value there is wrong.
+# BiomarkerQuantity is excluded because the KB legitimately stores 'Neg'/'Pos' for
+# qualitative results, so a non-number there is only a warning.
+STRICT_NUMERIC_COLUMNS = NUMERIC_COLUMNS - {"BiomarkerQuantity"}
+
+
+def _value_rule_errors(changes, columns):
+    """Enforce each field's declared type (its metric category rule) on new values.
+    Returns (errors, warnings).
+
+    - strictly-numeric columns (TimeDays, LOD_min/max, Age, ...) must get a number -> error
+    - BiomarkerQuantity may be numeric OR a qualitative result like 'Neg'/'Pos' -> warning only
+    - boolean columns must get a boolean-like value -> error
+    """
+    from agent.columns import BOOLEAN_VALUES, column_types
+    try:
+        types = column_types()
+    except (FileNotFoundError, ValueError, json.JSONDecodeError):
+        types = {}
+    errors, warnings = [], []
+    for c in changes:
+        v = c.new_value
+        if v in (None, ""):
+            continue
+        t = types.get(c.field)
+        if t == "number" and not is_number(v):
+            if c.field in STRICT_NUMERIC_COLUMNS:
+                errors.append(f"Change to {c.field}: this is a NUMBER field, but new_value {v!r} is "
+                              f"not numeric. Give the measured number, not a label or sentence.")
+            else:
+                warnings.append(f"{c.field} is usually a number, but new_value is {v!r}; only a "
+                                f"qualitative result (e.g. 'Neg'/'Pos') belongs here.")
+        elif t == "boolean" and str(v).strip().lower() not in BOOLEAN_VALUES:
+            errors.append(f"Change to {c.field}: this is a BOOLEAN field; new_value {v!r} is not "
+                          f"true/false. Use a boolean value.")
+    return errors, warnings
+
+
 def validate(proposal, paper_text, record=None):
     errors, warnings = [], []
     columns = kb_columns()
@@ -179,8 +224,10 @@ def validate(proposal, paper_text, record=None):
                     f"'evidence' list. Add an Evidence item with evidence_id={eid!r} that has a "
                     f"'quote' from the paper or a real upstream 'tool_call_id', or point this "
                     f"change at an existing evidence_id.")
-        if c.field in NUMERIC_COLUMNS and c.new_value not in (None, "") and not is_number(c.new_value):
-            warnings.append(f"{c.field} is a number in the schema, but the new value is {c.new_value!r}.")
+    # ---- new values must obey the field's type/category (schema rules per metric)
+    rule_errors, rule_warnings = _value_rule_errors(proposal.changes, columns)
+    errors += rule_errors
+    warnings += rule_warnings
     if proposal.action == "retire" and not proposal.evidence:
         errors.append("RETIRE requires evidence.")
 
@@ -220,11 +267,29 @@ def validate(proposal, paper_text, record=None):
                     if c.field not in rows[0]:
                         continue                      # already reported as an unknown column
                     numeric = c.field in NUMERIC_COLUMNS
-                    bad = next((r[c.field] for r in rows if not values_equal(r[c.field], c.old_value, numeric)), None)
-                    if bad is not None:
+                    current_values = {r[c.field] for r in rows}
+
+                    # A target that holds DIFFERENT values for this field cannot take one
+                    # old->new change. This is the usual cause of a flood of mismatch errors.
+                    if len({_norm_num(v, numeric) for v in current_values}) > 1:
+                        sample = ", ".join(sorted(str(v) for v in current_values)[:4])
+                        errors.append(
+                            f"Change to {c.field}: the {total} targeted rows hold different values "
+                            f"({sample}...), so one old->new edit cannot apply. Target a SINGLE row "
+                            f"(StudyID + Patient Identifier + Time, and InfectionID if needed) per change.")
+                        continue
+
+                    current = next(iter(current_values))
+                    if not values_equal(current, c.old_value, numeric):
                         expected = "" if c.old_value is None else str(c.old_value)
-                        errors.append(f"Change to {c.field}: old_value {expected!r} does not "
-                                      f"match the KB value {bad!r}.")
+                        errors.append(f"Change to {c.field}: old_value {expected!r} does not match the "
+                                      f"KB value {current!r}. Set old_value to {current!r} (the current "
+                                      f"value; use get_opkc_record on this row to read it).")
+                    elif values_equal(current, c.new_value, numeric):
+                        errors.append(f"Change to {c.field} is a no-op: new_value {c.new_value!r} already "
+                                      f"equals the KB value {current!r}. A REVISE must change something. "
+                                      f"Propose a different value the paper supports, drop this change, "
+                                      f"or use no_action if the KB is already correct.")
 
     # ---- cross-checks against the screener (warnings only)
     if proposal.action == "recruit" and (proposal.source_doi or proposal.study_id):

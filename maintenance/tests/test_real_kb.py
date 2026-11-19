@@ -132,12 +132,40 @@ def test_old_values_compare_as_numbers_in_numeric_columns(real_df, real_env):
     assert checks.validate(p, PAPER)[0] == []
 
 
+def test_a_no_op_revise_is_rejected_with_guidance(real_df, real_env):
+    """new_value equal to the current KB value is not a revision."""
+    row, target = _row(real_df)
+    same = row["BiomarkerQuantity"]
+    p = _prop(target_rows=[target], changes=[_change("Biomarker Quantity", same, same)])
+    errors, _ = checks.validate(p, PAPER)
+    assert any("no-op" in e and "no_action" in e for e in errors)
+
+
+def test_get_record_hands_the_agent_a_revise_target_and_current_values(real_df, real_env):
+    """get_opkc_record returns a ready-to-use target and the real current values,
+    so a revise can be built without guessing identifiers or old values."""
+    row = db.find_unique_row(real_df)
+    out = db.get_record(study_id=row["StudyID"], patient_id=row["GlobalIndivID"],
+                        time=db.identity_match(row)["Time"])
+    assert out["total_matches"] >= 1
+    r0 = out["rows"][0]
+    target = r0["revise_target"]
+    assert target["StudyID"] == row["StudyID"] and target["Patient Identifier"] == row["GlobalIndivID"]
+    # The target actually addresses the row, and old_value taken from it validates.
+    p = _prop(target_rows=[NS(match=target)],
+              changes=[_change("Biomarker Quantity", r0["BiomarkerQuantity"], db.bump(r0["BiomarkerQuantity"]))])
+    assert checks.validate(p, PAPER)[0] == []
+
+
 def test_a_stale_old_value_is_rejected_with_what_the_kb_holds(real_df, real_env):
     row, target = _row(real_df)
     p = _prop(target_rows=[target], changes=[_change("Biomarker Quantity", "0.001", "99.5")])
     errors, _ = checks.validate(p, PAPER)
-    assert errors == [f"Change to BiomarkerQuantity: old_value '0.001' does not match the KB value "
-                      f"'{row['BiomarkerQuantity']}'."]
+    assert len(errors) == 1
+    assert errors[0].startswith(
+        f"Change to BiomarkerQuantity: old_value '0.001' does not match the KB value "
+        f"'{row['BiomarkerQuantity']}'.")
+    assert f"Set old_value to '{row['BiomarkerQuantity']}'" in errors[0]   # tells the agent the fix
 
 
 def test_unknown_and_ambiguous_columns_are_rejected_with_help(real_df, real_env):
@@ -148,18 +176,49 @@ def test_unknown_and_ambiguous_columns_are_rejected_with_help(real_df, real_env)
     assert "Symptoms1" in ambiguous[0] and "Name the exact one" in ambiguous[0]
 
 
+def test_a_target_spanning_different_values_gives_one_clear_error(real_df, real_env):
+    """A revise whose target holds different values for the field should produce ONE
+    actionable error, not one mismatch per row (the cartesian flood)."""
+    study = real_df["StudyID"].value_counts().idxmax()
+    col = "BiomarkerQuantity"
+    sub = real_df[real_df["StudyID"] == study]
+    # find an individual with several distinct numeric values but a small row count
+    gid = None
+    for cand, g in sub.groupby("GlobalIndivID"):
+        nums = {v for v in g[col] if v not in ("", "Neg", "Pos")}
+        if len(g) <= settings.max_rows_per_target() and len(nums) > 1:
+            gid = cand
+            break
+    if gid is None:
+        import pytest
+        pytest.skip("no suitable multi-value individual in the real KB")
+    target = NS(match={"StudyID": study, "Patient Identifier": gid})
+    p = _prop(target_rows=[target], changes=[_change("Biomarker Quantity", "40.0", "35")])
+    errors, _ = checks.validate(p, PAPER)
+    assert len(errors) == 1
+    assert "different values" in errors[0] and "single row" in errors[0].lower()
+
+
 def test_an_over_broad_target_is_rejected(real_df, real_env):
     broad = NS(match={"Pathogen": real_df["Pathogen"].value_counts().idxmax()})
     errors, _ = checks.validate(_prop(target_rows=[broad], changes=[_change("Units", "x", "y")]), PAPER)
     assert any("selects" in e and f"limit {settings.max_rows_per_target()}" in e for e in errors)
 
 
-def test_a_non_numeric_value_for_a_numeric_column_is_flagged_not_blocked(real_df, real_env):
-    """The KB itself holds 'Neg'/'Pos' in BiomarkerQuantity, so this is a warning."""
+def test_non_numeric_biomarker_quantity_is_a_warning_not_an_error(real_df, real_env):
+    """BiomarkerQuantity legitimately holds 'Neg'/'Pos', so a qualitative value only warns."""
+    row, target = _row(real_df)
+    p = _prop(target_rows=[target], changes=[_change("Biomarker Quantity", row["BiomarkerQuantity"], "Neg")])
+    errors, warnings = checks.validate(p, PAPER)
+    assert errors == [] and any("BiomarkerQuantity is usually a number" in w for w in warnings)
+
+
+def test_non_numeric_value_for_a_strictly_numeric_column_is_blocked(real_df, real_env):
+    """TimeDays is strictly numeric in the KB, so a non-number must be rejected."""
     row, target = _row(real_df)
     p = _prop(target_rows=[target], changes=[_change("Time", row["TimeDays"], "soon")])
-    errors, warnings = checks.validate(p, PAPER)
-    assert errors == [] and any("TimeDays is a number" in w for w in warnings)
+    errors, _ = checks.validate(p, PAPER)
+    assert any("TimeDays" in e and "NUMBER field" in e for e in errors)
 
 
 def test_recruit_warns_about_duplicates_and_missing_essential_columns(real_df, real_env):

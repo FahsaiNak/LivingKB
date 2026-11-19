@@ -232,12 +232,25 @@ def _close_dangling_tool_calls(state):
 
 
 # >>> CHANGED: takes `state` so dangling tool calls can be closed first
+MAX_FEEDBACK_ITEMS = 8
+
+
 def _feedback(state, items):
+    # De-duplicate and cap so a flood of similar errors does not drown the signal;
+    # a focused list is what lets the next attempt actually converge.
+    seen, unique = set(), []
+    for i in items:
+        if i not in seen:
+            seen.add(i)
+            unique.append(i)
+    shown = unique[:MAX_FEEDBACK_ITEMS]
+    more = f"\n- ...and {len(unique) - len(shown)} more similar issue(s)." if len(unique) > len(shown) else ""
     return {
-        "agent_feedback": items,
+        "agent_feedback": unique,
         "messages": _close_dangling_tool_calls(state) + [HumanMessage(
-            content="Your previous proposal was rejected. Fix these issues "
-                    "(use your tools again if needed):\n" + "\n".join(f"- {i}" for i in items))],
+            content="Your previous proposal was rejected. Fix these issues before returning a new "
+                    "proposal (use get_opkc_record to read a row's current values, and target a "
+                    "SINGLE row per change):\n" + "\n".join(f"- {i}" for i in shown) + more)],
     }
 
 

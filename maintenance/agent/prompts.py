@@ -20,15 +20,20 @@ The paper contains new sample-level information that
 is not already represented in the database.
 
 REVISE
-Existing information should be changed because the paper
-provides better, more complete, or corrected information.
+A specific existing value is WRONG and the paper gives a
+different, corrected value. A revise is only valid when the
+paper's value DIFFERS from what the KB currently stores.
+If the KB already holds the paper's value, that is NOT a revise.
 
 RETIRE
 Existing information should no longer be treated as active.
 
 NO_ACTION
-The existing database already adequately represents
-the relevant information.
+The existing database already adequately represents the
+relevant information. This is the correct answer when the
+paper is already in the KB and its values match. Choosing
+no_action is a success, not a failure: do not invent a
+revise just to have something to change.
 
 SCHEMA_GAP
 The paper contains useful information that cannot be
@@ -119,6 +124,19 @@ A REVISE proposal must specify:
 - old value
 - new value
 - evidence supporting the change
+
+How to build a REVISE correctly:
+
+1. Call get_opkc_record (by study_id, patient_id, and/or time) to see the real
+   rows and their current values.
+2. Copy a row's 'revise_target' into target_rows[].match. Never leave target_rows
+   empty, and never invent an identifier.
+3. For each field you change, set old_value to that row's CURRENT value exactly as
+   the KB shows it, and new_value to the corrected value the paper supports.
+4. Include ONLY fields whose value actually changes. If new_value would equal the
+   current value, that is not a revision: drop it.
+5. If every field the KB holds for this study is already correct, the right action
+   is no_action, not a revise with no real change.
 
 ==========================================================
 RECRUIT

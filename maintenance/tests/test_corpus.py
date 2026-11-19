@@ -53,9 +53,11 @@ def test_lookup_unknown_doi_is_safe(corpus_dir):
     assert corpus.lookup("10.9/missing") == {"doi": "10.9/missing", "known": False}
 
 
-def test_recommendation_note_steers_away_from_recruit(corpus_dir):
+def test_recommendation_note_steers_to_no_action_not_a_no_op_revise(corpus_dir):
     note = corpus.recommendation_note("10.1/digested")
     assert "ALREADY represented" in note and "Doe2022" in note
+    assert "Do NOT recruit" in note and "Default to no_action" in note
+    assert "DIFFERS" in note                      # revise only when the value actually differs
 
 
 def test_missing_corpus_dir_degrades_to_unknown(monkeypatch):

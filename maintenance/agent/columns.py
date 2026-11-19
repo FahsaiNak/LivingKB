@@ -111,6 +111,23 @@ def essential_columns(schema, columns):
     return out
 
 
+def column_types(schema=None) -> dict:
+    """CSV column -> schema type ('number', 'string', 'boolean'). The declared type
+    is the rule a proposed value must obey for that metric."""
+    schema = schema or load_schema()
+    out = {}
+    for field, spec in schema.get("fields", {}).items():
+        t = spec.get("type")
+        for col in SCHEMA_TO_CSV.get(field, [field]):
+            out[col] = t
+    return out
+
+
+# Values a boolean column may hold, beyond blank. Kept generous because the KB mixes styles.
+BOOLEAN_VALUES = {"true", "false", "yes", "no", "0", "1", "t", "f", "y", "n",
+                  "unspecified", "unknown", "na"}
+
+
 def _clone(obj, **updates):
     if hasattr(obj, "model_copy"):
         return obj.model_copy(update=updates)

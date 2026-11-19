@@ -119,8 +119,10 @@ def recommendation_note(doi: str) -> str:
     if info.get("study_id"):
         bits.append(f"study_id={info['study_id']!r}")
     if info.get("already_in_kb"):
-        bits.append("the retrieval stage marks this paper as ALREADY represented in the KB "
-                    "(prefer no_action or revise over recruit; confirm against the KB)")
+        bits.append("the retrieval stage marks this paper as ALREADY represented in the KB. "
+                    "Do NOT recruit. Default to no_action. Only propose a revise if the paper "
+                    "reports a value that DIFFERS from what the KB holds (check with get_opkc_record); "
+                    "never 'revise' a value to the one already stored")
     if info.get("expected_repository"):
         bits.append(f"verified repository={info['expected_repository']}")
     return "Corpus reference for " + doi + ": " + "; ".join(bits)

@@ -106,11 +106,7 @@ def search_kb(query: str) -> dict:
     return {"query": query, **_summary(df[mask])}
 
 
-def get_record(patient_id=None, doi=None, study_id=None, time=None, max_rows=20) -> dict:
-    """Exact lookup. patient_id may be a GlobalIndivID or a study-local IndivID."""
-    if all(v is None for v in (patient_id, doi, study_id, time)):
-        return {"error": "Give at least one of patient_id, doi, study_id, time."}
-    df = load_kb()
+def _record_mask(df, patient_id=None, doi=None, study_id=None, time=None):
     mask = pd.Series(True, index=df.index)
     if study_id is not None:
         mask &= df["StudyID"] == str(study_id)
@@ -124,9 +120,46 @@ def get_record(patient_id=None, doi=None, study_id=None, time=None, max_rows=20)
         mask &= ids
     if time is not None:
         mask &= _equals(df["TimeDays"], "TimeDays", time)
-    hits = df[mask]
+    return mask
+
+
+def get_record(patient_id=None, doi=None, study_id=None, time=None, max_rows=20) -> dict:
+    """Exact lookup. patient_id may be a GlobalIndivID or a study-local IndivID.
+
+    Each returned row carries a 'revise_target' (the match dict that addresses exactly
+    that row) so a REVISE can be built without guessing identifiers."""
+    if all(v is None for v in (patient_id, doi, study_id, time)):
+        return {"error": "Give at least one of patient_id, doi, study_id, time."}
+    df = load_kb()
+    hits = df[_record_mask(df, patient_id, doi, study_id, time)]
+    rows = []
+    for r in hits.head(max_rows).to_dict(orient="records"):
+        rows.append({**compact(r), "revise_target": _row_identity(r)})
     return {"total_matches": int(len(hits)), "returned": int(min(len(hits), max_rows)),
-            "rows": [compact(r) for r in hits.head(max_rows).to_dict(orient="records")]}
+            "note": ("To REVISE a row, copy its 'revise_target' into target_rows[].match, set the "
+                     "change's old_value to the row's CURRENT value for that field, and new_value to "
+                     "the corrected value. Only include fields whose value actually changes."),
+            "rows": rows}
+
+
+def _row_identity(row: dict) -> dict:
+    """The narrowest stable match for one row, in schema field names the agent proposes with."""
+    ident = {}
+    if row.get("StudyID"):
+        ident["StudyID"] = row["StudyID"]
+    gid = row.get("GlobalIndivID") or row.get("IndivID")
+    if gid:
+        ident["Patient Identifier"] = gid
+    t = row.get("TimeDays")
+    if t not in (None, ""):
+        try:
+            ident["Time"] = str(int(float(t))) if float(t).is_integer() else str(t)
+        except (TypeError, ValueError):
+            ident["Time"] = str(t)
+    for extra in ("InfectionID", "SampleSource"):
+        if row.get(extra):
+            ident[extra] = row[extra]
+    return ident
 
 
 def _duplicate_mask(df, doi=None, study_id=None, patient_id=None):
