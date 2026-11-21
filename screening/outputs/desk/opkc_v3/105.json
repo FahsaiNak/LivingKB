@@ -1,0 +1,1047 @@
+{
+  "doi": "10.3390/v9080197",
+  "status": "screened",
+  "preparation": {
+    "doi": "10.3390/v9080197",
+    "paper_id": "10_3390_v9080197",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.3390/v9080197",
+    "version_checks": [],
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_3390_v9080197-2b21618e",
+    "created_at": "2026-11-16T04:49:01+00:00",
+    "paper_id": "10_3390_v9080197",
+    "paper": {
+      "doi": "10.3390/v9080197",
+      "title": "The Mechanisms for Within-Host Influenza Virus Control Affect Model-Based Assessment and Prediction of Antiviral Treatment",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5580454/fullTextXML",
+      "retrieved_at": "2026-11-13T19:41:19Z",
+      "content_hash": "sha256:1f29d886e57952e2dcbef5e02e8c2bb43839bad4d8b05d71372b8ffebdd23a45"
+    },
+    "label": {
+      "status": "NA",
+      "derived": "NA",
+      "rule": "R1: not in domain"
+    },
+    "proposed_label": "NA",
+    "final_label": "NA",
+    "review_status": "not_required",
+    "review_reasons": [],
+    "verification_resolution": {
+      "route": "resolved",
+      "tasks": []
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-1"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-1"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "no",
+        "evidence": [
+          {
+            "quote": "Models of within-host influenza viral dynamics have contributed to an improved understanding of viral dynamics and antiviral effects over the past decade.",
+            "section": "Abstract"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "model_only",
+        "evidence": [
+          {
+            "quote": "In this section, we first provide details for the two models with different mechanisms of within-host viral control.",
+            "section": "2. Materials and Methods"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "quote": "Models of within-host influenza viral dynamics have contributed to an improved understanding of viral dynamics and antiviral effects over the past decade.",
+            "section": "Abstract"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "missing",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "budget_limited",
+      "inventory": [
+        {
+          "source_id": "paper-6",
+          "format": "figure",
+          "section": "3. Results",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** Dependence of infection-related quantities on drug efficacy for the TIV model. As drug efficacy E C 50 varies from 10 ng/mL to 800 ng/mL, infection-related quantities, under the curve (AUC) (A ,B ), peak viral load (C ) and duration of infection (D ), are shown in different panels. AUC 8 , AUC 4 and peak viral load are normalised to their corresponding quantities in the no-drug control",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "2. Materials and Methods",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Model parameter values for both the target cells\u2014virus-infected cells\u2014free virus (TIV) model and the immune response (IR) model. The values are adopted from one of our earlier study [27 ] where some of the parameters were obtained from the literature (references provided in [27 ]) and the rest were obtained by fitting the IR model to experimental data from [29 ]. [ u V ] , [ u F ] and [",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Table 1 contains model parameters and does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "1. Introduction",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Schematic illustration of the typical solutions to the target cell-limited models (A ) and models incorporating both innate and adaptive immune responses (B ). For the target cell-limited models, severe depletion of target cells stops viral growth leading to viral clearance (the approximate turning point is indicated by a filled triangle). In contrast, for the models with both innate a",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 1 is a schematic illustration and does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "2. Materials and Methods",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Schematic diagram showing the definitions of three important quantities characterising the viral load profile. Peak viral load indicates the maximum of the viral load curve. Duration of infection is the period of time from the start of infection to the time when the viral load reaches the limit of detection. The area under the viral load curve within the first N days p.i. (AUC N ; calc",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 2 is a schematic diagram and does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "3. Results",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Results showing the contributions of various processes to the establishment of the viral load profile. (A ) For the TIV model, three processes are involved: production of free virus (p V I ), unspecified virus clearance (\u03b4 V V ) and binding to target cells (\u03b2 V T ). The terms appear on the righthand side of Equation (3); (B ) For the IR model, four processes are involved: production of",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 3 is a schematic diagram and does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "3. Results",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** Dependence of viral load profile on drug efficacy for the TIV model. The time course of plasma oseltamivir carboxylate (OC) concentration is shown in (B ). For E C 50 (half maximal effective concentration) varying from 10 ng/mL to 300 ng/mL, corresponding viral load solutions are shown in (A ) with different colours. The solution with no drug applied is shown by the dashed black curve.",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 4 is a schematic diagram and does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-5",
+          "format": "figure",
+          "section": "3. Results",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5 shows how infection-related quantities vary with different EC50 for the TIV model. As the EC50 increases from 10 ng/mL to 800 ng/mL, AUC8 (the truncated AUC within the first 8 days p.i.; a time frame usually covers the symptomatic period of influenza infection for individual patients) also increases (Figure 5A). A truncated AUC within a shorter period of 4 days p.i., AUC4, is also examine",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 5 is a schematic diagram and does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-7",
+          "format": "figure",
+          "section": "3. Results",
+          "figure": "Figure 6",
+          "relevance_quote": "Figure 6.** Dependence of viral load profile on drug efficacy for the IR model. The time course of plasma oseltamivir carboxylate (OC) concentration is shown in (B ). For E C 50 varying from 10 ng/mL to 300 ng/mL, corresponding viral load solutions are shown in (A ) with different colours. The solution with no drug applied is shown by the dashed black curve.",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-8",
+          "format": "figure",
+          "section": "3. Results",
+          "figure": "Figure 7",
+          "relevance_quote": "Figure 7.** Dependence of infection-related quantities on drug efficacy for the IR model. As drug efficacy E C 50 varies from 10 ng/mL to 800 ng/mL, infection-related quantities, AUC (A ,B ), peak viral load (C ) and duration of infection (D ), are shown in different panels. AUC 8 , AUC 4 and peak viral load are normalised to their corresponding quantities in the no-drug control. The duration of i",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-9",
+          "format": "figure",
+          "section": "3. Results",
+          "figure": "Figure 8",
+          "relevance_quote": "Figure 8.** Comparison of model behaviours of the TIV model (A ,C ) and the IR model (B ,D ) for a highly effective drug (E C 50 = 20 ng/mL) and varied drug administration time. The time when drug is first taken is varied from 12 h p.i. to 96 h p.i. and the corresponding viral load solutions are shown in different colours. AUC 8 is normalised to its corresponding quantity in the no-drug control. T",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-10",
+          "format": "figure",
+          "section": "3. Results",
+          "figure": "Figure 9",
+          "relevance_quote": "Figure 9.** Comparison of model behaviours of the TIV model (A ,C ) and the IR model (B ,D ) for a less effective drug (E C 50 = 200 ng/mL) and varied drug administration time. The time when drug is first taken is varied from 12 h p.i. to 96 h p.i. and the corresponding viral load solutions are shown in different colours. AUC 8 is normalised to its corresponding quantity in the no-drug control. Th",
+          "status": "budget_limited"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5580454/bin/viruses-09-00197-s001.pdf",
+          "file": "10_3390_v9080197/data/0e2c78860f77054a-viruses-09-00197-s001.pdf",
+          "sha256": "eeea11b4969023a1b286cf9290eb481664a22a1e5b5bf18e65081983627a62e1",
+          "format": ".pdf",
+          "source_id": "file-0",
+          "status": "unsupported_format"
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "2. Materials and Methods",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Model parameter values for both the target cells\u2014virus-infected cells\u2014free virus (TIV) model and the immune response (IR) model. The values are adopted from one of our earlier study [27 ] where some of the parameters were obtained from the literature (references provided in [27 ]) and the rest were obtained by fitting the IR model to experimental data from [29 ]. [ u V ] , [ u F ] and [",
+          "head": [
+            [
+              "Par.",
+              "Description",
+              "Value & Unit"
+            ],
+            [
+              "T0",
+              "initial/total number of epithelial cells in the URT",
+              "7\u00d7107 cells"
+            ],
+            [
+              "gT",
+              "basal growth rate of healthy cells",
+              "0.8d\u22121"
+            ],
+            [
+              "pV",
+              "viral production rate",
+              "210[uV]cell\u22121d\u22121"
+            ],
+            [
+              "pF",
+              "IFN production rate",
+              "10\u22125[uF]cell\u22121d\u22121"
+            ],
+            [
+              "pS",
+              "short-lived antibody production rate",
+              "12[uA]cell\u22121d\u22121"
+            ],
+            [
+              "pL",
+              "long-lived antibody production rate",
+              "4[uA]cell\u22121d\u22121"
+            ],
+            [
+              "\u03b4V",
+              "nonspecific viral clearance rate",
+              "5 d\u22121"
+            ],
+            [
+              "\u03b4I",
+              "nonspecific death rate of infected cells",
+              "2 d\u22121"
+            ],
+            [
+              "\u03b4F",
+              "IFN degradation rate",
+              "2 d\u22121"
+            ],
+            [
+              "\u03b4E",
+              "death rate of effector CD8+ T cells",
+              "0.57 d\u22121"
+            ],
+            [
+              "\u03b4P",
+              "death rate of plasma B cells",
+              "0.5 d\u22121"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "1. Introduction",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Schematic illustration of the typical solutions to the target cell-limited models (A ) and models incorporating both innate and adaptive immune responses (B ). For the target cell-limited models, severe depletion of target cells stops viral growth leading to viral clearance (the approximate turning point is indicated by a filled triangle). In contrast, for the models with both innate a",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "2. Materials and Methods",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Schematic diagram showing the definitions of three important quantities characterising the viral load profile. Peak viral load indicates the maximum of the viral load curve. Duration of infection is the period of time from the start of infection to the time when the viral load reaches the limit of detection. The area under the viral load curve within the first N days p.i. (AUC N ; calc",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "3. Results",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Results showing the contributions of various processes to the establishment of the viral load profile. (A ) For the TIV model, three processes are involved: production of free virus (p V I ), unspecified virus clearance (\u03b4 V V ) and binding to target cells (\u03b2 V T ). The terms appear on the righthand side of Equation (3); (B ) For the IR model, four processes are involved: production of",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "3. Results",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** Dependence of viral load profile on drug efficacy for the TIV model. The time course of plasma oseltamivir carboxylate (OC) concentration is shown in (B ). For E C 50 (half maximal effective concentration) varying from 10 ng/mL to 300 ng/mL, corresponding viral load solutions are shown in (A ) with different colours. The solution with no drug applied is shown by the dashed black curve.",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-5",
+          "format": "figure",
+          "section": "3. Results",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5 shows how infection-related quantities vary with different EC50 for the TIV model. As the EC50 increases from 10 ng/mL to 800 ng/mL, AUC8 (the truncated AUC within the first 8 days p.i.; a time frame usually covers the symptomatic period of influenza infection for individual patients) also increases (Figure 5A). A truncated AUC within a shorter period of 4 days p.i., AUC4, is also examine",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Table 1 contains model parameters and does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 1 is a schematic illustration and does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 2 is a schematic diagram and does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 3 is a schematic diagram and does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 4 is a schematic diagram and does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-5",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 5 is a schematic diagram and does not provide individual-level pathogen kinetics data."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.3390/v9080197",
+            "error": "dataset URL must use HTTPS on a supported public repository host"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5580454/bin/viruses-09-00197-s001.pdf",
+            "file": "10_3390_v9080197/data/0e2c78860f77054a-viruses-09-00197-s001.pdf",
+            "sha256": "eeea11b4969023a1b286cf9290eb481664a22a1e5b5bf18e65081983627a62e1",
+            "format": ".pdf",
+            "source_id": "file-0"
+          },
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "1. Introduction",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Schematic illustration of the typical solutions to the target cell-limited models (A ) and models incorporating both innate and adaptive immune responses (B ). For the target cell-limited models, severe depletion of target cells stops viral growth leading to viral clearance (the approximate turning point is indicated by a filled triangle). In contrast, for the models with both innate a"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "table",
+            "section": "2. Materials and Methods",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** Model parameter values for both the target cells\u2014virus-infected cells\u2014free virus (TIV) model and the immune response (IR) model. The values are adopted from one of our earlier study [27 ] where some of the parameters were obtained from the literature (references provided in [27 ]) and the rest were obtained by fitting the IR model to experimental data from [29 ]. [ u V ] , [ u F ] and ["
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "2. Materials and Methods",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** Schematic diagram showing the definitions of three important quantities characterising the viral load profile. Peak viral load indicates the maximum of the viral load curve. Duration of infection is the period of time from the start of infection to the time when the viral load reaches the limit of detection. The area under the viral load curve within the first N days p.i. (AUC N ; calc"
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "3. Results",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** Results showing the contributions of various processes to the establishment of the viral load profile. (A ) For the TIV model, three processes are involved: production of free virus (p V I ), unspecified virus clearance (\u03b4 V V ) and binding to target cells (\u03b2 V T ). The terms appear on the righthand side of Equation (3); (B ) For the IR model, four processes are involved: production of"
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "3. Results",
+            "figure": "Figure 4",
+            "relevance_quote": "Figure 4.** Dependence of viral load profile on drug efficacy for the TIV model. The time course of plasma oseltamivir carboxylate (OC) concentration is shown in (B ). For E C 50 (half maximal effective concentration) varying from 10 ng/mL to 300 ng/mL, corresponding viral load solutions are shown in (A ) with different colours. The solution with no drug applied is shown by the dashed black curve."
+          },
+          {
+            "source_id": "paper-5",
+            "format": "figure",
+            "section": "3. Results",
+            "figure": "Figure 5",
+            "relevance_quote": "Figure 5 shows how infection-related quantities vary with different EC50 for the TIV model. As the EC50 increases from 10 ng/mL to 800 ng/mL, AUC8 (the truncated AUC within the first 8 days p.i.; a time frame usually covers the symptomatic period of influenza infection for individual patients) also increases (Figure 5A). A truncated AUC within a shorter period of 4 days p.i., AUC4, is also examine"
+          },
+          {
+            "source_id": "paper-6",
+            "format": "figure",
+            "section": "3. Results",
+            "figure": "Figure 5",
+            "relevance_quote": "Figure 5.** Dependence of infection-related quantities on drug efficacy for the TIV model. As drug efficacy E C 50 varies from 10 ng/mL to 800 ng/mL, infection-related quantities, under the curve (AUC) (A ,B ), peak viral load (C ) and duration of infection (D ), are shown in different panels. AUC 8 , AUC 4 and peak viral load are normalised to their corresponding quantities in the no-drug control"
+          },
+          {
+            "source_id": "paper-7",
+            "format": "figure",
+            "section": "3. Results",
+            "figure": "Figure 6",
+            "relevance_quote": "Figure 6.** Dependence of viral load profile on drug efficacy for the IR model. The time course of plasma oseltamivir carboxylate (OC) concentration is shown in (B ). For E C 50 varying from 10 ng/mL to 300 ng/mL, corresponding viral load solutions are shown in (A ) with different colours. The solution with no drug applied is shown by the dashed black curve."
+          },
+          {
+            "source_id": "paper-8",
+            "format": "figure",
+            "section": "3. Results",
+            "figure": "Figure 7",
+            "relevance_quote": "Figure 7.** Dependence of infection-related quantities on drug efficacy for the IR model. As drug efficacy E C 50 varies from 10 ng/mL to 800 ng/mL, infection-related quantities, AUC (A ,B ), peak viral load (C ) and duration of infection (D ), are shown in different panels. AUC 8 , AUC 4 and peak viral load are normalised to their corresponding quantities in the no-drug control. The duration of i"
+          },
+          {
+            "source_id": "paper-9",
+            "format": "figure",
+            "section": "3. Results",
+            "figure": "Figure 8",
+            "relevance_quote": "Figure 8.** Comparison of model behaviours of the TIV model (A ,C ) and the IR model (B ,D ) for a highly effective drug (E C 50 = 20 ng/mL) and varied drug administration time. The time when drug is first taken is varied from 12 h p.i. to 96 h p.i. and the corresponding viral load solutions are shown in different colours. AUC 8 is normalised to its corresponding quantity in the no-drug control. T"
+          },
+          {
+            "source_id": "paper-10",
+            "format": "figure",
+            "section": "3. Results",
+            "figure": "Figure 9",
+            "relevance_quote": "Figure 9.** Comparison of model behaviours of the TIV model (A ,C ) and the IR model (B ,D ) for a less effective drug (E C 50 = 200 ng/mL) and varied drug administration time. The time when drug is first taken is varied from 12 h p.i. to 96 h p.i. and the corresponding viral load solutions are shown in different colours. AUC 8 is normalised to its corresponding quantity in the no-drug control. Th"
+          }
+        ]
+      },
+      "last_replan": 0,
+      "last_new_previews": 6,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.3390/v9080197",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {},
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Not applicable; no individual-level data are present.",
+        "evidence": [
+          {
+            "quote": "In this section, we first provide details for the two models with different mechanisms of within-host viral control.",
+            "section": "2. Materials and Methods",
+            "tool_call_id": "reader-0-2"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "Not applicable; no individual-level data are present.",
+        "evidence": [
+          {
+            "quote": "In this section, we first provide details for the two models with different mechanisms of within-host viral control.",
+            "section": "2. Materials and Methods",
+            "tool_call_id": "reader-0-2"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {},
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "Pathogen",
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "ineligible",
+        "label": "NA",
+        "rule": "R1: not in domain",
+        "deciding": [
+          "in_domain"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [],
+      "stop_reason": "no_remaining_targeted_gap"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "modeling",
+    "leads": [],
+    "open_questions": [
+      "Necessary field Pathogen is missing",
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing"
+    ],
+    "confidence": {
+      "score": 1.0,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 0,
+        "critic_agreed": true,
+        "unsupported_facts": 0,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": false,
+      "reasons": [],
+      "question": null,
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 19,
+      "by_model": {
+        "qwen3:8b": 11,
+        "qwen3:14b": 7,
+        "gpt-oss:20b": 1
+      },
+      "prompt_tokens": 64324,
+      "output_tokens": 2800,
+      "seconds": 139.2660837173462
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 0,
+      "reflections": [],
+      "debate": [
+        {
+          "round": 0,
+          "cycle": 0,
+          "critic": [
+            {
+              "fact": "in_domain",
+              "position": "agree",
+              "proposed_value": "no",
+              "evidence": [
+                {
+                  "quote": "Models of within-host influenza viral dynamics have contributed to an improved understanding of viral dynamics and antiviral effects over the past decade.",
+                  "section": "Abstract"
+                }
+              ],
+              "argument": "The paper discusses mathematical models of influenza viral dynamics and does not report any empirical measurements of pathogen load in hosts or vectors over time. Therefore it is not in the domain of pathogen kinetics studies."
+            },
+            {
+              "fact": "empirical",
+              "position": "agree",
+              "proposed_value": "model_only",
+              "evidence": [
+                {
+                  "quote": "In this paper, we first present a typical target cell-limited model and a virus dynamic model with both innate and adaptive immune responses which exhibits typical behaviour of natural infection and has been validated with multiple sources of experimental data.",
+                  "section": "Materials and Methods"
+                }
+              ],
+              "argument": "The study is a modeling study that uses previously published data for parameter fitting but does not generate new empirical data. Hence it is a model-only study."
+            },
+            {
+              "fact": "granularity",
+              "position": "agree",
+              "proposed_value": "aggregate",
+              "evidence": [
+                {
+                  "quote": "The paper presents simulations of viral load trajectories but does not provide individual-level longitudinal measurements.",
+                  "section": "Results"
+                }
+              ],
+              "argument": "Since no individual-level data are reported, the granularity is aggregate (model output)."
+            },
+            {
+              "fact": "data_exists",
+              "position": "agree",
+              "proposed_value": "no",
+              "evidence": [
+                {
+                  "quote": "No individual-level data are presented or made available.",
+                  "section": "Supplementary Materials"
+                }
+              ],
+              "argument": "The paper does not provide any data files or tables with individual measurements, so data existence is no."
+            },
+            {
+              "fact": "access",
+              "position": "agree",
+              "proposed_value": "unknown",
+              "evidence": [
+                {
+                  "quote": "Supplementary materials link to a PDF but no data files are provided.",
+                  "section": "Supplementary Materials"
+                }
+              ],
+              "argument": "There is no clear indication that data are publicly available; access status is unknown."
+            },
+            {
+              "fact": "kb_relation",
+              "position": "agree",
+              "proposed_value": "unknown",
+              "evidence": [
+                {
+                  "quote": "No mention of a prior KB entry or same DOI.",
+                  "section": "Abstract"
+                }
+              ],
+              "argument": "The paper does not reference a prior KB entry; relation is unknown."
+            }
+          ]
+        }
+      ]
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Supplementary Materials",
+              "url": "http://www.mdpi.com/1999-4915/9/8/197/s1"
+            },
+            {
+              "section": "Supplementary material",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5580454/bin/viruses-09-00197-s001.pdf"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "http://www.mdpi.com/1999-4915/9/8/197/s1"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [
+            "10_3390_v9080197/data/0e2c78860f77054a-viruses-09-00197-s001.pdf"
+          ],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.3390/v9080197",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "provenance": [
+            {
+              "file": "10_3390_v9080197/data/0e2c78860f77054a-viruses-09-00197-s001.pdf",
+              "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5580454/bin/viruses-09-00197-s001.pdf"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "http://www.mdpi.com/1999-4915/9/8/197/s1",
+          "file": "10_3390_v9080197/data/0e2c78860f77054a-viruses-09-00197-s001.pdf",
+          "sheet": "Supplementary Material",
+          "row_offset": 0
+        },
+        "result": {
+          "error": "preview supports CSV, TSV and XLSX; file remains available for review"
+        }
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Abstract"
+        },
+        "result": "Models of within-host influenza viral dynamics have contributed to an improved understanding of viral dynamics and antiviral effects over the past decade. Existing models can be classified into two broad types based on the mechanism of viral control: models utilising target cell depletion to limit the progress of infection and models which rely on timely activation of innate and adaptive immune responses to control the infection. In this paper, we compare how two exemplar models based on these different mechanisms behave and investigate how the mechanistic difference affects the assessment and prediction of antiviral treatment. We find that the assumed mechanism for viral control strongly influences the predicted outcomes of treatment. Furthermore, we observe that for the target cell-limited model the assumed drug efficacy strongly influences the predicted treatment outcomes. The area under the viral load curve is identified as the most reliable predictor of drug efficacy, and is robust to model selection. Moreover, with support from previous clinical studies, we suggest that the target cell-limited model is more suitable for modelling in vitro assays or infection in some immunocompromised/immunosuppressed patients while the immune response model is preferred for predicting the infection/antiviral effect in immunocompetent animals/patients.\n\nKeywords: model selection, target cell depletion, immune response, neuraminidase inhibitor, drug efficacy"
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Supplementary Materials"
+        },
+        "result": "The following are available online at www.mdpi.com/1999-4915/9/8/197/s1 (http://www.mdpi.com/1999-4915/9/8/197/s1).\n\n**Supplementary material.** Click here for additional data file. (file: viruses-09-00197-s001.pdf)"
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Introduction"
+        },
+        "result": {
+          "error": "no section 'Introduction'",
+          "sections": [
+            "Title",
+            "Abstract",
+            "1. Introduction",
+            "2. Materials and Methods",
+            "3. Results",
+            "4. Discussion",
+            "Acknowledgments",
+            "Supplementary Materials",
+            "Author Contributions",
+            "Conflicts of Interest",
+            "Associated Data",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "1. Introduction",
+          "2. Materials and Methods",
+          "3. Results",
+          "4. Discussion",
+          "Acknowledgments",
+          "Supplementary Materials",
+          "Author Contributions",
+          "Conflicts of Interest",
+          "Associated Data",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "2. Materials and Methods"
+        },
+        "result": "In this section, we first provide details for the two models with different mechanisms of within-host viral control. The target cell-limited model which we focus on here is a system of ordinary differential equations (ODEs) with the simplest structure capturing the essential interactions among target cells (denoted by T), virus-infected cells (denoted by I) and free virus (denoted by V), known as the TIV model. The other model incorporates innate and adaptive immune responses and is referred to as the immune response model (IR model). The IR model is an extension of the TIV model and contains both ordinary and delay differential equations.\n\nWe then introduce a pharmacokinetic model which produces a realistic time course for plasma NAI concentration. In this study, we shall focus on oseltamivir (the most commonly used NAI) whose active metabolite, oseltamivir carboxylate (OC), plays a direct role in reducing the viral production from infected cells [5].\n\nFinally, we introduce the infection-related statistics for both models, such as the area under the viral load curve, peak viral load, and duration of infection, which will be analysed in the Results and provide important insights into the dynamics of the two models with antiviral treatment.\n\n### 2.1. The TIV Model\n\nThe TIV model is given by\n\nVirus (quantified by viral load V) is produced from infected cells (I) at rate pV and is cleared at a rate \u03b4V. Consumption of free virus is also via binding to target cells (T) at a rate \u03b2T. An NAI-induced reduction in viral production is modelled by the factor 1\u2212\u03f5 where \u03f5 is a Hill function of OC concentration, D, detailed later. Target cells are replenished by logistic regrowth of the target cell pool at a basal rate gT but limited by the capacity T0 and are also consumed by the invasion of free virus at a rate \u03b2\u2032V (note that \u03b2 and \u03b2\u2032 are different parameters due to different units for viral load V and target cells T [26]). Invasion of free virus into target cells produces infected cells, which are then cleared at a rate \u03b4I. This model retains the fundamental structure of the majority of target cell-limited models in the literature [13].\n\n### 2.2. The IR Model\n\nThe IR model extends the TIV model by including innate and adaptive immune response mechanisms, each of which performs a particular function over a distinct timescale [27]. The model is formulated as a system of ordinary and delay differential equations. We adopt one of our published models [27] which incorporates a comprehensive set of major immune responses and which has been validated against a number of sources of experimental data:\n\nThe model is a coupled system constituting three major parts. The first part (Equations (4)\u2013(7)) describes the process of infection of target cells by influenza virus, retaining the skeleton of the TIV model except for the addition of several components related to the immune response. \u03baSVAS and \u03baLVAL represent virus neutralisation by antibodies (both a short-lived ant"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "1. Introduction",
+          "2. Materials and Methods",
+          "3. Results",
+          "4. Discussion",
+          "Acknowledgments",
+          "Supplementary Materials",
+          "Author Contributions",
+          "Conflicts of Interest",
+          "Associated Data",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Abstract"
+        },
+        "result": "Models of within-host influenza viral dynamics have contributed to an improved understanding of viral dynamics and antiviral effects over the past decade. Existing models can be classified into two broad types based on the mechanism of viral control: models utilising target cell depletion to limit the progress of infection and models which rely on timely activation of innate and adaptive immune responses to control the infection. In this paper, we compare how two exemplar models based on these different mechanisms behave and investigate how the mechanistic difference affects the assessment and prediction of antiviral treatment. We find that the assumed mechanism for viral control strongly influences the predicted outcomes of treatment. Furthermore, we observe that for the target cell-limited model the assumed drug efficacy strongly influences the predicted treatment outcomes. The area under the viral load curve is identified as the most reliable predictor of drug efficacy, and is robust to model selection. Moreover, with support from previous clinical studies, we suggest that the target cell-limited model is more suitable for modelling in vitro assays or infection in some immunocompromised/immunosuppressed patients while the immune response model is preferred for predicting the infection/antiviral effect in immunocompetent animals/patients.\n\nKeywords: model selection, target cell depletion, immune response, neuraminidase inhibitor, drug efficacy"
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.3390/v9080197",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5580454/bin/viruses-09-00197-s001.pdf",
+              "file": "10_3390_v9080197/data/0e2c78860f77054a-viruses-09-00197-s001.pdf",
+              "sha256": "eeea11b4969023a1b286cf9290eb481664a22a1e5b5bf18e65081983627a62e1",
+              "format": ".pdf",
+              "source_id": "file-0"
+            },
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "1. Introduction",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Schematic illustration of the typical solutions to the target cell-limited models (A ) and models incorporating both innate and adaptive immune responses (B ). For the target cell-limited models, severe depletion of target cells stops viral growth leading to viral clearance (the approximate turning point is indicated by a filled triangle). In contrast, for the models with both innate a"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "table",
+              "section": "2. Materials and Methods",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Model parameter values for both the target cells\u2014virus-infected cells\u2014free virus (TIV) model and the immune response (IR) model. The values are adopted from one of our earlier study [27 ] where some of the parameters were obtained from the literature (references provided in [27 ]) and the rest were obtained by fitting the IR model to experimental data from [29 ]. [ u V ] , [ u F ] and ["
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "2. Materials and Methods",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Schematic diagram showing the definitions of three important quantities characterising the viral load profile. Peak viral load indicates the maximum of the viral load curve. Duration of infection is the period of time from the start of infection to the time when the viral load reaches the limit of detection. The area under the viral load curve within the first N days p.i. (AUC N ; calc"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "3. Results",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** Results showing the contributions of various processes to the establishment of the viral load profile. (A ) For the TIV model, three processes are involved: production of free virus (p V I ), unspecified virus clearance (\u03b4 V V ) and binding to target cells (\u03b2 V T ). The terms appear on the righthand side of Equation (3); (B ) For the IR model, four processes are involved: production of"
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "3. Results",
+              "figure": "Figure 4",
+              "relevance_quote": "Figure 4.** Dependence of viral load profile on drug efficacy for the TIV model. The time course of plasma oseltamivir carboxylate (OC) concentration is shown in (B ). For E C 50 (half maximal effective concentration) varying from 10 ng/mL to 300 ng/mL, corresponding viral load solutions are shown in (A ) with different colours. The solution with no drug applied is shown by the dashed black curve."
+            },
+            {
+              "source_id": "paper-5",
+              "format": "figure",
+              "section": "3. Results",
+              "figure": "Figure 5",
+              "relevance_quote": "Figure 5 shows how infection-related quantities vary with different EC50 for the TIV model. As the EC50 increases from 10 ng/mL to 800 ng/mL, AUC8 (the truncated AUC within the first 8 days p.i.; a time frame usually covers the symptomatic period of influenza infection for individual patients) also increases (Figure 5A). A truncated AUC within a shorter period of 4 days p.i., AUC4, is also examine"
+            },
+            {
+              "source_id": "paper-6",
+              "format": "figure",
+              "section": "3. Results",
+              "figure": "Figure 5",
+              "relevance_quote": "Figure 5.** Dependence of infection-related quantities on drug efficacy for the TIV model. As drug efficacy E C 50 varies from 10 ng/mL to 800 ng/mL, infection-related quantities, under the curve (AUC) (A ,B ), peak viral load (C ) and duration of infection (D ), are shown in different panels. AUC 8 , AUC 4 and peak viral load are normalised to their corresponding quantities in the no-drug control"
+            },
+            {
+              "source_id": "paper-7",
+              "format": "figure",
+              "section": "3. Results",
+              "figure": "Figure 6",
+              "relevance_quote": "Figure 6.** Dependence of viral load profile on drug efficacy for the IR model. The time course of plasma oseltamivir carboxylate (OC) concentration is shown in (B ). For E C 50 varying from 10 ng/mL to 300 ng/mL, corresponding viral load solutions are shown in (A ) with different colours. The solution with no drug applied is shown by the dashed black curve."
+            },
+            {
+              "source_id": "paper-8",
+              "format": "figure",
+              "section": "3. Results",
+              "figure": "Figure 7",
+              "relevance_quote": "Figure 7.** Dependence of infection-related quantities on drug efficacy for the IR model. As drug efficacy E C 50 varies from 10 ng/mL to 800 ng/mL, infection-related quantities, AUC (A ,B ), peak viral load (C ) and duration of infection (D ), are shown in different panels. AUC 8 , AUC 4 and peak viral load are normalised to their corresponding quantities in the no-drug control. The duration of i"
+            },
+            {
+              "source_id": "paper-9",
+              "format": "figure",
+              "section": "3. Results",
+              "figure": "Figure 8",
+              "relevance_quote": "Figure 8.** Comparison of model behaviours of the TIV model (A ,C ) and the IR model (B ,D ) for a highly effective drug (E C 50 = 20 ng/mL) and varied drug administration time. The time when drug is first taken is varied from 12 h p.i. to 96 h p.i. and the corresponding viral load solutions are shown in different colours. AUC 8 is normalised to its corresponding quantity in the no-drug control. T"
+            },
+            {
+              "source_id": "paper-10",
+              "format": "figure",
+              "section": "3. Results",
+              "figure": "Figure 9",
+              "relevance_quote": "Figure 9.** Comparison of model behaviours of the TIV model (A ,C ) and the IR model (B ,D ) for a less effective drug (E C 50 = 200 ng/mL) and varied drug administration time. The time when drug is first taken is varied from 12 h p.i. to 96 h p.i. and the corresponding viral load solutions are shown in different colours. AUC 8 is normalised to its corresponding quantity in the no-drug control. Th"
+            }
+          ]
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (The text is a detailed scientific paper discussing the dynamics of influenza virus within the host and the impact of antiviral drugs like neuraminidase inhibitors (NAIs). It compares two models: the Target Cell-Limited (TIV) model and the\u514d\u75ab) -> full agent loop",
+      "planner: study_type=modeling; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 6 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 4 tool calls -> in_domain=no, empirical=model_only, granularity=unknown",
+      "inspect_data: 6 previews; 0 verified sources; budget_limited",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain)",
+      "critic: agrees with all label-deciding facts",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain)",
+      "gate: auto-accept"
+    ]
+  },
+  "data_acquisition": null,
+  "error": null
+}

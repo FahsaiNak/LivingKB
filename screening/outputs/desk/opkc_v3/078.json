@@ -1,0 +1,799 @@
+{
+  "doi": "10.1126/science.1086478",
+  "status": "screened",
+  "preparation": {
+    "doi": "10.1126/science.1086478",
+    "requested_doi": "10.1126/science.1086478",
+    "paper_id": "10_1126_science_1086478",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": true,
+    "fidelity": 1.0,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1126_science_1086478.json",
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1126_science_1086478-9facd80b",
+    "created_at": "2026-11-16T03:02:09+00:00",
+    "paper_id": "10_1126_science_1086478",
+    "paper": {
+      "doi": "10.1126/science.1086478",
+      "title": "Transmission dynamics of the etiological agent of SARS in Hong Kong: impact of public health interventions",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "urn:sha256:cfc0d77d3cb0e32b8b708ffbbbdc8f1860946e2aac32e7bf8507c1cb8f877dcc",
+      "retrieved_at": "2026-11-13T22:25:40Z",
+      "content_hash": "sha256:1f21d47305342196e4cc414ea79f44e7a18193a5791a384d47f8b58f7b459399"
+    },
+    "label": {
+      "status": "NA",
+      "derived": "NA",
+      "rule": "R1: not in domain"
+    },
+    "proposed_label": "NA",
+    "final_label": "NA",
+    "review_status": "not_required",
+    "review_reasons": [],
+    "verification_resolution": {
+      "route": "resolved",
+      "tasks": []
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-7"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-7"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "no",
+        "evidence": [
+          {
+            "quote": "the cell cortex is a rate-limiting step for force generator function. Given that cortically localized G\ufffdi and Pins also dictate spindle positioning in _Drosophila_ ( _10_ ), we propose that modulation of cortical G\ufffd signaling to generate defined pulling forces on astral microtubules is a conserved mechanism to translate polarity cues into appropriate spindle positioning.",
+            "section": "Title",
+            "tool_call_id": "reader-0-7"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "quote": "the cell cortex is a rate-limiting step for force generator function. Given that cortically localized G\ufffdi and Pins also dictate spindle positioning in _Drosophila_ ( _10_ ), we propose that modulation of cortical G\ufffd signaling to generate defined pulling forces on astral microtubules is a conserved mechanism to translate polarity cues into appropriate spindle positioning.",
+            "section": "Title",
+            "tool_call_id": "reader-0-7"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "quote": "the cell cortex is a rate-limiting step for force generator function. Given that cortically localized G\ufffdi and Pins also dictate spindle positioning in _Drosophila_ ( _10_ ), we propose that modulation of cortical G\ufffd signaling to generate defined pulling forces on astral microtubules is a conserved mechanism to translate polarity cues into appropriate spindle positioning.",
+            "section": "Title",
+            "tool_call_id": "reader-0-7"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "missing",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Input data and model structure. ( **A** ) Map of Hong Kong showing the location of each district used in the model. More than 70% of cases reported through 16 April 2003 are from the three colored districts: Kwung Tong (red), Tai Po (green), and Sha Tin (blue). ( **B** ) Weekly incidence (by time of hospital admission) with the color coding used in (A). ( **C** ) Schematic flow diagram",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 1 describes the model structure and geographic distribution of cases but does not provide individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** ( **A** ) Estimated reproduction number in the absence of SSEs, _Rt_ XSS, for the period of the epidemic for which data are available. Confidence intervals are also shown. The selfsustaining threshold _Rt_ XSS \ufffd 1 is shown as a solid line. ( **B** ) Model estimates of weekly case incidence (average of 1000 model realizations) for the three districts with the most cases, by date of hosp",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 2 presents model estimates of weekly case incidence but does not provide individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** ( **A** ) Weekly admissions stratified by SSE cluster or type of exposure, as determined by contact tracing: 125 cases (green line) were attributed to direct exposure to the Hong Kong index patient on or shortly after his admission to the Prince of Wales Hospital on 3 March 2003 [only first-generation cases are shown ( _11_ )]; 331 cases (blue line) were attributed to the Amoy Gardens ",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 3 describes case admissions stratified by exposure type but does not provide individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** Effect of alternative control scenarios on progression of a hypothetical epidemic with Hong Kong\u2013like characteristics. No SSEs other than an initial seeding event of 50 infections on day 0 are modeled. Five scenarios are shown: ( **A** ) No control measures or change in population behavior, giving rise to a catastrophic epidemic. ( **B** ) No change in behavior but a reduction in mean ",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 4 discusses hypothetical epidemic scenarios but does not provide individual-level pathogen kinetics."
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Input data and model structure. ( **A** ) Map of Hong Kong showing the location of each district used in the model. More than 70% of cases reported through 16 April 2003 are from the three colored districts: Kwung Tong (red), Tai Po (green), and Sha Tin (blue). ( **B** ) Weekly incidence (by time of hospital admission) with the color coding used in (A). ( **C** ) Schematic flow diagram",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** ( **A** ) Estimated reproduction number in the absence of SSEs, _Rt_ XSS, for the period of the epidemic for which data are available. Confidence intervals are also shown. The selfsustaining threshold _Rt_ XSS \ufffd 1 is shown as a solid line. ( **B** ) Model estimates of weekly case incidence (average of 1000 model realizations) for the three districts with the most cases, by date of hosp",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** ( **A** ) Weekly admissions stratified by SSE cluster or type of exposure, as determined by contact tracing: 125 cases (green line) were attributed to direct exposure to the Hong Kong index patient on or shortly after his admission to the Prince of Wales Hospital on 3 March 2003 [only first-generation cases are shown ( _11_ )]; 331 cases (blue line) were attributed to the Amoy Gardens ",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** Effect of alternative control scenarios on progression of a hypothetical epidemic with Hong Kong\u2013like characteristics. No SSEs other than an initial seeding event of 50 infections on day 0 are modeled. Five scenarios are shown: ( **A** ) No control measures or change in population behavior, giving rise to a catastrophic epidemic. ( **B** ) No change in behavior but a reduction in mean ",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 1 describes the model structure and geographic distribution of cases but does not provide individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 2 presents model estimates of weekly case incidence but does not provide individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 3 describes case admissions stratified by exposure type but does not provide individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 4 discusses hypothetical epidemic scenarios but does not provide individual-level pathogen kinetics."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.1126/science.1086478",
+            "error": "source page HTTP 403: https://doi.org/10.1126/science.1086478"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Input data and model structure. ( **A** ) Map of Hong Kong showing the location of each district used in the model. More than 70% of cases reported through 16 April 2003 are from the three colored districts: Kwung Tong (red), Tai Po (green), and Sha Tin (blue). ( **B** ) Weekly incidence (by time of hospital admission) with the color coding used in (A). ( **C** ) Schematic flow diagram"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** ( **A** ) Estimated reproduction number in the absence of SSEs, _Rt_ XSS, for the period of the epidemic for which data are available. Confidence intervals are also shown. The selfsustaining threshold _Rt_ XSS \ufffd 1 is shown as a solid line. ( **B** ) Model estimates of weekly case incidence (average of 1000 model realizations) for the three districts with the most cases, by date of hosp"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** ( **A** ) Weekly admissions stratified by SSE cluster or type of exposure, as determined by contact tracing: 125 cases (green line) were attributed to direct exposure to the Hong Kong index patient on or shortly after his admission to the Prince of Wales Hospital on 3 March 2003 [only first-generation cases are shown ( _11_ )]; 331 cases (blue line) were attributed to the Amoy Gardens "
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 4",
+            "relevance_quote": "Figure 4.** Effect of alternative control scenarios on progression of a hypothetical epidemic with Hong Kong\u2013like characteristics. No SSEs other than an initial seeding event of 50 infections on day 0 are modeled. Five scenarios are shown: ( **A** ) No control measures or change in population behavior, giving rise to a catastrophic epidemic. ( **B** ) No change in behavior but a reduction in mean "
+          }
+        ]
+      },
+      "last_replan": 0,
+      "last_new_previews": 4,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1126/science.1086478",
+          "error": "source page HTTP 403: https://doi.org/10.1126/science.1086478"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {},
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Not applicable; no individual-level data found in the paper.",
+        "evidence": [
+          {
+            "quote": "the cell cortex is a rate-limiting step for force generator function. Given that cortically localized G\ufffdi and Pins also dictate spindle positioning in _Drosophila_ ( _10_ ), we propose that modulation of cortical G\ufffd signaling to generate defined pulling forces on astral microtubules is a conserved mechanism to translate polarity cues into appropriate spindle positioning.",
+            "section": "Title",
+            "tool_call_id": "reader-0-7"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "Not applicable; no individual-level data found in the paper.",
+        "evidence": [
+          {
+            "quote": "the cell cortex is a rate-limiting step for force generator function. Given that cortically localized G\ufffdi and Pins also dictate spindle positioning in _Drosophila_ ( _10_ ), we propose that modulation of cortical G\ufffd signaling to generate defined pulling forces on astral microtubules is a conserved mechanism to translate polarity cues into appropriate spindle positioning.",
+            "section": "Title",
+            "tool_call_id": "reader-0-7"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {},
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "Pathogen",
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "ineligible",
+        "label": "NA",
+        "rule": "R1: not in domain",
+        "deciding": [
+          "in_domain"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [],
+      "stop_reason": "no_remaining_targeted_gap"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "Necessary field Pathogen is missing",
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing"
+    ],
+    "confidence": {
+      "score": 1.0,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 0,
+        "critic_agreed": true,
+        "unsupported_facts": 0,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": false,
+      "reasons": [],
+      "question": null,
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 23,
+      "by_model": {
+        "qwen3:8b": 11,
+        "qwen3:14b": 10,
+        "qwen3.8:latest": 1,
+        "gpt-oss:20b": 1
+      },
+      "prompt_tokens": 69419,
+      "output_tokens": 2676,
+      "seconds": 163.91887521743774
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 0,
+      "reflections": [],
+      "debate": [
+        {
+          "round": 0,
+          "cycle": 0,
+          "critic": [
+            {
+              "fact": "in_domain",
+              "position": "agree",
+              "proposed_value": "no",
+              "evidence": [
+                {
+                  "quote": "By fitting a stochastic model to data on 1512 cases, including these clusters, we show that the etiological agent of SARS is moderately transmissible.",
+                  "section": "Abstract"
+                }
+              ],
+              "argument": "The study describes a stochastic transmission model fitted to aggregate case counts rather than measuring individual pathogen loads over time. No individual-level longitudinal pathogen load data are reported, so the study is not within the OPKC pathogen\u2011kinetics domain."
+            }
+          ]
+        }
+      ]
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": {
+          "error": "no section 'Methods'",
+          "sections": [
+            "Title"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Title",
+              "url": "http://image.thelancet.com/extras/03art4453web.pdf"
+            },
+            {
+              "section": "Title",
+              "url": "http://image.thelancet.com/extras/03art4432web.pdf"
+            },
+            {
+              "section": "Title",
+              "url": "https://www.science.org/doi/10.1126/science.1086478"
+            },
+            {
+              "section": "Title",
+              "url": "https://www.science.org/help/reprints-and-permissions"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://www.science.org/doi/10.1126/science.1086478"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1126/science.1086478",
+              "error": "source page HTTP 403: https://doi.org/10.1126/science.1086478"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Supplementary Information"
+        },
+        "result": {
+          "error": "no section 'Supplementary Information'",
+          "sections": [
+            "Title"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Title"
+        },
+        "result": "# Transmission dynamics of the etiological agent of SARS in Hong Kong: impact of public health interventions\n\nR E P O R T S\n\n11. P. Go\u00a8nczy _et al_ ., _Nature_ **408** , 331 (2000).\n\nthe cell cortex is a rate-limiting step for force generator function. Given that cortically localized G\ufffdi and Pins also dictate spindle positioning in _Drosophila_ ( _10_ ), we propose that modulation of cortical G\ufffd signaling to generate defined pulling forces on astral microtubules is a conserved mechanism to translate polarity cues into appropriate spindle positioning.\n\n12. Examination of the genome sequence and sequencing of full-length cDNAs revealed that _gpr-1_ (WormBase code F22B7.13) and _gpr-2_ (C38C10.4) are both expressed and that they result from a recent gene duplication event. We found a single _gpr_ homolog in the available _C. briggsae_ genome (CBG10100), whose inactivation caused a phenotype indistinguishable from that observed in _C. elegans_ .\n\n13. B. Zhang _et al_ ., _Nature_ **390** , 477 (1997).\n\n14. K. Colombo, P. Go\u00a8nczy, unpublished data.\n\n15. B. Etemad-Moghadam, S. Guo, K. J. Kemphues, _Cell_ **83** , 743 (1995).\n\n16. L. Boyd, S. Guo, D. Levitan, D. T. Stinchcomb, K. J. Kemphues, _Development_ **122** , 3075 (1996).\n\n### References and Notes\n\n1. J. A. Knoblich, _Nature Rev. Mol. Cell Biol._ **2** , 11 (2001).\n\n17. S. Guo, K. J. Kemphues, _Cell_ **81** , 611 (1995).\n\n18. T. J. Hung, K. J. Kemphues, _Development_ **126** , 127 (1999).\n\n2. P. Go\u00a8nczy, _Trends Cell Biol._ **12** , 332 (2002).\n\n3. J. Pellettieri, G. Seydoux, _Science_ **298** , 1946 (2002).\n\n19. S. Strome, W. B. Wood, _Cell_ **35** , 15 (1983).\n\n4. K. J. Kemphues, J. R. Priess, D. G. Morton, N. Cheng, _Cell_ **52** , 311 (1988).\n\n20. K. J. Reese, M. A. Dunn, J. A. Waddle, G. Seydoux, _Mol. Cell_ **6** , 445 (2000).\n\n5. S. W. Grill, P. Go\u00a8nczy, E. H. Stelzer, A. A. Hyman, _Nature_ **409** , 630 (2001).\n\n21. L. De Vries _et al_ ., _Proc. Natl. Acad. Sci. U.S.A._ **97** , 14364 (2000).\n\n6. M. Gotta, J. Ahringer, _Nature Cell Biol._ **3** , 297 (2001).\n\n22. R. J. Kimple _et al_ ., _J. Biol. Chem._ **276** , 29275 (2001).\n\n7. F. Yu, X. Morin, Y. Cai, X. Yang, W. Chia, _Cell_ **100** , 399 (2000).\n\n23. M. Natochin, K. G. Gasimov, N. O. Artemyev, _Biochemistry_ **40** , 5322 (2001).\n\n8. M. Schaefer, A. Shevchenko, J. A. Knoblich, _Curr. Biol._ **10** , 353 (2000).\n\n24. See supporting online material.\n\n25. Average peak velocities in \ufffdm/s (\ufffdSEM at the 0.95 confidence interval) were as follows (A, anterior spindle pole; P, posterior spindle pole): _gpr-1_ / _2_ ( _RNAi_ ), A: 0.20 \ufffd 0.03, P: 0.18 \ufffd 0.04, _n_ \ufffd 15; _goa-1_ / _gpa-_\n\n9. M. Schaefer, M. Petronczki, D. Dorner, M. Forte, J. A. Knoblich, _Cell_ **107** , 183 (2001).\n\n10. Y. Cai, F. Yu, S. Lin, W. Chia, X. Yang, _Cell_ **112** , 51 (2003).\n\n### Transmission Dynamics of the Etiological Agent of SARS in Hong Kong: Impact of Public Health Interventions\n\nSteven Riley,1 *\u2020 Christophe Fraser,1 * Christl A. Donnelly,1 Azra C. Ghani,1 La"
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Title",
+              "url": "http://image.thelancet.com/extras/03art4453web.pdf"
+            },
+            {
+              "section": "Title",
+              "url": "http://image.thelancet.com/extras/03art4432web.pdf"
+            },
+            {
+              "section": "Title",
+              "url": "https://www.science.org/doi/10.1126/science.1086478"
+            },
+            {
+              "section": "Title",
+              "url": "https://www.science.org/help/reprints-and-permissions"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "inspect_figure",
+        "args": {
+          "section": "Title",
+          "figure": "Figure 1",
+          "relevance_quote": "The figure shows the transmission dynamics of the etiological agent of SARS in Hong Kong."
+        },
+        "result": {
+          "status": "rejected",
+          "reasons": [
+            "individual trajectories: no"
+          ],
+          "answer": {
+            "figure_found": true,
+            "plot_type": "values_over_time",
+            "x_axis_label": "Week ending",
+            "x_axis_units": "Date (e.g., 26-Feb, 5-Mar)",
+            "y_axis_label": "Weekly incidence",
+            "y_axis_units": "Count",
+            "axes_readable": "yes",
+            "measured_observations": "yes",
+            "individual_trajectories": "no",
+            "digitizable": "yes",
+            "approx_individual_series": 0,
+            "panels": "A: Map of Hong Kong, B: Weekly incidence over time, C: Schematic flow diagram, D: Probability distributions over time",
+            "notes": "Panel B shows weekly incidence by time of hospital admission with color coding for different districts. Panel D shows probability distributions over time for different compartments."
+          },
+          "image": {
+            "pdf_sha256": "cfc0d77d3cb0e32b8b708ffbbbdc8f1860946e2aac32e7bf8507c1cb8f877dcc",
+            "page": 2,
+            "region": "figure_crop",
+            "clip": [
+              35.5,
+              357.5,
+              401.6,
+              765.1
+            ],
+            "image_sha256": "b7bcb0eb41a4f808f682a81e9685dcc1ce424506e168c2cc3c34e02709d2b1b2"
+          }
+        }
+      },
+      {
+        "id": "locator-0-8",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": {
+          "error": "no section 'Results'",
+          "sections": [
+            "Title"
+          ]
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Title"
+        },
+        "result": "# Transmission dynamics of the etiological agent of SARS in Hong Kong: impact of public health interventions\n\nR E P O R T S\n\n11. P. Go\u00a8nczy _et al_ ., _Nature_ **408** , 331 (2000).\n\nthe cell cortex is a rate-limiting step for force generator function. Given that cortically localized G\ufffdi and Pins also dictate spindle positioning in _Drosophila_ ( _10_ ), we propose that modulation of cortical G\ufffd signaling to generate defined pulling forces on astral microtubules is a conserved mechanism to translate polarity cues into appropriate spindle positioning.\n\n12. Examination of the genome sequence and sequencing of full-length cDNAs revealed that _gpr-1_ (WormBase code F22B7.13) and _gpr-2_ (C38C10.4) are both expressed and that they result from a recent gene duplication event. We found a single _gpr_ homolog in the available _C. briggsae_ genome (CBG10100), whose inactivation caused a phenotype indistinguishable from that observed in _C. elegans_ .\n\n13. B. Zhang _et al_ ., _Nature_ **390** , 477 (1997).\n\n14. K. Colombo, P. Go\u00a8nczy, unpublished data.\n\n15. B. Etemad-Moghadam, S. Guo, K. J. Kemphues, _Cell_ **83** , 743 (1995).\n\n16. L. Boyd, S. Guo, D. Levitan, D. T. Stinchcomb, K. J. Kemphues, _Development_ **122** , 3075 (1996).\n\n### References and Notes\n\n1. J. A. Knoblich, _Nature Rev. Mol. Cell Biol._ **2** , 11 (2001).\n\n17. S. Guo, K. J. Kemphues, _Cell_ **81** , 611 (1995).\n\n18. T. J. Hung, K. J. Kemphues, _Development_ **126** , 127 (1999).\n\n2. P. Go\u00a8nczy, _Trends Cell Biol._ **12** , 332 (2002).\n\n3. J. Pellettieri, G. Seydoux, _Science_ **298** , 1946 (2002).\n\n19. S. Strome, W. B. Wood, _Cell_ **35** , 15 (1983).\n\n4. K. J. Kemphues, J. R. Priess, D. G. Morton, N. Cheng, _Cell_ **52** , 311 (1988).\n\n20. K. J. Reese, M. A. Dunn, J. A. Waddle, G. Seydoux, _Mol. Cell_ **6** , 445 (2000).\n\n5. S. W. Grill, P. Go\u00a8nczy, E. H. Stelzer, A. A. Hyman, _Nature_ **409** , 630 (2001).\n\n21. L. De Vries _et al_ ., _Proc. Natl. Acad. Sci. U.S.A._ **97** , 14364 (2000).\n\n6. M. Gotta, J. Ahringer, _Nature Cell Biol._ **3** , 297 (2001).\n\n22. R. J. Kimple _et al_ ., _J. Biol. Chem._ **276** , 29275 (2001).\n\n7. F. Yu, X. Morin, Y. Cai, X. Yang, W. Chia, _Cell_ **100** , 399 (2000).\n\n23. M. Natochin, K. G. Gasimov, N. O. Artemyev, _Biochemistry_ **40** , 5322 (2001).\n\n8. M. Schaefer, A. Shevchenko, J. A. Knoblich, _Curr. Biol._ **10** , 353 (2000).\n\n24. See supporting online material.\n\n25. Average peak velocities in \ufffdm/s (\ufffdSEM at the 0.95 confidence interval) were as follows (A, anterior spindle pole; P, posterior spindle pole): _gpr-1_ / _2_ ( _RNAi_ ), A: 0.20 \ufffd 0.03, P: 0.18 \ufffd 0.04, _n_ \ufffd 15; _goa-1_ / _gpa-_\n\n9. M. Schaefer, M. Petronczki, D. Dorner, M. Forte, J. A. Knoblich, _Cell_ **107** , 183 (2001).\n\n10. Y. Cai, F. Yu, S. Lin, W. Chia, X. Yang, _Cell_ **112** , 51 (2003).\n\n### Transmission Dynamics of the Etiological Agent of SARS in Hong Kong: Impact of Public Health Interventions\n\nSteven Riley,1 *\u2020 Christophe Fraser,1 * Christl A. Donnelly,1 Azra C. Ghani,1 La"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title"
+        ]
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": {
+          "error": "no section 'Methods'",
+          "sections": [
+            "Title"
+          ]
+        }
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": {
+          "error": "no section 'Results'",
+          "sections": [
+            "Title"
+          ]
+        }
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level pathogen load measurements over time"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-0-7",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Title"
+        },
+        "result": "# Transmission dynamics of the etiological agent of SARS in Hong Kong: impact of public health interventions\n\nR E P O R T S\n\n11. P. Go\u00a8nczy _et al_ ., _Nature_ **408** , 331 (2000).\n\nthe cell cortex is a rate-limiting step for force generator function. Given that cortically localized G\ufffdi and Pins also dictate spindle positioning in _Drosophila_ ( _10_ ), we propose that modulation of cortical G\ufffd signaling to generate defined pulling forces on astral microtubules is a conserved mechanism to translate polarity cues into appropriate spindle positioning.\n\n12. Examination of the genome sequence and sequencing of full-length cDNAs revealed that _gpr-1_ (WormBase code F22B7.13) and _gpr-2_ (C38C10.4) are both expressed and that they result from a recent gene duplication event. We found a single _gpr_ homolog in the available _C. briggsae_ genome (CBG10100), whose inactivation caused a phenotype indistinguishable from that observed in _C. elegans_ .\n\n13. B. Zhang _et al_ ., _Nature_ **390** , 477 (1997).\n\n14. K. Colombo, P. Go\u00a8nczy, unpublished data.\n\n15. B. Etemad-Moghadam, S. Guo, K. J. Kemphues, _Cell_ **83** , 743 (1995).\n\n16. L. Boyd, S. Guo, D. Levitan, D. T. Stinchcomb, K. J. Kemphues, _Development_ **122** , 3075 (1996).\n\n### References and Notes\n\n1. J. A. Knoblich, _Nature Rev. Mol. Cell Biol._ **2** , 11 (2001).\n\n17. S. Guo, K. J. Kemphues, _Cell_ **81** , 611 (1995).\n\n18. T. J. Hung, K. J. Kemphues, _Development_ **126** , 127 (1999).\n\n2. P. Go\u00a8nczy, _Trends Cell Biol._ **12** , 332 (2002).\n\n3. J. Pellettieri, G. Seydoux, _Science_ **298** , 1946 (2002).\n\n19. S. Strome, W. B. Wood, _Cell_ **35** , 15 (1983).\n\n4. K. J. Kemphues, J. R. Priess, D. G. Morton, N. Cheng, _Cell_ **52** , 311 (1988).\n\n20. K. J. Reese, M. A. Dunn, J. A. Waddle, G. Seydoux, _Mol. Cell_ **6** , 445 (2000).\n\n5. S. W. Grill, P. Go\u00a8nczy, E. H. Stelzer, A. A. Hyman, _Nature_ **409** , 630 (2001).\n\n21. L. De Vries _et al_ ., _Proc. Natl. Acad. Sci. U.S.A._ **97** , 14364 (2000).\n\n6. M. Gotta, J. Ahringer, _Nature Cell Biol._ **3** , 297 (2001).\n\n22. R. J. Kimple _et al_ ., _J. Biol. Chem._ **276** , 29275 (2001).\n\n7. F. Yu, X. Morin, Y. Cai, X. Yang, W. Chia, _Cell_ **100** , 399 (2000).\n\n23. M. Natochin, K. G. Gasimov, N. O. Artemyev, _Biochemistry_ **40** , 5322 (2001).\n\n8. M. Schaefer, A. Shevchenko, J. A. Knoblich, _Curr. Biol._ **10** , 353 (2000).\n\n24. See supporting online material.\n\n25. Average peak velocities in \ufffdm/s (\ufffdSEM at the 0.95 confidence interval) were as follows (A, anterior spindle pole; P, posterior spindle pole): _gpr-1_ / _2_ ( _RNAi_ ), A: 0.20 \ufffd 0.03, P: 0.18 \ufffd 0.04, _n_ \ufffd 15; _goa-1_ / _gpa-_\n\n9. M. Schaefer, M. Petronczki, D. Dorner, M. Forte, J. A. Knoblich, _Cell_ **107** , 183 (2001).\n\n10. Y. Cai, F. Yu, S. Lin, W. Chia, X. Yang, _Cell_ **112** , 51 (2003).\n\n### Transmission Dynamics of the Etiological Agent of SARS in Hong Kong: Impact of Public Health Interventions\n\nSteven Riley,1 *\u2020 Christophe Fraser,1 * Christl A. Donnelly,1 Azra C. Ghani,1 La"
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1126/science.1086478",
+              "error": "source page HTTP 403: https://doi.org/10.1126/science.1086478"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Input data and model structure. ( **A** ) Map of Hong Kong showing the location of each district used in the model. More than 70% of cases reported through 16 April 2003 are from the three colored districts: Kwung Tong (red), Tai Po (green), and Sha Tin (blue). ( **B** ) Weekly incidence (by time of hospital admission) with the color coding used in (A). ( **C** ) Schematic flow diagram"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** ( **A** ) Estimated reproduction number in the absence of SSEs, _Rt_ XSS, for the period of the epidemic for which data are available. Confidence intervals are also shown. The selfsustaining threshold _Rt_ XSS \ufffd 1 is shown as a solid line. ( **B** ) Model estimates of weekly case incidence (average of 1000 model realizations) for the three districts with the most cases, by date of hosp"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** ( **A** ) Weekly admissions stratified by SSE cluster or type of exposure, as determined by contact tracing: 125 cases (green line) were attributed to direct exposure to the Hong Kong index patient on or shortly after his admission to the Prince of Wales Hospital on 3 March 2003 [only first-generation cases are shown ( _11_ )]; 331 cases (blue line) were attributed to the Amoy Gardens "
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 4",
+              "relevance_quote": "Figure 4.** Effect of alternative control scenarios on progression of a hypothetical epidemic with Hong Kong\u2013like characteristics. No SSEs other than an initial seeding event of 50 infections on day 0 are modeled. Five scenarios are shown: ( **A** ) No control measures or change in population behavior, giving rise to a catastrophic epidemic. ( **B** ) No change in behavior but a reduction in mean "
+            }
+          ]
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (Clear methods, data availability statement, and single cohort analysis.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 8 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 7 tool calls -> in_domain=no, empirical=unknown, granularity=unknown",
+      "inspect_data: 4 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain)",
+      "critic: agrees with all label-deciding facts",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain)",
+      "gate: auto-accept"
+    ]
+  },
+  "data_acquisition": null,
+  "error": null
+}

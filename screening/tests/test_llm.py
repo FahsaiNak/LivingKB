@@ -42,7 +42,7 @@ def test_react_documents_exact_tool_argument_names():
             assert 'read_section(name)' in system
             assert 'find_data_links()' in system
             assert 'list_repo_files(url)' in system
-            assert 'peek_table(url, file)' in system
+            assert 'peek_table(url, file, sheet=None, row_offset=0)' in system
             return {'action': 'finish', 'args': {}}
 
     paper = load_paper('p1')
@@ -77,7 +77,7 @@ def test_owner_final_can_only_cite_observed_tool_ids():
             jsonschema.validate(result, schema)
             return result
 
-    update = owner_step(init_state('p2'), SimpleNamespace(llm=LLM(), cfg=Config()), 'librarian')
+    update = owner_step(init_state('p2'), SimpleNamespace(kb_enabled=True,llm=LLM(), cfg=Config()), 'librarian')
     assert update['facts']['kb_relation']['evidence'][0]['tool_call_id'] == update['tool_log'][0]['id']
 
 
@@ -100,4 +100,205 @@ def test_owner_final_excludes_failed_tool_ids():
             jsonschema.validate(result, schema)
             return result
 
-    owner_step(init_state('p3'), SimpleNamespace(llm=LLM(), cfg=Config()), 'librarian')
+    owner_step(init_state('p3'), SimpleNamespace(kb_enabled=True,llm=LLM(), cfg=Config()), 'librarian')
+
+
+def test_gpt_oss_requests_low_thinking(monkeypatch):
+    class Client:
+        def __init__(self, **kwargs):
+            pass
+
+        def chat(self, **kwargs):
+            assert kwargs['model'] == 'gpt-oss:20b'
+            assert kwargs['think'] == 'low'
+            return SimpleNamespace(message=SimpleNamespace(content='{}'),
+                                   prompt_eval_count=1, eval_count=1)
+
+    monkeypatch.setattr('ollama.Client', Client)
+    result = OllamaLLM(Config()).complete('critic', 'p5', 'system', 'user',
+                                        {'type': 'object'}, tier='large')
+    assert result == {}
+
+
+def test_truncated_json_retry_gets_more_output_tokens(monkeypatch):
+    class Client:
+        def __init__(self, **kwargs):
+            self.calls = 0
+
+        def chat(self, **kwargs):
+            self.calls += 1
+            if self.calls == 1:
+                assert kwargs['options']['num_predict'] == 2048
+                return SimpleNamespace(message=SimpleNamespace(content=''),
+                                       done_reason='length', prompt_eval_count=10, eval_count=2048)
+            assert kwargs['options']['num_predict'] == 4096
+            return SimpleNamespace(message=SimpleNamespace(content='{}'),
+                                   done_reason='stop', prompt_eval_count=10, eval_count=100)
+
+    monkeypatch.setattr('ollama.Client', Client)
+    llm = OllamaLLM(Config())
+    assert llm.complete('critic', 'p5', 'system', 'user', {'type': 'object'}) == {}
+    assert llm.usage['calls'] == 2
+    assert llm.usage['output_tokens'] == 2148
+
+
+def test_malformed_json_retry_stays_bounded_and_reports_diagnostics(monkeypatch):
+    from core.llm import LLMError
+
+    class Client:
+        def __init__(self, **kwargs):
+            self.calls = 0
+
+        def chat(self, **kwargs):
+            self.calls += 1
+            assert self.calls <= 2
+            assert kwargs['options']['num_predict'] == 2048
+            return SimpleNamespace(message=SimpleNamespace(content=''),
+                                   done_reason='stop', prompt_eval_count=10, eval_count=25)
+
+    monkeypatch.setattr('ollama.Client', Client)
+    llm = OllamaLLM(Config())
+    with pytest.raises(LLMError, match='done_reason=stop, output_tokens=25, content_chars=0'):
+        llm.complete('critic', 'p5', 'system', 'user', {'type': 'object'})
+    assert llm.usage['calls'] == 2
+
+
+def test_empty_backend_response_unloads_before_bounded_recovery(monkeypatch):
+    class Client:
+        def __init__(self, **kwargs):
+            self.calls = 0
+            self.recovered = False
+
+        def chat(self, **kwargs):
+            assert kwargs['keep_alive'] == 0
+            self.calls += 1
+            if self.calls == 1:
+                return SimpleNamespace(message=SimpleNamespace(content=''), done_reason=None,
+                                       prompt_eval_count=None, eval_count=None)
+            assert self.recovered
+            return SimpleNamespace(message=SimpleNamespace(content='{}'), done_reason='stop',
+                                   prompt_eval_count=1, eval_count=1)
+
+        def generate(self, **kwargs):
+            assert kwargs == {'model': Config().model_for('reader.step', 'small'), 'keep_alive': 0}
+            self.recovered = True
+
+    monkeypatch.setattr('ollama.Client', Client)
+    llm = OllamaLLM(Config())
+    assert llm.complete('reader.step', 'p1', 'system', 'user', {'type': 'object'}) == {}
+    assert llm.client.calls == 2
+
+
+def test_repeated_backend_failure_quarantines_client(monkeypatch):
+    from core.llm import LLMBackendError
+
+    class Client:
+        def __init__(self, **kwargs):
+            self.calls = 0
+            self.unloads = 0
+
+        def chat(self, **kwargs):
+            self.calls += 1
+            return SimpleNamespace(message=SimpleNamespace(content=''), done_reason=None,
+                                   prompt_eval_count=None, eval_count=None)
+
+        def generate(self, **kwargs):
+            self.unloads += 1
+
+    monkeypatch.setattr('ollama.Client', Client)
+    llm = OllamaLLM(Config())
+    for role in ['reader.step', 'locator.step']:
+        with pytest.raises(LLMBackendError, match='empty backend response'):
+            llm.complete(role, 'p1', 'system', 'user', {'type': 'object'})
+    assert llm.client.calls == 2 and llm.client.unloads == 1
+
+
+def test_compute_error_does_not_use_thinking_fallback(monkeypatch):
+    import ollama
+    from core.llm import LLMBackendError
+
+    class Client:
+        def __init__(self, **kwargs):
+            self.calls = 0
+
+        def chat(self, **kwargs):
+            assert 'think' in kwargs
+            self.calls += 1
+            raise ollama.ResponseError('Compute error.', status_code=500)
+
+        def generate(self, **kwargs):
+            pass
+
+    monkeypatch.setattr('ollama.Client', Client)
+    llm = OllamaLLM(Config())
+    with pytest.raises(LLMBackendError, match='Compute error'):
+        llm.complete('reader.step', 'p1', 'system', 'user', {'type': 'object'})
+    assert llm.client.calls == 2
+
+
+def test_unsupported_thinking_option_still_falls_back(monkeypatch):
+    import ollama
+
+    class Client:
+        def __init__(self, **kwargs):
+            pass
+
+        def chat(self, **kwargs):
+            if 'think' in kwargs:
+                raise ollama.ResponseError('model does not support thinking', status_code=400)
+            return SimpleNamespace(message=SimpleNamespace(content='{}'),
+                                   prompt_eval_count=1, eval_count=1)
+
+    monkeypatch.setattr('ollama.Client', Client)
+    assert OllamaLLM(Config()).complete('planner', 'p1', 'system', 'user', {'type': 'object'}) == {}
+
+
+def test_model_calls_are_serialized_across_clients(monkeypatch):
+    import threading
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    active = 0
+    peak = 0
+    guard = threading.Lock()
+
+    class Client:
+        def __init__(self, **kwargs):
+            pass
+
+        def chat(self, **kwargs):
+            nonlocal active, peak
+            assert kwargs['keep_alive'] == 0
+            with guard:
+                active += 1
+                peak = max(peak, active)
+            time.sleep(0.02)
+            with guard:
+                active -= 1
+            return SimpleNamespace(message=SimpleNamespace(content='{}'),
+                                   prompt_eval_count=1, eval_count=1)
+
+    monkeypatch.setattr('ollama.Client', Client)
+    clients = [OllamaLLM(Config()), OllamaLLM(Config())]
+    start = threading.Barrier(2)
+    def run(client):
+        start.wait()
+        return client.complete('planner', 'p1', 'system', 'user', {'type': 'object'})
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        assert list(pool.map(run, clients)) == [{}, {}]
+    assert peak == 1
+
+
+@pytest.mark.parametrize('role', ['critic', 'critic.sources', 'critic.final', 'locator.step'])
+def test_local_critic_has_room_for_full_paper(monkeypatch, role):
+    requests = []
+    class Client:
+        def __init__(self, **kwargs):pass
+        def chat(self, **kwargs):
+            requests.append(kwargs)
+            return SimpleNamespace(message=SimpleNamespace(content='{}'),
+                                   prompt_eval_count=1, eval_count=1)
+    monkeypatch.setattr('ollama.Client', Client)
+    cfg = Config(backend='hybrid')
+    OllamaLLM(cfg).complete(role, 'p1', 'system', 'user', {'type':'object'})
+    assert requests[0]['options']['num_ctx'] == (65536 if role.startswith('critic') else 16384)

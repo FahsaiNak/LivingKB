@@ -1,0 +1,1722 @@
+{
+  "doi": "10.3389/fmicb.2019.02342",
+  "status": "pending_review",
+  "preparation": {
+    "doi": "10.3389/fmicb.2019.02342",
+    "paper_id": "10_3389_fmicb_2019_02342",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.3389/fmicb.2019.02342",
+    "version_checks": [],
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_3389_fmicb_2019_02342-a3c6c0e2",
+    "created_at": "2026-11-16T01:15:06+00:00",
+    "paper_id": "10_3389_fmicb_2019_02342",
+    "paper": {
+      "doi": "10.3389/fmicb.2019.02342",
+      "title": "Sensitivity of Commercially Available Influenza Rapid Diagnostic Tests in the 2018\u20132019 Influenza Season",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6797548/fullTextXML",
+      "retrieved_at": "2026-11-13T19:34:24Z",
+      "content_hash": "sha256:d6e36fc88c404755bbc2d67e3479ce532cbee7573449fe0f40f806fc1b5ec6a5"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: unresolved evidence or exclusion; curator must decide"
+    },
+    "proposed_label": "NA",
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "critic_disagreement",
+        "facts": [
+          "in_domain"
+        ],
+        "detail": "rejection label NA without Critic agreement"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "in_domain"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "human_review",
+      "tasks": []
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-2"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "on_request",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-2"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "no",
+        "evidence": [
+          {
+            "quote": "We examined the sensitivity of 23 IRDTs commercially available in the 2018\u20132019 influenza season (Table 1). All of the IRDTs tested employed an immunochromatographic method to detect seasonal influenza A and B viruses.",
+            "section": "Results and Discussion"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "model_only",
+        "evidence": [
+          {
+            "quote": "The sensitivity of the IRDTs was primarily determined by the binding kinetics of the monoclonal antibody used in the IRDT.",
+            "section": "Results and Discussion"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "aggregate",
+        "evidence": [
+          {
+            "quote": "The average minimum virus titer required for a positive reaction in two examinations is shown in the tables.",
+            "section": "Materials and Methods"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "missing",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "on_request",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "Materials and Methods",
+          "table": "TABLE 1",
+          "relevance_quote": "TABLE 1.** Influenza rapid diagnosis tests (IRDTs) evaluated in this study.",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "No individual-level pathogen kinetics data; only information about IRDTs and their manufacturers."
+        },
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Materials and Methods",
+          "table": "TABLE 2",
+          "relevance_quote": "TABLE 2.** Influenza virus isolates used in this study.",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "No individual-level pathogen kinetics data; only information about virus isolates and their propagation."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "table",
+          "section": "Results and Discussion",
+          "table": "TABLE 3",
+          "relevance_quote": "TABLE 3.** Sensitivity of IRDTs for seasonal influenza A and B virusesa .",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "No individual-level pathogen kinetics data; only information about the sensitivity of IRDTs for different virus strains."
+        },
+        {
+          "source_id": "paper-3",
+          "format": "table",
+          "section": "Results and Discussion",
+          "table": "TABLE 4",
+          "relevance_quote": "TABLE 4.** Sensitivity of IRDTs for H5 and H7 virusesa .",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "No individual-level pathogen kinetics data; only information about the sensitivity of IRDTs for different virus strains."
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "Materials and Methods",
+          "table": "TABLE 1",
+          "relevance_quote": "TABLE 1.** Influenza rapid diagnosis tests (IRDTs) evaluated in this study.",
+          "head": [
+            [
+              "IRDT",
+              "Manufacturer",
+              "Country of origin of IRDT",
+              "Formata",
+              "Input ratiob (%)",
+              "Minutes to assessc"
+            ],
+            [
+              "Statmark FLU Stick-N",
+              "Nichirei Biosciences",
+              "Japan",
+              "Test strip",
+              "100",
+              "1\u20135"
+            ],
+            [
+              "RapidTesta colorFLU stick",
+              "Sekisui Medical",
+              "United States",
+              "Test strip",
+              "100",
+              "2\u201310"
+            ],
+            [
+              "QuickVue Rapid SP influ",
+              "DS Pharma Biomedical",
+              "United States",
+              "Test strip",
+              "100",
+              "10"
+            ],
+            [
+              "Clearview Exact Influenza A&B",
+              "Alere Medical",
+              "United States",
+              "Test strip",
+              "100",
+              "8"
+            ],
+            [
+              "Espline Influenza A&B-N",
+              "Fujirebio",
+              "Japan",
+              "Well",
+              "6.7",
+              "15"
+            ],
+            [
+              "ImmunoAce Flu",
+              "Tauns Laboratories",
+              "Japan",
+              "Well",
+              "12.5",
+              "3\u20135"
+            ],
+            [
+              "Brightpoc Flu",
+              "Nichirei Biosciences",
+              "Japan",
+              "Well",
+              "13.8",
+              "1\u201310"
+            ],
+            [
+              "Immunofine FLU",
+              "Nichirei Biosciences",
+              "Japan",
+              "Well",
+              "13.8",
+              "1\u20135"
+            ],
+            [
+              "QuickNavi Flu",
+              "Denka Seiken",
+              "Japan",
+              "Well",
+              "10",
+              "8"
+            ],
+            [
+              "QuickNavi-Flu + RSV",
+              "Denka Seiken",
+              "Japan",
+              "Well",
+              "10",
+              "8"
+            ],
+            [
+              "Prorast Flu One",
+              "Adtec",
+              "Japan",
+              "Well",
+              "16.7",
+              "8"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Materials and Methods",
+          "table": "TABLE 2",
+          "relevance_quote": "TABLE 2.** Influenza virus isolates used in this study.",
+          "head": [
+            [
+              "Classification",
+              "Virus strain",
+              "Abbreviationb",
+              "Propagated in"
+            ],
+            [
+              "Seasonal H1N1pdm09",
+              "A/Tokyo/UT-HP013/2016",
+              "H1-1",
+              "MDCK cells"
+            ],
+            [
+              "",
+              "A/Tokyo/UT-BB131/2017",
+              "H1-2",
+              "MDCK cells"
+            ],
+            [
+              "",
+              "A/Tokyo/UT001-1/2018",
+              "H1-3",
+              "MDCK cells"
+            ],
+            [
+              "Seasonal H3N2",
+              "A/Tokyo/UT-HP022/2016",
+              "H3-1",
+              "MDCK cells"
+            ],
+            [
+              "",
+              "A/Tokyo/UT-HP036/2017",
+              "H3-2",
+              "AX4 cells"
+            ],
+            [
+              "",
+              "A/Tokyo/UT002-1/2018",
+              "H3-3",
+              "MDCK cells"
+            ],
+            [
+              "Seasonal B/Victoria",
+              "B/Tokyo/UT-HP009/2016",
+              "Vic-1",
+              "MDCK cells"
+            ],
+            [
+              "",
+              "B/Tokyo/UT-DA25-2/2017",
+              "Vic-2",
+              "MDCK cells"
+            ],
+            [
+              "",
+              "B/Tokyo/UT-WD028/2018",
+              "Vic-3",
+              "MDCK cells"
+            ],
+            [
+              "Seasonal B/Yamagata",
+              "B/Tokyo/UT-HP005/2016",
+              "Yam-1",
+              "MDCK cells"
+            ],
+            [
+              "",
+              "B/Tokyo/UT-HP053/2017",
+              "Yam-2",
+              "MDCK cells"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "table",
+          "section": "Results and Discussion",
+          "table": "TABLE 3",
+          "relevance_quote": "TABLE 3.** Sensitivity of IRDTs for seasonal influenza A and B virusesa .",
+          "head": [
+            [
+              "IRDT",
+              "Minimum virus titer (log10 TCID50/100 \u03bcl) for a positive result with",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "H1-1",
+              "H1-2",
+              "H1-3",
+              "H3-1",
+              "H3-2",
+              "H3-3",
+              "Vic-1",
+              "Vic-2",
+              "Vic-3",
+              "Yam-1",
+              "Yam-2",
+              "Yam-3"
+            ],
+            [
+              "Statmark FLU Stick-N",
+              "4",
+              "5",
+              "3",
+              "5",
+              "6",
+              "5",
+              "5",
+              "4",
+              "4",
+              "5",
+              "5",
+              "4"
+            ],
+            [
+              "RapidTesta colorFLU stick",
+              "4",
+              "4",
+              "3",
+              "5",
+              "6",
+              "5",
+              "5",
+              "4",
+              "4",
+              "4",
+              "4",
+              "3"
+            ],
+            [
+              "QuickVue Rapid SP influ",
+              "4",
+              "5",
+              "3",
+              "5",
+              "5",
+              "5",
+              "5",
+              "4",
+              "4",
+              "4",
+              "4",
+              "3"
+            ],
+            [
+              "Clearview Exact Influenza A&B",
+              "4",
+              "4",
+              "3",
+              "5",
+              "6",
+              "5",
+              "4",
+              "3",
+              "3",
+              "3",
+              "3",
+              "3"
+            ],
+            [
+              "Espline Influenza A&B-N",
+              "4",
+              "4",
+              "2",
+              "4",
+              "5",
+              "4",
+              "4",
+              "3",
+              "4",
+              "4",
+              "3.5",
+              "3"
+            ],
+            [
+              "ImmunoAce Flu",
+              "4",
+              "4",
+              "2",
+              "5",
+              "6",
+              "4.5",
+              "4.5",
+              "3.5",
+              "4",
+              "4",
+              "4",
+              "3"
+            ],
+            [
+              "Brightpoc Flu",
+              "4",
+              "4",
+              "3",
+              "5",
+              "6",
+              "5",
+              "5",
+              "4",
+              "4",
+              "4",
+              "4",
+              "4"
+            ],
+            [
+              "Immunofine FLU",
+              "4",
+              "4",
+              "3",
+              "5",
+              "6",
+              "5",
+              "5",
+              "4",
+              "4.5",
+              "4",
+              "4",
+              "3"
+            ],
+            [
+              "QuickNavi Flu",
+              "4",
+              "4",
+              "3",
+              "5",
+              "6",
+              "5",
+              "6",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5"
+            ],
+            [
+              "QuickNavi-Flu + RSV",
+              "4",
+              "4",
+              "3",
+              "5",
+              "6",
+              "5",
+              "6",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-3",
+          "format": "table",
+          "section": "Results and Discussion",
+          "table": "TABLE 4",
+          "relevance_quote": "TABLE 4.** Sensitivity of IRDTs for H5 and H7 virusesa .",
+          "head": [
+            [
+              "IRDT",
+              "Minimum virus titer (log10 TCID50/100 \u03bcl) for a positive result with",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "H5-1",
+              "H5-2",
+              "H5-3",
+              "H5-4",
+              "H5-5",
+              "H7-1",
+              "H7-2",
+              "H7-3"
+            ],
+            [
+              "Statmark FLU Stick-N",
+              "5",
+              "5",
+              "6",
+              "6",
+              "4",
+              "5",
+              "6",
+              "3.5"
+            ],
+            [
+              "RapidTesta colorFLU stick",
+              "5",
+              "5",
+              "6",
+              "6",
+              "4",
+              "5",
+              "5",
+              "3"
+            ],
+            [
+              "QuickVue Rapid SP influ",
+              "5",
+              "4",
+              "6",
+              "6",
+              "4",
+              "5",
+              "5",
+              "3"
+            ],
+            [
+              "Clearview Exact Influenza A&B",
+              "5",
+              "4",
+              "6",
+              "5.5",
+              "4",
+              "4",
+              "5",
+              "3"
+            ],
+            [
+              "Espline Influenza A&B-N",
+              "5",
+              "4",
+              "5",
+              "5",
+              "4",
+              "4",
+              "5",
+              "3"
+            ],
+            [
+              "ImmunoAce Flu",
+              "5",
+              "4",
+              "6",
+              "6",
+              "4",
+              "4.5",
+              "5",
+              "3"
+            ],
+            [
+              "Brightpoc Flu",
+              "5",
+              "4",
+              "6",
+              "6",
+              "4",
+              "5",
+              "5",
+              "3"
+            ],
+            [
+              "Immunofine FLU",
+              "5",
+              "4",
+              "6",
+              "6",
+              "4",
+              "5",
+              "5",
+              "3"
+            ],
+            [
+              "QuickNavi Flu",
+              "4",
+              "4",
+              "5",
+              "5",
+              "4",
+              "4",
+              "5",
+              "3"
+            ],
+            [
+              "QuickNavi-Flu + RSV",
+              "4.5",
+              "4",
+              "5",
+              "5",
+              "4",
+              "4.5",
+              "5",
+              "3"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "The table lists IRDTs and their properties, but no individual-level pathogen kinetics are present."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "The table lists virus isolates and their properties, but no individual-level pathogen kinetics are present."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "individual_kinetics",
+          "id_column": "IRDT",
+          "time_column": "Minimum virus titer (log10 TCID50/100 \u03bcl) for a positive result with",
+          "value_column": "Minimum virus titer (log10 TCID50/100 \u03bcl) for a positive result with",
+          "reason": "The table contains individual-level measurements of virus titer for different IRDTs, representing pathogen load over time."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "individual_kinetics",
+          "id_column": "IRDT",
+          "time_column": "Minimum virus titer (log10 TCID50/100 \u03bcl) for a positive result with",
+          "value_column": "Minimum virus titer (log10 TCID50/100 \u03bcl) for a positive result with",
+          "reason": "The table contains individual-level measurements of virus titer for different IRDTs, representing pathogen load over time."
+        },
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "No individual-level pathogen kinetics data; only information about IRDTs and their manufacturers."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "No individual-level pathogen kinetics data; only information about virus isolates and their propagation."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "No individual-level pathogen kinetics data; only information about the sensitivity of IRDTs for different virus strains."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "other",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "No individual-level pathogen kinetics data; only information about the sensitivity of IRDTs for different virus strains."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.3389/fmicb.2019.02342",
+            "error": "dataset URL must use HTTPS on a supported public repository host"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "table",
+            "section": "Materials and Methods",
+            "table": "TABLE 1",
+            "relevance_quote": "TABLE 1.** Influenza rapid diagnosis tests (IRDTs) evaluated in this study."
+          },
+          {
+            "source_id": "paper-1",
+            "format": "table",
+            "section": "Materials and Methods",
+            "table": "TABLE 2",
+            "relevance_quote": "TABLE 2.** Influenza virus isolates used in this study."
+          },
+          {
+            "source_id": "paper-2",
+            "format": "table",
+            "section": "Results and Discussion",
+            "table": "TABLE 3",
+            "relevance_quote": "TABLE 3.** Sensitivity of IRDTs for seasonal influenza A and B virusesa ."
+          },
+          {
+            "source_id": "paper-3",
+            "format": "table",
+            "section": "Results and Discussion",
+            "table": "TABLE 4",
+            "relevance_quote": "TABLE 4.** Sensitivity of IRDTs for H5 and H7 virusesa ."
+          }
+        ]
+      },
+      "last_replan": 0,
+      "last_new_previews": 4,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.3389/fmicb.2019.02342",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {},
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Not applicable; no individual-level data are reported.",
+        "evidence": [
+          {
+            "quote": "The average minimum virus titer required for a positive reaction in two examinations is shown in the tables.",
+            "section": "Materials and Methods",
+            "tool_call_id": "reader-0-2"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "Not applicable; no StudyID is reported.",
+        "evidence": [
+          {
+            "quote": "We examined the sensitivity of 23 IRDTs commercially available in the 2018\u20132019 influenza season (Table 1).",
+            "section": "Results and Discussion",
+            "tool_call_id": "reader-0-3"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {},
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "Pathogen",
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "ineligible",
+        "label": "NA",
+        "rule": "R1: not in domain",
+        "deciding": [
+          "in_domain"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "on_request",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [],
+      "stop_reason": "no_remaining_targeted_gap"
+    },
+    "human_tasks": [
+      {
+        "type": "curator_review",
+        "status": "pending",
+        "question": "Proposed label NA (R0: unresolved evidence or exclusion; curator must decide). Reason for review: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending. Accept NA, or give the correct label?\nEvidence:\n- in_domain = no (owner: reader); evidence: quote: \"We examined the sensitivity of 23 IRDTs commercially available in the 2018\u20132019 influenza season (Table 1). All of the IRDTs tested employed an immunochromatographic method to detect seasonal influenza A and B viruses.\"\nVerified data-coverage assessment: {\"mode\": \"creation\", \"status\": \"not_assessed\", \"kb_check\": \"skipped\", \"reason\": \"no_kb_index_provided\", \"verified\": false, \"critic_confirmed\": false, \"additional_data\": \"unknown\", \"matches\": [], \"issues\": []}"
+      }
+    ],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "Necessary field Pathogen is missing",
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing",
+      "Proposed label NA (R0: unresolved evidence or exclusion; curator must decide). Reason for review: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending. Accept NA, or give the correct label?"
+    ],
+    "confidence": {
+      "score": 0.9,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 0,
+        "critic_agreed": false,
+        "unsupported_facts": 0,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "rejection label NA without Critic agreement",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "Proposed label NA (R0: unresolved evidence or exclusion; curator must decide). Reason for review: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending. Accept NA, or give the correct label?\nEvidence:\n- in_domain = no (owner: reader); evidence: quote: \"We examined the sensitivity of 23 IRDTs commercially available in the 2018\u20132019 influenza season (Table 1). All of the IRDTs tested employed an immunochromatographic method to detect seasonal influenza A and B viruses.\"\nVerified data-coverage assessment: {\"mode\": \"creation\", \"status\": \"not_assessed\", \"kb_check\": \"skipped\", \"reason\": \"no_kb_index_provided\", \"verified\": false, \"critic_confirmed\": false, \"additional_data\": \"unknown\", \"matches\": [], \"issues\": []}",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 22,
+      "by_model": {
+        "qwen3:8b": 12,
+        "qwen3:14b": 8,
+        "gpt-oss:20b": 2
+      },
+      "prompt_tokens": 73099,
+      "output_tokens": 3452,
+      "seconds": 163.13061618804932
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 0,
+      "reflections": [],
+      "debate": [
+        {
+          "round": 0,
+          "cycle": 0,
+          "critic": [
+            {
+              "fact": "in_domain",
+              "position": "challenge",
+              "proposed_value": "no",
+              "evidence": [
+                {
+                  "quote": "We examined the sensitivity of 23 IRDTs commercially available in the 2018\u20132019 influenza season (Table 1). All of the IRDTs tested employed an immunochromatographic method to detect seasonal influenza A and B viruses.",
+                  "section": "Results and Discussion"
+                }
+              ],
+              "argument": "The study evaluates diagnostic test sensitivity using serial dilutions of virus stocks, not measuring pathogen load in individual hosts or vectors over time. Therefore, it does not meet the OPKC domain of longitudinal pathogen kinetics."
+            },
+            {
+              "fact": "empirical",
+              "position": "challenge",
+              "proposed_value": "model_only",
+              "evidence": [
+                {
+                  "quote": "The raw data supporting the conclusions of this manuscript will be made available by the authors, without undue reservation, to any qualified researcher.",
+                  "section": "Data Availability Statement"
+                }
+              ],
+              "argument": "The study presents new experimental data on test sensitivity, but the data are aggregated per test and virus dilution, not individual-level longitudinal measurements. This constitutes model fitting or simulation of test performance rather than empirical longitudinal pathogen load data."
+            },
+            {
+              "fact": "granularity",
+              "position": "challenge",
+              "proposed_value": "aggregate",
+              "evidence": [
+                {
+                  "quote": "The detection limit of the IRDTs for seasonal H1N1pdm09 and H3N2 viruses ranged from 101 to 106 TCID50 per 100 \u03bcl (Table 3).",
+                  "section": "Results and Discussion"
+                }
+              ],
+              "argument": "All measurements are summarized as minimum virus titers per test, representing aggregate data rather than individual-level longitudinal observations."
+            },
+            {
+              "fact": "data_exists",
+              "position": "challenge",
+              "proposed_value": "no",
+              "evidence": [
+                {
+                  "quote": "The raw data supporting the conclusions of this manuscript will be made available by the authors, without undue reservation, to any qualified researcher.",
+                  "section": "Data Availability Statement"
+                }
+              ],
+              "argument": "No individual-level data are provided or indicated as available; the data are presented only in aggregated tables."
+            },
+            {
+              "fact": "access",
+              "position": "challenge",
+              "proposed_value": "unknown",
+              "evidence": [
+                {
+                  "quote": "The raw data supporting the conclusions of this manuscript will be made available by the authors, without undue reservation, to any qualified researcher.",
+                  "section": "Data Availability Statement"
+                }
+              ],
+              "argument": "While the authors claim availability, no public repository or direct link is provided, and the statement alone does not confirm accessible data."
+            },
+            {
+              "fact": "kb_relation",
+              "position": "agree",
+              "proposed_value": "same_doi",
+              "evidence": [
+                {
+                  "quote": "The raw data supporting the conclusions of this manuscript will be made available by the authors, without undue reservation, to any qualified researcher.",
+                  "section": "Data Availability Statement"
+                }
+              ],
+              "argument": "The paper\u2019s DOI matches the source DOI referenced in the data availability statement, indicating a same_doi relationship."
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "cycle": 0,
+          "owner": "reader",
+          "responses": [
+            {
+              "fact": "in_domain",
+              "value": "no",
+              "changed": false,
+              "evidence": [
+                {
+                  "quote": "We examined the sensitivity of 23 IRDTs commercially available in the 2018\u20132019 influenza season (Table 1). All of the IRDTs tested employed an immunochromatographic method to detect seasonal influenza A and B viruses.",
+                  "section": "Results and Discussion"
+                }
+              ],
+              "argument": "The study evaluates diagnostic test sensitivity using serial dilutions of virus stocks, not measuring pathogen load in individual hosts or vectors over time. Therefore, it does not meet the OPKC domain of longitudinal pathogen kinetics."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "cycle": 0,
+          "critic": [
+            {
+              "fact": "in_domain",
+              "position": "agree",
+              "proposed_value": "no",
+              "evidence": [
+                {
+                  "quote": "We examined the sensitivity of 23 IRDTs commercially available in the 2018\u20132019 influenza season (Table 1). All of the IRDTs tested employed an immunochromatographic method to detect seasonal influenza A and B viruses.",
+                  "section": "Results and Discussion"
+                }
+              ],
+              "argument": "The study evaluates diagnostic test sensitivity using serial dilutions of virus stocks, not measuring pathogen load in individual hosts or vectors over time. Therefore, it does not meet the OPKC domain of longitudinal pathogen kinetics."
+            }
+          ]
+        }
+      ]
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "methods"
+        },
+        "result": {
+          "error": "no section 'methods'",
+          "sections": [
+            "Title",
+            "Abstract",
+            "Introduction",
+            "Materials and Methods",
+            "Results and Discussion",
+            "Author Contributions",
+            "Conflict of Interest",
+            "Acknowledgements",
+            "Data Availability Statement",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Data Availability Statement"
+        },
+        "result": "The raw data supporting the conclusions of this manuscript will be made available by the authors, without undue reservation, to any qualified researcher."
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [],
+          "data_availability_statement": "The raw data supporting the conclusions of this manuscript will be made available by the authors, without undue reservation, to any qualified researcher."
+        }
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://doi.org/10.3389/fmicb.2019.02342"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.3389/fmicb.2019.02342",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results and Discussion"
+        },
+        "result": "We examined the sensitivity of 23 IRDTs commercially available in the 2018\u20132019 influenza season (Table 1). All of the IRDTs tested employed an immunochromatographic method to detect seasonal influenza A and B viruses. Therefore, the sensitivity of the IRDTs was primarily determined by the binding kinetics of the monoclonal antibody used in the IRDT. RapidTesta FLU\u22c5NEXT uses a rat monoclonal antibody against the nucleoprotein (NP) of influenza A virus, whereas the others use mouse monoclonal antibodies against the NPs of influenza A and B viruses. Because the epitopes of these monoclonal antibodies on the NP of influenza A virus are conserved among influenza A viruses, 19 of the 23 IRDTs (the exceptions being QuickNavi Flu, QuickNavi-Flu + RSV, Nanotrap Flu A\u22c5B, and QuickNavi Flu2) claim to be able to detect several animal influenza A viruses, including subtypes H1 through H16, in their appendixes. Although amino acid substitutions in NP are found less frequently than those in HA, NP mutations do occur in seasonal influenza viruses and may affect the sensitivity of IRDTs.\n\nThe composition of the lysis buffer, the proportion of sample in the analyte, and the method used to visualize the result also affect the sensitivity. The proportion of sample in the analyte is heavily determined by the format of the IRDT; that is, whether it has the test strip format or the well format (Format column, Table 1). The entire test sample can be utilized with the test strip format, whereas the input ratio of the test samples is limited to between 6.7 and 30% for the well format (Input ratio column, Table 1). The method for visualization of the results also differs among the 23 IRDTs: Espline Influenza A&B-N uses alkaline phosphatase and its substrate, Spotchem FLORA FluAB uses a fluorescent latex microsphere, Sofia Influenza A + B FIA uses europium, and the others use gold-, gold plus silver-, gold plus platinum-, or latex-non-fluorescent microspheres for visualization of the immune-complex. The visualized results are assessed by a specific analyzer for QuickNavi Flu2, BD Veritor System Flu, Fuji dri-chem immuno AG cartridge FluAB, Spotchem FLORA FluAB, and Sofia Influenza A + B FIA; the human eye is used for the others (Table 1). All 23 IRDTs requires 1\u201315 min to complete each test.\n\nWe examined the sensitivity of these 23 IRDTs for each of three isolates of H1N1pdm09, H3N2, B/Victoria-lineage, and B/Yamagata-lineage isolated between 2016 and 2018 (Table 2). The detection limit of the IRDTs for seasonal H1N1pdm09 and H3N2 viruses ranged from 101 to 106 TCID50 per 100 \u03bcl (Table 3). The sensitivity for H3N2 viruses tended to be lower than that for H1N1pdm09 viruses. A similar trend was observed in our previous reports (Sakai-Tagawa et al., 2014, 2017). The detection limit of the IRDTs tested for the B/Victoria- and B/Yamagata-lineages ranged from 102 to 106 TCID50 per 100 \u03bcl (Table 3). All tested IRDTs possessed similar sensitivity for B/Victoria- and B/Yamagata-lin"
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "url": "https://doi.org/10.3389/fmicb.2019.02342",
+          "file": "",
+          "section": "Data Availability Statement",
+          "table": "",
+          "figure": "",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "relevance_quote": "The raw data supporting the conclusions of this manuscript will be made available by the authors, without undue reservation, to any qualified researcher."
+        },
+        "result": {
+          "status": "unverified",
+          "reason": "named table/figure caption not found in the validated paper"
+        }
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results and Discussion"
+        },
+        "result": "We examined the sensitivity of 23 IRDTs commercially available in the 2018\u20132019 influenza season (Table 1). All of the IRDTs tested employed an immunochromatographic method to detect seasonal influenza A and B viruses. Therefore, the sensitivity of the IRDTs was primarily determined by the binding kinetics of the monoclonal antibody used in the IRDT. RapidTesta FLU\u22c5NEXT uses a rat monoclonal antibody against the nucleoprotein (NP) of influenza A virus, whereas the others use mouse monoclonal antibodies against the NPs of influenza A and B viruses. Because the epitopes of these monoclonal antibodies on the NP of influenza A virus are conserved among influenza A viruses, 19 of the 23 IRDTs (the exceptions being QuickNavi Flu, QuickNavi-Flu + RSV, Nanotrap Flu A\u22c5B, and QuickNavi Flu2) claim to be able to detect several animal influenza A viruses, including subtypes H1 through H16, in their appendixes. Although amino acid substitutions in NP are found less frequently than those in HA, NP mutations do occur in seasonal influenza viruses and may affect the sensitivity of IRDTs.\n\nThe composition of the lysis buffer, the proportion of sample in the analyte, and the method used to visualize the result also affect the sensitivity. The proportion of sample in the analyte is heavily determined by the format of the IRDT; that is, whether it has the test strip format or the well format (Format column, Table 1). The entire test sample can be utilized with the test strip format, whereas the input ratio of the test samples is limited to between 6.7 and 30% for the well format (Input ratio column, Table 1). The method for visualization of the results also differs among the 23 IRDTs: Espline Influenza A&B-N uses alkaline phosphatase and its substrate, Spotchem FLORA FluAB uses a fluorescent latex microsphere, Sofia Influenza A + B FIA uses europium, and the others use gold-, gold plus silver-, gold plus platinum-, or latex-non-fluorescent microspheres for visualization of the immune-complex. The visualized results are assessed by a specific analyzer for QuickNavi Flu2, BD Veritor System Flu, Fuji dri-chem immuno AG cartridge FluAB, Spotchem FLORA FluAB, and Sofia Influenza A + B FIA; the human eye is used for the others (Table 1). All 23 IRDTs requires 1\u201315 min to complete each test.\n\nWe examined the sensitivity of these 23 IRDTs for each of three isolates of H1N1pdm09, H3N2, B/Victoria-lineage, and B/Yamagata-lineage isolated between 2016 and 2018 (Table 2). The detection limit of the IRDTs for seasonal H1N1pdm09 and H3N2 viruses ranged from 101 to 106 TCID50 per 100 \u03bcl (Table 3). The sensitivity for H3N2 viruses tended to be lower than that for H1N1pdm09 viruses. A similar trend was observed in our previous reports (Sakai-Tagawa et al., 2014, 2017). The detection limit of the IRDTs tested for the B/Victoria- and B/Yamagata-lineages ranged from 102 to 106 TCID50 per 100 \u03bcl (Table 3). All tested IRDTs possessed similar sensitivity for B/Victoria- and B/Yamagata-lin"
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Introduction",
+          "Materials and Methods",
+          "Results and Discussion",
+          "Author Contributions",
+          "Conflict of Interest",
+          "Acknowledgements",
+          "Data Availability Statement",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Materials and Methods"
+        },
+        "result": "### Diagnostic Tests\n\nThe 23 IRDTs listed in Table 1 were evaluated for reactivity and sensitivity according to the manufacturers\u2019 procedures. The lysis buffers that were included in the IRDTs were used for the evaluations. The average minimum virus titer required for a positive reaction in two examinations is shown in the tables.\n\n**TABLE 1.** Influenza rapid diagnosis tests (IRDTs) evaluated in this study.\n\n| IRDT | Manufacturer | Country of origin of IRDT | Formata | Input ratiob (%) | Minutes to assessc |\n|---|---|---|---|---|---|\n| Statmark FLU Stick-N | Nichirei Biosciences | Japan | Test strip | 100 | 1\u20135 |\n| RapidTesta colorFLU stick | Sekisui Medical | United States | Test strip | 100 | 2\u201310 |\n| QuickVue Rapid SP influ | DS Pharma Biomedical | United States | Test strip | 100 | 10 |\n| Clearview Exact Influenza A&B | Alere Medical | United States | Test strip | 100 | 8 |\n| Espline Influenza A&B-N | Fujirebio | Japan | Well | 6.7 | 15 |\n| ImmunoAce Flu | Tauns Laboratories | Japan | Well | 12.5 | 3\u20135 |\n| Brightpoc Flu | Nichirei Biosciences | Japan | Well | 13.8 | 1\u201310 |\n| Immunofine FLU | Nichirei Biosciences | Japan | Well | 13.8 | 1\u20135 |\n| QuickNavi Flu | Denka Seiken | Japan | Well | 10 | 8 |\n| QuickNavi-Flu + RSV | Denka Seiken | Japan | Well | 10 | 8 |\n| Prorast Flu One | Adtec | Japan | Well | 16.7 | 8 |\n| Finevision Influenza | Alere Medical | United States | Well | 10 | 5 |\n| Nanotrap Flu A\u22c5B | Rohto Pharmaceutical | Japan | Well | 8.3 | 3\u20138 |\n| Quick Chaser Flu A, B (Type H) | Mizuho Medy | Japan | Well | 25 | 5\u201310 |\n| Alsonic Flu | Alfresa pharma | Japan | Well | 10 | 5 |\n| Primecheck Flu (Type S) | Alfresa pharma | Japan | Well | 20.8 | 3\u201310 |\n| RapidTesta FLU\u22c5NEXT | Sekisui Medical | United States | Well | 24 | 15 |\n| Spotchem i-Line FluAB-S | Arkray-factory | Japan | Well | 8.75 | 1\u201310 |\n| QuickNavi Flu2 | Denka Seiken | Japan | Well + Analyzer | 10 | 5 |\n| BD Veritor System Flu | Becton Dickinson | United States | Well + Analyzer | 13.3 | 5\u201310 |\n| Fuji dri-chem immuno AG cartridge FluAB | Mizuho Medy | Japan | Well + Analyzer | 21.4 | 3\u201310 |\n| Spotchem FLORA FluAB | Arkray-factory | Japan | Well + Analyzer | 13.6 | 1.5\u201310 |\n| Sofia Influenza A + B FIA | DS Pharma Biomedical | United States | Well + Analyzer | 30 | 15 |\n\na All IRDTs examined were divided into two types based on their format: (i) test strip format, in which a test strip is dipped into the lysed sample and the reaction occurs on the strip; or (ii) well format, in which the lysed sample is dropped into the well and the reaction occurs inside a covered plastic body. \u201c+ Analyzer\u201d means that these IRDTs need an analyzer to evaluate the result. b For all tested IRDTs, the test samples (100 \u03bcl) were mixed with lysis buffer (A). All or part of the lysed sample (B) was subjected to the assay. Input ratios were calculated using the following formula: volume B/(100 \u03bcl + volume A) \u00d7 100. c The time required to obtain the results is based on the individual manufacturer\u2019s in"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results and Discussion"
+        },
+        "result": "We examined the sensitivity of 23 IRDTs commercially available in the 2018\u20132019 influenza season (Table 1). All of the IRDTs tested employed an immunochromatographic method to detect seasonal influenza A and B viruses. Therefore, the sensitivity of the IRDTs was primarily determined by the binding kinetics of the monoclonal antibody used in the IRDT. RapidTesta FLU\u22c5NEXT uses a rat monoclonal antibody against the nucleoprotein (NP) of influenza A virus, whereas the others use mouse monoclonal antibodies against the NPs of influenza A and B viruses. Because the epitopes of these monoclonal antibodies on the NP of influenza A virus are conserved among influenza A viruses, 19 of the 23 IRDTs (the exceptions being QuickNavi Flu, QuickNavi-Flu + RSV, Nanotrap Flu A\u22c5B, and QuickNavi Flu2) claim to be able to detect several animal influenza A viruses, including subtypes H1 through H16, in their appendixes. Although amino acid substitutions in NP are found less frequently than those in HA, NP mutations do occur in seasonal influenza viruses and may affect the sensitivity of IRDTs.\n\nThe composition of the lysis buffer, the proportion of sample in the analyte, and the method used to visualize the result also affect the sensitivity. The proportion of sample in the analyte is heavily determined by the format of the IRDT; that is, whether it has the test strip format or the well format (Format column, Table 1). The entire test sample can be utilized with the test strip format, whereas the input ratio of the test samples is limited to between 6.7 and 30% for the well format (Input ratio column, Table 1). The method for visualization of the results also differs among the 23 IRDTs: Espline Influenza A&B-N uses alkaline phosphatase and its substrate, Spotchem FLORA FluAB uses a fluorescent latex microsphere, Sofia Influenza A + B FIA uses europium, and the others use gold-, gold plus silver-, gold plus platinum-, or latex-non-fluorescent microspheres for visualization of the immune-complex. The visualized results are assessed by a specific analyzer for QuickNavi Flu2, BD Veritor System Flu, Fuji dri-chem immuno AG cartridge FluAB, Spotchem FLORA FluAB, and Sofia Influenza A + B FIA; the human eye is used for the others (Table 1). All 23 IRDTs requires 1\u201315 min to complete each test.\n\nWe examined the sensitivity of these 23 IRDTs for each of three isolates of H1N1pdm09, H3N2, B/Victoria-lineage, and B/Yamagata-lineage isolated between 2016 and 2018 (Table 2). The detection limit of the IRDTs for seasonal H1N1pdm09 and H3N2 viruses ranged from 101 to 106 TCID50 per 100 \u03bcl (Table 3). The sensitivity for H3N2 viruses tended to be lower than that for H1N1pdm09 viruses. A similar trend was observed in our previous reports (Sakai-Tagawa et al., 2014, 2017). The detection limit of the IRDTs tested for the B/Victoria- and B/Yamagata-lineages ranged from 102 to 106 TCID50 per 100 \u03bcl (Table 3). All tested IRDTs possessed similar sensitivity for B/Victoria- and B/Yamagata-lin"
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.3389/fmicb.2019.02342",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "table",
+              "section": "Materials and Methods",
+              "table": "TABLE 1",
+              "relevance_quote": "TABLE 1.** Influenza rapid diagnosis tests (IRDTs) evaluated in this study."
+            },
+            {
+              "source_id": "paper-1",
+              "format": "table",
+              "section": "Materials and Methods",
+              "table": "TABLE 2",
+              "relevance_quote": "TABLE 2.** Influenza virus isolates used in this study."
+            },
+            {
+              "source_id": "paper-2",
+              "format": "table",
+              "section": "Results and Discussion",
+              "table": "TABLE 3",
+              "relevance_quote": "TABLE 3.** Sensitivity of IRDTs for seasonal influenza A and B virusesa ."
+            },
+            {
+              "source_id": "paper-3",
+              "format": "table",
+              "section": "Results and Discussion",
+              "table": "TABLE 4",
+              "relevance_quote": "TABLE 4.** Sensitivity of IRDTs for H5 and H7 virusesa ."
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-inspect-2",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results and Discussion",
+          "table": "TABLE 3",
+          "relevance_quote": "TABLE 3.** Sensitivity of IRDTs for seasonal influenza A and B virusesa .",
+          "id_column": "IRDT",
+          "time_column": "Minimum virus titer (log10 TCID50/100 \u03bcl) for a positive result with",
+          "value_column": "Minimum virus titer (log10 TCID50/100 \u03bcl) for a positive result with"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_3389_fmicb_2019_02342",
+            "section": "Results and Discussion",
+            "table": "TABLE 3"
+          },
+          "preview": [
+            [
+              "IRDT",
+              "Minimum virus titer (log10 TCID50/100 \u03bcl) for a positive result with",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "H1-1",
+              "H1-2",
+              "H1-3",
+              "H3-1",
+              "H3-2",
+              "H3-3",
+              "Vic-1",
+              "Vic-2",
+              "Vic-3",
+              "Yam-1",
+              "Yam-2",
+              "Yam-3"
+            ],
+            [
+              "Statmark FLU Stick-N",
+              "4",
+              "5",
+              "3",
+              "5",
+              "6",
+              "5",
+              "5",
+              "4",
+              "4",
+              "5",
+              "5",
+              "4"
+            ],
+            [
+              "RapidTesta colorFLU stick",
+              "4",
+              "4",
+              "3",
+              "5",
+              "6",
+              "5",
+              "5",
+              "4",
+              "4",
+              "4",
+              "4",
+              "3"
+            ],
+            [
+              "QuickVue Rapid SP influ",
+              "4",
+              "5",
+              "3",
+              "5",
+              "5",
+              "5",
+              "5",
+              "4",
+              "4",
+              "4",
+              "4",
+              "3"
+            ],
+            [
+              "Clearview Exact Influenza A&B",
+              "4",
+              "4",
+              "3",
+              "5",
+              "6",
+              "5",
+              "4",
+              "3",
+              "3",
+              "3",
+              "3",
+              "3"
+            ],
+            [
+              "Espline Influenza A&B-N",
+              "4",
+              "4",
+              "2",
+              "4",
+              "5",
+              "4",
+              "4",
+              "3",
+              "4",
+              "4",
+              "3.5",
+              "3"
+            ],
+            [
+              "ImmunoAce Flu",
+              "4",
+              "4",
+              "2",
+              "5",
+              "6",
+              "4.5",
+              "4.5",
+              "3.5",
+              "4",
+              "4",
+              "4",
+              "3"
+            ],
+            [
+              "Brightpoc Flu",
+              "4",
+              "4",
+              "3",
+              "5",
+              "6",
+              "5",
+              "5",
+              "4",
+              "4",
+              "4",
+              "4",
+              "4"
+            ],
+            [
+              "Immunofine FLU",
+              "4",
+              "4",
+              "3",
+              "5",
+              "6",
+              "5",
+              "5",
+              "4",
+              "4.5",
+              "4",
+              "4",
+              "3"
+            ],
+            [
+              "QuickNavi Flu",
+              "4",
+              "4",
+              "3",
+              "5",
+              "6",
+              "5",
+              "6",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5"
+            ],
+            [
+              "QuickNavi-Flu + RSV",
+              "4",
+              "4",
+              "3",
+              "5",
+              "6",
+              "5",
+              "6",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "IRDT",
+            "time": "Minimum virus titer (log10 TCID50/100 \u03bcl) for a positive result with",
+            "measurement": "Minimum virus titer (log10 TCID50/100 \u03bcl) for a positive result with"
+          },
+          "verification_scope": "structure_only",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      },
+      {
+        "id": "locator-inspect-3",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results and Discussion",
+          "table": "TABLE 4",
+          "relevance_quote": "TABLE 4.** Sensitivity of IRDTs for H5 and H7 virusesa .",
+          "id_column": "IRDT",
+          "time_column": "Minimum virus titer (log10 TCID50/100 \u03bcl) for a positive result with",
+          "value_column": "Minimum virus titer (log10 TCID50/100 \u03bcl) for a positive result with"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_3389_fmicb_2019_02342",
+            "section": "Results and Discussion",
+            "table": "TABLE 4"
+          },
+          "preview": [
+            [
+              "IRDT",
+              "Minimum virus titer (log10 TCID50/100 \u03bcl) for a positive result with",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "H5-1",
+              "H5-2",
+              "H5-3",
+              "H5-4",
+              "H5-5",
+              "H7-1",
+              "H7-2",
+              "H7-3"
+            ],
+            [
+              "Statmark FLU Stick-N",
+              "5",
+              "5",
+              "6",
+              "6",
+              "4",
+              "5",
+              "6",
+              "3.5"
+            ],
+            [
+              "RapidTesta colorFLU stick",
+              "5",
+              "5",
+              "6",
+              "6",
+              "4",
+              "5",
+              "5",
+              "3"
+            ],
+            [
+              "QuickVue Rapid SP influ",
+              "5",
+              "4",
+              "6",
+              "6",
+              "4",
+              "5",
+              "5",
+              "3"
+            ],
+            [
+              "Clearview Exact Influenza A&B",
+              "5",
+              "4",
+              "6",
+              "5.5",
+              "4",
+              "4",
+              "5",
+              "3"
+            ],
+            [
+              "Espline Influenza A&B-N",
+              "5",
+              "4",
+              "5",
+              "5",
+              "4",
+              "4",
+              "5",
+              "3"
+            ],
+            [
+              "ImmunoAce Flu",
+              "5",
+              "4",
+              "6",
+              "6",
+              "4",
+              "4.5",
+              "5",
+              "3"
+            ],
+            [
+              "Brightpoc Flu",
+              "5",
+              "4",
+              "6",
+              "6",
+              "4",
+              "5",
+              "5",
+              "3"
+            ],
+            [
+              "Immunofine FLU",
+              "5",
+              "4",
+              "6",
+              "6",
+              "4",
+              "5",
+              "5",
+              "3"
+            ],
+            [
+              "QuickNavi Flu",
+              "4",
+              "4",
+              "5",
+              "5",
+              "4",
+              "4",
+              "5",
+              "3"
+            ],
+            [
+              "QuickNavi-Flu + RSV",
+              "4.5",
+              "4",
+              "5",
+              "5",
+              "4",
+              "4.5",
+              "5",
+              "3"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "IRDT",
+            "time": "Minimum virus titer (log10 TCID50/100 \u03bcl) for a positive result with",
+            "measurement": "Minimum virus titer (log10 TCID50/100 \u03bcl) for a positive result with"
+          },
+          "verification_scope": "structure_only",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (Single study with clear methods and data availability statement.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 7 tool calls -> data_exists=maybe, access=on_request",
+      "reader: 3 tool calls -> in_domain=no, empirical=model_only, granularity=aggregate",
+      "inspect_data: 4 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain)",
+      "critic: challenges in_domain -> no",
+      "reader(defend): in_domain: kept no",
+      "critic: final: all challenges resolved",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain)",
+      "gate: ESCALATE: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_3389_fmicb_2019_02342",
+    "doi": "10.3389/fmicb.2019.02342",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.3389/fmicb.2019.02342"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "inspect",
+        "url": "https://doi.org/10.3389/fmicb.2019.02342",
+        "error": "dataset URL must use HTTPS on a supported public repository host"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

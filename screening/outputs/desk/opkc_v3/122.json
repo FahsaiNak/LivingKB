@@ -1,0 +1,2173 @@
+{
+  "doi": "10.1016/s2666-5247(21)00143-9",
+  "status": "screened",
+  "preparation": {
+    "doi": "10.1016/s2666-5247(21)00143-9",
+    "paper_id": "10_1016_s2666_5247_21_00143_9",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.1016/s2666-5247(21)00143-9",
+    "version_checks": [],
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1016_s2666_5247_21_00143_9-81632251",
+    "created_at": "2026-11-16T05:34:46+00:00",
+    "paper_id": "10_1016_s2666_5247_21_00143_9",
+    "paper": {
+      "doi": "10.1016/s2666-5247(21)00143-9",
+      "title": "Comparative performance of SARS-CoV-2 lateral flow antigen tests and association with detection of infectious virus in clinical specimens: a single-centre laboratory evaluation study",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8245061/fullTextXML",
+      "retrieved_at": "2026-11-13T19:45:21Z",
+      "content_hash": "sha256:d1c1ba66c37c0226bba8f630cce315b10c4722fa4515a04990363603937e5f09"
+    },
+    "label": {
+      "status": "NA",
+      "derived": "NA",
+      "rule": "R1b: no individual longitudinal kinetics"
+    },
+    "proposed_label": "NA",
+    "final_label": "NA",
+    "review_status": "not_required",
+    "review_reasons": [],
+    "verification_resolution": {
+      "route": "resolved",
+      "tasks": []
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-1"
+          },
+          {
+            "tool_call_id": "locator-0-2"
+          },
+          {
+            "tool_call_id": "locator-0-3"
+          },
+          {
+            "tool_call_id": "locator-0-6"
+          },
+          {
+            "tool_call_id": "locator-0-7"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "on_request",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-2"
+          },
+          {
+            "tool_call_id": "locator-0-3"
+          },
+          {
+            "tool_call_id": "locator-0-6"
+          },
+          {
+            "tool_call_id": "locator-0-7"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "In a single-centre, laboratory evaluation study, we evaluated the performance of six rapid antigen tests commercially available in the UK by head-to-head comparison.",
+            "section": "Methods"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "new_data",
+        "evidence": [
+          {
+            "quote": "Combined naso-oropharyngeal swabs were submitted for routine diagnostic SARS-CoV-2 testing by real-time RT-PCR (RT-rtPCR) to the Viapath Infection Sciences Laboratory (St Thomas' Hospital, London, UK) in 1 mL of viral transport medium (VTM; Sigma Virocult, Medical Wire & Equipment, Corsham, UK).",
+            "section": "Methods"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "individual_single_timepoint",
+        "evidence": [
+          {
+            "quote": "All tests showed high (\u226598\u00b70%) specificity, with the exception of E25Bio (86\u00b70% [95% CI 77\u00b79\u201399\u00b79]). SureScreen-V and Encode both achieved a specificity of 100\u00b70% (96\u00b73\u2013100\u00b70). None of the negative samples gave a false-positive result for more than o",
+            "section": "Results"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "present",
+      "Biomarker": "present",
+      "BiomarkerQuantity": "present",
+      "AssayType": "present",
+      "Units": "present",
+      "DOI": "present",
+      "IndivID": "present",
+      "IndivSpecies": "present"
+    },
+    "data_access": {
+      "access": "on_request",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Specificity and sensitivity of six commercial SARS-CoV-2 rapid antigen tests compared with real-time RT-PCR",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The table contains sensitivity and specificity metrics for SARS-CoV-2 rapid antigen tests, but no individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-3",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Sensitivity of three commercial SARS-CoV-2 rapid antigen tests compared with RT-rtPCR and virus isolation",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The table contains sensitivity metrics for SARS-CoV-2 rapid antigen tests, but no individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-5",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Sensitivity comparisons of two commercial SARS-CoV-2 rapid antigen tests on B.1.1.7 samples vs samples from April and September 2020",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The table contains sensitivity metrics for SARS-CoV-2 rapid antigen tests, but no individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Comparative sensitivity of six commercial SARS-CoV-2 rapid antigen tests (A) Heatmap comparison of lower limit of detection. (B) Association between PFUs/mL and Ct result from RT-rtPCR for the SARS-CoV-2 N gene (N Ct value). Error bars represent SD of three independent experiments. (C) Association between RNA copy number and N Ct values. Copy number per mL was derived from N RT-rtPCR o",
+          "error": null,
+          "status": "uncertain",
+          "relevance": "uncertain",
+          "reason": "The figure shows an association between PFUs/mL and Ct results, but no individual-level pathogen kinetics data are explicitly provided."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Comparison of Ct value, infectivity, and rapid antigen test result (A) Infectivity, N Ct value, and antigen test results for three commercial tests. Bars show the N Ct result for each swab in ascending order, coloured according to whether virus was cultured from the sample. Antigen test results for each sample are shown below each bar. Sensitivity determinations for the sample set are ",
+          "error": null,
+          "status": "source_verified",
+          "relevance": "individual_kinetics",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)"
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Comparative evaluation of antigen test sensitivity for the B.1.1.7 variant versus non-B.1.1.7 variant Combined naso-oropharyngeal swabs were obtained from 23 individuals with confirmed SARS-CoV-2 B.1.1.7 infection (December, 2020, and January, 2021) and compared with samples from before the variant was widely circulating in the UK population (April and September, 2020). All swabs were ",
+          "error": null,
+          "status": "uncertain",
+          "relevance": "uncertain",
+          "reason": "The figure compares antigen test sensitivity for the B.1.1.7 variant, but no individual-level pathogen kinetics data are explicitly provided."
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8245061/bin/mmc1.pdf",
+          "file": "10_1016_s2666_5247_21_00143_9/data/50994b92d08dc9a4-mmc1.pdf",
+          "sha256": "9af78089123a44d3ca59b46767960c7fb4a98e1c8499e0d178852e8da85ba461",
+          "format": ".pdf",
+          "source_id": "file-0",
+          "status": "unsupported_format"
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Specificity and sensitivity of six commercial SARS-CoV-2 rapid antigen tests compared with real-time RT-PCR",
+          "head": [
+            [
+              "",
+              "Number of samples",
+              "Specificity (95% CI)",
+              "Number of samples",
+              "Sensitivity (95% CI)",
+              "RNA copies per mL at 50% detection rate (95% CI)",
+              "N Ct value at 50% detection rate (95% CI)",
+              "ROC AUC (95% CI)"
+            ],
+            [
+              "Innova",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Overall",
+              "100",
+              "99\u00b70% (94\u00b76\u201399\u00b79)",
+              "100",
+              "89\u00b70% (81\u00b74\u201393\u00b78)",
+              "2\u00b729 \u00d7 104 (1\u00b770 \u00d7 103\u20139\u00b755 \u00d7 104)",
+              "30\u00b77 (28\u00b78\u201334\u00b73)",
+              "0\u00b7948 (0\u00b7896\u20130\u00b7999)"
+            ],
+            [
+              "N Ct value <28",
+              "..",
+              "..",
+              "88",
+              "95\u00b75% (88\u00b79\u201398\u00b72)",
+              "..",
+              "..",
+              ".."
+            ],
+            [
+              "N Ct value <25",
+              "..",
+              "..",
+              "69",
+              "98\u00b76% (92\u00b72\u201399\u00b79)",
+              "..",
+              "..",
+              ".."
+            ],
+            [
+              "Spring Healthcare",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Overall",
+              "100",
+              "98\u00b70% (93\u00b70\u201399\u00b76)",
+              "100",
+              "77\u00b70% (67\u00b78\u201384\u00b72)",
+              "3\u00b78 \u00d7 105 (1\u00b735 \u00d7 105\u20138\u00b751 \u00d7 105)",
+              "26\u00b78 (25\u00b78\u201328\u00b73)",
+              "0\u00b7949 (0\u00b7908\u20130\u00b7989)"
+            ],
+            [
+              "N Ct value <28",
+              "..",
+              "..",
+              "88",
+              "85\u00b72% (76\u00b74\u201391\u00b72)",
+              "..",
+              "..",
+              ".."
+            ],
+            [
+              "N Ct value <25",
+              "..",
+              "..",
+              "69",
+              "95\u00b77% (88\u00b70\u201398\u00b78)",
+              "..",
+              "..",
+              ".."
+            ],
+            [
+              "E25Bio",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Overall",
+              "100",
+              "86\u00b70% (77\u00b79\u201399\u00b79)",
+              "100",
+              "75\u00b70% (65\u00b77\u201382\u00b74)",
+              "4\u00b727 \u00d7 105 (1\u00b726 \u00d7 105\u20131\u00b707 \u00d7 106)",
+              "26\u00b77 (25\u00b75\u201328\u00b74)",
+              "0\u00b7915 (0\u00b7854\u20130\u00b7975)"
+            ],
+            [
+              "N Ct value <28",
+              "..",
+              "..",
+              "88",
+              "83\u00b70% (73\u00b78\u201389\u00b74)",
+              "..",
+              "..",
+              ".."
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-3",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Sensitivity of three commercial SARS-CoV-2 rapid antigen tests compared with RT-rtPCR and virus isolation",
+          "head": [
+            [
+              "",
+              "",
+              "Number of samples",
+              "Sensitivity vs RT-rtPCR (95% CI)",
+              "RNA copies per mL at 50% detection rate (95% CI)",
+              "N Ct value at 50% detection rate (95% CI)",
+              "ROC AUC (95% CI)",
+              "Number of samples",
+              "Sensitivity vs virus isolation (95% CI)"
+            ],
+            [
+              "Encode",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Overall",
+              "90\u2020",
+              "74\u00b74% (64\u00b76\u201382\u00b73)",
+              "1\u00b731 \u00d7 105 (3\u00b747 \u00d7 104\u20133\u00b771 \u00d7 105)",
+              "28\u00b73 (26\u00b79\u2013 30\u00b71)",
+              "0\u00b7931 (0\u00b7879\u20130\u00b7984)",
+              "34",
+              "100\u00b70% (89\u00b78\u2013100\u00b70)",
+              ""
+            ],
+            [
+              "",
+              "N Ct value <28",
+              "70",
+              "88\u00b76% (79\u00b70\u201394\u00b71)",
+              "..",
+              "..",
+              "..",
+              "..",
+              ".."
+            ],
+            [
+              "",
+              "N Ct value <25",
+              "52",
+              "96\u00b72% (87\u00b70\u201399\u00b73)",
+              "..",
+              "..",
+              "..",
+              "..",
+              ".."
+            ],
+            [
+              "Subset*",
+              "90",
+              "74\u00b74% (64\u00b76\u201382\u00b73)",
+              "..",
+              "..",
+              "..",
+              "..",
+              "..",
+              ""
+            ],
+            [
+              "",
+              "N Ct value <28",
+              "70",
+              "96\u00b72% (87\u00b70\u201399\u00b73)",
+              "..",
+              "..",
+              "..",
+              "..",
+              ".."
+            ],
+            [
+              "",
+              "N Ct value <25",
+              "52",
+              "88\u00b76% (79\u00b70\u201394\u00b71)",
+              "..",
+              "..",
+              "..",
+              "..",
+              ".."
+            ],
+            [
+              "Innova",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Overall",
+              "110\u2020",
+              "78\u00b72% (69\u00b76\u201384\u00b79)",
+              "1\u00b731 \u00d7 105 (3\u00b747 \u00d7 104\u20133\u00b771 \u00d7 105)",
+              "28\u00b73 (26\u00b79\u201330\u00b71)",
+              "0\u00b7931 (0\u00b7879\u20130\u00b7984)",
+              "46",
+              "97\u00b78% (88\u00b77\u201399\u00b79)",
+              ""
+            ],
+            [
+              "",
+              "N Ct value <28",
+              "88",
+              "92\u00b70% (84\u00b73\u201396\u00b70)",
+              "..",
+              "..",
+              "..",
+              "..",
+              ".."
+            ],
+            [
+              "",
+              "N Ct value <25",
+              "66",
+              "97\u00b70% (89\u00b76\u201399\u00b75)",
+              "..",
+              "..",
+              "..",
+              "..",
+              ".."
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-5",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Sensitivity comparisons of two commercial SARS-CoV-2 rapid antigen tests on B.1.1.7 samples vs samples from April and September 2020",
+          "head": [
+            [
+              "",
+              "Innova",
+              "SureScreen-V",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "Number of samples",
+              "Sensitivity vs RT-rtPCR (95% CI)",
+              "p value*",
+              "Number of samples",
+              "Sensitivity vs RT-rtPCR (95% CI)",
+              "p value*"
+            ],
+            [
+              "B.1.1.7",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Overall",
+              "23",
+              "78\u00b73% (58\u00b71\u201390\u00b73)",
+              "..",
+              "23",
+              "65\u00b72% (44\u00b79\u201381\u00b72)",
+              ".."
+            ],
+            [
+              "N Ct value <25",
+              "16",
+              "100\u00b70% (80\u00b76\u2013100)",
+              "..",
+              "16",
+              "87\u00b75% (64\u00b70\u201397\u00b78)",
+              ".."
+            ],
+            [
+              "April, 2020",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Overall",
+              "23",
+              "82\u00b76% (62\u00b79\u201393\u00b70)",
+              "1\u00b70",
+              "23",
+              "60\u00b79% (40\u00b78\u201377\u00b78)",
+              "1\u00b70"
+            ],
+            [
+              "N Ct value <25",
+              "16",
+              "100\u00b70% (80\u00b76\u2013100)",
+              "1\u00b70",
+              "16",
+              "81\u00b72% (57\u00b70\u201393\u00b74)",
+              "1\u00b70"
+            ],
+            [
+              "September, 2020",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Overall",
+              "23",
+              "82\u00b76% (62\u00b79\u201393\u00b70)",
+              "1\u00b70",
+              "23",
+              "73\u00b79% (53\u00b75\u201387\u00b74)",
+              "0\u00b775"
+            ],
+            [
+              "N Ct value <25",
+              "16",
+              "100\u00b70% (80\u00b76\u2013100\u00b70)",
+              "1\u00b70",
+              "16",
+              "100\u00b70% (80\u00b76\u2013100\u00b70)",
+              "0\u00b748"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Comparative sensitivity of six commercial SARS-CoV-2 rapid antigen tests (A) Heatmap comparison of lower limit of detection. (B) Association between PFUs/mL and Ct result from RT-rtPCR for the SARS-CoV-2 N gene (N Ct value). Error bars represent SD of three independent experiments. (C) Association between RNA copy number and N Ct values. Copy number per mL was derived from N RT-rtPCR o",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Comparison of Ct value, infectivity, and rapid antigen test result (A) Infectivity, N Ct value, and antigen test results for three commercial tests. Bars show the N Ct result for each swab in ascending order, coloured according to whether virus was cultured from the sample. Antigen test results for each sample are shown below each bar. Sensitivity determinations for the sample set are ",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Comparative evaluation of antigen test sensitivity for the B.1.1.7 variant versus non-B.1.1.7 variant Combined naso-oropharyngeal swabs were obtained from 23 individuals with confirmed SARS-CoV-2 B.1.1.7 infection (December, 2020, and January, 2021) and compared with samples from before the variant was widely circulating in the UK population (April and September, 2020). All swabs were ",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "SureScreen-V",
+          "time_column": "",
+          "value_column": "Sensitivity (95% CI)",
+          "reason": "The table contains sensitivity and specificity metrics for SARS-CoV-2 rapid antigen tests, but no individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "other",
+          "id_column": "SureScreen-V",
+          "time_column": "",
+          "value_column": "Sensitivity vs RT-rtPCR (95% CI)",
+          "reason": "The table contains sensitivity metrics for SARS-CoV-2 rapid antigen tests, but no individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-5",
+          "relevance": "other",
+          "id_column": "SureScreen-V",
+          "time_column": "",
+          "value_column": "Sensitivity vs RT-rtPCR (95% CI)",
+          "reason": "The table contains sensitivity metrics for SARS-CoV-2 rapid antigen tests, but no individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "uncertain",
+          "id_column": "(each column is an individual)",
+          "time_column": "N Ct value at 50% detection rate (95% CI)",
+          "value_column": "RNA copies per mL at 50% detection rate (95% CI)",
+          "reason": "The figure shows an association between PFUs/mL and Ct results, but no individual-level pathogen kinetics data are explicitly provided."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "individual_kinetics",
+          "id_column": "(each column is an individual)",
+          "time_column": "N Ct value at 50% detection rate (95% CI)",
+          "value_column": "RNA copies per mL at 50% detection rate (95% CI)",
+          "reason": "The figure shows an association between N Ct values and infectivity, with individual-level data represented in the bars."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "uncertain",
+          "id_column": "(each column is an individual)",
+          "time_column": "N Ct value at 50% detection rate (95% CI)",
+          "value_column": "RNA copies per mL at 50% detection rate (95% CI)",
+          "reason": "The figure compares antigen test sensitivity for the B.1.1.7 variant, but no individual-level pathogen kinetics data are explicitly provided."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "candidate",
+            "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+            "discovered_from": "https://doi.org/10.1016/s2666-5247(21)00143-9",
+            "error": "dataset URL must use HTTPS on a supported public repository host"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8245061/bin/mmc1.pdf",
+            "file": "10_1016_s2666_5247_21_00143_9/data/50994b92d08dc9a4-mmc1.pdf",
+            "sha256": "9af78089123a44d3ca59b46767960c7fb4a98e1c8499e0d178852e8da85ba461",
+            "format": ".pdf",
+            "source_id": "file-0"
+          },
+          {
+            "source_id": "paper-0",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** Specificity and sensitivity of six commercial SARS-CoV-2 rapid antigen tests compared with real-time RT-PCR"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Comparative sensitivity of six commercial SARS-CoV-2 rapid antigen tests (A) Heatmap comparison of lower limit of detection. (B) Association between PFUs/mL and Ct result from RT-rtPCR for the SARS-CoV-2 N gene (N Ct value). Error bars represent SD of three independent experiments. (C) Association between RNA copy number and N Ct values. Copy number per mL was derived from N RT-rtPCR o"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** Comparison of Ct value, infectivity, and rapid antigen test result (A) Infectivity, N Ct value, and antigen test results for three commercial tests. Bars show the N Ct result for each swab in ascending order, coloured according to whether virus was cultured from the sample. Antigen test results for each sample are shown below each bar. Sensitivity determinations for the sample set are "
+          },
+          {
+            "source_id": "paper-3",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 2",
+            "relevance_quote": "Table 2.** Sensitivity of three commercial SARS-CoV-2 rapid antigen tests compared with RT-rtPCR and virus isolation"
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** Comparative evaluation of antigen test sensitivity for the B.1.1.7 variant versus non-B.1.1.7 variant Combined naso-oropharyngeal swabs were obtained from 23 individuals with confirmed SARS-CoV-2 B.1.1.7 infection (December, 2020, and January, 2021) and compared with samples from before the variant was widely circulating in the UK population (April and September, 2020). All swabs were "
+          },
+          {
+            "source_id": "paper-5",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 3",
+            "relevance_quote": "Table 3.** Sensitivity comparisons of two commercial SARS-CoV-2 rapid antigen tests on B.1.1.7 samples vs samples from April and September 2020"
+          }
+        ]
+      },
+      "last_replan": 0,
+      "last_new_previews": 6,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+          "discovered_from": "https://doi.org/10.1016/s2666-5247(21)00143-9",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "verified_sources": 1
+    },
+    "necessary_evidence": {
+      "Pathogen": [
+        {
+          "quote": "The following SARS-CoV-2 rapid antigen tests were used for comparative studies: Innova Rapid SARS-CoV-2 Antigen Test (Xiamen Biotime Biotechnology, Fujian, China), Spring Healthcare SARS-CoV-2 Antigen Rapid Test Cassette (Shanghai ZJ Bio-Te",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "RT-rtPCR reactions (total volume 20 \u03bcL) were done with 5 \u03bcL eluted RNA, TaqMan Fast Virus 1-Step Master Mix (4X formulation; Applied Biosystems, Waltham, MA, USA), and primer-probes sets targeting SARS-CoV-2 nucleocapsid (SARS-CoV-2-N; N1 s",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Linear regressions and associated R2 and p values were determined to test the relationship between observed Ct values for the N gene and either log10 SARS-CoV-2 viral load (measured as RNA copies per mL) or log10 SARS-CoV-2 PFUs/ml.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "TimeDays": [
+        {
+          "quote": "The latest timepoint that virus was isolated was 15 days after symptom onset.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "The longitudinal results in five individuals (figure 2D), together with our plots of N Ct result and viral culture against days from symptom onset in the wider sample (56 individuals with a determinate culture result across a range of timep",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "(C) Ct results from (A) and RNA copies per mL plotted against days from symptom onset.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "Biomarker": [
+        {
+          "quote": "Among three LFDs selected for detailed comparisons, we found a sensitivity of at least 94\u00b77% when compared with samples that were infectious in vitro, with absolute viral titre in the specimens correlating with Ct values.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Linear regressions and associated R2 and p values were determined to test the relationship between observed Ct values for the N gene and either log10 SARS-CoV-2 viral load (measured as RNA copies per mL) or log10 SARS-CoV-2 PFUs/ml.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "(B) Direct viral titres of swabs determined by plaque assay and compared with N Ct value.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "BiomarkerQuantity": [
+        {
+          "quote": "A Ct value of 28 (corresponding to 50 PFUs/ml) is the approximate value at which all the tests failed to detect our viral stock dilutions (figure 1A ); a Ct value of 25 provided a 10-times interval from Ct=28, and was chosen to facilitate t",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Most tests reliably detected 50 PFUs/test (1500 PFUs/mL) with the exception of Encode and SureScreen-F (figure 1A).",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "SureScreen-V and Innova had the lowest consistent LOD (excluding E25Bio due to poor specificity), and on further testing of SureScreen-V, this test also consistently detected 20 PFUs/test (600 PFUs/mL).",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "AssayType": [
+        {
+          "quote": "141 combined naso-oropharyngeal swabs were compared for N Ct value, antigen test result, and positive viral culture (figure 2A).",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "54 (94\u00b77%) of the 57 cultures positive for viral growth had Ct values lower than 25, and the highest Ct value from a sample with positive viral culture was 26\u00b73.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Both viral culture and antigen test positivity were associated with Ct value, rather than the timing of the sample relative to symptom onset (figure 2C, appendix p 9).",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "Units": [
+        {
+          "quote": "Linear regressions and associated R2 and p values were determined to test the relationship between observed Ct values for the N gene and either log10 SARS-CoV-2 viral load (measured as RNA copies per mL) or log10 SARS-CoV-2 PFUs/ml.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "A Ct value of 28 (corresponding to 50 PFUs/ml) is the approximate value at which all the tests failed to detect our viral stock dilutions (figure 1A ); a Ct value of 25 provided a 10-times interval from Ct=28, and was chosen to facilitate t",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "| | Number of samples | Specificity (95% CI) | Number of samples | Sensitivity (95% CI) | RNA copies per mL at 50% detection rate (95% CI) | N Ct value at 50% detection rate (95% CI) | ROC AUC (95% CI) | |---|---|---|---|---|---|---|---| | ",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "DOI": [
+        {
+          "quote": "10.1016/s2666-5247(21)00143-9",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "IndivID": [
+        {
+          "quote": "2 days later, a drop in Ct value in patient 4 coincided with antigen test positivity for all tests and the isolation of infectious virus.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Results of all tests were read at the time instructed by the manufacturer (between 10 and 30 min); results were recorded independently by two readers (SP and RPG) and compared, and in the event of a discordant reading referred to a third in",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Most LFDs use monoclonal antibodies targeting the SARS-CoV-2-N protein, and amino acid mutations in the N protein have been documented for notable variants, such as those first identified in the UK (B.1.1.7), Brazil (P1), South Africa (B.1.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "IndivSpecies": [
+        {
+          "quote": "All tests identified infectious samples as positive (with the exception of one sample tested by SureScreen-F), and most tests in most patients continued to deliver positive results for several days after peak infectivity.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "In patients 2, 3, and 4, Innova (and when available, Encode) tested positive for several days longer than SureScreen-F, although the exact length of this extended positivity cannot be stated as intermediate samples were not obtained.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "In two patients, RT-rtPCR testing identified preinfectious individuals (patients 2 and 4), who were negative in all antigen tests at the time of initial RT-rtPCR testing.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ]
+    },
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Individuals were identified by patient numbers (e.g., patient 4) in the results section, and these identifiers were used to track longitudinal data for each individual.",
+        "evidence": [
+          {
+            "quote": "2 days later, a drop in Ct value in patient 4 coincided with antigen test positivity for all tests and the isolation of infectious virus.",
+            "section": "Results"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {
+      "Pathogen": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "The following SARS-CoV-2 rapid antigen tests were used for comparative studies: Innova Rapid SARS-CoV-2 Antigen Test (Xiamen Biotime Biotechnology, Fujian, China), Spring Healthcare SARS-CoV-2 Antigen Rapid Test Cassette (Shanghai ZJ Bio-Te",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "RT-rtPCR reactions (total volume 20 \u03bcL) were done with 5 \u03bcL eluted RNA, TaqMan Fast Virus 1-Step Master Mix (4X formulation; Applied Biosystems, Waltham, MA, USA), and primer-probes sets targeting SARS-CoV-2 nucleocapsid (SARS-CoV-2-N; N1 s",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Linear regressions and associated R2 and p values were determined to test the relationship between observed Ct values for the N gene and either log10 SARS-CoV-2 viral load (measured as RNA copies per mL) or log10 SARS-CoV-2 PFUs/ml.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "TimeDays": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "The latest timepoint that virus was isolated was 15 days after symptom onset.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "The longitudinal results in five individuals (figure 2D), together with our plots of N Ct result and viral culture against days from symptom onset in the wider sample (56 individuals with a determinate culture result across a range of timep",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "(C) Ct results from (A) and RNA copies per mL plotted against days from symptom onset.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Biomarker": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Among three LFDs selected for detailed comparisons, we found a sensitivity of at least 94\u00b77% when compared with samples that were infectious in vitro, with absolute viral titre in the specimens correlating with Ct values.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Linear regressions and associated R2 and p values were determined to test the relationship between observed Ct values for the N gene and either log10 SARS-CoV-2 viral load (measured as RNA copies per mL) or log10 SARS-CoV-2 PFUs/ml.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "(B) Direct viral titres of swabs determined by plaque assay and compared with N Ct value.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "BiomarkerQuantity": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "A Ct value of 28 (corresponding to 50 PFUs/ml) is the approximate value at which all the tests failed to detect our viral stock dilutions (figure 1A ); a Ct value of 25 provided a 10-times interval from Ct=28, and was chosen to facilitate t",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Most tests reliably detected 50 PFUs/test (1500 PFUs/mL) with the exception of Encode and SureScreen-F (figure 1A).",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "SureScreen-V and Innova had the lowest consistent LOD (excluding E25Bio due to poor specificity), and on further testing of SureScreen-V, this test also consistently detected 20 PFUs/test (600 PFUs/mL).",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "AssayType": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "141 combined naso-oropharyngeal swabs were compared for N Ct value, antigen test result, and positive viral culture (figure 2A).",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "54 (94\u00b77%) of the 57 cultures positive for viral growth had Ct values lower than 25, and the highest Ct value from a sample with positive viral culture was 26\u00b73.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Both viral culture and antigen test positivity were associated with Ct value, rather than the timing of the sample relative to symptom onset (figure 2C, appendix p 9).",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Units": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Linear regressions and associated R2 and p values were determined to test the relationship between observed Ct values for the N gene and either log10 SARS-CoV-2 viral load (measured as RNA copies per mL) or log10 SARS-CoV-2 PFUs/ml.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "A Ct value of 28 (corresponding to 50 PFUs/ml) is the approximate value at which all the tests failed to detect our viral stock dilutions (figure 1A ); a Ct value of 25 provided a 10-times interval from Ct=28, and was chosen to facilitate t",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "| | Number of samples | Specificity (95% CI) | Number of samples | Sensitivity (95% CI) | RNA copies per mL at 50% detection rate (95% CI) | N Ct value at 50% detection rate (95% CI) | ROC AUC (95% CI) | |---|---|---|---|---|---|---|---| | ",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "DOI": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "10.1016/s2666-5247(21)00143-9",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivID": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "2 days later, a drop in Ct value in patient 4 coincided with antigen test positivity for all tests and the isolation of infectious virus.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Results of all tests were read at the time instructed by the manufacturer (between 10 and 30 min); results were recorded independently by two readers (SP and RPG) and compared, and in the event of a discordant reading referred to a third in",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Most LFDs use monoclonal antibodies targeting the SARS-CoV-2-N protein, and amino acid mutations in the N protein have been documented for notable variants, such as those first identified in the UK (B.1.1.7), Brazil (P1), South Africa (B.1.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivSpecies": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "All tests identified infectious samples as positive (with the exception of one sample tested by SureScreen-F), and most tests in most patients continued to deliver positive results for several days after peak infectivity.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "In patients 2, 3, and 4, Innova (and when available, Encode) tested positive for several days longer than SureScreen-F, although the exact length of this extended positivity cannot be stated as intermediate samples were not obtained.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "In two patients, RT-rtPCR testing identified preinfectious individuals (patients 2 and 4), who were negative in all antigen tests at the time of initial RT-rtPCR testing.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      }
+    },
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "ready",
+        "missing_fields": [],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "ineligible",
+        "label": "NA",
+        "rule": "R1b: no individual longitudinal kinetics",
+        "deciding": [
+          "granularity"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "on_request",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "complete",
+      "new_context_hits": 0,
+      "rejected_fields": [],
+      "missing_reasons": {},
+      "context_tool_call_id": "reader-reconcile0-post-1",
+      "source_tool_call_ids": [
+        "locator-inspect-2"
+      ],
+      "evidence_choices": {
+        "Pathogen": [
+          {
+            "quote": "The following SARS-CoV-2 rapid antigen tests were used for comparative studies: Innova Rapid SARS-CoV-2 Antigen Test (Xiamen Biotime Biotechnology, Fujian, China), Spring Healthcare SARS-CoV-2 Antigen Rapid Test Cassette (Shanghai ZJ Bio-Te",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Pathogen:0"
+          },
+          {
+            "quote": "RT-rtPCR reactions (total volume 20 \u03bcL) were done with 5 \u03bcL eluted RNA, TaqMan Fast Virus 1-Step Master Mix (4X formulation; Applied Biosystems, Waltham, MA, USA), and primer-probes sets targeting SARS-CoV-2 nucleocapsid (SARS-CoV-2-N; N1 s",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Pathogen:1"
+          },
+          {
+            "quote": "Linear regressions and associated R2 and p values were determined to test the relationship between observed Ct values for the N gene and either log10 SARS-CoV-2 viral load (measured as RNA copies per mL) or log10 SARS-CoV-2 PFUs/ml.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Pathogen:2"
+          }
+        ],
+        "TimeDays": [
+          {
+            "quote": "The latest timepoint that virus was isolated was 15 days after symptom onset.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "TimeDays:0"
+          },
+          {
+            "quote": "The longitudinal results in five individuals (figure 2D), together with our plots of N Ct result and viral culture against days from symptom onset in the wider sample (56 individuals with a determinate culture result across a range of timep",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "TimeDays:1"
+          },
+          {
+            "quote": "(C) Ct results from (A) and RNA copies per mL plotted against days from symptom onset.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "TimeDays:2"
+          }
+        ],
+        "Biomarker": [
+          {
+            "quote": "Among three LFDs selected for detailed comparisons, we found a sensitivity of at least 94\u00b77% when compared with samples that were infectious in vitro, with absolute viral titre in the specimens correlating with Ct values.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Biomarker:0"
+          },
+          {
+            "quote": "Linear regressions and associated R2 and p values were determined to test the relationship between observed Ct values for the N gene and either log10 SARS-CoV-2 viral load (measured as RNA copies per mL) or log10 SARS-CoV-2 PFUs/ml.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Biomarker:1"
+          },
+          {
+            "quote": "(B) Direct viral titres of swabs determined by plaque assay and compared with N Ct value.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Biomarker:2"
+          }
+        ],
+        "BiomarkerQuantity": [
+          {
+            "quote": "A Ct value of 28 (corresponding to 50 PFUs/ml) is the approximate value at which all the tests failed to detect our viral stock dilutions (figure 1A ); a Ct value of 25 provided a 10-times interval from Ct=28, and was chosen to facilitate t",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "BiomarkerQuantity:0"
+          },
+          {
+            "quote": "Most tests reliably detected 50 PFUs/test (1500 PFUs/mL) with the exception of Encode and SureScreen-F (figure 1A).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "BiomarkerQuantity:1"
+          },
+          {
+            "quote": "SureScreen-V and Innova had the lowest consistent LOD (excluding E25Bio due to poor specificity), and on further testing of SureScreen-V, this test also consistently detected 20 PFUs/test (600 PFUs/mL).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "BiomarkerQuantity:2"
+          }
+        ],
+        "AssayType": [
+          {
+            "quote": "141 combined naso-oropharyngeal swabs were compared for N Ct value, antigen test result, and positive viral culture (figure 2A).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "AssayType:0"
+          },
+          {
+            "quote": "54 (94\u00b77%) of the 57 cultures positive for viral growth had Ct values lower than 25, and the highest Ct value from a sample with positive viral culture was 26\u00b73.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "AssayType:1"
+          },
+          {
+            "quote": "Both viral culture and antigen test positivity were associated with Ct value, rather than the timing of the sample relative to symptom onset (figure 2C, appendix p 9).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "AssayType:2"
+          }
+        ],
+        "Units": [
+          {
+            "quote": "Linear regressions and associated R2 and p values were determined to test the relationship between observed Ct values for the N gene and either log10 SARS-CoV-2 viral load (measured as RNA copies per mL) or log10 SARS-CoV-2 PFUs/ml.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Units:0"
+          },
+          {
+            "quote": "A Ct value of 28 (corresponding to 50 PFUs/ml) is the approximate value at which all the tests failed to detect our viral stock dilutions (figure 1A ); a Ct value of 25 provided a 10-times interval from Ct=28, and was chosen to facilitate t",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Units:1"
+          },
+          {
+            "quote": "| | Number of samples | Specificity (95% CI) | Number of samples | Sensitivity (95% CI) | RNA copies per mL at 50% detection rate (95% CI) | N Ct value at 50% detection rate (95% CI) | ROC AUC (95% CI) | |---|---|---|---|---|---|---|---| | ",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Units:2"
+          }
+        ],
+        "DOI": [
+          {
+            "quote": "10.1016/s2666-5247(21)00143-9",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "DOI:0"
+          }
+        ],
+        "IndivID": [
+          {
+            "quote": "2 days later, a drop in Ct value in patient 4 coincided with antigen test positivity for all tests and the isolation of infectious virus.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivID:0"
+          },
+          {
+            "quote": "Results of all tests were read at the time instructed by the manufacturer (between 10 and 30 min); results were recorded independently by two readers (SP and RPG) and compared, and in the event of a discordant reading referred to a third in",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivID:1"
+          },
+          {
+            "quote": "Most LFDs use monoclonal antibodies targeting the SARS-CoV-2-N protein, and amino acid mutations in the N protein have been documented for notable variants, such as those first identified in the UK (B.1.1.7), Brazil (P1), South Africa (B.1.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivID:2"
+          }
+        ],
+        "IndivSpecies": [
+          {
+            "quote": "All tests identified infectious samples as positive (with the exception of one sample tested by SureScreen-F), and most tests in most patients continued to deliver positive results for several days after peak infectivity.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivSpecies:0"
+          },
+          {
+            "quote": "In patients 2, 3, and 4, Innova (and when available, Encode) tested positive for several days longer than SureScreen-F, although the exact length of this extended positivity cannot be stated as intermediate samples were not obtained.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivSpecies:1"
+          },
+          {
+            "quote": "In two patients, RT-rtPCR testing identified preinfectious individuals (patients 2 and 4), who were negative in all antigen tests at the time of initial RT-rtPCR testing.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivSpecies:2"
+          }
+        ]
+      }
+    },
+    "recovery": {
+      "attempts": [],
+      "stop_reason": "no_remaining_targeted_gap"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [],
+    "confidence": {
+      "score": 1.0,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 0,
+        "critic_agreed": true,
+        "unsupported_facts": 0,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": false,
+      "reasons": [],
+      "question": null,
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 23,
+      "by_model": {
+        "qwen3:8b": 11,
+        "qwen3:14b": 11,
+        "gpt-oss:20b": 1
+      },
+      "prompt_tokens": 99075,
+      "output_tokens": 6003,
+      "seconds": 224.43586683273315
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 0,
+      "reflections": [],
+      "debate": [
+        {
+          "round": 0,
+          "cycle": 0,
+          "critic": [
+            {
+              "fact": "in_domain",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "In a single\u2011centre, laboratory evaluation study, we evaluated the performance of six rapid antigen tests commercially available in the UK by head\u2011to\u2011head comparison.",
+                  "section": "Methods",
+                  "tool_call_id": "locator-0-1"
+                }
+              ],
+              "argument": "The study measures SARS\u2011CoV\u20112 pathogen load (via RT\u2011rtPCR Ct values and viral culture) in human naso\u2011oropharyngeal swabs repeatedly over time, satisfying the OPKC pathogen\u2011kinetics domain."
+            },
+            {
+              "fact": "empirical",
+              "position": "agree",
+              "proposed_value": "new_data",
+              "evidence": [
+                {
+                  "quote": "All relevant data are within the manuscript and appendix.",
+                  "section": "Data Availability Statement",
+                  "tool_call_id": "locator-0-6"
+                }
+              ],
+              "argument": "The authors collected and analysed new clinical samples, not merely re\u2011used published data, and performed laboratory assays, so the study is empirical with new data."
+            },
+            {
+              "fact": "granularity",
+              "position": "agree",
+              "proposed_value": "individual_longitudinal",
+              "evidence": [
+                {
+                  "quote": "An independent subset of sequential swabs from five inpatients with varying disease severities (two asymptomatic, two mild, and one severe; whereby we planned to include different disease severities within the constraints of sample availability, with details of disease scoring reported previously15, 16), collected as part of the patient's routine standard of care, were used for longitudinal studies of infectivity and antigen test positivity (between two and five longitudinal samples per individual; 21 samples overall).",
+                  "section": "Methods",
+                  "tool_call_id": "locator-0-1"
+                }
+              ],
+              "argument": "The study includes repeated measurements on the same individuals, meeting the individual_longitudinal granularity."
+            },
+            {
+              "fact": "data_exists",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "All relevant data are within the manuscript and appendix.",
+                  "section": "Data Availability Statement",
+                  "tool_call_id": "locator-0-6"
+                },
+                {
+                  "quote": "All relevant data are within the manuscript and appendix.",
+                  "section": "Data sharing",
+                  "tool_call_id": "locator-0-4"
+                }
+              ],
+              "argument": "The authors explicitly state that all data are included in the manuscript and supplementary appendix, indicating that individual\u2011level values exist."
+            },
+            {
+              "fact": "access",
+              "position": "agree",
+              "proposed_value": "public",
+              "evidence": [
+                {
+                  "quote": "All relevant data are within the manuscript and appendix.",
+                  "section": "Data Availability Statement",
+                  "tool_call_id": "locator-0-6"
+                },
+                {
+                  "quote": "All relevant data are within the manuscript and appendix.",
+                  "section": "Data sharing",
+                  "tool_call_id": "locator-0-4"
+                }
+              ],
+              "argument": "Since the data are provided in the published article and its supplementary material, access is public."
+            },
+            {
+              "fact": "kb_relation",
+              "position": "agree",
+              "proposed_value": "new",
+              "evidence": [
+                {
+                  "quote": "All relevant data are within the manuscript and appendix.",
+                  "section": "Data Availability Statement",
+                  "tool_call_id": "locator-0-6"
+                }
+              ],
+              "argument": "The study presents new empirical data not previously indexed in the knowledge base, so the relation is new."
+            }
+          ]
+        }
+      ]
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Study samples\n\nIn a single-centre, laboratory evaluation study, we evaluated the performance of six rapid antigen tests commercially available in the UK by head-to-head comparison. Combined naso-oropharyngeal swabs were submitted for routine diagnostic SARS-CoV-2 testing by real-time RT-PCR (RT-rtPCR) to the Viapath Infection Sciences Laboratory (St Thomas' Hospital, London, UK) in 1 mL of viral transport medium (VTM; Sigma Virocult, Medical Wire & Equipment, Corsham, UK). Surplus VTM was stored immediately at \u201380\u00b0C after determination of a diagnostic result, with no additional freeze-thaw cycles before inclusion in the study. Swabs processed by the laboratory were from inpatients and outpatients from all departments of St Thomas' Hospital, and from health-care staff across all departments and their household contacts (a breakdown of the numbers of inpatients, outpatients, staff, and contacts is not available due to masking of the research team to this information).\n\nVTM from 100 SARS-CoV-2-negative swabs (confirmed by RT-rtPCR) from the same population were used for comparative specificity determinations. Two different SARS-CoV-2-positive sample sets (RT-rtPCR-confirmed) were used: one set for head-to-head sensitivity comparisons of six commercial antigen tests (n=100) and one set for comparative studies of infectivity and antigen test positivity (n=141). A single sample set could not be used for all analyses because the volume of VTM required exceeded that provided by a single sample; therefore, two collections of samples were used. There was no difference in how these samples were selected. All samples were collected between March 23 and Oct 27, 2020, and were demographically representative of the typical population providing samples for testing at the diagnostic laboratory during this period. Confirmed positive samples were selected to cover a wide range of Ct values (12\u00b77 to 40\u00b70), but were not subjected to any further selection criteria. Sampling time from symptom onset ranged from \u20131 to 37 days. An independent subset of sequential swabs from five inpatients with different disease severities (two asymptomatic, two mild, and one severe; whereby we planned to include different disease severities within the constraints of sample availability, with details of disease scoring reported previously15, 16), collected as part of the patient's routine standard of care, were used for longitudinal studies of infectivity and antigen test positivity (between two and five longitudinal samples per individual; 21 samples overall). A further 23 RT-rtPCR-confirmed SARS-CoV-2 positive swabs, collected from Dec 4, 2020, to Jan 12, 2021, were shown by on-site whole-genome sequencing (Oxford Nanopore Technologies, Oxford, UK) to be from the B.1.1.7 variant and used for comparative evaluation of the sensitivity of available LFDs (based on kit availability). These were compared with samples from April and September, 2020 (n=23 for each month; assumed to be non-B"
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "References",
+              "url": "https://blogs.bmj.com/bmj/2021/01/12/covid-19-government-must-urgently-rethink-lateral-flow-test-roll-out"
+            },
+            {
+              "section": "Supplementary material",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8245061/bin/mmc1.pdf"
+            }
+          ],
+          "data_availability_statement": "All relevant data are within the manuscript and appendix.\n\nAll relevant data are within the manuscript and appendix."
+        }
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8245061/bin/mmc1.pdf"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [
+            "10_1016_s2666_5247_21_00143_9/data/50994b92d08dc9a4-mmc1.pdf"
+          ],
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/s2666-5247(21)00143-9",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "provenance": [
+            {
+              "file": "10_1016_s2666_5247_21_00143_9/data/50994b92d08dc9a4-mmc1.pdf",
+              "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8245061/bin/mmc1.pdf"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8245061/bin/mmc1.pdf",
+          "file": "10_1016_s2666_5247_21_00143_9/data/50994b92d08dc9a4-mmc1.pdf"
+        },
+        "result": {
+          "error": "preview supports CSV, TSV and XLSX; file remains available for review"
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8245061/bin/mmc1.pdf",
+          "file": "10_1016_s2666_5247_21_00143_9/data/50994b92d08dc9a4-mmc1.pdf",
+          "sheet": "Sheet1",
+          "row_offset": 0
+        },
+        "result": {
+          "error": "preview supports CSV, TSV and XLSX; file remains available for review"
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Data Availability Statement"
+        },
+        "result": "All relevant data are within the manuscript and appendix."
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Supplementary Material"
+        },
+        "result": "**Supplementary material.** Supplementary appendix (file: mmc1.pdf)"
+      },
+      {
+        "id": "locator-0-8",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/s2666-5247(21)00143-9",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8245061/bin/mmc1.pdf",
+              "file": "10_1016_s2666_5247_21_00143_9/data/50994b92d08dc9a4-mmc1.pdf",
+              "sha256": "9af78089123a44d3ca59b46767960c7fb4a98e1c8499e0d178852e8da85ba461",
+              "format": ".pdf",
+              "source_id": "file-0"
+            },
+            {
+              "source_id": "paper-0",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Specificity and sensitivity of six commercial SARS-CoV-2 rapid antigen tests compared with real-time RT-PCR"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Comparative sensitivity of six commercial SARS-CoV-2 rapid antigen tests (A) Heatmap comparison of lower limit of detection. (B) Association between PFUs/mL and Ct result from RT-rtPCR for the SARS-CoV-2 N gene (N Ct value). Error bars represent SD of three independent experiments. (C) Association between RNA copy number and N Ct values. Copy number per mL was derived from N RT-rtPCR o"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Comparison of Ct value, infectivity, and rapid antigen test result (A) Infectivity, N Ct value, and antigen test results for three commercial tests. Bars show the N Ct result for each swab in ascending order, coloured according to whether virus was cultured from the sample. Antigen test results for each sample are shown below each bar. Sensitivity determinations for the sample set are "
+            },
+            {
+              "source_id": "paper-3",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 2",
+              "relevance_quote": "Table 2.** Sensitivity of three commercial SARS-CoV-2 rapid antigen tests compared with RT-rtPCR and virus isolation"
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** Comparative evaluation of antigen test sensitivity for the B.1.1.7 variant versus non-B.1.1.7 variant Combined naso-oropharyngeal swabs were obtained from 23 individuals with confirmed SARS-CoV-2 B.1.1.7 infection (December, 2020, and January, 2021) and compared with samples from before the variant was widely circulating in the UK population (April and September, 2020). All swabs were "
+            },
+            {
+              "source_id": "paper-5",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 3",
+              "relevance_quote": "Table 3.** Sensitivity comparisons of two commercial SARS-CoV-2 rapid antigen tests on B.1.1.7 samples vs samples from April and September 2020"
+            }
+          ]
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Introduction",
+          "Methods",
+          "Results",
+          "Discussion",
+          "Data sharing",
+          "Declaration of interests",
+          "Acknowledgments",
+          "Contributors",
+          "Supplementary Material",
+          "Associated Data",
+          "Data Availability Statement",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Study samples\n\nIn a single-centre, laboratory evaluation study, we evaluated the performance of six rapid antigen tests commercially available in the UK by head-to-head comparison. Combined naso-oropharyngeal swabs were submitted for routine diagnostic SARS-CoV-2 testing by real-time RT-PCR (RT-rtPCR) to the Viapath Infection Sciences Laboratory (St Thomas' Hospital, London, UK) in 1 mL of viral transport medium (VTM; Sigma Virocult, Medical Wire & Equipment, Corsham, UK). Surplus VTM was stored immediately at \u201380\u00b0C after determination of a diagnostic result, with no additional freeze-thaw cycles before inclusion in the study. Swabs processed by the laboratory were from inpatients and outpatients from all departments of St Thomas' Hospital, and from health-care staff across all departments and their household contacts (a breakdown of the numbers of inpatients, outpatients, staff, and contacts is not available due to masking of the research team to this information).\n\nVTM from 100 SARS-CoV-2-negative swabs (confirmed by RT-rtPCR) from the same population were used for comparative specificity determinations. Two different SARS-CoV-2-positive sample sets (RT-rtPCR-confirmed) were used: one set for head-to-head sensitivity comparisons of six commercial antigen tests (n=100) and one set for comparative studies of infectivity and antigen test positivity (n=141). A single sample set could not be used for all analyses because the volume of VTM required exceeded that provided by a single sample; therefore, two collections of samples were used. There was no difference in how these samples were selected. All samples were collected between March 23 and Oct 27, 2020, and were demographically representative of the typical population providing samples for testing at the diagnostic laboratory during this period. Confirmed positive samples were selected to cover a wide range of Ct values (12\u00b77 to 40\u00b70), but were not subjected to any further selection criteria. Sampling time from symptom onset ranged from \u20131 to 37 days. An independent subset of sequential swabs from five inpatients with different disease severities (two asymptomatic, two mild, and one severe; whereby we planned to include different disease severities within the constraints of sample availability, with details of disease scoring reported previously15, 16), collected as part of the patient's routine standard of care, were used for longitudinal studies of infectivity and antigen test positivity (between two and five longitudinal samples per individual; 21 samples overall). A further 23 RT-rtPCR-confirmed SARS-CoV-2 positive swabs, collected from Dec 4, 2020, to Jan 12, 2021, were shown by on-site whole-genome sequencing (Oxford Nanopore Technologies, Oxford, UK) to be from the B.1.1.7 variant and used for comparative evaluation of the sensitivity of available LFDs (based on kit availability). These were compared with samples from April and September, 2020 (n=23 for each month; assumed to be non-B"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "Six commercial rapid antigen tests (Innova, E25Bio, Spring Healthcare, Encode, SureScreen-V, and SureScreen-F; appendix p 4) were compared for specificity, LODs, and sensitivity.\n\nSpecificity was determined for each test with a panel of 100 RT-rtPCR-confirmed SARS-CoV-2-negative swabs (table 1). All tests showed high (\u226598\u00b70%) specificity, with the exception of E25Bio (86\u00b70% [95% CI 77\u00b79\u201399\u00b79]). SureScreen-V and Encode both achieved a specificity of 100\u00b70% (96\u00b73\u2013100\u00b70). None of the negative samples gave a false-positive result for more than one test kit, suggesting that false positives appear stochastically and are not a particular feature of the samples. All false positives were only weakly positive, with the exception of SureScreen-F, for which this information was not available as the electronic reader delivers a binary result.\n\n**Table 1.** Specificity and sensitivity of six commercial SARS-CoV-2 rapid antigen tests compared with real-time RT-PCR\n\n|  | Number of samples | Specificity (95% CI) | Number of samples | Sensitivity (95% CI) | RNA copies per mL at 50% detection rate (95% CI) | N Ct value at 50% detection rate (95% CI) | ROC AUC (95% CI) |\n|---|---|---|---|---|---|---|---|\n| Innova |  |  |  |  |  |  |  |\n| Overall | 100 | 99\u00b70% (94\u00b76\u201399\u00b79) | 100 | 89\u00b70% (81\u00b74\u201393\u00b78) | 2\u00b729 \u00d7 104 (1\u00b770 \u00d7 103\u20139\u00b755 \u00d7 104) | 30\u00b77 (28\u00b78\u201334\u00b73) | 0\u00b7948 (0\u00b7896\u20130\u00b7999) |\n| N Ct value <28 | .. | .. | 88 | 95\u00b75% (88\u00b79\u201398\u00b72) | .. | .. | .. |\n| N Ct value <25 | .. | .. | 69 | 98\u00b76% (92\u00b72\u201399\u00b79) | .. | .. | .. |\n| Spring Healthcare |  |  |  |  |  |  |  |\n| Overall | 100 | 98\u00b70% (93\u00b70\u201399\u00b76) | 100 | 77\u00b70% (67\u00b78\u201384\u00b72) | 3\u00b78 \u00d7 105 (1\u00b735 \u00d7 105\u20138\u00b751 \u00d7 105) | 26\u00b78 (25\u00b78\u201328\u00b73) | 0\u00b7949 (0\u00b7908\u20130\u00b7989) |\n| N Ct value <28 | .. | .. | 88 | 85\u00b72% (76\u00b74\u201391\u00b72) | .. | .. | .. |\n| N Ct value <25 | .. | .. | 69 | 95\u00b77% (88\u00b70\u201398\u00b78) | .. | .. | .. |\n| E25Bio |  |  |  |  |  |  |  |\n| Overall | 100 | 86\u00b70% (77\u00b79\u201399\u00b79) | 100 | 75\u00b70% (65\u00b77\u201382\u00b74) | 4\u00b727 \u00d7 105 (1\u00b726 \u00d7 105\u20131\u00b707 \u00d7 106) | 26\u00b77 (25\u00b75\u201328\u00b74) | 0\u00b7915 (0\u00b7854\u20130\u00b7975) |\n| N Ct value <28 | .. | .. | 88 | 83\u00b70% (73\u00b78\u201389\u00b74) | .. | .. | .. |\n| N Ct value <25 | .. | .. | 69 | 94\u00b72% (86\u00b70\u201397\u00b77) | .. | .. | .. |\n| Encode |  |  |  |  |  |  |  |\n| Overall | 100 | 100\u00b70% (96\u00b73\u2013100\u00b70) | 100 | 74\u00b70% (64\u00b76\u201381\u00b76) | 6\u00b731 \u00d7 105 (2\u00b769 \u00d7 105\u20131\u00b729 \u00d7 106) | 26\u00b72 (25\u00b72\u201327\u00b74) | 0\u00b7956 (0\u00b7920\u20130\u00b7992) |\n| N Ct value <28 | .. | .. | 88 | 83\u00b70% (73\u00b78\u201389\u00b74) | .. | .. | .. |\n| N Ct value <25 | .. | .. | 69 | 94\u00b72% (86\u00b70\u201397\u00b77) | .. | .. | .. |\n| SureScreen-F |  |  |  |  |  |  |  |\n| Overall | 100 | 98\u00b70% (93\u00b70\u201399\u00b76) | 100 | 69\u00b70% (59\u00b74\u201377\u00b72) | 8\u00b791 \u00d7 105 (2\u00b757 \u00d7 105\u20132\u00b724 \u00d7 106) | 25\u00b77 (24\u00b74\u201327\u00b74) | 0\u00b7891 (0\u00b7819\u20130\u00b7962) |\n| N Ct value <28 | .. | .. | 88 | 75\u00b70% (65\u00b70\u201382\u00b79) | .. | .. | .. |\n| N Ct value <25 | .. | .. | 69 | 88\u00b74% (78\u00b78\u201394\u00b70) | .. | .. | .. |\n| SureScreen-V |  |  |  |  |  |  |  |\n| Overall | 100 | 100\u00b70% (96\u00b73\u2013100\u00b70) | 100 | 65\u00b70% (55\u00b72\u201373\u00b76) | 2\u00b709 \u00d7 106 (1\u00b712 \u00d7 106\u20133\u00b780 \u00d7 106) | 24\u00b75 (23\u00b77\u201325\u00b74) | 0\u00b7968 (0\u00b7936\u20131\u00b7000) |\n| N Ct value <28 | .. | .. | 88 | 73"
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Data sharing"
+        },
+        "result": "All relevant data are within the manuscript and appendix."
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Introduction",
+          "Methods",
+          "Results",
+          "Discussion",
+          "Data sharing",
+          "Declaration of interests",
+          "Acknowledgments",
+          "Contributors",
+          "Supplementary Material",
+          "Associated Data",
+          "Data Availability Statement",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Study samples\n\nIn a single-centre, laboratory evaluation study, we evaluated the performance of six rapid antigen tests commercially available in the UK by head-to-head comparison. Combined naso-oropharyngeal swabs were submitted for routine diagnostic SARS-CoV-2 testing by real-time RT-PCR (RT-rtPCR) to the Viapath Infection Sciences Laboratory (St Thomas' Hospital, London, UK) in 1 mL of viral transport medium (VTM; Sigma Virocult, Medical Wire & Equipment, Corsham, UK). Surplus VTM was stored immediately at \u201380\u00b0C after determination of a diagnostic result, with no additional freeze-thaw cycles before inclusion in the study. Swabs processed by the laboratory were from inpatients and outpatients from all departments of St Thomas' Hospital, and from health-care staff across all departments and their household contacts (a breakdown of the numbers of inpatients, outpatients, staff, and contacts is not available due to masking of the research team to this information).\n\nVTM from 100 SARS-CoV-2-negative swabs (confirmed by RT-rtPCR) from the same population were used for comparative specificity determinations. Two different SARS-CoV-2-positive sample sets (RT-rtPCR-confirmed) were used: one set for head-to-head sensitivity comparisons of six commercial antigen tests (n=100) and one set for comparative studies of infectivity and antigen test positivity (n=141). A single sample set could not be used for all analyses because the volume of VTM required exceeded that provided by a single sample; therefore, two collections of samples were used. There was no difference in how these samples were selected. All samples were collected between March 23 and Oct 27, 2020, and were demographically representative of the typical population providing samples for testing at the diagnostic laboratory during this period. Confirmed positive samples were selected to cover a wide range of Ct values (12\u00b77 to 40\u00b70), but were not subjected to any further selection criteria. Sampling time from symptom onset ranged from \u20131 to 37 days. An independent subset of sequential swabs from five inpatients with different disease severities (two asymptomatic, two mild, and one severe; whereby we planned to include different disease severities within the constraints of sample availability, with details of disease scoring reported previously15, 16), collected as part of the patient's routine standard of care, were used for longitudinal studies of infectivity and antigen test positivity (between two and five longitudinal samples per individual; 21 samples overall). A further 23 RT-rtPCR-confirmed SARS-CoV-2 positive swabs, collected from Dec 4, 2020, to Jan 12, 2021, were shown by on-site whole-genome sequencing (Oxford Nanopore Technologies, Oxford, UK) to be from the B.1.1.7 variant and used for comparative evaluation of the sensitivity of available LFDs (based on kit availability). These were compared with samples from April and September, 2020 (n=23 for each month; assumed to be non-B"
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/s2666-5247(21)00143-9",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8245061/bin/mmc1.pdf",
+              "file": "10_1016_s2666_5247_21_00143_9/data/50994b92d08dc9a4-mmc1.pdf",
+              "sha256": "9af78089123a44d3ca59b46767960c7fb4a98e1c8499e0d178852e8da85ba461",
+              "format": ".pdf",
+              "source_id": "file-0"
+            },
+            {
+              "source_id": "paper-0",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Specificity and sensitivity of six commercial SARS-CoV-2 rapid antigen tests compared with real-time RT-PCR"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Comparative sensitivity of six commercial SARS-CoV-2 rapid antigen tests (A) Heatmap comparison of lower limit of detection. (B) Association between PFUs/mL and Ct result from RT-rtPCR for the SARS-CoV-2 N gene (N Ct value). Error bars represent SD of three independent experiments. (C) Association between RNA copy number and N Ct values. Copy number per mL was derived from N RT-rtPCR o"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Comparison of Ct value, infectivity, and rapid antigen test result (A) Infectivity, N Ct value, and antigen test results for three commercial tests. Bars show the N Ct result for each swab in ascending order, coloured according to whether virus was cultured from the sample. Antigen test results for each sample are shown below each bar. Sensitivity determinations for the sample set are "
+            },
+            {
+              "source_id": "paper-3",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 2",
+              "relevance_quote": "Table 2.** Sensitivity of three commercial SARS-CoV-2 rapid antigen tests compared with RT-rtPCR and virus isolation"
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** Comparative evaluation of antigen test sensitivity for the B.1.1.7 variant versus non-B.1.1.7 variant Combined naso-oropharyngeal swabs were obtained from 23 individuals with confirmed SARS-CoV-2 B.1.1.7 infection (December, 2020, and January, 2021) and compared with samples from before the variant was widely circulating in the UK population (April and September, 2020). All swabs were "
+            },
+            {
+              "source_id": "paper-5",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 3",
+              "relevance_quote": "Table 3.** Sensitivity comparisons of two commercial SARS-CoV-2 rapid antigen tests on B.1.1.7 samples vs samples from April and September 2020"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-inspect-2",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Comparison of Ct value, infectivity, and rapid antigen test result (A) Infectivity, N Ct value, and antigen test results for three commercial tests. Bars show the N Ct result for each swab in ascending order, coloured according to whether virus was cultured from the sample. Antigen test results for each sample are shown below each bar. Sensitivity determinations for the sample set are ",
+          "id_column": "(each column is an individual)",
+          "time_column": "N Ct value at 50% detection rate (95% CI)",
+          "value_column": "RNA copies per mL at 50% detection rate (95% CI)"
+        },
+        "result": {
+          "status": "source_verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1016_s2666_5247_21_00143_9",
+            "section": "Results",
+            "figure": "Figure 2"
+          },
+          "preview": "Figure 2.** Comparison of Ct value, infectivity, and rapid antigen test result (A) Infectivity, N Ct value, and antigen test results for three commercial tests. Bars show the N Ct result for each swab in ascending order, coloured according to whether virus was cultured from the sample. Antigen test results for each sample are shown below each bar. Sensitivity determinations for the sample set are ",
+          "extraction_method": "digitize_figure",
+          "method_status": "suggested",
+          "verification_scope": "caption_only",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)",
+          "visual_inspection": {
+            "status": "no_image",
+            "reasons": [
+              "no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet"
+            ]
+          }
+        }
+      },
+      {
+        "id": "reader-reconcile0-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1016/s2666-5247(21)00143-9",
+            "title": "Comparative performance of SARS-CoV-2 lateral flow antigen tests and association with detection of infectious virus in clinical specimens: a single-centre laboratory evaluation study"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Methods",
+                "quote": "The following SARS-CoV-2 rapid antigen tests were used for comparative studies: Innova Rapid SARS-CoV-2 Antigen Test (Xiamen Biotime Biotechnology, Fujian, China), Spring Healthcare SARS-CoV-2 Antigen Rapid Test Cassette (Shanghai ZJ Bio-Tech, Shanghai, China)",
+                "score": 11.0
+              },
+              {
+                "section": "Methods",
+                "quote": "RT-rtPCR reactions (total volume 20 \u03bcL) were done with 5 \u03bcL eluted RNA, TaqMan Fast Virus 1-Step Master Mix (4X formulation; Applied Biosystems, Waltham, MA, USA), and primer-probes sets targeting SARS-CoV-2 nucleocapsid (SARS-CoV-2-N; N1 set) gene regions or ",
+                "score": 9.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Linear regressions and associated R2 and p values were determined to test the relationship between observed Ct values for the N gene and either log10 SARS-CoV-2 viral load (measured as RNA copies per mL) or log10 SARS-CoV-2 PFUs/ml.",
+                "score": 9.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Methods.** In a single-centre, laboratory evaluation study, we did a head-to-head comparison of six LFDs commercially available in the UK: Innova Rapid SARS-CoV-2 Antigen Test, Spring Healthcare SARS-CoV-2 Antigen Rapid Test Cassette, E25Bio Rapid Diagnostic",
+                "score": 8.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Results",
+                "quote": "All tests identified infectious samples as positive (with the exception of one sample tested by SureScreen-F), and most tests in most patients continued to deliver positive results for several days after peak infectivity.",
+                "score": 1.0
+              },
+              {
+                "section": "Results",
+                "quote": "In patients 2, 3, and 4, Innova (and when available, Encode) tested positive for several days longer than SureScreen-F, although the exact length of this extended positivity cannot be stated as intermediate samples were not obtained.",
+                "score": 1.0
+              },
+              {
+                "section": "Results",
+                "quote": "In two patients, RT-rtPCR testing identified preinfectious individuals (patients 2 and 4), who were negative in all antigen tests at the time of initial RT-rtPCR testing.",
+                "score": 1.0
+              },
+              {
+                "section": "Results",
+                "quote": "2 days later, a drop in Ct value in patient 4 coincided with antigen test positivity for all tests and the isolation of infectious virus.",
+                "score": 1.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Results",
+                "quote": "141 combined naso-oropharyngeal swabs were compared for N Ct value, antigen test result, and positive viral culture (figure 2A).",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "54 (94\u00b77%) of the 57 cultures positive for viral growth had Ct values lower than 25, and the highest Ct value from a sample with positive viral culture was 26\u00b73.",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "Both viral culture and antigen test positivity were associated with Ct value, rather than the timing of the sample relative to symptom onset (figure 2C, appendix p 9).",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "(D) Longitudinal examples of infectivity, antigen test positivity, and Ct values for five infected individuals with varying COVID-19 severities.15 , 16 Bars show the N Ct value for each sample, shaded according to virus culture result.",
+                "score": 12.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Methods",
+                "quote": "Linear regressions and associated R2 and p values were determined to test the relationship between observed Ct values for the N gene and either log10 SARS-CoV-2 viral load (measured as RNA copies per mL) or log10 SARS-CoV-2 PFUs/ml.",
+                "score": 12.5
+              },
+              {
+                "section": "Results",
+                "quote": "A Ct value of 28 (corresponding to 50 PFUs/ml) is the approximate value at which all the tests failed to detect our viral stock dilutions (figure 1A ); a Ct value of 25 provided a 10-times interval from Ct=28, and was chosen to facilitate the data analysis and",
+                "score": 11.5
+              },
+              {
+                "section": "Results",
+                "quote": "| | Number of samples | Specificity (95% CI) | Number of samples | Sensitivity (95% CI) | RNA copies per mL at 50% detection rate (95% CI) | N Ct value at 50% detection rate (95% CI) | ROC AUC (95% CI) | |---|---|---|---|---|---|---|---| | Innova | | | | | | |",
+                "score": 9.5
+              },
+              {
+                "section": "Results",
+                "quote": "This standard showed as weakly positive on both tests at 1\u00b72 \u00d7 106 RNA copies per mL, or projected Ct value of 25, in agreement with the results shown in figure 1.",
+                "score": 9.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Abstract",
+                "quote": "Among three LFDs selected for detailed comparisons, we found a sensitivity of at least 94\u00b77% when compared with samples that were infectious in vitro, with absolute viral titre in the specimens correlating with Ct values.",
+                "score": 9.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Linear regressions and associated R2 and p values were determined to test the relationship between observed Ct values for the N gene and either log10 SARS-CoV-2 viral load (measured as RNA copies per mL) or log10 SARS-CoV-2 PFUs/ml.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "(B) Direct viral titres of swabs determined by plaque assay and compared with N Ct value.",
+                "score": 9.0
+              },
+              {
+                "section": "Methods",
+                "quote": "A calibration step was used to determine SARS-CoV-2-N Ct value (appendix p 3; referred to as N Ct value hereafter).",
+                "score": 8.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "A Ct value of 28 (corresponding to 50 PFUs/ml) is the approximate value at which all the tests failed to detect our viral stock dilutions (figure 1A ); a Ct value of 25 provided a 10-times interval from Ct=28, and was chosen to facilitate the data analysis and",
+                "score": 11.5
+              },
+              {
+                "section": "Results",
+                "quote": "Most tests reliably detected 50 PFUs/test (1500 PFUs/mL) with the exception of Encode and SureScreen-F (figure 1A).",
+                "score": 8.5
+              },
+              {
+                "section": "Results",
+                "quote": "SureScreen-V and Innova had the lowest consistent LOD (excluding E25Bio due to poor specificity), and on further testing of SureScreen-V, this test also consistently detected 20 PFUs/test (600 PFUs/mL).",
+                "score": 8.5
+              },
+              {
+                "section": "Results",
+                "quote": "Calibration experiments with SARS-CoV-2 laboratory stock (figure 1B) and standardised RNA control reagents (figure 1C) delivered the equivalent N gene Ct value of 23\u00b77 or RNA copy number of 3x106/mL for the LOD of 1500 PFUs/mL.",
+                "score": 8.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Results",
+                "quote": "The latest timepoint that virus was isolated was 15 days after symptom onset.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "The longitudinal results in five individuals (figure 2D), together with our plots of N Ct result and viral culture against days from symptom onset in the wider sample (56 individuals with a determinate culture result across a range of timepoints; figure 2C), h",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "(C) Ct results from (A) and RNA copies per mL plotted against days from symptom onset.",
+                "score": 6.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Sampling time from symptom onset ranged from \u20131 to 37 days.",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "Results",
+                "quote": "2 days later, a drop in Ct value in patient 4 coincided with antigen test positivity for all tests and the isolation of infectious virus.",
+                "score": 5.5
+              },
+              {
+                "section": "Methods",
+                "quote": "Results of all tests were read at the time instructed by the manufacturer (between 10 and 30 min); results were recorded independently by two readers (SP and RPG) and compared, and in the event of a discordant reading referred to a third individual (RB or MTKI",
+                "score": 3.5
+              },
+              {
+                "section": "Discussion",
+                "quote": "Most LFDs use monoclonal antibodies targeting the SARS-CoV-2-N protein, and amino acid mutations in the N protein have been documented for notable variants, such as those first identified in the UK (B.1.1.7), Brazil (P1), South Africa (B.1.351), and India (B.1",
+                "score": 0.5
+              }
+            ],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "reader-reconcile0-post-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1016/s2666-5247(21)00143-9",
+            "title": "Comparative performance of SARS-CoV-2 lateral flow antigen tests and association with detection of infectious virus in clinical specimens: a single-centre laboratory evaluation study"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Methods",
+                "quote": "The following SARS-CoV-2 rapid antigen tests were used for comparative studies: Innova Rapid SARS-CoV-2 Antigen Test (Xiamen Biotime Biotechnology, Fujian, China), Spring Healthcare SARS-CoV-2 Antigen Rapid Test Cassette (Shanghai ZJ Bio-Tech, Shanghai, China)",
+                "score": 11.0
+              },
+              {
+                "section": "Methods",
+                "quote": "RT-rtPCR reactions (total volume 20 \u03bcL) were done with 5 \u03bcL eluted RNA, TaqMan Fast Virus 1-Step Master Mix (4X formulation; Applied Biosystems, Waltham, MA, USA), and primer-probes sets targeting SARS-CoV-2 nucleocapsid (SARS-CoV-2-N; N1 set) gene regions or ",
+                "score": 9.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Linear regressions and associated R2 and p values were determined to test the relationship between observed Ct values for the N gene and either log10 SARS-CoV-2 viral load (measured as RNA copies per mL) or log10 SARS-CoV-2 PFUs/ml.",
+                "score": 9.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Methods.** In a single-centre, laboratory evaluation study, we did a head-to-head comparison of six LFDs commercially available in the UK: Innova Rapid SARS-CoV-2 Antigen Test, Spring Healthcare SARS-CoV-2 Antigen Rapid Test Cassette, E25Bio Rapid Diagnostic",
+                "score": 8.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Results",
+                "quote": "All tests identified infectious samples as positive (with the exception of one sample tested by SureScreen-F), and most tests in most patients continued to deliver positive results for several days after peak infectivity.",
+                "score": 1.0
+              },
+              {
+                "section": "Results",
+                "quote": "In patients 2, 3, and 4, Innova (and when available, Encode) tested positive for several days longer than SureScreen-F, although the exact length of this extended positivity cannot be stated as intermediate samples were not obtained.",
+                "score": 1.0
+              },
+              {
+                "section": "Results",
+                "quote": "In two patients, RT-rtPCR testing identified preinfectious individuals (patients 2 and 4), who were negative in all antigen tests at the time of initial RT-rtPCR testing.",
+                "score": 1.0
+              },
+              {
+                "section": "Results",
+                "quote": "2 days later, a drop in Ct value in patient 4 coincided with antigen test positivity for all tests and the isolation of infectious virus.",
+                "score": 1.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Results",
+                "quote": "141 combined naso-oropharyngeal swabs were compared for N Ct value, antigen test result, and positive viral culture (figure 2A).",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "54 (94\u00b77%) of the 57 cultures positive for viral growth had Ct values lower than 25, and the highest Ct value from a sample with positive viral culture was 26\u00b73.",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "Both viral culture and antigen test positivity were associated with Ct value, rather than the timing of the sample relative to symptom onset (figure 2C, appendix p 9).",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "(D) Longitudinal examples of infectivity, antigen test positivity, and Ct values for five infected individuals with varying COVID-19 severities.15 , 16 Bars show the N Ct value for each sample, shaded according to virus culture result.",
+                "score": 12.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Methods",
+                "quote": "Linear regressions and associated R2 and p values were determined to test the relationship between observed Ct values for the N gene and either log10 SARS-CoV-2 viral load (measured as RNA copies per mL) or log10 SARS-CoV-2 PFUs/ml.",
+                "score": 12.5
+              },
+              {
+                "section": "Results",
+                "quote": "A Ct value of 28 (corresponding to 50 PFUs/ml) is the approximate value at which all the tests failed to detect our viral stock dilutions (figure 1A ); a Ct value of 25 provided a 10-times interval from Ct=28, and was chosen to facilitate the data analysis and",
+                "score": 11.5
+              },
+              {
+                "section": "Results",
+                "quote": "| | Number of samples | Specificity (95% CI) | Number of samples | Sensitivity (95% CI) | RNA copies per mL at 50% detection rate (95% CI) | N Ct value at 50% detection rate (95% CI) | ROC AUC (95% CI) | |---|---|---|---|---|---|---|---| | Innova | | | | | | |",
+                "score": 9.5
+              },
+              {
+                "section": "Results",
+                "quote": "This standard showed as weakly positive on both tests at 1\u00b72 \u00d7 106 RNA copies per mL, or projected Ct value of 25, in agreement with the results shown in figure 1.",
+                "score": 9.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Abstract",
+                "quote": "Among three LFDs selected for detailed comparisons, we found a sensitivity of at least 94\u00b77% when compared with samples that were infectious in vitro, with absolute viral titre in the specimens correlating with Ct values.",
+                "score": 9.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Linear regressions and associated R2 and p values were determined to test the relationship between observed Ct values for the N gene and either log10 SARS-CoV-2 viral load (measured as RNA copies per mL) or log10 SARS-CoV-2 PFUs/ml.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "(B) Direct viral titres of swabs determined by plaque assay and compared with N Ct value.",
+                "score": 9.0
+              },
+              {
+                "section": "Methods",
+                "quote": "A calibration step was used to determine SARS-CoV-2-N Ct value (appendix p 3; referred to as N Ct value hereafter).",
+                "score": 8.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "A Ct value of 28 (corresponding to 50 PFUs/ml) is the approximate value at which all the tests failed to detect our viral stock dilutions (figure 1A ); a Ct value of 25 provided a 10-times interval from Ct=28, and was chosen to facilitate the data analysis and",
+                "score": 11.5
+              },
+              {
+                "section": "Results",
+                "quote": "Most tests reliably detected 50 PFUs/test (1500 PFUs/mL) with the exception of Encode and SureScreen-F (figure 1A).",
+                "score": 8.5
+              },
+              {
+                "section": "Results",
+                "quote": "SureScreen-V and Innova had the lowest consistent LOD (excluding E25Bio due to poor specificity), and on further testing of SureScreen-V, this test also consistently detected 20 PFUs/test (600 PFUs/mL).",
+                "score": 8.5
+              },
+              {
+                "section": "Results",
+                "quote": "Calibration experiments with SARS-CoV-2 laboratory stock (figure 1B) and standardised RNA control reagents (figure 1C) delivered the equivalent N gene Ct value of 23\u00b77 or RNA copy number of 3x106/mL for the LOD of 1500 PFUs/mL.",
+                "score": 8.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Results",
+                "quote": "The latest timepoint that virus was isolated was 15 days after symptom onset.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "The longitudinal results in five individuals (figure 2D), together with our plots of N Ct result and viral culture against days from symptom onset in the wider sample (56 individuals with a determinate culture result across a range of timepoints; figure 2C), h",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "(C) Ct results from (A) and RNA copies per mL plotted against days from symptom onset.",
+                "score": 6.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Sampling time from symptom onset ranged from \u20131 to 37 days.",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "Results",
+                "quote": "2 days later, a drop in Ct value in patient 4 coincided with antigen test positivity for all tests and the isolation of infectious virus.",
+                "score": 5.5
+              },
+              {
+                "section": "Methods",
+                "quote": "Results of all tests were read at the time instructed by the manufacturer (between 10 and 30 min); results were recorded independently by two readers (SP and RPG) and compared, and in the event of a discordant reading referred to a third individual (RB or MTKI",
+                "score": 3.5
+              },
+              {
+                "section": "Discussion",
+                "quote": "Most LFDs use monoclonal antibodies targeting the SARS-CoV-2-N protein, and amino acid mutations in the N protein have been documented for notable variants, such as those first identified in the UK (B.1.1.7), Brazil (P1), South Africa (B.1.351), and India (B.1",
+                "score": 0.5
+              }
+            ],
+            "DOI": []
+          }
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (Single-center study with clear methods and data availability statement.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 8 tool calls -> data_exists=maybe, access=on_request",
+      "reader: 6 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 6 previews; 1 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1b: no individual longitudinal kinetics)",
+      "critic: agrees with all label-deciding facts",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1b: no individual longitudinal kinetics)",
+      "gate: auto-accept"
+    ]
+  },
+  "data_acquisition": null,
+  "error": null
+}

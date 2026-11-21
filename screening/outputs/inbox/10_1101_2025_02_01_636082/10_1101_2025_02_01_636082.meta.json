@@ -1,0 +1,45 @@
+{
+  "paper_id": "10_1101_2025_02_01_636082",
+  "doi": "10.1101/2025.02.01.636082",
+  "title": "Viral kinetics of H5N1 infections in dairy cattle",
+  "is_preprint": true,
+  "version": "v1",
+  "paper_md": "paper.md",
+  "source_url": "https://www.biorxiv.org/content/early/2025/02/05/2025.02.01.636082.source.xml",
+  "retrieved_at": "2026-11-13T22:03:51Z",
+  "content_hash": "sha256:330e213b659d4baeb9ae965e14141f27137a6bad7eb658602fa0cb3a1ae85775",
+  "supplement_urls": [
+    "https://www.biorxiv.org/content/early/2025/02/05/supplements/636082_file02.pdf"
+  ],
+  "authors": [
+    "Eales",
+    "McCaw",
+    "Shearer"
+  ],
+  "published_date": "2025-02-05",
+  "retrieval": {
+    "route": "jats_preprint",
+    "fidelity": 1.0,
+    "warnings": [
+      {
+        "code": "FIDELITY_APPROXIMATE",
+        "severity": "warning",
+        "message": "1 of 7 abstract sentences match only approximately (reference abstract worded differently, or minor conversion damage)"
+      }
+    ],
+    "related_versions": [],
+    "reference_dois": [
+      "10.7554/elife.81849"
+    ],
+    "version_check": {
+      "requested_doi": "10.1101/2025.02.01.636082",
+      "resolved_doi": "10.1101/2025.02.01.636082",
+      "provider": "biorxiv",
+      "relation": "latest_preprint_revision",
+      "revision": "v1",
+      "preprint_doi": "10.1101/2025.02.01.636082",
+      "verified": true,
+      "evidence_url": "https://api.biorxiv.org/details/biorxiv/10.1101/2025.02.01.636082"
+    }
+  }
+}

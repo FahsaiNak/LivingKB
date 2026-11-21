@@ -1,0 +1,2717 @@
+{
+  "doi": "10.1038/s41586-020-2196-x",
+  "status": "pending_recovery",
+  "preparation": {
+    "doi": "10.1038/s41586-020-2196-x",
+    "paper_id": "10_1038_s41586_020_2196_x",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.1038/s41586-020-2196-x",
+    "version_checks": [],
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1038_s41586_020_2196_x-e3f6edb3",
+    "created_at": "2026-11-16T00:01:27+00:00",
+    "paper_id": "10_1038_s41586_020_2196_x",
+    "paper": {
+      "doi": "10.1038/s41586-020-2196-x",
+      "title": "Virological assessment of hospitalized patients with COVID-2019",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "https://www.nature.com/articles/s41586-020-2196-x.pdf",
+      "retrieved_at": "2026-11-13T19:27:27Z",
+      "content_hash": "sha256:ca8c76870a8ae69b42e8c388ab4796b43795821a1f3b33526b0d0dbc7c48816a"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: evidence or access verification unresolved"
+    },
+    "proposed_label": null,
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "required_fields",
+        "facts": [
+          "IndivID"
+        ],
+        "detail": "Required fields unresolved after targeted retries: IndivID"
+      },
+      {
+        "code": "unsupported_facts",
+        "facts": [
+          "empirical",
+          "granularity"
+        ],
+        "detail": "unsupported after re-plans: empirical, granularity"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "empirical",
+          "granularity"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "recovery_needed",
+      "tasks": [
+        {
+          "type": "recover_field_evidence",
+          "fields": [
+            "IndivID"
+          ],
+          "status": "queued",
+          "question": "Inspect selected source headers, footnotes and methods for: IndivID."
+        },
+        {
+          "type": "recover_deciding_evidence",
+          "fields": [
+            "empirical",
+            "granularity"
+          ],
+          "status": "queued",
+          "question": "Retrieve evidence for deciding facts: empirical, granularity."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-3"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "on_request",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-3"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "Sputum and stool samples were taken and shipped in native conditions. Oro- and nasopharyngeal throat swabs were preserved in 3 ml of viral transport medium. Viral loads in sputum samples were proje",
+            "section": "Methods"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "reuses_others",
+        "evidence": [
+          {
+            "quote": "Sequence data are available in Gisaid under accession number EPI_ISL_406862. All other data are available from C.D. upon reasonable request.",
+            "section": "Data availability"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "individual_single_timepoint",
+        "evidence": [
+          {
+            "quote": "Sputum and stool samples were taken and shipped in native conditions. Oro- and nasopharyngeal throat swabs were preserved in 3 ml of viral transport medium. Viral loads in sputum samples were proje",
+            "section": "Methods"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "present",
+      "Biomarker": "present",
+      "BiomarkerQuantity": "present",
+      "AssayType": "present",
+      "Units": "present",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "present"
+    },
+    "data_access": {
+      "access": "on_request",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Title",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** | Single-nucleotide polymorphism at genome position 6446 in clinical samples from patient no. 4",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The table contains a single-nucleotide polymorphism measurement for patient no. 4, but it does not provide individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-3",
+          "format": "table",
+          "section": "Conclusions",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** | Clinical characteristics of all patients",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The table contains clinical characteristics of all patients, but it does not provide individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-4",
+          "format": "table",
+          "section": "Conclusions",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** | IgG and IgM immunofluorescence titres against SARS-CoV-2, from all patients",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "unverified",
+          "relevance": "individual_kinetics",
+          "reason": "individual, time and measurement must be distinct columns"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** | Hallmarks of viral shedding in aggregated samples. a** , Samples and sample types per day. **b** , Viral RNA concentrations in samples from the upper respiratory tract. Neg., sample negative for RNA copies. **c** , Viral RNA concentrations in sputum and stool samples. **d** , Seroconversion and virus isolation success, dependent on day after the onset of symptoms. Top, fraction of se",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure contains aggregated data on viral shedding and RNA concentrations, but it does not provide individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** | Viral load kinetics, seroconversion and clinical observations in individual cases. a** \u2013 **i** , The panels correspond to patients no. 1 ( **a** ), 2 ( **b** ), 3 ( **c** ), 4 ( **d** ), 7 ( **e** ), 8 ( **f** ), 10 ( **g** ), 14 ( **h** ) and 16 ( **i** ) in a previous publication11 . Dotted lines,",
+          "error": null,
+          "status": "verified",
+          "relevance": "individual_kinetics",
+          "reason": null
+        },
+        {
+          "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-020-2196-x/MediaObjects/41586_2020_2196_MOESM2_ESM.pdf",
+          "file": "10_1038_s41586_020_2196_x/data/3c05f4fe72256924-41586_2020_2196_MOESM2_ESM.pdf",
+          "sha256": "a08dd53d6f72c70dd06a5390898bdd0c19e794ba3e67636c9017615e9ab6fe72",
+          "format": ".pdf",
+          "source_id": "file-2",
+          "status": "unsupported_format"
+        },
+        {
+          "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-020-2196-x/MediaObjects/41586_2020_2196_MOESM1_ESM.pdf",
+          "file": "10_1038_s41586_020_2196_x/data/89f3151b243041ce-41586_2020_2196_MOESM1_ESM.pdf",
+          "sha256": "e5d6ebe12d5169bf6342548c0eded9edb31af10afdaff3078d5377946c825671",
+          "format": ".pdf",
+          "source_id": "file-1",
+          "status": "unsupported_format"
+        },
+        {
+          "url": "https://www.nature.com/articles/s41586-020-2196-x.pdf",
+          "file": "10_1038_s41586_020_2196_x/data/ec3ab3250935eb4a-s41586-020-2196-x.pdf",
+          "sha256": "8053e6a9869227f98fea6a2a27b5571fb6c8cf90b2f6f5f05cb824ca6c8d87ee",
+          "format": ".pdf",
+          "source_id": "file-0",
+          "status": "unsupported_format"
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Title",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** | Single-nucleotide polymorphism at genome position 6446 in clinical samples from patient no. 4",
+          "head": [
+            [
+              "**Table 1.**",
+              "Single-nucleotide polymorphism at genome position 6446 in clinical samples from patient no. 4**"
+            ],
+            [
+              "**Day**",
+              "**after on**",
+              "**set of sym**",
+              "**ptoms**"
+            ],
+            [
+              "**5**",
+              "**6**",
+              "**7**",
+              "**8**",
+              "**9**",
+              "**10**",
+              "**11**"
+            ],
+            [
+              "**Swab**",
+              "A",
+              "",
+              "A"
+            ],
+            [
+              "**Sputum**",
+              "",
+              "G",
+              "G",
+              "G",
+              "G>A"
+            ],
+            [
+              "**Stool**",
+              "",
+              "",
+              "G>A",
+              "A=G",
+              "A=G",
+              "G>A",
+              "A"
+            ],
+            [
+              "**466**",
+              "Nature",
+              "Vol 581",
+              "28 May 2020"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-3",
+          "format": "table",
+          "section": "Conclusions",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** | Clinical characteristics of all patients",
+          "head": [
+            [
+              "**Table 2.**",
+              "Clinical characteristics of all patients**"
+            ],
+            [
+              "**Patient ID no.**",
+              "**Comorbidity**",
+              "**Initial symptoms**",
+              "**Later symptoms**",
+              "**ANC per \u03bc**",
+              "**l****ALC per \u03bcl**",
+              "**CRP (mg l****\u22121****)**",
+              "**LDH (U l****\u22121****)**"
+            ],
+            [
+              "1",
+              "Hypothyroidism",
+              "Cough, fever, diarrhoea",
+              "Diarrhoea",
+              "4,870",
+              "1,900",
+              "46",
+              "197"
+            ],
+            [
+              "2",
+              "None",
+              "Sinusitis, cephalgia, cough",
+              "Hyposmia, ageusia",
+              "3,040",
+              "1,200",
+              "4.9",
+              "182"
+            ],
+            [
+              "3",
+              "COPD",
+              "Arthralgia, sinusitis, cough",
+              "Dysosmia, dysgeusia",
+              "5,040",
+              "2,600",
+              "1.3",
+              "191"
+            ],
+            [
+              "4",
+              "None",
+              "Otitis, rhinitis",
+              "Hyposmia, hypogeusia",
+              "2,420",
+              "2,220",
+              "5.9",
+              "149"
+            ],
+            [
+              "7",
+              "Hypercholesterolaemia",
+              "Rhinitis, cough",
+              "Fever, dyspnoea, hyposmia,hypogeusia",
+              "4,690",
+              "900",
+              "4.9",
+              "209"
+            ],
+            [
+              "8",
+              "None",
+              "Sinusitis, cough",
+              "",
+              "2,500",
+              "1,600",
+              "1.7",
+              "203"
+            ],
+            [
+              "10",
+              "None",
+              "Sinusitis, cough",
+              "Fever, cough",
+              "2,350",
+              "700",
+              "7.8",
+              "220"
+            ],
+            [
+              "14",
+              "None",
+              "Fever, cough, diarrhoea",
+              "",
+              "5,040",
+              "1,500",
+              "9.8",
+              "220"
+            ],
+            [
+              "16",
+              "None",
+              "None",
+              "",
+              "4,620",
+              "900",
+              "0.5",
+              "201"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-4",
+          "format": "table",
+          "section": "Conclusions",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** | IgG and IgM immunofluorescence titres against SARS-CoV-2, from all patients",
+          "head": [
+            [
+              "**Table 3.**",
+              "IgG and IgM immunofluorescence titres against SARS-CoV-2, from all patients**"
+            ],
+            [
+              "**Patient ID no.**",
+              "**Initial se**",
+              "**rum**",
+              "**Final se**",
+              "**rum**"
+            ],
+            [
+              "**Day****after****onset**",
+              "**IgG**",
+              "**Day****after****onset**",
+              "**IgG**",
+              "**IgM**",
+              "**PRNT90**",
+              "**PRNT50**"
+            ],
+            [
+              "1",
+              "5",
+              "<10",
+              "21",
+              "1,000",
+              "100",
+              "160",
+              ">640"
+            ],
+            [
+              "2",
+              "4",
+              "<10",
+              "19",
+              "1,000",
+              "100",
+              "40",
+              "320"
+            ],
+            [
+              "3",
+              "3",
+              "<10",
+              "23",
+              "1,000",
+              "100",
+              "160",
+              ">640"
+            ],
+            [
+              "4",
+              "5",
+              "<10",
+              "17",
+              "10,000",
+              "<10",
+              "20",
+              "160"
+            ],
+            [
+              "7",
+              "6",
+              "<10",
+              "20",
+              "10,000",
+              "100",
+              ">1,280",
+              ">1,280"
+            ],
+            [
+              "8",
+              "6",
+              "10",
+              "20",
+              "10,000",
+              "10",
+              "80",
+              ">320"
+            ],
+            [
+              "10",
+              "6",
+              "<10",
+              "28",
+              "1,000",
+              "10",
+              "10",
+              ">40"
+            ],
+            [
+              "14",
+              "NA",
+              "NA",
+              "12",
+              "10,000",
+              "100",
+              ">40",
+              ">40"
+            ],
+            [
+              "16",
+              "NA",
+              "NA",
+              "13",
+              "1,000",
+              "100",
+              "80",
+              ">320"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** | Hallmarks of viral shedding in aggregated samples. a** , Samples and sample types per day. **b** , Viral RNA concentrations in samples from the upper respiratory tract. Neg., sample negative for RNA copies. **c** , Viral RNA concentrations in sputum and stool samples. **d** , Seroconversion and virus isolation success, dependent on day after the onset of symptoms. Top, fraction of se",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Title",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** | Viral load kinetics, seroconversion and clinical observations in individual cases. a** \u2013 **i** , The panels correspond to patients no. 1 ( **a** ), 2 ( **b** ), 3 ( **c** ), 4 ( **d** ), 7 ( **e** ), 8 ( **f** ), 10 ( **g** ), 14 ( **h** ) and 16 ( **i** ) in a previous publication11 . Dotted lines,",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [
+        {
+          "source_id": "paper-4",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      ],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "Single-nucleotide polymorphism at genome position 6446 in clinical samples from patient no. 4**",
+          "time_column": "**Table 1.**",
+          "value_column": "**Table 1.**",
+          "reason": "The table contains a single-nucleotide polymorphism measurement for patient no. 4, but it does not provide individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "other",
+          "id_column": "Clinical characteristics of all patients**",
+          "time_column": "**Table 2.**",
+          "value_column": "**Table 2.**",
+          "reason": "The table contains clinical characteristics of all patients, but it does not provide individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "individual_kinetics",
+          "id_column": "IgG and IgM immunofluorescence titres against SARS-CoV-2, from all patients**",
+          "time_column": "**Table 3.**",
+          "value_column": "**Table 3.**",
+          "reason": "The table contains IgG and IgM immunofluorescence titres against SARS-CoV-2 for individual patients, with time columns indicating days after onset."
+        },
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure contains aggregated data on viral shedding and RNA concentrations, but it does not provide individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "individual_kinetics",
+          "id_column": "Single-nucleotide polymorphism at genome position 6446 in clinical samples from patient no. 4**",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure contains individual-level viral load kinetics, seroconversion, and clinical observations for specific patients, but the exact headers for individual identifiers, time, and measurements are not provided."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "candidate",
+            "url": "https://www.who.int/docs/default-source/coronaviruse/who-china-joint-mission-on-covid-19-final-report.pdf",
+            "discovered_from": "https://doi.org/10.1038/s41586-020-2196-x",
+            "error": "dataset URL must use HTTPS on a supported public repository host"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.nature.com/articles/s41586-020-2196-x.pdf",
+            "file": "10_1038_s41586_020_2196_x/data/ec3ab3250935eb4a-s41586-020-2196-x.pdf",
+            "sha256": "8053e6a9869227f98fea6a2a27b5571fb6c8cf90b2f6f5f05cb824ca6c8d87ee",
+            "format": ".pdf",
+            "source_id": "file-0"
+          },
+          {
+            "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-020-2196-x/MediaObjects/41586_2020_2196_MOESM1_ESM.pdf",
+            "file": "10_1038_s41586_020_2196_x/data/89f3151b243041ce-41586_2020_2196_MOESM1_ESM.pdf",
+            "sha256": "e5d6ebe12d5169bf6342548c0eded9edb31af10afdaff3078d5377946c825671",
+            "format": ".pdf",
+            "source_id": "file-1"
+          },
+          {
+            "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-020-2196-x/MediaObjects/41586_2020_2196_MOESM2_ESM.pdf",
+            "file": "10_1038_s41586_020_2196_x/data/3c05f4fe72256924-41586_2020_2196_MOESM2_ESM.pdf",
+            "sha256": "a08dd53d6f72c70dd06a5390898bdd0c19e794ba3e67636c9017615e9ab6fe72",
+            "format": ".pdf",
+            "source_id": "file-2"
+          },
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** | Hallmarks of viral shedding in aggregated samples. a** , Samples and sample types per day. **b** , Viral RNA concentrations in samples from the upper respiratory tract. Neg., sample negative for RNA copies. **c** , Viral RNA concentrations in sputum and stool samples. **d** , Seroconversion and virus isolation success, dependent on day after the onset of symptoms. Top, fraction of se"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "table",
+            "section": "Title",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** | Single-nucleotide polymorphism at genome position 6446 in clinical samples from patient no. 4"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "Title",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** | Viral load kinetics, seroconversion and clinical observations in individual cases. a** \u2013 **i** , The panels correspond to patients no. 1 ( **a** ), 2 ( **b** ), 3 ( **c** ), 4 ( **d** ), 7 ( **e** ), 8 ( **f** ), 10 ( **g** ), 14 ( **h** ) and 16 ( **i** ) in a previous publication11 . Dotted lines,"
+          },
+          {
+            "source_id": "paper-3",
+            "format": "table",
+            "section": "Conclusions",
+            "table": "Table 2",
+            "relevance_quote": "Table 2.** | Clinical characteristics of all patients"
+          },
+          {
+            "source_id": "paper-4",
+            "format": "table",
+            "section": "Conclusions",
+            "table": "Table 3",
+            "relevance_quote": "Table 3.** | IgG and IgM immunofluorescence titres against SARS-CoV-2, from all patients"
+          }
+        ]
+      },
+      "last_replan": 2,
+      "last_new_previews": 0,
+      "followup_previews": 0,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [],
+          "new_previews": 0
+        },
+        {
+          "replan": 2,
+          "fields": [],
+          "new_previews": 0
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.who.int/docs/default-source/coronaviruse/who-china-joint-mission-on-covid-19-final-report.pdf",
+          "discovered_from": "https://doi.org/10.1038/s41586-020-2196-x",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "verified_sources": 1
+    },
+    "necessary_evidence": {
+      "Pathogen": [
+        {
+          "quote": "### RT\u2013PCR for SARS-CoV-2 and other respiratory viruses",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "TimeDays": [
+        {
+          "quote": "Days after onset of symptoms",
+          "tool_call_id": "locator-inspect-3"
+        }
+      ],
+      "Biomarker": [
+        {
+          "quote": "log10 RNA copies per mL, g or swab",
+          "tool_call_id": "locator-inspect-3"
+        }
+      ],
+      "BiomarkerQuantity": [
+        {
+          "quote": "For SARS, it took 7 to 10 days after the onset of symptoms until peak RNA concentrations (of up to 5 \u00d7 105 copies per swab) were reached13,14 .",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "AssayType": [
+        {
+          "quote": "Supernatant was collected after 0, 1, 3 and 5 days and used in RT\u2013PCR analysis.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "Units": [
+        {
+          "quote": "log10 RNA copies per mL, g or swab",
+          "tool_call_id": "locator-inspect-3"
+        }
+      ],
+      "DOI": [
+        {
+          "quote": "10.1038/s41586-020-2196-x",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "IndivSpecies": [
+        {
+          "quote": "Virological assessment of hospitalized patients with COVID-2019",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ]
+    },
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "The paper does not provide individual-level identifiers or a plan for assigning them.",
+        "evidence": [
+          {
+            "quote": "- Accession codes, unique identifiers, or web links for publicly available datasets",
+            "section": "Data availability"
+          },
+          {
+            "quote": "Ethics oversight Research ethics board of Ludwig Maximillians University Munich; informed consent to scientific use and publication of anonymized data by each patient.",
+            "section": "Data availability"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "The paper does not provide a StudyID.",
+        "evidence": [
+          {
+            "quote": "10.1038/s41586-020-2196-x",
+            "section": "Conclusions"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {
+      "Pathogen": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "### RT\u2013PCR for SARS-CoV-2 and other respiratory viruses",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "TimeDays": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Days after onset of symptoms",
+            "tool_call_id": "locator-inspect-3"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Biomarker": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "log10 RNA copies per mL, g or swab",
+            "tool_call_id": "locator-inspect-3"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "BiomarkerQuantity": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "For SARS, it took 7 to 10 days after the onset of symptoms until peak RNA concentrations (of up to 5 \u00d7 105 copies per swab) were reached13,14 .",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "AssayType": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Supernatant was collected after 0, 1, 3 and 5 days and used in RT\u2013PCR analysis.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Units": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "log10 RNA copies per mL, g or swab",
+            "tool_call_id": "locator-inspect-3"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "DOI": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "10.1038/s41586-020-2196-x",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivSpecies": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Virological assessment of hospitalized patients with COVID-2019",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      }
+    },
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "IndivID"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "uncertain",
+        "label": "DME",
+        "rule": "Scientific eligibility evidence unresolved",
+        "deciding": [
+          "empirical",
+          "granularity"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "on_request",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "complete",
+      "new_context_hits": 7,
+      "rejected_fields": [],
+      "missing_reasons": {
+        "IndivID": "The paper does not provide individual-level identifiers or a plan for assigning them."
+      },
+      "context_tool_call_id": "reader-reconcile2-1",
+      "source_tool_call_ids": [
+        "locator-inspect-3"
+      ],
+      "evidence_choices": {
+        "Pathogen": [
+          {
+            "quote": "Influenza and SARS-coronavirus activating proteases TMPRSS2 and HAT are expressed at multiple sites in human respiratory and gastrointestinal tracts. _PLoS ONE_ **7** , e35876 (2012).",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Pathogen:0"
+          },
+          {
+            "quote": "### RT\u2013PCR for SARS-CoV-2 and other respiratory viruses",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Pathogen:1"
+          },
+          {
+            "quote": "Together, these findings suggest a more efficient transmission of SARS-CoV-2 than SARS-CoV, through active pharyngeal viral shedding at a time at which symptoms are still mild and typical of infections of the upper respiratory tract.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Pathogen:2"
+          }
+        ],
+        "TimeDays": [
+          {
+            "quote": "Days after onset of symptoms",
+            "tool_call_id": "locator-inspect-3",
+            "evidence_id": "TimeDays:0"
+          },
+          {
+            "quote": "|**Patient ID no.**|**Initial se**|**rum**|**Final se**|**rum**|||| ||**Day****after****onset**|**IgG**|**Day****after****onset**|**IgG**|**IgM**|**PRNT90**|**PRNT50**| |1|5|<10|21|1,000|100|160|>640| |2|4|<10|19|1,000|100|40|320| |3|3|<10|",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "TimeDays:1"
+          },
+          {
+            "quote": "On the basis of the present findings, early discharge with ensuing home isolation could be chosen for patients who are beyond day 10 of symptoms and have less than 100,000 viral RNA copies per ml of sputum.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "TimeDays:2"
+          }
+        ],
+        "Biomarker": [
+          {
+            "quote": "log10 RNA copies per mL, g or swab",
+            "tool_call_id": "locator-inspect-3",
+            "evidence_id": "Biomarker:0"
+          },
+          {
+            "quote": "prolonged viral load in sputum.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Biomarker:1"
+          },
+          {
+            "quote": "Future studies that include severe cases should look at the prognostic value of an increase of viral load beyond the end of week 1, potentially indicating an aggravation of symptoms.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Biomarker:2"
+          },
+          {
+            "quote": "The prolonged viral shedding in sputum is relevant not only for the control of infections in hospitals, but also for discharge management.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Biomarker:3"
+          }
+        ],
+        "BiomarkerQuantity": [
+          {
+            "quote": "For SARS, it took 7 to 10 days after the onset of symptoms until peak RNA concentrations (of up to 5 \u00d7 105 copies per swab) were reached13,14 .",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "BiomarkerQuantity:0"
+          },
+          {
+            "quote": "SARS-CoV was previously found13 in sputum at mean concentrations of 1.2\u20132.8 \u00d7 106 copies per ml, which corresponds to observations made here.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "BiomarkerQuantity:1"
+          },
+          {
+            "quote": "In the present study, peak concentrations were reached before day 5, and were more than 1,000 times higher.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "BiomarkerQuantity:2"
+          }
+        ],
+        "AssayType": [
+          {
+            "quote": "In brief, 100 \u03bcl of suspended, cleared and filtered clinical sample was mixed with an equal volume of cell culture medium.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "AssayType:0"
+          },
+          {
+            "quote": "Supernatant was collected after 0, 1, 3 and 5 days and used in RT\u2013PCR analysis.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "AssayType:1"
+          },
+          {
+            "quote": "This assay used a cloned coronavirus spike protein from HCoV-229E, HCoV-NL63, HCoV-OC43, HCoV-HKU1 or SARS-CoV-2.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "AssayType:2"
+          }
+        ],
+        "Units": [
+          {
+            "quote": "log10 RNA copies per mL, g or swab",
+            "tool_call_id": "locator-inspect-3",
+            "evidence_id": "Units:0"
+          },
+          {
+            "quote": "For SARS, it took 7 to 10 days after the onset of symptoms until peak RNA concentrations (of up to 5 \u00d7 105 copies per swab) were reached13,14 .",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Units:1"
+          },
+          {
+            "quote": "Serum dilutions causing plaque reductions of 90% (PRNT90) and 50% (PRNT50) were recorded as titres.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Units:2"
+          },
+          {
+            "quote": "**Table 3.** | IgG and IgM immunofluorescence titres against SARS-CoV-2, from all patients**",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Units:3"
+          }
+        ],
+        "DOI": [
+          {
+            "quote": "10.1038/s41586-020-2196-x",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "DOI:0"
+          }
+        ],
+        "IndivID": [
+          {
+            "quote": "- Accession codes, unique identifiers, or web links for publicly available datasets",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivID:0"
+          },
+          {
+            "quote": "Ethics oversight Research ethics board of Ludwig Maximillians University Munich; informed consent to scientific use and publication of anonymized data by each patient.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivID:1"
+          }
+        ],
+        "IndivSpecies": [
+          {
+            "quote": "Institutional review board clearance for the scientific use of patient data has been granted to the treating institution by the ethics committee at the Medical Faculty of the Ludwig Maximillians Universit\u00e4t Munich (vote 20-225 KB).",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivSpecies:0"
+          },
+          {
+            "quote": "Virological assessment of hospitalized patients with COVID-2019",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivSpecies:1"
+          },
+          {
+            "quote": "Apart from one patient, all cases were first tested when symptoms were still mild or in the prodromal stage (a period in which most patients would present once there is general awareness of a circulating pandemic disease5 ).",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivSpecies:2"
+          }
+        ]
+      }
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "conflicts with verified individual-level source locator-inspect-3",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "15abdca5460a848334621b28cff6f739fd75679a9c025ca28053e21f90559c99"
+        },
+        {
+          "cycle": 2,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "empirical",
+              "owner": "reader",
+              "reason": "quote not found in paper: \"Sequence data are available in Gisaid under accession number EPI_ISL_406862. All\"",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "conflicts with verified individual-level source locator-inspect-3",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "87b592f47b1f3f8414e356ce6528ee01ce9472360dfa5be882e6c80cce5a08cc"
+        }
+      ],
+      "stop_reason": "replan_budget_exhausted"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "empirical: quote not found in paper: \"Sequence data are available in Gisaid under accession number EPI_ISL_406862. All\"",
+      "granularity: conflicts with verified individual-level source locator-inspect-3",
+      "Necessary field IndivID is missing",
+      "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: IndivID.; Retrieve evidence for deciding facts: empirical, granularity."
+    ],
+    "confidence": {
+      "score": 0.1,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 2,
+        "critic_agreed": null,
+        "unsupported_facts": 2,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "Required fields unresolved after targeted retries: IndivID",
+        "unsupported after re-plans: empirical, granularity",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: IndivID.; Retrieve evidence for deciding facts: empirical, granularity.",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 45,
+      "by_model": {
+        "qwen3:8b": 11,
+        "qwen3:14b": 33,
+        "qwen3.8:latest": 1
+      },
+      "prompt_tokens": 138916,
+      "output_tokens": 8213,
+      "seconds": 393.2428889274597
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 2,
+      "reflections": [
+        "The previous attempt failed because the granularity of the data may not align with individual-level pathogen kinetics; ensure that the paper provides distinct individual identifiers and repeated measurements over time.",
+        "The previous attempt failed because the required empirical data quote was not found in the paper and there was a conflict in granularity with verified individual-level data sources."
+      ],
+      "debate": []
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Statistical analyses\n\nNo statistical methods were used to predetermine sample size. The experiments were not randomized and investigators were not blinded to allocation during experiments and outcome assessment.\n\nStatistical analyses were done using SPSS software (version 25) or GrapPad Prism (version 8).\n\n### Ethical approval statement\n\n### Clinical samples and viral load conversion\n\nSputum and stool samples were taken and shipped in native conditions. Oro- and nasopharyngeal throat swabs were preserved in 3 ml of viral transport medium. Viral loads in sputum samples were projected to RNA copies per ml, in stool samples to copies per g and in throat swabs to copies per 3 ml, assuming that all sample components were suspended in 3 ml viral transport medium. For swab samples suspended in less than 3 ml viral transport medium, this conversion was adapted to represent copies per whole swab. An aggregated overview of samples received per day after the onset of disease from all patients is shown in Fig. 1a.\n\nAll patients provided informed consent for the use of their data and clinical samples for the purposes of the present study. Institutional review board clearance for the scientific use of patient data has been granted to the treating institution by the ethics committee at the Medical Faculty of the Ludwig Maximillians Universit\u00e4t Munich (vote 20-225 KB).\n\n### Reporting summary\n\nFurther information on research design is available in the Nature Research Reporting Summary linked to this paper.\n\n### RT\u2013PCR for SARS-CoV-2 and other respiratory viruses\n\nRT\u2013PCR used targets in the _E_ and _RdRp_ genes as previously described12 . Both laboratories used a pre-formulated oligonucleotide mixture (Tib-Molbiol) to make the laboratory procedures more reproducible. All patients were also tested for other respiratory viruses, including HCoV-HKU1, HCoV-OC43, HCoV-NL63 and HCoV-229E, influenza virus A, influenza virus B, rhinovirus, enterovirus, respiratory syncytial virus, human parainfluenza viruses 1\u20134, human metapneumovirus, adenovirus and human bocavirus using LightMix-Modular Assays (Roche). Additional technical details are provided in Supplementary Methods section 1.\n\n### Virus isolation\n\nVirus isolation was done in two laboratories on Vero E6 cells. In brief, 100 \u03bcl of suspended, cleared and filtered clinical sample was mixed with an equal volume of cell culture medium. Supernatant was collected after 0, 1, 3 and 5 days and used in RT\u2013PCR analysis. Additional technical details are provided in Supplementary Methods section 2a.\n\n### Serology\n\nWe performed recombinant immunofluorescence assays to determine the specific reactivity against recombinant spike proteins in VeroB4 cells, as previously described26,28 . This assay used a cloned coronavirus spike protein from HCoV-229E, HCoV-NL63, HCoV-OC43, HCoV-HKU1 or SARS-CoV-2. The screening dilution was 1:10. Plaque reduction neutralization tests were done essentially as previously described for MERS-CoV26 . S"
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": {
+          "error": "no section 'Results'",
+          "sections": [
+            "Title",
+            "Conclusions",
+            "Methods",
+            "Data availability"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Data availability"
+        },
+        "result": "Sequence data are available in Gisaid under accession number EPI_ ISL_406862. All other data are available from C.D. upon reasonable request.\n\n28. Corman, V. M. et al. Assays for laboratory confirmation of novel human coronavirus (hCoV-EMC) infections. _Euro Surveill_ . **17** , 20334 (2012).\n\n**Acknowledgements** This work was funded by grants from the German Ministry of Research (01KI1723A) and the European Union (602525) to C.D. as well as by the German Bundeswehr Medical Service Biodefense Research Program. The funders had no role in study design, data collection and analysis or decision to publish. We thank P. Mackeldanz, E. M\u00f6ncke-Buchner, A. Richter, M. Schmidt and J. Beheim-Schwarzbach for technical assistance.\n\n**Author contributions** R.W. and V.M.C. planned and supervised laboratory testing, and evaluated data. W.G. and M.S. managed patients and evaluated clinical data. S.Z., T.B., S.B., J.S., R.E. and K.Z. performed laboratory testing. M.A.M. managed serological laboratory testing. D.N. managed and performed virus isolation studies. T.C.J. analysed sequences and population-specific polymorphisms. P.V. managed laboratory testing. C.R. managed initial patient contacts. M.H. managed initial patient contacts and evaluated clinical data. C.D. designed and supervised laboratory studies, and wrote the manuscript. C.W. designed and supervised clinical management and clinical data.\n\n**Competing interests** The authors declare no competing interests.\n\n### Additional information\n\n**Supplementary information** is available for this paper at https://doi.org/10.1038/s41586-0202196-x.\n\n**Correspondence and requests for materials** should be addressed to C.D. or C.W. **Peer review information** _Nature_ thanks Peter Openshaw and the other, anonymous, reviewer(s) for their contribution to the peer review of this work. **Reprints and permissions information** is available at http://www.nature.com/reprints.\n\n**Extended Data Fig. 1 | Sequence analysis of** **_E_ gene subgenomic mRNA.** The are shown. PCR primer binding sites used for amplification and RT\u2013PCR leader sequence (purple), putative transcription regulatory sequences (TRS) detection are shown as green arrows, and the 5\u2032-nuclease PCR probe is shown as (grey) and nucleotides coding for the 5\u2032-proximal part of the _E_ gene (yellow box) a red arrow.\n\n### Article\n\n### Extended Data Fig. 2 | Recombinant SARS-CoV-2-spike-based\n\n**immunofluorescence test shows seroconversion of patient no. 4.** Representative outcome of a recombinant immunofluorescence test using serum dilutions 1:10, 1:100, 1:1,000 and 1:10,000 of patient no. 4 at 5 and 17 days\n\nafter the onset of symptoms. Secondary detection was done by using a goat-anti human immunoglobulin labelled with Alexa Fluor 488 (shown in green). The experiment was performed in duplicate.\n\n### Extended Data Table 1 | IgG immunofluorescence titres against endemic human coronaviruses\n\np.o., post onset; na, not available. Increases of titre through the final s"
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Title",
+              "url": "https://doi.org/10.1038/s41586-020-2196-xReceived:"
+            },
+            {
+              "section": "Conclusions",
+              "url": "https://doi.org/10.1016/S14733099(20"
+            },
+            {
+              "section": "Conclusions",
+              "url": "https://doi.org/10.1038/s41586-020-2196-x"
+            },
+            {
+              "section": "Conclusions",
+              "url": "https://www.who.int/docs/default-source/coronaviruse/"
+            },
+            {
+              "section": "Data availability",
+              "url": "https://doi.org/10.1038/s41586-0202196-x"
+            },
+            {
+              "section": "Data availability",
+              "url": "http://www.nature.com/reprints"
+            }
+          ],
+          "data_availability_statement": "Sequence data are available in Gisaid under accession number EPI_ ISL_406862. All other data are available from C.D. upon reasonable request.\n\n28. Corman, V. M. et al. Assays for laboratory confirmation of novel human coronavirus (hCoV-EMC) infections. _Euro Surveill_ . **17** , 20334 (2012).\n\n**Acknowledgements** This work was funded by grants from the German Ministry of Research (01KI1723A) and the European Union (602525) to C.D. as well as by the German Bundeswehr Medical Service Biodefense Research Program. The funders had no role in study design, data collection and analysis or decision to publish. We thank P. Mackeldanz, E. M\u00f6ncke-Buchner, A. Richter, M. Schmidt and J. Beheim-Schwarzbach for technical assistance.\n\n**Author contributions** R.W. and V.M.C. planned and supervised laboratory testing, and evaluated data. W.G. and M.S. managed patients and evaluated clinical data. S.Z., T.B., S.B., J.S., R.E. and K.Z. performed laboratory testing. M.A.M. managed serological laboratory testing. D.N. managed and performed virus isolation studies. T.C.J. analysed sequences and population-specific polymorphisms. P.V. managed laboratory testing. C.R. managed initial patient contacts. M.H. managed initial patient contacts and evaluated clinical data. C.D. designed and supervised laboratory studies, and wrote the manuscript. C.W. designed and supervised clinical management and clinical data.\n\n**Competing interests** The authors declare no competing interests.\n\n### Additional information\n\n**Supplementary information** is available for this paper at https://doi.org/10.1038/s41586-0202196-x.\n\n**Correspondence and requests for materials** should be addressed to C.D. or C.W. **Peer review information** _Nature_ thanks Peter Openshaw and the other, anonymous, reviewer(s) for their contribution to the peer review of this work. **Reprints and permissions information** is available at http://www.nature.com/reprints.\n\n**Extended Data Fig. 1 | Sequence analysis of** **_E_ gene subgenomic mRNA.** The are shown. PCR primer binding sites used for amplification and RT\u2013PCR leader sequence (purple), putative transcription regulatory sequences (TRS) detection are shown as green arrows, and the 5\u2032-nuclease PCR probe is shown as (grey) and nucleotides coding for the 5\u2032-proximal part of the _E_ gene (yellow box) a red arrow.\n\n### Article\n\n### Extended Data Fig. 2 | Recombinant SARS-CoV-2-spike-based\n\n**immunofluorescence test shows seroconversion of patient no. 4.** Representative outcome of a recombinant immunofluorescence test using serum dilutions 1:10, 1:100, 1:1,000 and 1:10,000 of patient no. 4 at 5 and 17 days\n\nafter the onset of symptoms. Secondary detection was done by using a goat-anti human immunoglobulin labelled with Alexa Fluor 488 (shown in green). The experiment was performed in duplicate.\n\n### Extended Data Table 1 | IgG immunofluorescence titres against endemic human coronaviruses\n\np.o., post onset; na, not available. Increases of titre through the final serum are indicated by reciprocal titres in bold.\n\n_Double-blind peer review submissions: write DBPR and your manuscript number here_ Corresponding author(s): _instead of author names._\n\nLast updated by author(s): _YYYY-MM-DD_\n\n### Reporting Summary\n\nNature Research wishes to improve the reproducibility of the work that we publish. This form provides structure for consistency and transparency in reporting. For further information on Nature Research policies, see Authors & Referees and the Editorial Policy Checklist.\n\n### Statistics\n\nFor all statistical analyses, confirm that the following items are present in the figure legend, table legend, main text, or Methods section.\n\n- n/a Confirmed\n\nThe exact sample size ( _n_ ) for each experimental group/condition, given as a discrete number and unit of measurement\n\nA statement on whether measurements were taken from distinct samples or whether the same sample was measured repeatedly\n\n- The statistical test(s) used AND whether they are one- or two-sided\n\n_Only common tests should be described solely by name; describe more complex techniques in the Methods section._\n\n- A description of all covariates tested\n\nA description of any assumptions or corrections, such as tests of normality and adjustment for multiple comparisons\n\nA full description of the statistical parameters including central tendency (e.g. means) or other basic estimates (e.g. regression coefficient) AND variation (e.g. standard deviation) or associated estimates of uncertainty (e.g. confidence intervals)\n\nFor null hypothesis testing, the test statistic (e.g. _F_ , _t_ , _r_ ) with confidence intervals, effect sizes, degrees of freedom and _P_ value noted _Give P values as exact values whenever suitable._\n\nFor Bayesian analysis, information on the choice of priors and Markov chain Monte Carlo settings\n\nFor hierarchical and complex designs, identification of the appropriate level for tests and full reporting of outcomes\n\nEstimates of effect sizes (e.g. Cohen's _d_ , Pearson's _r_ ), indicating how they were calculated\n\n_Our web collection on_ _statistics for biologists contains articles on many of the points above._\n\n### Software and code\n\nPolicy information about availability of computer code\n\n|Data collection|Microsoft Excel,|\n|---|---|\n|Data analysis|SPSS, GraphPad Prism, Geneious|\n\nFor manuscripts utilizing custom algorithms or software that are central to the research but not yet described in published literature, software must be made available to editors/reviewers. We strongly encourage code deposition in a community repository (e.g. GitHub). See the Nature Research guidelines for submitting code & software for further information.\n\n### Data\n\nPolicy information about availability of data\n\nAll manuscripts must include a data availability statement. This statement should provide the following information, where applicable:\n\n- Accession codes, unique identifiers, or web links for publicly available datasets\n\n- A list of figures that have associated raw data\n\n- A description of any restrictions on data availability\n\nThe data upon which figures and conclusions are based can be obtained from the corresponding author upon reasonable request. These data cannot be published in an open source because their interpretation may affect aspects of patient privacy.\n\n### Field-specific reporting\n\nPlease select the one below that is the best fit for your research. If you are not sure, read the appropriate sections before making your selection. Life sciences Behavioural & social sciences Ecological, evolutionary & environmental sciences\n\nFor a reference copy of the document with all sections, see nature.com/documents/nr-reporting-summary-flat.pdf\n\n### Life sciences study design\n\nAll studies must disclose on these points even when the disclosure is negative.\n\n|Sample size|Nine Patients.|\n|---|---|\n|Data exclusions|None.|\n|Replication|Testing by two different laboratories.|\n|Randomization|None.|\n|Blinding|None.|\n\n### Reporting for specific materials, systems and methods\n\nWe require information from authors about some types of materials, experimental systems and methods used in many studies. Here, indicate whether each material, system or method listed is relevant to your study. If you are not sure if a list item applies to your research, read the appropriate section before selecting a response.\n\nMaterials & experimental systems Methods n/a Involved in the study n/a Involved in the study Antibodies ChIP-seq Eukaryotic cell lines Flow cytometry Palaeontology MRI-based neuroimaging Animals and other organisms Human research participants Clinical data\n\n### Antibodies\n\nAntibodies used Secondary anti-human IgG reagents (Euroimmun). Validation Immunofluorescence.\n\n### Eukaryotic cell lines\n\nPolicy information about cell lines\n\nCell line source(s) In-house collection with reference to ATCC or DSZM. Authentication Functional testing for IFN locus inactivation. Mycoplasma contamination Regular testing. Commonly misidentified lines N/A (See ICLAC register)\n\n### Human research participants\n\nPolicy information about studies involving human research participants\n\nPopulation characteristics N.A. Recruitment Clinical admission due to symptoms, contact history, and positive initial test. Ethics oversight Research ethics board of Ludwig Maximillians University Munich; informed consent to scientific use and publication of anonymized data by each patient.\n\nNote that full information on the approval of the study protocol must also be provided in the manuscript.\n\n### Clinical data\n\nPolicy information about clinical studies\n\nAll manuscripts should comply with the ICMJE guidelines for publication of clinical research and a completed CONSORT checklist must be included with all submissions.\n\n|Clinical trial registration|N.A.|\n|---|---|\n|Study protocol|No study protocol emergency admissions of patients with new disease.|\n|Data collection|Data collection at treating hospital, and two laboratories as identifed in affiliations list.|\n|Outcomes|Laboratory and clinical status. No explicit outcome measure.|"
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://doi.org/10.1038/s41586-020-2196-x"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [
+            "10_1038_s41586_020_2196_x/data/ec3ab3250935eb4a-s41586-020-2196-x.pdf",
+            "10_1038_s41586_020_2196_x/data/89f3151b243041ce-41586_2020_2196_MOESM1_ESM.pdf",
+            "10_1038_s41586_020_2196_x/data/3c05f4fe72256924-41586_2020_2196_MOESM2_ESM.pdf"
+          ],
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.who.int/docs/default-source/coronaviruse/who-china-joint-mission-on-covid-19-final-report.pdf",
+              "discovered_from": "https://doi.org/10.1038/s41586-020-2196-x",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "provenance": [
+            {
+              "file": "10_1038_s41586_020_2196_x/data/ec3ab3250935eb4a-s41586-020-2196-x.pdf",
+              "source_url": "https://www.nature.com/articles/s41586-020-2196-x.pdf"
+            },
+            {
+              "file": "10_1038_s41586_020_2196_x/data/89f3151b243041ce-41586_2020_2196_MOESM1_ESM.pdf",
+              "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-020-2196-x/MediaObjects/41586_2020_2196_MOESM1_ESM.pdf"
+            },
+            {
+              "file": "10_1038_s41586_020_2196_x/data/3c05f4fe72256924-41586_2020_2196_MOESM2_ESM.pdf",
+              "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-020-2196-x/MediaObjects/41586_2020_2196_MOESM2_ESM.pdf"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://doi.org/10.1038/s41586-020-2196-x",
+          "file": "10_1038_s41586_020_2196_x/data/89f3151b243041ce-41586_2020_2196_MOESM1_ESM.pdf"
+        },
+        "result": {
+          "error": "preview supports CSV, TSV and XLSX; file remains available for review"
+        }
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://doi.org/10.1038/s41586-020-2196-x",
+          "file": "10_1038_s41586_020_2196_x/data/3c05f4fe72256924-41586_2020_2196_MOESM2_ESM.pdf"
+        },
+        "result": {
+          "error": "preview supports CSV, TSV and XLSX; file remains available for review"
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Conclusions",
+          "Methods",
+          "Data availability"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Statistical analyses\n\nNo statistical methods were used to predetermine sample size. The experiments were not randomized and investigators were not blinded to allocation during experiments and outcome assessment.\n\nStatistical analyses were done using SPSS software (version 25) or GrapPad Prism (version 8).\n\n### Ethical approval statement\n\n### Clinical samples and viral load conversion\n\nSputum and stool samples were taken and shipped in native conditions. Oro- and nasopharyngeal throat swabs were preserved in 3 ml of viral transport medium. Viral loads in sputum samples were projected to RNA copies per ml, in stool samples to copies per g and in throat swabs to copies per 3 ml, assuming that all sample components were suspended in 3 ml viral transport medium. For swab samples suspended in less than 3 ml viral transport medium, this conversion was adapted to represent copies per whole swab. An aggregated overview of samples received per day after the onset of disease from all patients is shown in Fig. 1a.\n\nAll patients provided informed consent for the use of their data and clinical samples for the purposes of the present study. Institutional review board clearance for the scientific use of patient data has been granted to the treating institution by the ethics committee at the Medical Faculty of the Ludwig Maximillians Universit\u00e4t Munich (vote 20-225 KB).\n\n### Reporting summary\n\nFurther information on research design is available in the Nature Research Reporting Summary linked to this paper.\n\n### RT\u2013PCR for SARS-CoV-2 and other respiratory viruses\n\nRT\u2013PCR used targets in the _E_ and _RdRp_ genes as previously described12 . Both laboratories used a pre-formulated oligonucleotide mixture (Tib-Molbiol) to make the laboratory procedures more reproducible. All patients were also tested for other respiratory viruses, including HCoV-HKU1, HCoV-OC43, HCoV-NL63 and HCoV-229E, influenza virus A, influenza virus B, rhinovirus, enterovirus, respiratory syncytial virus, human parainfluenza viruses 1\u20134, human metapneumovirus, adenovirus and human bocavirus using LightMix-Modular Assays (Roche). Additional technical details are provided in Supplementary Methods section 1.\n\n### Virus isolation\n\nVirus isolation was done in two laboratories on Vero E6 cells. In brief, 100 \u03bcl of suspended, cleared and filtered clinical sample was mixed with an equal volume of cell culture medium. Supernatant was collected after 0, 1, 3 and 5 days and used in RT\u2013PCR analysis. Additional technical details are provided in Supplementary Methods section 2a.\n\n### Serology\n\nWe performed recombinant immunofluorescence assays to determine the specific reactivity against recombinant spike proteins in VeroB4 cells, as previously described26,28 . This assay used a cloned coronavirus spike protein from HCoV-229E, HCoV-NL63, HCoV-OC43, HCoV-HKU1 or SARS-CoV-2. The screening dilution was 1:10. Plaque reduction neutralization tests were done essentially as previously described for MERS-CoV26 . S"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "measures a pathogen in hosts or vectors over time"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Conclusions",
+          "Methods",
+          "Data availability"
+        ]
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Data availability"
+        },
+        "result": "Sequence data are available in Gisaid under accession number EPI_ ISL_406862. All other data are available from C.D. upon reasonable request.\n\n28. Corman, V. M. et al. Assays for laboratory confirmation of novel human coronavirus (hCoV-EMC) infections. _Euro Surveill_ . **17** , 20334 (2012).\n\n**Acknowledgements** This work was funded by grants from the German Ministry of Research (01KI1723A) and the European Union (602525) to C.D. as well as by the German Bundeswehr Medical Service Biodefense Research Program. The funders had no role in study design, data collection and analysis or decision to publish. We thank P. Mackeldanz, E. M\u00f6ncke-Buchner, A. Richter, M. Schmidt and J. Beheim-Schwarzbach for technical assistance.\n\n**Author contributions** R.W. and V.M.C. planned and supervised laboratory testing, and evaluated data. W.G. and M.S. managed patients and evaluated clinical data. S.Z., T.B., S.B., J.S., R.E. and K.Z. performed laboratory testing. M.A.M. managed serological laboratory testing. D.N. managed and performed virus isolation studies. T.C.J. analysed sequences and population-specific polymorphisms. P.V. managed laboratory testing. C.R. managed initial patient contacts. M.H. managed initial patient contacts and evaluated clinical data. C.D. designed and supervised laboratory studies, and wrote the manuscript. C.W. designed and supervised clinical management and clinical data.\n\n**Competing interests** The authors declare no competing interests.\n\n### Additional information\n\n**Supplementary information** is available for this paper at https://doi.org/10.1038/s41586-0202196-x.\n\n**Correspondence and requests for materials** should be addressed to C.D. or C.W. **Peer review information** _Nature_ thanks Peter Openshaw and the other, anonymous, reviewer(s) for their contribution to the peer review of this work. **Reprints and permissions information** is available at http://www.nature.com/reprints.\n\n**Extended Data Fig. 1 | Sequence analysis of** **_E_ gene subgenomic mRNA.** The are shown. PCR primer binding sites used for amplification and RT\u2013PCR leader sequence (purple), putative transcription regulatory sequences (TRS) detection are shown as green arrows, and the 5\u2032-nuclease PCR probe is shown as (grey) and nucleotides coding for the 5\u2032-proximal part of the _E_ gene (yellow box) a red arrow.\n\n### Article\n\n### Extended Data Fig. 2 | Recombinant SARS-CoV-2-spike-based\n\n**immunofluorescence test shows seroconversion of patient no. 4.** Representative outcome of a recombinant immunofluorescence test using serum dilutions 1:10, 1:100, 1:1,000 and 1:10,000 of patient no. 4 at 5 and 17 days\n\nafter the onset of symptoms. Secondary detection was done by using a goat-anti human immunoglobulin labelled with Alexa Fluor 488 (shown in green). The experiment was performed in duplicate.\n\n### Extended Data Table 1 | IgG immunofluorescence titres against endemic human coronaviruses\n\np.o., post onset; na, not available. Increases of titre through the final s"
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Statistical analyses\n\nNo statistical methods were used to predetermine sample size. The experiments were not randomized and investigators were not blinded to allocation during experiments and outcome assessment.\n\nStatistical analyses were done using SPSS software (version 25) or GrapPad Prism (version 8).\n\n### Ethical approval statement\n\n### Clinical samples and viral load conversion\n\nSputum and stool samples were taken and shipped in native conditions. Oro- and nasopharyngeal throat swabs were preserved in 3 ml of viral transport medium. Viral loads in sputum samples were projected to RNA copies per ml, in stool samples to copies per g and in throat swabs to copies per 3 ml, assuming that all sample components were suspended in 3 ml viral transport medium. For swab samples suspended in less than 3 ml viral transport medium, this conversion was adapted to represent copies per whole swab. An aggregated overview of samples received per day after the onset of disease from all patients is shown in Fig. 1a.\n\nAll patients provided informed consent for the use of their data and clinical samples for the purposes of the present study. Institutional review board clearance for the scientific use of patient data has been granted to the treating institution by the ethics committee at the Medical Faculty of the Ludwig Maximillians Universit\u00e4t Munich (vote 20-225 KB).\n\n### Reporting summary\n\nFurther information on research design is available in the Nature Research Reporting Summary linked to this paper.\n\n### RT\u2013PCR for SARS-CoV-2 and other respiratory viruses\n\nRT\u2013PCR used targets in the _E_ and _RdRp_ genes as previously described12 . Both laboratories used a pre-formulated oligonucleotide mixture (Tib-Molbiol) to make the laboratory procedures more reproducible. All patients were also tested for other respiratory viruses, including HCoV-HKU1, HCoV-OC43, HCoV-NL63 and HCoV-229E, influenza virus A, influenza virus B, rhinovirus, enterovirus, respiratory syncytial virus, human parainfluenza viruses 1\u20134, human metapneumovirus, adenovirus and human bocavirus using LightMix-Modular Assays (Roche). Additional technical details are provided in Supplementary Methods section 1.\n\n### Virus isolation\n\nVirus isolation was done in two laboratories on Vero E6 cells. In brief, 100 \u03bcl of suspended, cleared and filtered clinical sample was mixed with an equal volume of cell culture medium. Supernatant was collected after 0, 1, 3 and 5 days and used in RT\u2013PCR analysis. Additional technical details are provided in Supplementary Methods section 2a.\n\n### Serology\n\nWe performed recombinant immunofluorescence assays to determine the specific reactivity against recombinant spike proteins in VeroB4 cells, as previously described26,28 . This assay used a cloned coronavirus spike protein from HCoV-229E, HCoV-NL63, HCoV-OC43, HCoV-HKU1 or SARS-CoV-2. The screening dilution was 1:10. Plaque reduction neutralization tests were done essentially as previously described for MERS-CoV26 . S"
+      },
+      {
+        "id": "reader-0-7",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Conclusions",
+          "Methods",
+          "Data availability"
+        ]
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.who.int/docs/default-source/coronaviruse/who-china-joint-mission-on-covid-19-final-report.pdf",
+              "discovered_from": "https://doi.org/10.1038/s41586-020-2196-x",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.nature.com/articles/s41586-020-2196-x.pdf",
+              "file": "10_1038_s41586_020_2196_x/data/ec3ab3250935eb4a-s41586-020-2196-x.pdf",
+              "sha256": "8053e6a9869227f98fea6a2a27b5571fb6c8cf90b2f6f5f05cb824ca6c8d87ee",
+              "format": ".pdf",
+              "source_id": "file-0"
+            },
+            {
+              "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-020-2196-x/MediaObjects/41586_2020_2196_MOESM1_ESM.pdf",
+              "file": "10_1038_s41586_020_2196_x/data/89f3151b243041ce-41586_2020_2196_MOESM1_ESM.pdf",
+              "sha256": "e5d6ebe12d5169bf6342548c0eded9edb31af10afdaff3078d5377946c825671",
+              "format": ".pdf",
+              "source_id": "file-1"
+            },
+            {
+              "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-020-2196-x/MediaObjects/41586_2020_2196_MOESM2_ESM.pdf",
+              "file": "10_1038_s41586_020_2196_x/data/3c05f4fe72256924-41586_2020_2196_MOESM2_ESM.pdf",
+              "sha256": "a08dd53d6f72c70dd06a5390898bdd0c19e794ba3e67636c9017615e9ab6fe72",
+              "format": ".pdf",
+              "source_id": "file-2"
+            },
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** | Hallmarks of viral shedding in aggregated samples. a** , Samples and sample types per day. **b** , Viral RNA concentrations in samples from the upper respiratory tract. Neg., sample negative for RNA copies. **c** , Viral RNA concentrations in sputum and stool samples. **d** , Seroconversion and virus isolation success, dependent on day after the onset of symptoms. Top, fraction of se"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "table",
+              "section": "Title",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** | Single-nucleotide polymorphism at genome position 6446 in clinical samples from patient no. 4"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Title",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** | Viral load kinetics, seroconversion and clinical observations in individual cases. a** \u2013 **i** , The panels correspond to patients no. 1 ( **a** ), 2 ( **b** ), 3 ( **c** ), 4 ( **d** ), 7 ( **e** ), 8 ( **f** ), 10 ( **g** ), 14 ( **h** ) and 16 ( **i** ) in a previous publication11 . Dotted lines,"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "table",
+              "section": "Conclusions",
+              "table": "Table 2",
+              "relevance_quote": "Table 2.** | Clinical characteristics of all patients"
+            },
+            {
+              "source_id": "paper-4",
+              "format": "table",
+              "section": "Conclusions",
+              "table": "Table 3",
+              "relevance_quote": "Table 3.** | IgG and IgM immunofluorescence titres against SARS-CoV-2, from all patients"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-inspect-2",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Conclusions",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** | IgG and IgM immunofluorescence titres against SARS-CoV-2, from all patients",
+          "id_column": "IgG and IgM immunofluorescence titres against SARS-CoV-2, from all patients**",
+          "time_column": "**Table 3.**",
+          "value_column": "**Table 3.**"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1038_s41586_020_2196_x",
+            "section": "Conclusions",
+            "table": "Table 3"
+          },
+          "preview": [
+            [
+              "**Table 3.**",
+              "IgG and IgM immunofluorescence titres against SARS-CoV-2, from all patients**"
+            ],
+            [
+              "**Patient ID no.**",
+              "**Initial se**",
+              "**rum**",
+              "**Final se**",
+              "**rum**"
+            ],
+            [
+              "**Day****after****onset**",
+              "**IgG**",
+              "**Day****after****onset**",
+              "**IgG**",
+              "**IgM**",
+              "**PRNT90**",
+              "**PRNT50**"
+            ],
+            [
+              "1",
+              "5",
+              "<10",
+              "21",
+              "1,000",
+              "100",
+              "160",
+              ">640"
+            ],
+            [
+              "2",
+              "4",
+              "<10",
+              "19",
+              "1,000",
+              "100",
+              "40",
+              "320"
+            ],
+            [
+              "3",
+              "3",
+              "<10",
+              "23",
+              "1,000",
+              "100",
+              "160",
+              ">640"
+            ],
+            [
+              "4",
+              "5",
+              "<10",
+              "17",
+              "10,000",
+              "<10",
+              "20",
+              "160"
+            ],
+            [
+              "7",
+              "6",
+              "<10",
+              "20",
+              "10,000",
+              "100",
+              ">1,280",
+              ">1,280"
+            ],
+            [
+              "8",
+              "6",
+              "10",
+              "20",
+              "10,000",
+              "10",
+              "80",
+              ">320"
+            ],
+            [
+              "10",
+              "6",
+              "<10",
+              "28",
+              "1,000",
+              "10",
+              "10",
+              ">40"
+            ],
+            [
+              "14",
+              "NA",
+              "NA",
+              "12",
+              "10,000",
+              "100",
+              ">40",
+              ">40"
+            ],
+            [
+              "16",
+              "NA",
+              "NA",
+              "13",
+              "1,000",
+              "100",
+              "80",
+              ">320"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "IgG and IgM immunofluorescence titres against SARS-CoV-2, from all patients**",
+            "time": "**Table 3.**",
+            "measurement": "**Table 3.**"
+          },
+          "verification_scope": "structure_only",
+          "reason": "individual, time and measurement must be distinct columns"
+        }
+      },
+      {
+        "id": "locator-inspect-3",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Title",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** | Viral load kinetics, seroconversion and clinical observations in individual cases. a** \u2013 **i** , The panels correspond to patients no. 1 ( **a** ), 2 ( **b** ), 3 ( **c** ), 4 ( **d** ), 7 ( **e** ), 8 ( **f** ), 10 ( **g** ), 14 ( **h** ) and 16 ( **i** ) in a previous publication11 . Dotted lines,",
+          "id_column": "Single-nucleotide polymorphism at genome position 6446 in clinical samples from patient no. 4**",
+          "time_column": "",
+          "value_column": ""
+        },
+        "result": {
+          "status": "verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1038_s41586_020_2196_x",
+            "section": "Title",
+            "figure": "Figure 2",
+            "page": 3
+          },
+          "preview": "Figure 2.** | Viral load kinetics, seroconversion and clinical observations in individual cases. a** \u2013 **i** , The panels correspond to patients no. 1 ( **a** ), 2 ( **b** ), 3 ( **c** ), 4 ( **d** ), 7 ( **e** ), 8 ( **f** ), 10 ( **g** ), 14 ( **h** ) and 16 ( **i** ) in a previous publication11 . Dotted lines,",
+          "extraction_method": "digitize_figure",
+          "method_status": "visually_verified",
+          "verification_scope": "figure_image",
+          "reason": null,
+          "visual_inspection": {
+            "status": "verified",
+            "reasons": [],
+            "model": "qwen3.8:latest",
+            "answer": {
+              "figure_found": true,
+              "plot_type": "values_over_time",
+              "x_axis_label": "Days after onset of symptoms",
+              "x_axis_units": "days",
+              "y_axis_label": "log10 RNA copies per mL, g or swab",
+              "y_axis_units": "log10 RNA copies per mL, g or swab",
+              "axes_readable": "yes",
+              "measured_observations": "yes",
+              "individual_trajectories": "yes",
+              "digitizable": "yes",
+              "approx_individual_series": 9,
+              "panels": "a-i, one panel per patient (1,2,3,4,7,8,10,14,16)",
+              "notes": "Each panel shows viral load over time for one individual patient, with separate lines for Sputum, Swab, and Stool. Dotted lines indicate limit of quantification. Arrows indicate seroconversion. Bars indicate fever and cough/dyspnoea."
+            },
+            "image": {
+              "pdf_sha256": "8053e6a9869227f98fea6a2a27b5571fb6c8cf90b2f6f5f05cb824ca6c8d87ee",
+              "page": 3,
+              "region": "figure_crop",
+              "clip": [
+                27.7,
+                47.1,
+                566.6,
+                402.8
+              ],
+              "image_sha256": "d0d7aeaff63a380248a7095b3fdf59f4baea7b740ee028f5b5c79aab694513be"
+            }
+          }
+        }
+      },
+      {
+        "id": "reader-reconcile0-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1038/s41586-020-2196-x",
+            "title": "Virological assessment of hospitalized patients with COVID-2019"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Methods",
+                "quote": "All patients were also tested for other respiratory viruses, including HCoV-HKU1, HCoV-OC43, HCoV-NL63 and HCoV-229E, influenza virus A, influenza virus B, rhinovirus, enterovirus, respiratory syncytial virus, human parainfluenza viruses 1\u20134, human metapneumov",
+                "score": 12.0
+              },
+              {
+                "section": "Methods",
+                "quote": "This assay used a cloned coronavirus spike protein from HCoV-229E, HCoV-NL63, HCoV-OC43, HCoV-HKU1 or SARS-CoV-2.",
+                "score": 8.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "The species _Severe acute respiratory syndrome-related coronavirus_ : classifying 2019-nCoV and naming it SARS-CoV-2. _Nat.",
+                "score": 6.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "WHO. _Report of the WHO\u2013China Joint Mission on Coronavirus Disease 2019 (COVID-19)_ https://www.who.int/docs/default-source/coronaviruse/ who-china-joint-mission-on-covid-19-final-report.pdf (WHO, 2020).",
+                "score": 6.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Methods",
+                "quote": "All patients were also tested for other respiratory viruses, including HCoV-HKU1, HCoV-OC43, HCoV-NL63 and HCoV-229E, influenza virus A, influenza virus B, rhinovirus, enterovirus, respiratory syncytial virus, human parainfluenza viruses 1\u20134, human metapneumov",
+                "score": 6.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "The clinical courses in the patients under study\u2014all of whom were young- to middle-aged professionals without notable underlying disease\u2014were mild.",
+                "score": 4.0
+              },
+              {
+                "section": "Methods",
+                "quote": "An aggregated overview of samples received per day after the onset of disease from all patients is shown in Fig.",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "All patients provided informed consent for the use of their data and clinical samples for the purposes of the present study.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Methods",
+                "quote": "Virus isolation was done in two laboratories on Vero E6 cells.",
+                "score": 5.0
+              },
+              {
+                "section": "Methods",
+                "quote": "### RT\u2013PCR for SARS-CoV-2 and other respiratory viruses",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "RT\u2013PCR used targets in the _E_ and _RdRp_ genes as previously described12 .",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "All patients were also tested for other respiratory viruses, including HCoV-HKU1, HCoV-OC43, HCoV-NL63 and HCoV-229E, influenza virus A, influenza virus B, rhinovirus, enterovirus, respiratory syncytial virus, human parainfluenza viruses 1\u20134, human metapneumov",
+                "score": 3.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Methods",
+                "quote": "Viral loads in sputum samples were projected to RNA copies per ml, in stool samples to copies per g and in throat swabs to copies per 3 ml, assuming that all sample components were suspended in 3 ml viral transport medium.",
+                "score": 12.5
+              },
+              {
+                "section": "Methods",
+                "quote": "For swab samples suspended in less than 3 ml viral transport medium, this conversion was adapted to represent copies per whole swab.",
+                "score": 5.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "SARS-CoV was previously found13 in sputum at mean concentrations of 1.2\u20132.8 \u00d7 106 copies per ml, which corresponds to observations made here.",
+                "score": 4.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "On the basis of the present findings, early discharge with ensuing home isolation could be chosen for patients who are beyond day 10 of symptoms and have less than 100,000 viral RNA copies per ml of sputum.",
+                "score": 4.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Methods",
+                "quote": "### Clinical samples and viral load conversion",
+                "score": 6.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Viral loads in sputum samples were projected to RNA copies per ml, in stool samples to copies per g and in throat swabs to copies per 3 ml, assuming that all sample components were suspended in 3 ml viral transport medium.",
+                "score": 6.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "Viral load also differs considerably between SARS and COVID-19.",
+                "score": 4.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "Together, these findings suggest a more efficient transmission of SARS-CoV-2 than SARS-CoV, through active pharyngeal viral shedding at a time at which symptoms are still mild and typical of infections of the upper respiratory tract.",
+                "score": 4.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Conclusions",
+                "quote": "For SARS, it took 7 to 10 days after the onset of symptoms until peak RNA concentrations (of up to 5 \u00d7 105 copies per swab) were reached13,14 .",
+                "score": 4.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "SARS-CoV was previously found13 in sputum at mean concentrations of 1.2\u20132.8 \u00d7 106 copies per ml, which corresponds to observations made here.",
+                "score": 4.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "In the present study, peak concentrations were reached before day 5, and were more than 1,000 times higher.",
+                "score": 1.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "Critically, the majority of patients in the present study seemed to be beyond their shedding peak in samples from the upper respiratory tract when they were first tested, whereas the shedding of infectious virus in sputum continued throughout the first week of",
+                "score": 1.0
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Methods",
+                "quote": "Supernatant was collected after 0, 1, 3 and 5 days and used in RT\u2013PCR analysis.",
+                "score": 3.5
+              },
+              {
+                "section": "Methods",
+                "quote": "An aggregated overview of samples received per day after the onset of disease from all patients is shown in Fig.",
+                "score": 3.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "For SARS, it took 7 to 10 days after the onset of symptoms until peak RNA concentrations (of up to 5 \u00d7 105 copies per swab) were reached13,14 .",
+                "score": 1.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "In the present study, peak concentrations were reached before day 5, and were more than 1,000 times higher.",
+                "score": 1.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "Data availability",
+                "quote": "- Accession codes, unique identifiers, or web links for publicly available datasets",
+                "score": 3.0
+              },
+              {
+                "section": "Data availability",
+                "quote": "Ethics oversight Research ethics board of Ludwig Maximillians University Munich; informed consent to scientific use and publication of anonymized data by each patient.",
+                "score": 1.0
+              }
+            ],
+            "DOI": [
+              {
+                "section": "Conclusions",
+                "quote": "ing from a single travel-associated primary case. _Lancet Infect. Dis._ https://doi.org/10.1016/S14733099(20)30314-5 (2020).\n\n12. Corman, V. M. et al. Detection of 2019 novel coronavirus (2019-nCoV) by real-time RT\u2013 PCR. _Euro S"
+              },
+              {
+                "section": "Conclusions",
+                "quote": " a single travel-associated primary case. _Lancet Infect. Dis._ https://doi.org/10.1016/S14733099(20)30314-5 (2020).\n\n12. Corman, V. M. et al. Detection of 2019 novel coronavirus (2019-nCoV) by real-time RT\u2013 PCR. _Euro Surveill_"
+              },
+              {
+                "section": "Conclusions",
+                "quote": "nterests; and statements of data and code availability are available at https://doi.org/10.1038/s41586-020-2196-x.\n\n1. Zhu, N. et al. A novel coronavirus from patients with pneumonia in China, 2019. _N. Engl. J. Med_ . **382** ,"
+              },
+              {
+                "section": "Conclusions",
+                "quote": "; and statements of data and code availability are available at https://doi.org/10.1038/s41586-020-2196-x.\n\n1. Zhu, N. et al. A novel coronavirus from patients with pneumonia in China, 2019. _N. Engl. J. Med_ . **382** , 727\u2013733"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "reader-1-1",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual identifiers repeated measurements"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Statistical analyses\n\nNo statistical methods were used to predetermine sample size. The experiments were not randomized and investigators were not blinded to allocation during experiments and outcome assessment.\n\nStatistical analyses were done using SPSS software (version 25) or GrapPad Prism (version 8).\n\n### Ethical approval statement\n\n### Clinical samples and viral load conversion\n\nSputum and stool samples were taken and shipped in native conditions. Oro- and nasopharyngeal throat swabs were preserved in 3 ml of viral transport medium. Viral loads in sputum samples were projected to RNA copies per ml, in stool samples to copies per g and in throat swabs to copies per 3 ml, assuming that all sample components were suspended in 3 ml viral transport medium. For swab samples suspended in less than 3 ml viral transport medium, this conversion was adapted to represent copies per whole swab. An aggregated overview of samples received per day after the onset of disease from all patients is shown in Fig. 1a.\n\nAll patients provided informed consent for the use of their data and clinical samples for the purposes of the present study. Institutional review board clearance for the scientific use of patient data has been granted to the treating institution by the ethics committee at the Medical Faculty of the Ludwig Maximillians Universit\u00e4t Munich (vote 20-225 KB).\n\n### Reporting summary\n\nFurther information on research design is available in the Nature Research Reporting Summary linked to this paper.\n\n### RT\u2013PCR for SARS-CoV-2 and other respiratory viruses\n\nRT\u2013PCR used targets in the _E_ and _RdRp_ genes as previously described12 . Both laboratories used a pre-formulated oligonucleotide mixture (Tib-Molbiol) to make the laboratory procedures more reproducible. All patients were also tested for other respiratory viruses, including HCoV-HKU1, HCoV-OC43, HCoV-NL63 and HCoV-229E, influenza virus A, influenza virus B, rhinovirus, enterovirus, respiratory syncytial virus, human parainfluenza viruses 1\u20134, human metapneumovirus, adenovirus and human bocavirus using LightMix-Modular Assays (Roche). Additional technical details are provided in Supplementary Methods section 1.\n\n### Virus isolation\n\nVirus isolation was done in two laboratories on Vero E6 cells. In brief, 100 \u03bcl of suspended, cleared and filtered clinical sample was mixed with an equal volume of cell culture medium. Supernatant was collected after 0, 1, 3 and 5 days and used in RT\u2013PCR analysis. Additional technical details are provided in Supplementary Methods section 2a.\n\n### Serology\n\nWe performed recombinant immunofluorescence assays to determine the specific reactivity against recombinant spike proteins in VeroB4 cells, as previously described26,28 . This assay used a cloned coronavirus spike protein from HCoV-229E, HCoV-NL63, HCoV-OC43, HCoV-HKU1 or SARS-CoV-2. The screening dilution was 1:10. Plaque reduction neutralization tests were done essentially as previously described for MERS-CoV26 . S"
+      },
+      {
+        "id": "reader-1-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": {
+          "error": "no section 'Results'",
+          "sections": [
+            "Title",
+            "Conclusions",
+            "Methods",
+            "Data availability"
+          ]
+        }
+      },
+      {
+        "id": "reader-1-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Data availability"
+        },
+        "result": "Sequence data are available in Gisaid under accession number EPI_ ISL_406862. All other data are available from C.D. upon reasonable request.\n\n28. Corman, V. M. et al. Assays for laboratory confirmation of novel human coronavirus (hCoV-EMC) infections. _Euro Surveill_ . **17** , 20334 (2012).\n\n**Acknowledgements** This work was funded by grants from the German Ministry of Research (01KI1723A) and the European Union (602525) to C.D. as well as by the German Bundeswehr Medical Service Biodefense Research Program. The funders had no role in study design, data collection and analysis or decision to publish. We thank P. Mackeldanz, E. M\u00f6ncke-Buchner, A. Richter, M. Schmidt and J. Beheim-Schwarzbach for technical assistance.\n\n**Author contributions** R.W. and V.M.C. planned and supervised laboratory testing, and evaluated data. W.G. and M.S. managed patients and evaluated clinical data. S.Z., T.B., S.B., J.S., R.E. and K.Z. performed laboratory testing. M.A.M. managed serological laboratory testing. D.N. managed and performed virus isolation studies. T.C.J. analysed sequences and population-specific polymorphisms. P.V. managed laboratory testing. C.R. managed initial patient contacts. M.H. managed initial patient contacts and evaluated clinical data. C.D. designed and supervised laboratory studies, and wrote the manuscript. C.W. designed and supervised clinical management and clinical data.\n\n**Competing interests** The authors declare no competing interests.\n\n### Additional information\n\n**Supplementary information** is available for this paper at https://doi.org/10.1038/s41586-0202196-x.\n\n**Correspondence and requests for materials** should be addressed to C.D. or C.W. **Peer review information** _Nature_ thanks Peter Openshaw and the other, anonymous, reviewer(s) for their contribution to the peer review of this work. **Reprints and permissions information** is available at http://www.nature.com/reprints.\n\n**Extended Data Fig. 1 | Sequence analysis of** **_E_ gene subgenomic mRNA.** The are shown. PCR primer binding sites used for amplification and RT\u2013PCR leader sequence (purple), putative transcription regulatory sequences (TRS) detection are shown as green arrows, and the 5\u2032-nuclease PCR probe is shown as (grey) and nucleotides coding for the 5\u2032-proximal part of the _E_ gene (yellow box) a red arrow.\n\n### Article\n\n### Extended Data Fig. 2 | Recombinant SARS-CoV-2-spike-based\n\n**immunofluorescence test shows seroconversion of patient no. 4.** Representative outcome of a recombinant immunofluorescence test using serum dilutions 1:10, 1:100, 1:1,000 and 1:10,000 of patient no. 4 at 5 and 17 days\n\nafter the onset of symptoms. Secondary detection was done by using a goat-anti human immunoglobulin labelled with Alexa Fluor 488 (shown in green). The experiment was performed in duplicate.\n\n### Extended Data Table 1 | IgG immunofluorescence titres against endemic human coronaviruses\n\np.o., post onset; na, not available. Increases of titre through the final s"
+      },
+      {
+        "id": "reader-1-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Statistical analyses\n\nNo statistical methods were used to predetermine sample size. The experiments were not randomized and investigators were not blinded to allocation during experiments and outcome assessment.\n\nStatistical analyses were done using SPSS software (version 25) or GrapPad Prism (version 8).\n\n### Ethical approval statement\n\n### Clinical samples and viral load conversion\n\nSputum and stool samples were taken and shipped in native conditions. Oro- and nasopharyngeal throat swabs were preserved in 3 ml of viral transport medium. Viral loads in sputum samples were projected to RNA copies per ml, in stool samples to copies per g and in throat swabs to copies per 3 ml, assuming that all sample components were suspended in 3 ml viral transport medium. For swab samples suspended in less than 3 ml viral transport medium, this conversion was adapted to represent copies per whole swab. An aggregated overview of samples received per day after the onset of disease from all patients is shown in Fig. 1a.\n\nAll patients provided informed consent for the use of their data and clinical samples for the purposes of the present study. Institutional review board clearance for the scientific use of patient data has been granted to the treating institution by the ethics committee at the Medical Faculty of the Ludwig Maximillians Universit\u00e4t Munich (vote 20-225 KB).\n\n### Reporting summary\n\nFurther information on research design is available in the Nature Research Reporting Summary linked to this paper.\n\n### RT\u2013PCR for SARS-CoV-2 and other respiratory viruses\n\nRT\u2013PCR used targets in the _E_ and _RdRp_ genes as previously described12 . Both laboratories used a pre-formulated oligonucleotide mixture (Tib-Molbiol) to make the laboratory procedures more reproducible. All patients were also tested for other respiratory viruses, including HCoV-HKU1, HCoV-OC43, HCoV-NL63 and HCoV-229E, influenza virus A, influenza virus B, rhinovirus, enterovirus, respiratory syncytial virus, human parainfluenza viruses 1\u20134, human metapneumovirus, adenovirus and human bocavirus using LightMix-Modular Assays (Roche). Additional technical details are provided in Supplementary Methods section 1.\n\n### Virus isolation\n\nVirus isolation was done in two laboratories on Vero E6 cells. In brief, 100 \u03bcl of suspended, cleared and filtered clinical sample was mixed with an equal volume of cell culture medium. Supernatant was collected after 0, 1, 3 and 5 days and used in RT\u2013PCR analysis. Additional technical details are provided in Supplementary Methods section 2a.\n\n### Serology\n\nWe performed recombinant immunofluorescence assays to determine the specific reactivity against recombinant spike proteins in VeroB4 cells, as previously described26,28 . This assay used a cloned coronavirus spike protein from HCoV-229E, HCoV-NL63, HCoV-OC43, HCoV-HKU1 or SARS-CoV-2. The screening dilution was 1:10. Plaque reduction neutralization tests were done essentially as previously described for MERS-CoV26 . S"
+      },
+      {
+        "id": "reader-1-6",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [
+            "Pathogen",
+            "TimeDays",
+            "Biomarker",
+            "BiomarkerQuantity",
+            "Units",
+            "AssayType",
+            "DOI",
+            "IndivID",
+            "IndivSpecies"
+          ]
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1038/s41586-020-2196-x",
+            "title": "Virological assessment of hospitalized patients with COVID-2019"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Methods",
+                "quote": "All patients were also tested for other respiratory viruses, including HCoV-HKU1, HCoV-OC43, HCoV-NL63 and HCoV-229E, influenza virus A, influenza virus B, rhinovirus, enterovirus, respiratory syncytial virus, human parainfluenza viruses 1\u20134, human metapneumov",
+                "score": 12.0
+              },
+              {
+                "section": "Methods",
+                "quote": "This assay used a cloned coronavirus spike protein from HCoV-229E, HCoV-NL63, HCoV-OC43, HCoV-HKU1 or SARS-CoV-2.",
+                "score": 8.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "The species _Severe acute respiratory syndrome-related coronavirus_ : classifying 2019-nCoV and naming it SARS-CoV-2. _Nat.",
+                "score": 6.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "WHO. _Report of the WHO\u2013China Joint Mission on Coronavirus Disease 2019 (COVID-19)_ https://www.who.int/docs/default-source/coronaviruse/ who-china-joint-mission-on-covid-19-final-report.pdf (WHO, 2020).",
+                "score": 6.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Methods",
+                "quote": "All patients were also tested for other respiratory viruses, including HCoV-HKU1, HCoV-OC43, HCoV-NL63 and HCoV-229E, influenza virus A, influenza virus B, rhinovirus, enterovirus, respiratory syncytial virus, human parainfluenza viruses 1\u20134, human metapneumov",
+                "score": 6.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "The clinical courses in the patients under study\u2014all of whom were young- to middle-aged professionals without notable underlying disease\u2014were mild.",
+                "score": 4.0
+              },
+              {
+                "section": "Methods",
+                "quote": "An aggregated overview of samples received per day after the onset of disease from all patients is shown in Fig.",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "All patients provided informed consent for the use of their data and clinical samples for the purposes of the present study.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Methods",
+                "quote": "Virus isolation was done in two laboratories on Vero E6 cells.",
+                "score": 5.0
+              },
+              {
+                "section": "Methods",
+                "quote": "### RT\u2013PCR for SARS-CoV-2 and other respiratory viruses",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "RT\u2013PCR used targets in the _E_ and _RdRp_ genes as previously described12 .",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "All patients were also tested for other respiratory viruses, including HCoV-HKU1, HCoV-OC43, HCoV-NL63 and HCoV-229E, influenza virus A, influenza virus B, rhinovirus, enterovirus, respiratory syncytial virus, human parainfluenza viruses 1\u20134, human metapneumov",
+                "score": 3.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Methods",
+                "quote": "Viral loads in sputum samples were projected to RNA copies per ml, in stool samples to copies per g and in throat swabs to copies per 3 ml, assuming that all sample components were suspended in 3 ml viral transport medium.",
+                "score": 12.5
+              },
+              {
+                "section": "Methods",
+                "quote": "For swab samples suspended in less than 3 ml viral transport medium, this conversion was adapted to represent copies per whole swab.",
+                "score": 5.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "SARS-CoV was previously found13 in sputum at mean concentrations of 1.2\u20132.8 \u00d7 106 copies per ml, which corresponds to observations made here.",
+                "score": 4.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "On the basis of the present findings, early discharge with ensuing home isolation could be chosen for patients who are beyond day 10 of symptoms and have less than 100,000 viral RNA copies per ml of sputum.",
+                "score": 4.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Methods",
+                "quote": "### Clinical samples and viral load conversion",
+                "score": 6.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Viral loads in sputum samples were projected to RNA copies per ml, in stool samples to copies per g and in throat swabs to copies per 3 ml, assuming that all sample components were suspended in 3 ml viral transport medium.",
+                "score": 6.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "Viral load also differs considerably between SARS and COVID-19.",
+                "score": 4.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "Together, these findings suggest a more efficient transmission of SARS-CoV-2 than SARS-CoV, through active pharyngeal viral shedding at a time at which symptoms are still mild and typical of infections of the upper respiratory tract.",
+                "score": 4.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Conclusions",
+                "quote": "For SARS, it took 7 to 10 days after the onset of symptoms until peak RNA concentrations (of up to 5 \u00d7 105 copies per swab) were reached13,14 .",
+                "score": 4.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "SARS-CoV was previously found13 in sputum at mean concentrations of 1.2\u20132.8 \u00d7 106 copies per ml, which corresponds to observations made here.",
+                "score": 4.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "In the present study, peak concentrations were reached before day 5, and were more than 1,000 times higher.",
+                "score": 1.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "Critically, the majority of patients in the present study seemed to be beyond their shedding peak in samples from the upper respiratory tract when they were first tested, whereas the shedding of infectious virus in sputum continued throughout the first week of",
+                "score": 1.0
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Methods",
+                "quote": "Supernatant was collected after 0, 1, 3 and 5 days and used in RT\u2013PCR analysis.",
+                "score": 3.5
+              },
+              {
+                "section": "Methods",
+                "quote": "An aggregated overview of samples received per day after the onset of disease from all patients is shown in Fig.",
+                "score": 3.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "For SARS, it took 7 to 10 days after the onset of symptoms until peak RNA concentrations (of up to 5 \u00d7 105 copies per swab) were reached13,14 .",
+                "score": 1.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "In the present study, peak concentrations were reached before day 5, and were more than 1,000 times higher.",
+                "score": 1.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "Data availability",
+                "quote": "- Accession codes, unique identifiers, or web links for publicly available datasets",
+                "score": 3.0
+              },
+              {
+                "section": "Data availability",
+                "quote": "Ethics oversight Research ethics board of Ludwig Maximillians University Munich; informed consent to scientific use and publication of anonymized data by each patient.",
+                "score": 1.0
+              }
+            ],
+            "DOI": [
+              {
+                "section": "Conclusions",
+                "quote": "ing from a single travel-associated primary case. _Lancet Infect. Dis._ https://doi.org/10.1016/S14733099(20)30314-5 (2020).\n\n12. Corman, V. M. et al. Detection of 2019 novel coronavirus (2019-nCoV) by real-time RT\u2013 PCR. _Euro S"
+              },
+              {
+                "section": "Conclusions",
+                "quote": " a single travel-associated primary case. _Lancet Infect. Dis._ https://doi.org/10.1016/S14733099(20)30314-5 (2020).\n\n12. Corman, V. M. et al. Detection of 2019 novel coronavirus (2019-nCoV) by real-time RT\u2013 PCR. _Euro Surveill_"
+              },
+              {
+                "section": "Conclusions",
+                "quote": "nterests; and statements of data and code availability are available at https://doi.org/10.1038/s41586-020-2196-x.\n\n1. Zhu, N. et al. A novel coronavirus from patients with pneumonia in China, 2019. _N. Engl. J. Med_ . **382** ,"
+              },
+              {
+                "section": "Conclusions",
+                "quote": "; and statements of data and code availability are available at https://doi.org/10.1038/s41586-020-2196-x.\n\n1. Zhu, N. et al. A novel coronavirus from patients with pneumonia in China, 2019. _N. Engl. J. Med_ . **382** , 727\u2013733"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "reader-1-7",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level longitudinal data viral load"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-8",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Statistical analyses\n\nNo statistical methods were used to predetermine sample size. The experiments were not randomized and investigators were not blinded to allocation during experiments and outcome assessment.\n\nStatistical analyses were done using SPSS software (version 25) or GrapPad Prism (version 8).\n\n### Ethical approval statement\n\n### Clinical samples and viral load conversion\n\nSputum and stool samples were taken and shipped in native conditions. Oro- and nasopharyngeal throat swabs were preserved in 3 ml of viral transport medium. Viral loads in sputum samples were projected to RNA copies per ml, in stool samples to copies per g and in throat swabs to copies per 3 ml, assuming that all sample components were suspended in 3 ml viral transport medium. For swab samples suspended in less than 3 ml viral transport medium, this conversion was adapted to represent copies per whole swab. An aggregated overview of samples received per day after the onset of disease from all patients is shown in Fig. 1a.\n\nAll patients provided informed consent for the use of their data and clinical samples for the purposes of the present study. Institutional review board clearance for the scientific use of patient data has been granted to the treating institution by the ethics committee at the Medical Faculty of the Ludwig Maximillians Universit\u00e4t Munich (vote 20-225 KB).\n\n### Reporting summary\n\nFurther information on research design is available in the Nature Research Reporting Summary linked to this paper.\n\n### RT\u2013PCR for SARS-CoV-2 and other respiratory viruses\n\nRT\u2013PCR used targets in the _E_ and _RdRp_ genes as previously described12 . Both laboratories used a pre-formulated oligonucleotide mixture (Tib-Molbiol) to make the laboratory procedures more reproducible. All patients were also tested for other respiratory viruses, including HCoV-HKU1, HCoV-OC43, HCoV-NL63 and HCoV-229E, influenza virus A, influenza virus B, rhinovirus, enterovirus, respiratory syncytial virus, human parainfluenza viruses 1\u20134, human metapneumovirus, adenovirus and human bocavirus using LightMix-Modular Assays (Roche). Additional technical details are provided in Supplementary Methods section 1.\n\n### Virus isolation\n\nVirus isolation was done in two laboratories on Vero E6 cells. In brief, 100 \u03bcl of suspended, cleared and filtered clinical sample was mixed with an equal volume of cell culture medium. Supernatant was collected after 0, 1, 3 and 5 days and used in RT\u2013PCR analysis. Additional technical details are provided in Supplementary Methods section 2a.\n\n### Serology\n\nWe performed recombinant immunofluorescence assays to determine the specific reactivity against recombinant spike proteins in VeroB4 cells, as previously described26,28 . This assay used a cloned coronavirus spike protein from HCoV-229E, HCoV-NL63, HCoV-OC43, HCoV-HKU1 or SARS-CoV-2. The screening dilution was 1:10. Plaque reduction neutralization tests were done essentially as previously described for MERS-CoV26 . S"
+      },
+      {
+        "id": "reader-reconcile1-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 4
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1038/s41586-020-2196-x",
+            "title": "Virological assessment of hospitalized patients with COVID-2019"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Conclusions",
+                "quote": "The species _Severe acute respiratory syndrome-related coronavirus_ : classifying 2019-nCoV and naming it SARS-CoV-2. _Nat.",
+                "score": 6.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "WHO. _Report of the WHO\u2013China Joint Mission on Coronavirus Disease 2019 (COVID-19)_ https://www.who.int/docs/default-source/coronaviruse/ who-china-joint-mission-on-covid-19-final-report.pdf (WHO, 2020).",
+                "score": 6.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "Influenza and SARS-coronavirus activating proteases TMPRSS2 and HAT are expressed at multiple sites in human respiratory and gastrointestinal tracts. _PLoS ONE_ **7** , e35876 (2012).",
+                "score": 6.0
+              },
+              {
+                "section": "Methods",
+                "quote": "### RT\u2013PCR for SARS-CoV-2 and other respiratory viruses",
+                "score": 5.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Methods",
+                "quote": "An aggregated overview of samples received per day after the onset of disease from all patients is shown in Fig.",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "All patients provided informed consent for the use of their data and clinical samples for the purposes of the present study.",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Institutional review board clearance for the scientific use of patient data has been granted to the treating institution by the ethics committee at the Medical Faculty of the Ludwig Maximillians Universit\u00e4t Munich (vote 20-225 KB).",
+                "score": 3.0
+              },
+              {
+                "section": "Title",
+                "quote": "Virological assessment of hospitalized patients with COVID-2019",
+                "score": 1.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Methods",
+                "quote": "RT\u2013PCR used targets in the _E_ and _RdRp_ genes as previously described12 .",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "All patients were also tested for other respiratory viruses, including HCoV-HKU1, HCoV-OC43, HCoV-NL63 and HCoV-229E, influenza virus A, influenza virus B, rhinovirus, enterovirus, respiratory syncytial virus, human parainfluenza viruses 1\u20134, human metapneumov",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "In brief, 100 \u03bcl of suspended, cleared and filtered clinical sample was mixed with an equal volume of cell culture medium.",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Supernatant was collected after 0, 1, 3 and 5 days and used in RT\u2013PCR analysis.",
+                "score": 3.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Conclusions",
+                "quote": "SARS-CoV was previously found13 in sputum at mean concentrations of 1.2\u20132.8 \u00d7 106 copies per ml, which corresponds to observations made here.",
+                "score": 4.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "On the basis of the present findings, early discharge with ensuing home isolation could be chosen for patients who are beyond day 10 of symptoms and have less than 100,000 viral RNA copies per ml of sputum.",
+                "score": 4.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "For SARS, it took 7 to 10 days after the onset of symptoms until peak RNA concentrations (of up to 5 \u00d7 105 copies per swab) were reached13,14 .",
+                "score": 3.5
+              },
+              {
+                "section": "Methods",
+                "quote": "Serum dilutions causing plaque reductions of 90% (PRNT90) and 50% (PRNT50) were recorded as titres.",
+                "score": 3.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Conclusions",
+                "quote": "Viral load also differs considerably between SARS and COVID-19.",
+                "score": 4.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "Together, these findings suggest a more efficient transmission of SARS-CoV-2 than SARS-CoV, through active pharyngeal viral shedding at a time at which symptoms are still mild and typical of infections of the upper respiratory tract.",
+                "score": 4.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "prolonged viral load in sputum.",
+                "score": 4.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "Future studies that include severe cases should look at the prognostic value of an increase of viral load beyond the end of week 1, potentially indicating an aggravation of symptoms.",
+                "score": 4.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Conclusions",
+                "quote": "In the present study, peak concentrations were reached before day 5, and were more than 1,000 times higher.",
+                "score": 1.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "Critically, the majority of patients in the present study seemed to be beyond their shedding peak in samples from the upper respiratory tract when they were first tested, whereas the shedding of infectious virus in sputum continued throughout the first week of",
+                "score": 1.0
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Conclusions",
+                "quote": "For SARS, it took 7 to 10 days after the onset of symptoms until peak RNA concentrations (of up to 5 \u00d7 105 copies per swab) were reached13,14 .",
+                "score": 1.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "In the present study, peak concentrations were reached before day 5, and were more than 1,000 times higher.",
+                "score": 1.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "|**Patient ID no.**|**Initial se**|**rum**|**Final se**|**rum**|||| ||**Day****after****onset**|**IgG**|**Day****after****onset**|**IgG**|**IgM**|**PRNT90**|**PRNT50**| |1|5|<10|21|1,000|100|160|>640| |2|4|<10|19|1,000|100|40|320| |3|3|<10|23|1,000|100|160|>64",
+                "score": 1.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "On the basis of the present findings, early discharge with ensuing home isolation could be chosen for patients who are beyond day 10 of symptoms and have less than 100,000 viral RNA copies per ml of sputum.",
+                "score": 1.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "Data availability",
+                "quote": "- Accession codes, unique identifiers, or web links for publicly available datasets",
+                "score": 3.0
+              },
+              {
+                "section": "Data availability",
+                "quote": "Ethics oversight Research ethics board of Ludwig Maximillians University Munich; informed consent to scientific use and publication of anonymized data by each patient.",
+                "score": 1.0
+              }
+            ],
+            "DOI": [
+              {
+                "section": "Data availability",
+                "quote": "formation\n\n**Supplementary information** is available for this paper at https://doi.org/10.1038/s41586-0202196-x.\n\n**Correspondence and requests for materials** should be addressed to C.D. or C.W. **Peer review information** _Na"
+              },
+              {
+                "section": "Data availability",
+                "quote": "n\n\n**Supplementary information** is available for this paper at https://doi.org/10.1038/s41586-0202196-x.\n\n**Correspondence and requests for materials** should be addressed to C.D. or C.W. **Peer review information** _Nature_ th"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "reader-2-1",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Statistical analyses\n\nNo statistical methods were used to predetermine sample size. The experiments were not randomized and investigators were not blinded to allocation during experiments and outcome assessment.\n\nStatistical analyses were done using SPSS software (version 25) or GrapPad Prism (version 8).\n\n### Ethical approval statement\n\n### Clinical samples and viral load conversion\n\nSputum and stool samples were taken and shipped in native conditions. Oro- and nasopharyngeal throat swabs were preserved in 3 ml of viral transport medium. Viral loads in sputum samples were projected to RNA copies per ml, in stool samples to copies per g and in throat swabs to copies per 3 ml, assuming that all sample components were suspended in 3 ml viral transport medium. For swab samples suspended in less than 3 ml viral transport medium, this conversion was adapted to represent copies per whole swab. An aggregated overview of samples received per day after the onset of disease from all patients is shown in Fig. 1a.\n\nAll patients provided informed consent for the use of their data and clinical samples for the purposes of the present study. Institutional review board clearance for the scientific use of patient data has been granted to the treating institution by the ethics committee at the Medical Faculty of the Ludwig Maximillians Universit\u00e4t Munich (vote 20-225 KB).\n\n### Reporting summary\n\nFurther information on research design is available in the Nature Research Reporting Summary linked to this paper.\n\n### RT\u2013PCR for SARS-CoV-2 and other respiratory viruses\n\nRT\u2013PCR used targets in the _E_ and _RdRp_ genes as previously described12 . Both laboratories used a pre-formulated oligonucleotide mixture (Tib-Molbiol) to make the laboratory procedures more reproducible. All patients were also tested for other respiratory viruses, including HCoV-HKU1, HCoV-OC43, HCoV-NL63 and HCoV-229E, influenza virus A, influenza virus B, rhinovirus, enterovirus, respiratory syncytial virus, human parainfluenza viruses 1\u20134, human metapneumovirus, adenovirus and human bocavirus using LightMix-Modular Assays (Roche). Additional technical details are provided in Supplementary Methods section 1.\n\n### Virus isolation\n\nVirus isolation was done in two laboratories on Vero E6 cells. In brief, 100 \u03bcl of suspended, cleared and filtered clinical sample was mixed with an equal volume of cell culture medium. Supernatant was collected after 0, 1, 3 and 5 days and used in RT\u2013PCR analysis. Additional technical details are provided in Supplementary Methods section 2a.\n\n### Serology\n\nWe performed recombinant immunofluorescence assays to determine the specific reactivity against recombinant spike proteins in VeroB4 cells, as previously described26,28 . This assay used a cloned coronavirus spike protein from HCoV-229E, HCoV-NL63, HCoV-OC43, HCoV-HKU1 or SARS-CoV-2. The screening dilution was 1:10. Plaque reduction neutralization tests were done essentially as previously described for MERS-CoV26 . S"
+      },
+      {
+        "id": "reader-2-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": {
+          "error": "no section 'Results'",
+          "sections": [
+            "Title",
+            "Conclusions",
+            "Methods",
+            "Data availability"
+          ]
+        }
+      },
+      {
+        "id": "reader-2-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Data availability"
+        },
+        "result": "Sequence data are available in Gisaid under accession number EPI_ ISL_406862. All other data are available from C.D. upon reasonable request.\n\n28. Corman, V. M. et al. Assays for laboratory confirmation of novel human coronavirus (hCoV-EMC) infections. _Euro Surveill_ . **17** , 20334 (2012).\n\n**Acknowledgements** This work was funded by grants from the German Ministry of Research (01KI1723A) and the European Union (602525) to C.D. as well as by the German Bundeswehr Medical Service Biodefense Research Program. The funders had no role in study design, data collection and analysis or decision to publish. We thank P. Mackeldanz, E. M\u00f6ncke-Buchner, A. Richter, M. Schmidt and J. Beheim-Schwarzbach for technical assistance.\n\n**Author contributions** R.W. and V.M.C. planned and supervised laboratory testing, and evaluated data. W.G. and M.S. managed patients and evaluated clinical data. S.Z., T.B., S.B., J.S., R.E. and K.Z. performed laboratory testing. M.A.M. managed serological laboratory testing. D.N. managed and performed virus isolation studies. T.C.J. analysed sequences and population-specific polymorphisms. P.V. managed laboratory testing. C.R. managed initial patient contacts. M.H. managed initial patient contacts and evaluated clinical data. C.D. designed and supervised laboratory studies, and wrote the manuscript. C.W. designed and supervised clinical management and clinical data.\n\n**Competing interests** The authors declare no competing interests.\n\n### Additional information\n\n**Supplementary information** is available for this paper at https://doi.org/10.1038/s41586-0202196-x.\n\n**Correspondence and requests for materials** should be addressed to C.D. or C.W. **Peer review information** _Nature_ thanks Peter Openshaw and the other, anonymous, reviewer(s) for their contribution to the peer review of this work. **Reprints and permissions information** is available at http://www.nature.com/reprints.\n\n**Extended Data Fig. 1 | Sequence analysis of** **_E_ gene subgenomic mRNA.** The are shown. PCR primer binding sites used for amplification and RT\u2013PCR leader sequence (purple), putative transcription regulatory sequences (TRS) detection are shown as green arrows, and the 5\u2032-nuclease PCR probe is shown as (grey) and nucleotides coding for the 5\u2032-proximal part of the _E_ gene (yellow box) a red arrow.\n\n### Article\n\n### Extended Data Fig. 2 | Recombinant SARS-CoV-2-spike-based\n\n**immunofluorescence test shows seroconversion of patient no. 4.** Representative outcome of a recombinant immunofluorescence test using serum dilutions 1:10, 1:100, 1:1,000 and 1:10,000 of patient no. 4 at 5 and 17 days\n\nafter the onset of symptoms. Secondary detection was done by using a goat-anti human immunoglobulin labelled with Alexa Fluor 488 (shown in green). The experiment was performed in duplicate.\n\n### Extended Data Table 1 | IgG immunofluorescence titres against endemic human coronaviruses\n\np.o., post onset; na, not available. Increases of titre through the final s"
+      },
+      {
+        "id": "reader-2-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Statistical analyses\n\nNo statistical methods were used to predetermine sample size. The experiments were not randomized and investigators were not blinded to allocation during experiments and outcome assessment.\n\nStatistical analyses were done using SPSS software (version 25) or GrapPad Prism (version 8).\n\n### Ethical approval statement\n\n### Clinical samples and viral load conversion\n\nSputum and stool samples were taken and shipped in native conditions. Oro- and nasopharyngeal throat swabs were preserved in 3 ml of viral transport medium. Viral loads in sputum samples were projected to RNA copies per ml, in stool samples to copies per g and in throat swabs to copies per 3 ml, assuming that all sample components were suspended in 3 ml viral transport medium. For swab samples suspended in less than 3 ml viral transport medium, this conversion was adapted to represent copies per whole swab. An aggregated overview of samples received per day after the onset of disease from all patients is shown in Fig. 1a.\n\nAll patients provided informed consent for the use of their data and clinical samples for the purposes of the present study. Institutional review board clearance for the scientific use of patient data has been granted to the treating institution by the ethics committee at the Medical Faculty of the Ludwig Maximillians Universit\u00e4t Munich (vote 20-225 KB).\n\n### Reporting summary\n\nFurther information on research design is available in the Nature Research Reporting Summary linked to this paper.\n\n### RT\u2013PCR for SARS-CoV-2 and other respiratory viruses\n\nRT\u2013PCR used targets in the _E_ and _RdRp_ genes as previously described12 . Both laboratories used a pre-formulated oligonucleotide mixture (Tib-Molbiol) to make the laboratory procedures more reproducible. All patients were also tested for other respiratory viruses, including HCoV-HKU1, HCoV-OC43, HCoV-NL63 and HCoV-229E, influenza virus A, influenza virus B, rhinovirus, enterovirus, respiratory syncytial virus, human parainfluenza viruses 1\u20134, human metapneumovirus, adenovirus and human bocavirus using LightMix-Modular Assays (Roche). Additional technical details are provided in Supplementary Methods section 1.\n\n### Virus isolation\n\nVirus isolation was done in two laboratories on Vero E6 cells. In brief, 100 \u03bcl of suspended, cleared and filtered clinical sample was mixed with an equal volume of cell culture medium. Supernatant was collected after 0, 1, 3 and 5 days and used in RT\u2013PCR analysis. Additional technical details are provided in Supplementary Methods section 2a.\n\n### Serology\n\nWe performed recombinant immunofluorescence assays to determine the specific reactivity against recombinant spike proteins in VeroB4 cells, as previously described26,28 . This assay used a cloned coronavirus spike protein from HCoV-229E, HCoV-NL63, HCoV-OC43, HCoV-HKU1 or SARS-CoV-2. The screening dilution was 1:10. Plaque reduction neutralization tests were done essentially as previously described for MERS-CoV26 . S"
+      },
+      {
+        "id": "reader-2-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Data availability"
+        },
+        "result": "Sequence data are available in Gisaid under accession number EPI_ ISL_406862. All other data are available from C.D. upon reasonable request.\n\n28. Corman, V. M. et al. Assays for laboratory confirmation of novel human coronavirus (hCoV-EMC) infections. _Euro Surveill_ . **17** , 20334 (2012).\n\n**Acknowledgements** This work was funded by grants from the German Ministry of Research (01KI1723A) and the European Union (602525) to C.D. as well as by the German Bundeswehr Medical Service Biodefense Research Program. The funders had no role in study design, data collection and analysis or decision to publish. We thank P. Mackeldanz, E. M\u00f6ncke-Buchner, A. Richter, M. Schmidt and J. Beheim-Schwarzbach for technical assistance.\n\n**Author contributions** R.W. and V.M.C. planned and supervised laboratory testing, and evaluated data. W.G. and M.S. managed patients and evaluated clinical data. S.Z., T.B., S.B., J.S., R.E. and K.Z. performed laboratory testing. M.A.M. managed serological laboratory testing. D.N. managed and performed virus isolation studies. T.C.J. analysed sequences and population-specific polymorphisms. P.V. managed laboratory testing. C.R. managed initial patient contacts. M.H. managed initial patient contacts and evaluated clinical data. C.D. designed and supervised laboratory studies, and wrote the manuscript. C.W. designed and supervised clinical management and clinical data.\n\n**Competing interests** The authors declare no competing interests.\n\n### Additional information\n\n**Supplementary information** is available for this paper at https://doi.org/10.1038/s41586-0202196-x.\n\n**Correspondence and requests for materials** should be addressed to C.D. or C.W. **Peer review information** _Nature_ thanks Peter Openshaw and the other, anonymous, reviewer(s) for their contribution to the peer review of this work. **Reprints and permissions information** is available at http://www.nature.com/reprints.\n\n**Extended Data Fig. 1 | Sequence analysis of** **_E_ gene subgenomic mRNA.** The are shown. PCR primer binding sites used for amplification and RT\u2013PCR leader sequence (purple), putative transcription regulatory sequences (TRS) detection are shown as green arrows, and the 5\u2032-nuclease PCR probe is shown as (grey) and nucleotides coding for the 5\u2032-proximal part of the _E_ gene (yellow box) a red arrow.\n\n### Article\n\n### Extended Data Fig. 2 | Recombinant SARS-CoV-2-spike-based\n\n**immunofluorescence test shows seroconversion of patient no. 4.** Representative outcome of a recombinant immunofluorescence test using serum dilutions 1:10, 1:100, 1:1,000 and 1:10,000 of patient no. 4 at 5 and 17 days\n\nafter the onset of symptoms. Secondary detection was done by using a goat-anti human immunoglobulin labelled with Alexa Fluor 488 (shown in green). The experiment was performed in duplicate.\n\n### Extended Data Table 1 | IgG immunofluorescence titres against endemic human coronaviruses\n\np.o., post onset; na, not available. Increases of titre through the final s"
+      },
+      {
+        "id": "reader-2-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Statistical analyses\n\nNo statistical methods were used to predetermine sample size. The experiments were not randomized and investigators were not blinded to allocation during experiments and outcome assessment.\n\nStatistical analyses were done using SPSS software (version 25) or GrapPad Prism (version 8).\n\n### Ethical approval statement\n\n### Clinical samples and viral load conversion\n\nSputum and stool samples were taken and shipped in native conditions. Oro- and nasopharyngeal throat swabs were preserved in 3 ml of viral transport medium. Viral loads in sputum samples were projected to RNA copies per ml, in stool samples to copies per g and in throat swabs to copies per 3 ml, assuming that all sample components were suspended in 3 ml viral transport medium. For swab samples suspended in less than 3 ml viral transport medium, this conversion was adapted to represent copies per whole swab. An aggregated overview of samples received per day after the onset of disease from all patients is shown in Fig. 1a.\n\nAll patients provided informed consent for the use of their data and clinical samples for the purposes of the present study. Institutional review board clearance for the scientific use of patient data has been granted to the treating institution by the ethics committee at the Medical Faculty of the Ludwig Maximillians Universit\u00e4t Munich (vote 20-225 KB).\n\n### Reporting summary\n\nFurther information on research design is available in the Nature Research Reporting Summary linked to this paper.\n\n### RT\u2013PCR for SARS-CoV-2 and other respiratory viruses\n\nRT\u2013PCR used targets in the _E_ and _RdRp_ genes as previously described12 . Both laboratories used a pre-formulated oligonucleotide mixture (Tib-Molbiol) to make the laboratory procedures more reproducible. All patients were also tested for other respiratory viruses, including HCoV-HKU1, HCoV-OC43, HCoV-NL63 and HCoV-229E, influenza virus A, influenza virus B, rhinovirus, enterovirus, respiratory syncytial virus, human parainfluenza viruses 1\u20134, human metapneumovirus, adenovirus and human bocavirus using LightMix-Modular Assays (Roche). Additional technical details are provided in Supplementary Methods section 1.\n\n### Virus isolation\n\nVirus isolation was done in two laboratories on Vero E6 cells. In brief, 100 \u03bcl of suspended, cleared and filtered clinical sample was mixed with an equal volume of cell culture medium. Supernatant was collected after 0, 1, 3 and 5 days and used in RT\u2013PCR analysis. Additional technical details are provided in Supplementary Methods section 2a.\n\n### Serology\n\nWe performed recombinant immunofluorescence assays to determine the specific reactivity against recombinant spike proteins in VeroB4 cells, as previously described26,28 . This assay used a cloned coronavirus spike protein from HCoV-229E, HCoV-NL63, HCoV-OC43, HCoV-HKU1 or SARS-CoV-2. The screening dilution was 1:10. Plaque reduction neutralization tests were done essentially as previously described for MERS-CoV26 . S"
+      },
+      {
+        "id": "reader-reconcile2-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 8
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1038/s41586-020-2196-x",
+            "title": "Virological assessment of hospitalized patients with COVID-2019"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Conclusions",
+                "quote": "Influenza and SARS-coronavirus activating proteases TMPRSS2 and HAT are expressed at multiple sites in human respiratory and gastrointestinal tracts. _PLoS ONE_ **7** , e35876 (2012).",
+                "score": 6.0
+              },
+              {
+                "section": "Methods",
+                "quote": "### RT\u2013PCR for SARS-CoV-2 and other respiratory viruses",
+                "score": 5.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "Together, these findings suggest a more efficient transmission of SARS-CoV-2 than SARS-CoV, through active pharyngeal viral shedding at a time at which symptoms are still mild and typical of infections of the upper respiratory tract.",
+                "score": 4.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "SARS-CoV-2 viral load in upper respiratory specimens of infected patients. _N.",
+                "score": 4.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Methods",
+                "quote": "Institutional review board clearance for the scientific use of patient data has been granted to the treating institution by the ethics committee at the Medical Faculty of the Ludwig Maximillians Universit\u00e4t Munich (vote 20-225 KB).",
+                "score": 3.0
+              },
+              {
+                "section": "Title",
+                "quote": "Virological assessment of hospitalized patients with COVID-2019",
+                "score": 1.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "Apart from one patient, all cases were first tested when symptoms were still mild or in the prodromal stage (a period in which most patients would present once there is general awareness of a circulating pandemic disease5 ).",
+                "score": 1.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "This is in stark contrast to SARS; for instance, only 38 of 98 nasal or nasopharyngeal swab samples tested positive by RT\u2013PCR in patients with SARS in Hong Kong15 .",
+                "score": 1.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Methods",
+                "quote": "In brief, 100 \u03bcl of suspended, cleared and filtered clinical sample was mixed with an equal volume of cell culture medium.",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Supernatant was collected after 0, 1, 3 and 5 days and used in RT\u2013PCR analysis.",
+                "score": 3.0
+              },
+              {
+                "section": "Methods",
+                "quote": "This assay used a cloned coronavirus spike protein from HCoV-229E, HCoV-NL63, HCoV-OC43, HCoV-HKU1 or SARS-CoV-2.",
+                "score": 3.0
+              },
+              {
+                "section": "Data availability",
+                "quote": "D.N. managed and performed virus isolation studies.",
+                "score": 3.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Conclusions",
+                "quote": "For SARS, it took 7 to 10 days after the onset of symptoms until peak RNA concentrations (of up to 5 \u00d7 105 copies per swab) were reached13,14 .",
+                "score": 3.5
+              },
+              {
+                "section": "Methods",
+                "quote": "Serum dilutions causing plaque reductions of 90% (PRNT90) and 50% (PRNT50) were recorded as titres.",
+                "score": 3.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "**Table 3.** | IgG and IgM immunofluorescence titres against SARS-CoV-2, from all patients**",
+                "score": 1.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "On the basis of the frequently low neutralizing antibody titres observed in coronavirus infection26,27 , we have here developed a particularly sensitive plaque-reduction neutralization assay.",
+                "score": 1.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Conclusions",
+                "quote": "prolonged viral load in sputum.",
+                "score": 4.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "Future studies that include severe cases should look at the prognostic value of an increase of viral load beyond the end of week 1, potentially indicating an aggravation of symptoms.",
+                "score": 4.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "The prolonged viral shedding in sputum is relevant not only for the control of infections in hospitals, but also for discharge management.",
+                "score": 4.0
+              },
+              {
+                "section": "Conclusions",
+                "quote": "On the basis of the present findings, early discharge with ensuing home isolation could be chosen for patients who are beyond day 10 of symptoms and have less than 100,000 viral RNA copies per ml of sputum.",
+                "score": 4.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Conclusions",
+                "quote": "For SARS, it took 7 to 10 days after the onset of symptoms until peak RNA concentrations (of up to 5 \u00d7 105 copies per swab) were reached13,14 .",
+                "score": 4.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "SARS-CoV was previously found13 in sputum at mean concentrations of 1.2\u20132.8 \u00d7 106 copies per ml, which corresponds to observations made here.",
+                "score": 4.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "In the present study, peak concentrations were reached before day 5, and were more than 1,000 times higher.",
+                "score": 1.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "Critically, the majority of patients in the present study seemed to be beyond their shedding peak in samples from the upper respiratory tract when they were first tested, whereas the shedding of infectious virus in sputum continued throughout the first week of",
+                "score": 1.0
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Conclusions",
+                "quote": "|**Patient ID no.**|**Initial se**|**rum**|**Final se**|**rum**|||| ||**Day****after****onset**|**IgG**|**Day****after****onset**|**IgG**|**IgM**|**PRNT90**|**PRNT50**| |1|5|<10|21|1,000|100|160|>640| |2|4|<10|19|1,000|100|40|320| |3|3|<10|23|1,000|100|160|>64",
+                "score": 1.5
+              },
+              {
+                "section": "Conclusions",
+                "quote": "On the basis of the present findings, early discharge with ensuing home isolation could be chosen for patients who are beyond day 10 of symptoms and have less than 100,000 viral RNA copies per ml of sputum.",
+                "score": 1.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "Data availability",
+                "quote": "- Accession codes, unique identifiers, or web links for publicly available datasets",
+                "score": 3.0
+              },
+              {
+                "section": "Data availability",
+                "quote": "Ethics oversight Research ethics board of Ludwig Maximillians University Munich; informed consent to scientific use and publication of anonymized data by each patient.",
+                "score": 1.0
+              }
+            ],
+            "DOI": [
+              {
+                "section": "Conclusions",
+                "quote": "ing from a single travel-associated primary case. _Lancet Infect. Dis._ https://doi.org/10.1016/S14733099(20)30314-5 (2020).\n\n12. Corman, V. M. et al. Detection of 2019 novel coronavirus (2019-nCoV) by real-time RT\u2013 PCR. _Euro S"
+              },
+              {
+                "section": "Conclusions",
+                "quote": " a single travel-associated primary case. _Lancet Infect. Dis._ https://doi.org/10.1016/S14733099(20)30314-5 (2020).\n\n12. Corman, V. M. et al. Detection of 2019 novel coronavirus (2019-nCoV) by real-time RT\u2013 PCR. _Euro Surveill_"
+              },
+              {
+                "section": "Conclusions",
+                "quote": "nterests; and statements of data and code availability are available at https://doi.org/10.1038/s41586-020-2196-x.\n\n1. Zhu, N. et al. A novel coronavirus from patients with pneumonia in China, 2019. _N. Engl. J. Med_ . **382** ,"
+              },
+              {
+                "section": "Conclusions",
+                "quote": "; and statements of data and code availability are available at https://doi.org/10.1038/s41586-020-2196-x.\n\n1. Zhu, N. et al. A novel coronavirus from patients with pneumonia in China, 2019. _N. Engl. J. Med_ . **382** , 727\u2013733"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (Single cohort, clear methods, data availability statement provided.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 7 tool calls -> data_exists=maybe, access=on_request",
+      "reader: 7 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 5 previews; 1 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: conflicts with verified individual-level source locator-inspect-3",
+      "planner: study_type=cohort; run ['reader']; reflection: The previous attempt failed because the granularity of the data may not align with individual-level pathogen kinetics; ensure that the paper provides distinct individual identifiers and repeated measurements over time.",
+      "reader: 8 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 5 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED empirical: quote not found in paper: \"Sequence data are available in Gisaid under accession number EPI_ISL_406862. All\"; granularity: conflicts with verified individual-level source locator-inspect-3",
+      "planner: study_type=cohort; run ['reader']; reflection: The previous attempt failed because the required empirical data quote was not found in the paper and there was a conflict in granularity with verified individual-level data sources.",
+      "reader: 6 tool calls -> in_domain=yes, empirical=reuses_others, granularity=individual_single_timepoint",
+      "inspect_data: 5 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: 8/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED empirical: quote not found in paper: \"Sequence data are available in Gisaid under accession number EPI_ISL_406862. All\"; granularity: conflicts with verified individual-level source locator-inspect-3",
+      "gate: ESCALATE: Required fields unresolved after targeted retries: IndivID; unsupported after re-plans: empirical, granularity; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1038_s41586_020_2196_x",
+    "doi": "10.1038/s41586-020-2196-x",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1038/s41586-020-2196-x"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "candidate",
+        "url": "https://www.who.int/docs/default-source/coronaviruse/who-china-joint-mission-on-covid-19-final-report.pdf",
+        "discovered_from": "https://doi.org/10.1038/s41586-020-2196-x",
+        "error": "dataset URL must use HTTPS on a supported public repository host"
+      }
+    ],
+    "data_files_downloaded": 3,
+    "source_artifacts_downloaded": 3,
+    "artifacts": [
+      {
+        "downloaded": true,
+        "source_url": "https://www.nature.com/articles/s41586-020-2196-x.pdf",
+        "download_url": "https://www.nature.com/articles/s41586-020-2196-x.pdf",
+        "file": "10_1038_s41586_020_2196_x/data/ec3ab3250935eb4a-s41586-020-2196-x.pdf",
+        "filename": "s41586-020-2196-x.pdf",
+        "media_type": "application/pdf",
+        "size_bytes": 3112285,
+        "sha256": "8053e6a9869227f98fea6a2a27b5571fb6c8cf90b2f6f5f05cb824ca6c8d87ee",
+        "retrieved_at": "2026-11-15T23:55:45Z",
+        "discovered_from": "https://doi.org/10.1038/s41586-020-2196-x",
+        "repository_revision": null,
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      },
+      {
+        "downloaded": true,
+        "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-020-2196-x/MediaObjects/41586_2020_2196_MOESM1_ESM.pdf",
+        "download_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-020-2196-x/MediaObjects/41586_2020_2196_MOESM1_ESM.pdf",
+        "file": "10_1038_s41586_020_2196_x/data/89f3151b243041ce-41586_2020_2196_MOESM1_ESM.pdf",
+        "filename": "41586_2020_2196_MOESM1_ESM.pdf",
+        "media_type": "application/pdf",
+        "size_bytes": 539620,
+        "sha256": "e5d6ebe12d5169bf6342548c0eded9edb31af10afdaff3078d5377946c825671",
+        "retrieved_at": "2026-11-15T23:55:45Z",
+        "discovered_from": "https://doi.org/10.1038/s41586-020-2196-x",
+        "repository_revision": null,
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      },
+      {
+        "downloaded": true,
+        "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-020-2196-x/MediaObjects/41586_2020_2196_MOESM2_ESM.pdf",
+        "download_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-020-2196-x/MediaObjects/41586_2020_2196_MOESM2_ESM.pdf",
+        "file": "10_1038_s41586_020_2196_x/data/3c05f4fe72256924-41586_2020_2196_MOESM2_ESM.pdf",
+        "filename": "41586_2020_2196_MOESM2_ESM.pdf",
+        "media_type": "application/pdf",
+        "size_bytes": 95933,
+        "sha256": "a08dd53d6f72c70dd06a5390898bdd0c19e794ba3e67636c9017615e9ab6fe72",
+        "retrieved_at": "2026-11-15T23:55:45Z",
+        "discovered_from": "https://doi.org/10.1038/s41586-020-2196-x",
+        "repository_revision": null,
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      }
+    ],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

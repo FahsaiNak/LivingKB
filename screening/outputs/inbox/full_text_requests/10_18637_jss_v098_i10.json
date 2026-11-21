@@ -1,0 +1,60 @@
+{
+  "requested_doi": "10.18637/jss.v098.i10",
+  "doi": "10.18637/jss.v098.i10",
+  "title": "Continuous Time Individual-Level Models of Infectious Disease: Package EpiILMCT",
+  "status": "resolved",
+  "created_at": "2026-11-13T19:41:25Z",
+  "updated_at": "2026-11-13T21:27:02Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "unsupported_source"
+  ],
+  "attempts": [
+    {
+      "route": "publisher_pdf",
+      "failure_type": "unsupported_source",
+      "error": "ValueError: dataset URL resolves to a non-public address"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "",
+  "authors": [],
+  "published_date": "",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision).",
+  "last_submission": {
+    "provided_by": "FN",
+    "provided_at": "2026-11-13T21:26:01Z",
+    "declared_version": "published",
+    "filename": "107.pdf",
+    "source_hash": "sha256:e0c81f7c7c36c82df78d00a9c6e99c0b96aae9392054773a9bdd5284ee000184",
+    "source_pdf": "human_submissions/e0c81f7c7c36c82df78d00a9c6e99c0b96aae9392054773a9bdd5284ee000184/source.pdf",
+    "identity": "doi_and_title",
+    "doi_pdf_pages": [
+      1,
+      44
+    ],
+    "validation_issues": [
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      },
+      {
+        "code": "FIDELITY_UNVERIFIED",
+        "severity": "warning",
+        "message": "no usable independent abstract; fidelity unverified"
+      }
+    ]
+  },
+  "prepared": {
+    "doi": "10.18637/jss.v098.i10",
+    "requested_doi": "10.18637/jss.v098.i10",
+    "paper_id": "10_18637_jss_v098_i10",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": false,
+    "fidelity": null,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_18637_jss_v098_i10.json"
+  }
+}

@@ -1,0 +1,2415 @@
+{
+  "doi": "10.1101/700401",
+  "status": "pending_review",
+  "preparation": {
+    "doi": "10.1101/700401",
+    "paper_id": "10_1101_700401",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.1101/700401",
+    "version_checks": [
+      {
+        "requested_doi": "10.1101/700401",
+        "resolved_doi": "10.1101/700401",
+        "provider": "biorxiv",
+        "relation": "latest_preprint_revision",
+        "revision": "v2",
+        "preprint_doi": "10.1101/700401",
+        "verified": true,
+        "evidence_url": "https://api.biorxiv.org/details/biorxiv/10.1101/700401"
+      }
+    ],
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1101_700401-8545423f",
+    "created_at": "2026-11-16T01:03:23+00:00",
+    "paper_id": "10_1101_700401",
+    "paper": {
+      "doi": "10.1101/700401",
+      "title": "Viral rebound kinetics following single and combination immunotherapy for HIV/SIV",
+      "is_preprint": true,
+      "version": "v2",
+      "source_url": "https://www.biorxiv.org/content/early/2019/08/01/700401.source.xml",
+      "retrieved_at": "2026-11-13T19:34:17Z",
+      "content_hash": "sha256:78a24364cdd3bad96b901a28af20999c50754a4c1e58d5dcdea5c5b5e6295a65"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R6: data existence uncertain"
+    },
+    "proposed_label": null,
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "review_required",
+        "facts": [
+          "data_exists",
+          "access"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "human_review",
+      "tasks": []
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-4"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-4"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "Animals who received either ART alone or augmented with the TLR7-agonist, therapeutic vaccine, monoclonal antibody, or combination immunotherapies exhibited a wide range of viral rebound trajectories (Figure 1).",
+            "section": "Results"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "reuses_others",
+        "evidence": [
+          {
+            "quote": "We analyze data from three recent studies [13\u201315] that are part of a larger effort to use therapies that stimulate the immune response (known as \u201cimmunotherapy\u201d) to induce viral control either by clearing latent virus, boosting antiviral immune responses, or both.",
+            "section": "Introduction"
+          },
+          {
+            "quote": "The standard mathematical model of HIV viral dynamics, which describes interactions only between virus and target CD4 T cells, cannot explain prominent features of these kinetics, such as a large difference between peak and set-point viral load or eventual control of infection [42].",
+            "section": "Results"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "individual_longitudinal",
+        "evidence": [
+          {
+            "quote": "Animals who received either ART alone or augmented with the TLR7-agonist, therapeutic vaccine, monoclonal antibody, or combination immunotherapies exhibited a wide range of viral rebound trajectories (Figure 1).",
+            "section": "Results"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "present",
+      "Biomarker": "present",
+      "BiomarkerQuantity": "present",
+      "AssayType": "present",
+      "Units": "present",
+      "DOI": "present",
+      "IndivID": "present",
+      "IndivSpecies": "present"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "budget_limited",
+      "inventory": [
+        {
+          "source_id": "paper-5",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S1",
+          "relevance_quote": "Table S1:.** Variables and parameters of the viral dynamics model (Equation (S1) , Figure 2 ). More details on parameter meanings and values is given in the SI Methods text. Fixed parameters that differ for humans vs macaques are given in Table S9 .",
+          "error": "preview needs a header and repeated measurements",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-9",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S2",
+          "relevance_quote": "Table S2:.** Parameters used to transform the model between the deterministic and stochastic regimes",
+          "error": "preview needs a header and repeated measurements",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-20",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S3",
+          "relevance_quote": "Table S3:.** Summary of study designs.",
+          "error": "preview needs a header and repeated measurements",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-21",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S4",
+          "relevance_quote": "Table S4:.** Population parameter values and treatment effects for best estimated model for SIV data (TRL7 \u00b1 Vac).",
+          "error": "preview needs a header and repeated measurements",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-22",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S5",
+          "relevance_quote": "Table S5:.** Population parameter values and treatment effects for best estimated model for SHIV data (TRL7 \u00b1 Ab).",
+          "error": "preview needs a header and repeated measurements",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-23",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S6",
+          "relevance_quote": "Table S6:.** Alternative models tested for SIV data (TRL7 \u00b1 Vac). BIC = Bayesian Information Criterion",
+          "error": "preview needs a header and repeated measurements",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-24",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S7",
+          "relevance_quote": "Table S7:.** Alternative models tested based for SHIV data (TRL7 \u00b1 Ab). BIC = Bayesian Information Criterion.",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-25",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S8",
+          "relevance_quote": "Table S8:.** Details of TLR7-agnosist dosing variations received by animals in Study 2 [14 ]",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-26",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S9",
+          "relevance_quote": "Table S9:.** Comparing population parameter values in the absense of treatment for SIV vs SHIV vs HIV. Parameter meanings and units are given in the SI Methods . Parameters not listed are assumed to be the same between viruses and are given in Tables S1 and S2 .",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-27",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S10",
+          "relevance_quote": "Table S10:.** Human main figure simulated treatment effects (Figure 5 ).",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-28",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S11",
+          "relevance_quote": "Table S11:.** Human supplemental figure simulated treatment effects (Figures S8 , S9 ).",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-29",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S12",
+          "relevance_quote": "Table S12:.** SIV Study 1 simulated treatment effects (Figures S10 , S11 ).",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-30",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S13",
+          "relevance_quote": "Table S13:.** SIV Study 2 simulated treatment effects (Figures S10 , S11 ).",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-31",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S14",
+          "relevance_quote": "Table S14:.** SHIV simulated treatment effects (Figures S12 , S13 ).",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Introduction",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1:.** Overview of study designs for TLR7-agonist therapy with and without therapeutic vaccination or a monoclonal antibody. In Study 1 [14 ], rhesus macaques were infected with SIV, and treated with ART after 9 weeks. During ART, one group of animals was administered repeated doses of a TLR7-agonist compound. ART was stopped after between 1.5-2.2 years. In Study 2 [13 ], rhesus macaques wer",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2:.** Schematic of the viral dynamics model with latent infection and an antigen-dependent immune response. Briefly, free viruses V enter target cells T (with infection rate \u03b2 ), producing infected cells I . Infected cells in turn release free virus (rate k ). Long-lived precursor immune cells P which encounter viral antigen proliferate (p (V ) = pV /(V + NP )) and produce short-lived effec",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3:.** Impact of kinetic parameters on viral rebound trajectories Top row: Weak immune response. A) Viral load trajectories produced by the model for different values of either target cell production rate (\u03bb), viral infectivity (\u03b2 ), or latent cell reactivation rate (a ). B) Sensitivity of viral load to parameter values \u03bb, \u03b2 , or a over time. Relative sensitivity to parameter \u03b8 is defined as",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4:.** Treatment effects estimated from model fitting. A) Individual and group-level mean parameters estimated for each model parameter for the studies conducted in SIV (Study 1 and 2). B) Simulated viral load trajectories using the group-level mean value of each model parameter for all treatment groups in Studies 1 and 2. Note that since there are no group-level differences inferred between",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5:.** Simulated HIV rebound after immunotherapeutic treatment in humans. Viral rebound trajectories were simulated by combining baseline population heterogeneity from human HIV rebound data with treatment effects from the macaque studies. To simulate an individual rebound trajectory, a set of parameters was sampled from the human population fitting results and then the relevant treatment ef",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-6",
+          "format": "figure",
+          "section": "Supplementary Information",
+          "figure": "Figure S1",
+          "relevance_quote": "Figure S1:.** Comparison of expected rebound times under rare and frequent reactivation models. Expected time to rebound (to a viral load of 50 copies/mL) according to the simplified models in Equations (S14) (rare, red) and (S11 ) (frequent, blue) for a wide range of latent cell reactivation rates. When reactivation is very rare (small a ), the frequent reactivation rate model (blue) dramatically",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-7",
+          "format": "figure",
+          "section": "Supplementary Information",
+          "figure": "Figure S2",
+          "relevance_quote": "Figure S2:.** The combined approach matches expected rebound times under rare and frequent reactivation models. A) Expected time to rebound (to a viral load of 50 copies/mL) according to the simplified models in Equations (S14) (rare, red) and (S11 ) (frequent, blue), and the combined model in Eq. (S21) , for a wide range of latent cell reactivation rates. The combined approach agrees with the rar",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-8",
+          "format": "figure",
+          "section": "Supplementary Information",
+          "figure": "Figure S3",
+          "relevance_quote": "Figure S3:.** The combined approach matches the results of a fully-stochastic simulation. A) Expected time to rebound (to a viral load of 50 copies/mL) according to the combined model in Eqs. (S22) for a wide range of latent cell reactivation rates. The fully-stochastic simulation was conducted using the code from [47 ] but without any death of latently infected cells (since reservoir decay is not",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-10",
+          "format": "figure",
+          "section": "Supplementary Information",
+          "figure": "Figure S4",
+          "relevance_quote": "Figure S4:.** Impact of kinetic parameters on viral rebound trajectories in two regimes. Top: Weak immune response (p = 0.1). A) Viral load trajectories produced by the model for different values of the six fitted parameters. B) Sensitivity of viral load to parameter values over time. Relative sensitivity to parameter \u03b8 is defined as . Bottom row: Strong immune response (p = 1). C) Same as A. D) S",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-11",
+          "format": "figure",
+          "section": "Supplementary Information",
+          "figure": "Figure S5",
+          "relevance_quote": "Figure S5:.** Viral load values and model fits during rebound for all SIV-infected animals in Study 1 and 2",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-12",
+          "format": "figure",
+          "section": "Supplementary Information",
+          "figure": "Figure S6",
+          "relevance_quote": "Figure S6:.** Viral load values and model fits during rebound for all SHIV-infected animals in Study 3",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-13",
+          "format": "figure",
+          "section": "Supplementary Information",
+          "figure": "Figure S7",
+          "relevance_quote": "Figure S7:.** Viral load values and model fits during rebound for a cohort of HIV-infected individuals. Individuals in red were treated with non-NNRTI based antiretroviral therapy, while individuals in blue were treated with NNRTI-based regimes.",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-14",
+          "format": "figure",
+          "section": "Supplementary Information",
+          "figure": "Figure S8",
+          "relevance_quote": "Figure S8:.** Simulated HIV rebound after hypothetical immunotherapeutic treatments in humans. In order to predict the effects of immunotherapies in multiple combinations in an HIV context, we simulated viral rebound trajectories by combining baseline population heterogeneity from human HIV rebound data with treatment effects from each study. To simulate an individual rebound trajectory, a set of ",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-15",
+          "format": "figure",
+          "section": "Supplementary Information",
+          "figure": "Figure S9",
+          "relevance_quote": "Figure S9:.** Summary statistics for simulated HIV rebound after alternative immunotherapeutic treatment in humans. 200 simulations for each treatment summarized by their peak and final viral loads. Each dot represents a particular individual and is colored according to the first time at which that individual rebounded (crossed 50 copies/mL). Individuals who never crossed this threshold are shown ",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-16",
+          "format": "figure",
+          "section": "Supplementary Information",
+          "figure": "Figure S10",
+          "relevance_quote": "Figure S10:.** Simulated SIV rebound after alternative immunotherapeutic treatment in macaques. In order to predict the effects of immunotherapies in multiple combinations in the context of SIV, we simulated viral rebound trajectories by combining baseline population heterogeneity from macaque SIV rebound data (studies 1 and 2) with treatment effects from each study. To simulate an individual rebo",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-17",
+          "format": "figure",
+          "section": "Supplementary Information",
+          "figure": "Figure S11",
+          "relevance_quote": "Figure S11:.** Summary statistics for simulated SIV rebound after alternative immunotherapeutic treatment in macaques. 200 simulations for each treatment summarized by their peak and final viral loads. Each dot represents a particular individual and is colored according to the first time at which that individual rebounded (crossed 50 copies/mL). Individuals who never crossed this threshold are sho",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-18",
+          "format": "figure",
+          "section": "Supplementary Information",
+          "figure": "Figure S12",
+          "relevance_quote": "Figure S12:.** Simulated SHIV rebound after alternative immunotherapeutic treatment in macaques. In order to predict the effects of immunotherapies in multiple combinations in the context of SHIV, we simulated viral rebound trajectories by combining baseline population heterogeneity from macaque SHIV rebound data (study 3) with treatment effects from each study. To simulate an individual rebound t",
+          "status": "budget_limited"
+        },
+        {
+          "source_id": "paper-19",
+          "format": "figure",
+          "section": "Supplementary Information",
+          "figure": "Figure S13",
+          "relevance_quote": "Figure S13:.** Summary statistics for simulated SHIV rebound after alternative immunotherapeutic treatment in macaques. 200 simulations for each treatment summarized by their peak and final viral loads. Each dot represents a particular individual and is colored according to the first time at which that individual rebounded (crossed 50 copies/mL). Individuals who never crossed this threshold are sh",
+          "status": "budget_limited"
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-5",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S1",
+          "relevance_quote": "Table S1:.** Variables and parameters of the viral dynamics model (Equation (S1) , Figure 2 ). More details on parameter meanings and values is given in the SI Methods text. Fixed parameters that differ for humans vs macaques are given in Table S9 .",
+          "head": [],
+          "error": "preview needs a header and repeated measurements"
+        },
+        {
+          "source_id": "paper-9",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S2",
+          "relevance_quote": "Table S2:.** Parameters used to transform the model between the deterministic and stochastic regimes",
+          "head": [],
+          "error": "preview needs a header and repeated measurements"
+        },
+        {
+          "source_id": "paper-20",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S3",
+          "relevance_quote": "Table S3:.** Summary of study designs.",
+          "head": [],
+          "error": "preview needs a header and repeated measurements"
+        },
+        {
+          "source_id": "paper-21",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S4",
+          "relevance_quote": "Table S4:.** Population parameter values and treatment effects for best estimated model for SIV data (TRL7 \u00b1 Vac).",
+          "head": [],
+          "error": "preview needs a header and repeated measurements"
+        },
+        {
+          "source_id": "paper-22",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S5",
+          "relevance_quote": "Table S5:.** Population parameter values and treatment effects for best estimated model for SHIV data (TRL7 \u00b1 Ab).",
+          "head": [],
+          "error": "preview needs a header and repeated measurements"
+        },
+        {
+          "source_id": "paper-23",
+          "format": "table",
+          "section": "Supplementary Information",
+          "table": "Table S6",
+          "relevance_quote": "Table S6:.** Alternative models tested for SIV data (TRL7 \u00b1 Vac). BIC = Bayesian Information Criterion",
+          "head": [],
+          "error": "preview needs a header and repeated measurements"
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.1101/700401",
+            "error": "public source page returned a browser challenge; data accessibility unresolved"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "Introduction",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1:.** Overview of study designs for TLR7-agonist therapy with and without therapeutic vaccination or a monoclonal antibody. In Study 1 [14 ], rhesus macaques were infected with SIV, and treated with ART after 9 weeks. During ART, one group of animals was administered repeated doses of a TLR7-agonist compound. ART was stopped after between 1.5-2.2 years. In Study 2 [13 ], rhesus macaques wer"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2:.** Schematic of the viral dynamics model with latent infection and an antigen-dependent immune response. Briefly, free viruses V enter target cells T (with infection rate \u03b2 ), producing infected cells I . Infected cells in turn release free virus (rate k ). Long-lived precursor immune cells P which encounter viral antigen proliferate (p (V ) = pV /(V + NP )) and produce short-lived effec"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3:.** Impact of kinetic parameters on viral rebound trajectories Top row: Weak immune response. A) Viral load trajectories produced by the model for different values of either target cell production rate (\u03bb), viral infectivity (\u03b2 ), or latent cell reactivation rate (a ). B) Sensitivity of viral load to parameter values \u03bb, \u03b2 , or a over time. Relative sensitivity to parameter \u03b8 is defined as"
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 4",
+            "relevance_quote": "Figure 4:.** Treatment effects estimated from model fitting. A) Individual and group-level mean parameters estimated for each model parameter for the studies conducted in SIV (Study 1 and 2). B) Simulated viral load trajectories using the group-level mean value of each model parameter for all treatment groups in Studies 1 and 2. Note that since there are no group-level differences inferred between"
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 5",
+            "relevance_quote": "Figure 5:.** Simulated HIV rebound after immunotherapeutic treatment in humans. Viral rebound trajectories were simulated by combining baseline population heterogeneity from human HIV rebound data with treatment effects from the macaque studies. To simulate an individual rebound trajectory, a set of parameters was sampled from the human population fitting results and then the relevant treatment ef"
+          },
+          {
+            "source_id": "paper-5",
+            "format": "table",
+            "section": "Supplementary Information",
+            "table": "Table S1",
+            "relevance_quote": "Table S1:.** Variables and parameters of the viral dynamics model (Equation (S1) , Figure 2 ). More details on parameter meanings and values is given in the SI Methods text. Fixed parameters that differ for humans vs macaques are given in Table S9 ."
+          },
+          {
+            "source_id": "paper-6",
+            "format": "figure",
+            "section": "Supplementary Information",
+            "figure": "Figure S1",
+            "relevance_quote": "Figure S1:.** Comparison of expected rebound times under rare and frequent reactivation models. Expected time to rebound (to a viral load of 50 copies/mL) according to the simplified models in Equations (S14) (rare, red) and (S11 ) (frequent, blue) for a wide range of latent cell reactivation rates. When reactivation is very rare (small a ), the frequent reactivation rate model (blue) dramatically"
+          },
+          {
+            "source_id": "paper-7",
+            "format": "figure",
+            "section": "Supplementary Information",
+            "figure": "Figure S2",
+            "relevance_quote": "Figure S2:.** The combined approach matches expected rebound times under rare and frequent reactivation models. A) Expected time to rebound (to a viral load of 50 copies/mL) according to the simplified models in Equations (S14) (rare, red) and (S11 ) (frequent, blue), and the combined model in Eq. (S21) , for a wide range of latent cell reactivation rates. The combined approach agrees with the rar"
+          },
+          {
+            "source_id": "paper-8",
+            "format": "figure",
+            "section": "Supplementary Information",
+            "figure": "Figure S3",
+            "relevance_quote": "Figure S3:.** The combined approach matches the results of a fully-stochastic simulation. A) Expected time to rebound (to a viral load of 50 copies/mL) according to the combined model in Eqs. (S22) for a wide range of latent cell reactivation rates. The fully-stochastic simulation was conducted using the code from [47 ] but without any death of latently infected cells (since reservoir decay is not"
+          },
+          {
+            "source_id": "paper-9",
+            "format": "table",
+            "section": "Supplementary Information",
+            "table": "Table S2",
+            "relevance_quote": "Table S2:.** Parameters used to transform the model between the deterministic and stochastic regimes"
+          },
+          {
+            "source_id": "paper-10",
+            "format": "figure",
+            "section": "Supplementary Information",
+            "figure": "Figure S4",
+            "relevance_quote": "Figure S4:.** Impact of kinetic parameters on viral rebound trajectories in two regimes. Top: Weak immune response (p = 0.1). A) Viral load trajectories produced by the model for different values of the six fitted parameters. B) Sensitivity of viral load to parameter values over time. Relative sensitivity to parameter \u03b8 is defined as . Bottom row: Strong immune response (p = 1). C) Same as A. D) S"
+          },
+          {
+            "source_id": "paper-11",
+            "format": "figure",
+            "section": "Supplementary Information",
+            "figure": "Figure S5",
+            "relevance_quote": "Figure S5:.** Viral load values and model fits during rebound for all SIV-infected animals in Study 1 and 2"
+          },
+          {
+            "source_id": "paper-12",
+            "format": "figure",
+            "section": "Supplementary Information",
+            "figure": "Figure S6",
+            "relevance_quote": "Figure S6:.** Viral load values and model fits during rebound for all SHIV-infected animals in Study 3"
+          },
+          {
+            "source_id": "paper-13",
+            "format": "figure",
+            "section": "Supplementary Information",
+            "figure": "Figure S7",
+            "relevance_quote": "Figure S7:.** Viral load values and model fits during rebound for a cohort of HIV-infected individuals. Individuals in red were treated with non-NNRTI based antiretroviral therapy, while individuals in blue were treated with NNRTI-based regimes."
+          },
+          {
+            "source_id": "paper-14",
+            "format": "figure",
+            "section": "Supplementary Information",
+            "figure": "Figure S8",
+            "relevance_quote": "Figure S8:.** Simulated HIV rebound after hypothetical immunotherapeutic treatments in humans. In order to predict the effects of immunotherapies in multiple combinations in an HIV context, we simulated viral rebound trajectories by combining baseline population heterogeneity from human HIV rebound data with treatment effects from each study. To simulate an individual rebound trajectory, a set of "
+          },
+          {
+            "source_id": "paper-15",
+            "format": "figure",
+            "section": "Supplementary Information",
+            "figure": "Figure S9",
+            "relevance_quote": "Figure S9:.** Summary statistics for simulated HIV rebound after alternative immunotherapeutic treatment in humans. 200 simulations for each treatment summarized by their peak and final viral loads. Each dot represents a particular individual and is colored according to the first time at which that individual rebounded (crossed 50 copies/mL). Individuals who never crossed this threshold are shown "
+          },
+          {
+            "source_id": "paper-16",
+            "format": "figure",
+            "section": "Supplementary Information",
+            "figure": "Figure S10",
+            "relevance_quote": "Figure S10:.** Simulated SIV rebound after alternative immunotherapeutic treatment in macaques. In order to predict the effects of immunotherapies in multiple combinations in the context of SIV, we simulated viral rebound trajectories by combining baseline population heterogeneity from macaque SIV rebound data (studies 1 and 2) with treatment effects from each study. To simulate an individual rebo"
+          },
+          {
+            "source_id": "paper-17",
+            "format": "figure",
+            "section": "Supplementary Information",
+            "figure": "Figure S11",
+            "relevance_quote": "Figure S11:.** Summary statistics for simulated SIV rebound after alternative immunotherapeutic treatment in macaques. 200 simulations for each treatment summarized by their peak and final viral loads. Each dot represents a particular individual and is colored according to the first time at which that individual rebounded (crossed 50 copies/mL). Individuals who never crossed this threshold are sho"
+          },
+          {
+            "source_id": "paper-18",
+            "format": "figure",
+            "section": "Supplementary Information",
+            "figure": "Figure S12",
+            "relevance_quote": "Figure S12:.** Simulated SHIV rebound after alternative immunotherapeutic treatment in macaques. In order to predict the effects of immunotherapies in multiple combinations in the context of SHIV, we simulated viral rebound trajectories by combining baseline population heterogeneity from macaque SHIV rebound data (study 3) with treatment effects from each study. To simulate an individual rebound t"
+          },
+          {
+            "source_id": "paper-19",
+            "format": "figure",
+            "section": "Supplementary Information",
+            "figure": "Figure S13",
+            "relevance_quote": "Figure S13:.** Summary statistics for simulated SHIV rebound after alternative immunotherapeutic treatment in macaques. 200 simulations for each treatment summarized by their peak and final viral loads. Each dot represents a particular individual and is colored according to the first time at which that individual rebounded (crossed 50 copies/mL). Individuals who never crossed this threshold are sh"
+          },
+          {
+            "source_id": "paper-20",
+            "format": "table",
+            "section": "Supplementary Information",
+            "table": "Table S3",
+            "relevance_quote": "Table S3:.** Summary of study designs."
+          },
+          {
+            "source_id": "paper-21",
+            "format": "table",
+            "section": "Supplementary Information",
+            "table": "Table S4",
+            "relevance_quote": "Table S4:.** Population parameter values and treatment effects for best estimated model for SIV data (TRL7 \u00b1 Vac)."
+          },
+          {
+            "source_id": "paper-22",
+            "format": "table",
+            "section": "Supplementary Information",
+            "table": "Table S5",
+            "relevance_quote": "Table S5:.** Population parameter values and treatment effects for best estimated model for SHIV data (TRL7 \u00b1 Ab)."
+          },
+          {
+            "source_id": "paper-23",
+            "format": "table",
+            "section": "Supplementary Information",
+            "table": "Table S6",
+            "relevance_quote": "Table S6:.** Alternative models tested for SIV data (TRL7 \u00b1 Vac). BIC = Bayesian Information Criterion"
+          },
+          {
+            "source_id": "paper-24",
+            "format": "table",
+            "section": "Supplementary Information",
+            "table": "Table S7",
+            "relevance_quote": "Table S7:.** Alternative models tested based for SHIV data (TRL7 \u00b1 Ab). BIC = Bayesian Information Criterion."
+          },
+          {
+            "source_id": "paper-25",
+            "format": "table",
+            "section": "Supplementary Information",
+            "table": "Table S8",
+            "relevance_quote": "Table S8:.** Details of TLR7-agnosist dosing variations received by animals in Study 2 [14 ]"
+          },
+          {
+            "source_id": "paper-26",
+            "format": "table",
+            "section": "Supplementary Information",
+            "table": "Table S9",
+            "relevance_quote": "Table S9:.** Comparing population parameter values in the absense of treatment for SIV vs SHIV vs HIV. Parameter meanings and units are given in the SI Methods . Parameters not listed are assumed to be the same between viruses and are given in Tables S1 and S2 ."
+          },
+          {
+            "source_id": "paper-27",
+            "format": "table",
+            "section": "Supplementary Information",
+            "table": "Table S10",
+            "relevance_quote": "Table S10:.** Human main figure simulated treatment effects (Figure 5 )."
+          },
+          {
+            "source_id": "paper-28",
+            "format": "table",
+            "section": "Supplementary Information",
+            "table": "Table S11",
+            "relevance_quote": "Table S11:.** Human supplemental figure simulated treatment effects (Figures S8 , S9 )."
+          },
+          {
+            "source_id": "paper-29",
+            "format": "table",
+            "section": "Supplementary Information",
+            "table": "Table S12",
+            "relevance_quote": "Table S12:.** SIV Study 1 simulated treatment effects (Figures S10 , S11 )."
+          },
+          {
+            "source_id": "paper-30",
+            "format": "table",
+            "section": "Supplementary Information",
+            "table": "Table S13",
+            "relevance_quote": "Table S13:.** SIV Study 2 simulated treatment effects (Figures S10 , S11 )."
+          },
+          {
+            "source_id": "paper-31",
+            "format": "table",
+            "section": "Supplementary Information",
+            "table": "Table S14",
+            "relevance_quote": "Table S14:.** SHIV simulated treatment effects (Figures S12 , S13 )."
+          }
+        ]
+      },
+      "last_replan": 0,
+      "last_new_previews": 6,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1101/700401",
+          "error": "public source page returned a browser challenge; data accessibility unresolved"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {
+      "Pathogen": [
+        {
+          "quote": "Viral rebound kinetics following single and combination immunotherapy for HIV/SIV",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "TimeDays": [
+        {
+          "quote": "In the Study 1, all animals were given ART starting 65 days after infection, and were treated with ART for at least 500 days, before ART was stopped.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "Biomarker": [
+        {
+          "quote": "The degree of control of the setpoint viral load is determined mainly by NP, the viral load level at which antigen-stimulation is half-maximal.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "BiomarkerQuantity": [
+        {
+          "quote": "In all cases viral load values below the detection limit of assays (50 copies/mL in Study 1 or 200 copies/mL in Studies 2 and 3) are censored.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "AssayType": [
+        {
+          "quote": "To evaluate the robustness of our results, we used three different algorithms for selecting the optimal combination of treatment effects and for each of these we tested optimization based on both Bayesian Information Criteria (BIC) and log-",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "Units": [
+        {
+          "quote": "In all cases viral load values below the detection limit of assays (50 copies/mL in Study 1 or 200 copies/mL in Studies 2 and 3) are censored.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "DOI": [
+        {
+          "quote": "10.1101/700401",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "IndivID": [
+        {
+          "quote": "The random effects for each individual i, \u03b7i, are assumed to be normally distributed with diagonal variance-covariance matrix \u03a3 = Diag(\u03f5j)j=1\u20265, such that they are independent for each parameter that appears in Equation (S1).",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "IndivSpecies": [
+        {
+          "quote": "All studies were conducted in rhesus macaques, which were infected intrarectally with the SIVmac251 virus (Studies 1 and 2) or SHIV-SF162P3 (Study 3) and later treated with the combination antiretroviral therapy (ART) regime of tenofovir, e",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ]
+    },
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Each dot represents a particular individual and is colored according to the first time at which that individual rebounded (crossed 50 copies/mL).",
+        "evidence": [
+          {
+            "quote": "Each dot represents a particular individual and is colored according to the first time at which that individual rebounded (crossed 50 copies/mL).",
+            "section": "Results"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "unknown",
+      "origin_evidence": [
+        {
+          "quote": "This conclusion from the model is supported by additional experimental data from the original study [14].",
+          "tool_call_id": "reader-provenance-0-14-1"
+        },
+        {
+          "quote": "Animals treated with the TLR7-agonist had reduced levels of integrated SIV DNA, and the non-rebounders had negative viral outgrowth assays, supporting the hypothesis that this treatment reduced the size of the latently-infected population.",
+          "tool_call_id": "reader-provenance-0-14-1"
+        },
+        {
+          "quote": "TLR7 agonists induce transient viremia and reduce the viral reservoir in SIV-infected rhesus macaques on antiretroviral therapy.",
+          "tool_call_id": "reader-provenance-0-14-1"
+        }
+      ],
+      "sources": [],
+      "additional_data": "yes",
+      "additions_evidence": [
+        {
+          "quote": "Animals who received either ART alone or augmented with the TLR7-agonist, therapeutic vaccine, monoclonal antibody, or combination immunotherapies exhibited a wide range of viral rebound trajectories (Figure 1).",
+          "tool_call_id": "reader-provenance-0-14-1"
+        },
+        {
+          "quote": "The standard mathematical model of HIV viral dynamics, which describes interactions only between virus and target CD4 T cells, cannot explain prominent features of these kinetics, such as a large difference between peak and set-point viral ",
+          "tool_call_id": "reader-provenance-0-14-1"
+        },
+        {
+          "quote": "This idea is supported by the obsevation that immunotherapy led to perturbations in interferons and interferon-stimulated genes, activation of multiple lymphocyte subsets, and expansion of cellular immune responses to viral peptides [13\u201315]",
+          "tool_call_id": "reader-provenance-0-14-1"
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "candidate": {
+            "source_key": "doi-1",
+            "cohort": "SIV-infected rhesus macaques on antiretroviral therapy",
+            "scope": "TLR7 agonists induce transient viremia and reduce the viral reservoir",
+            "contribution": "reused",
+            "source_call_ids": [
+              "__none__"
+            ],
+            "evidence_ids": [
+              "e1",
+              "e2",
+              "e43"
+            ],
+            "source_doi": "10.1056/NEJMoa1302976",
+            "dataset_id": "",
+            "evidence": [
+              {
+                "quote": "This conclusion from the model is supported by additional experimental data from the original study [14].",
+                "tool_call_id": "reader-provenance-0-14-1"
+              },
+              {
+                "quote": "Animals treated with the TLR7-agonist had reduced levels of integrated SIV DNA, and the non-rebounders had negative viral outgrowth assays, supporting the hypothesis that this treatment reduced the size of the latently-infected population.",
+                "tool_call_id": "reader-provenance-0-14-1"
+              },
+              {
+                "quote": "TLR7 agonists induce transient viremia and reduce the viral reservoir in SIV-infected rhesus macaques on antiretroviral therapy.",
+                "tool_call_id": "reader-provenance-0-14-1"
+              }
+            ],
+            "selection_errors": []
+          },
+          "reasons": [
+            "doi_not_in_source",
+            "invalid_artifact_binding"
+          ]
+        },
+        {
+          "candidate": {
+            "source_key": "current",
+            "cohort": "Animals who received either ART alone or augmented with the TLR7-agonist, therapeutic vaccine, monoclonal antibody, or combination immunotherapies",
+            "scope": "Viral rebound kinetics following single and combination immunotherapy for HIV/SIV",
+            "contribution": "original",
+            "source_call_ids": [
+              "__none__"
+            ],
+            "evidence_ids": [
+              "e27",
+              "e28",
+              "e30"
+            ],
+            "source_doi": "10.1101/700401",
+            "dataset_id": "",
+            "evidence": [
+              {
+                "quote": "Animals who received either ART alone or augmented with the TLR7-agonist, therapeutic vaccine, monoclonal antibody, or combination immunotherapies exhibited a wide range of viral rebound trajectories (Figure 1).",
+                "tool_call_id": "reader-provenance-0-14-1"
+              },
+              {
+                "quote": "The standard mathematical model of HIV viral dynamics, which describes interactions only between virus and target CD4 T cells, cannot explain prominent features of these kinetics, such as a large difference between peak and set-point viral ",
+                "tool_call_id": "reader-provenance-0-14-1"
+              },
+              {
+                "quote": "This idea is supported by the obsevation that immunotherapy led to perturbations in interferons and interferon-stimulated genes, activation of multiple lymphocyte subsets, and expansion of cellular immune responses to viral peptides [13\u201315]",
+                "tool_call_id": "reader-provenance-0-14-1"
+              }
+            ],
+            "selection_errors": []
+          },
+          "reasons": [
+            "invalid_artifact_binding"
+          ]
+        }
+      ],
+      "issues": [
+        "doi_not_in_source",
+        "invalid_artifact_binding",
+        "origin_not_confirmed"
+      ],
+      "semantic_review": {
+        "origin_confirmed": false,
+        "additional_data_confirmed": true,
+        "confirmed_source_ids": [
+          "__none__"
+        ],
+        "reason": "All quoted evidence originates from the same preprint (doi:10.1101/700401). The rejected candidate (doi:10.1056/NEJMoa1302976) is not cited in the source passages, so the claim of reuse is unsupported. The additional data are present, but the source is the original study, not a reused one."
+      },
+      "basis_hash": "111169d4226cb268a490d1c00dafcaf4dee80c47bcbc538e01887850e3ecde73"
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {
+      "Pathogen": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Viral rebound kinetics following single and combination immunotherapy for HIV/SIV",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "TimeDays": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "In the Study 1, all animals were given ART starting 65 days after infection, and were treated with ART for at least 500 days, before ART was stopped.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Biomarker": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "The degree of control of the setpoint viral load is determined mainly by NP, the viral load level at which antigen-stimulation is half-maximal.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "BiomarkerQuantity": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "In all cases viral load values below the detection limit of assays (50 copies/mL in Study 1 or 200 copies/mL in Studies 2 and 3) are censored.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "AssayType": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "To evaluate the robustness of our results, we used three different algorithms for selecting the optimal combination of treatment effects and for each of these we tested optimization based on both Bayesian Information Criteria (BIC) and log-",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Units": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "In all cases viral load values below the detection limit of assays (50 copies/mL in Study 1 or 200 copies/mL in Studies 2 and 3) are censored.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "DOI": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "10.1101/700401",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivID": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "The random effects for each individual i, \u03b7i, are assumed to be normally distributed with diagonal variance-covariance matrix \u03a3 = Diag(\u03f5j)j=1\u20265, such that they are independent for each parameter that appears in Equation (S1).",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivSpecies": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "All studies were conducted in rhesus macaques, which were infected intrarectally with the SIVmac251 virus (Studies 1 and 2) or SHIV-SF162P3 (Study 3) and later treated with the combination antiretroviral therapy (ART) regime of tenofovir, e",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      }
+    },
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "ready",
+        "missing_fields": [],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "eligible",
+        "label": null,
+        "rule": "Scientific inclusion established",
+        "deciding": []
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "complete",
+      "new_context_hits": 32,
+      "rejected_fields": [],
+      "missing_reasons": {},
+      "context_tool_call_id": "reader-reconcile0-post-1",
+      "source_tool_call_ids": [],
+      "evidence_choices": {
+        "Pathogen": [
+          {
+            "quote": "In order to predict the effects of immunotherapies in multiple combinations in an HIV context, we simulated viral rebound trajectories by combining baseline population heterogeneity from human HIV rebound data with treatment effects from ea",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Pathogen:0"
+          },
+          {
+            "quote": "Viral rebound kinetics following single and combination immunotherapy for HIV/SIV",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Pathogen:1"
+          },
+          {
+            "quote": "HIV infection can be treated but not cured with antiretroviral therapy, motivating the development of new therapies that instead target host immune responses.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Pathogen:2"
+          }
+        ],
+        "TimeDays": [
+          {
+            "quote": "In the Study 1, all animals were given ART starting 65 days after infection, and were treated with ART for at least 500 days, before ART was stopped.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "TimeDays:0"
+          },
+          {
+            "quote": "Parameter values, when not varied and [min,max] when varied: \u03bb = 50 [0, 500] cells mL\u22121 day\u22121 , \u03b2 = 5 \u00d7 10\u22127 [0, 20] mL copies\u22121 day\u22121 , NE = 104 cells mL\u22121 , dT = 0.05 day\u22121 , a = 10\u22125 [10\u221212 , 10\u22124 ] cells mL\u22121 day\u22121 , dI = 0.4 day\u22121 , k ",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "TimeDays:1"
+          },
+          {
+            "quote": "Latently infected cells reactivate with rate a (or equivalently, every ta days on average) to become productively infected cells.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "TimeDays:2"
+          }
+        ],
+        "Biomarker": [
+          {
+            "quote": "The degree of control of the setpoint viral load is determined mainly by NP, the viral load level at which antigen-stimulation is half-maximal.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Biomarker:0"
+          },
+          {
+            "quote": "This often-used model reproduces many aspects of infection kinetics, such as exponential increase in viremia after initial infection or rebound, declining viral load after a peak is reached, and eventual stabilization at a \u201cset point\u201d.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Biomarker:1"
+          },
+          {
+            "quote": "Cell death rates are very hard to identify from viral loads during active infection, and didn\u2019t have a large influence on viral load kinetics within a certain range, so we fixed values from isotope-labeling studies in the literature (/day) ",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Biomarker:2"
+          }
+        ],
+        "BiomarkerQuantity": [
+          {
+            "quote": "In all cases viral load values below the detection limit of assays (50 copies/mL in Study 1 or 200 copies/mL in Studies 2 and 3) are censored.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "BiomarkerQuantity:0"
+          },
+          {
+            "quote": "Each dot represents a particular individual and is colored according to the first time at which that individual rebounded (crossed 50 copies/mL).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "BiomarkerQuantity:1"
+          },
+          {
+            "quote": "Dotted lines indicate the detection threshold for standard viral load assays (50 copies/mL) and dark black numbers show the proportion of individuals falling in the indicated quadrant.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "BiomarkerQuantity:2"
+          }
+        ],
+        "AssayType": [
+          {
+            "quote": "To evaluate the robustness of our results, we used three different algorithms for selecting the optimal combination of treatment effects and for each of these we tested optimization based on both Bayesian Information Criteria (BIC) and log-",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "AssayType:0"
+          },
+          {
+            "quote": "We therefore tested that an alternate model structure to our best-fit selection, which swapped the location of a treatment effect between \u03b2 and \u03bb, was indeed worse.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "AssayType:1"
+          },
+          {
+            "quote": "Before beginning the selection procedure, we defined a set of models based on biologically-motivated hypotheses about the potential effects of these treatments, and we later tested that none of these models were better than the selected one",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "AssayType:2"
+          }
+        ],
+        "Units": [
+          {
+            "quote": "In all cases viral load values below the detection limit of assays (50 copies/mL in Study 1 or 200 copies/mL in Studies 2 and 3) are censored.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Units:0"
+          },
+          {
+            "quote": "We assume that the error has two parts: a constant error term (\u03b61) and a term proportional to the log10 of the true viral load (\u03b62) so that the observed log10 viral load can be written as",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Units:1"
+          },
+          {
+            "quote": "Each dot represents a particular individual and is colored according to the first time at which that individual rebounded (crossed 50 copies/mL).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Units:2"
+          }
+        ],
+        "DOI": [
+          {
+            "quote": "10.1101/700401",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "DOI:0"
+          }
+        ],
+        "IndivID": [
+          {
+            "quote": "The random effects for each individual i, \u03b7i, are assumed to be normally distributed with diagonal variance-covariance matrix \u03a3 = Diag(\u03f5j)j=1\u20265, such that they are independent for each parameter that appears in Equation (S1).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivID:0"
+          },
+          {
+            "quote": "A) Individual and group-level mean parameters estimated for each model parameter for the studies conducted in SIV (Study 1 and 2).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivID:1"
+          },
+          {
+            "quote": "D) Individual and group-level mean parameters estimated for each model parameter for the study conducted in SHIV (Study 3).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivID:2"
+          }
+        ],
+        "IndivSpecies": [
+          {
+            "quote": "Target death rate was estimated based on the estimated death rate of a fast subpopulation of CD4+ memory T cells in rhesus macaques (0.05 in uninfected animals, 0.1 in those with high SIV loads) [77] and of activated memory CD4+ T cells in ",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivSpecies:0"
+          },
+          {
+            "quote": "Three such immunotherapies were recently tested in non-human primates \u2013 a TLR7-agonist, therapeutic vaccine, and broadly-neutralizing antibody \u2013 and cured a subset of animals by preventing or controlling viral rebound after antiretrovirals ",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivSpecies:1"
+          },
+          {
+            "quote": "All studies were conducted in rhesus macaques, which were infected intrarectally with the SIVmac251 virus (Studies 1 and 2) or SHIV-SF162P3 (Study 3) and later treated with the combination antiretroviral therapy (ART) regime of tenofovir, e",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivSpecies:2"
+          }
+        ]
+      }
+    },
+    "recovery": {
+      "attempts": [],
+      "stop_reason": "no_remaining_targeted_gap"
+    },
+    "human_tasks": [
+      {
+        "type": "curator_review",
+        "status": "pending",
+        "question": "No supported label yet (R6: data existence uncertain). Reason for review: uncertain eligibility, data or access; decision remains pending. Provide a supported label, or leave review pending.\nEvidence:\n- data_exists = maybe (owner: locator); evidence: [locator-0-4] read_section({\"name\": \"Results\"}) -> \"### Development of a viral dynamics model for rebound and control\\n\\nAnimals who received either ART alone or augmented with the TLR7-agonist, therapeutic vaccine, monoclonal antibody, or combination immunotherapies exhibited a wide range of viral rebound trajectories (Figure 1). The standard mathe\n- access = unknown (owner: locator); evidence: [locator-0-4] read_section({\"name\": \"Results\"}) -> \"### Development of a viral dynamics model for rebound and control\\n\\nAnimals who received either ART alone or augmented with the TLR7-agonist, therapeutic vaccine, monoclonal antibody, or combination immunotherapies exhibited a wide range of viral rebound trajectories (Figure 1). The standard mathe\nVerified data-coverage assessment: {\"mode\": \"creation\", \"status\": \"not_assessed\", \"kb_check\": \"skipped\", \"reason\": \"no_kb_index_provided\", \"verified\": false, \"critic_confirmed\": false, \"additional_data\": \"unknown\", \"matches\": [], \"issues\": []}"
+      }
+    ],
+    "tags": [],
+    "study_type": "animal",
+    "leads": [
+      {
+        "type": "REF",
+        "citation": "[13\u201315]",
+        "why": "data source of a re-analysis",
+        "quote": "We analyze data from three recent studies [13\u201315] that are part of a larger effort to use therapies that stimulate the immune response (known as \u201cimmunotherapy\u201d) to induce viral control either by clearing latent virus, boosting antiviral immune responses, or both."
+      },
+      {
+        "type": "REF",
+        "citation": "[42]",
+        "why": "data source of a re-analysis",
+        "quote": "The standard mathematical model of HIV viral dynamics, which describes interactions only between virus and target CD4 T cells, cannot explain prominent features of these kinetics, such as a large difference between peak and set-point viral load or eventual control of infection [42]."
+      }
+    ],
+    "open_questions": [
+      "No supported label yet (R6: data existence uncertain). Reason for review: uncertain eligibility, data or access; decision remains pending. Provide a supported label, or leave review pending."
+    ],
+    "confidence": {
+      "score": 0.9,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 0,
+        "critic_agreed": false,
+        "unsupported_facts": 0,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "No supported label yet (R6: data existence uncertain). Reason for review: uncertain eligibility, data or access; decision remains pending. Provide a supported label, or leave review pending.\nEvidence:\n- data_exists = maybe (owner: locator); evidence: [locator-0-4] read_section({\"name\": \"Results\"}) -> \"### Development of a viral dynamics model for rebound and control\\n\\nAnimals who received either ART alone or augmented with the TLR7-agonist, therapeutic vaccine, monoclonal antibody, or combination immunotherapies exhibited a wide range of viral rebound trajectories (Figure 1). The standard mathe\n- access = unknown (owner: locator); evidence: [locator-0-4] read_section({\"name\": \"Results\"}) -> \"### Development of a viral dynamics model for rebound and control\\n\\nAnimals who received either ART alone or augmented with the TLR7-agonist, therapeutic vaccine, monoclonal antibody, or combination immunotherapies exhibited a wide range of viral rebound trajectories (Figure 1). The standard mathe\nVerified data-coverage assessment: {\"mode\": \"creation\", \"status\": \"not_assessed\", \"kb_check\": \"skipped\", \"reason\": \"no_kb_index_provided\", \"verified\": false, \"critic_confirmed\": false, \"additional_data\": \"unknown\", \"matches\": [], \"issues\": []}",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 27,
+      "by_model": {
+        "qwen3:8b": 10,
+        "qwen3:14b": 14,
+        "gpt-oss:20b": 3
+      },
+      "prompt_tokens": 149257,
+      "output_tokens": 5097,
+      "seconds": 237.89532375335693
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 0,
+      "reflections": [],
+      "debate": [
+        {
+          "round": 0,
+          "cycle": 0,
+          "critic": [
+            {
+              "fact": "in_domain",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "We analyze data from three recent studies [13\u201315] that are part of a larger effort to use therapies that stimulate the immune response (known as \u201cimmunotherapy\u201d) to induce viral control either by clearing latent virus, boosting antiviral immune responses, or both.",
+                  "section": "Introduction"
+                }
+              ],
+              "argument": "The paper explicitly states that it analyzes longitudinal viral load data from three studies in rhesus macaques, which is a direct measurement of pathogen load over time in individual hosts, satisfying the in\u2011domain requirement."
+            },
+            {
+              "fact": "empirical",
+              "position": "challenge",
+              "proposed_value": "reuses_others",
+              "evidence": [
+                {
+                  "quote": "We analyze data from three recent studies [13\u201315] that are part of a larger effort to use therapies that stimulate the immune response (known as \u201cimmunotherapy\u201d) to induce viral control either by clearing latent virus, boosting antiviral immune responses, or both.",
+                  "section": "Introduction"
+                },
+                {
+                  "quote": "The standard mathematical model of HIV viral dynamics, which describes interactions only between virus and target CD4 T cells, cannot explain prominent features of these kinetics, such as a large difference between peak and set-point viral load or eventual control of infection [42].",
+                  "section": "Results"
+                }
+              ],
+              "argument": "The study does not generate new empirical samples; it reuses longitudinal viral load data from previously published studies. Therefore the empirical status is \"reuses_others\", not \"model_only\"."
+            },
+            {
+              "fact": "granularity",
+              "position": "agree",
+              "proposed_value": "individual_longitudinal",
+              "evidence": [
+                {
+                  "quote": "viral load values were measured every 3-4 days after ART cessation.",
+                  "section": "Supplementary Information"
+                },
+                {
+                  "quote": "viral load values for animals with no detectable virus are shown below the detection limit for visualization purposes only.",
+                  "section": "Supplementary Information"
+                }
+              ],
+              "argument": "The data consist of repeated viral load measurements for each individual animal over time, meeting the individual\u2011longitudinal granularity."
+            },
+            {
+              "fact": "data_exists",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "viral load values were measured every 3-4 days after ART cessation.",
+                  "section": "Supplementary Information"
+                },
+                {
+                  "quote": "viral load values for animals with no detectable virus are shown below the detection limit for visualization purposes only.",
+                  "section": "Supplementary Information"
+                }
+              ],
+              "argument": "The paper reports explicit viral load measurements for each animal, indicating that individual\u2011level data exist."
+            },
+            {
+              "fact": "access",
+              "position": "challenge",
+              "proposed_value": "unknown",
+              "evidence": [
+                {
+                  "quote": "More details of the experimental design is provided in the SI Methods and in the original study manuscripts.",
+                  "section": "Introduction"
+                }
+              ],
+              "argument": "The paper does not state whether the raw data are publicly available or require request. Thus the access status is unknown."
+            },
+            {
+              "fact": "kb_relation",
+              "position": "challenge",
+              "proposed_value": "unknown",
+              "evidence": [
+                {
+                  "quote": "We analyze data from three recent studies [13\u201315] that are part of a larger effort to use therapies that stimulate the immune response (known as \u201cimmunotherapy\u201d) to induce viral control either by clearing latent virus, boosting antiviral immune responses, or both.",
+                  "section": "Introduction"
+                }
+              ],
+              "argument": "No explicit link to a prior KB entry is provided; therefore the kb_relation is unknown."
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "cycle": 0,
+          "owner": "reader",
+          "responses": [
+            {
+              "fact": "empirical",
+              "value": "reuses_others",
+              "changed": true,
+              "evidence": [
+                {
+                  "quote": "We analyze data from three recent studies [13\u201315] that are part of a larger effort to use therapies that stimulate the immune response (known as \u201cimmunotherapy\u201d) to induce viral control either by clearing latent virus, boosting antiviral immune responses, or both.",
+                  "section": "Introduction"
+                },
+                {
+                  "quote": "The standard mathematical model of HIV viral dynamics, which describes interactions only between virus and target CD4 T cells, cannot explain prominent features of these kinetics, such as a large difference between peak and set-point viral load or eventual control of infection [42].",
+                  "section": "Results"
+                }
+              ],
+              "argument": "The study explicitly reuses data from previously published studies, as stated in the Introduction. This confirms that the empirical status is \"reuses_others\" rather than \"model_only\"."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "cycle": 0,
+          "critic": [
+            {
+              "fact": "empirical",
+              "position": "agree",
+              "proposed_value": "reuses_others",
+              "evidence": [
+                {
+                  "quote": "We analyze data from three recent studies [13\u201315] that are part of a larger effort to use therapies that stimulate the immune response (known as \u201cimmunotherapy\u201d) to induce viral control either by clearing latent virus, boosting antiviral immune responses, or both.",
+                  "section": "Introduction"
+                },
+                {
+                  "quote": "The standard mathematical model of HIV viral dynamics, which describes interactions only between virus and target CD4 T cells, cannot explain prominent features of these kinetics, such as a large difference between peak and set-point viral load or eventual control of infection [42].",
+                  "section": "Results"
+                }
+              ],
+              "argument": "The study explicitly reuses data from previously published studies, as stated in the Introduction. This confirms that the empirical status is \"reuses_others\" rather than \"model_only\"."
+            }
+          ]
+        }
+      ]
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "abstract"
+        },
+        "result": "HIV infection can be treated but not cured with antiretroviral therapy, motivating the development of new therapies that instead target host immune responses. Three such immunotherapies were recently tested in non-human primates \u2013 a TLR7-agonist, therapeutic vaccine, and broadly-neutralizing antibody \u2013 and cured a subset of animals by preventing or controlling viral rebound after antiretrovirals were stopped. However, their mechanism of action remains unknown; for example, whether they reduced the pool of latently-infected cells versus boosted antiviral immunity, and whether they acted independently or synergistically. Here we conduct a detailed analysis of the kinetics of viral rebound after immunotherapy, and use mathematical models combined with rigorous statistical fitting to quantify the impact of these interventions on viral dynamics. We find that the vaccine reduced reactivation of latent virus by 4-fold, and boosted the avidity of antiviral immune responses by 17-fold when alone and 210-fold when combined with the TLR7-agonist. In the context of later initiation of antiretroviral therapy only, the TLR7-agonist reduced latent reservoir reactivation by 8-fold, but also slightly increased target cell availability (1.5-fold). The antibody boosted immune response avidity (8-fold) and displayed no detectable synergy with the TLR7-agonist. To predict the impact of these immunotherapies in clinical trials, we calibrated a model of HIV rebound to human treatment interruption trials and simulated the effect of adding each therapy. Overall, our results provide a framework for understanding the relative contributions of different mechanisms of preventing viral rebound and highlight the multifaceted roles of TLR7-agonists for HIV/SIV cure."
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "methods"
+        },
+        "result": {
+          "error": "no section 'methods'",
+          "sections": [
+            "Title",
+            "Abstract",
+            "Introduction",
+            "Results",
+            "Discussion",
+            "Acknowledgements",
+            "Supplementary Information",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Supplementary Information"
+        },
+        "result": "### Methods\n\n#### Animal Data\n\nThe design of the studies we analyzed is explained in detail elsewhere [13\u201315], but summarized here. All studies were conducted in rhesus macaques, which were infected intrarectally with the SIVmac251 virus (Studies 1 and 2) or SHIV-SF162P3 (Study 3) and later treated with the combination antiretroviral therapy (ART) regime of tenofovir, emtricitabine, and dolutegravir (TFV/FTC/DTG). In the Study 1, all animals were given ART starting 65 days after infection, and were treated with ART for at least 500 days, before ART was stopped. During ART, some animals were additionally administered repeated doses of a TLR7-agonist (treatment group), while others received a placebo (control group). The study was divided into several phases and arms, in which the treatment groups received slightly different courses of the TLR7-agonist therapy (see Figure 1A-B, Table S3). Overall, there were 8 control animals and 13 TLR7-agonist treated animals. In the Study 2 (SIV-TLR7-Vac), all animals started ART after only 1 week of infection, and were treated with ART for ~500 days before stopping. Animals were divided into four groups of 8-9 individuals each - one control group who only received ART, one group who additionally received the TLR7-agonist (10 doses 2 weeks apart), another group who additionally received a prime-boost vaccine regimen (2 doses of Ad26 followed by 2 of MVA, each 12 weeks apart), and a fourth group who additionally received both the TLR7-agonist drug and the vaccine regimen. In Study 3, SHIV-infected animals began ART after a week of infection and were treated for ~900 days before stopping. Animals were divided into 4 groups of 11 animals each. One group received the TLR7-agonist (10 doses 2 weeks apart), another received the PGT121 monoconal antibody (5 doses 2 weeks apart, co-inciding with the last 5 doses of the TLR7-agonist), another received both the antibody and the TLR7-agonist, and there was also a control group.\n\nIn all animals in both Study 1 and Study 2, there was at least 2 weeks between the time the last TLR7-agonist dose was given and when ART was interrupted, which was chosen to insure that the drug had washed out of the system by the time ART was stopped. Similarly, in Study 3 there was 16 weeks between the last antibody dose and ART cessation. This way, any change in viral rebound kinetics caused by the intervention must be due to a permanent perturbation made to the system, and not a direct antiviral effect of the immunotherapy. In all studies, viral load was measured every 3-4 days after ART cessation. Additionally, viral load values were measured during acute infection and during ART administration. In all cases viral load values below the detection limit of assays (50 copies/mL in Study 1 or 200 copies/mL in Studies 2 and 3) are censored.\n\nIn Study 1 with the TLR7-agonist only, all but two animals experienced persistent viral rebound. Two animals in the TLR7-agonist treatment group never experie"
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Development of a viral dynamics model for rebound and control\n\nAnimals who received either ART alone or augmented with the TLR7-agonist, therapeutic vaccine, monoclonal antibody, or combination immunotherapies exhibited a wide range of viral rebound trajectories (Figure 1). The standard mathematical model of HIV viral dynamics, which describes interactions only between virus and target CD4 T cells, cannot explain prominent features of these kinetics, such as a large difference between peak and set-point viral load or eventual control of infection [42]. We hypothesized that these kinetics were influenced by the induction of an adaptive immune response before and during rebound. This idea is supported by the obsevation that immunotherapy led to perturbations in interferons and interferon-stimulated genes, activation of multiple lymphocyte subsets, and expansion of cellular immune responses to viral peptides [13\u201315].\n\nTo infer the mechanisms of immunotherapy action across the full range of observed viral rebound kinetics, we augmented the standard model of viral dynamics to account for an adaptive immune response. In addition to modeling uninfected and infected target cells and virus, we included population of effector immune cells which suppress infection and a longer-lived precursor population which produces effectors and provides immunological memory. Our model is general enough to represent either cellular or humoral responses. We also modeled the reactivation of latently infected cells, which provides the initial source for rebounding virus. The model was specifically developed to be flexible enough to capture rebound kinetics both in the regime where latent cells reactivate frequently and rebound occurs rapidly, and in the regime where reactivation from latency is rare and there are stochastic delays until the first fated-to-establish lineage exits the reservoir [46\u201348]. Figure 2 shows the model schematic and Eq. (S1) gives the mathematical description. This augmented model is able to qualitatively reproduce the diverse rebound trajectories seen in data from the two studies, including rebound followed by a high set-point and rebound followed by immune control (Figure 3, S4). The SI Methods section details the study designs, therapies, data collection, model structure, and fitting methods.\n\n**Figure 2:.** Schematic of the viral dynamics model with latent infection and an antigen-dependent immune response. Briefly, free viruses V enter target cells T (with infection rate \u03b2 ), producing infected cells I . Infected cells in turn release free virus (rate k ). Long-lived precursor immune cells P which encounter viral antigen proliferate (p (V ) = pV /(V + NP )) and produce short-lived effector immune cells E . Effector immune cells eliminate some infected cells before they contribute to ongoing infection by producing new virus (\u03b2 (E ) = \u03b2 /(1 + E /NE )). A fraction f of expanded precursor cells revert to the precursor state after encountering an"
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Supplementary Information"
+        },
+        "result": "### Methods\n\n#### Animal Data\n\nThe design of the studies we analyzed is explained in detail elsewhere [13\u201315], but summarized here. All studies were conducted in rhesus macaques, which were infected intrarectally with the SIVmac251 virus (Studies 1 and 2) or SHIV-SF162P3 (Study 3) and later treated with the combination antiretroviral therapy (ART) regime of tenofovir, emtricitabine, and dolutegravir (TFV/FTC/DTG). In the Study 1, all animals were given ART starting 65 days after infection, and were treated with ART for at least 500 days, before ART was stopped. During ART, some animals were additionally administered repeated doses of a TLR7-agonist (treatment group), while others received a placebo (control group). The study was divided into several phases and arms, in which the treatment groups received slightly different courses of the TLR7-agonist therapy (see Figure 1A-B, Table S3). Overall, there were 8 control animals and 13 TLR7-agonist treated animals. In the Study 2 (SIV-TLR7-Vac), all animals started ART after only 1 week of infection, and were treated with ART for ~500 days before stopping. Animals were divided into four groups of 8-9 individuals each - one control group who only received ART, one group who additionally received the TLR7-agonist (10 doses 2 weeks apart), another group who additionally received a prime-boost vaccine regimen (2 doses of Ad26 followed by 2 of MVA, each 12 weeks apart), and a fourth group who additionally received both the TLR7-agonist drug and the vaccine regimen. In Study 3, SHIV-infected animals began ART after a week of infection and were treated for ~900 days before stopping. Animals were divided into 4 groups of 11 animals each. One group received the TLR7-agonist (10 doses 2 weeks apart), another received the PGT121 monoconal antibody (5 doses 2 weeks apart, co-inciding with the last 5 doses of the TLR7-agonist), another received both the antibody and the TLR7-agonist, and there was also a control group.\n\nIn all animals in both Study 1 and Study 2, there was at least 2 weeks between the time the last TLR7-agonist dose was given and when ART was interrupted, which was chosen to insure that the drug had washed out of the system by the time ART was stopped. Similarly, in Study 3 there was 16 weeks between the last antibody dose and ART cessation. This way, any change in viral rebound kinetics caused by the intervention must be due to a permanent perturbation made to the system, and not a direct antiviral effect of the immunotherapy. In all studies, viral load was measured every 3-4 days after ART cessation. Additionally, viral load values were measured during acute infection and during ART administration. In all cases viral load values below the detection limit of assays (50 copies/mL in Study 1 or 200 copies/mL in Studies 2 and 3) are censored.\n\nIn Study 1 with the TLR7-agonist only, all but two animals experienced persistent viral rebound. Two animals in the TLR7-agonist treatment group never experie"
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "References",
+              "url": "http://www.unaids.org/en/resources/fact-sheet"
+            },
+            {
+              "section": "References",
+              "url": "http://www.ncbi.nlm.nih.gov/pubmed/19372795"
+            },
+            {
+              "section": "References",
+              "url": "http://www.jimmunol.org.ezp-prod1.hul.harvard.edu/content/197/2/407"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nature.com.ezp-prod1.hul.harvard.edu/nri/journal/v12/n8/full/nri3262.html#a2"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nature.com/ni/journal/v16/n6/abs/ni.3152.html"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nejm.org/doi/full/10.1056/NEJMoa1302976"
+            },
+            {
+              "section": "References",
+              "url": "http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1002417"
+            },
+            {
+              "section": "References",
+              "url": "http://www.ncbi.nlm.nih.gov/pubmed/21399493"
+            },
+            {
+              "section": "References",
+              "url": "http://linkinghub.elsevier.com/retrieve/pii/S0140673613620401"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nature.com.ezp-prod1.hul.harvard.edu/nature/journal/v540/n7632/full/nature20583.html"
+            },
+            {
+              "section": "References",
+              "url": "http://stm.sciencemag.org/content/10/439/eaao4521"
+            },
+            {
+              "section": "References",
+              "url": "https://www.nature.com/articles/s41586-018-0600-6"
+            },
+            {
+              "section": "References",
+              "url": "http://journals.plos.org/plospathogens/article?id=10.1371/journal.ppat.1003342"
+            },
+            {
+              "section": "References",
+              "url": "http://dx.doi.org/10.1038/nature10373"
+            },
+            {
+              "section": "References",
+              "url": "http://www.futuremedicine.com/doi/abs/10.2217/fvl.14.70"
+            },
+            {
+              "section": "References",
+              "url": "http://dx.doi.org/10.1186/1479-5876-12-129"
+            },
+            {
+              "section": "References",
+              "url": "https://insight.jci.org/articles/view/93397"
+            },
+            {
+              "section": "References",
+              "url": "http://journals.plos.org/plospathogens/article?id=10.1371/journal.ppat.1002892"
+            },
+            {
+              "section": "References",
+              "url": "http://www.biomedcentral.com/1741-7007/11/96/abstract"
+            },
+            {
+              "section": "References",
+              "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/imr.12698"
+            },
+            {
+              "section": "References",
+              "url": "http://www.sciencedirect.com/science/article/pii/S0022519300910762"
+            },
+            {
+              "section": "References",
+              "url": "http://www.ncbi.nlm.nih.gov/pubmed/15980686"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nature.com.ezp-prod1.hul.harvard.edu/nm/journal/v18/n9/full/nm.2892.html"
+            },
+            {
+              "section": "References",
+              "url": "http://dx.plos.org/10.1371/journal.ppat.1006478"
+            },
+            {
+              "section": "References",
+              "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5126967/"
+            },
+            {
+              "section": "References",
+              "url": "http://www.sciencedirect.com/science/article/pii/S0022519309001702"
+            },
+            {
+              "section": "References",
+              "url": "http://www.sciencedirect.com/science/article/pii/S0169260713001363"
+            },
+            {
+              "section": "References",
+              "url": "http://onlinelibrary.wiley.com/doi/10.1111/j.1541-0420.2012.01749.x/abstract"
+            },
+            {
+              "section": "References",
+              "url": "http://dx.doi.org/10.1371/journal.pone.0040198"
+            },
+            {
+              "section": "References",
+              "url": "http://www.pnas.org/content/111/37/13475"
+            },
+            {
+              "section": "References",
+              "url": "http://dx.doi.org/10.1371/journal.ppat.1005000"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nature.com/nature/journal/vaop/ncurrent/full/nature13594.html"
+            },
+            {
+              "section": "References",
+              "url": "https://www.biorxiv.org/content/10.1101/548727v1"
+            },
+            {
+              "section": "References",
+              "url": "https://www.pnas.org/content/112/17/5467"
+            },
+            {
+              "section": "References",
+              "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3778965/"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nature.com/nature/journal/v517/n7534/full/nature14053.html"
+            },
+            {
+              "section": "References",
+              "url": "http://jid.oxfordjournals.org/content/212/4/596"
+            },
+            {
+              "section": "References",
+              "url": "https://elifesciences.org/content/5/e18889v2"
+            },
+            {
+              "section": "References",
+              "url": "http://journals.plos.org/plospathogens/article?id=10.1371/journal.ppat.1006283"
+            },
+            {
+              "section": "References",
+              "url": "https://www.pnas.org/content/115/38/E8958"
+            },
+            {
+              "section": "References",
+              "url": "https://jasn.asnjournals.org/content/17/7/1769"
+            },
+            {
+              "section": "References",
+              "url": "https://www.pnas.org/content/101/33/12324"
+            },
+            {
+              "section": "References",
+              "url": "https://onlinelibrary.wiley.com/doi/abs/10.1038/icb.2013.99"
+            },
+            {
+              "section": "References",
+              "url": "http://jvi.asm.org/content/early/2017/02/02/JVI.02166-16"
+            },
+            {
+              "section": "References",
+              "url": "http://www.sciencedirect.com/science/article/pii/S0025556401000724"
+            },
+            {
+              "section": "References",
+              "url": "http://dx.plos.org/10.1371%2Fjournal.pcbi.1000103"
+            },
+            {
+              "section": "References",
+              "url": "http://dx.doi.org/10.1371/journal.pcbi.1002200"
+            },
+            {
+              "section": "References",
+              "url": "http://jvi.asm.org/content/early/2016/05/12/JVI.00306-16"
+            },
+            {
+              "section": "References",
+              "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/wsbm.1446"
+            },
+            {
+              "section": "References",
+              "url": "http://rsif.royalsocietypublishing.org/content/10/78/20120617"
+            },
+            {
+              "section": "References",
+              "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/eji.200324295"
+            },
+            {
+              "section": "References",
+              "url": "https://www.nature.com/articles/nature24633"
+            },
+            {
+              "section": "References",
+              "url": "http://www.nature.com/nm/journal/v9/n9/full/nm917.html"
+            },
+            {
+              "section": "References",
+              "url": "http://www.jimmunol.org/content/185/6/3436"
+            },
+            {
+              "section": "References",
+              "url": "http://www.jimmunol.org/content/171/8/3928"
+            },
+            {
+              "section": "References",
+              "url": "http://www.sciencedirect.com/science/article/pii/S0140673699020358"
+            },
+            {
+              "section": "References",
+              "url": "http://www.pnas.org/content/104/48/19079"
+            },
+            {
+              "section": "References",
+              "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4380273/"
+            },
+            {
+              "section": "References",
+              "url": "http://www.sciencedirect.com/science/article/pii/S0022519385701658"
+            },
+            {
+              "section": "References",
+              "url": "https://www.jstor.org/stable/120120"
+            },
+            {
+              "section": "References",
+              "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002033"
+            },
+            {
+              "section": "References",
+              "url": "http://journals.plos.org/plospathogens/article?id=10.1371/journal.ppat.1005740"
+            },
+            {
+              "section": "References",
+              "url": "https://www.croiconference.org/sessions/predicting-hiv-rebound-vivo-based-ex-vivo-cd4-t-cell-latency-disruption"
+            },
+            {
+              "section": "References",
+              "url": "https://academic.oup.com/jac/article/71/4/1031/2363848"
+            },
+            {
+              "section": "References",
+              "url": "https://www.thelancet.com/journals/lanhiv/article/PIIS2352-3018(16"
+            },
+            {
+              "section": "References",
+              "url": "https://academic.oup.com/jac/article/73/3/738/4662829"
+            },
+            {
+              "section": "References",
+              "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0010307"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Introduction",
+          "Results",
+          "Discussion",
+          "Acknowledgements",
+          "Supplementary Information",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": {
+          "error": "no section 'Methods'",
+          "sections": [
+            "Title",
+            "Abstract",
+            "Introduction",
+            "Results",
+            "Discussion",
+            "Acknowledgements",
+            "Supplementary Information",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Development of a viral dynamics model for rebound and control\n\nAnimals who received either ART alone or augmented with the TLR7-agonist, therapeutic vaccine, monoclonal antibody, or combination immunotherapies exhibited a wide range of viral rebound trajectories (Figure 1). The standard mathematical model of HIV viral dynamics, which describes interactions only between virus and target CD4 T cells, cannot explain prominent features of these kinetics, such as a large difference between peak and set-point viral load or eventual control of infection [42]. We hypothesized that these kinetics were influenced by the induction of an adaptive immune response before and during rebound. This idea is supported by the obsevation that immunotherapy led to perturbations in interferons and interferon-stimulated genes, activation of multiple lymphocyte subsets, and expansion of cellular immune responses to viral peptides [13\u201315].\n\nTo infer the mechanisms of immunotherapy action across the full range of observed viral rebound kinetics, we augmented the standard model of viral dynamics to account for an adaptive immune response. In addition to modeling uninfected and infected target cells and virus, we included population of effector immune cells which suppress infection and a longer-lived precursor population which produces effectors and provides immunological memory. Our model is general enough to represent either cellular or humoral responses. We also modeled the reactivation of latently infected cells, which provides the initial source for rebounding virus. The model was specifically developed to be flexible enough to capture rebound kinetics both in the regime where latent cells reactivate frequently and rebound occurs rapidly, and in the regime where reactivation from latency is rare and there are stochastic delays until the first fated-to-establish lineage exits the reservoir [46\u201348]. Figure 2 shows the model schematic and Eq. (S1) gives the mathematical description. This augmented model is able to qualitatively reproduce the diverse rebound trajectories seen in data from the two studies, including rebound followed by a high set-point and rebound followed by immune control (Figure 3, S4). The SI Methods section details the study designs, therapies, data collection, model structure, and fitting methods.\n\n**Figure 2:.** Schematic of the viral dynamics model with latent infection and an antigen-dependent immune response. Briefly, free viruses V enter target cells T (with infection rate \u03b2 ), producing infected cells I . Infected cells in turn release free virus (rate k ). Long-lived precursor immune cells P which encounter viral antigen proliferate (p (V ) = pV /(V + NP )) and produce short-lived effector immune cells E . Effector immune cells eliminate some infected cells before they contribute to ongoing infection by producing new virus (\u03b2 (E ) = \u03b2 /(1 + E /NE )). A fraction f of expanded precursor cells revert to the precursor state after encountering an"
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Abstract"
+        },
+        "result": "HIV infection can be treated but not cured with antiretroviral therapy, motivating the development of new therapies that instead target host immune responses. Three such immunotherapies were recently tested in non-human primates \u2013 a TLR7-agonist, therapeutic vaccine, and broadly-neutralizing antibody \u2013 and cured a subset of animals by preventing or controlling viral rebound after antiretrovirals were stopped. However, their mechanism of action remains unknown; for example, whether they reduced the pool of latently-infected cells versus boosted antiviral immunity, and whether they acted independently or synergistically. Here we conduct a detailed analysis of the kinetics of viral rebound after immunotherapy, and use mathematical models combined with rigorous statistical fitting to quantify the impact of these interventions on viral dynamics. We find that the vaccine reduced reactivation of latent virus by 4-fold, and boosted the avidity of antiviral immune responses by 17-fold when alone and 210-fold when combined with the TLR7-agonist. In the context of later initiation of antiretroviral therapy only, the TLR7-agonist reduced latent reservoir reactivation by 8-fold, but also slightly increased target cell availability (1.5-fold). The antibody boosted immune response avidity (8-fold) and displayed no detectable synergy with the TLR7-agonist. To predict the impact of these immunotherapies in clinical trials, we calibrated a model of HIV rebound to human treatment interruption trials and simulated the effect of adding each therapy. Overall, our results provide a framework for understanding the relative contributions of different mechanisms of preventing viral rebound and highlight the multifaceted roles of TLR7-agonists for HIV/SIV cure."
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Development of a viral dynamics model for rebound and control\n\nAnimals who received either ART alone or augmented with the TLR7-agonist, therapeutic vaccine, monoclonal antibody, or combination immunotherapies exhibited a wide range of viral rebound trajectories (Figure 1). The standard mathematical model of HIV viral dynamics, which describes interactions only between virus and target CD4 T cells, cannot explain prominent features of these kinetics, such as a large difference between peak and set-point viral load or eventual control of infection [42]. We hypothesized that these kinetics were influenced by the induction of an adaptive immune response before and during rebound. This idea is supported by the obsevation that immunotherapy led to perturbations in interferons and interferon-stimulated genes, activation of multiple lymphocyte subsets, and expansion of cellular immune responses to viral peptides [13\u201315].\n\nTo infer the mechanisms of immunotherapy action across the full range of observed viral rebound kinetics, we augmented the standard model of viral dynamics to account for an adaptive immune response. In addition to modeling uninfected and infected target cells and virus, we included population of effector immune cells which suppress infection and a longer-lived precursor population which produces effectors and provides immunological memory. Our model is general enough to represent either cellular or humoral responses. We also modeled the reactivation of latently infected cells, which provides the initial source for rebounding virus. The model was specifically developed to be flexible enough to capture rebound kinetics both in the regime where latent cells reactivate frequently and rebound occurs rapidly, and in the regime where reactivation from latency is rare and there are stochastic delays until the first fated-to-establish lineage exits the reservoir [46\u201348]. Figure 2 shows the model schematic and Eq. (S1) gives the mathematical description. This augmented model is able to qualitatively reproduce the diverse rebound trajectories seen in data from the two studies, including rebound followed by a high set-point and rebound followed by immune control (Figure 3, S4). The SI Methods section details the study designs, therapies, data collection, model structure, and fitting methods.\n\n**Figure 2:.** Schematic of the viral dynamics model with latent infection and an antigen-dependent immune response. Briefly, free viruses V enter target cells T (with infection rate \u03b2 ), producing infected cells I . Infected cells in turn release free virus (rate k ). Long-lived precursor immune cells P which encounter viral antigen proliferate (p (V ) = pV /(V + NP )) and produce short-lived effector immune cells E . Effector immune cells eliminate some infected cells before they contribute to ongoing infection by producing new virus (\u03b2 (E ) = \u03b2 /(1 + E /NE )). A fraction f of expanded precursor cells revert to the precursor state after encountering an"
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Supplementary Information"
+        },
+        "result": "### Methods\n\n#### Animal Data\n\nThe design of the studies we analyzed is explained in detail elsewhere [13\u201315], but summarized here. All studies were conducted in rhesus macaques, which were infected intrarectally with the SIVmac251 virus (Studies 1 and 2) or SHIV-SF162P3 (Study 3) and later treated with the combination antiretroviral therapy (ART) regime of tenofovir, emtricitabine, and dolutegravir (TFV/FTC/DTG). In the Study 1, all animals were given ART starting 65 days after infection, and were treated with ART for at least 500 days, before ART was stopped. During ART, some animals were additionally administered repeated doses of a TLR7-agonist (treatment group), while others received a placebo (control group). The study was divided into several phases and arms, in which the treatment groups received slightly different courses of the TLR7-agonist therapy (see Figure 1A-B, Table S3). Overall, there were 8 control animals and 13 TLR7-agonist treated animals. In the Study 2 (SIV-TLR7-Vac), all animals started ART after only 1 week of infection, and were treated with ART for ~500 days before stopping. Animals were divided into four groups of 8-9 individuals each - one control group who only received ART, one group who additionally received the TLR7-agonist (10 doses 2 weeks apart), another group who additionally received a prime-boost vaccine regimen (2 doses of Ad26 followed by 2 of MVA, each 12 weeks apart), and a fourth group who additionally received both the TLR7-agonist drug and the vaccine regimen. In Study 3, SHIV-infected animals began ART after a week of infection and were treated for ~900 days before stopping. Animals were divided into 4 groups of 11 animals each. One group received the TLR7-agonist (10 doses 2 weeks apart), another received the PGT121 monoconal antibody (5 doses 2 weeks apart, co-inciding with the last 5 doses of the TLR7-agonist), another received both the antibody and the TLR7-agonist, and there was also a control group.\n\nIn all animals in both Study 1 and Study 2, there was at least 2 weeks between the time the last TLR7-agonist dose was given and when ART was interrupted, which was chosen to insure that the drug had washed out of the system by the time ART was stopped. Similarly, in Study 3 there was 16 weeks between the last antibody dose and ART cessation. This way, any change in viral rebound kinetics caused by the intervention must be due to a permanent perturbation made to the system, and not a direct antiviral effect of the immunotherapy. In all studies, viral load was measured every 3-4 days after ART cessation. Additionally, viral load values were measured during acute infection and during ART administration. In all cases viral load values below the detection limit of assays (50 copies/mL in Study 1 or 200 copies/mL in Studies 2 and 3) are censored.\n\nIn Study 1 with the TLR7-agonist only, all but two animals experienced persistent viral rebound. Two animals in the TLR7-agonist treatment group never experie"
+      },
+      {
+        "id": "reader-0-7",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "Methods"
+        },
+        "result": [
+          {
+            "section": "Introduction",
+            "sentence": "More details of the experimental design is provided in the SI Methods and in the original study manuscripts."
+          },
+          {
+            "section": "Introduction",
+            "sentence": "Traditionally, such fitting was done on an individual-by-individual basis using least-squares minimization methods (e.g."
+          },
+          {
+            "section": "Introduction",
+            "sentence": "However, individual-level fitting methods often suffer from identifiability problems when data is sparsely sampled or variables are unobserved."
+          },
+          {
+            "section": "Introduction",
+            "sentence": "More recently, inference methods based on non-linear mixed-effects models have been developed to jointly infer parameters from groups of individuals in a population approach [43, 44]."
+          },
+          {
+            "section": "Results",
+            "sentence": "The SI Methods section details the study designs, therapies, data collection, model structure, and fitting methods."
+          },
+          {
+            "section": "Results",
+            "sentence": "More details are provided in the SI Methods ."
+          },
+          {
+            "section": "Results",
+            "sentence": "A comprehensive identifiability analysis, detailed in the SI Methods, found that the combination of reservoir reactivation rate a, target cell replenishment rate \u03bb, and viral burst size k can be adjusted to produce equivalent observed trajectories (since we only have longitudinal measures of viral load V and not infected cells I)."
+          },
+          {
+            "section": "Results",
+            "sentence": "Furthermore, viral clearance rate, lifespans of each cell population, and the fraction of expanded immune cells that revert to memory can be estimated from other data sources, and so we fixed these parameters at experimentally-determined values (Table S1 and SI Methods)."
+          }
+        ]
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1101/700401",
+              "error": "public source page returned a browser challenge; data accessibility unresolved"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "Introduction",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1:.** Overview of study designs for TLR7-agonist therapy with and without therapeutic vaccination or a monoclonal antibody. In Study 1 [14 ], rhesus macaques were infected with SIV, and treated with ART after 9 weeks. During ART, one group of animals was administered repeated doses of a TLR7-agonist compound. ART was stopped after between 1.5-2.2 years. In Study 2 [13 ], rhesus macaques wer"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2:.** Schematic of the viral dynamics model with latent infection and an antigen-dependent immune response. Briefly, free viruses V enter target cells T (with infection rate \u03b2 ), producing infected cells I . Infected cells in turn release free virus (rate k ). Long-lived precursor immune cells P which encounter viral antigen proliferate (p (V ) = pV /(V + NP )) and produce short-lived effec"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3:.** Impact of kinetic parameters on viral rebound trajectories Top row: Weak immune response. A) Viral load trajectories produced by the model for different values of either target cell production rate (\u03bb), viral infectivity (\u03b2 ), or latent cell reactivation rate (a ). B) Sensitivity of viral load to parameter values \u03bb, \u03b2 , or a over time. Relative sensitivity to parameter \u03b8 is defined as"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 4",
+              "relevance_quote": "Figure 4:.** Treatment effects estimated from model fitting. A) Individual and group-level mean parameters estimated for each model parameter for the studies conducted in SIV (Study 1 and 2). B) Simulated viral load trajectories using the group-level mean value of each model parameter for all treatment groups in Studies 1 and 2. Note that since there are no group-level differences inferred between"
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 5",
+              "relevance_quote": "Figure 5:.** Simulated HIV rebound after immunotherapeutic treatment in humans. Viral rebound trajectories were simulated by combining baseline population heterogeneity from human HIV rebound data with treatment effects from the macaque studies. To simulate an individual rebound trajectory, a set of parameters was sampled from the human population fitting results and then the relevant treatment ef"
+            },
+            {
+              "source_id": "paper-5",
+              "format": "table",
+              "section": "Supplementary Information",
+              "table": "Table S1",
+              "relevance_quote": "Table S1:.** Variables and parameters of the viral dynamics model (Equation (S1) , Figure 2 ). More details on parameter meanings and values is given in the SI Methods text. Fixed parameters that differ for humans vs macaques are given in Table S9 ."
+            },
+            {
+              "source_id": "paper-6",
+              "format": "figure",
+              "section": "Supplementary Information",
+              "figure": "Figure S1",
+              "relevance_quote": "Figure S1:.** Comparison of expected rebound times under rare and frequent reactivation models. Expected time to rebound (to a viral load of 50 copies/mL) according to the simplified models in Equations (S14) (rare, red) and (S11 ) (frequent, blue) for a wide range of latent cell reactivation rates. When reactivation is very rare (small a ), the frequent reactivation rate model (blue) dramatically"
+            },
+            {
+              "source_id": "paper-7",
+              "format": "figure",
+              "section": "Supplementary Information",
+              "figure": "Figure S2",
+              "relevance_quote": "Figure S2:.** The combined approach matches expected rebound times under rare and frequent reactivation models. A) Expected time to rebound (to a viral load of 50 copies/mL) according to the simplified models in Equations (S14) (rare, red) and (S11 ) (frequent, blue), and the combined model in Eq. (S21) , for a wide range of latent cell reactivation rates. The combined approach agrees with the rar"
+            },
+            {
+              "source_id": "paper-8",
+              "format": "figure",
+              "section": "Supplementary Information",
+              "figure": "Figure S3",
+              "relevance_quote": "Figure S3:.** The combined approach matches the results of a fully-stochastic simulation. A) Expected time to rebound (to a viral load of 50 copies/mL) according to the combined model in Eqs. (S22) for a wide range of latent cell reactivation rates. The fully-stochastic simulation was conducted using the code from [47 ] but without any death of latently infected cells (since reservoir decay is not"
+            },
+            {
+              "source_id": "paper-9",
+              "format": "table",
+              "section": "Supplementary Information",
+              "table": "Table S2",
+              "relevance_quote": "Table S2:.** Parameters used to transform the model between the deterministic and stochastic regimes"
+            },
+            {
+              "source_id": "paper-10",
+              "format": "figure",
+              "section": "Supplementary Information",
+              "figure": "Figure S4",
+              "relevance_quote": "Figure S4:.** Impact of kinetic parameters on viral rebound trajectories in two regimes. Top: Weak immune response (p = 0.1). A) Viral load trajectories produced by the model for different values of the six fitted parameters. B) Sensitivity of viral load to parameter values over time. Relative sensitivity to parameter \u03b8 is defined as . Bottom row: Strong immune response (p = 1). C) Same as A. D) S"
+            },
+            {
+              "source_id": "paper-11",
+              "format": "figure",
+              "section": "Supplementary Information",
+              "figure": "Figure S5",
+              "relevance_quote": "Figure S5:.** Viral load values and model fits during rebound for all SIV-infected animals in Study 1 and 2"
+            },
+            {
+              "source_id": "paper-12",
+              "format": "figure",
+              "section": "Supplementary Information",
+              "figure": "Figure S6",
+              "relevance_quote": "Figure S6:.** Viral load values and model fits during rebound for all SHIV-infected animals in Study 3"
+            },
+            {
+              "source_id": "paper-13",
+              "format": "figure",
+              "section": "Supplementary Information",
+              "figure": "Figure S7",
+              "relevance_quote": "Figure S7:.** Viral load values and model fits during rebound for a cohort of HIV-infected individuals. Individuals in red were treated with non-NNRTI based antiretroviral therapy, while individuals in blue were treated with NNRTI-based regimes."
+            },
+            {
+              "source_id": "paper-14",
+              "format": "figure",
+              "section": "Supplementary Information",
+              "figure": "Figure S8",
+              "relevance_quote": "Figure S8:.** Simulated HIV rebound after hypothetical immunotherapeutic treatments in humans. In order to predict the effects of immunotherapies in multiple combinations in an HIV context, we simulated viral rebound trajectories by combining baseline population heterogeneity from human HIV rebound data with treatment effects from each study. To simulate an individual rebound trajectory, a set of "
+            },
+            {
+              "source_id": "paper-15",
+              "format": "figure",
+              "section": "Supplementary Information",
+              "figure": "Figure S9",
+              "relevance_quote": "Figure S9:.** Summary statistics for simulated HIV rebound after alternative immunotherapeutic treatment in humans. 200 simulations for each treatment summarized by their peak and final viral loads. Each dot represents a particular individual and is colored according to the first time at which that individual rebounded (crossed 50 copies/mL). Individuals who never crossed this threshold are shown "
+            },
+            {
+              "source_id": "paper-16",
+              "format": "figure",
+              "section": "Supplementary Information",
+              "figure": "Figure S10",
+              "relevance_quote": "Figure S10:.** Simulated SIV rebound after alternative immunotherapeutic treatment in macaques. In order to predict the effects of immunotherapies in multiple combinations in the context of SIV, we simulated viral rebound trajectories by combining baseline population heterogeneity from macaque SIV rebound data (studies 1 and 2) with treatment effects from each study. To simulate an individual rebo"
+            },
+            {
+              "source_id": "paper-17",
+              "format": "figure",
+              "section": "Supplementary Information",
+              "figure": "Figure S11",
+              "relevance_quote": "Figure S11:.** Summary statistics for simulated SIV rebound after alternative immunotherapeutic treatment in macaques. 200 simulations for each treatment summarized by their peak and final viral loads. Each dot represents a particular individual and is colored according to the first time at which that individual rebounded (crossed 50 copies/mL). Individuals who never crossed this threshold are sho"
+            },
+            {
+              "source_id": "paper-18",
+              "format": "figure",
+              "section": "Supplementary Information",
+              "figure": "Figure S12",
+              "relevance_quote": "Figure S12:.** Simulated SHIV rebound after alternative immunotherapeutic treatment in macaques. In order to predict the effects of immunotherapies in multiple combinations in the context of SHIV, we simulated viral rebound trajectories by combining baseline population heterogeneity from macaque SHIV rebound data (study 3) with treatment effects from each study. To simulate an individual rebound t"
+            },
+            {
+              "source_id": "paper-19",
+              "format": "figure",
+              "section": "Supplementary Information",
+              "figure": "Figure S13",
+              "relevance_quote": "Figure S13:.** Summary statistics for simulated SHIV rebound after alternative immunotherapeutic treatment in macaques. 200 simulations for each treatment summarized by their peak and final viral loads. Each dot represents a particular individual and is colored according to the first time at which that individual rebounded (crossed 50 copies/mL). Individuals who never crossed this threshold are sh"
+            },
+            {
+              "source_id": "paper-20",
+              "format": "table",
+              "section": "Supplementary Information",
+              "table": "Table S3",
+              "relevance_quote": "Table S3:.** Summary of study designs."
+            },
+            {
+              "source_id": "paper-21",
+              "format": "table",
+              "section": "Supplementary Information",
+              "table": "Table S4",
+              "relevance_quote": "Table S4:.** Population parameter values and treatment effects for best estimated model for SIV data (TRL7 \u00b1 Vac)."
+            },
+            {
+              "source_id": "paper-22",
+              "format": "table",
+              "section": "Supplementary Information",
+              "table": "Table S5",
+              "relevance_quote": "Table S5:.** Population parameter values and treatment effects for best estimated model for SHIV data (TRL7 \u00b1 Ab)."
+            },
+            {
+              "source_id": "paper-23",
+              "format": "table",
+              "section": "Supplementary Information",
+              "table": "Table S6",
+              "relevance_quote": "Table S6:.** Alternative models tested for SIV data (TRL7 \u00b1 Vac). BIC = Bayesian Information Criterion"
+            },
+            {
+              "source_id": "paper-24",
+              "format": "table",
+              "section": "Supplementary Information",
+              "table": "Table S7",
+              "relevance_quote": "Table S7:.** Alternative models tested based for SHIV data (TRL7 \u00b1 Ab). BIC = Bayesian Information Criterion."
+            },
+            {
+              "source_id": "paper-25",
+              "format": "table",
+              "section": "Supplementary Information",
+              "table": "Table S8",
+              "relevance_quote": "Table S8:.** Details of TLR7-agnosist dosing variations received by animals in Study 2 [14 ]"
+            },
+            {
+              "source_id": "paper-26",
+              "format": "table",
+              "section": "Supplementary Information",
+              "table": "Table S9",
+              "relevance_quote": "Table S9:.** Comparing population parameter values in the absense of treatment for SIV vs SHIV vs HIV. Parameter meanings and units are given in the SI Methods . Parameters not listed are assumed to be the same between viruses and are given in Tables S1 and S2 ."
+            },
+            {
+              "source_id": "paper-27",
+              "format": "table",
+              "section": "Supplementary Information",
+              "table": "Table S10",
+              "relevance_quote": "Table S10:.** Human main figure simulated treatment effects (Figure 5 )."
+            },
+            {
+              "source_id": "paper-28",
+              "format": "table",
+              "section": "Supplementary Information",
+              "table": "Table S11",
+              "relevance_quote": "Table S11:.** Human supplemental figure simulated treatment effects (Figures S8 , S9 )."
+            },
+            {
+              "source_id": "paper-29",
+              "format": "table",
+              "section": "Supplementary Information",
+              "table": "Table S12",
+              "relevance_quote": "Table S12:.** SIV Study 1 simulated treatment effects (Figures S10 , S11 )."
+            },
+            {
+              "source_id": "paper-30",
+              "format": "table",
+              "section": "Supplementary Information",
+              "table": "Table S13",
+              "relevance_quote": "Table S13:.** SIV Study 2 simulated treatment effects (Figures S10 , S11 )."
+            },
+            {
+              "source_id": "paper-31",
+              "format": "table",
+              "section": "Supplementary Information",
+              "table": "Table S14",
+              "relevance_quote": "Table S14:.** SHIV simulated treatment effects (Figures S12 , S13 )."
+            }
+          ]
+        }
+      },
+      {
+        "id": "reader-provenance-0-14-1",
+        "agent": "reader",
+        "tool": "read_data_provenance_context",
+        "args": {},
+        "result": {
+          "paper": {
+            "doi": "10.1101/700401",
+            "title": "Viral rebound kinetics following single and combination immunotherapy for HIV/SIV"
+          },
+          "sections": {
+            "Results": "### Development of a viral dynamics model for rebound and control\n\nAnimals who received either ART alone or augmented with the TLR7-agonist, therapeutic vaccine, monoclonal antibody, or combination immunotherapies exhibited a wide range of viral rebound trajectories (Figure 1). The standard mathematical model of HIV viral dynamics, which describes interactions only between virus and target CD4 T cells, cannot explain prominent features of these kinetics, such as a large difference between peak and set-point viral load or eventual control of infection [42]. We hypothesized that these kinetics were influenced by the induction of an adaptive immune response before and during rebound. This idea is supported by the obsevation that immunotherapy led to perturbations in interferons and interferon-stimulated genes, activation of multiple lymphocyte subsets, and expansion of cellular immune responses to viral peptides [13\u201315].\n\nTo infer the mechanisms of immunotherapy action across the full range of observed viral rebound kinetics, we augmented the standard model of viral dynamics to account for an adaptive immune response. In addition to modeling uninfected and infected target cells and virus, we included population of effector immune cells which suppress infection and a longer-lived precursor population which produces effectors and provides immunological memory. Our model is general enough to represent either cellular or humoral responses. We also modeled the reactivation of latently infected cells, which provides the initial source for rebounding virus. The model was specifically developed to be flexible enough to capture rebound kinetics both in the regime where latent cells reactivate frequently and rebound occurs rapidly, and in the regime where reactivation from latency is rare and there are stochastic delays until the first fated-to-establish lineage exits the reservoir [46\u201348]. Figure 2 shows the model schematic and Eq. (S1) gives the mathematical description. This ",
+            "Acknowledgements": "This work was supported by NIH grants DP5OD019851 (ALH), P01AI131365 (ALH, JBW), and P01AI131385 (ALH, MP), and P30AI060354 (Harvard CFAR; ALH, JG), as well as funding from the French National Institute for Research in Computer Science and Automation (Inria) through an International Associate Team award (MP, ALH). We thank Jesse Fajnzylber, Ronald Bosch, Evgenia Aga and the Cure Transformative Science Group for assistance with accessing HIV rebound data from the AIDS Clinical Trials Group (ACTG) studies. The ACTG is supported by NIH UM1 AI068636, and their Statistical and Data Management Center by NIH UM1 AI068634. We are grateful for feedback on the analysis provided by Yves Levy, Rodolphe Thiebaut, and Martin Nowak."
+          },
+          "source_passages": [
+            "nism of cure in the two animals who never rebounded. This conclusion from the model is supported by additional experimental data from the original study [14]. Animals treated with the TLR7-agonist had reduced levels of integrated SIV DNA, and the non-rebounders had negative viral outgrowth assays, supporting the hypothesis that this treatment reduced the size of the latently-infected population. Detectable viral \u201cblips\u201d concurrent with TLR7-agonist administration also suggest that this drug has the capacity to reactivate and facilitate the clearance of a significant proportion of latently infected cells. TLR7-agonist administration was also inferred to increase the density of target cells for the virus (which acted against its therapeutic potential). HIV and SIV mainly infect activated CD4+ T cells, and while the TLR7-agonist was observed to transiently alter the proportion of activated cells in several immune subsets [14], whether it can effect a long-term change in target cells has not been directly assessed. An increase in target cel",
+            " larger; viral loads display more erratic patterns that the model has difficulty explaining, and we obtained a best-fit error term more than twice as large as the SIV data. The inferred mechanism of action of the TLR7-agonist was different in this context: the only effect the model identifed was an increase in the size of the memory pool of antiviral immune responses present at the time of ART cessation (100-fold increase in m). One possible explanation for this observation is that TLR7 activation leads to the permanent expansion of SHIV-specific immune responses just as it might have led to the expansion of the target cell population in the SIV context. Whether this expansion was non-specific or instead required antigenic-stimulation from a latency-reversing effect of the TLR7-agonist is not clear, but we did not identify any reservoir-reducing effect of this therapy. The fact that we did not identify an effect of the TLR7-agonist on target cell replenishment in this study could be explained by SIV and SHIV likely targeting slightly different cell popula",
+            " pool from an enhancement in the per-cell viral inhibitory potential of immune effector cells (NE). Previous systems-immunology analysis suggests that outcomes in this study are connected to NK cell function, and TLR7 signaling plays a critical role in NK cell function [15], at least via cytokines produced by dendritic cells [67].\n\nThe inferred effects of the PGT121 monoclonal antibody were surprising. We found that the antibody boosted immune responses against rebounding virus (7-fold \u2193 NP), similar to the therapeutic vaccine administered in Study 2. This could have been a direct vaccinal effect of the antibody, as has been observed in other studies [53, 54, 68], although no evidence for enhanced CD8+ T cell responses was observed [15]. Alternatively, if the antibody eliminated certain viral strains from the reservoir via antibody-dependent cellular cytotoxicity [69], perhaps the only viral strains that avoided elimination and could cause rebound were mutated strains that were actually more sensitive to immune responses mounted during rebound. The antibody",
+            "vaccine regimen (2 doses of Ad26 followed by 2 of MVA, each 12 weeks apart), and a fourth group who additionally received both the TLR7-agonist drug and the vaccine regimen. In Study 3, SHIV-infected animals began ART after a week of infection and were treated for ~900 days before stopping. Animals were divided into 4 groups of 11 animals each. One group received the TLR7-agonist (10 doses 2 weeks apart), another received the PGT121 monoconal antibody (5 doses 2 weeks apart, co-inciding with the last 5 doses of the TLR7-agonist), another received both the antibody and the TLR7-agonist, and there was also a control group.\n\nIn all animals in both Study 1 and Study 2, there was at least 2 weeks between the time the last TLR7-agonist dose was given and when ART was interrupted, which was chosen to insure that the drug had washed out of the system by the time ART was stopped. Similarly, in Study 3 there was 16 weeks between the last antibody dose and ART cessation. This way, any change in viral rebound kinetics caused by the intervention must be due to a permanent pertur"
+          ],
+          "source_references": [
+            "14. Lim SY, Osuna CE, Hraber PT, Hesselgesser J, Gerold JM, Barnes TL, et al. TLR7 agonists induce transient viremia and reduce the viral reservoir in SIV-infected rhesus macaques on antiretroviral therapy. Science Translational Medicine. 2018 May;10(439):eaao4521. Available from: http://stm.sciencemag.org/content/10/439/eaao4521.",
+            "15. Borducchi EN, Liu J, Nkolola JP, Cadena AM, Yu WH, Fischinger S, et al. Antibody and TLR7 agonist delay viral rebound in SHIV-infected monkeys. Nature. 2018 Nov;563(7731):360. Available from: https://www.nature.com/articles/s41586-018-0600-6.",
+            "53. Nishimura Y, Gautam R, Chun TW, Sadjadpour R, Foulds KE, Shingai M, et al. Early antibody therapy can induce long-lasting immunity to SHIV. Nature. 2017;543(7646):559\u2013563.",
+            "54. Desikan R, Raja R, Dixit NM. Modeling how early passive immunization with broadly neutralizing antibodies elicits lasting control of SHIV infection. bioRxiv. 2019 Feb;p. 548727. Available from: https://www.biorxiv.org/content/10.1101/548727v1.",
+            "67. Adib-Conquy M, Scott-Algara D, Cavaillon JM, Souza-Fonseca-Guimaraes F. TLR-mediated activation of NK cells and their role in bacterial/viral immune responses in mammals. Immunology & Cell Biology. 2014;92(3):256\u2013262. Available from: https://onlinelibrary.wiley.com/doi/abs/10.1038/icb.2013.99.",
+            "68. Barouch DH, Whitney JB, Moldt B, Klein F, Oliveira TY, Liu J, et al. Therapeutic efficacy of potent neutralizing HIV-1-specific monoclonal antibodies in SHIV-infected rhesus monkeys. Nature. 2013 Nov;503(7475):224\u2013228."
+          ],
+          "candidate_dois": [
+            "10.1056/NEJMoa1302976",
+            "10.1371/journal.pmed.1002417",
+            "10.1371/journal.ppat.1003342",
+            "10.1038/nature10373",
+            "10.2217/fvl.14.70",
+            "10.1186/1479-5876-12-129",
+            "10.1371/journal.ppat.1002892",
+            "10.1111/imr.12698",
+            "10.1371/journal.ppat.1006478",
+            "10.1111/j.1541-0420.2012.01749.x/abstract",
+            "10.1371/journal.pone.0040198",
+            "10.1371/journal.ppat.1005000",
+            "10.1101/548727v1",
+            "10.1371/journal.ppat.1006283",
+            "10.1038/icb.2013.99",
+            "10.1371/journal.pcbi.1002200",
+            "10.1002/wsbm.1446",
+            "10.1002/eji.200324295",
+            "10.1371/journal.pcbi.1002033",
+            "10.1371/journal.ppat.1005740"
+          ]
+        }
+      },
+      {
+        "id": "reader-reconcile0-post-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1101/700401",
+            "title": "Viral rebound kinetics following single and combination immunotherapy for HIV/SIV"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Supplementary Information",
+                "quote": "In order to predict the effects of immunotherapies in multiple combinations in an HIV context, we simulated viral rebound trajectories by combining baseline population heterogeneity from human HIV rebound data with treatment effects from each study.",
+                "score": 7.0
+              },
+              {
+                "section": "Title",
+                "quote": "Viral rebound kinetics following single and combination immunotherapy for HIV/SIV",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "HIV infection can be treated but not cured with antiretroviral therapy, motivating the development of new therapies that instead target host immune responses.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Overall, our results provide a framework for understanding the relative contributions of different mechanisms of preventing viral rebound and highlight the multifaceted roles of TLR7-agonists for HIV/SIV cure.",
+                "score": 6.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Supplementary Information",
+                "quote": "Target death rate was estimated based on the estimated death rate of a fast subpopulation of CD4+ memory T cells in rhesus macaques (0.05 in uninfected animals, 0.1 in those with high SIV loads) [77] and of activated memory CD4+ T cells in humans (0.08) [78].",
+                "score": 7.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Three such immunotherapies were recently tested in non-human primates \u2013 a TLR7-agonist, therapeutic vaccine, and broadly-neutralizing antibody \u2013 and cured a subset of animals by preventing or controlling viral rebound after antiretrovirals were stopped.",
+                "score": 6.0
+              },
+              {
+                "section": "Supplementary Information",
+                "quote": "All studies were conducted in rhesus macaques, which were infected intrarectally with the SIVmac251 virus (Studies 1 and 2) or SHIV-SF162P3 (Study 3) and later treated with the combination antiretroviral therapy (ART) regime of tenofovir, emtricitabine, and do",
+                "score": 6.0
+              },
+              {
+                "section": "Supplementary Information",
+                "quote": "Fixed parameters values were assumed to be the same between humans and macaques, with the exception of the viral burst size k, which was estimated to be 50,000 in macaques [85] but closer to 10,000 in humans [46]; the death rate of actively infected cells dI, ",
+                "score": 6.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Results",
+                "quote": "To evaluate the robustness of our results, we used three different algorithms for selecting the optimal combination of treatment effects and for each of these we tested optimization based on both Bayesian Information Criteria (BIC) and log-likelihood (see SI M",
+                "score": 3.0
+              },
+              {
+                "section": "Results",
+                "quote": "We therefore tested that an alternate model structure to our best-fit selection, which swapped the location of a treatment effect between \u03b2 and \u03bb, was indeed worse.",
+                "score": 3.0
+              },
+              {
+                "section": "Results",
+                "quote": "Before beginning the selection procedure, we defined a set of models based on biologically-motivated hypotheses about the potential effects of these treatments, and we later tested that none of these models were better than the selected one.",
+                "score": 3.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Three such immunotherapies were recently tested in non-human primates \u2013 a TLR7-agonist, therapeutic vaccine, and broadly-neutralizing antibody \u2013 and cured a subset of animals by preventing or controlling viral rebound after antiretrovirals were stopped.",
+                "score": 1.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Supplementary Information",
+                "quote": "In all cases viral load values below the detection limit of assays (50 copies/mL in Study 1 or 200 copies/mL in Studies 2 and 3) are censored.",
+                "score": 6.5
+              },
+              {
+                "section": "Supplementary Information",
+                "quote": "We assume that the error has two parts: a constant error term (\u03b61) and a term proportional to the log10 of the true viral load (\u03b62) so that the observed log10 viral load can be written as",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "Each dot represents a particular individual and is colored according to the first time at which that individual rebounded (crossed 50 copies/mL).",
+                "score": 5.5
+              },
+              {
+                "section": "Results",
+                "quote": "Dotted lines indicate the detection threshold for standard viral load assays (50 copies/mL) and dark black numbers show the proportion of individuals falling in the indicated quadrant.",
+                "score": 5.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Results",
+                "quote": "The degree of control of the setpoint viral load is determined mainly by NP, the viral load level at which antigen-stimulation is half-maximal.",
+                "score": 9.0
+              },
+              {
+                "section": "Supplementary Information",
+                "quote": "This often-used model reproduces many aspects of infection kinetics, such as exponential increase in viremia after initial infection or rebound, declining viral load after a peak is reached, and eventual stabilization at a \u201cset point\u201d.",
+                "score": 7.0
+              },
+              {
+                "section": "Supplementary Information",
+                "quote": "Cell death rates are very hard to identify from viral loads during active infection, and didn\u2019t have a large influence on viral load kinetics within a certain range, so we fixed values from isotope-labeling studies in the literature (/day) as 0.05 for target c",
+                "score": 7.0
+              },
+              {
+                "section": "Supplementary Information",
+                "quote": "Data are always observed with measurement error, and we defined a residual error model such that the observed log10 viral load of patient i at time t, denoted Yi(t), is normally-distributed around the true viral load described by the model (Equation (S1)).",
+                "score": 7.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Supplementary Information",
+                "quote": "In all cases viral load values below the detection limit of assays (50 copies/mL in Study 1 or 200 copies/mL in Studies 2 and 3) are censored.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "Each dot represents a particular individual and is colored according to the first time at which that individual rebounded (crossed 50 copies/mL).",
+                "score": 5.5
+              },
+              {
+                "section": "Results",
+                "quote": "Dotted lines indicate the detection threshold for standard viral load assays (50 copies/mL) and dark black numbers show the proportion of individuals falling in the indicated quadrant.",
+                "score": 5.5
+              },
+              {
+                "section": "Results",
+                "quote": "The standard mathematical model of HIV viral dynamics, which describes interactions only between virus and target CD4 T cells, cannot explain prominent features of these kinetics, such as a large difference between peak and set-point viral load or eventual con",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Supplementary Information",
+                "quote": "In the Study 1, all animals were given ART starting 65 days after infection, and were treated with ART for at least 500 days, before ART was stopped.",
+                "score": 4.5
+              },
+              {
+                "section": "Results",
+                "quote": "Parameter values, when not varied and [min,max] when varied: \u03bb = 50 [0, 500] cells mL\u22121 day\u22121 , \u03b2 = 5 \u00d7 10\u22127 [0, 20] mL copies\u22121 day\u22121 , NE = 104 cells mL\u22121 , dT = 0.05 day\u22121 , a = 10\u22125 [10\u221212 , 10\u22124 ] cells mL\u22121 day\u22121 , dI = 0.4 day\u22121 , k = 5 \u00d7 104 virions ce",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "Latently infected cells reactivate with rate a (or equivalently, every ta days on average) to become productively infected cells.",
+                "score": 3.0
+              },
+              {
+                "section": "Results",
+                "quote": "This parameter is not scale-invariant and instead depends on the absolute number of latently infected cells, so the larger body size of humans as compared to macaques likely explains the apparent difference number of cells reactivating per day.",
+                "score": 3.0
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "Supplementary Information",
+                "quote": "The random effects for each individual i, \u03b7i, are assumed to be normally distributed with diagonal variance-covariance matrix \u03a3 = Diag(\u03f5j)j=1\u20265, such that they are independent for each parameter that appears in Equation (S1).",
+                "score": 4.5
+              },
+              {
+                "section": "Results",
+                "quote": "A) Individual and group-level mean parameters estimated for each model parameter for the studies conducted in SIV (Study 1 and 2).",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "D) Individual and group-level mean parameters estimated for each model parameter for the study conducted in SHIV (Study 3).",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "Each dot represents a particular individual and is colored according to the first time at which that individual rebounded (crossed 50 copies/mL).",
+                "score": 3.5
+              }
+            ],
+            "DOI": []
+          }
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (The provided text is a list of references (citations) from scientific articles and books, primarily related to HIV, immunology, and virology. These references are formatted in a standard academic citation style (e.g., APA, MLA, or Chicago),) -> full agent loop",
+      "planner: study_type=animal; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 6 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 7 tool calls -> in_domain=yes, empirical=model_only, granularity=individual_longitudinal",
+      "inspect_data: 6 previews; 0 verified sources; budget_limited",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label MO (R2: modeling only)",
+      "critic: challenges empirical -> reuses_others",
+      "reader(defend): empirical: model_only -> reuses_others (new evidence)",
+      "critic: final: all challenges resolved",
+      "resolve_provenance: 0 source origins; KB coverage=not_assessed",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: 0 source interpretations reviewed; 0 relevant call references",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "verifier: label DME (R6: data existence uncertain)",
+      "gate: ESCALATE: uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1101_700401",
+    "doi": "10.1101/700401",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1101/700401"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "inspect",
+        "url": "https://doi.org/10.1101/700401",
+        "error": "public source page returned a browser challenge; data accessibility unresolved"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

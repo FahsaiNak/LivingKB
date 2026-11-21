@@ -6,20 +6,22 @@ from core.rules import derive_label
 from core.steps import evidence_ok, parse_curator_answer
 from core.tools import ToolBox
 
-ALL = {k: "present" for k in ["pathogen", "time_relative_to_day0", "pathogen_load", "units",
-                               "assay_type", "study_identifier", "individual_id_and_species"]}
+from core.schema import NECESSARY_FIELDS
+
+ALL = {k: 'present' for k in NECESSARY_FIELDS}
+
 BASE = {"in_domain": "yes", "empirical": "new_data", "granularity": "individual_longitudinal",
-        "data_exists": "yes", "access": "open_machine_readable", "kb_relation": "new"}
+        "data_exists": "yes", "access": "public", "kb_relation": "new"}
 
 
 @pytest.mark.parametrize("change,necessary,label,deciding", [
     ({}, ALL, "DE", ["data_exists", "access"]),
-    ({}, {**ALL, "units": "missing"}, "DE-NEA", ["data_exists", "access"]),
+    ({}, {**ALL, "Units": "missing"}, "DME", ["data_exists", "access"]),
     ({"access": "on_request"}, ALL, "DE-NEA", ["data_exists", "access"]),
-    ({"data_exists": "maybe", "access": "unknown"}, ALL, "DME*", ["data_exists", "access"]),
+    ({"data_exists": "maybe", "access": "unknown"}, ALL, "DME", ["data_exists", "access"]),
     ({"granularity": "aggregate"}, ALL, "NA", ["granularity"]),
     ({"empirical": "model_only"}, ALL, "MO", ["empirical"]),
-    ({"kb_relation": "preprint_of"}, ALL, "DAI", ["kb_relation"]),
+    ({"kb_relation": "preprint_of"}, ALL, "DME", ["kb_relation"]),
     ({"in_domain": "no", "kb_relation": "same_doi"}, ALL, "NA", ["in_domain"]),  # rule order
 ])
 def test_label_rules(change, necessary, label, deciding):
@@ -81,7 +83,7 @@ def test_value_probs_from_token_logprobs():
 def test_model_for_tiers():
     from config import Config
     c = Config()
-    assert c.model_for("reader.step", "small") == "qwen3:4b"
+    assert c.model_for("reader.step", "small") == c.models["small"]["reader"]
     assert c.model_for("critic.final", "large") == "gpt-oss:20b"
     for tier in c.models:  # the Critic must not share the Reader's model family
         assert c.models[tier]["critic"].split(":")[0][:4] != c.models[tier]["reader"].split(":")[0][:4]
@@ -100,3 +102,27 @@ def test_example_paper_meta_matches_schema():
     root = Path(__file__).resolve().parents[1]
     jsonschema.validate(json.loads((root / "fixtures" / "example_paper.meta.json").read_text()),
                         json.loads((root / "schemas" / "paper_meta.schema.json").read_text()))
+
+
+def test_quotes_accept_typographic_hyphens_but_reject_broken_words():
+    from core.paper import quote_in_paper
+    paper = {'text': 'Individual non\u2010household contacts were sampled daily.'}
+    assert quote_in_paper('Individual non-household contacts were sampled daily.', paper)
+    assert not quote_in_paper('Individual non-household con- tacts were sampled daily.', paper)
+
+
+def test_pooled_vector_surveillance_is_eligible_but_pooled_host_data_is_not():
+    from core.rules import assess_eligibility, derive_label
+    base = {'in_domain': 'yes', 'empirical': 'new_data'}
+    pooled = assess_eligibility({**base, 'granularity': 'pooled_vector'})
+    assert pooled['status'] == 'eligible' and 'pooled vector' in pooled['rule']
+    assert assess_eligibility({**base, 'granularity': 'aggregate'})['label'] == 'NA'
+    fields = {k: 'present' for k in ('Pathogen', 'TimeDays', 'Biomarker', 'BiomarkerQuantity', 'AssayType',
+                                     'Units', 'DOI', 'IndivSpecies')} | {'IndivID': 'assignable'}
+    label = derive_label({**base, 'granularity': 'pooled_vector', 'data_exists': 'yes', 'access': 'public'}, fields)
+    assert label[0] == 'DE'
+
+
+def test_granularity_schema_offers_pooled_vector():
+    from core.schema import FACT_VALUES
+    assert 'pooled_vector' in FACT_VALUES['granularity']

@@ -1,0 +1,1025 @@
+{
+  "doi": "10.1016/j.antiviral.2004.04.005",
+  "status": "pending_recovery",
+  "preparation": {
+    "doi": "10.1016/j.antiviral.2004.04.005",
+    "requested_doi": "10.1016/j.antiviral.2004.04.005",
+    "paper_id": "10_1016_j_antiviral_2004_04_005",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": true,
+    "fidelity": 1.0,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1016_j_antiviral_2004_04_005.json",
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1016_j_antiviral_2004_04_005-92308676",
+    "created_at": "2026-11-16T00:51:32+00:00",
+    "paper_id": "10_1016_j_antiviral_2004_04_005",
+    "paper": {
+      "doi": "10.1016/j.antiviral.2004.04.005",
+      "title": "Experimental infection of humans with A2 respiratory syncytial virus",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "urn:sha256:487b3af7f0b32e38c4be400d47a4240e32b5e3f441463856248796e9665d351c",
+      "retrieved_at": "2026-11-13T21:16:23Z",
+      "content_hash": "sha256:845a69ebf8f1b0aaefbbc7096ad1486d52c45ed083d023f7bf2148c4c35dda9c"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: evidence or access verification unresolved"
+    },
+    "proposed_label": null,
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "required_fields",
+        "facts": [
+          "TimeDays",
+          "IndivID"
+        ],
+        "detail": "Required fields unresolved after targeted retries: TimeDays, IndivID"
+      },
+      {
+        "code": "unsupported_facts",
+        "facts": [
+          "granularity"
+        ],
+        "detail": "unsupported after re-plans: granularity"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "granularity"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "recovery_needed",
+      "tasks": [
+        {
+          "type": "recover_field_evidence",
+          "fields": [
+            "TimeDays",
+            "IndivID"
+          ],
+          "status": "queued",
+          "question": "Inspect selected source headers, footnotes and methods for: TimeDays, IndivID."
+        },
+        {
+          "type": "recover_deciding_evidence",
+          "fields": [
+            "granularity"
+          ],
+          "status": "queued",
+          "question": "Retrieve evidence for deciding facts: granularity."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-3"
+          },
+          {
+            "tool_call_id": "locator-0-6"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-4"
+          },
+          {
+            "tool_call_id": "locator-0-8"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "In the first study, a total of 36 healthy young adults were inoculated with virus or placebo.",
+            "section": "Results"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "new_data",
+        "evidence": [
+          {
+            "quote": "In the first study, a total of 36 healthy young adults were inoculated with virus or placebo.",
+            "section": "Results"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "individual_single_timepoint",
+        "evidence": [
+          {
+            "quote": "Seven of the 14 subjects (50%) challenged with the high dose (4.7 log10 TCID50) and 3 of 14 (21%) challenged with the low dose (3.7 log10 TCID50) RSV shed virus as determined by virus culture (Table 1).",
+            "section": "Results"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "missing",
+      "Biomarker": "present",
+      "BiomarkerQuantity": "present",
+      "AssayType": "present",
+      "Units": "present",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "present"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "Materials and methods",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.",
+          "error": "provide an exact source quote identifying the relevant data",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.",
+          "error": "provide an exact source quote identifying the relevant data",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-3",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.",
+          "error": "provide an exact source quote identifying the relevant data",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-5",
+          "format": "table",
+          "section": "Discussion",
+          "table": "Table 4",
+          "relevance_quote": "Table 4.",
+          "error": "provide an exact source quote identifying the relevant data",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Relationship between pre-inoculation serum neutralizing antibody titer and rate of virus shedding. The graph shows the cumulative number of subjects at each MNA titer who shed virus or were infected. Infection is defined as virus shedding or a \u2265four-fold response in serum antibody. Most subjects who shed virus had pre-inoculation neutralizing antibody titers: \u2264log2 10.36.",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "No individual-level pathogen kinetics data; focuses on correlation between antibody titer and virus shedding, not individual trajectories."
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Graphic relationship of mean viral titer to mean symptom score and mucus weight in 12 subjects who shed virus following after inoculation with high dose 4.7 log10 TCID50. Both symptom scores and mucus weight were temporally associated with virus shedding. Correlation coefficients between titer of virus shed and respiratory symptom score and mucus secretion were 0.50 ( _P_ = 0.07) and 0",
+          "error": null,
+          "status": "uncertain",
+          "relevance": "uncertain",
+          "reason": "Uncertain if individual-level pathogen kinetics are present; figure shows mean viral titer and its correlation with symptom scores, but no explicit individual trajectories or measurements."
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "Materials and methods",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.",
+          "head": [],
+          "error": "provide an exact source quote identifying the relevant data"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.",
+          "head": [],
+          "error": "provide an exact source quote identifying the relevant data"
+        },
+        {
+          "source_id": "paper-3",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.",
+          "head": [],
+          "error": "provide an exact source quote identifying the relevant data"
+        },
+        {
+          "source_id": "paper-5",
+          "format": "table",
+          "section": "Discussion",
+          "table": "Table 4",
+          "relevance_quote": "Table 4.",
+          "head": [],
+          "error": "provide an exact source quote identifying the relevant data"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Relationship between pre-inoculation serum neutralizing antibody titer and rate of virus shedding. The graph shows the cumulative number of subjects at each MNA titer who shed virus or were infected. Infection is defined as virus shedding or a \u2265four-fold response in serum antibody. Most subjects who shed virus had pre-inoculation neutralizing antibody titers: \u2264log2 10.36.",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Graphic relationship of mean viral titer to mean symptom score and mucus weight in 12 subjects who shed virus following after inoculation with high dose 4.7 log10 TCID50. Both symptom scores and mucus weight were temporally associated with virus shedding. Correlation coefficients between titer of virus shed and respiratory symptom score and mucus secretion were 0.50 ( _P_ = 0.07) and 0",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure describes the relationship between pre-inoculation antibody titers and virus shedding, but does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "individual_kinetics",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure shows the mean viral titer, symptom score, and mucus weight for 12 individuals over time, indicating individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "No individual-level pathogen kinetics data; focuses on correlation between antibody titer and virus shedding, not individual trajectories."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "uncertain",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Uncertain if individual-level pathogen kinetics are present; figure shows mean viral titer and its correlation with symptom scores, but no explicit individual trajectories or measurements."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "candidate",
+            "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+            "discovered_from": "https://doi.org/10.1016/j.antiviral.2004.04.005",
+            "error": "dataset URL must use HTTPS on a supported public repository host"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "table",
+            "section": "Materials and methods",
+            "table": "Table 2",
+            "relevance_quote": "Table 2."
+          },
+          {
+            "source_id": "paper-1",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 1",
+            "relevance_quote": "Table 1."
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Relationship between pre-inoculation serum neutralizing antibody titer and rate of virus shedding. The graph shows the cumulative number of subjects at each MNA titer who shed virus or were infected. Infection is defined as virus shedding or a \u2265four-fold response in serum antibody. Most subjects who shed virus had pre-inoculation neutralizing antibody titers: \u2264log2 10.36."
+          },
+          {
+            "source_id": "paper-3",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 3",
+            "relevance_quote": "Table 3."
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** Graphic relationship of mean viral titer to mean symptom score and mucus weight in 12 subjects who shed virus following after inoculation with high dose 4.7 log10 TCID50. Both symptom scores and mucus weight were temporally associated with virus shedding. Correlation coefficients between titer of virus shed and respiratory symptom score and mucus secretion were 0.50 ( _P_ = 0.07) and 0"
+          },
+          {
+            "source_id": "paper-5",
+            "format": "table",
+            "section": "Discussion",
+            "table": "Table 4",
+            "relevance_quote": "Table 4."
+          }
+        ]
+      },
+      "last_replan": 1,
+      "last_new_previews": 0,
+      "followup_previews": 0,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [
+            "TimeDays",
+            "IndivID"
+          ],
+          "new_previews": 0
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+          "discovered_from": "https://doi.org/10.1016/j.antiviral.2004.04.005",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {},
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Not explicitly provided in the paper",
+        "evidence": [
+          {
+            "quote": "In the first study, a total of 36 healthy young adults were inoculated with virus or placebo.",
+            "section": "Results",
+            "tool_call_id": "reader-1-7"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "Not explicitly provided in the paper",
+        "evidence": [
+          {
+            "quote": "In the first study, a total of 36 healthy young adults were inoculated with virus or placebo.",
+            "section": "Results",
+            "tool_call_id": "reader-1-7"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {},
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "TimeDays",
+          "IndivID"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "uncertain",
+        "label": "DME",
+        "rule": "Scientific eligibility evidence unresolved",
+        "deciding": [
+          "granularity"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "quoted evidence does not describe how often or at what level samples were measured",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "IndivID",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "TimeDays",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "566ea63fc61faf477876695a69d8b6362efbe2bb240797612fe0252435ea5b44"
+        }
+      ],
+      "stop_reason": "no_new_evidence"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "challenge",
+    "leads": [],
+    "open_questions": [
+      "granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "Necessary field TimeDays is missing",
+      "Necessary field IndivID is missing",
+      "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: TimeDays, IndivID.; Retrieve evidence for deciding facts: granularity."
+    ],
+    "confidence": {
+      "score": 0.5,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 1,
+        "critic_agreed": null,
+        "unsupported_facts": 1,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "Required fields unresolved after targeted retries: TimeDays, IndivID",
+        "unsupported after re-plans: granularity",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: TimeDays, IndivID.; Retrieve evidence for deciding facts: granularity.",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 33,
+      "by_model": {
+        "qwen3:8b": 12,
+        "qwen3:14b": 20,
+        "qwen3.8:latest": 1
+      },
+      "prompt_tokens": 84135,
+      "output_tokens": 3610,
+      "seconds": 233.8785741329193
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 1,
+      "reflections": [
+        "The previous attempt failed because the evidence agents did not find sufficient information on the granularity of measurements or the presence of individual identifiers."
+      ],
+      "debate": []
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": {
+          "error": "no section 'Methods'",
+          "sections": [
+            "Title",
+            "Abstract",
+            "Introduction",
+            "Materials and methods",
+            "Results",
+            "Discussion",
+            "Acknowledgements",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Materials and methods"
+        },
+        "result": "### 2.1. Challenge virus\n\nThe challenge pool evaluated in these studies consists of RSV A2 (group A), and was prepared under GMP conditions by Walter Reed Army Institute of Research (WRAIR) under contract to the National Institute of Allergy and Infectious Diseases (NIAID). The inoculum was prepared from a virus stock initially isolated from a child in Melbourne, Australia in 1961 and passaged six times in human embryonic kidney cells at 37\u25e6 C, nine times in primary calf kidney cells at 37\u25e6 C and once at 35\u25e6 C. The virus was then biologically cloned by plaque-to-plaque passage in calf kidney cells, passaged four times in primary bovine embryonic kidney cells\n\n0166-3542/$ \u2013 see front matter \u00a9 2004 Elsevier B.V. All rights reserved. doi:10.1016/j.antiviral.2004.04.005\n\nat 35\u25e6 C and five times in MRC-5 cells at 32\u25e6 C. Finally, the virus pool was expanded by three passages in Vero cells, and formulated in 25% sucrose in phosphate buffered saline (PBS) to preserve stability. (Gupta et al., 1996) The final product was tested for adventitious agents and the identity of the virus as A2 RSV confirmed by partial sequence analysis of the G protein. (personal communication Larry Anderson) The final pool contained a titer of 105 TCID50 per mL and was kept at minus 80\u25e6 C until immediately before use.\n\n### 2.2. Subjects\n\nTwo studies were performed, the first in May 2001 and the second in May 2002. The absence of RSV in the community was determined by community surveillance. Subjects were healthy young adults between 18 and 45 years of age. Subjects were excluded from participation if they had: (1) chronic medical conditions requiring follow up within the past 6 months; (2) a history of asthma or other lung conditions; (3) serologic evidence of active HIV, hepatitis C virus, or hepatitis B virus infection; (4) abnormal renal or hepatic laboratory results or glucose intolerance; (5) use of medications likely to interfere with responses to infection (i.e. anti-inflammatory or anti-pyretic drugs); (6) close contact with high-risk persons including children aged less than two or immunocompromised persons; (7) immunosuppressive illness or pregnancy; (8) an acute respiratory illness or fever within one week of virus challenge; or if they had been enrolled in a previous study of RSV vaccination.\n\n### 2.2.1. RSV inoculation\n\nIn the first study, subjects were stratified by serum neutralizing antibody titer to insure an equal distribution of serum neutralizing antibody titers in each group. The subjects were randomly assigned to receive either RSV A2 at high dose (4.7 log10 TCID50 of A2 in 25% sucrose or a 1:2 dilution), or low dose (3.7 log10 TCID50 of A2 in 25% sucrose or a 1:20 dilution) of virus, or a placebo control (25% sucrose alone) intranasally, in a double blind manner. Based on the results of this study, a second study was conducted, in which subjects were pre-selected for neutralizing antibody titers of less than 9.36 log2 titer, and inoculated with 4.7 log10 "
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "In the first study, a total of 36 healthy young adults were inoculated with virus or placebo. Seven of the 14 subjects (50%) challenged with the high dose (4.7 log10 TCID50) and 3 of 14 (21%) challenged with the low dose (3.7 log10 TCID50) RSV shed virus as determined by virus culture (Table 1). None of the eight placebo recipients shed virus. Although the numbers were small, there was no obvious difference in the mean day of shedding onset or in the peak nasal wash virus titer between those inoculated with high-dose or low-dose virus (data not shown). Three of 14 (21%) in the high-dose group and 4 of 14 (28%) in the low-dose group had a four-fold or greater rise in RSV antibody as measured by serum neutralization or IgG to RSV antigens by EIA. Thus, the number of subjects infected, as defined by a four-fold rise in serum antibody or viral shedding by culture was 8 of 14 and 5 of 14 in the high- and low-dose groups, respectively, and 0 of 8 in the placebo group. Although respiratory symptoms were seen following\n\nchallenge, there was no difference in respiratory symptom scores, peak mucus weights, or frequency of abnormal tympanometry between the infected and non-infected subjects in either the high-dose or low-dose groups. There were no correlations between virus shedding and respiratory symptoms, nasal mucus weights or the results of tympanometry. None of the subjects developed severe illnesses or lower respiratory tract symptoms.\n\nAlthough the frequency of infection was slightly greater in the high dose group, the difference was not statistically significant. However, there was a significant difference in pre-inoculation RSV-specific antibody titers among those who were subsequently infected and those who remained uninfected, regardless of dose given. (Table 2) Infected subjects had statistically lower serum neutralizing (MNA) titers (9.5 log2 versus 10.6, _P_ = 0.04) and serum IgG titers to F protein (15.2 log2 versus 16.4, _P_ = 0.02) than uninfected subjects. Although infected subjects also had lower pre-inoculation serum IgG titers to the G protein and lower nasal IgA titers to F and G proteins than uninfected subjects, these differences were not statistically significant. The relationship of MNA titer and susceptibility to infection is shown in Fig. 1. A serum MNA titer of \u226410.36 log2 provided the best predictor of susceptibility to infection, as challenge of subjects with MNA titers above this value resulted in only a marginal increase in the number of infected\n\n**Table 1.** \n\nInduction of respiratory illness, viral shedding and antibody response by administration of high or low dose RSV A2 in study 1\n\n|Inoculum dose(log10 TCID50)|Infectionstatus+|_N_|No. (%) withrespiratoryillness++|Peak mucuswt. (gm)\u2217|No. (%)abnormaltympan-ometry|No. (%)sheddingvirus|No. (%) withseroresponse\u2217\u2217|\n|---|---|---|---|---|---|---|---|\n|4.7|Infected|8|3 (38)|2.7 \u00b1 1.7|6 (75)|7 (50)|3 (21)|\n||Non-infected|6|3 (50)|3.5 \u00b1 2.7|5 (71)|0|0|\n|3.7|Infected|5|3 (40)|4.3"
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://doi.org/10.1016/j.antiviral.2004.04.005"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/j.antiviral.2004.04.005",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "In the first study, a total of 36 healthy young adults were inoculated with virus or placebo. Seven of the 14 subjects (50%) challenged with the high dose (4.7 log10 TCID50) and 3 of 14 (21%) challenged with the low dose (3.7 log10 TCID50) RSV shed virus as determined by virus culture (Table 1). None of the eight placebo recipients shed virus. Although the numbers were small, there was no obvious difference in the mean day of shedding onset or in the peak nasal wash virus titer between those inoculated with high-dose or low-dose virus (data not shown). Three of 14 (21%) in the high-dose group and 4 of 14 (28%) in the low-dose group had a four-fold or greater rise in RSV antibody as measured by serum neutralization or IgG to RSV antigens by EIA. Thus, the number of subjects infected, as defined by a four-fold rise in serum antibody or viral shedding by culture was 8 of 14 and 5 of 14 in the high- and low-dose groups, respectively, and 0 of 8 in the placebo group. Although respiratory symptoms were seen following\n\nchallenge, there was no difference in respiratory symptom scores, peak mucus weights, or frequency of abnormal tympanometry between the infected and non-infected subjects in either the high-dose or low-dose groups. There were no correlations between virus shedding and respiratory symptoms, nasal mucus weights or the results of tympanometry. None of the subjects developed severe illnesses or lower respiratory tract symptoms.\n\nAlthough the frequency of infection was slightly greater in the high dose group, the difference was not statistically significant. However, there was a significant difference in pre-inoculation RSV-specific antibody titers among those who were subsequently infected and those who remained uninfected, regardless of dose given. (Table 2) Infected subjects had statistically lower serum neutralizing (MNA) titers (9.5 log2 versus 10.6, _P_ = 0.04) and serum IgG titers to F protein (15.2 log2 versus 16.4, _P_ = 0.02) than uninfected subjects. Although infected subjects also had lower pre-inoculation serum IgG titers to the G protein and lower nasal IgA titers to F and G proteins than uninfected subjects, these differences were not statistically significant. The relationship of MNA titer and susceptibility to infection is shown in Fig. 1. A serum MNA titer of \u226410.36 log2 provided the best predictor of susceptibility to infection, as challenge of subjects with MNA titers above this value resulted in only a marginal increase in the number of infected\n\n**Table 1.** \n\nInduction of respiratory illness, viral shedding and antibody response by administration of high or low dose RSV A2 in study 1\n\n|Inoculum dose(log10 TCID50)|Infectionstatus+|_N_|No. (%) withrespiratoryillness++|Peak mucuswt. (gm)\u2217|No. (%)abnormaltympan-ometry|No. (%)sheddingvirus|No. (%) withseroresponse\u2217\u2217|\n|---|---|---|---|---|---|---|---|\n|4.7|Infected|8|3 (38)|2.7 \u00b1 1.7|6 (75)|7 (50)|3 (21)|\n||Non-infected|6|3 (50)|3.5 \u00b1 2.7|5 (71)|0|0|\n|3.7|Infected|5|3 (40)|4.3"
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://doi.org/10.1016/j.antiviral.2004.04.005",
+          "file": "Table 1",
+          "sheet": "Table 1"
+        },
+        "result": {
+          "error": "file is not an acquired artifact for this paper"
+        }
+      },
+      {
+        "id": "locator-0-8",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Introduction",
+          "Materials and methods",
+          "Results",
+          "Discussion",
+          "Acknowledgements",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Materials and methods"
+        },
+        "result": "### 2.1. Challenge virus\n\nThe challenge pool evaluated in these studies consists of RSV A2 (group A), and was prepared under GMP conditions by Walter Reed Army Institute of Research (WRAIR) under contract to the National Institute of Allergy and Infectious Diseases (NIAID). The inoculum was prepared from a virus stock initially isolated from a child in Melbourne, Australia in 1961 and passaged six times in human embryonic kidney cells at 37\u25e6 C, nine times in primary calf kidney cells at 37\u25e6 C and once at 35\u25e6 C. The virus was then biologically cloned by plaque-to-plaque passage in calf kidney cells, passaged four times in primary bovine embryonic kidney cells\n\n0166-3542/$ \u2013 see front matter \u00a9 2004 Elsevier B.V. All rights reserved. doi:10.1016/j.antiviral.2004.04.005\n\nat 35\u25e6 C and five times in MRC-5 cells at 32\u25e6 C. Finally, the virus pool was expanded by three passages in Vero cells, and formulated in 25% sucrose in phosphate buffered saline (PBS) to preserve stability. (Gupta et al., 1996) The final product was tested for adventitious agents and the identity of the virus as A2 RSV confirmed by partial sequence analysis of the G protein. (personal communication Larry Anderson) The final pool contained a titer of 105 TCID50 per mL and was kept at minus 80\u25e6 C until immediately before use.\n\n### 2.2. Subjects\n\nTwo studies were performed, the first in May 2001 and the second in May 2002. The absence of RSV in the community was determined by community surveillance. Subjects were healthy young adults between 18 and 45 years of age. Subjects were excluded from participation if they had: (1) chronic medical conditions requiring follow up within the past 6 months; (2) a history of asthma or other lung conditions; (3) serologic evidence of active HIV, hepatitis C virus, or hepatitis B virus infection; (4) abnormal renal or hepatic laboratory results or glucose intolerance; (5) use of medications likely to interfere with responses to infection (i.e. anti-inflammatory or anti-pyretic drugs); (6) close contact with high-risk persons including children aged less than two or immunocompromised persons; (7) immunosuppressive illness or pregnancy; (8) an acute respiratory illness or fever within one week of virus challenge; or if they had been enrolled in a previous study of RSV vaccination.\n\n### 2.2.1. RSV inoculation\n\nIn the first study, subjects were stratified by serum neutralizing antibody titer to insure an equal distribution of serum neutralizing antibody titers in each group. The subjects were randomly assigned to receive either RSV A2 at high dose (4.7 log10 TCID50 of A2 in 25% sucrose or a 1:2 dilution), or low dose (3.7 log10 TCID50 of A2 in 25% sucrose or a 1:20 dilution) of virus, or a placebo control (25% sucrose alone) intranasally, in a double blind manner. Based on the results of this study, a second study was conducted, in which subjects were pre-selected for neutralizing antibody titers of less than 9.36 log2 titer, and inoculated with 4.7 log10 "
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "In the first study, a total of 36 healthy young adults were inoculated with virus or placebo. Seven of the 14 subjects (50%) challenged with the high dose (4.7 log10 TCID50) and 3 of 14 (21%) challenged with the low dose (3.7 log10 TCID50) RSV shed virus as determined by virus culture (Table 1). None of the eight placebo recipients shed virus. Although the numbers were small, there was no obvious difference in the mean day of shedding onset or in the peak nasal wash virus titer between those inoculated with high-dose or low-dose virus (data not shown). Three of 14 (21%) in the high-dose group and 4 of 14 (28%) in the low-dose group had a four-fold or greater rise in RSV antibody as measured by serum neutralization or IgG to RSV antigens by EIA. Thus, the number of subjects infected, as defined by a four-fold rise in serum antibody or viral shedding by culture was 8 of 14 and 5 of 14 in the high- and low-dose groups, respectively, and 0 of 8 in the placebo group. Although respiratory symptoms were seen following\n\nchallenge, there was no difference in respiratory symptom scores, peak mucus weights, or frequency of abnormal tympanometry between the infected and non-infected subjects in either the high-dose or low-dose groups. There were no correlations between virus shedding and respiratory symptoms, nasal mucus weights or the results of tympanometry. None of the subjects developed severe illnesses or lower respiratory tract symptoms.\n\nAlthough the frequency of infection was slightly greater in the high dose group, the difference was not statistically significant. However, there was a significant difference in pre-inoculation RSV-specific antibody titers among those who were subsequently infected and those who remained uninfected, regardless of dose given. (Table 2) Infected subjects had statistically lower serum neutralizing (MNA) titers (9.5 log2 versus 10.6, _P_ = 0.04) and serum IgG titers to F protein (15.2 log2 versus 16.4, _P_ = 0.02) than uninfected subjects. Although infected subjects also had lower pre-inoculation serum IgG titers to the G protein and lower nasal IgA titers to F and G proteins than uninfected subjects, these differences were not statistically significant. The relationship of MNA titer and susceptibility to infection is shown in Fig. 1. A serum MNA titer of \u226410.36 log2 provided the best predictor of susceptibility to infection, as challenge of subjects with MNA titers above this value resulted in only a marginal increase in the number of infected\n\n**Table 1.** \n\nInduction of respiratory illness, viral shedding and antibody response by administration of high or low dose RSV A2 in study 1\n\n|Inoculum dose(log10 TCID50)|Infectionstatus+|_N_|No. (%) withrespiratoryillness++|Peak mucuswt. (gm)\u2217|No. (%)abnormaltympan-ometry|No. (%)sheddingvirus|No. (%) withseroresponse\u2217\u2217|\n|---|---|---|---|---|---|---|---|\n|4.7|Infected|8|3 (38)|2.7 \u00b1 1.7|6 (75)|7 (50)|3 (21)|\n||Non-infected|6|3 (50)|3.5 \u00b1 2.7|5 (71)|0|0|\n|3.7|Infected|5|3 (40)|4.3"
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Materials and methods"
+        },
+        "result": "### 2.1. Challenge virus\n\nThe challenge pool evaluated in these studies consists of RSV A2 (group A), and was prepared under GMP conditions by Walter Reed Army Institute of Research (WRAIR) under contract to the National Institute of Allergy and Infectious Diseases (NIAID). The inoculum was prepared from a virus stock initially isolated from a child in Melbourne, Australia in 1961 and passaged six times in human embryonic kidney cells at 37\u25e6 C, nine times in primary calf kidney cells at 37\u25e6 C and once at 35\u25e6 C. The virus was then biologically cloned by plaque-to-plaque passage in calf kidney cells, passaged four times in primary bovine embryonic kidney cells\n\n0166-3542/$ \u2013 see front matter \u00a9 2004 Elsevier B.V. All rights reserved. doi:10.1016/j.antiviral.2004.04.005\n\nat 35\u25e6 C and five times in MRC-5 cells at 32\u25e6 C. Finally, the virus pool was expanded by three passages in Vero cells, and formulated in 25% sucrose in phosphate buffered saline (PBS) to preserve stability. (Gupta et al., 1996) The final product was tested for adventitious agents and the identity of the virus as A2 RSV confirmed by partial sequence analysis of the G protein. (personal communication Larry Anderson) The final pool contained a titer of 105 TCID50 per mL and was kept at minus 80\u25e6 C until immediately before use.\n\n### 2.2. Subjects\n\nTwo studies were performed, the first in May 2001 and the second in May 2002. The absence of RSV in the community was determined by community surveillance. Subjects were healthy young adults between 18 and 45 years of age. Subjects were excluded from participation if they had: (1) chronic medical conditions requiring follow up within the past 6 months; (2) a history of asthma or other lung conditions; (3) serologic evidence of active HIV, hepatitis C virus, or hepatitis B virus infection; (4) abnormal renal or hepatic laboratory results or glucose intolerance; (5) use of medications likely to interfere with responses to infection (i.e. anti-inflammatory or anti-pyretic drugs); (6) close contact with high-risk persons including children aged less than two or immunocompromised persons; (7) immunosuppressive illness or pregnancy; (8) an acute respiratory illness or fever within one week of virus challenge; or if they had been enrolled in a previous study of RSV vaccination.\n\n### 2.2.1. RSV inoculation\n\nIn the first study, subjects were stratified by serum neutralizing antibody titer to insure an equal distribution of serum neutralizing antibody titers in each group. The subjects were randomly assigned to receive either RSV A2 at high dose (4.7 log10 TCID50 of A2 in 25% sucrose or a 1:2 dilution), or low dose (3.7 log10 TCID50 of A2 in 25% sucrose or a 1:20 dilution) of virus, or a placebo control (25% sucrose alone) intranasally, in a double blind manner. Based on the results of this study, a second study was conducted, in which subjects were pre-selected for neutralizing antibody titers of less than 9.36 log2 titer, and inoculated with 4.7 log10 "
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "In the first study, a total of 36 healthy young adults were inoculated with virus or placebo. Seven of the 14 subjects (50%) challenged with the high dose (4.7 log10 TCID50) and 3 of 14 (21%) challenged with the low dose (3.7 log10 TCID50) RSV shed virus as determined by virus culture (Table 1). None of the eight placebo recipients shed virus. Although the numbers were small, there was no obvious difference in the mean day of shedding onset or in the peak nasal wash virus titer between those inoculated with high-dose or low-dose virus (data not shown). Three of 14 (21%) in the high-dose group and 4 of 14 (28%) in the low-dose group had a four-fold or greater rise in RSV antibody as measured by serum neutralization or IgG to RSV antigens by EIA. Thus, the number of subjects infected, as defined by a four-fold rise in serum antibody or viral shedding by culture was 8 of 14 and 5 of 14 in the high- and low-dose groups, respectively, and 0 of 8 in the placebo group. Although respiratory symptoms were seen following\n\nchallenge, there was no difference in respiratory symptom scores, peak mucus weights, or frequency of abnormal tympanometry between the infected and non-infected subjects in either the high-dose or low-dose groups. There were no correlations between virus shedding and respiratory symptoms, nasal mucus weights or the results of tympanometry. None of the subjects developed severe illnesses or lower respiratory tract symptoms.\n\nAlthough the frequency of infection was slightly greater in the high dose group, the difference was not statistically significant. However, there was a significant difference in pre-inoculation RSV-specific antibody titers among those who were subsequently infected and those who remained uninfected, regardless of dose given. (Table 2) Infected subjects had statistically lower serum neutralizing (MNA) titers (9.5 log2 versus 10.6, _P_ = 0.04) and serum IgG titers to F protein (15.2 log2 versus 16.4, _P_ = 0.02) than uninfected subjects. Although infected subjects also had lower pre-inoculation serum IgG titers to the G protein and lower nasal IgA titers to F and G proteins than uninfected subjects, these differences were not statistically significant. The relationship of MNA titer and susceptibility to infection is shown in Fig. 1. A serum MNA titer of \u226410.36 log2 provided the best predictor of susceptibility to infection, as challenge of subjects with MNA titers above this value resulted in only a marginal increase in the number of infected\n\n**Table 1.** \n\nInduction of respiratory illness, viral shedding and antibody response by administration of high or low dose RSV A2 in study 1\n\n|Inoculum dose(log10 TCID50)|Infectionstatus+|_N_|No. (%) withrespiratoryillness++|Peak mucuswt. (gm)\u2217|No. (%)abnormaltympan-ometry|No. (%)sheddingvirus|No. (%) withseroresponse\u2217\u2217|\n|---|---|---|---|---|---|---|---|\n|4.7|Infected|8|3 (38)|2.7 \u00b1 1.7|6 (75)|7 (50)|3 (21)|\n||Non-infected|6|3 (50)|3.5 \u00b1 2.7|5 (71)|0|0|\n|3.7|Infected|5|3 (40)|4.3"
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level longitudinal data virus shedding TimeDays BiomarkerQuantity AssayType Units IndivID IndivSpecies"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-0-7",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Materials and methods"
+        },
+        "result": "### 2.1. Challenge virus\n\nThe challenge pool evaluated in these studies consists of RSV A2 (group A), and was prepared under GMP conditions by Walter Reed Army Institute of Research (WRAIR) under contract to the National Institute of Allergy and Infectious Diseases (NIAID). The inoculum was prepared from a virus stock initially isolated from a child in Melbourne, Australia in 1961 and passaged six times in human embryonic kidney cells at 37\u25e6 C, nine times in primary calf kidney cells at 37\u25e6 C and once at 35\u25e6 C. The virus was then biologically cloned by plaque-to-plaque passage in calf kidney cells, passaged four times in primary bovine embryonic kidney cells\n\n0166-3542/$ \u2013 see front matter \u00a9 2004 Elsevier B.V. All rights reserved. doi:10.1016/j.antiviral.2004.04.005\n\nat 35\u25e6 C and five times in MRC-5 cells at 32\u25e6 C. Finally, the virus pool was expanded by three passages in Vero cells, and formulated in 25% sucrose in phosphate buffered saline (PBS) to preserve stability. (Gupta et al., 1996) The final product was tested for adventitious agents and the identity of the virus as A2 RSV confirmed by partial sequence analysis of the G protein. (personal communication Larry Anderson) The final pool contained a titer of 105 TCID50 per mL and was kept at minus 80\u25e6 C until immediately before use.\n\n### 2.2. Subjects\n\nTwo studies were performed, the first in May 2001 and the second in May 2002. The absence of RSV in the community was determined by community surveillance. Subjects were healthy young adults between 18 and 45 years of age. Subjects were excluded from participation if they had: (1) chronic medical conditions requiring follow up within the past 6 months; (2) a history of asthma or other lung conditions; (3) serologic evidence of active HIV, hepatitis C virus, or hepatitis B virus infection; (4) abnormal renal or hepatic laboratory results or glucose intolerance; (5) use of medications likely to interfere with responses to infection (i.e. anti-inflammatory or anti-pyretic drugs); (6) close contact with high-risk persons including children aged less than two or immunocompromised persons; (7) immunosuppressive illness or pregnancy; (8) an acute respiratory illness or fever within one week of virus challenge; or if they had been enrolled in a previous study of RSV vaccination.\n\n### 2.2.1. RSV inoculation\n\nIn the first study, subjects were stratified by serum neutralizing antibody titer to insure an equal distribution of serum neutralizing antibody titers in each group. The subjects were randomly assigned to receive either RSV A2 at high dose (4.7 log10 TCID50 of A2 in 25% sucrose or a 1:2 dilution), or low dose (3.7 log10 TCID50 of A2 in 25% sucrose or a 1:20 dilution) of virus, or a placebo control (25% sucrose alone) intranasally, in a double blind manner. Based on the results of this study, a second study was conducted, in which subjects were pre-selected for neutralizing antibody titers of less than 9.36 log2 titer, and inoculated with 4.7 log10 "
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/j.antiviral.2004.04.005",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "table",
+              "section": "Materials and methods",
+              "table": "Table 2",
+              "relevance_quote": "Table 2."
+            },
+            {
+              "source_id": "paper-1",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 1",
+              "relevance_quote": "Table 1."
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Relationship between pre-inoculation serum neutralizing antibody titer and rate of virus shedding. The graph shows the cumulative number of subjects at each MNA titer who shed virus or were infected. Infection is defined as virus shedding or a \u2265four-fold response in serum antibody. Most subjects who shed virus had pre-inoculation neutralizing antibody titers: \u2264log2 10.36."
+            },
+            {
+              "source_id": "paper-3",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 3",
+              "relevance_quote": "Table 3."
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Graphic relationship of mean viral titer to mean symptom score and mucus weight in 12 subjects who shed virus following after inoculation with high dose 4.7 log10 TCID50. Both symptom scores and mucus weight were temporally associated with virus shedding. Correlation coefficients between titer of virus shed and respiratory symptom score and mucus secretion were 0.50 ( _P_ = 0.07) and 0"
+            },
+            {
+              "source_id": "paper-5",
+              "format": "table",
+              "section": "Discussion",
+              "table": "Table 4",
+              "relevance_quote": "Table 4."
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-inspect-2",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Graphic relationship of mean viral titer to mean symptom score and mucus weight in 12 subjects who shed virus following after inoculation with high dose 4.7 log10 TCID50. Both symptom scores and mucus weight were temporally associated with virus shedding. Correlation coefficients between titer of virus shed and respiratory symptom score and mucus secretion were 0.50 ( _P_ = 0.07) and 0",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": ""
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1016_j_antiviral_2004_04_005",
+            "section": "Results",
+            "figure": "Figure 2"
+          },
+          "visual_inspection": {
+            "status": "rejected",
+            "reasons": [
+              "individual trajectories: no"
+            ],
+            "model": "qwen3.8:latest",
+            "answer": {
+              "figure_found": true,
+              "plot_type": "values_over_time",
+              "x_axis_label": "Day",
+              "x_axis_units": "",
+              "y_axis_label": "Virus Titer (log10 TCID 50/ml)",
+              "y_axis_units": "log10 TCID 50/ml",
+              "axes_readable": "yes",
+              "measured_observations": "yes",
+              "individual_trajectories": "no",
+              "digitizable": "yes",
+              "approx_individual_series": 0,
+              "panels": "Single panel with dual y-axes",
+              "notes": "The figure shows mean values over time for virus titer, symptom score, and mucus weight in 12 subjects. Error bars are present, indicating variability, but individual trajectories are not plotted."
+            },
+            "image": {
+              "pdf_sha256": "487b3af7f0b32e38c4be400d47a4240e32b5e3f441463856248796e9665d351c",
+              "page": 5,
+              "region": "figure_crop",
+              "clip": [
+                30.3,
+                58.0,
+                556.5,
+                291.5
+              ],
+              "image_sha256": "2abc57bd4bd8e65902e6d84379e56821f1092e761b3c768b179465df7dc49172"
+            }
+          },
+          "reason": "visual inspection: individual trajectories: no"
+        }
+      },
+      {
+        "id": "reader-1-1",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "granularity of measurements pathogen shedding frequency levels"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-2",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Introduction",
+          "Materials and methods",
+          "Results",
+          "Discussion",
+          "Acknowledgements",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-1-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Materials and methods"
+        },
+        "result": "### 2.1. Challenge virus\n\nThe challenge pool evaluated in these studies consists of RSV A2 (group A), and was prepared under GMP conditions by Walter Reed Army Institute of Research (WRAIR) under contract to the National Institute of Allergy and Infectious Diseases (NIAID). The inoculum was prepared from a virus stock initially isolated from a child in Melbourne, Australia in 1961 and passaged six times in human embryonic kidney cells at 37\u25e6 C, nine times in primary calf kidney cells at 37\u25e6 C and once at 35\u25e6 C. The virus was then biologically cloned by plaque-to-plaque passage in calf kidney cells, passaged four times in primary bovine embryonic kidney cells\n\n0166-3542/$ \u2013 see front matter \u00a9 2004 Elsevier B.V. All rights reserved. doi:10.1016/j.antiviral.2004.04.005\n\nat 35\u25e6 C and five times in MRC-5 cells at 32\u25e6 C. Finally, the virus pool was expanded by three passages in Vero cells, and formulated in 25% sucrose in phosphate buffered saline (PBS) to preserve stability. (Gupta et al., 1996) The final product was tested for adventitious agents and the identity of the virus as A2 RSV confirmed by partial sequence analysis of the G protein. (personal communication Larry Anderson) The final pool contained a titer of 105 TCID50 per mL and was kept at minus 80\u25e6 C until immediately before use.\n\n### 2.2. Subjects\n\nTwo studies were performed, the first in May 2001 and the second in May 2002. The absence of RSV in the community was determined by community surveillance. Subjects were healthy young adults between 18 and 45 years of age. Subjects were excluded from participation if they had: (1) chronic medical conditions requiring follow up within the past 6 months; (2) a history of asthma or other lung conditions; (3) serologic evidence of active HIV, hepatitis C virus, or hepatitis B virus infection; (4) abnormal renal or hepatic laboratory results or glucose intolerance; (5) use of medications likely to interfere with responses to infection (i.e. anti-inflammatory or anti-pyretic drugs); (6) close contact with high-risk persons including children aged less than two or immunocompromised persons; (7) immunosuppressive illness or pregnancy; (8) an acute respiratory illness or fever within one week of virus challenge; or if they had been enrolled in a previous study of RSV vaccination.\n\n### 2.2.1. RSV inoculation\n\nIn the first study, subjects were stratified by serum neutralizing antibody titer to insure an equal distribution of serum neutralizing antibody titers in each group. The subjects were randomly assigned to receive either RSV A2 at high dose (4.7 log10 TCID50 of A2 in 25% sucrose or a 1:2 dilution), or low dose (3.7 log10 TCID50 of A2 in 25% sucrose or a 1:20 dilution) of virus, or a placebo control (25% sucrose alone) intranasally, in a double blind manner. Based on the results of this study, a second study was conducted, in which subjects were pre-selected for neutralizing antibody titers of less than 9.36 log2 titer, and inoculated with 4.7 log10 "
+      },
+      {
+        "id": "reader-1-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "In the first study, a total of 36 healthy young adults were inoculated with virus or placebo. Seven of the 14 subjects (50%) challenged with the high dose (4.7 log10 TCID50) and 3 of 14 (21%) challenged with the low dose (3.7 log10 TCID50) RSV shed virus as determined by virus culture (Table 1). None of the eight placebo recipients shed virus. Although the numbers were small, there was no obvious difference in the mean day of shedding onset or in the peak nasal wash virus titer between those inoculated with high-dose or low-dose virus (data not shown). Three of 14 (21%) in the high-dose group and 4 of 14 (28%) in the low-dose group had a four-fold or greater rise in RSV antibody as measured by serum neutralization or IgG to RSV antigens by EIA. Thus, the number of subjects infected, as defined by a four-fold rise in serum antibody or viral shedding by culture was 8 of 14 and 5 of 14 in the high- and low-dose groups, respectively, and 0 of 8 in the placebo group. Although respiratory symptoms were seen following\n\nchallenge, there was no difference in respiratory symptom scores, peak mucus weights, or frequency of abnormal tympanometry between the infected and non-infected subjects in either the high-dose or low-dose groups. There were no correlations between virus shedding and respiratory symptoms, nasal mucus weights or the results of tympanometry. None of the subjects developed severe illnesses or lower respiratory tract symptoms.\n\nAlthough the frequency of infection was slightly greater in the high dose group, the difference was not statistically significant. However, there was a significant difference in pre-inoculation RSV-specific antibody titers among those who were subsequently infected and those who remained uninfected, regardless of dose given. (Table 2) Infected subjects had statistically lower serum neutralizing (MNA) titers (9.5 log2 versus 10.6, _P_ = 0.04) and serum IgG titers to F protein (15.2 log2 versus 16.4, _P_ = 0.02) than uninfected subjects. Although infected subjects also had lower pre-inoculation serum IgG titers to the G protein and lower nasal IgA titers to F and G proteins than uninfected subjects, these differences were not statistically significant. The relationship of MNA titer and susceptibility to infection is shown in Fig. 1. A serum MNA titer of \u226410.36 log2 provided the best predictor of susceptibility to infection, as challenge of subjects with MNA titers above this value resulted in only a marginal increase in the number of infected\n\n**Table 1.** \n\nInduction of respiratory illness, viral shedding and antibody response by administration of high or low dose RSV A2 in study 1\n\n|Inoculum dose(log10 TCID50)|Infectionstatus+|_N_|No. (%) withrespiratoryillness++|Peak mucuswt. (gm)\u2217|No. (%)abnormaltympan-ometry|No. (%)sheddingvirus|No. (%) withseroresponse\u2217\u2217|\n|---|---|---|---|---|---|---|---|\n|4.7|Infected|8|3 (38)|2.7 \u00b1 1.7|6 (75)|7 (50)|3 (21)|\n||Non-infected|6|3 (50)|3.5 \u00b1 2.7|5 (71)|0|0|\n|3.7|Infected|5|3 (40)|4.3"
+      },
+      {
+        "id": "reader-1-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Materials and methods"
+        },
+        "result": "### 2.1. Challenge virus\n\nThe challenge pool evaluated in these studies consists of RSV A2 (group A), and was prepared under GMP conditions by Walter Reed Army Institute of Research (WRAIR) under contract to the National Institute of Allergy and Infectious Diseases (NIAID). The inoculum was prepared from a virus stock initially isolated from a child in Melbourne, Australia in 1961 and passaged six times in human embryonic kidney cells at 37\u25e6 C, nine times in primary calf kidney cells at 37\u25e6 C and once at 35\u25e6 C. The virus was then biologically cloned by plaque-to-plaque passage in calf kidney cells, passaged four times in primary bovine embryonic kidney cells\n\n0166-3542/$ \u2013 see front matter \u00a9 2004 Elsevier B.V. All rights reserved. doi:10.1016/j.antiviral.2004.04.005\n\nat 35\u25e6 C and five times in MRC-5 cells at 32\u25e6 C. Finally, the virus pool was expanded by three passages in Vero cells, and formulated in 25% sucrose in phosphate buffered saline (PBS) to preserve stability. (Gupta et al., 1996) The final product was tested for adventitious agents and the identity of the virus as A2 RSV confirmed by partial sequence analysis of the G protein. (personal communication Larry Anderson) The final pool contained a titer of 105 TCID50 per mL and was kept at minus 80\u25e6 C until immediately before use.\n\n### 2.2. Subjects\n\nTwo studies were performed, the first in May 2001 and the second in May 2002. The absence of RSV in the community was determined by community surveillance. Subjects were healthy young adults between 18 and 45 years of age. Subjects were excluded from participation if they had: (1) chronic medical conditions requiring follow up within the past 6 months; (2) a history of asthma or other lung conditions; (3) serologic evidence of active HIV, hepatitis C virus, or hepatitis B virus infection; (4) abnormal renal or hepatic laboratory results or glucose intolerance; (5) use of medications likely to interfere with responses to infection (i.e. anti-inflammatory or anti-pyretic drugs); (6) close contact with high-risk persons including children aged less than two or immunocompromised persons; (7) immunosuppressive illness or pregnancy; (8) an acute respiratory illness or fever within one week of virus challenge; or if they had been enrolled in a previous study of RSV vaccination.\n\n### 2.2.1. RSV inoculation\n\nIn the first study, subjects were stratified by serum neutralizing antibody titer to insure an equal distribution of serum neutralizing antibody titers in each group. The subjects were randomly assigned to receive either RSV A2 at high dose (4.7 log10 TCID50 of A2 in 25% sucrose or a 1:2 dilution), or low dose (3.7 log10 TCID50 of A2 in 25% sucrose or a 1:20 dilution) of virus, or a placebo control (25% sucrose alone) intranasally, in a double blind manner. Based on the results of this study, a second study was conducted, in which subjects were pre-selected for neutralizing antibody titers of less than 9.36 log2 titer, and inoculated with 4.7 log10 "
+      },
+      {
+        "id": "reader-1-6",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "pathogen shedding frequency levels"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-7",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "In the first study, a total of 36 healthy young adults were inoculated with virus or placebo. Seven of the 14 subjects (50%) challenged with the high dose (4.7 log10 TCID50) and 3 of 14 (21%) challenged with the low dose (3.7 log10 TCID50) RSV shed virus as determined by virus culture (Table 1). None of the eight placebo recipients shed virus. Although the numbers were small, there was no obvious difference in the mean day of shedding onset or in the peak nasal wash virus titer between those inoculated with high-dose or low-dose virus (data not shown). Three of 14 (21%) in the high-dose group and 4 of 14 (28%) in the low-dose group had a four-fold or greater rise in RSV antibody as measured by serum neutralization or IgG to RSV antigens by EIA. Thus, the number of subjects infected, as defined by a four-fold rise in serum antibody or viral shedding by culture was 8 of 14 and 5 of 14 in the high- and low-dose groups, respectively, and 0 of 8 in the placebo group. Although respiratory symptoms were seen following\n\nchallenge, there was no difference in respiratory symptom scores, peak mucus weights, or frequency of abnormal tympanometry between the infected and non-infected subjects in either the high-dose or low-dose groups. There were no correlations between virus shedding and respiratory symptoms, nasal mucus weights or the results of tympanometry. None of the subjects developed severe illnesses or lower respiratory tract symptoms.\n\nAlthough the frequency of infection was slightly greater in the high dose group, the difference was not statistically significant. However, there was a significant difference in pre-inoculation RSV-specific antibody titers among those who were subsequently infected and those who remained uninfected, regardless of dose given. (Table 2) Infected subjects had statistically lower serum neutralizing (MNA) titers (9.5 log2 versus 10.6, _P_ = 0.04) and serum IgG titers to F protein (15.2 log2 versus 16.4, _P_ = 0.02) than uninfected subjects. Although infected subjects also had lower pre-inoculation serum IgG titers to the G protein and lower nasal IgA titers to F and G proteins than uninfected subjects, these differences were not statistically significant. The relationship of MNA titer and susceptibility to infection is shown in Fig. 1. A serum MNA titer of \u226410.36 log2 provided the best predictor of susceptibility to infection, as challenge of subjects with MNA titers above this value resulted in only a marginal increase in the number of infected\n\n**Table 1.** \n\nInduction of respiratory illness, viral shedding and antibody response by administration of high or low dose RSV A2 in study 1\n\n|Inoculum dose(log10 TCID50)|Infectionstatus+|_N_|No. (%) withrespiratoryillness++|Peak mucuswt. (gm)\u2217|No. (%)abnormaltympan-ometry|No. (%)sheddingvirus|No. (%) withseroresponse\u2217\u2217|\n|---|---|---|---|---|---|---|---|\n|4.7|Infected|8|3 (38)|2.7 \u00b1 1.7|6 (75)|7 (50)|3 (21)|\n||Non-infected|6|3 (50)|3.5 \u00b1 2.7|5 (71)|0|0|\n|3.7|Infected|5|3 (40)|4.3"
+      },
+      {
+        "id": "reader-1-8",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Materials and methods"
+        },
+        "result": "### 2.1. Challenge virus\n\nThe challenge pool evaluated in these studies consists of RSV A2 (group A), and was prepared under GMP conditions by Walter Reed Army Institute of Research (WRAIR) under contract to the National Institute of Allergy and Infectious Diseases (NIAID). The inoculum was prepared from a virus stock initially isolated from a child in Melbourne, Australia in 1961 and passaged six times in human embryonic kidney cells at 37\u25e6 C, nine times in primary calf kidney cells at 37\u25e6 C and once at 35\u25e6 C. The virus was then biologically cloned by plaque-to-plaque passage in calf kidney cells, passaged four times in primary bovine embryonic kidney cells\n\n0166-3542/$ \u2013 see front matter \u00a9 2004 Elsevier B.V. All rights reserved. doi:10.1016/j.antiviral.2004.04.005\n\nat 35\u25e6 C and five times in MRC-5 cells at 32\u25e6 C. Finally, the virus pool was expanded by three passages in Vero cells, and formulated in 25% sucrose in phosphate buffered saline (PBS) to preserve stability. (Gupta et al., 1996) The final product was tested for adventitious agents and the identity of the virus as A2 RSV confirmed by partial sequence analysis of the G protein. (personal communication Larry Anderson) The final pool contained a titer of 105 TCID50 per mL and was kept at minus 80\u25e6 C until immediately before use.\n\n### 2.2. Subjects\n\nTwo studies were performed, the first in May 2001 and the second in May 2002. The absence of RSV in the community was determined by community surveillance. Subjects were healthy young adults between 18 and 45 years of age. Subjects were excluded from participation if they had: (1) chronic medical conditions requiring follow up within the past 6 months; (2) a history of asthma or other lung conditions; (3) serologic evidence of active HIV, hepatitis C virus, or hepatitis B virus infection; (4) abnormal renal or hepatic laboratory results or glucose intolerance; (5) use of medications likely to interfere with responses to infection (i.e. anti-inflammatory or anti-pyretic drugs); (6) close contact with high-risk persons including children aged less than two or immunocompromised persons; (7) immunosuppressive illness or pregnancy; (8) an acute respiratory illness or fever within one week of virus challenge; or if they had been enrolled in a previous study of RSV vaccination.\n\n### 2.2.1. RSV inoculation\n\nIn the first study, subjects were stratified by serum neutralizing antibody titer to insure an equal distribution of serum neutralizing antibody titers in each group. The subjects were randomly assigned to receive either RSV A2 at high dose (4.7 log10 TCID50 of A2 in 25% sucrose or a 1:2 dilution), or low dose (3.7 log10 TCID50 of A2 in 25% sucrose or a 1:20 dilution) of virus, or a placebo control (25% sucrose alone) intranasally, in a double blind manner. Based on the results of this study, a second study was conducted, in which subjects were pre-selected for neutralizing antibody titers of less than 9.36 log2 titer, and inoculated with 4.7 log10 "
+      }
+    ],
+    "trace": [
+      "router: tier=small (Clear methods, single cohort, explicit data availability statement.) -> full agent loop",
+      "planner: study_type=challenge; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 8 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 7 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 6 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "planner: study_type=challenge; run ['reader']; reflection: The previous attempt failed because the evidence agents did not find sufficient information on the granularity of measurements or the presence of individual identifiers.",
+      "reader: 8 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 6 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "gate: ESCALATE: Required fields unresolved after targeted retries: TimeDays, IndivID; unsupported after re-plans: granularity; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1016_j_antiviral_2004_04_005",
+    "doi": "10.1016/j.antiviral.2004.04.005",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1016/j.antiviral.2004.04.005"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "candidate",
+        "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+        "discovered_from": "https://doi.org/10.1016/j.antiviral.2004.04.005",
+        "error": "dataset URL must use HTTPS on a supported public repository host"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

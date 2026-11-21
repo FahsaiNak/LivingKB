@@ -1,0 +1,33 @@
+{
+  "doi": "10.1093/infdis/jis450",
+  "status": "awaiting_full_text",
+  "preparation": {
+    "doi": "10.1093/infdis/jis450",
+    "paper_id": "10_1093_infdis_jis450",
+    "title": "Longitudinal study of influenza molecular viral shedding in Hutterite communities",
+    "delivered": false,
+    "routes_available": [
+      "publisher_pdf"
+    ],
+    "attempts": [
+      {
+        "route": "publisher_pdf",
+        "failure_type": "download_blocked",
+        "error": "ValueError: HTTP 403 from https://doi.org/10.1093/infdis/jis450"
+      }
+    ],
+    "failure_types": [
+      "download_blocked"
+    ],
+    "reason": "available full-text routes exhausted; see attempts",
+    "cached": false,
+    "requested_doi": "10.1093/infdis/jis450",
+    "version_checks": [],
+    "status": "awaiting_full_text",
+    "human_request_file": "/gpfs/alpine1/scratch/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1093_infdis_jis450.json",
+    "human_question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision)."
+  },
+  "record": null,
+  "data_acquisition": null,
+  "error": "available full-text routes exhausted; see attempts"
+}

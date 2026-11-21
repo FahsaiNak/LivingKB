@@ -1,0 +1,893 @@
+{
+  "doi": "10.1016/s2666-5247(23)00005-8",
+  "status": "screened",
+  "preparation": {
+    "doi": "10.1016/s2666-5247(23)00005-8",
+    "paper_id": "10_1016_s2666_5247_23_00005_8",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.1016/s2666-5247(23)00005-8",
+    "version_checks": [],
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1016_s2666_5247_23_00005_8-3a74c730",
+    "created_at": "2026-11-16T03:30:21+00:00",
+    "paper_id": "10_1016_s2666_5247_23_00005_8",
+    "paper": {
+      "doi": "10.1016/s2666-5247(23)00005-8",
+      "title": "SARS-CoV-2 incubation period across variants of concern, individual factors, and circumstances of infection in France: a case series analysis from the ComCor study",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10112864/fullTextXML",
+      "retrieved_at": "2026-11-13T19:39:58Z",
+      "content_hash": "sha256:d4d0315316451849e7b082a045667916430c03afce3d2e7e1fe11aa26018e51b"
+    },
+    "label": {
+      "status": "NA",
+      "derived": "NA",
+      "rule": "R1: not in domain"
+    },
+    "proposed_label": "NA",
+    "final_label": "NA",
+    "review_status": "not_required",
+    "review_reasons": [],
+    "verification_resolution": {
+      "route": "resolved",
+      "tasks": []
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-1"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-1"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "no",
+        "evidence": [
+          {
+            "quote": "Briefly, the ComCor study is a nationwide case-control study of adults aged 18 years or older with a SARS-CoV-2 diagnosis (cases) identified via the Caisse Nationale de l'Assurance Maladie (National Health Insurance Fund) database, which stores all diagnoses of SARS-CoV-2 in France, and control participants (ie, individuals who had never tested positive for SARS-CoV-2 up to February, 2021, when eligibility was broadened to include all adults without ongoing SARS-CoV-2 infection), selec",
+            "section": "Methods",
+            "tool_call_id": "reader-0-1"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "reuses_others",
+        "evidence": [
+          {
+            "quote": "The methods of the ComCor study have been described elsewhere.6, 17, 18 Briefly, the ComCor study is a nationwide case-control study of adults aged 18 years or older with a SARS-CoV-2 diagnosis (cases) identified via the Caisse Nationale de l'Assurance Maladie (National Health Insurance Fund) database, which stores all diagnoses of SARS-CoV-2 in France, and control participants (ie, individuals who had never tested positive for SARS-CoV-2 up to February, 2021, when eligibility was broadened to include all adults without ongoing SARS-CoV-2 infection), selec",
+            "section": "Methods",
+            "tool_call_id": "reader-0-1"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "aggregate",
+        "evidence": [
+          {
+            "quote": "Briefly, the ComCor study is a nationwide case-control study of adults aged 18 years or older with a SARS-CoV-2 diagnosis (cases) identified via the Caisse Nationale de l'Assurance Maladie (National Health Insurance Fund) database, which stores all diagnoses of SARS-CoV-2 in France, and control participants (ie, individuals who had never tested positive for SARS-CoV-2 up to February, 2021, when eligibility was broadened to include all adults without ongoing SARS-CoV-2 infection), selec",
+            "section": "Methods",
+            "tool_call_id": "reader-0-1"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "present"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Demographic data for participants with COVID-19 with identified incubation period and variant",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "This table provides demographic data, not individual-level pathogen kinetics. It includes counts and percentages, not time-series measurements for individual hosts."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** SARS-CoV-2 incubation period by variant, observed and corrected for day 5 to day 9",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "uncertain",
+          "relevance": "uncertain",
+          "reason": "Although this table provides mean incubation periods by variant, it is unclear whether it contains individual-level data. The table headers do not explicitly indicate individual identifiers, making it uncertain whether this is individual or"
+        },
+        {
+          "source_id": "paper-4",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Factors and their association with duration (days) of SARS-CoV-2 incubation period in univariable and multivariable linear regression models",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "This table presents regression model results, not individual-level pathogen kinetics. It includes statistical associations, not time-series measurements for individual hosts."
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Selection of SARS-CoV-2 cases The ComCor case-control study was conducted in France between October, 2020, and February, 2022.",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "This figure describes the study design and inclusion criteria, not individual-level pathogen kinetics. It does not include tabular data with individual identifiers, time, or pathogen measurements."
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** SARS-CoV-2 incubation period by variant responsible for infection, observed and corrected for day 5 to day 9 of incubation Estimation obtained from 20 413 COVID-19 cases included in the ComCor case-control study between October, 2020, and February, 2022, with an identified incubation period and variant. Gamma distribution parameters and probabilities of rounding to the nearest week (ie",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "This figure provides a visual summary of incubation periods by variant, not individual-level pathogen kinetics. It does not include tabular data with individual identifiers, time, or pathogen measurements."
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10112864/bin/mmc1.pdf",
+          "file": "10_1016_s2666_5247_23_00005_8/data/f72dbd89b1d5ff69-mmc1.pdf",
+          "sha256": "0fbcc5336f2eb2b68419f6e51da0167cbd55de2fe5f0c1f740f1fe8100d3118f",
+          "format": ".pdf",
+          "source_id": "file-0",
+          "status": "unsupported_format"
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Demographic data for participants with COVID-19 with identified incubation period and variant",
+          "head": [
+            [
+              "",
+              "",
+              "Participants (n=20 413)"
+            ],
+            [
+              "Health-care worker",
+              "2766 (13\u00b76%)",
+              ""
+            ],
+            [
+              "Sex",
+              "",
+              ""
+            ],
+            [
+              "",
+              "Female",
+              "13 760 (67\u00b74%)"
+            ],
+            [
+              "",
+              "Male",
+              "6653 (32\u00b76%)"
+            ],
+            [
+              "Variant",
+              "",
+              ""
+            ],
+            [
+              "",
+              "Historical",
+              "7539 (36\u00b79%)"
+            ],
+            [
+              "",
+              "Alpha",
+              "5133 (25\u00b71%)"
+            ],
+            [
+              "",
+              "Beta or gamma",
+              "453 (2\u00b72%)"
+            ],
+            [
+              "",
+              "Delta",
+              "4606 (22\u00b76%)"
+            ],
+            [
+              "",
+              "Omicron",
+              "2682 (13\u00b71%)"
+            ],
+            [
+              "Age, years",
+              "",
+              ""
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** SARS-CoV-2 incubation period by variant, observed and corrected for day 5 to day 9",
+          "head": [
+            [
+              "",
+              "N",
+              "Observed, days",
+              "Correction for days 5 to 9, days",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "Mean (95% CI)",
+              "SD",
+              "Mean (95% credible interval)",
+              "SD"
+            ],
+            [
+              "Historical",
+              "7539",
+              "4\u00b761 (4\u00b756\u20134\u00b766)",
+              "2\u00b724",
+              "4\u00b757 (4\u00b752\u20134\u00b762)",
+              "2\u00b722"
+            ],
+            [
+              "Alpha",
+              "5133",
+              "4\u00b796 (4\u00b790\u20135\u00b702)",
+              "2\u00b732",
+              "4\u00b792 (4\u00b785\u20134\u00b798)",
+              "2\u00b731"
+            ],
+            [
+              "Beta or gamma",
+              "453",
+              "5\u00b718 (4\u00b793\u20135\u00b743)",
+              "2\u00b772",
+              "5\u00b715 (4\u00b790\u20135\u00b740)",
+              "2\u00b772"
+            ],
+            [
+              "Delta",
+              "4606",
+              "4\u00b743 (4\u00b736\u20134\u00b749)",
+              "2\u00b719",
+              "4\u00b740 (4\u00b733\u20134\u00b746)",
+              "2\u00b717"
+            ],
+            [
+              "Omicron",
+              "2682",
+              "3\u00b761 (3\u00b755\u20133\u00b768)",
+              "1\u00b782",
+              "3\u00b758 (3\u00b752\u20133\u00b765)",
+              "1\u00b777"
+            ],
+            [
+              "Total",
+              "20 413",
+              "4\u00b754 (4\u00b751\u20134\u00b757)",
+              "2\u00b725",
+              "4\u00b750 (4\u00b747\u20134\u00b753)",
+              "2\u00b723"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-4",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Factors and their association with duration (days) of SARS-CoV-2 incubation period in univariable and multivariable linear regression models",
+          "head": [
+            [
+              "",
+              "Univariable analysis",
+              "Multivariable analysis"
+            ],
+            [
+              "Sex",
+              "",
+              ""
+            ],
+            [
+              "Male",
+              "0 (ref)",
+              "0 (ref)"
+            ],
+            [
+              "Female",
+              "0\u00b704 (\u22120\u00b703 to 0\u00b71)",
+              "0\u00b71 (0\u00b702 to 0\u00b72)"
+            ],
+            [
+              "Variant",
+              "",
+              ""
+            ],
+            [
+              "Historical strain",
+              "0 (ref)",
+              "0 (ref)"
+            ],
+            [
+              "Alpha",
+              "0\u00b73 (0\u00b73 to 0\u00b74)",
+              "0\u00b73 (0\u00b73 to 0\u00b74)"
+            ],
+            [
+              "Beta or gamma",
+              "0\u00b76 (0\u00b73 to 0\u00b78)",
+              "0\u00b76 (0\u00b73 to 0\u00b78)"
+            ],
+            [
+              "Delta",
+              "\u22120\u00b72 (\u22120\u00b73 to \u22120\u00b71)",
+              "\u22120\u00b71 (\u22120\u00b72 to 0\u00b703)"
+            ],
+            [
+              "Omicron",
+              "\u22121\u00b70 (\u22121\u00b71 to \u22120\u00b79)",
+              "\u22120\u00b79 (\u22121\u00b70 to \u22120\u00b77)"
+            ],
+            [
+              "Age, years",
+              "",
+              ""
+            ],
+            [
+              "18\u201329",
+              "0 (ref)",
+              "0 (ref)"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Selection of SARS-CoV-2 cases The ComCor case-control study was conducted in France between October, 2020, and February, 2022.",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** SARS-CoV-2 incubation period by variant responsible for infection, observed and corrected for day 5 to day 9 of incubation Estimation obtained from 20 413 COVID-19 cases included in the ComCor case-control study between October, 2020, and February, 2022, with an identified incubation period and variant. Gamma distribution parameters and probabilities of rounding to the nearest week (ie",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "Health-care worker",
+          "time_column": "2766 (13\u00b76%)",
+          "value_column": "2766 (13\u00b76%)",
+          "reason": "This table provides demographic data, not individual-level pathogen kinetics. It includes counts and percentages, not time-series measurements for individual hosts."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "N",
+          "time_column": "Observed, days",
+          "value_column": "Correction for days 5 to 9, days",
+          "reason": "This table summarizes mean incubation periods by variant, not individual-level pathogen kinetics. It provides aggregated statistics, not time-series measurements for individual hosts."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "This figure provides a visual summary of incubation periods by variant, not individual-level pathogen kinetics. It does not include tabular data with individual identifiers, time, or pathogen measurements."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "other",
+          "id_column": "Univariable analysis",
+          "time_column": "Multivariable analysis",
+          "value_column": "Multivariable analysis",
+          "reason": "This table presents regression model results, not individual-level pathogen kinetics. It includes statistical associations, not time-series measurements for individual hosts."
+        },
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "This figure describes the study design and inclusion criteria, not individual-level pathogen kinetics. It does not include tabular data with individual identifiers, time, or pathogen measurements."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "uncertain",
+          "id_column": "(each column is an individual)",
+          "time_column": "Observed, days",
+          "value_column": "Correction for days 5 to 9, days",
+          "reason": "Although this table provides mean incubation periods by variant, it is unclear whether it contains individual-level data. The table headers do not explicitly indicate individual identifiers, making it uncertain whether this is individual or"
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "candidate",
+            "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+            "discovered_from": "https://doi.org/10.1016/s2666-5247(23)00005-8",
+            "error": "dataset URL must use HTTPS on a supported public repository host"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10112864/bin/mmc1.pdf",
+            "file": "10_1016_s2666_5247_23_00005_8/data/f72dbd89b1d5ff69-mmc1.pdf",
+            "sha256": "0fbcc5336f2eb2b68419f6e51da0167cbd55de2fe5f0c1f740f1fe8100d3118f",
+            "format": ".pdf",
+            "source_id": "file-0"
+          },
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Selection of SARS-CoV-2 cases The ComCor case-control study was conducted in France between October, 2020, and February, 2022."
+          },
+          {
+            "source_id": "paper-1",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** Demographic data for participants with COVID-19 with identified incubation period and variant"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 2",
+            "relevance_quote": "Table 2.** SARS-CoV-2 incubation period by variant, observed and corrected for day 5 to day 9"
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** SARS-CoV-2 incubation period by variant responsible for infection, observed and corrected for day 5 to day 9 of incubation Estimation obtained from 20 413 COVID-19 cases included in the ComCor case-control study between October, 2020, and February, 2022, with an identified incubation period and variant. Gamma distribution parameters and probabilities of rounding to the nearest week (ie"
+          },
+          {
+            "source_id": "paper-4",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 3",
+            "relevance_quote": "Table 3.** Factors and their association with duration (days) of SARS-CoV-2 incubation period in univariable and multivariable linear regression models"
+          }
+        ]
+      },
+      "last_replan": 0,
+      "last_new_previews": 5,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+          "discovered_from": "https://doi.org/10.1016/s2666-5247(23)00005-8",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {},
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "The study is a case-control analysis using administrative health insurance data. While individuals are distinct in the source database, the paper describes a case series analysis of incubation periods and individual factors. It does not aim",
+        "evidence": [
+          {
+            "quote": "Briefly, the ComCor study is a nationwide case-control study of adults aged 18 years or older with a SARS-CoV-2 diagnosis (cases) identified via the Caisse Nationale de l'Assurance Maladie (National Health Insurance Fund) database, which stores all diagnoses of SARS-CoV-2 in France, and control participants (ie, individuals who had never tested positive for SARS-CoV-2 up to February, 2021, when eligibility was broadened to include all adults without ongoing SARS-CoV-2 infection), selec",
+            "section": "Methods",
+            "tool_call_id": "reader-0-1"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {},
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "ineligible",
+        "label": "NA",
+        "rule": "R1: not in domain",
+        "deciding": [
+          "in_domain"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [],
+      "stop_reason": "no_remaining_targeted_gap"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing"
+    ],
+    "confidence": {
+      "score": 1.0,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 0,
+        "critic_agreed": true,
+        "unsupported_facts": 0,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": false,
+      "reasons": [],
+      "question": null,
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "large",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3.6:27b",
+        "locator": "qwen3:14b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 12,
+      "by_model": {
+        "qwen3:8b": 1,
+        "qwen3:14b": 6,
+        "qwen3.6:27b": 4,
+        "gpt-oss:20b": 1
+      },
+      "prompt_tokens": 51233,
+      "output_tokens": 3283,
+      "seconds": 143.57350277900696
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 0,
+      "reflections": [],
+      "debate": [
+        {
+          "round": 0,
+          "cycle": 0,
+          "critic": [
+            {
+              "fact": "in_domain",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "Briefly, the ComCor study is a nationwide case-control study of adults aged 18 years or older with a SARS-CoV-2 diagnosis (cases) identified via the Caisse Nationale de l'Assurance Maladie (National Health Insurance Fund) database, which stores all diagnoses of SARS-CoV-2 in France, and control participants (ie, individuals who had never tested positive for SARS-CoV-2 up to February, 2021, when eligibility was broadened to include all adults without ongoing SARS-CoV-2 infection), selected from a representative panel of the French population by Ipsos, a market and opinion research company.",
+                  "section": "Methods",
+                  "tool_call_id": "locator-0-2"
+                }
+              ],
+              "argument": "The study explicitly measures SARS-CoV-2 infection status and incubation period in individual participants, satisfying the pathogen\u2011kinetics domain."
+            },
+            {
+              "fact": "empirical",
+              "position": "agree",
+              "proposed_value": "new_data",
+              "evidence": [
+                {
+                  "quote": "For this case series analysis of the ComCor study, we only analysed people who had SARS-CoV-2 after a single encounter with a known index case (ie, cases, not controls) between Oct 27, 2020 and Feb 4, 2022.",
+                  "section": "Methods",
+                  "tool_call_id": "locator-0-2"
+                }
+              ],
+              "argument": "The authors collected new, primary data from participants rather than performing only modeling or re\u2011analysis of existing datasets."
+            },
+            {
+              "fact": "granularity",
+              "position": "agree",
+              "proposed_value": "individual_single_timepoint",
+              "evidence": [
+                {
+                  "quote": "The incubation period was defined as the number of days from contact with the index case to symptom onset.",
+                  "section": "Methods",
+                  "tool_call_id": "locator-0-2"
+                }
+              ],
+              "argument": "Each participant contributes a single incubation\u2011period observation; there are no repeated longitudinal measurements per individual."
+            },
+            {
+              "fact": "data_exists",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "The participant data (with identifiers) of this study are available from the French National Health Insurance Fund and from Ipsos. Restrictions apply to the availability of these data, which were used under authorised agreement for this study by the French data protection authority Commission Nationale de l'Informatique et des Libert\u00e9s (CNIL).",
+                  "section": "Data availability",
+                  "tool_call_id": "locator-0-1"
+                }
+              ],
+              "argument": "The paper states that the underlying data exist and are accessible under restriction, satisfying the data_exists criterion."
+            },
+            {
+              "fact": "access",
+              "position": "agree",
+              "proposed_value": "on_request",
+              "evidence": [
+                {
+                  "quote": "The participant data (with identifiers) of this study are available from the French National Health Insurance Fund and from Ipsos. Restrictions apply to the availability of these data, which were used under authorised agreement for this study by the French data protection authority Commission Nationale de l'Informatique et des Libert\u00e9s (CNIL).",
+                  "section": "Data availability",
+                  "tool_call_id": "locator-0-1"
+                }
+              ],
+              "argument": "Access requires prior authorization from CNIL, i.e., data are not publicly available but can be obtained on request."
+            },
+            {
+              "fact": "kb_relation",
+              "position": "agree",
+              "proposed_value": "unknown",
+              "evidence": [
+                {
+                  "quote": "The participant data (with identifiers) of this study are available from the French National Health Insurance Fund and from Ipsos. Restrictions apply to the availability of these data, which were used under authorised agreement for this study by the French data protection authority Commission Nationale de l'Informatique et des Libert\u00e9s (CNIL).",
+                  "section": "Data availability",
+                  "tool_call_id": "locator-0-1"
+                }
+              ],
+              "argument": "No explicit link to a knowledge\u2011base entry is provided; therefore the relation to the KB is unknown."
+            }
+          ]
+        }
+      ]
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Abstract"
+        },
+        "result": "**Background.** The incubation period of SARS-CoV-2 has been estimated for the known variants of concern. However, differences in study designs and settings make comparing variants difficult. We aimed to estimate the incubation period for each variant of concern compared with the historical strain within a unique and large study to identify individual factors and circumstances associated with its duration.\n\n**Methods.** In this case series analysis, we included participants (aged \u226518 years) of the ComCor case-control study in France who had a SARS-CoV-2 diagnosis between Oct 27, 2020, and Feb 4, 2022. Eligible participants were those who had the historical strain or a variant of concern during a single encounter with a known index case who was symptomatic and for whom the incubation period could be established, those who reported doing a reverse-transcription-PCR (RT-PCR) test, and those who were symptomatic by study completion. Sociodemographic and clinical characteristics, exposure information, circumstances of infection, and COVID-19 vaccination details were obtained via an online questionnaire, and variants were established through variant typing after RT-PCR testing or by matching the time that a positive test was reported with the predominance of a specific variant. We used multivariable linear regression to identify factors associated with the duration of the incubation period (defined as the number of days from contact with the index case to symptom onset).\n\n**Findings.** 20 413 participants were eligible for inclusion in this study. Mean incubation period varied across variants: 4\u00b796 days (95% CI 4\u00b790\u20135\u00b702) for alpha (B.1.1.7), 5\u00b718 days (4\u00b793\u20135\u00b743) for beta (B.1.351) and gamma (P.1), 4\u00b743 days (4\u00b736\u20134\u00b749) for delta (B.1.617.2), and 3\u00b761 days (3\u00b755\u20133\u00b768) for omicron (B.1.1.529) compared with 4\u00b761 days (4\u00b756\u20134\u00b766) for the historical strain. Participants with omicron had a shorter incubation period than participants with the historical strain (\u20130\u00b79 days, 95% CI \u20131\u00b70 to \u20130\u00b77). The incubation period increased with age (participants aged \u226570 years had an incubation period 0\u00b74 days [0\u00b72 to 0\u00b76] longer than participants aged 18\u201329 years), in female participants (by 0\u00b71 days, 0\u00b70 to 0\u00b72), and in those who wore a mask during contact with the index case (by 0\u00b72 days, 0\u00b71 to 0\u00b74), and was reduced in those for whom the index case was symptomatic (\u20130\u00b71 days, \u20130\u00b72 to \u20130\u00b71). These data were robust to sensitivity analyses correcting for an over-reporting of incubation periods of 7 days.\n\n**Interpretation.** SARS-CoV-2 incubation period is notably reduced in omicron cases compared with all other variants of concern, in young people, after transmission from a symptomatic index case, after transmission to a maskless secondary case, and (to a lesser extent) in men. These findings can inform future COVID-19 contact-tracing strategies and modelling.\n\n**Funding.** Institut Pasteur, the French National Agency for AIDS Research\u2013Emerging Infectious Diseases, Fond"
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Study design and participants\n\nThe methods of the ComCor study have been described elsewhere.6, 17, 18 Briefly, the ComCor study is a nationwide case-control study of adults aged 18 years or older with a SARS-CoV-2 diagnosis (cases) identified via the Caisse Nationale de l'Assurance Maladie (National Health Insurance Fund) database, which stores all diagnoses of SARS-CoV-2 in France, and control participants (ie, individuals who had never tested positive for SARS-CoV-2 up to February, 2021, when eligibility was broadened to include all adults without ongoing SARS-CoV-2 infection), selected from a representative panel of the French population by Ipsos, a market and opinion research company. Participants receive information about the study online before completing a questionnaire.\n\nFor this case series analysis of the ComCor study, we only analysed people who had SARS-CoV-2 after a single encounter with a known index case (ie, cases, not controls) between Oct 27, 2020, and Feb 4, 2022. We excluded participants who tested positive for SARS-CoV-2 after intrahousehold transmission (they were assumed to have had repeated contact with the index case, preventing the incubation period from being established), had an incubation period that could not be defined (including those who were asymptomatic by study completion), had an incubation period longer than 15 days,1, 3, 19 did not report doing a reverse-transcription-PCR (RT-PCR) test, or had an unidentified or non-variant-of-concern non-historical strain of SARS-CoV-2 and tested positive outside periods of large predominance of one strain.\n\nFor cases included in our analysis, the incubation period was defined as the number of days from contact with the index case to symptom onset.\n\nWe obtained informed consent from all participants. The ComCor study received ethical approval from Comit\u00e9 de Protection des Personnes Sud Ouest et Outre Mer (the Committee for the Protection of Persons South West and Overseas) on Sept 21, 2020. The data protection authority Commission Nationale de l'Informatique et des Libert\u00e9s (the National Commission on Informatics and Liberty) authorised the processing of ComCor study data on Oct 21, 2020. The ComCor study is registered with ClinicalTrials.gov (http://ClinicalTrials.gov) (NCT04607941).\n\n### Procedures\n\nSociodemographic characteristics, exposure information, circumstances of infection if the index case was identified, testing (ie, RT-PCR or supervised rapid antigen test, not self-tests), COVID-19 vaccination details, smoking status, information about underlying health conditions (eg, diabetes, chronic respiratory disease, hypertension, or coronary artery disease), and BMI were obtained via the online questionnaire between Oct 27, 2020, and Feb 4, 2022 (appendix p 12). Sex data were self-reported, with the options \u201cFemale\u201d or \u201cMale\u201d provided.\n\nVariants were established either through variant typing after RT-PCR testing, or by matching the time that a positive test was rep"
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Study design and participants\n\nThe methods of the ComCor study have been described elsewhere.6, 17, 18 Briefly, the ComCor study is a nationwide case-control study of adults aged 18 years or older with a SARS-CoV-2 diagnosis (cases) identified via the Caisse Nationale de l'Assurance Maladie (National Health Insurance Fund) database, which stores all diagnoses of SARS-CoV-2 in France, and control participants (ie, individuals who had never tested positive for SARS-CoV-2 up to February, 2021, when eligibility was broadened to include all adults without ongoing SARS-CoV-2 infection), selected from a representative panel of the French population by Ipsos, a market and opinion research company. Participants receive information about the study online before completing a questionnaire.\n\nFor this case series analysis of the ComCor study, we only analysed people who had SARS-CoV-2 after a single encounter with a known index case (ie, cases, not controls) between Oct 27, 2020, and Feb 4, 2022. We excluded participants who tested positive for SARS-CoV-2 after intrahousehold transmission (they were assumed to have had repeated contact with the index case, preventing the incubation period from being established), had an incubation period that could not be defined (including those who were asymptomatic by study completion), had an incubation period longer than 15 days,1, 3, 19 did not report doing a reverse-transcription-PCR (RT-PCR) test, or had an unidentified or non-variant-of-concern non-historical strain of SARS-CoV-2 and tested positive outside periods of large predominance of one strain.\n\nFor cases included in our analysis, the incubation period was defined as the number of days from contact with the index case to symptom onset.\n\nWe obtained informed consent from all participants. The ComCor study received ethical approval from Comit\u00e9 de Protection des Personnes Sud Ouest et Outre Mer (the Committee for the Protection of Persons South West and Overseas) on Sept 21, 2020. The data protection authority Commission Nationale de l'Informatique et des Libert\u00e9s (the National Commission on Informatics and Liberty) authorised the processing of ComCor study data on Oct 21, 2020. The ComCor study is registered with ClinicalTrials.gov (http://ClinicalTrials.gov) (NCT04607941).\n\n### Procedures\n\nSociodemographic characteristics, exposure information, circumstances of infection if the index case was identified, testing (ie, RT-PCR or supervised rapid antigen test, not self-tests), COVID-19 vaccination details, smoking status, information about underlying health conditions (eg, diabetes, chronic respiratory disease, hypertension, or coronary artery disease), and BMI were obtained via the online questionnaire between Oct 27, 2020, and Feb 4, 2022 (appendix p 12). Sex data were self-reported, with the options \u201cFemale\u201d or \u201cMale\u201d provided.\n\nVariants were established either through variant typing after RT-PCR testing, or by matching the time that a positive test was rep"
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/s2666-5247(23)00005-8",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10112864/bin/mmc1.pdf",
+              "file": "10_1016_s2666_5247_23_00005_8/data/f72dbd89b1d5ff69-mmc1.pdf",
+              "sha256": "0fbcc5336f2eb2b68419f6e51da0167cbd55de2fe5f0c1f740f1fe8100d3118f",
+              "format": ".pdf",
+              "source_id": "file-0"
+            },
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Selection of SARS-CoV-2 cases The ComCor case-control study was conducted in France between October, 2020, and February, 2022."
+            },
+            {
+              "source_id": "paper-1",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Demographic data for participants with COVID-19 with identified incubation period and variant"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 2",
+              "relevance_quote": "Table 2.** SARS-CoV-2 incubation period by variant, observed and corrected for day 5 to day 9"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** SARS-CoV-2 incubation period by variant responsible for infection, observed and corrected for day 5 to day 9 of incubation Estimation obtained from 20 413 COVID-19 cases included in the ComCor case-control study between October, 2020, and February, 2022, with an identified incubation period and variant. Gamma distribution parameters and probabilities of rounding to the nearest week (ie"
+            },
+            {
+              "source_id": "paper-4",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 3",
+              "relevance_quote": "Table 3.** Factors and their association with duration (days) of SARS-CoV-2 incubation period in univariable and multivariable linear regression models"
+            }
+          ]
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=large (Meta-analysis, multiple variants, and complex data handling.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 2 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 1 tool calls -> in_domain=no, empirical=reuses_others, granularity=aggregate",
+      "inspect_data: 5 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain)",
+      "critic: agrees with all label-deciding facts",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain)",
+      "gate: auto-accept"
+    ]
+  },
+  "data_acquisition": null,
+  "error": null
+}

@@ -1,0 +1,3191 @@
+{
+  "doi": "10.1086/652241",
+  "status": "pending_recovery",
+  "preparation": {
+    "doi": "10.1086/652241",
+    "paper_id": "10_1086_652241",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.1086/652241",
+    "version_checks": [],
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1086_652241-1bef933a",
+    "created_at": "2026-11-16T01:53:57+00:00",
+    "paper_id": "10_1086_652241",
+    "paper": {
+      "doi": "10.1086/652241",
+      "title": "Viral Shedding and Clinical Illness in Naturally Acquired Influenza Virus Infections",
+      "is_preprint": false,
+      "version": "author_manuscript",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3060408/fullTextXML",
+      "retrieved_at": "2026-11-13T19:35:28Z",
+      "content_hash": "sha256:5de6b9ce7ee885e2349feb36ea3404669ea99ace2caf9586b55bbe0836c06b41"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: evidence or access verification unresolved"
+    },
+    "proposed_label": null,
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "required_fields",
+        "facts": [
+          "IndivID"
+        ],
+        "detail": "Required fields unresolved after targeted retries: IndivID"
+      },
+      {
+        "code": "unsupported_facts",
+        "facts": [
+          "granularity",
+          "in_domain"
+        ],
+        "detail": "unsupported after re-plans: in_domain, granularity"
+      },
+      {
+        "code": "visual_confirmation",
+        "facts": [
+          "access"
+        ],
+        "detail": "figure location verified; extraction method needs visual confirmation"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "granularity",
+          "in_domain"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "recovery_needed",
+      "tasks": [
+        {
+          "type": "recover_field_evidence",
+          "fields": [
+            "IndivID"
+          ],
+          "status": "queued",
+          "question": "Inspect selected source headers, footnotes and methods for: IndivID."
+        },
+        {
+          "type": "recover_deciding_evidence",
+          "fields": [
+            "granularity",
+            "in_domain"
+          ],
+          "status": "queued",
+          "question": "Retrieve evidence for deciding facts: granularity, in_domain."
+        },
+        {
+          "type": "inspect_figure",
+          "fields": [
+            "access"
+          ],
+          "status": "queued",
+          "question": "Inspect figure axes, units, empirical observations and individual time linkage."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "yes",
+        "owner": "locator",
+        "evidence": [
+          {
+            "tool_call_id": "locator-inspect-2"
+          },
+          {
+            "tool_call_id": "locator-inspect-3"
+          },
+          {
+            "tool_call_id": "locator-inspect-4"
+          },
+          {
+            "tool_call_id": "locator-inspect-5"
+          }
+        ]
+      },
+      "access": {
+        "value": "public",
+        "owner": "locator",
+        "evidence": [
+          {
+            "tool_call_id": "locator-inspect-2"
+          },
+          {
+            "tool_call_id": "locator-inspect-3"
+          },
+          {
+            "tool_call_id": "locator-inspect-4"
+          },
+          {
+            "tool_call_id": "locator-inspect-5"
+          }
+        ]
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "We conducted a community-based study of the effectiveness of face masks and hand hygiene to prevent influenza transmission in households during 2008 [3]. As part of that study, index cases in patients of all ages who presented with \u22652 of a range of signs and symptoms consistent with influenza virus infection were recruited from outpatient clinics and private hospital emergency rooms from January through September 2008.",
+            "section": "Methods",
+            "tool_call_id": "reader-2-1"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "new_data",
+        "evidence": [
+          {
+            "quote": "A positive result for influenza virus infection on a rapid antigen test was used to determine eligibility of the index cases' households for additional follow-up.",
+            "section": "Methods",
+            "tool_call_id": "reader-2-1"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "individual_single_timepoint",
+        "evidence": [
+          {
+            "quote": "We followed up 1015 household contacts in 322 households. A total of 135 (13%) contacts were confirmed with RT-PCR to have influenza virus infection.",
+            "section": "Results",
+            "tool_call_id": "reader-2-6"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "present",
+      "Biomarker": "present",
+      "BiomarkerQuantity": "present",
+      "AssayType": "present",
+      "Units": "present",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "present"
+    },
+    "data_access": {
+      "access": "public",
+      "status": "source_verified",
+      "sources": [
+        {
+          "status": "source_verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1086_652241",
+            "section": "Results",
+            "figure": "Figure 1"
+          },
+          "preview": "Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individuals with influenza B virus ",
+          "extraction_method": "digitize_figure",
+          "method_status": "suggested",
+          "verification_scope": "caption_only",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)",
+          "visual_inspection": {
+            "status": "no_image",
+            "reasons": [
+              "no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet"
+            ]
+          },
+          "evidence_tool_call_id": "locator-inspect-2",
+          "scientific_relevance": "relevant",
+          "source_review_id": "locator-inspect-2"
+        },
+        {
+          "status": "source_verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1086_652241",
+            "section": "Results",
+            "figure": "Figure 2"
+          },
+          "preview": "Figure 2.** Association between replicating (by median tissue culture infectious dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza A viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with",
+          "extraction_method": "digitize_figure",
+          "method_status": "suggested",
+          "verification_scope": "caption_only",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)",
+          "visual_inspection": {
+            "status": "no_image",
+            "reasons": [
+              "no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet"
+            ]
+          },
+          "evidence_tool_call_id": "locator-inspect-3",
+          "scientific_relevance": "relevant",
+          "source_review_id": "locator-inspect-3"
+        },
+        {
+          "status": "source_verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1086_652241",
+            "section": "Results",
+            "figure": "Figure 3"
+          },
+          "preview": "Figure 3.** Association between replicating (by median tissue culture infective dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza B viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with ",
+          "extraction_method": "digitize_figure",
+          "method_status": "suggested",
+          "verification_scope": "caption_only",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)",
+          "visual_inspection": {
+            "status": "no_image",
+            "reasons": [
+              "no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet"
+            ]
+          },
+          "evidence_tool_call_id": "locator-inspect-4",
+          "scientific_relevance": "relevant",
+          "source_review_id": "locator-inspect-4"
+        },
+        {
+          "status": "source_verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1086_652241",
+            "section": "Results",
+            "figure": "Figure 4"
+          },
+          "preview": "Figure 4.** Proportion of infectiousness remaining by time since acute respiratory illness (ARI) onset in the course of naturally acquired influenza A virus infection. Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+          "extraction_method": "digitize_figure",
+          "method_status": "suggested",
+          "verification_scope": "caption_only",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)",
+          "visual_inspection": {
+            "status": "no_image",
+            "reasons": [
+              "no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet"
+            ]
+          },
+          "evidence_tool_call_id": "locator-inspect-5",
+          "scientific_relevance": "relevant",
+          "source_review_id": "locator-inspect-5"
+        }
+      ],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Comparison of Characteristics of 59 Secondary Influenza Virus Infections with 76 Excluded Infections",
+          "error": "preview needs a header and repeated measurements",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Initial Symptoms and Signs of Naturally Acquired Influenza A and B Virus Infections Reported at Acute Respiratory Illness (ARI) Onset",
+          "error": "preview needs a header and repeated measurements",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individuals with influenza B virus ",
+          "error": null,
+          "status": "source_verified",
+          "relevance": "individual_kinetics",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)"
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Association between replicating (by median tissue culture infectious dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza A viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with",
+          "error": null,
+          "status": "source_verified",
+          "relevance": "individual_kinetics",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)"
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Association between replicating (by median tissue culture infective dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza B viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with ",
+          "error": null,
+          "status": "source_verified",
+          "relevance": "individual_kinetics",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)"
+        },
+        {
+          "source_id": "paper-5",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** Proportion of infectiousness remaining by time since acute respiratory illness (ARI) onset in the course of naturally acquired influenza A virus infection. Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+          "error": null,
+          "status": "source_verified",
+          "relevance": "individual_kinetics",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)"
+        },
+        {
+          "source_id": "paper-6",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** Association between tympanic temperature and molecular influenza A viral shedding by reverse-transcription polymerase chain reaction by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with \u2a7e2 of the 7 signs or symptoms listed in Table",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure shows an association between tympanic temperature and viral shedding, but it does not provide individual-level pathogen kinetics data."
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Comparison of Characteristics of 59 Secondary Influenza Virus Infections with 76 Excluded Infections",
+          "head": [],
+          "error": "preview needs a header and repeated measurements"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Initial Symptoms and Signs of Naturally Acquired Influenza A and B Virus Infections Reported at Acute Respiratory Illness (ARI) Onset",
+          "head": [],
+          "error": "preview needs a header and repeated measurements"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individuals with influenza B virus ",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Association between replicating (by median tissue culture infectious dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza A viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Association between replicating (by median tissue culture infective dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza B viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with ",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-5",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** Proportion of infectiousness remaining by time since acute respiratory illness (ARI) onset in the course of naturally acquired influenza A virus infection. Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-6",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** Association between tympanic temperature and molecular influenza A viral shedding by reverse-transcription polymerase chain reaction by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with \u2a7e2 of the 7 signs or symptoms listed in Table",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-2",
+          "relevance": "individual_kinetics",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "The figure shows viral shedding patterns for individual patients (children and adults) relative to ARI onset, with geometric mean viral shedding plotted."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "individual_kinetics",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "The figure displays influenza A viral shedding for individual children and adults by day since ARI onset, with linear regression lines plotted."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "individual_kinetics",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "The figure shows influenza B viral shedding for individual children and adults by day since ARI onset, with linear regression lines plotted."
+        },
+        {
+          "source_id": "paper-5",
+          "relevance": "individual_kinetics",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "The figure presents the proportion of infectiousness remaining by time since ARI onset for individual patients, based on molecular viral shedding measurements."
+        },
+        {
+          "source_id": "paper-6",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure shows an association between tympanic temperature and viral shedding, but it does not provide individual-level pathogen kinetics data."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.1086/652241",
+            "error": "source page HTTP 403: https://doi.org/10.1086/652241"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** Comparison of Characteristics of 59 Secondary Influenza Virus Infections with 76 Excluded Infections"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 2",
+            "relevance_quote": "Table 2.** Initial Symptoms and Signs of Naturally Acquired Influenza A and B Virus Infections Reported at Acute Respiratory Illness (ARI) Onset"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individuals with influenza B virus "
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** Association between replicating (by median tissue culture infectious dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza A viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with"
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** Association between replicating (by median tissue culture infective dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza B viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with "
+          },
+          {
+            "source_id": "paper-5",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 4",
+            "relevance_quote": "Figure 4.** Proportion of infectiousness remaining by time since acute respiratory illness (ARI) onset in the course of naturally acquired influenza A virus infection. Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve."
+          },
+          {
+            "source_id": "paper-6",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 5",
+            "relevance_quote": "Figure 5.** Association between tympanic temperature and molecular influenza A viral shedding by reverse-transcription polymerase chain reaction by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with \u2a7e2 of the 7 signs or symptoms listed in Table"
+          }
+        ]
+      },
+      "last_replan": 2,
+      "last_new_previews": 0,
+      "followup_previews": 1,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [
+            "IndivID"
+          ],
+          "new_previews": 1
+        },
+        {
+          "replan": 2,
+          "fields": [
+            "IndivID"
+          ],
+          "new_previews": 0
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1086/652241",
+          "error": "source page HTTP 403: https://doi.org/10.1086/652241"
+        }
+      ],
+      "verified_sources": 4
+    },
+    "necessary_evidence": {
+      "Pathogen": [
+        {
+          "quote": "Of the 59 secondary infections analyzed here, 16 were caused by influenza A/H1N1 viruses, 17 by influenza A/H3N2 viruses, and 1 by both influenza A/H1N1 and A/H3N2 confection, with the remainder by influenza B virus.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Trends in symptom scores more closely matched changes in molecular viral loads measured with RT-PCR for influenza A than for influenza B.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "The pattern of viral shedding for A/H1N1 and for A/H3N2 subtypes were similar (data not shown).",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "TimeDays": [
+        {
+          "quote": "We used the models to quantify the proportion of infectiousness remaining at ARI onset and 1, 2, or 3 days after onset, assuming lognormal, Weibull, or gamma-form associations between molecular viral shedding and infectiousness.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "**Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0).",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Household members were followed up for \u223c7 days to observe secondary infections.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "Biomarker": [
+        {
+          "quote": "As replicating viral load decreased more rapidly with time, the association between molecular viral shedding and replicating viral load became weaker later in the course of illness (Figures 2 and 3).",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "If infectiousness were proportional to molecular viral shedding, most infectiousness would occur within 2\u20133 days of ARI onset, whereas if infectiousness were proportional to log10 molecular viral shedding or presence of detectable viral RNA",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "BiomarkerQuantity": [
+        {
+          "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "We plotted quantitative viral loads by time since ARI onset and calculated daily geometric means, imputing half the lower limit of detection (ie, 450 copies/ mL and 0.15 log10 TCID50) for the undetectable values.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Subclinical infections were identified in an additional 7 of 59 subjects who reported at most 1 of 7 signs or symptoms on each day of the study period, and viral shedding in the NTS specimens of these 7 subjects had geometric mean 3.4\u00d7103 c",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "AssayType": [
+        {
+          "quote": "Second row: Median tissue culture infectious dose (TCID50 ) of specimens collected from children (plus signs ) and adults (circles ), and the geometric mean TCID50 of (C ) influenza A and (D ) influenza B.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Among the 8 individuals with asymptomatic infections, 3 had specimens that were positive on quantitative viral culture with a geometric mean TCID50 of 100.7.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Three of 7 specimens from subjects with subclinical infection were positive on viral culture with a mean TCID50 of 100.5.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "Units": [
+        {
+          "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, \u223c900 copies/mL).",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "We plotted quantitative viral loads by time since ARI onset and calculated daily geometric means, imputing half the lower limit of detection (ie, 450 copies/ mL and 0.15 log10 TCID50) for the undetectable values.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "DOI": [
+        {
+          "quote": "10.1086/652241",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "IndivSpecies": [
+        {
+          "quote": "As part of that study, index cases in patients of all ages who presented with \u2a7e2 of a range of signs and symptoms consistent with influenza virus infection were recruited from outpatient clinics and private hospital emergency rooms from Jan",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Forty-six (78%) of 59 subjects were persons aged 16 years or older.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "However, in volunteer challenge studies, the participants are typically young adults who have been screened to ensure that they have low levels of preexisting immunity to the influenza strain of interest; thus, the findings may not generali",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ]
+    },
+    "identifier_assignments": {
+      "StudyID": {
+        "basis": "The paper's DOI is 10.1086/652241.",
+        "evidence": [
+          {
+            "quote": "10.1086/652241",
+            "section": "DOI",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ]
+      }
+    },
+    "source_reviews": {
+      "locator-inspect-2": {
+        "status": "relevant",
+        "representative_call_id": "locator-inspect-2",
+        "reader": {
+          "source_id": "locator-inspect-2",
+          "relevance": "relevant",
+          "measurement_kind": "pathogen_load",
+          "biomarker": "influenza A and B viral shedding",
+          "units": "copies/mL",
+          "assay": "reverse-transcription polymerase chain reaction (RT-PCR)",
+          "reason": "The source provides repeated individual-host pathogen measurements (viral shedding) with appropriate units (copies/mL), assay (RT-PCR), and time linkage (relative to ARI onset).",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individuals with influenza B virus ",
+                "tool_call_id": "locator-inspect-2"
+              }
+            ],
+            "units": [
+              {
+                "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              },
+              {
+                "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, \u223c900 copies/mL).",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Methods"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "Second row: Median tissue culture infectious dose (TCID50 ) of specimens collected from children (plus signs ) and adults (circles ), and the geometric mean TCID50 of (C ) influenza A and (D ) influenza B.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              },
+              {
+                "quote": "Among the 8 individuals with asymptomatic infections, 3 had specimens that were positive on quantitative viral culture with a geometric mean TCID50 of 100.7.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individuals with influenza B virus ",
+                "tool_call_id": "locator-inspect-2"
+              },
+              {
+                "quote": "We used the models to quantify the proportion of infectiousness remaining at ARI onset and 1, 2, or 3 days after onset, assuming lognormal, Weibull, or gamma-form associations between molecular viral shedding and infectiousness.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Methods"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-2/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-2/units/1",
+              "locator-inspect-2/units/2"
+            ],
+            "assay": [
+              "locator-inspect-2/assay/0",
+              "locator-inspect-2/assay/1"
+            ],
+            "individual_time": [
+              "locator-inspect-2/individual_time/0",
+              "locator-inspect-2/individual_time/1"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "critic": {
+          "source_id": "locator-inspect-2",
+          "relevance": "relevant",
+          "measurement_kind": "pathogen_load",
+          "biomarker": "influenza A and B viral shedding",
+          "units": "copies/mL",
+          "assay": "reverse-transcription polymerase chain reaction (RT-PCR)",
+          "reason": "The source provides repeated individual-host pathogen measurements (viral shedding) with appropriate units (copies/mL), assay (RT-PCR), and time linkage (relative to ARI onset).",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individuals with influenza B virus ",
+                "tool_call_id": "locator-inspect-2"
+              }
+            ],
+            "units": [
+              {
+                "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              },
+              {
+                "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, \u223c900 copies/mL).",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Methods"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "Second row: Median tissue culture infectious dose (TCID50 ) of specimens collected from children (plus signs ) and adults (circles ), and the geometric mean TCID50 of (C ) influenza A and (D ) influenza B.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              },
+              {
+                "quote": "Among the 8 individuals with asymptomatic infections, 3 had specimens that were positive on quantitative viral culture with a geometric mean TCID50 of 100.7.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individuals with influenza B virus ",
+                "tool_call_id": "locator-inspect-2"
+              },
+              {
+                "quote": "We used the models to quantify the proportion of infectiousness remaining at ARI onset and 1, 2, or 3 days after onset, assuming lognormal, Weibull, or gamma-form associations between molecular viral shedding and infectiousness.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Methods"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-2/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-2/units/1",
+              "locator-inspect-2/units/2"
+            ],
+            "assay": [
+              "locator-inspect-2/assay/0",
+              "locator-inspect-2/assay/1"
+            ],
+            "individual_time": [
+              "locator-inspect-2/individual_time/0",
+              "locator-inspect-2/individual_time/1"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "last_replan": 0,
+        "attempts": 1,
+        "reason": "Reader and Critic evidence supports this selected source"
+      },
+      "locator-inspect-3": {
+        "status": "relevant",
+        "representative_call_id": "locator-inspect-3",
+        "reader": {
+          "source_id": "locator-inspect-3",
+          "relevance": "relevant",
+          "measurement_kind": "pathogen_load",
+          "biomarker": "influenza A viral shedding",
+          "units": "copies/mL",
+          "assay": "reverse-transcription polymerase chain reaction (RT-PCR)",
+          "reason": "The source provides repeated individual-host pathogen measurements (viral shedding) with appropriate units (copies/mL), assay (RT-PCR), and time linkage (relative to ARI onset).",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "Figure 2.** Association between replicating (by median tissue culture infectious dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza A viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with",
+                "tool_call_id": "locator-inspect-3"
+              }
+            ],
+            "units": [
+              {
+                "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              },
+              {
+                "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, \u223c900 copies/mL).",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Methods"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "Second row: Median tissue culture infectious dose (TCID50 ) of specimens collected from children (plus signs ) and adults (circles ), and the geometric mean TCID50 of (C ) influenza A and (D ) influenza B.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              },
+              {
+                "quote": "Among the 8 individuals with asymptomatic infections, 3 had specimens that were positive on quantitative viral culture with a geometric mean TCID50 of 100.7.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "Figure 2.** Association between replicating (by median tissue culture infectious dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza A viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with",
+                "tool_call_id": "locator-inspect-3"
+              },
+              {
+                "quote": "We used the models to quantify the proportion of infectiousness remaining at ARI onset and 1, 2, or 3 days after onset, assuming lognormal, Weibull, or gamma-form associations between molecular viral shedding and infectiousness.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Methods"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-3/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-3/units/1",
+              "locator-inspect-3/units/2"
+            ],
+            "assay": [
+              "locator-inspect-3/assay/0",
+              "locator-inspect-3/assay/1"
+            ],
+            "individual_time": [
+              "locator-inspect-3/individual_time/0",
+              "locator-inspect-3/individual_time/1"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "critic": {
+          "source_id": "locator-inspect-3",
+          "relevance": "relevant",
+          "measurement_kind": "pathogen_load",
+          "biomarker": "influenza A viral shedding",
+          "units": "copies/mL",
+          "assay": "reverse-transcription polymerase chain reaction (RT-PCR)",
+          "reason": "The source provides repeated individual-host pathogen measurements (viral shedding) with appropriate units (copies/mL), assay (RT-PCR), and time linkage (relative to ARI onset).",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "Figure 2.** Association between replicating (by median tissue culture infectious dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza A viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with",
+                "tool_call_id": "locator-inspect-3"
+              }
+            ],
+            "units": [
+              {
+                "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              },
+              {
+                "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, \u223c900 copies/mL).",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Methods"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "Second row: Median tissue culture infectious dose (TCID50 ) of specimens collected from children (plus signs ) and adults (circles ), and the geometric mean TCID50 of (C ) influenza A and (D ) influenza B.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              },
+              {
+                "quote": "Among the 8 individuals with asymptomatic infections, 3 had specimens that were positive on quantitative viral culture with a geometric mean TCID50 of 100.7.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "Figure 2.** Association between replicating (by median tissue culture infectious dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza A viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with",
+                "tool_call_id": "locator-inspect-3"
+              },
+              {
+                "quote": "We used the models to quantify the proportion of infectiousness remaining at ARI onset and 1, 2, or 3 days after onset, assuming lognormal, Weibull, or gamma-form associations between molecular viral shedding and infectiousness.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Methods"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-3/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-3/units/1",
+              "locator-inspect-3/units/2"
+            ],
+            "assay": [
+              "locator-inspect-3/assay/0",
+              "locator-inspect-3/assay/1"
+            ],
+            "individual_time": [
+              "locator-inspect-3/individual_time/0",
+              "locator-inspect-3/individual_time/1"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "last_replan": 0,
+        "attempts": 1,
+        "reason": "Reader and Critic evidence supports this selected source"
+      },
+      "locator-inspect-4": {
+        "status": "relevant",
+        "representative_call_id": "locator-inspect-4",
+        "reader": {
+          "source_id": "locator-inspect-4",
+          "relevance": "relevant",
+          "measurement_kind": "pathogen_load",
+          "biomarker": "influenza B viral shedding",
+          "units": "copies/mL",
+          "assay": "reverse-transcription polymerase chain reaction (RT-PCR)",
+          "reason": "The source provides repeated individual-host pathogen measurements (viral shedding) with appropriate units (copies/mL), assay (RT-PCR), and time linkage (relative to ARI onset).",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "Figure 3.** Association between replicating (by median tissue culture infective dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza B viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with ",
+                "tool_call_id": "locator-inspect-4"
+              }
+            ],
+            "units": [
+              {
+                "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              },
+              {
+                "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, \u223c900 copies/mL).",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Methods"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "Second row: Median tissue culture infectious dose (TCID50 ) of specimens collected from children (plus signs ) and adults (circles ), and the geometric mean TCID50 of (C ) influenza A and (D ) influenza B.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              },
+              {
+                "quote": "Among the 8 individuals with asymptomatic infections, 3 had specimens that were positive on quantitative viral culture with a geometric mean TCID50 of 100.7.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "Figure 3.** Association between replicating (by median tissue culture infective dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza B viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with ",
+                "tool_call_id": "locator-inspect-4"
+              },
+              {
+                "quote": "We used the models to quantify the proportion of infectiousness remaining at ARI onset and 1, 2, or 3 days after onset, assuming lognormal, Weibull, or gamma-form associations between molecular viral shedding and infectiousness.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Methods"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-4/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-4/units/1",
+              "locator-inspect-4/units/2"
+            ],
+            "assay": [
+              "locator-inspect-4/assay/0",
+              "locator-inspect-4/assay/1"
+            ],
+            "individual_time": [
+              "locator-inspect-4/individual_time/0",
+              "locator-inspect-4/individual_time/1"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "critic": {
+          "source_id": "locator-inspect-4",
+          "relevance": "relevant",
+          "measurement_kind": "pathogen_load",
+          "biomarker": "influenza B viral shedding",
+          "units": "copies/mL",
+          "assay": "reverse-transcription polymerase chain reaction (RT-PCR)",
+          "reason": "The source provides repeated individual-host pathogen measurements (viral shedding) with appropriate units (copies/mL), assay (RT-PCR), and time linkage (relative to ARI onset).",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "Figure 3.** Association between replicating (by median tissue culture infective dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza B viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with ",
+                "tool_call_id": "locator-inspect-4"
+              }
+            ],
+            "units": [
+              {
+                "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              },
+              {
+                "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, \u223c900 copies/mL).",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Methods"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "Second row: Median tissue culture infectious dose (TCID50 ) of specimens collected from children (plus signs ) and adults (circles ), and the geometric mean TCID50 of (C ) influenza A and (D ) influenza B.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              },
+              {
+                "quote": "Among the 8 individuals with asymptomatic infections, 3 had specimens that were positive on quantitative viral culture with a geometric mean TCID50 of 100.7.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "Figure 3.** Association between replicating (by median tissue culture infective dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza B viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with ",
+                "tool_call_id": "locator-inspect-4"
+              },
+              {
+                "quote": "We used the models to quantify the proportion of infectiousness remaining at ARI onset and 1, 2, or 3 days after onset, assuming lognormal, Weibull, or gamma-form associations between molecular viral shedding and infectiousness.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Methods"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-4/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-4/units/1",
+              "locator-inspect-4/units/2"
+            ],
+            "assay": [
+              "locator-inspect-4/assay/0",
+              "locator-inspect-4/assay/1"
+            ],
+            "individual_time": [
+              "locator-inspect-4/individual_time/0",
+              "locator-inspect-4/individual_time/1"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "last_replan": 0,
+        "attempts": 1,
+        "reason": "Reader and Critic evidence supports this selected source"
+      },
+      "locator-inspect-5": {
+        "status": "relevant",
+        "representative_call_id": "locator-inspect-5",
+        "reader": {
+          "source_id": "locator-inspect-5",
+          "relevance": "relevant",
+          "measurement_kind": "pathogen_load",
+          "biomarker": "molecular viral shedding",
+          "units": "copies/mL",
+          "assay": "RT-PCR",
+          "reason": "The source provides repeated individual-host pathogen measurements (molecular viral shedding) with appropriate units (copies/mL), assay (RT-PCR), and time linkage (time since ARI onset). The lower limit of detection is specified, and the 90",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "Figure 4.** Proportion of infectiousness remaining by time since acute respiratory illness (ARI) onset in the course of naturally acquired influenza A virus infection. Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+                "tool_call_id": "locator-inspect-5"
+              }
+            ],
+            "units": [
+              {
+                "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              },
+              {
+                "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, \u223c900 copies/mL).",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Methods"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "Second row: Median tissue culture infectious dose (TCID50 ) of specimens collected from children (plus signs ) and adults (circles ), and the geometric mean TCID50 of (C ) influenza A and (D ) influenza B.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              },
+              {
+                "quote": "Among the 8 individuals with asymptomatic infections, 3 had specimens that were positive on quantitative viral culture with a geometric mean TCID50 of 100.7.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "Figure 4.** Proportion of infectiousness remaining by time since acute respiratory illness (ARI) onset in the course of naturally acquired influenza A virus infection. Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+                "tool_call_id": "locator-inspect-5"
+              },
+              {
+                "quote": "We used the models to quantify the proportion of infectiousness remaining at ARI onset and 1, 2, or 3 days after onset, assuming lognormal, Weibull, or gamma-form associations between molecular viral shedding and infectiousness.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Methods"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-5/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-5/units/1",
+              "locator-inspect-5/units/2"
+            ],
+            "assay": [
+              "locator-inspect-5/assay/0",
+              "locator-inspect-5/assay/1"
+            ],
+            "individual_time": [
+              "locator-inspect-5/individual_time/0",
+              "locator-inspect-5/individual_time/1"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "critic": {
+          "source_id": "locator-inspect-5",
+          "relevance": "relevant",
+          "measurement_kind": "pathogen_load",
+          "biomarker": "molecular viral shedding",
+          "units": "copies/mL",
+          "assay": "RT-PCR",
+          "reason": "The source provides repeated individual-host pathogen measurements (molecular viral shedding) with appropriate units (copies/mL), assay (RT-PCR), and time linkage (time since ARI onset). The lower limit of detection is specified, and the 90",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "Figure 4.** Proportion of infectiousness remaining by time since acute respiratory illness (ARI) onset in the course of naturally acquired influenza A virus infection. Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+                "tool_call_id": "locator-inspect-5"
+              }
+            ],
+            "units": [
+              {
+                "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              },
+              {
+                "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, \u223c900 copies/mL).",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Methods"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "Second row: Median tissue culture infectious dose (TCID50 ) of specimens collected from children (plus signs ) and adults (circles ), and the geometric mean TCID50 of (C ) influenza A and (D ) influenza B.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              },
+              {
+                "quote": "Among the 8 individuals with asymptomatic infections, 3 had specimens that were positive on quantitative viral culture with a geometric mean TCID50 of 100.7.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Results"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "Figure 4.** Proportion of infectiousness remaining by time since acute respiratory illness (ARI) onset in the course of naturally acquired influenza A virus infection. Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+                "tool_call_id": "locator-inspect-5"
+              },
+              {
+                "quote": "We used the models to quantify the proportion of infectiousness remaining at ARI onset and 1, 2, or 3 days after onset, assuming lognormal, Weibull, or gamma-form associations between molecular viral shedding and infectiousness.",
+                "tool_call_id": "reader-source-context-0-16-1",
+                "section": "Methods"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-5/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-5/units/1",
+              "locator-inspect-5/units/2"
+            ],
+            "assay": [
+              "locator-inspect-5/assay/0",
+              "locator-inspect-5/assay/1"
+            ],
+            "individual_time": [
+              "locator-inspect-5/individual_time/0",
+              "locator-inspect-5/individual_time/1"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "last_replan": 0,
+        "attempts": 1,
+        "reason": "Reader and Critic evidence supports this selected source"
+      }
+    },
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {
+      "Pathogen": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Of the 59 secondary infections analyzed here, 16 were caused by influenza A/H1N1 viruses, 17 by influenza A/H3N2 viruses, and 1 by both influenza A/H1N1 and A/H3N2 confection, with the remainder by influenza B virus.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Trends in symptom scores more closely matched changes in molecular viral loads measured with RT-PCR for influenza A than for influenza B.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "The pattern of viral shedding for A/H1N1 and for A/H3N2 subtypes were similar (data not shown).",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "TimeDays": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "We used the models to quantify the proportion of infectiousness remaining at ARI onset and 1, 2, or 3 days after onset, assuming lognormal, Weibull, or gamma-form associations between molecular viral shedding and infectiousness.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "**Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0).",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Household members were followed up for \u223c7 days to observe secondary infections.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Biomarker": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "As replicating viral load decreased more rapidly with time, the association between molecular viral shedding and replicating viral load became weaker later in the course of illness (Figures 2 and 3).",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "If infectiousness were proportional to molecular viral shedding, most infectiousness would occur within 2\u20133 days of ARI onset, whereas if infectiousness were proportional to log10 molecular viral shedding or presence of detectable viral RNA",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "BiomarkerQuantity": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "We plotted quantitative viral loads by time since ARI onset and calculated daily geometric means, imputing half the lower limit of detection (ie, 450 copies/ mL and 0.15 log10 TCID50) for the undetectable values.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Subclinical infections were identified in an additional 7 of 59 subjects who reported at most 1 of 7 signs or symptoms on each day of the study period, and viral shedding in the NTS specimens of these 7 subjects had geometric mean 3.4\u00d7103 c",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "AssayType": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Second row: Median tissue culture infectious dose (TCID50 ) of specimens collected from children (plus signs ) and adults (circles ), and the geometric mean TCID50 of (C ) influenza A and (D ) influenza B.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Among the 8 individuals with asymptomatic infections, 3 had specimens that were positive on quantitative viral culture with a geometric mean TCID50 of 100.7.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Three of 7 specimens from subjects with subclinical infection were positive on viral culture with a mean TCID50 of 100.5.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Units": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, \u223c900 copies/mL).",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "We plotted quantitative viral loads by time since ARI onset and calculated daily geometric means, imputing half the lower limit of detection (ie, 450 copies/ mL and 0.15 log10 TCID50) for the undetectable values.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "DOI": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "10.1086/652241",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivSpecies": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "As part of that study, index cases in patients of all ages who presented with \u2a7e2 of a range of signs and symptoms consistent with influenza virus infection were recruited from outpatient clinics and private hospital emergency rooms from Jan",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Forty-six (78%) of 59 subjects were persons aged 16 years or older.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "However, in volunteer challenge studies, the participants are typically young adults who have been screened to ensure that they have low levels of preexisting immunity to the influenza strain of interest; thus, the findings may not generali",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      }
+    },
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "IndivID"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "uncertain",
+        "label": "DME",
+        "rule": "Scientific eligibility evidence unresolved",
+        "deciding": [
+          "granularity",
+          "in_domain"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "public",
+        "status": "source_verified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "complete",
+      "new_context_hits": 0,
+      "rejected_fields": [],
+      "missing_reasons": {
+        "IndivID": "The paper does not provide individual-level identifiers or a plan for assigning them."
+      },
+      "context_tool_call_id": "reader-reconcile2-1",
+      "source_tool_call_ids": [
+        "locator-inspect-2",
+        "locator-inspect-3",
+        "locator-inspect-4",
+        "locator-inspect-5"
+      ],
+      "evidence_choices": {
+        "Pathogen": [
+          {
+            "quote": "Of the 59 secondary infections analyzed here, 16 were caused by influenza A/H1N1 viruses, 17 by influenza A/H3N2 viruses, and 1 by both influenza A/H1N1 and A/H3N2 confection, with the remainder by influenza B virus.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Pathogen:0"
+          },
+          {
+            "quote": "Trends in symptom scores more closely matched changes in molecular viral loads measured with RT-PCR for influenza A than for influenza B.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Pathogen:1"
+          },
+          {
+            "quote": "The pattern of viral shedding for A/H1N1 and for A/H3N2 subtypes were similar (data not shown).",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Pathogen:2"
+          }
+        ],
+        "TimeDays": [
+          {
+            "quote": "We used the models to quantify the proportion of infectiousness remaining at ARI onset and 1, 2, or 3 days after onset, assuming lognormal, Weibull, or gamma-form associations between molecular viral shedding and infectiousness.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "TimeDays:0"
+          },
+          {
+            "quote": "**Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0).",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "TimeDays:1"
+          },
+          {
+            "quote": "Household members were followed up for \u223c7 days to observe secondary infections.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "TimeDays:2"
+          }
+        ],
+        "Biomarker": [
+          {
+            "quote": "As replicating viral load decreased more rapidly with time, the association between molecular viral shedding and replicating viral load became weaker later in the course of illness (Figures 2 and 3).",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Biomarker:0"
+          },
+          {
+            "quote": "If infectiousness were proportional to molecular viral shedding, most infectiousness would occur within 2\u20133 days of ARI onset, whereas if infectiousness were proportional to log10 molecular viral shedding or presence of detectable viral RNA",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Biomarker:1"
+          },
+          {
+            "quote": "Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Biomarker:2"
+          }
+        ],
+        "BiomarkerQuantity": [
+          {
+            "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "BiomarkerQuantity:0"
+          },
+          {
+            "quote": "We plotted quantitative viral loads by time since ARI onset and calculated daily geometric means, imputing half the lower limit of detection (ie, 450 copies/ mL and 0.15 log10 TCID50) for the undetectable values.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "BiomarkerQuantity:1"
+          },
+          {
+            "quote": "Subclinical infections were identified in an additional 7 of 59 subjects who reported at most 1 of 7 signs or symptoms on each day of the study period, and viral shedding in the NTS specimens of these 7 subjects had geometric mean 3.4\u00d7103 c",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "BiomarkerQuantity:2"
+          }
+        ],
+        "AssayType": [
+          {
+            "quote": "Second row: Median tissue culture infectious dose (TCID50 ) of specimens collected from children (plus signs ) and adults (circles ), and the geometric mean TCID50 of (C ) influenza A and (D ) influenza B.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "AssayType:0"
+          },
+          {
+            "quote": "Among the 8 individuals with asymptomatic infections, 3 had specimens that were positive on quantitative viral culture with a geometric mean TCID50 of 100.7.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "AssayType:1"
+          },
+          {
+            "quote": "Three of 7 specimens from subjects with subclinical infection were positive on viral culture with a mean TCID50 of 100.5.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "AssayType:2"
+          }
+        ],
+        "Units": [
+          {
+            "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Units:0"
+          },
+          {
+            "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, \u223c900 copies/mL).",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Units:1"
+          },
+          {
+            "quote": "We plotted quantitative viral loads by time since ARI onset and calculated daily geometric means, imputing half the lower limit of detection (ie, 450 copies/ mL and 0.15 log10 TCID50) for the undetectable values.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Units:2"
+          }
+        ],
+        "DOI": [
+          {
+            "quote": "10.1086/652241",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "DOI:0"
+          }
+        ],
+        "IndivID": [],
+        "IndivSpecies": [
+          {
+            "quote": "As part of that study, index cases in patients of all ages who presented with \u2a7e2 of a range of signs and symptoms consistent with influenza virus infection were recruited from outpatient clinics and private hospital emergency rooms from Jan",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivSpecies:0"
+          },
+          {
+            "quote": "Forty-six (78%) of 59 subjects were persons aged 16 years or older.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivSpecies:1"
+          },
+          {
+            "quote": "However, in volunteer challenge studies, the participants are typically young adults who have been screened to ensure that they have low levels of preexisting immunity to the influenza strain of interest; thus, the findings may not generali",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivSpecies:2"
+          }
+        ]
+      }
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "quote not found in paper: \"Viral load was measured via RT-PCR and cultures, with time relative to illness o\"",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "fact",
+              "target": "in_domain",
+              "owner": "reader",
+              "reason": "quote not found in paper: \"As part of that study, index cases in patients of all ages who presented with \u22652\"",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "IndivID",
+              "owner": "reader",
+              "reason": "Rejected: no evidence selected",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "f94baa5cb0e302117248e73aae95ef497402ee29cc9fc5f88ba2ce2cf6ee2e8c"
+        },
+        {
+          "cycle": 2,
+          "requests": [
+            {
+              "kind": "field",
+              "target": "IndivID",
+              "owner": "reader",
+              "reason": "Rejected: no evidence selected",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "007db684d21ad4f5824fa5a3df8e81aafda02a4f8c58e1c98e20c7232b6bc4af"
+        }
+      ],
+      "stop_reason": "replan_budget_exhausted"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "in_domain: quote not found in paper: \"We conducted a community-based study of the effectiveness of face masks and hand\"",
+      "granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "Necessary field IndivID is missing",
+      "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: IndivID.; Retrieve evidence for deciding facts: granularity, in_domain.; Inspect figure axes, units, empirical observations and individual time linkage."
+    ],
+    "confidence": {
+      "score": 0.1,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 2,
+        "critic_agreed": null,
+        "unsupported_facts": 2,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "Required fields unresolved after targeted retries: IndivID",
+        "unsupported after re-plans: in_domain, granularity",
+        "figure location verified; extraction method needs visual confirmation",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: IndivID.; Retrieve evidence for deciding facts: granularity, in_domain.; Inspect figure axes, units, empirical observations and individual time linkage.",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 45,
+      "by_model": {
+        "qwen3:8b": 12,
+        "qwen3:14b": 31,
+        "gpt-oss:20b": 2
+      },
+      "prompt_tokens": 145779,
+      "output_tokens": 9952,
+      "seconds": 419.677654504776
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 2,
+      "reflections": [
+        "The previous attempt failed because the required evidence for granularity, in_domain, and IndivID could not be found; the next step is to explicitly check for the presence of individual-level longitudinal data with timepoints relative to illness onset and whether individual identifiers are available or can be assigned based on the study description.",
+        "The previous attempt failed because there was no evidence selected or provided to verify the presence of individual-level tracking (IndivID) or repeated measurements of viral load."
+      ],
+      "debate": []
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "We conducted a community-based study of the effectiveness of face masks and hand hygiene to prevent influenza transmission in households during 2008 [3]. As part of that study, index cases in patients of all ages who presented with \u2a7e2 of a range of signs and symptoms consistent with influenza virus infection were recruited from outpatient clinics and private hospital emergency rooms from January through September 2008. A positive result for influenza virus infection on a rapid antigen test was used to determine eligibility of the index cases' households for additional follow-up. Index cases and household contacts were eligible regardless of preexisting conditions or treatment prescribed, but index cases who had household members with concurrent influenza-like illness were excluded [3, 4]. There was no recorded use of antiviral prophylaxis. Symptom diaries were provided to all household members at an initial home visit within 24\u201348 h of index case recruitment to record respiratory and systemic symptoms daily; 82% of initial home visits were conducted within 12 h of index case recruitment [3]. Compliance with symptom reporting was high; all symptom diaries were complete with the exception of 12 (0.6%) of 2170 entries. We provided each household with a digital tympanic thermometer and asked all household members to record their body temperature daily. Household members were followed up for \u223c7 days to observe secondary infections. Pooled nose and throat swab (NTS) specimens were collected from all household members regardless of illness at the initial home visit and at 2 followup visits 3 (\u00b11) and 6 (\u00b12) days later. Because index cases are likely to have higher viral loads, given their positive result on a rapid test [5], and are less likely to have mild illness given that they sought outpatient care, all analyses here focus only on the household contacts to avoid selection bias.\n\nLaboratory methods. NTS specimens from household contacts were tested by quantitative reverse transcription polymerase chain reaction (RT-PCR) to detect influenza A or B virus infection and determine molecular viral loads. Total nucleic acid was extracted from specimens by using the NucliSens easyMAG extraction system (bioM\u00e9rieux, Boxtel, the Netherlands) according to the manufacturer's instructions. Twelve microliters of extracted nucleic acid was used to prepare complementary DNA by using an Invitrogen Superscript III kit (Invitrogen) with random primer as described elsewhere [6].\n\nFor detection of influenza A virus, 2 \u00b5L of complementary DNA was amplified in a LightCycler 2.0 system (Roche Diagnostics), with a total reaction-mix volume of 20 \u00b5L reaction containing FastStart DNA Master SYBR Green I Mix reagent kit (Roche Diagnostics), 4.0 mmol/L MgCl2 and 0.5 mmol/L of each primer. The forward primer (5\u2032-CTTCTAACCGAGGTCGAAACG- 3\u2032) and the reverse primer (5\u2032-GGCATTTTGGACAAAKCGTCTA- 3\u2032) were used for amplification of the matrix gene of influenza A virus [7]. Cycling conditi"
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Methods",
+              "url": "http://www.hku.hk/bcowling/influenza/HK_NPI_study.htm"
+            },
+            {
+              "section": "References",
+              "url": "http://www.cdc.gov/h1n1flu/guidance/exclusion.htm"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "http://www.hku.hk/bcowling/influenza/HK_NPI_study.htm"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1086/652241",
+              "error": "source page HTTP 403: https://doi.org/10.1086/652241"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "We followed up 1015 household contacts in 322 households. A total of 135 (13%) contacts were confirmed with RT-PCR to have influenza virus infection. Because we recorded symptoms prospectively and were particularly interested in patterns of viral shedding and symptoms around illness onset, for this analysis we excluded 59 contacts for whom the first NTS specimens collected were RT-PCR positive regardless of whether ARI was reported at the first home visit, and an additional 17 contacts who met the criteria for ARI onset at the first home visit with influenza virus infection subsequently confirmed with RT-PCR. Characteristics of the excluded 76 contacts were similar to those of the 59 retained contacts (Table 1). Of the 59 secondary infections analyzed here, 16 were caused by influenza A/H1N1 viruses, 17 by influenza A/H3N2 viruses, and 1 by both influenza A/H1N1 and A/H3N2 confection, with the remainder by influenza B virus. Forty-six (78%) of 59 subjects were persons aged 16 years or older. At ARI onset, the most common symptoms were cough, nasal congestion, runny nose, and sore throat (Table 2). Of the 34 subjects infected with influenza A viruses, 15 (44%) reported a temperature of \u2a7e37.8\u00b0C on at least 1 day over the course of illness, whereas 21 (62%) reported having a temperature of \u2a7e37.8\u00b0C on at least 1 day, taking antipyretic medication, or both. The corresponding proportions for influenza B virus infections were 8 (32%) of 25 subjects and 13 (52%) of 25 subjects. Thirty (51%) of 59 subjects reported seeking medical care.\n\n**Table 1.** Comparison of Characteristics of 59 Secondary Influenza Virus Infections with 76 Excluded Infections\n\n**Table 2.** Initial Symptoms and Signs of Naturally Acquired Influenza A and B Virus Infections Reported at Acute Respiratory Illness (ARI) Onset\n\nPeak molecular viral shedding for influenza A virus infection as assessed with RT-PCR occurred on the day of ARI onset, followed by a steady decrease in viral shedding through the following 7 days (Figure 1). The pattern of viral shedding for A/H1N1 and for A/H3N2 subtypes were similar (data not shown). Viral shedding was detected with RT-PCR in 4 (27%) of 15 subjects (95% confidence interval [CI], 8%\u201355%), with a specimen collected 1 day before ARI onset. Influenza B viral shedding was more variable over time and a clear peak was not observed; initial shedding was detected at 1\u20132 days before ARI onset in 4 (29%) of 14 subjects (95% CI, 8%\u201358%) and persisted for \u223c6 days before subsiding. We did not have sufficient sample size to explore differences in viral shedding between children and adults.\n\n**Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individu"
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Supplement"
+        },
+        "result": {
+          "error": "no section 'Supplement'",
+          "sections": [
+            "Title",
+            "Abstract",
+            "Main text",
+            "Methods",
+            "Results",
+            "Discussion",
+            "Acknowledgments",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Methods",
+              "url": "http://www.hku.hk/bcowling/influenza/HK_NPI_study.htm"
+            },
+            {
+              "section": "References",
+              "url": "http://www.cdc.gov/h1n1flu/guidance/exclusion.htm"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1086/652241",
+              "error": "source page HTTP 403: https://doi.org/10.1086/652241"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Comparison of Characteristics of 59 Secondary Influenza Virus Infections with 76 Excluded Infections"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 2",
+              "relevance_quote": "Table 2.** Initial Symptoms and Signs of Naturally Acquired Influenza A and B Virus Infections Reported at Acute Respiratory Illness (ARI) Onset"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individuals with influenza B virus "
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Association between replicating (by median tissue culture infectious dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza A viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with"
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** Association between replicating (by median tissue culture infective dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza B viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with "
+            },
+            {
+              "source_id": "paper-5",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 4",
+              "relevance_quote": "Figure 4.** Proportion of infectiousness remaining by time since acute respiratory illness (ARI) onset in the course of naturally acquired influenza A virus infection. Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve."
+            },
+            {
+              "source_id": "paper-6",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 5",
+              "relevance_quote": "Figure 5.** Association between tympanic temperature and molecular influenza A viral shedding by reverse-transcription polymerase chain reaction by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with \u2a7e2 of the 7 signs or symptoms listed in Table"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-0-8",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Methods",
+              "url": "http://www.hku.hk/bcowling/influenza/HK_NPI_study.htm"
+            },
+            {
+              "section": "References",
+              "url": "http://www.cdc.gov/h1n1flu/guidance/exclusion.htm"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Main text",
+          "Methods",
+          "Results",
+          "Discussion",
+          "Acknowledgments",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "We conducted a community-based study of the effectiveness of face masks and hand hygiene to prevent influenza transmission in households during 2008 [3]. As part of that study, index cases in patients of all ages who presented with \u2a7e2 of a range of signs and symptoms consistent with influenza virus infection were recruited from outpatient clinics and private hospital emergency rooms from January through September 2008. A positive result for influenza virus infection on a rapid antigen test was used to determine eligibility of the index cases' households for additional follow-up. Index cases and household contacts were eligible regardless of preexisting conditions or treatment prescribed, but index cases who had household members with concurrent influenza-like illness were excluded [3, 4]. There was no recorded use of antiviral prophylaxis. Symptom diaries were provided to all household members at an initial home visit within 24\u201348 h of index case recruitment to record respiratory and systemic symptoms daily; 82% of initial home visits were conducted within 12 h of index case recruitment [3]. Compliance with symptom reporting was high; all symptom diaries were complete with the exception of 12 (0.6%) of 2170 entries. We provided each household with a digital tympanic thermometer and asked all household members to record their body temperature daily. Household members were followed up for \u223c7 days to observe secondary infections. Pooled nose and throat swab (NTS) specimens were collected from all household members regardless of illness at the initial home visit and at 2 followup visits 3 (\u00b11) and 6 (\u00b12) days later. Because index cases are likely to have higher viral loads, given their positive result on a rapid test [5], and are less likely to have mild illness given that they sought outpatient care, all analyses here focus only on the household contacts to avoid selection bias.\n\nLaboratory methods. NTS specimens from household contacts were tested by quantitative reverse transcription polymerase chain reaction (RT-PCR) to detect influenza A or B virus infection and determine molecular viral loads. Total nucleic acid was extracted from specimens by using the NucliSens easyMAG extraction system (bioM\u00e9rieux, Boxtel, the Netherlands) according to the manufacturer's instructions. Twelve microliters of extracted nucleic acid was used to prepare complementary DNA by using an Invitrogen Superscript III kit (Invitrogen) with random primer as described elsewhere [6].\n\nFor detection of influenza A virus, 2 \u00b5L of complementary DNA was amplified in a LightCycler 2.0 system (Roche Diagnostics), with a total reaction-mix volume of 20 \u00b5L reaction containing FastStart DNA Master SYBR Green I Mix reagent kit (Roche Diagnostics), 4.0 mmol/L MgCl2 and 0.5 mmol/L of each primer. The forward primer (5\u2032-CTTCTAACCGAGGTCGAAACG- 3\u2032) and the reverse primer (5\u2032-GGCATTTTGGACAAAKCGTCTA- 3\u2032) were used for amplification of the matrix gene of influenza A virus [7]. Cycling conditi"
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1086/652241",
+              "error": "source page HTTP 403: https://doi.org/10.1086/652241"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Comparison of Characteristics of 59 Secondary Influenza Virus Infections with 76 Excluded Infections"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 2",
+              "relevance_quote": "Table 2.** Initial Symptoms and Signs of Naturally Acquired Influenza A and B Virus Infections Reported at Acute Respiratory Illness (ARI) Onset"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individuals with influenza B virus "
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Association between replicating (by median tissue culture infectious dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza A viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with"
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** Association between replicating (by median tissue culture infective dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza B viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with "
+            },
+            {
+              "source_id": "paper-5",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 4",
+              "relevance_quote": "Figure 4.** Proportion of infectiousness remaining by time since acute respiratory illness (ARI) onset in the course of naturally acquired influenza A virus infection. Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve."
+            },
+            {
+              "source_id": "paper-6",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 5",
+              "relevance_quote": "Figure 5.** Association between tympanic temperature and molecular influenza A viral shedding by reverse-transcription polymerase chain reaction by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with \u2a7e2 of the 7 signs or symptoms listed in Table"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-inspect-2",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individuals with influenza B virus ",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)"
+        },
+        "result": {
+          "status": "source_verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1086_652241",
+            "section": "Results",
+            "figure": "Figure 1"
+          },
+          "preview": "Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individuals with influenza B virus ",
+          "extraction_method": "digitize_figure",
+          "method_status": "suggested",
+          "verification_scope": "caption_only",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)",
+          "visual_inspection": {
+            "status": "no_image",
+            "reasons": [
+              "no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet"
+            ]
+          }
+        }
+      },
+      {
+        "id": "locator-inspect-3",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Association between replicating (by median tissue culture infectious dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza A viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)"
+        },
+        "result": {
+          "status": "source_verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1086_652241",
+            "section": "Results",
+            "figure": "Figure 2"
+          },
+          "preview": "Figure 2.** Association between replicating (by median tissue culture infectious dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza A viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with",
+          "extraction_method": "digitize_figure",
+          "method_status": "suggested",
+          "verification_scope": "caption_only",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)",
+          "visual_inspection": {
+            "status": "no_image",
+            "reasons": [
+              "no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet"
+            ]
+          }
+        }
+      },
+      {
+        "id": "locator-inspect-4",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Association between replicating (by median tissue culture infective dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza B viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with ",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)"
+        },
+        "result": {
+          "status": "source_verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1086_652241",
+            "section": "Results",
+            "figure": "Figure 3"
+          },
+          "preview": "Figure 3.** Association between replicating (by median tissue culture infective dose [TCID50 ]) and molecular (by reverse-transcription polymerase chain reaction) influenza B viral shedding by day since acute respiratory illness (ARI) onset for children (plus signs ) and adults (circles ). Linear regression lines are plotted where there are \u2a7e3 points. ARI onset is defined as at the first day with ",
+          "extraction_method": "digitize_figure",
+          "method_status": "suggested",
+          "verification_scope": "caption_only",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)",
+          "visual_inspection": {
+            "status": "no_image",
+            "reasons": [
+              "no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet"
+            ]
+          }
+        }
+      },
+      {
+        "id": "locator-inspect-5",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** Proportion of infectiousness remaining by time since acute respiratory illness (ARI) onset in the course of naturally acquired influenza A virus infection. Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)"
+        },
+        "result": {
+          "status": "source_verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1086_652241",
+            "section": "Results",
+            "figure": "Figure 4"
+          },
+          "preview": "Figure 4.** Proportion of infectiousness remaining by time since acute respiratory illness (ARI) onset in the course of naturally acquired influenza A virus infection. Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+          "extraction_method": "digitize_figure",
+          "method_status": "suggested",
+          "verification_scope": "caption_only",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)",
+          "visual_inspection": {
+            "status": "no_image",
+            "reasons": [
+              "no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet"
+            ]
+          }
+        }
+      },
+      {
+        "id": "reader-reconcile0-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1086/652241",
+            "title": "Viral Shedding and Clinical Illness in Naturally Acquired Influenza Virus Infections"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Results",
+                "quote": "Of the 59 secondary infections analyzed here, 16 were caused by influenza A/H1N1 viruses, 17 by influenza A/H3N2 viruses, and 1 by both influenza A/H1N1 and A/H3N2 confection, with the remainder by influenza B virus.",
+                "score": 10.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Trends in symptom scores more closely matched changes in molecular viral loads measured with RT-PCR for influenza A than for influenza B.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "The pattern of viral shedding for A/H1N1 and for A/H3N2 subtypes were similar (data not shown).",
+                "score": 7.0
+              },
+              {
+                "section": "Results",
+                "quote": "Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individuals with influenza B virus infections.",
+                "score": 7.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Methods",
+                "quote": "As part of that study, index cases in patients of all ages who presented with \u2a7e2 of a range of signs and symptoms consistent with influenza virus infection were recruited from outpatient clinics and private hospital emergency rooms from January through Septemb",
+                "score": 3.0
+              },
+              {
+                "section": "Results",
+                "quote": "Forty-six (78%) of 59 subjects were persons aged 16 years or older.",
+                "score": 3.0
+              },
+              {
+                "section": "Main text",
+                "quote": "However, in volunteer challenge studies, the participants are typically young adults who have been screened to ensure that they have low levels of preexisting immunity to the influenza strain of interest; thus, the findings may not generalize to the overall po",
+                "score": 1.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Results",
+                "quote": "Second row: Median tissue culture infectious dose (TCID50 ) of specimens collected from children (plus signs ) and adults (circles ), and the geometric mean TCID50 of (C ) influenza A and (D ) influenza B.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Among the 8 individuals with asymptomatic infections, 3 had specimens that were positive on quantitative viral culture with a geometric mean TCID50 of 100.7.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Three of 7 specimens from subjects with subclinical infection were positive on viral culture with a mean TCID50 of 100.5.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Viral shedding and replication trends assessed with RT-PCR and TCID50, respectively, were also assessed relative to time since fever resolution, along with symptom scores and tympanic body temperature time lines for influenza A (data not shown).",
+                "score": 9.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Results",
+                "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+                "score": 9.5
+              },
+              {
+                "section": "Methods",
+                "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, \u223c900 copies/mL).",
+                "score": 8.5
+              },
+              {
+                "section": "Methods",
+                "quote": "We plotted quantitative viral loads by time since ARI onset and calculated daily geometric means, imputing half the lower limit of detection (ie, 450 copies/ mL and 0.15 log10 TCID50) for the undetectable values.",
+                "score": 8.5
+              },
+              {
+                "section": "Results",
+                "quote": "Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+                "score": 8.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Results",
+                "quote": "As replicating viral load decreased more rapidly with time, the association between molecular viral shedding and replicating viral load became weaker later in the course of illness (Figures 2 and 3).",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "If infectiousness were proportional to molecular viral shedding, most infectiousness would occur within 2\u20133 days of ARI onset, whereas if infectiousness were proportional to log10 molecular viral shedding or presence of detectable viral RNA, infectiousness wou",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+                "score": 12.0
+              },
+              {
+                "section": "Methods",
+                "quote": "We investigated the associations between tympanic temperature and viral shedding, and between symptom scores and viral shedding, by day since ARI onset.",
+                "score": 9.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+                "score": 9.5
+              },
+              {
+                "section": "Methods",
+                "quote": "We plotted quantitative viral loads by time since ARI onset and calculated daily geometric means, imputing half the lower limit of detection (ie, 450 copies/ mL and 0.15 log10 TCID50) for the undetectable values.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "Subclinical infections were identified in an additional 7 of 59 subjects who reported at most 1 of 7 signs or symptoms on each day of the study period, and viral shedding in the NTS specimens of these 7 subjects had geometric mean 3.4\u00d7103 copies/mL.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "The lower limit of detection of the reversetranscription polymerase chain reaction assay was \u223c900 copies/mL (gray line ).",
+                "score": 5.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Methods",
+                "quote": "We used the models to quantify the proportion of infectiousness remaining at ARI onset and 1, 2, or 3 days after onset, assuming lognormal, Weibull, or gamma-form associations between molecular viral shedding and infectiousness.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "**Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0).",
+                "score": 6.5
+              },
+              {
+                "section": "Methods",
+                "quote": "Household members were followed up for \u223c7 days to observe secondary infections.",
+                "score": 3.5
+              },
+              {
+                "section": "Methods",
+                "quote": "Pooled nose and throat swab (NTS) specimens were collected from all household members regardless of illness at the initial home visit and at 2 followup visits 3 (\u00b11) and 6 (\u00b12) days later.",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "reader-source-context-0-16-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [
+            "Units",
+            "AssayType",
+            "TimeDays",
+            "IndivID"
+          ],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1086/652241",
+            "title": "Viral Shedding and Clinical Illness in Naturally Acquired Influenza Virus Infections"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Results",
+                "quote": "Of the 59 secondary infections analyzed here, 16 were caused by influenza A/H1N1 viruses, 17 by influenza A/H3N2 viruses, and 1 by both influenza A/H1N1 and A/H3N2 confection, with the remainder by influenza B virus.",
+                "score": 10.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Trends in symptom scores more closely matched changes in molecular viral loads measured with RT-PCR for influenza A than for influenza B.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "The pattern of viral shedding for A/H1N1 and for A/H3N2 subtypes were similar (data not shown).",
+                "score": 7.0
+              },
+              {
+                "section": "Results",
+                "quote": "Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individuals with influenza B virus infections.",
+                "score": 7.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Methods",
+                "quote": "As part of that study, index cases in patients of all ages who presented with \u2a7e2 of a range of signs and symptoms consistent with influenza virus infection were recruited from outpatient clinics and private hospital emergency rooms from January through Septemb",
+                "score": 3.0
+              },
+              {
+                "section": "Results",
+                "quote": "Forty-six (78%) of 59 subjects were persons aged 16 years or older.",
+                "score": 3.0
+              },
+              {
+                "section": "Main text",
+                "quote": "However, in volunteer challenge studies, the participants are typically young adults who have been screened to ensure that they have low levels of preexisting immunity to the influenza strain of interest; thus, the findings may not generalize to the overall po",
+                "score": 1.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Results",
+                "quote": "Second row: Median tissue culture infectious dose (TCID50 ) of specimens collected from children (plus signs ) and adults (circles ), and the geometric mean TCID50 of (C ) influenza A and (D ) influenza B.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Among the 8 individuals with asymptomatic infections, 3 had specimens that were positive on quantitative viral culture with a geometric mean TCID50 of 100.7.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Three of 7 specimens from subjects with subclinical infection were positive on viral culture with a mean TCID50 of 100.5.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Viral shedding and replication trends assessed with RT-PCR and TCID50, respectively, were also assessed relative to time since fever resolution, along with symptom scores and tympanic body temperature time lines for influenza A (data not shown).",
+                "score": 9.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Results",
+                "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+                "score": 9.5
+              },
+              {
+                "section": "Methods",
+                "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, \u223c900 copies/mL).",
+                "score": 8.5
+              },
+              {
+                "section": "Methods",
+                "quote": "We plotted quantitative viral loads by time since ARI onset and calculated daily geometric means, imputing half the lower limit of detection (ie, 450 copies/ mL and 0.15 log10 TCID50) for the undetectable values.",
+                "score": 8.5
+              },
+              {
+                "section": "Results",
+                "quote": "Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+                "score": 8.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Results",
+                "quote": "As replicating viral load decreased more rapidly with time, the association between molecular viral shedding and replicating viral load became weaker later in the course of illness (Figures 2 and 3).",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "If infectiousness were proportional to molecular viral shedding, most infectiousness would occur within 2\u20133 days of ARI onset, whereas if infectiousness were proportional to log10 molecular viral shedding or presence of detectable viral RNA, infectiousness wou",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+                "score": 12.0
+              },
+              {
+                "section": "Methods",
+                "quote": "We investigated the associations between tympanic temperature and viral shedding, and between symptom scores and viral shedding, by day since ARI onset.",
+                "score": 9.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+                "score": 9.5
+              },
+              {
+                "section": "Methods",
+                "quote": "We plotted quantitative viral loads by time since ARI onset and calculated daily geometric means, imputing half the lower limit of detection (ie, 450 copies/ mL and 0.15 log10 TCID50) for the undetectable values.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "Subclinical infections were identified in an additional 7 of 59 subjects who reported at most 1 of 7 signs or symptoms on each day of the study period, and viral shedding in the NTS specimens of these 7 subjects had geometric mean 3.4\u00d7103 copies/mL.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "The lower limit of detection of the reversetranscription polymerase chain reaction assay was \u223c900 copies/mL (gray line ).",
+                "score": 5.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Methods",
+                "quote": "We used the models to quantify the proportion of infectiousness remaining at ARI onset and 1, 2, or 3 days after onset, assuming lognormal, Weibull, or gamma-form associations between molecular viral shedding and infectiousness.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "**Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0).",
+                "score": 6.5
+              },
+              {
+                "section": "Methods",
+                "quote": "Household members were followed up for \u223c7 days to observe secondary infections.",
+                "score": 3.5
+              },
+              {
+                "section": "Methods",
+                "quote": "Pooled nose and throat swab (NTS) specimens were collected from all household members regardless of illness at the initial home visit and at 2 followup visits 3 (\u00b11) and 6 (\u00b12) days later.",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "reader-1-1",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "We conducted a community-based study of the effectiveness of face masks and hand hygiene to prevent influenza transmission in households during 2008 [3]. As part of that study, index cases in patients of all ages who presented with \u2a7e2 of a range of signs and symptoms consistent with influenza virus infection were recruited from outpatient clinics and private hospital emergency rooms from January through September 2008. A positive result for influenza virus infection on a rapid antigen test was used to determine eligibility of the index cases' households for additional follow-up. Index cases and household contacts were eligible regardless of preexisting conditions or treatment prescribed, but index cases who had household members with concurrent influenza-like illness were excluded [3, 4]. There was no recorded use of antiviral prophylaxis. Symptom diaries were provided to all household members at an initial home visit within 24\u201348 h of index case recruitment to record respiratory and systemic symptoms daily; 82% of initial home visits were conducted within 12 h of index case recruitment [3]. Compliance with symptom reporting was high; all symptom diaries were complete with the exception of 12 (0.6%) of 2170 entries. We provided each household with a digital tympanic thermometer and asked all household members to record their body temperature daily. Household members were followed up for \u223c7 days to observe secondary infections. Pooled nose and throat swab (NTS) specimens were collected from all household members regardless of illness at the initial home visit and at 2 followup visits 3 (\u00b11) and 6 (\u00b12) days later. Because index cases are likely to have higher viral loads, given their positive result on a rapid test [5], and are less likely to have mild illness given that they sought outpatient care, all analyses here focus only on the household contacts to avoid selection bias.\n\nLaboratory methods. NTS specimens from household contacts were tested by quantitative reverse transcription polymerase chain reaction (RT-PCR) to detect influenza A or B virus infection and determine molecular viral loads. Total nucleic acid was extracted from specimens by using the NucliSens easyMAG extraction system (bioM\u00e9rieux, Boxtel, the Netherlands) according to the manufacturer's instructions. Twelve microliters of extracted nucleic acid was used to prepare complementary DNA by using an Invitrogen Superscript III kit (Invitrogen) with random primer as described elsewhere [6].\n\nFor detection of influenza A virus, 2 \u00b5L of complementary DNA was amplified in a LightCycler 2.0 system (Roche Diagnostics), with a total reaction-mix volume of 20 \u00b5L reaction containing FastStart DNA Master SYBR Green I Mix reagent kit (Roche Diagnostics), 4.0 mmol/L MgCl2 and 0.5 mmol/L of each primer. The forward primer (5\u2032-CTTCTAACCGAGGTCGAAACG- 3\u2032) and the reverse primer (5\u2032-GGCATTTTGGACAAAKCGTCTA- 3\u2032) were used for amplification of the matrix gene of influenza A virus [7]. Cycling conditi"
+      },
+      {
+        "id": "reader-1-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "We followed up 1015 household contacts in 322 households. A total of 135 (13%) contacts were confirmed with RT-PCR to have influenza virus infection. Because we recorded symptoms prospectively and were particularly interested in patterns of viral shedding and symptoms around illness onset, for this analysis we excluded 59 contacts for whom the first NTS specimens collected were RT-PCR positive regardless of whether ARI was reported at the first home visit, and an additional 17 contacts who met the criteria for ARI onset at the first home visit with influenza virus infection subsequently confirmed with RT-PCR. Characteristics of the excluded 76 contacts were similar to those of the 59 retained contacts (Table 1). Of the 59 secondary infections analyzed here, 16 were caused by influenza A/H1N1 viruses, 17 by influenza A/H3N2 viruses, and 1 by both influenza A/H1N1 and A/H3N2 confection, with the remainder by influenza B virus. Forty-six (78%) of 59 subjects were persons aged 16 years or older. At ARI onset, the most common symptoms were cough, nasal congestion, runny nose, and sore throat (Table 2). Of the 34 subjects infected with influenza A viruses, 15 (44%) reported a temperature of \u2a7e37.8\u00b0C on at least 1 day over the course of illness, whereas 21 (62%) reported having a temperature of \u2a7e37.8\u00b0C on at least 1 day, taking antipyretic medication, or both. The corresponding proportions for influenza B virus infections were 8 (32%) of 25 subjects and 13 (52%) of 25 subjects. Thirty (51%) of 59 subjects reported seeking medical care.\n\n**Table 1.** Comparison of Characteristics of 59 Secondary Influenza Virus Infections with 76 Excluded Infections\n\n**Table 2.** Initial Symptoms and Signs of Naturally Acquired Influenza A and B Virus Infections Reported at Acute Respiratory Illness (ARI) Onset\n\nPeak molecular viral shedding for influenza A virus infection as assessed with RT-PCR occurred on the day of ARI onset, followed by a steady decrease in viral shedding through the following 7 days (Figure 1). The pattern of viral shedding for A/H1N1 and for A/H3N2 subtypes were similar (data not shown). Viral shedding was detected with RT-PCR in 4 (27%) of 15 subjects (95% confidence interval [CI], 8%\u201355%), with a specimen collected 1 day before ARI onset. Influenza B viral shedding was more variable over time and a clear peak was not observed; initial shedding was detected at 1\u20132 days before ARI onset in 4 (29%) of 14 subjects (95% CI, 8%\u201358%) and persisted for \u223c6 days before subsiding. We did not have sufficient sample size to explore differences in viral shedding between children and adults.\n\n**Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individu"
+      },
+      {
+        "id": "reader-1-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "We conducted a community-based study of the effectiveness of face masks and hand hygiene to prevent influenza transmission in households during 2008 [3]. As part of that study, index cases in patients of all ages who presented with \u2a7e2 of a range of signs and symptoms consistent with influenza virus infection were recruited from outpatient clinics and private hospital emergency rooms from January through September 2008. A positive result for influenza virus infection on a rapid antigen test was used to determine eligibility of the index cases' households for additional follow-up. Index cases and household contacts were eligible regardless of preexisting conditions or treatment prescribed, but index cases who had household members with concurrent influenza-like illness were excluded [3, 4]. There was no recorded use of antiviral prophylaxis. Symptom diaries were provided to all household members at an initial home visit within 24\u201348 h of index case recruitment to record respiratory and systemic symptoms daily; 82% of initial home visits were conducted within 12 h of index case recruitment [3]. Compliance with symptom reporting was high; all symptom diaries were complete with the exception of 12 (0.6%) of 2170 entries. We provided each household with a digital tympanic thermometer and asked all household members to record their body temperature daily. Household members were followed up for \u223c7 days to observe secondary infections. Pooled nose and throat swab (NTS) specimens were collected from all household members regardless of illness at the initial home visit and at 2 followup visits 3 (\u00b11) and 6 (\u00b12) days later. Because index cases are likely to have higher viral loads, given their positive result on a rapid test [5], and are less likely to have mild illness given that they sought outpatient care, all analyses here focus only on the household contacts to avoid selection bias.\n\nLaboratory methods. NTS specimens from household contacts were tested by quantitative reverse transcription polymerase chain reaction (RT-PCR) to detect influenza A or B virus infection and determine molecular viral loads. Total nucleic acid was extracted from specimens by using the NucliSens easyMAG extraction system (bioM\u00e9rieux, Boxtel, the Netherlands) according to the manufacturer's instructions. Twelve microliters of extracted nucleic acid was used to prepare complementary DNA by using an Invitrogen Superscript III kit (Invitrogen) with random primer as described elsewhere [6].\n\nFor detection of influenza A virus, 2 \u00b5L of complementary DNA was amplified in a LightCycler 2.0 system (Roche Diagnostics), with a total reaction-mix volume of 20 \u00b5L reaction containing FastStart DNA Master SYBR Green I Mix reagent kit (Roche Diagnostics), 4.0 mmol/L MgCl2 and 0.5 mmol/L of each primer. The forward primer (5\u2032-CTTCTAACCGAGGTCGAAACG- 3\u2032) and the reverse primer (5\u2032-GGCATTTTGGACAAAKCGTCTA- 3\u2032) were used for amplification of the matrix gene of influenza A virus [7]. Cycling conditi"
+      },
+      {
+        "id": "reader-1-4",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level viral load data time relative to illness onset individual identifiers"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-5",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "viral load data time relative to illness onset individual identifiers"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-6",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [
+            "granularity",
+            "in_domain",
+            "IndivID"
+          ],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1086/652241",
+            "title": "Viral Shedding and Clinical Illness in Naturally Acquired Influenza Virus Infections"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Results",
+                "quote": "Of the 59 secondary infections analyzed here, 16 were caused by influenza A/H1N1 viruses, 17 by influenza A/H3N2 viruses, and 1 by both influenza A/H1N1 and A/H3N2 confection, with the remainder by influenza B virus.",
+                "score": 10.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Trends in symptom scores more closely matched changes in molecular viral loads measured with RT-PCR for influenza A than for influenza B.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "The pattern of viral shedding for A/H1N1 and for A/H3N2 subtypes were similar (data not shown).",
+                "score": 7.0
+              },
+              {
+                "section": "Results",
+                "quote": "Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individuals with influenza B virus infections.",
+                "score": 7.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Methods",
+                "quote": "As part of that study, index cases in patients of all ages who presented with \u2a7e2 of a range of signs and symptoms consistent with influenza virus infection were recruited from outpatient clinics and private hospital emergency rooms from January through Septemb",
+                "score": 3.0
+              },
+              {
+                "section": "Results",
+                "quote": "Forty-six (78%) of 59 subjects were persons aged 16 years or older.",
+                "score": 3.0
+              },
+              {
+                "section": "Main text",
+                "quote": "However, in volunteer challenge studies, the participants are typically young adults who have been screened to ensure that they have low levels of preexisting immunity to the influenza strain of interest; thus, the findings may not generalize to the overall po",
+                "score": 1.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Results",
+                "quote": "Second row: Median tissue culture infectious dose (TCID50 ) of specimens collected from children (plus signs ) and adults (circles ), and the geometric mean TCID50 of (C ) influenza A and (D ) influenza B.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Among the 8 individuals with asymptomatic infections, 3 had specimens that were positive on quantitative viral culture with a geometric mean TCID50 of 100.7.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Three of 7 specimens from subjects with subclinical infection were positive on viral culture with a mean TCID50 of 100.5.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Viral shedding and replication trends assessed with RT-PCR and TCID50, respectively, were also assessed relative to time since fever resolution, along with symptom scores and tympanic body temperature time lines for influenza A (data not shown).",
+                "score": 9.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Results",
+                "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+                "score": 9.5
+              },
+              {
+                "section": "Methods",
+                "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, \u223c900 copies/mL).",
+                "score": 8.5
+              },
+              {
+                "section": "Methods",
+                "quote": "We plotted quantitative viral loads by time since ARI onset and calculated daily geometric means, imputing half the lower limit of detection (ie, 450 copies/ mL and 0.15 log10 TCID50) for the undetectable values.",
+                "score": 8.5
+              },
+              {
+                "section": "Results",
+                "quote": "Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+                "score": 8.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Results",
+                "quote": "As replicating viral load decreased more rapidly with time, the association between molecular viral shedding and replicating viral load became weaker later in the course of illness (Figures 2 and 3).",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "If infectiousness were proportional to molecular viral shedding, most infectiousness would occur within 2\u20133 days of ARI onset, whereas if infectiousness were proportional to log10 molecular viral shedding or presence of detectable viral RNA, infectiousness wou",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+                "score": 12.0
+              },
+              {
+                "section": "Methods",
+                "quote": "We investigated the associations between tympanic temperature and viral shedding, and between symptom scores and viral shedding, by day since ARI onset.",
+                "score": 9.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+                "score": 9.5
+              },
+              {
+                "section": "Methods",
+                "quote": "We plotted quantitative viral loads by time since ARI onset and calculated daily geometric means, imputing half the lower limit of detection (ie, 450 copies/ mL and 0.15 log10 TCID50) for the undetectable values.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "Subclinical infections were identified in an additional 7 of 59 subjects who reported at most 1 of 7 signs or symptoms on each day of the study period, and viral shedding in the NTS specimens of these 7 subjects had geometric mean 3.4\u00d7103 copies/mL.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "The lower limit of detection of the reversetranscription polymerase chain reaction assay was \u223c900 copies/mL (gray line ).",
+                "score": 5.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Methods",
+                "quote": "We used the models to quantify the proportion of infectiousness remaining at ARI onset and 1, 2, or 3 days after onset, assuming lognormal, Weibull, or gamma-form associations between molecular viral shedding and infectiousness.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "**Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0).",
+                "score": 6.5
+              },
+              {
+                "section": "Methods",
+                "quote": "Household members were followed up for \u223c7 days to observe secondary infections.",
+                "score": 3.5
+              },
+              {
+                "section": "Methods",
+                "quote": "Pooled nose and throat swab (NTS) specimens were collected from all household members regardless of illness at the initial home visit and at 2 followup visits 3 (\u00b11) and 6 (\u00b12) days later.",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "reader-1-7",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Abstract"
+        },
+        "result": "Background. Volunteer challenge studies have provided detailed data on viral shedding from the respiratory tract before and through the course of experimental influenza virus infection. There are no comparable quantitative data to our knowledge on naturally acquired infections.\n\nMethods. In a community-based study in Hong Kong in 2008, we followed up initially healthy individuals to quantify trends in viral shedding on the basis of cultures and reverse-transcription polymerase chain reaction (RT-PCR) through the course of illness associated with seasonal influenza A and B virus infection.\n\nResults. Trends in symptom scores more closely matched changes in molecular viral loads measured with RT-PCR for influenza A than for influenza B. For influenza A virus infections, the replicating viral loads determined with cultures decreased to undetectable levels earlier after illness onset than did molecular viral loads. Most viral shedding occurred during the first 2\u20133 days after illness onset, and we estimated that 1%\u20138% of infectiousness occurs prior to illness onset. Only 14% of infections with detectable shedding at RT-PCR were asymptomatic, and viral shedding was low in these cases.\n\nConclusions. Our results suggest that \u201csilent spreaders\u201d (ie, individuals who are infectious while asymptomatic or presymptomatic) may be less important in the spread of influenza epidemics than previously thought."
+      },
+      {
+        "id": "reader-reconcile1-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [
+            "IndivID"
+          ],
+          "offset": 4
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1086/652241",
+            "title": "Viral Shedding and Clinical Illness in Naturally Acquired Influenza Virus Infections"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Results",
+                "quote": "Of the 59 secondary infections analyzed here, 16 were caused by influenza A/H1N1 viruses, 17 by influenza A/H3N2 viruses, and 1 by both influenza A/H1N1 and A/H3N2 confection, with the remainder by influenza B virus.",
+                "score": 10.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Trends in symptom scores more closely matched changes in molecular viral loads measured with RT-PCR for influenza A than for influenza B.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "The pattern of viral shedding for A/H1N1 and for A/H3N2 subtypes were similar (data not shown).",
+                "score": 7.0
+              },
+              {
+                "section": "Results",
+                "quote": "Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individuals with influenza B virus infections.",
+                "score": 7.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Methods",
+                "quote": "As part of that study, index cases in patients of all ages who presented with \u2a7e2 of a range of signs and symptoms consistent with influenza virus infection were recruited from outpatient clinics and private hospital emergency rooms from January through Septemb",
+                "score": 3.0
+              },
+              {
+                "section": "Results",
+                "quote": "Forty-six (78%) of 59 subjects were persons aged 16 years or older.",
+                "score": 3.0
+              },
+              {
+                "section": "Main text",
+                "quote": "However, in volunteer challenge studies, the participants are typically young adults who have been screened to ensure that they have low levels of preexisting immunity to the influenza strain of interest; thus, the findings may not generalize to the overall po",
+                "score": 1.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Results",
+                "quote": "Second row: Median tissue culture infectious dose (TCID50 ) of specimens collected from children (plus signs ) and adults (circles ), and the geometric mean TCID50 of (C ) influenza A and (D ) influenza B.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Among the 8 individuals with asymptomatic infections, 3 had specimens that were positive on quantitative viral culture with a geometric mean TCID50 of 100.7.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Three of 7 specimens from subjects with subclinical infection were positive on viral culture with a mean TCID50 of 100.5.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Viral shedding and replication trends assessed with RT-PCR and TCID50, respectively, were also assessed relative to time since fever resolution, along with symptom scores and tympanic body temperature time lines for influenza A (data not shown).",
+                "score": 9.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Results",
+                "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+                "score": 9.5
+              },
+              {
+                "section": "Methods",
+                "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, \u223c900 copies/mL).",
+                "score": 8.5
+              },
+              {
+                "section": "Methods",
+                "quote": "We plotted quantitative viral loads by time since ARI onset and calculated daily geometric means, imputing half the lower limit of detection (ie, 450 copies/ mL and 0.15 log10 TCID50) for the undetectable values.",
+                "score": 8.5
+              },
+              {
+                "section": "Results",
+                "quote": "Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+                "score": 8.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Results",
+                "quote": "As replicating viral load decreased more rapidly with time, the association between molecular viral shedding and replicating viral load became weaker later in the course of illness (Figures 2 and 3).",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "If infectiousness were proportional to molecular viral shedding, most infectiousness would occur within 2\u20133 days of ARI onset, whereas if infectiousness were proportional to log10 molecular viral shedding or presence of detectable viral RNA, infectiousness wou",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+                "score": 12.0
+              },
+              {
+                "section": "Methods",
+                "quote": "We investigated the associations between tympanic temperature and viral shedding, and between symptom scores and viral shedding, by day since ARI onset.",
+                "score": 9.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+                "score": 9.5
+              },
+              {
+                "section": "Methods",
+                "quote": "We plotted quantitative viral loads by time since ARI onset and calculated daily geometric means, imputing half the lower limit of detection (ie, 450 copies/ mL and 0.15 log10 TCID50) for the undetectable values.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "Subclinical infections were identified in an additional 7 of 59 subjects who reported at most 1 of 7 signs or symptoms on each day of the study period, and viral shedding in the NTS specimens of these 7 subjects had geometric mean 3.4\u00d7103 copies/mL.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "The lower limit of detection of the reversetranscription polymerase chain reaction assay was \u223c900 copies/mL (gray line ).",
+                "score": 5.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Methods",
+                "quote": "We used the models to quantify the proportion of infectiousness remaining at ARI onset and 1, 2, or 3 days after onset, assuming lognormal, Weibull, or gamma-form associations between molecular viral shedding and infectiousness.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "**Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0).",
+                "score": 6.5
+              },
+              {
+                "section": "Methods",
+                "quote": "Household members were followed up for \u223c7 days to observe secondary infections.",
+                "score": 3.5
+              },
+              {
+                "section": "Methods",
+                "quote": "Pooled nose and throat swab (NTS) specimens were collected from all household members regardless of illness at the initial home visit and at 2 followup visits 3 (\u00b11) and 6 (\u00b12) days later.",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "reader-2-1",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "We conducted a community-based study of the effectiveness of face masks and hand hygiene to prevent influenza transmission in households during 2008 [3]. As part of that study, index cases in patients of all ages who presented with \u2a7e2 of a range of signs and symptoms consistent with influenza virus infection were recruited from outpatient clinics and private hospital emergency rooms from January through September 2008. A positive result for influenza virus infection on a rapid antigen test was used to determine eligibility of the index cases' households for additional follow-up. Index cases and household contacts were eligible regardless of preexisting conditions or treatment prescribed, but index cases who had household members with concurrent influenza-like illness were excluded [3, 4]. There was no recorded use of antiviral prophylaxis. Symptom diaries were provided to all household members at an initial home visit within 24\u201348 h of index case recruitment to record respiratory and systemic symptoms daily; 82% of initial home visits were conducted within 12 h of index case recruitment [3]. Compliance with symptom reporting was high; all symptom diaries were complete with the exception of 12 (0.6%) of 2170 entries. We provided each household with a digital tympanic thermometer and asked all household members to record their body temperature daily. Household members were followed up for \u223c7 days to observe secondary infections. Pooled nose and throat swab (NTS) specimens were collected from all household members regardless of illness at the initial home visit and at 2 followup visits 3 (\u00b11) and 6 (\u00b12) days later. Because index cases are likely to have higher viral loads, given their positive result on a rapid test [5], and are less likely to have mild illness given that they sought outpatient care, all analyses here focus only on the household contacts to avoid selection bias.\n\nLaboratory methods. NTS specimens from household contacts were tested by quantitative reverse transcription polymerase chain reaction (RT-PCR) to detect influenza A or B virus infection and determine molecular viral loads. Total nucleic acid was extracted from specimens by using the NucliSens easyMAG extraction system (bioM\u00e9rieux, Boxtel, the Netherlands) according to the manufacturer's instructions. Twelve microliters of extracted nucleic acid was used to prepare complementary DNA by using an Invitrogen Superscript III kit (Invitrogen) with random primer as described elsewhere [6].\n\nFor detection of influenza A virus, 2 \u00b5L of complementary DNA was amplified in a LightCycler 2.0 system (Roche Diagnostics), with a total reaction-mix volume of 20 \u00b5L reaction containing FastStart DNA Master SYBR Green I Mix reagent kit (Roche Diagnostics), 4.0 mmol/L MgCl2 and 0.5 mmol/L of each primer. The forward primer (5\u2032-CTTCTAACCGAGGTCGAAACG- 3\u2032) and the reverse primer (5\u2032-GGCATTTTGGACAAAKCGTCTA- 3\u2032) were used for amplification of the matrix gene of influenza A virus [7]. Cycling conditi"
+      },
+      {
+        "id": "reader-2-2",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Main text",
+          "Methods",
+          "Results",
+          "Discussion",
+          "Acknowledgments",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-2-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "We followed up 1015 household contacts in 322 households. A total of 135 (13%) contacts were confirmed with RT-PCR to have influenza virus infection. Because we recorded symptoms prospectively and were particularly interested in patterns of viral shedding and symptoms around illness onset, for this analysis we excluded 59 contacts for whom the first NTS specimens collected were RT-PCR positive regardless of whether ARI was reported at the first home visit, and an additional 17 contacts who met the criteria for ARI onset at the first home visit with influenza virus infection subsequently confirmed with RT-PCR. Characteristics of the excluded 76 contacts were similar to those of the 59 retained contacts (Table 1). Of the 59 secondary infections analyzed here, 16 were caused by influenza A/H1N1 viruses, 17 by influenza A/H3N2 viruses, and 1 by both influenza A/H1N1 and A/H3N2 confection, with the remainder by influenza B virus. Forty-six (78%) of 59 subjects were persons aged 16 years or older. At ARI onset, the most common symptoms were cough, nasal congestion, runny nose, and sore throat (Table 2). Of the 34 subjects infected with influenza A viruses, 15 (44%) reported a temperature of \u2a7e37.8\u00b0C on at least 1 day over the course of illness, whereas 21 (62%) reported having a temperature of \u2a7e37.8\u00b0C on at least 1 day, taking antipyretic medication, or both. The corresponding proportions for influenza B virus infections were 8 (32%) of 25 subjects and 13 (52%) of 25 subjects. Thirty (51%) of 59 subjects reported seeking medical care.\n\n**Table 1.** Comparison of Characteristics of 59 Secondary Influenza Virus Infections with 76 Excluded Infections\n\n**Table 2.** Initial Symptoms and Signs of Naturally Acquired Influenza A and B Virus Infections Reported at Acute Respiratory Illness (ARI) Onset\n\nPeak molecular viral shedding for influenza A virus infection as assessed with RT-PCR occurred on the day of ARI onset, followed by a steady decrease in viral shedding through the following 7 days (Figure 1). The pattern of viral shedding for A/H1N1 and for A/H3N2 subtypes were similar (data not shown). Viral shedding was detected with RT-PCR in 4 (27%) of 15 subjects (95% confidence interval [CI], 8%\u201355%), with a specimen collected 1 day before ARI onset. Influenza B viral shedding was more variable over time and a clear peak was not observed; initial shedding was detected at 1\u20132 days before ARI onset in 4 (29%) of 14 subjects (95% CI, 8%\u201358%) and persisted for \u223c6 days before subsiding. We did not have sufficient sample size to explore differences in viral shedding between children and adults.\n\n**Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individu"
+      },
+      {
+        "id": "reader-2-4",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level tracking viral load repeated measurements TimeDays BiomarkerQuantity Biomarker Units AssayType"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-2-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "We conducted a community-based study of the effectiveness of face masks and hand hygiene to prevent influenza transmission in households during 2008 [3]. As part of that study, index cases in patients of all ages who presented with \u2a7e2 of a range of signs and symptoms consistent with influenza virus infection were recruited from outpatient clinics and private hospital emergency rooms from January through September 2008. A positive result for influenza virus infection on a rapid antigen test was used to determine eligibility of the index cases' households for additional follow-up. Index cases and household contacts were eligible regardless of preexisting conditions or treatment prescribed, but index cases who had household members with concurrent influenza-like illness were excluded [3, 4]. There was no recorded use of antiviral prophylaxis. Symptom diaries were provided to all household members at an initial home visit within 24\u201348 h of index case recruitment to record respiratory and systemic symptoms daily; 82% of initial home visits were conducted within 12 h of index case recruitment [3]. Compliance with symptom reporting was high; all symptom diaries were complete with the exception of 12 (0.6%) of 2170 entries. We provided each household with a digital tympanic thermometer and asked all household members to record their body temperature daily. Household members were followed up for \u223c7 days to observe secondary infections. Pooled nose and throat swab (NTS) specimens were collected from all household members regardless of illness at the initial home visit and at 2 followup visits 3 (\u00b11) and 6 (\u00b12) days later. Because index cases are likely to have higher viral loads, given their positive result on a rapid test [5], and are less likely to have mild illness given that they sought outpatient care, all analyses here focus only on the household contacts to avoid selection bias.\n\nLaboratory methods. NTS specimens from household contacts were tested by quantitative reverse transcription polymerase chain reaction (RT-PCR) to detect influenza A or B virus infection and determine molecular viral loads. Total nucleic acid was extracted from specimens by using the NucliSens easyMAG extraction system (bioM\u00e9rieux, Boxtel, the Netherlands) according to the manufacturer's instructions. Twelve microliters of extracted nucleic acid was used to prepare complementary DNA by using an Invitrogen Superscript III kit (Invitrogen) with random primer as described elsewhere [6].\n\nFor detection of influenza A virus, 2 \u00b5L of complementary DNA was amplified in a LightCycler 2.0 system (Roche Diagnostics), with a total reaction-mix volume of 20 \u00b5L reaction containing FastStart DNA Master SYBR Green I Mix reagent kit (Roche Diagnostics), 4.0 mmol/L MgCl2 and 0.5 mmol/L of each primer. The forward primer (5\u2032-CTTCTAACCGAGGTCGAAACG- 3\u2032) and the reverse primer (5\u2032-GGCATTTTGGACAAAKCGTCTA- 3\u2032) were used for amplification of the matrix gene of influenza A virus [7]. Cycling conditi"
+      },
+      {
+        "id": "reader-2-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "We followed up 1015 household contacts in 322 households. A total of 135 (13%) contacts were confirmed with RT-PCR to have influenza virus infection. Because we recorded symptoms prospectively and were particularly interested in patterns of viral shedding and symptoms around illness onset, for this analysis we excluded 59 contacts for whom the first NTS specimens collected were RT-PCR positive regardless of whether ARI was reported at the first home visit, and an additional 17 contacts who met the criteria for ARI onset at the first home visit with influenza virus infection subsequently confirmed with RT-PCR. Characteristics of the excluded 76 contacts were similar to those of the 59 retained contacts (Table 1). Of the 59 secondary infections analyzed here, 16 were caused by influenza A/H1N1 viruses, 17 by influenza A/H3N2 viruses, and 1 by both influenza A/H1N1 and A/H3N2 confection, with the remainder by influenza B virus. Forty-six (78%) of 59 subjects were persons aged 16 years or older. At ARI onset, the most common symptoms were cough, nasal congestion, runny nose, and sore throat (Table 2). Of the 34 subjects infected with influenza A viruses, 15 (44%) reported a temperature of \u2a7e37.8\u00b0C on at least 1 day over the course of illness, whereas 21 (62%) reported having a temperature of \u2a7e37.8\u00b0C on at least 1 day, taking antipyretic medication, or both. The corresponding proportions for influenza B virus infections were 8 (32%) of 25 subjects and 13 (52%) of 25 subjects. Thirty (51%) of 59 subjects reported seeking medical care.\n\n**Table 1.** Comparison of Characteristics of 59 Secondary Influenza Virus Infections with 76 Excluded Infections\n\n**Table 2.** Initial Symptoms and Signs of Naturally Acquired Influenza A and B Virus Infections Reported at Acute Respiratory Illness (ARI) Onset\n\nPeak molecular viral shedding for influenza A virus infection as assessed with RT-PCR occurred on the day of ARI onset, followed by a steady decrease in viral shedding through the following 7 days (Figure 1). The pattern of viral shedding for A/H1N1 and for A/H3N2 subtypes were similar (data not shown). Viral shedding was detected with RT-PCR in 4 (27%) of 15 subjects (95% confidence interval [CI], 8%\u201355%), with a specimen collected 1 day before ARI onset. Influenza B viral shedding was more variable over time and a clear peak was not observed; initial shedding was detected at 1\u20132 days before ARI onset in 4 (29%) of 14 subjects (95% CI, 8%\u201358%) and persisted for \u223c6 days before subsiding. We did not have sufficient sample size to explore differences in viral shedding between children and adults.\n\n**Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individu"
+      },
+      {
+        "id": "reader-reconcile2-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [
+            "IndivID"
+          ],
+          "offset": 8
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1086/652241",
+            "title": "Viral Shedding and Clinical Illness in Naturally Acquired Influenza Virus Infections"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Results",
+                "quote": "Of the 59 secondary infections analyzed here, 16 were caused by influenza A/H1N1 viruses, 17 by influenza A/H3N2 viruses, and 1 by both influenza A/H1N1 and A/H3N2 confection, with the remainder by influenza B virus.",
+                "score": 10.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Trends in symptom scores more closely matched changes in molecular viral loads measured with RT-PCR for influenza A than for influenza B.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "The pattern of viral shedding for A/H1N1 and for A/H3N2 subtypes were similar (data not shown).",
+                "score": 7.0
+              },
+              {
+                "section": "Results",
+                "quote": "Top row : Viral shedding for children (plus signs ) and adults (circles ), and the geometric mean viral shedding (solid lines ) of (A ) 26 individuals with influenza A and (B ) 18 individuals with influenza B virus infections.",
+                "score": 7.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Methods",
+                "quote": "As part of that study, index cases in patients of all ages who presented with \u2a7e2 of a range of signs and symptoms consistent with influenza virus infection were recruited from outpatient clinics and private hospital emergency rooms from January through Septemb",
+                "score": 3.0
+              },
+              {
+                "section": "Results",
+                "quote": "Forty-six (78%) of 59 subjects were persons aged 16 years or older.",
+                "score": 3.0
+              },
+              {
+                "section": "Main text",
+                "quote": "However, in volunteer challenge studies, the participants are typically young adults who have been screened to ensure that they have low levels of preexisting immunity to the influenza strain of interest; thus, the findings may not generalize to the overall po",
+                "score": 1.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Results",
+                "quote": "Second row: Median tissue culture infectious dose (TCID50 ) of specimens collected from children (plus signs ) and adults (circles ), and the geometric mean TCID50 of (C ) influenza A and (D ) influenza B.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Among the 8 individuals with asymptomatic infections, 3 had specimens that were positive on quantitative viral culture with a geometric mean TCID50 of 100.7.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Three of 7 specimens from subjects with subclinical infection were positive on viral culture with a mean TCID50 of 100.5.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Viral shedding and replication trends assessed with RT-PCR and TCID50, respectively, were also assessed relative to time since fever resolution, along with symptom scores and tympanic body temperature time lines for influenza A (data not shown).",
+                "score": 9.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Results",
+                "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+                "score": 9.5
+              },
+              {
+                "section": "Methods",
+                "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, \u223c900 copies/mL).",
+                "score": 8.5
+              },
+              {
+                "section": "Methods",
+                "quote": "We plotted quantitative viral loads by time since ARI onset and calculated daily geometric means, imputing half the lower limit of detection (ie, 450 copies/ mL and 0.15 log10 TCID50) for the undetectable values.",
+                "score": 8.5
+              },
+              {
+                "section": "Results",
+                "quote": "Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+                "score": 8.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Results",
+                "quote": "As replicating viral load decreased more rapidly with time, the association between molecular viral shedding and replicating viral load became weaker later in the course of illness (Figures 2 and 3).",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "If infectiousness were proportional to molecular viral shedding, most infectiousness would occur within 2\u20133 days of ARI onset, whereas if infectiousness were proportional to log10 molecular viral shedding or presence of detectable viral RNA, infectiousness wou",
+                "score": 12.0
+              },
+              {
+                "section": "Results",
+                "quote": "Infectiousness assumed proportional to (A ) molecular viral shedding, (B ) log10 molecular viral shedding, and (C ) presence of molecular viral shedding in excess of 900 copies/mL under the fitted curve.",
+                "score": 12.0
+              },
+              {
+                "section": "Methods",
+                "quote": "We investigated the associations between tympanic temperature and viral shedding, and between symptom scores and viral shedding, by day since ARI onset.",
+                "score": 9.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "The geometric mean of peak viral titers in the NTS specimens of these 8 asymptomatic subjects was 3.2\u00d7103 copies/ mL compared with 3.6\u00d7107 copies/mL in symptomatic subjects.",
+                "score": 9.5
+              },
+              {
+                "section": "Methods",
+                "quote": "We plotted quantitative viral loads by time since ARI onset and calculated daily geometric means, imputing half the lower limit of detection (ie, 450 copies/ mL and 0.15 log10 TCID50) for the undetectable values.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "Subclinical infections were identified in an additional 7 of 59 subjects who reported at most 1 of 7 signs or symptoms on each day of the study period, and viral shedding in the NTS specimens of these 7 subjects had geometric mean 3.4\u00d7103 copies/mL.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "The lower limit of detection of the reversetranscription polymerase chain reaction assay was \u223c900 copies/mL (gray line ).",
+                "score": 5.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Methods",
+                "quote": "We used the models to quantify the proportion of infectiousness remaining at ARI onset and 1, 2, or 3 days after onset, assuming lognormal, Weibull, or gamma-form associations between molecular viral shedding and infectiousness.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "**Figure 1.** Patterns of viral shedding and symptoms and signs in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0).",
+                "score": 6.5
+              },
+              {
+                "section": "Methods",
+                "quote": "Household members were followed up for \u223c7 days to observe secondary infections.",
+                "score": 3.5
+              },
+              {
+                "section": "Methods",
+                "quote": "Pooled nose and throat swab (NTS) specimens were collected from all household members regardless of illness at the initial home visit and at 2 followup visits 3 (\u00b11) and 6 (\u00b12) days later.",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [],
+            "DOI": []
+          }
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (Clear methods, specific data availability, and focused analysis on a single study.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 8 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 2 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_longitudinal",
+      "inspect_data: 6 previews; 4 verified sources; budget_limited",
+      "resolve_provenance: 1 source origins; KB coverage=not_assessed",
+      "reconcile_fields: 8/9 fields supported; rejected ['IndivID']",
+      "review_sources: 4 source interpretations reviewed; 4 relevant call references",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "verifier: label DME (R6b: required information not established); UNSUPPORTED in_domain: quote not found in paper: \"As part of that study, index cases in patients of all ages who presented with \u22652\"; granularity: quote not found in paper: \"Viral load was measured via RT-PCR and cultures, with time relative to illness o\"",
+      "planner: study_type=cohort; run ['reader']; reflection: The previous attempt failed because the required evidence for granularity, in_domain, and IndivID could not be found; the next step is to explicitly check for the presence of individual-level longitudinal data with timepoints relative to illness onset and whether individual identifiers are available or can be assigned based on the study description.",
+      "reader: 7 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_longitudinal",
+      "inspect_data: 7 previews; 0 verified sources; complete",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "reconcile_fields: 8/9 fields supported; rejected ['IndivID']",
+      "review_sources: 0 source interpretations reviewed; 4 relevant call references",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "verifier: label DME (R6b: required information not established)",
+      "planner: study_type=cohort; run ['reader']; reflection: The previous attempt failed because there was no evidence selected or provided to verify the presence of individual-level tracking (IndivID) or repeated measurements of viral load.",
+      "reader: 6 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 7 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: 8/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED in_domain: quote not found in paper: \"We conducted a community-based study of the effectiveness of face masks and hand\"; granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "gate: ESCALATE: Required fields unresolved after targeted retries: IndivID; unsupported after re-plans: in_domain, granularity; figure location verified; extraction method needs visual confirmation; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1086_652241",
+    "doi": "10.1086/652241",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1086/652241"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "inspect",
+        "url": "https://doi.org/10.1086/652241",
+        "error": "source page HTTP 403: https://doi.org/10.1086/652241"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

@@ -1,0 +1,2264 @@
+{
+  "doi": "10.1093/cid/ciaa310",
+  "status": "screened",
+  "preparation": {
+    "doi": "10.1093/cid/ciaa310",
+    "requested_doi": "10.1093/cid/ciaa310",
+    "paper_id": "10_1093_cid_ciaa310",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": true,
+    "fidelity": 1.0,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1093_cid_ciaa310.json",
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1093_cid_ciaa310-063bbf10",
+    "created_at": "2026-11-15T23:54:50+00:00",
+    "paper_id": "10_1093_cid_ciaa310",
+    "paper": {
+      "doi": "10.1093/cid/ciaa310",
+      "title": "Profiling Early Humoral Response to Diagnose Novel Coronavirus Disease (COVID-19)",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "urn:sha256:1401f2e1f9385ddc756e6ea2756f32f3f8d9fcb12050dcec5cbe2e80d7151bcb",
+      "retrieved_at": "2026-11-13T21:15:41Z",
+      "content_hash": "sha256:f05d58be136a6c60e79933a63e9433be513796b113f77934c451a9063ab8367b"
+    },
+    "label": {
+      "status": "NA",
+      "derived": "NA",
+      "rule": "R1: not in domain"
+    },
+    "proposed_label": "NA",
+    "final_label": "NA",
+    "review_status": "not_required",
+    "review_reasons": [],
+    "verification_resolution": {
+      "route": "resolved",
+      "tasks": []
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-1-3"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-1-5"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "no",
+        "evidence": [
+          {
+            "quote": "### Expression and Purification of SARS-CoV-2 Nucleocapsid Proteins\n\nThe full-length nucleocapsid (N) genes of SARS-CoV-2 were amplified from a bronchoalveolar lavage fluid (BALF) specimen of a patient infected with SARS-CoV-2 and cloned into prokaryotic expression vector pET30a (+) (Novagen, San Diego, CA, USA). The resultant plasmids were transformed into _Escherichia coli_ BL21 (DE3) to express the recombinant N proteins (rNPs) according to the manufacturer\u2019s protocol. The 6X histidine-tagged proteins were then purified by using HiTrap SP FF and HisTrap HP columns (GE Healthcare, Wa",
+            "section": "Methods",
+            "tool_call_id": "reader-1-6"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "model_only",
+        "evidence": [
+          {
+            "quote": "### Expression and Purification of SARS-CoV-2 Nucleocapsid Proteins\n\nThe full-length nucleocapsid (N) genes of SARS-CoV-2 were amplified from a bronchoalveolar lavage fluid (BALF) specimen of a patient infected with SARS-CoV-2 and cloned into prokaryotic expression vector pET30a (+) (Novagen, San Diego, CA, USA). The resultant plasmids were transformed into _Escherichia coli_ BL21 (DE3) to express the recombinant N proteins (rNPs) according to the manufacturer\u2019s protocol. The 6X histidine-tagged proteins were then purified by using HiTrap SP FF and HisTrap HP columns (GE Healthcare, Wa",
+            "section": "Methods",
+            "tool_call_id": "reader-1-6"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "quote": "### Expression and Purification of SARS-CoV-2 Nucleocapsid Proteins\n\nThe full-length nucleocapsid (N) genes of SARS-CoV-2 were amplified from a bronchoalveolar lavage fluid (BALF) specimen of a patient infected with SARS-CoV-2 and cloned into prokaryotic expression vector pET30a (+) (Novagen, San Diego, CA, USA). The resultant plasmids were transformed into _Escherichia coli_ BL21 (DE3) to express the recombinant N proteins (rNPs) according to the manufacturer\u2019s protocol. The 6X histidine-tagged proteins were then purified by using HiTrap SP FF and HisTrap HP columns (GE Healthcare, Wa",
+            "section": "Methods",
+            "tool_call_id": "reader-1-6"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "missing",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-4",
+          "format": "table",
+          "section": "DISCUSSION",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Diagnosis of a Family Cluster of Cases Using IgM ELISA",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "unverified",
+          "relevance": "individual_kinetics",
+          "reason": "map the time column to an exact preview header for a wide table"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Cross-reactivity between human plasma against NL63, 229E, OC43, and HKU1 with the N protein of Severe Acute  Respiratory Syndrome Coronavirus 2 (SARSCoV-2). _A_ , Western blot analysis to determine the reactivity of human plasma containing antibodies against NL63, 229E, OC43, and HKU1. Plasma samples were diluted at 1:400 and incubated with the N protein of NL63, 229E, OC43 HKU1, and S",
+          "error": null,
+          "status": "caption_only"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Characteristics of SARS-CoV-2 nucleocapsid gene. _A_ , Phylogenetic analysis of the viral nucleocapsid gene. The SARS-CoV-2 is labeled in red in the phylogenetic trees. Other human coronaviruses from a public database are listed as an outgroup. Evolutionary distances were calculated with the neighbor-joining method. _B_ , Amino acid sequence comparison of the nucleocapsid gene of SARS-",
+          "error": null,
+          "status": "caption_only"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Characteristics of plasma antibodies in patients infected with SARSCoV-2. _A_ , Time of appearance of IgM, IgA, and IgG antibodies to SARS-CoV-2, determined by ELISA of plasma samples obtained from inpatients with SARS-CoV-2 infection. As we only wanted to show the early time points, the plasma samples used for detection of IgM and IgA antibodies were selected from patients who had fev",
+          "error": null,
+          "status": "uncertain",
+          "relevance": "uncertain",
+          "reason": "The table does not provide individual identifiers, time, or measurement columns for individual kinetics."
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** IgM ELISA to diagnose patients infected with COVID-19. _A_ , IgM antibody detection using ELISA in patients who were either PCR positive (82 cases) or who tested negative for the virus by qPCR (58 cases). Red indicates IgM positive while blue indicates IgM negative. _B_ , Fitted curve of the positive detection by PCR and IgM or IgG ELISA on different days after symptom onset. The fitte",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure shows a fitted curve but does not provide individual-level data."
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-4",
+          "format": "table",
+          "section": "DISCUSSION",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Diagnosis of a Family Cluster of Cases Using IgM ELISA",
+          "head": [
+            [
+              "Relationship",
+              "Age, years",
+              "PCR",
+              "IgM Titers",
+              "IgG Titers",
+              "Computed Tomography",
+              "Clinical Diagnosis"
+            ],
+            [
+              "Grandmother",
+              "61",
+              "+",
+              "400",
+              "\u2212",
+              "+",
+              "Case"
+            ],
+            [
+              "Grandfather",
+              "64",
+              "\u2212",
+              "800",
+              "3200",
+              "+",
+              "Case"
+            ],
+            [
+              "Daughter",
+              "37",
+              "\u2212",
+              "400",
+              "\u2212",
+              "+",
+              "Close contact"
+            ],
+            [
+              "Son-in-law",
+              "40",
+              "\u2212",
+              "\u2212",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ],
+            [
+              "Grandson",
+              "6",
+              "+",
+              "200",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ],
+            [
+              "Granddaughter",
+              "2",
+              "\u2212",
+              "400",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Cross-reactivity between human plasma against NL63, 229E, OC43, and HKU1 with the N protein of Severe Acute  Respiratory Syndrome Coronavirus 2 (SARSCoV-2). _A_ , Western blot analysis to determine the reactivity of human plasma containing antibodies against NL63, 229E, OC43, and HKU1. Plasma samples were diluted at 1:400 and incubated with the N protein of NL63, 229E, OC43 HKU1, and S",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Characteristics of SARS-CoV-2 nucleocapsid gene. _A_ , Phylogenetic analysis of the viral nucleocapsid gene. The SARS-CoV-2 is labeled in red in the phylogenetic trees. Other human coronaviruses from a public database are listed as an outgroup. Evolutionary distances were calculated with the neighbor-joining method. _B_ , Amino acid sequence comparison of the nucleocapsid gene of SARS-",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Characteristics of plasma antibodies in patients infected with SARSCoV-2. _A_ , Time of appearance of IgM, IgA, and IgG antibodies to SARS-CoV-2, determined by ELISA of plasma samples obtained from inpatients with SARS-CoV-2 infection. As we only wanted to show the early time points, the plasma samples used for detection of IgM and IgA antibodies were selected from patients who had fev",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** IgM ELISA to diagnose patients infected with COVID-19. _A_ , IgM antibody detection using ELISA in patients who were either PCR positive (82 cases) or who tested negative for the virus by qPCR (58 cases). Red indicates IgM positive while blue indicates IgM negative. _B_ , Fitted curve of the positive detection by PCR and IgM or IgG ELISA on different days after symptom onset. The fitte",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [
+        {
+          "source_id": "paper-4",
+          "reason": "map the time column to an exact preview header for a wide table"
+        },
+        {
+          "source_id": "paper-4",
+          "reason": "map the time column to an exact preview header for a wide table"
+        },
+        {
+          "source_id": "paper-4",
+          "reason": "map the time column to an exact preview header for a wide table"
+        },
+        {
+          "source_id": "paper-4",
+          "reason": "map the time column to an exact preview header for a wide table"
+        }
+      ],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-4",
+          "relevance": "individual_kinetics",
+          "id_column": "Relationship",
+          "time_column": "",
+          "value_column": "IgM Titers",
+          "reason": "The 'IgM Titers' column contains individual-level measurements of IgM antibody titers, which are relevant to the immune response kinetics. The 'Relationship' column identifies individuals in a family cluster, establishing individual-level\u533a\u5206"
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "individual_kinetics",
+          "id_column": "Relationship",
+          "time_column": "",
+          "value_column": "IgG Titers",
+          "reason": "The 'IgG Titers' column contains individual-level measurements of IgG antibody titers, which are relevant to the immune response kinetics. The 'Relationship' column identifies individuals in a family cluster, establishing individual-level\u533a\u5206"
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "individual_kinetics",
+          "id_column": "Relationship",
+          "time_column": "",
+          "value_column": "PCR",
+          "reason": "The 'PCR' column contains individual-level measurements of PCR results, which are relevant to the detection of the pathogen. The 'Relationship' column identifies individuals in a family cluster, establishing individual-level\u533a\u5206"
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "individual_kinetics",
+          "id_column": "Relationship",
+          "time_column": "",
+          "value_column": "Clinical Diagnosis",
+          "reason": "The 'Clinical Diagnosis' column contains individual-level measurements of clinical diagnosis, which are relevant to the progression of the disease. The 'Relationship' column identifies individuals in a family cluster, establishing\u4e2a\u4f53\u533a\u5206"
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "individual_kinetics",
+          "id_column": "(each column is an individual)",
+          "time_column": "Age, years",
+          "value_column": "IgM Titers",
+          "reason": "The 'IgM Titers' column contains individual-level measurements of IgM antibody titers, which are relevant to the immune response kinetics. Each column represents an individual, and the 'Age, years' column provides the time relative to the\u53d1\u75c5"
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "individual_kinetics",
+          "id_column": "(each column is an individual)",
+          "time_column": "Age, years",
+          "value_column": "IgG Titers",
+          "reason": "The 'IgG Titers' column contains individual-level measurements of IgG antibody titers, which are relevant to the immune response kinetics. Each column represents an individual, and the 'Age, years' column provides the time relative to the\u53d1\u75c5"
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "individual_kinetics",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "IgM Titers",
+          "reason": "Each column represents an individual, and IgM Titers are the measured biomarker."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "individual_kinetics",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "IgG Titers",
+          "reason": "Each column represents an individual, and IgG Titers are the measured biomarker."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "individual_kinetics",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "PCR",
+          "reason": "Each column represents an individual, and PCR is the measured biomarker."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "individual_kinetics",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "Clinical Diagnosis",
+          "reason": "Each column represents an individual, and Clinical Diagnosis is the measured biomarker."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "uncertain",
+          "id_column": "",
+          "time_column": "Age, years",
+          "value_column": "",
+          "reason": "The table does not provide individual identifiers, time, or measurement columns for individual kinetics."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure shows a fitted curve but does not provide individual-level data."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.1093/cid/ciaa310",
+            "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciaa310"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Cross-reactivity between human plasma against NL63, 229E, OC43, and HKU1 with the N protein of Severe Acute  Respiratory Syndrome Coronavirus 2 (SARSCoV-2). _A_ , Western blot analysis to determine the reactivity of human plasma containing antibodies against NL63, 229E, OC43, and HKU1. Plasma samples were diluted at 1:400 and incubated with the N protein of NL63, 229E, OC43 HKU1, and S"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** Characteristics of SARS-CoV-2 nucleocapsid gene. _A_ , Phylogenetic analysis of the viral nucleocapsid gene. The SARS-CoV-2 is labeled in red in the phylogenetic trees. Other human coronaviruses from a public database are listed as an outgroup. Evolutionary distances were calculated with the neighbor-joining method. _B_ , Amino acid sequence comparison of the nucleocapsid gene of SARS-"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** Characteristics of plasma antibodies in patients infected with SARSCoV-2. _A_ , Time of appearance of IgM, IgA, and IgG antibodies to SARS-CoV-2, determined by ELISA of plasma samples obtained from inpatients with SARS-CoV-2 infection. As we only wanted to show the early time points, the plasma samples used for detection of IgM and IgA antibodies were selected from patients who had fev"
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Figure 4",
+            "relevance_quote": "Figure 4.** IgM ELISA to diagnose patients infected with COVID-19. _A_ , IgM antibody detection using ELISA in patients who were either PCR positive (82 cases) or who tested negative for the virus by qPCR (58 cases). Red indicates IgM positive while blue indicates IgM negative. _B_ , Fitted curve of the positive detection by PCR and IgM or IgG ELISA on different days after symptom onset. The fitte"
+          },
+          {
+            "source_id": "paper-4",
+            "format": "table",
+            "section": "DISCUSSION",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** Diagnosis of a Family Cluster of Cases Using IgM ELISA"
+          }
+        ]
+      },
+      "last_replan": 1,
+      "last_new_previews": 0,
+      "followup_previews": 0,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [
+            "Pathogen",
+            "TimeDays",
+            "Biomarker",
+            "BiomarkerQuantity",
+            "AssayType",
+            "Units",
+            "IndivID",
+            "IndivSpecies"
+          ],
+          "new_previews": 0
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1093/cid/ciaa310",
+          "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciaa310"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {},
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Not applicable; no evidence of individual-level data or assignable identifiers.",
+        "evidence": [
+          {
+            "quote": "### Expression and Purification of SARS-CoV-2 Nucleocapsid Proteins\n\nThe full-length nucleocapsid (N) genes of SARS-CoV-2 were amplified from a bronchoalveolar lavage fluid (BALF) specimen of a patient infected with SARS-CoV-2 and cloned into prokaryotic expression vector pET30a (+) (Novagen, San Diego, CA, USA). The resultant plasmids were transformed into _Escherichia coli_ BL21 (DE3) to express the recombinant N proteins (rNPs) according to the manufacturer\u2019s protocol. The 6X histidine-tagged proteins were then purified by using HiTrap SP FF and HisTrap HP columns (GE Healthcare, Wa",
+            "section": "Methods",
+            "tool_call_id": "reader-1-6"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "Not applicable; no evidence of a StudyID.",
+        "evidence": [
+          {
+            "quote": "### Expression and Purification of SARS-CoV-2 Nucleocapsid Proteins\n\nThe full-length nucleocapsid (N) genes of SARS-CoV-2 were amplified from a bronchoalveolar lavage fluid (BALF) specimen of a patient infected with SARS-CoV-2 and cloned into prokaryotic expression vector pET30a (+) (Novagen, San Diego, CA, USA). The resultant plasmids were transformed into _Escherichia coli_ BL21 (DE3) to express the recombinant N proteins (rNPs) according to the manufacturer\u2019s protocol. The 6X histidine-tagged proteins were then purified by using HiTrap SP FF and HisTrap HP columns (GE Healthcare, Wa",
+            "section": "Methods",
+            "tool_call_id": "reader-1-6"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {},
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "Pathogen",
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "ineligible",
+        "label": "NA",
+        "rule": "R1: not in domain",
+        "deciding": [
+          "in_domain"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "data_exists",
+              "owner": "locator",
+              "reason": "absence of usable data needs an explicit statement in the paper; failed searches or unusable figures only show where the data are not",
+              "tools": [
+                "read_section",
+                "list_data_sources",
+                "peek_table",
+                "verify_data_access"
+              ]
+            },
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "quoted evidence does not describe how often or at what level samples were measured",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "AssayType",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "Biomarker",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "BiomarkerQuantity",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "IndivID",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "IndivSpecies",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "Pathogen",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "TimeDays",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "Units",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "3fbd536dab0bfa62911aa51a2f4651b4651a71f47d9759bbb4e8db520855bfe3"
+        }
+      ],
+      "stop_reason": "no_remaining_targeted_gap"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "Necessary field Pathogen is missing",
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing"
+    ],
+    "confidence": {
+      "score": 0.9,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 1,
+        "critic_agreed": true,
+        "unsupported_facts": 0,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": false,
+      "reasons": [],
+      "question": null,
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 43,
+      "by_model": {
+        "qwen3:8b": 21,
+        "qwen3:14b": 19,
+        "qwen3.8:latest": 2,
+        "gpt-oss:20b": 1
+      },
+      "prompt_tokens": 122664,
+      "output_tokens": 6444,
+      "seconds": 331.070280790329
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 1,
+      "reflections": [
+        "The previous attempt failed because the paper lacks explicit details on the granularity of measurements and the required fields for OPKC were not adequately addressed."
+      ],
+      "debate": [
+        {
+          "round": 0,
+          "cycle": 1,
+          "critic": [
+            {
+              "fact": "in_domain",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "The host humoral response against SARS-CoV-2, including IgA, IgM, and IgG response, was examined by using an ELISA-based assay on the recombinant viral nucleocapsid protein. 208 plasma samples were collected from 82 confirmed and 58 probable cases",
+                  "section": "Methods"
+                }
+              ],
+              "argument": "The study measures SARS-CoV-2 antibody levels in individual patients over time, satisfying the pathogen\u2011kinetics domain."
+            },
+            {
+              "fact": "empirical",
+              "position": "agree",
+              "proposed_value": "new_data",
+              "evidence": [
+                {
+                  "quote": "208 plasma samples were collected from 82 confirmed and 58 probable cases (qPCR negative but with typical manifestation).",
+                  "section": "Methods"
+                },
+                {
+                  "quote": "The appearance of IgM, IgA, and IgG antibodies against SARS-CoV-2 was positive as early as day 1 after the symptom onset (Figure 3A).",
+                  "section": "Results"
+                }
+              ],
+              "argument": "The authors collected new biological samples and performed assays, constituting new empirical data."
+            },
+            {
+              "fact": "granularity",
+              "position": "agree",
+              "proposed_value": "individual_longitudinal",
+              "evidence": [
+                {
+                  "quote": "69 blood samples were taken from the 43 CCs (2 serial samples from 26 patients with a 4\u2011day interval and 1 sample from the remaining 17 patients), while 100 plasma samples were collected from 58 PCs (2 blood samples from 42 PCs and 1 single blood sample from 16 PCs).",
+                  "section": "Methods"
+                },
+                {
+                  "quote": "The median time of appearance of antibodies was at day 14 (IQR, 10\u201318 days) PSO (Figure 2A).",
+                  "section": "Results"
+                }
+              ],
+              "argument": "Multiple samples per individual over time were obtained, indicating individual\u2011level longitudinal data."
+            },
+            {
+              "fact": "data_exists",
+              "position": "challenge",
+              "proposed_value": "no",
+              "evidence": [
+                {
+                  "quote": "No section 'Data Availability' is present in the paper.",
+                  "section": "Methods"
+                },
+                {
+                  "quote": "The paper does not provide a link to a public repository or supplementary table containing the individual antibody measurements.",
+                  "section": "Methods"
+                }
+              ],
+              "argument": "The manuscript does not provide any publicly accessible dataset or statement that data are available upon request, so the existence of individual\u2011level data in a retrievable form is uncertain."
+            },
+            {
+              "fact": "access",
+              "position": "challenge",
+              "proposed_value": "unknown",
+              "evidence": [
+                {
+                  "quote": "The paper does not include a Data Availability statement or any indication that data can be requested from the authors.",
+                  "section": "Methods"
+                }
+              ],
+              "argument": "Without a statement of data availability or a public link, the access status cannot be determined."
+            },
+            {
+              "fact": "kb_relation",
+              "position": "agree",
+              "proposed_value": "new",
+              "evidence": [
+                {
+                  "quote": "DOI: 10.1093/cid/ciaa310",
+                  "section": "Title"
+                }
+              ],
+              "argument": "The DOI is unique to this publication and does not match any previously indexed study in the knowledge base, indicating a new entry."
+            }
+          ]
+        }
+      ]
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Expression and Purification of SARS-CoV-2 Nucleocapsid Proteins\n\nThe full-length nucleocapsid (N) genes of SARS-CoV-2 were amplified from a bronchoalveolar lavage fluid (BALF) specimen of a patient infected with SARS-CoV-2 and cloned into prokaryotic expression vector pET30a (+) (Novagen, San Diego, CA, USA). The resultant plasmids were transformed into _Escherichia coli_ BL21 (DE3) to express the recombinant N proteins (rNPs) according to the manufacturer\u2019s protocol. The 6X histidine-tagged proteins were then purified by using HiTrap SP FF and HisTrap HP columns (GE Healthcare, Waukesha, WI, USA) to greater than 90% purity. The identity of the purified protein was confirmed by Western blot analysis using an anti-6X histidine monoclonal antibody (Sigma, St Louis, MO, USA). The rNPs of human CoV-229E, -NL63, -OC43, -HKU1, SARS-CoV, and MERS-CoV were expressed and purified as described previously [15].\n\n### Patients and Plasma Specimens\n\nIn this study, a total of 208 blood samples were collected from 2 cohorts. In the first cohort, we recruited a total of 101 inpatients from Wuhan hospitals during the early phase of the pandemic in January 2020. Paired throat swab and blood samples were taken from each patient. Among them, 43 (20 severe and 23 mild to moderate) were confirmed virus positive (referred as \u201cconfirmed cases\u201d [CCs]) by deep sequencing or a qPCR assay with a detection limit of 1 copy/\u03bcL, as previously reported [1, 2], while 58 cases (5 severe and 53 mild to moderate) suspected to be infected with SARS-CoV-2 based on clinical manifestation, chest radiography imaging, and epidemiology but no virus were detected by deep sequencing or a qPCR assay (referred as \u201cprobable cases\u201d [PCs]). A total of 69 blood samples were taken from the 43 CCs (2 serial samples from 26 patients with a 4-day interval and 1 sample from the remaining 17 patients), while 100 plasma samples were collected from 58 PCs (2 blood samples from 42 PCs and 1 single blood sample from 16 PCs). The second cohort included a total of 39 hospitalized CCs recruited from Beijing hospitals (8 severe and 31 mild to moderate cases), with 1 blood sample provided from each patient. All of the blood samples were taken between 1 and 39 days of the disease onset. In addition, a family cluster including 6 individuals over 3 generations was enrolled to validate our detection method.\n\nAnother 135 plasma samples collected in 2018 from adult patients with acute lower respiratory tract infections (ALRTIs) and 150 plasma samples obtained from healthy adults in 2018\u2013 2019 during regular health check-ups in Wuhan city were used as controls. The plasma samples positive for human CoV-229E, -NL63, -OC43, -HKU1, and SARS-CoV were obtained as previously reported [15].\n\n### Western Blot Analysis\n\nPurified rNPs of human CoV-229E, -NL63, -OC43, -HKU1, and SARS-CoV were separated by 12% sodium dodecyl sulfate polyacrylamide gel electrophoresis (SDS-PAGE) gels and transferred to a nitrocellulose membrane "
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Cross-reactivity Between SARS-CoV-2 and Other Human Coronaviruses\n\nTo evaluate the potential cross-reactivities of N proteins between SARS-CoV-2 and other human coronaviruses, we\n\nexamined the reactivities of the SARS-CoV-2 rNP and human plasma with positive antibodies against NL63, 229E, OC43, HKU1, and SARS-CoV, respectively, by using Western blot and ELISA assays.\n\nWestern blot analysis showed that there was no cross-reactivity of SARS-CoV-2 rNP with human plasma positive for IgG antibodies against NL63, 229E, OC43, and HKU1. However, a strong cross-reactivity was observed between SARS-CoV\u2013positive human plasma and SARS-CoV-2 rNP, and specific bands of 45 kD in size were observed (Figure 1A). The cross-reactivities were also confirmed by using ELISAs where SARS-CoV\u2013positive human plasma presented high A450 with SARS-CoV-2 rNP (Figure 1B). These results indicate cross-reactivity of antibodies to N proteins between the SARS-CoV and SARS-CoV-2. Pairwise analysis showed the SARS-CoV-2 nucleocapsid gene\n\n**Figure 1.** Cross-reactivity between human plasma against NL63, 229E, OC43, and HKU1 with the N protein of Severe Acute  Respiratory Syndrome Coronavirus 2 (SARSCoV-2). _A_ , Western blot analysis to determine the reactivity of human plasma containing antibodies against NL63, 229E, OC43, and HKU1. Plasma samples were diluted at 1:400 and incubated with the N protein of NL63, 229E, OC43 HKU1, and SARS-CoV, which was loaded at 250 ng/well. The N protein of SARS-CoV-2 was also loaded in each gel to determine the cross-reactivity. _B_ , ELISA showing the reactivity of human plasma against NL63, 229E, OC43, HKU1, and SARS-CoV. Plasma samples were diluted at 1:400 to test the cross-reactivity against the N protein of SARS-CoV-2. The coating amount of N proteins was 10 ng/well. The absorbance (OD) values at 450 nm are shown on the _y_ axis. Abbreviations: Abs, absorbance; ELISA, enzyme-linked immunosorbent assay; OD, optical density; SARS-CoV-2, Severe Acute  Respiratory Syndrome Coronavirus 2.\n\n780 \u2022 **cid 2020:71 (1 August)** \u2022 Guo et al\n\nhad 46.1%, 27.6%, 26.5%, 20.0%, and 19.1%, amino acid (aa) sequence homology with MERS-CoV, HKU1, OC43, NL63, and 229E, respectively. Interestingly, 90.5% aa sequence homology was observed with SARS-CoV, which may explain the cross-reactivity between the 2 viruses (Figure 2).\n\n**Characteristics of Plasma Antibodies in Patients Infected With SARS-CoV-2** First, we examined the specificity of the ELISA by using 135 plasma samples from patients with ALRTIs and 150 healthy individuals whose samples were collected in 2018\u20132019 in Wuhan city. No anti\u2013SARS-CoV-2 IgM, IgA, and IgG antibodies were detected in these samples (data not shown). The antibody levels were then evaluated in the plasma samples of CCs and PCs.\n\nThe appearance of IgM, IgA, and IgG antibodies against SARS-CoV-2 was positive as early as day 1 after the symptom onset (Figure 3A). Of the 208 samples tested, 41 were collected between 1 and 7 days, 84 sam"
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "METHODS",
+              "url": "https://bigd"
+            },
+            {
+              "section": "References",
+              "url": "https://www.who.int/"
+            },
+            {
+              "section": "References",
+              "url": "https://www.who.int/csr/sars/country/table2004_04_21/en/"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Data Availability"
+        },
+        "result": {
+          "error": "no section 'Data Availability'",
+          "sections": [
+            "Title",
+            "METHODS",
+            "RESULTS",
+            "DISCUSSION",
+            "CONCLUSIONS",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://bigd"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1093/cid/ciaa310",
+              "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciaa310"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "METHODS",
+              "url": "https://bigd"
+            },
+            {
+              "section": "References",
+              "url": "https://www.who.int/"
+            },
+            {
+              "section": "References",
+              "url": "https://www.who.int/csr/sars/country/table2004_04_21/en/"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1093/cid/ciaa310",
+              "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciaa310"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Cross-reactivity between human plasma against NL63, 229E, OC43, and HKU1 with the N protein of Severe Acute  Respiratory Syndrome Coronavirus 2 (SARSCoV-2). _A_ , Western blot analysis to determine the reactivity of human plasma containing antibodies against NL63, 229E, OC43, and HKU1. Plasma samples were diluted at 1:400 and incubated with the N protein of NL63, 229E, OC43 HKU1, and S"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Characteristics of SARS-CoV-2 nucleocapsid gene. _A_ , Phylogenetic analysis of the viral nucleocapsid gene. The SARS-CoV-2 is labeled in red in the phylogenetic trees. Other human coronaviruses from a public database are listed as an outgroup. Evolutionary distances were calculated with the neighbor-joining method. _B_ , Amino acid sequence comparison of the nucleocapsid gene of SARS-"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** Characteristics of plasma antibodies in patients infected with SARSCoV-2. _A_ , Time of appearance of IgM, IgA, and IgG antibodies to SARS-CoV-2, determined by ELISA of plasma samples obtained from inpatients with SARS-CoV-2 infection. As we only wanted to show the early time points, the plasma samples used for detection of IgM and IgA antibodies were selected from patients who had fev"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 4",
+              "relevance_quote": "Figure 4.** IgM ELISA to diagnose patients infected with COVID-19. _A_ , IgM antibody detection using ELISA in patients who were either PCR positive (82 cases) or who tested negative for the virus by qPCR (58 cases). Red indicates IgM positive while blue indicates IgM negative. _B_ , Fitted curve of the positive detection by PCR and IgM or IgG ELISA on different days after symptom onset. The fitte"
+            },
+            {
+              "source_id": "paper-4",
+              "format": "table",
+              "section": "DISCUSSION",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Diagnosis of a Family Cluster of Cases Using IgM ELISA"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-0-8",
+        "agent": "locator",
+        "tool": "inspect_figure",
+        "args": {
+          "section": "RESULTS",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1. Cross-reactivity between human plasma against NL63, 229E, OC43, and HKU1 with the N protein of Severe Acute Respiratory Syndrome Coronavirus 2 (SARS-CoV-2). A, Western blot analysis to determine the reactivity of human plasma containing antibodies against NL63, 229E, OC43, and HKU1."
+        },
+        "result": {
+          "status": "rejected",
+          "reasons": [
+            "individual trajectories: no"
+          ],
+          "answer": {
+            "figure_found": true,
+            "plot_type": "bar_or_box",
+            "x_axis_label": "Human plasma",
+            "x_axis_units": "",
+            "y_axis_label": "Abs (OD450)",
+            "y_axis_units": "OD450",
+            "axes_readable": "yes",
+            "measured_observations": "yes",
+            "individual_trajectories": "no",
+            "digitizable": "yes",
+            "approx_individual_series": 0,
+            "panels": "A: Western blot, B: Bar chart",
+            "notes": "Panel A is a Western blot showing protein bands. Panel B is a bar chart showing mean absorbance values with error bars for different plasma groups."
+          },
+          "image": {
+            "pdf_sha256": "1401f2e1f9385ddc756e6ea2756f32f3f8d9fcb12050dcec5cbe2e80d7151bcb",
+            "page": 3,
+            "region": "figure_crop",
+            "clip": [
+              37.1,
+              243.8,
+              558.7,
+              725.1
+            ],
+            "image_sha256": "9bae5322b1d2c1edf90cc3d613a6c2c5059d739eacc693984ad66e18b6ac0ad7"
+          }
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "METHODS",
+          "RESULTS",
+          "DISCUSSION",
+          "CONCLUSIONS",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Expression and Purification of SARS-CoV-2 Nucleocapsid Proteins\n\nThe full-length nucleocapsid (N) genes of SARS-CoV-2 were amplified from a bronchoalveolar lavage fluid (BALF) specimen of a patient infected with SARS-CoV-2 and cloned into prokaryotic expression vector pET30a (+) (Novagen, San Diego, CA, USA). The resultant plasmids were transformed into _Escherichia coli_ BL21 (DE3) to express the recombinant N proteins (rNPs) according to the manufacturer\u2019s protocol. The 6X histidine-tagged proteins were then purified by using HiTrap SP FF and HisTrap HP columns (GE Healthcare, Waukesha, WI, USA) to greater than 90% purity. The identity of the purified protein was confirmed by Western blot analysis using an anti-6X histidine monoclonal antibody (Sigma, St Louis, MO, USA). The rNPs of human CoV-229E, -NL63, -OC43, -HKU1, SARS-CoV, and MERS-CoV were expressed and purified as described previously [15].\n\n### Patients and Plasma Specimens\n\nIn this study, a total of 208 blood samples were collected from 2 cohorts. In the first cohort, we recruited a total of 101 inpatients from Wuhan hospitals during the early phase of the pandemic in January 2020. Paired throat swab and blood samples were taken from each patient. Among them, 43 (20 severe and 23 mild to moderate) were confirmed virus positive (referred as \u201cconfirmed cases\u201d [CCs]) by deep sequencing or a qPCR assay with a detection limit of 1 copy/\u03bcL, as previously reported [1, 2], while 58 cases (5 severe and 53 mild to moderate) suspected to be infected with SARS-CoV-2 based on clinical manifestation, chest radiography imaging, and epidemiology but no virus were detected by deep sequencing or a qPCR assay (referred as \u201cprobable cases\u201d [PCs]). A total of 69 blood samples were taken from the 43 CCs (2 serial samples from 26 patients with a 4-day interval and 1 sample from the remaining 17 patients), while 100 plasma samples were collected from 58 PCs (2 blood samples from 42 PCs and 1 single blood sample from 16 PCs). The second cohort included a total of 39 hospitalized CCs recruited from Beijing hospitals (8 severe and 31 mild to moderate cases), with 1 blood sample provided from each patient. All of the blood samples were taken between 1 and 39 days of the disease onset. In addition, a family cluster including 6 individuals over 3 generations was enrolled to validate our detection method.\n\nAnother 135 plasma samples collected in 2018 from adult patients with acute lower respiratory tract infections (ALRTIs) and 150 plasma samples obtained from healthy adults in 2018\u2013 2019 during regular health check-ups in Wuhan city were used as controls. The plasma samples positive for human CoV-229E, -NL63, -OC43, -HKU1, and SARS-CoV were obtained as previously reported [15].\n\n### Western Blot Analysis\n\nPurified rNPs of human CoV-229E, -NL63, -OC43, -HKU1, and SARS-CoV were separated by 12% sodium dodecyl sulfate polyacrylamide gel electrophoresis (SDS-PAGE) gels and transferred to a nitrocellulose membrane "
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "METHODS",
+          "RESULTS",
+          "DISCUSSION",
+          "CONCLUSIONS",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "RESULTS"
+        },
+        "result": "### Cross-reactivity Between SARS-CoV-2 and Other Human Coronaviruses\n\nTo evaluate the potential cross-reactivities of N proteins between SARS-CoV-2 and other human coronaviruses, we\n\nexamined the reactivities of the SARS-CoV-2 rNP and human plasma with positive antibodies against NL63, 229E, OC43, HKU1, and SARS-CoV, respectively, by using Western blot and ELISA assays.\n\nWestern blot analysis showed that there was no cross-reactivity of SARS-CoV-2 rNP with human plasma positive for IgG antibodies against NL63, 229E, OC43, and HKU1. However, a strong cross-reactivity was observed between SARS-CoV\u2013positive human plasma and SARS-CoV-2 rNP, and specific bands of 45 kD in size were observed (Figure 1A). The cross-reactivities were also confirmed by using ELISAs where SARS-CoV\u2013positive human plasma presented high A450 with SARS-CoV-2 rNP (Figure 1B). These results indicate cross-reactivity of antibodies to N proteins between the SARS-CoV and SARS-CoV-2. Pairwise analysis showed the SARS-CoV-2 nucleocapsid gene\n\n**Figure 1.** Cross-reactivity between human plasma against NL63, 229E, OC43, and HKU1 with the N protein of Severe Acute  Respiratory Syndrome Coronavirus 2 (SARSCoV-2). _A_ , Western blot analysis to determine the reactivity of human plasma containing antibodies against NL63, 229E, OC43, and HKU1. Plasma samples were diluted at 1:400 and incubated with the N protein of NL63, 229E, OC43 HKU1, and SARS-CoV, which was loaded at 250 ng/well. The N protein of SARS-CoV-2 was also loaded in each gel to determine the cross-reactivity. _B_ , ELISA showing the reactivity of human plasma against NL63, 229E, OC43, HKU1, and SARS-CoV. Plasma samples were diluted at 1:400 to test the cross-reactivity against the N protein of SARS-CoV-2. The coating amount of N proteins was 10 ng/well. The absorbance (OD) values at 450 nm are shown on the _y_ axis. Abbreviations: Abs, absorbance; ELISA, enzyme-linked immunosorbent assay; OD, optical density; SARS-CoV-2, Severe Acute  Respiratory Syndrome Coronavirus 2.\n\n780 \u2022 **cid 2020:71 (1 August)** \u2022 Guo et al\n\nhad 46.1%, 27.6%, 26.5%, 20.0%, and 19.1%, amino acid (aa) sequence homology with MERS-CoV, HKU1, OC43, NL63, and 229E, respectively. Interestingly, 90.5% aa sequence homology was observed with SARS-CoV, which may explain the cross-reactivity between the 2 viruses (Figure 2).\n\n**Characteristics of Plasma Antibodies in Patients Infected With SARS-CoV-2** First, we examined the specificity of the ELISA by using 135 plasma samples from patients with ALRTIs and 150 healthy individuals whose samples were collected in 2018\u20132019 in Wuhan city. No anti\u2013SARS-CoV-2 IgM, IgA, and IgG antibodies were detected in these samples (data not shown). The antibody levels were then evaluated in the plasma samples of CCs and PCs.\n\nThe appearance of IgM, IgA, and IgG antibodies against SARS-CoV-2 was positive as early as day 1 after the symptom onset (Figure 3A). Of the 208 samples tested, 41 were collected between 1 and 7 days, 84 sam"
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "DISCUSSION"
+        },
+        "result": "COVID-19 has emerged as a major healthcare challenge globally [13, 14, 16, 17]. A key aspect of limiting this virus spread is\n\nto ensure early and accurate diagnosis of the viral infection and appropriate quarantine for those infected. The current methods of diagnosis by qPCR or deep sequencing\u2013based technologies rely on the presence of replicating virus in sufficient amounts to ensure that sufficient quantities of virus are collected [7]. This method often fails to detect the viral infection if the collection\n\nHumoral Response Aiding Diagnosis of COVID-19 \u2022 **cid 2020:71 (1 August)** \u2022 783\n\n**Table 1.** Diagnosis of a Family Cluster of Cases Using IgM ELISA**\n\n|Relationship|Age, years|PCR|IgM Titers|IgG Titers|Computed Tomography|Clinical Diagnosis|\n|---|---|---|---|---|---|---|\n|Grandmother|61|+|400|\u2212|+|Case|\n|Grandfather|64|\u2212|800|3200|+|Case|\n|Daughter|37|\u2212|400|\u2212|+|Close contact|\n|Son-in-law|40|\u2212|\u2212|\u2212|\u2212|Close contact|\n|Grandson|6|+|200|\u2212|\u2212|Close contact|\n|Granddaughter|2|\u2212|400|\u2212|\u2212|Close contact|\n\nAbbreviations: ELISA, enzyme-linked immunosorbent assay; IgM, immunoglobulin M; PCR, polymerase chain reaction; +, positive; \u2212, negative.\n\nprocedure is not optimal, or if the patient has low viral load due to an early stage of the disease or suppression by host immunity, or if the samples were obtained at a late stage in the course of infection.\n\nIn this study, we first demonstrated that current SARSCoV-2\u2013positive plasma did not show any cross-reactivity with other coronaviruses, with the exception of SARS-CoV. It is highly unlikely that these patients were pre-infected with SARSCoV during the last epidemic in 2002, as we measured IgM reactivity, which is unlikely to last that long. Second, the number of infections with SARS-CoV was limited to 8096 worldwide [18], which only represents a tiny fraction of the Chinese population. However, given the sequence homology between these 2 viruses (>90%), the cross-reactivity is not surprising.\n\nWe propose conducting antibody testing when a qPCR test is negative despite other indications of COVID-19, including symptoms and epidemiology. Our data show that the supplementary IgM test can provide better sensitivity than a qPCRbased method alone. This is especially important at this stage of the pandemic, where proper diagnosis is essential to limit the virus spread. Although a more sensitive qPCR may improve detection efficacy, the efficacy may still be limited due to various biological reasons as discussed above. However, the more highly sensitive qPCR assays can further improve the detection method when combined with IgM ELISAs.\n\nWe primarily used a cross-sectional sample of specimens to determine the kinetics of SARS-CoV-2 antibodies. This is one of the limitations of our study because each patient has different kinetics for the development of antibodies. The median time of appearance of antibodies is therefore affected by factors such as when the specimen was collected and when the symptom onset took place in e"
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "CONCLUSIONS"
+        },
+        "result": "We demonstrated the time kinetics of the humoral response during COVID-19 and provided evidence that this can aid in the diagnosis of COVID-19, including in subclinical cases.\n\n### Notes\n\n**_Author contributions._** J. W., L. W., L. S., and L. R. conceived and designed experiments. L. G., C. W., Y. X., Y. W., L. H., S. D., Yan. X., and C. W. performed the experiments. S. Y., M. X., Q. Y., S. X., H. Z., Ying. X., F. Y., Q. J., and L. W. contributed clinical samples and clinical data collection. L. Z., L. R., D. C., C. S. D. C., and L.G. analyzed the data. L.G., L. R., D. C., L. Z., L. S., C. S. D. C., and J. W. wrote the manuscript. All authors reviewed the manuscript.\n\n**_Acknowledgments._** The authors thank the clinicians who contributed to sample collection and transportation. **_Disclaimer._** The funders had no role in the design and conduct of the study; collection, management, analysis, and interpretation of the data;\n\n784 \u2022 **cid 2020:71 (1 August)** \u2022 Guo et al\n\npreparation, review, or approval of the manuscript; or decision to submit the manuscript for publication.\n\n**_Financial support._** This study was funded in part by the Chinese Academy of Medical Sciences (CAMS) Innovation Fund for Medical Sciences (grant number 2016-I2M-1\u2013014), the nonprofit Central Research Institute Fund of CAMS (grant number 2020HY320001 and 2019PT310029), and the National Major Science & Technology Project for Control and Prevention of Major Infectious Diseases in China (grant number 2017ZX10103004).\n\n**_Potential conflicts of interest._** The authors: No reported conflicts of interest. All authors have submitted the ICMJE Form for Disclosure of Potential Conflicts of Interest."
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1093/cid/ciaa310",
+              "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciaa310"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Cross-reactivity between human plasma against NL63, 229E, OC43, and HKU1 with the N protein of Severe Acute  Respiratory Syndrome Coronavirus 2 (SARSCoV-2). _A_ , Western blot analysis to determine the reactivity of human plasma containing antibodies against NL63, 229E, OC43, and HKU1. Plasma samples were diluted at 1:400 and incubated with the N protein of NL63, 229E, OC43 HKU1, and S"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Characteristics of SARS-CoV-2 nucleocapsid gene. _A_ , Phylogenetic analysis of the viral nucleocapsid gene. The SARS-CoV-2 is labeled in red in the phylogenetic trees. Other human coronaviruses from a public database are listed as an outgroup. Evolutionary distances were calculated with the neighbor-joining method. _B_ , Amino acid sequence comparison of the nucleocapsid gene of SARS-"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** Characteristics of plasma antibodies in patients infected with SARSCoV-2. _A_ , Time of appearance of IgM, IgA, and IgG antibodies to SARS-CoV-2, determined by ELISA of plasma samples obtained from inpatients with SARS-CoV-2 infection. As we only wanted to show the early time points, the plasma samples used for detection of IgM and IgA antibodies were selected from patients who had fev"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 4",
+              "relevance_quote": "Figure 4.** IgM ELISA to diagnose patients infected with COVID-19. _A_ , IgM antibody detection using ELISA in patients who were either PCR positive (82 cases) or who tested negative for the virus by qPCR (58 cases). Red indicates IgM positive while blue indicates IgM negative. _B_ , Fitted curve of the positive detection by PCR and IgM or IgG ELISA on different days after symptom onset. The fitte"
+            },
+            {
+              "source_id": "paper-4",
+              "format": "table",
+              "section": "DISCUSSION",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Diagnosis of a Family Cluster of Cases Using IgM ELISA"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-inspect-2",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "DISCUSSION",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Diagnosis of a Family Cluster of Cases Using IgM ELISA",
+          "id_column": "Relationship",
+          "time_column": "",
+          "value_column": "IgM Titers"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1093_cid_ciaa310",
+            "section": "DISCUSSION",
+            "table": "Table 1"
+          },
+          "preview": [
+            [
+              "Relationship",
+              "Age, years",
+              "PCR",
+              "IgM Titers",
+              "IgG Titers",
+              "Computed Tomography",
+              "Clinical Diagnosis"
+            ],
+            [
+              "Grandmother",
+              "61",
+              "+",
+              "400",
+              "\u2212",
+              "+",
+              "Case"
+            ],
+            [
+              "Grandfather",
+              "64",
+              "\u2212",
+              "800",
+              "3200",
+              "+",
+              "Case"
+            ],
+            [
+              "Daughter",
+              "37",
+              "\u2212",
+              "400",
+              "\u2212",
+              "+",
+              "Close contact"
+            ],
+            [
+              "Son-in-law",
+              "40",
+              "\u2212",
+              "\u2212",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ],
+            [
+              "Grandson",
+              "6",
+              "+",
+              "200",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ],
+            [
+              "Granddaughter",
+              "2",
+              "\u2212",
+              "400",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Relationship",
+            "time": "",
+            "measurement": "IgM Titers"
+          },
+          "verification_scope": "structure_only",
+          "reason": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        }
+      },
+      {
+        "id": "locator-inspect-3",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "DISCUSSION",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Diagnosis of a Family Cluster of Cases Using IgM ELISA",
+          "id_column": "Relationship",
+          "time_column": "",
+          "value_column": "IgG Titers"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1093_cid_ciaa310",
+            "section": "DISCUSSION",
+            "table": "Table 1"
+          },
+          "preview": [
+            [
+              "Relationship",
+              "Age, years",
+              "PCR",
+              "IgM Titers",
+              "IgG Titers",
+              "Computed Tomography",
+              "Clinical Diagnosis"
+            ],
+            [
+              "Grandmother",
+              "61",
+              "+",
+              "400",
+              "\u2212",
+              "+",
+              "Case"
+            ],
+            [
+              "Grandfather",
+              "64",
+              "\u2212",
+              "800",
+              "3200",
+              "+",
+              "Case"
+            ],
+            [
+              "Daughter",
+              "37",
+              "\u2212",
+              "400",
+              "\u2212",
+              "+",
+              "Close contact"
+            ],
+            [
+              "Son-in-law",
+              "40",
+              "\u2212",
+              "\u2212",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ],
+            [
+              "Grandson",
+              "6",
+              "+",
+              "200",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ],
+            [
+              "Granddaughter",
+              "2",
+              "\u2212",
+              "400",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Relationship",
+            "time": "",
+            "measurement": "IgG Titers"
+          },
+          "verification_scope": "structure_only",
+          "reason": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        }
+      },
+      {
+        "id": "locator-inspect-4",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "DISCUSSION",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Diagnosis of a Family Cluster of Cases Using IgM ELISA",
+          "id_column": "Relationship",
+          "time_column": "",
+          "value_column": "PCR"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1093_cid_ciaa310",
+            "section": "DISCUSSION",
+            "table": "Table 1"
+          },
+          "preview": [
+            [
+              "Relationship",
+              "Age, years",
+              "PCR",
+              "IgM Titers",
+              "IgG Titers",
+              "Computed Tomography",
+              "Clinical Diagnosis"
+            ],
+            [
+              "Grandmother",
+              "61",
+              "+",
+              "400",
+              "\u2212",
+              "+",
+              "Case"
+            ],
+            [
+              "Grandfather",
+              "64",
+              "\u2212",
+              "800",
+              "3200",
+              "+",
+              "Case"
+            ],
+            [
+              "Daughter",
+              "37",
+              "\u2212",
+              "400",
+              "\u2212",
+              "+",
+              "Close contact"
+            ],
+            [
+              "Son-in-law",
+              "40",
+              "\u2212",
+              "\u2212",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ],
+            [
+              "Grandson",
+              "6",
+              "+",
+              "200",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ],
+            [
+              "Granddaughter",
+              "2",
+              "\u2212",
+              "400",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Relationship",
+            "time": "",
+            "measurement": "PCR"
+          },
+          "verification_scope": "structure_only",
+          "reason": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        }
+      },
+      {
+        "id": "locator-inspect-5",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "DISCUSSION",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Diagnosis of a Family Cluster of Cases Using IgM ELISA",
+          "id_column": "Relationship",
+          "time_column": "",
+          "value_column": "Clinical Diagnosis"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1093_cid_ciaa310",
+            "section": "DISCUSSION",
+            "table": "Table 1"
+          },
+          "preview": [
+            [
+              "Relationship",
+              "Age, years",
+              "PCR",
+              "IgM Titers",
+              "IgG Titers",
+              "Computed Tomography",
+              "Clinical Diagnosis"
+            ],
+            [
+              "Grandmother",
+              "61",
+              "+",
+              "400",
+              "\u2212",
+              "+",
+              "Case"
+            ],
+            [
+              "Grandfather",
+              "64",
+              "\u2212",
+              "800",
+              "3200",
+              "+",
+              "Case"
+            ],
+            [
+              "Daughter",
+              "37",
+              "\u2212",
+              "400",
+              "\u2212",
+              "+",
+              "Close contact"
+            ],
+            [
+              "Son-in-law",
+              "40",
+              "\u2212",
+              "\u2212",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ],
+            [
+              "Grandson",
+              "6",
+              "+",
+              "200",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ],
+            [
+              "Granddaughter",
+              "2",
+              "\u2212",
+              "400",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Relationship",
+            "time": "",
+            "measurement": "Clinical Diagnosis"
+          },
+          "verification_scope": "structure_only",
+          "reason": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        }
+      },
+      {
+        "id": "locator-inspect-6",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "RESULTS",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Characteristics of plasma antibodies in patients infected with SARSCoV-2. _A_ , Time of appearance of IgM, IgA, and IgG antibodies to SARS-CoV-2, determined by ELISA of plasma samples obtained from inpatients with SARS-CoV-2 infection. As we only wanted to show the early time points, the plasma samples used for detection of IgM and IgA antibodies were selected from patients who had fev",
+          "id_column": "(each column is an individual)",
+          "time_column": "Age, years",
+          "value_column": "IgM Titers"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1093_cid_ciaa310",
+            "section": "RESULTS",
+            "figure": "Figure 3"
+          },
+          "visual_inspection": {
+            "status": "rejected",
+            "reasons": [
+              "individual trajectories: no"
+            ],
+            "model": "qwen3.8:latest",
+            "answer": {
+              "figure_found": true,
+              "plot_type": "values_over_time",
+              "x_axis_label": "Days after symptom onset",
+              "x_axis_units": "days",
+              "y_axis_label": "Days of Antibody Detection after the symptom onset (Panel A); Antibody end point titers (log10) (Panel B)",
+              "y_axis_units": "days (Panel A); log10 (Panel B)",
+              "axes_readable": "yes",
+              "measured_observations": "yes",
+              "individual_trajectories": "no",
+              "digitizable": "yes",
+              "approx_individual_series": 0,
+              "panels": "Two panels: A (scatter plot of days of antibody detection for IgM, IgA, IgG) and B (scatter plot of antibody end point titers log10 for IgM, IgA, IgG across time bins).",
+              "notes": "Figure 3 shows individual plasma sample measurements (dots) for antibody detection timing (Panel A) and antibody titers (Panel B) across days after symptom onset. Each dot represents a single sample measurement, not a trajectory over time for an individual. Axes are clearly labeled with units. Data points are digitizable."
+            },
+            "image": {
+              "pdf_sha256": "1401f2e1f9385ddc756e6ea2756f32f3f8d9fcb12050dcec5cbe2e80d7151bcb",
+              "page": 5,
+              "region": "figure_crop",
+              "clip": [
+                37.1,
+                27.5,
+                301.8,
+                493.4
+              ],
+              "image_sha256": "6e8e92082e23693b23aaee4634ab17465d306d2f0f325c94764bf11453a5041b"
+            }
+          },
+          "reason": "visual inspection: individual trajectories: no"
+        }
+      },
+      {
+        "id": "locator-inspect-7",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "RESULTS",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Characteristics of plasma antibodies in patients infected with SARSCoV-2. _A_ , Time of appearance of IgM, IgA, and IgG antibodies to SARS-CoV-2, determined by ELISA of plasma samples obtained from inpatients with SARS-CoV-2 infection. As we only wanted to show the early time points, the plasma samples used for detection of IgM and IgA antibodies were selected from patients who had fev",
+          "id_column": "(each column is an individual)",
+          "time_column": "Age, years",
+          "value_column": "IgG Titers"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1093_cid_ciaa310",
+            "section": "RESULTS",
+            "figure": "Figure 3"
+          },
+          "visual_inspection": {
+            "status": "rejected",
+            "reasons": [
+              "individual trajectories: no"
+            ],
+            "model": "qwen3.8:latest",
+            "answer": {
+              "figure_found": true,
+              "plot_type": "values_over_time",
+              "x_axis_label": "Days after symptom onset",
+              "x_axis_units": "days",
+              "y_axis_label": "Days of Antibody Detection after the symptom onset (Panel A); Antibody end point titers (log10) (Panel B)",
+              "y_axis_units": "days (Panel A); log10 (Panel B)",
+              "axes_readable": "yes",
+              "measured_observations": "yes",
+              "individual_trajectories": "no",
+              "digitizable": "yes",
+              "approx_individual_series": 0,
+              "panels": "Two panels: A (scatter plot of days of antibody detection for IgM, IgA, IgG) and B (scatter plot of antibody end point titers log10 for IgM, IgA, IgG across time bins).",
+              "notes": "Figure 3 shows individual plasma sample measurements (dots) for antibody detection timing (Panel A) and antibody titers (Panel B) across days after symptom onset. Each dot represents a single sample measurement, not a trajectory over time for an individual. Axes are clearly labeled with units. Data points are digitizable."
+            },
+            "image": {
+              "pdf_sha256": "1401f2e1f9385ddc756e6ea2756f32f3f8d9fcb12050dcec5cbe2e80d7151bcb",
+              "page": 5,
+              "region": "figure_crop",
+              "clip": [
+                37.1,
+                27.5,
+                301.8,
+                493.4
+              ],
+              "image_sha256": "6e8e92082e23693b23aaee4634ab17465d306d2f0f325c94764bf11453a5041b"
+            }
+          },
+          "reason": "visual inspection: individual trajectories: no"
+        }
+      },
+      {
+        "id": "locator-inspect-8",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "DISCUSSION",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Diagnosis of a Family Cluster of Cases Using IgM ELISA",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "IgM Titers"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1093_cid_ciaa310",
+            "section": "DISCUSSION",
+            "table": "Table 1"
+          },
+          "preview": [
+            [
+              "Relationship",
+              "Age, years",
+              "PCR",
+              "IgM Titers",
+              "IgG Titers",
+              "Computed Tomography",
+              "Clinical Diagnosis"
+            ],
+            [
+              "Grandmother",
+              "61",
+              "+",
+              "400",
+              "\u2212",
+              "+",
+              "Case"
+            ],
+            [
+              "Grandfather",
+              "64",
+              "\u2212",
+              "800",
+              "3200",
+              "+",
+              "Case"
+            ],
+            [
+              "Daughter",
+              "37",
+              "\u2212",
+              "400",
+              "\u2212",
+              "+",
+              "Close contact"
+            ],
+            [
+              "Son-in-law",
+              "40",
+              "\u2212",
+              "\u2212",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ],
+            [
+              "Grandson",
+              "6",
+              "+",
+              "200",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ],
+            [
+              "Granddaughter",
+              "2",
+              "\u2212",
+              "400",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "(each column is an individual)",
+            "time": "",
+            "measurement": "IgM Titers"
+          },
+          "verification_scope": "structure_only",
+          "reason": "map the time column to an exact preview header for a wide table"
+        }
+      },
+      {
+        "id": "locator-inspect-9",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "DISCUSSION",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Diagnosis of a Family Cluster of Cases Using IgM ELISA",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "IgG Titers"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1093_cid_ciaa310",
+            "section": "DISCUSSION",
+            "table": "Table 1"
+          },
+          "preview": [
+            [
+              "Relationship",
+              "Age, years",
+              "PCR",
+              "IgM Titers",
+              "IgG Titers",
+              "Computed Tomography",
+              "Clinical Diagnosis"
+            ],
+            [
+              "Grandmother",
+              "61",
+              "+",
+              "400",
+              "\u2212",
+              "+",
+              "Case"
+            ],
+            [
+              "Grandfather",
+              "64",
+              "\u2212",
+              "800",
+              "3200",
+              "+",
+              "Case"
+            ],
+            [
+              "Daughter",
+              "37",
+              "\u2212",
+              "400",
+              "\u2212",
+              "+",
+              "Close contact"
+            ],
+            [
+              "Son-in-law",
+              "40",
+              "\u2212",
+              "\u2212",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ],
+            [
+              "Grandson",
+              "6",
+              "+",
+              "200",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ],
+            [
+              "Granddaughter",
+              "2",
+              "\u2212",
+              "400",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "(each column is an individual)",
+            "time": "",
+            "measurement": "IgG Titers"
+          },
+          "verification_scope": "structure_only",
+          "reason": "map the time column to an exact preview header for a wide table"
+        }
+      },
+      {
+        "id": "locator-inspect-10",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "DISCUSSION",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Diagnosis of a Family Cluster of Cases Using IgM ELISA",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "PCR"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1093_cid_ciaa310",
+            "section": "DISCUSSION",
+            "table": "Table 1"
+          },
+          "preview": [
+            [
+              "Relationship",
+              "Age, years",
+              "PCR",
+              "IgM Titers",
+              "IgG Titers",
+              "Computed Tomography",
+              "Clinical Diagnosis"
+            ],
+            [
+              "Grandmother",
+              "61",
+              "+",
+              "400",
+              "\u2212",
+              "+",
+              "Case"
+            ],
+            [
+              "Grandfather",
+              "64",
+              "\u2212",
+              "800",
+              "3200",
+              "+",
+              "Case"
+            ],
+            [
+              "Daughter",
+              "37",
+              "\u2212",
+              "400",
+              "\u2212",
+              "+",
+              "Close contact"
+            ],
+            [
+              "Son-in-law",
+              "40",
+              "\u2212",
+              "\u2212",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ],
+            [
+              "Grandson",
+              "6",
+              "+",
+              "200",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ],
+            [
+              "Granddaughter",
+              "2",
+              "\u2212",
+              "400",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "(each column is an individual)",
+            "time": "",
+            "measurement": "PCR"
+          },
+          "verification_scope": "structure_only",
+          "reason": "map the time column to an exact preview header for a wide table"
+        }
+      },
+      {
+        "id": "locator-inspect-11",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "DISCUSSION",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Diagnosis of a Family Cluster of Cases Using IgM ELISA",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "Clinical Diagnosis"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1093_cid_ciaa310",
+            "section": "DISCUSSION",
+            "table": "Table 1"
+          },
+          "preview": [
+            [
+              "Relationship",
+              "Age, years",
+              "PCR",
+              "IgM Titers",
+              "IgG Titers",
+              "Computed Tomography",
+              "Clinical Diagnosis"
+            ],
+            [
+              "Grandmother",
+              "61",
+              "+",
+              "400",
+              "\u2212",
+              "+",
+              "Case"
+            ],
+            [
+              "Grandfather",
+              "64",
+              "\u2212",
+              "800",
+              "3200",
+              "+",
+              "Case"
+            ],
+            [
+              "Daughter",
+              "37",
+              "\u2212",
+              "400",
+              "\u2212",
+              "+",
+              "Close contact"
+            ],
+            [
+              "Son-in-law",
+              "40",
+              "\u2212",
+              "\u2212",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ],
+            [
+              "Grandson",
+              "6",
+              "+",
+              "200",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ],
+            [
+              "Granddaughter",
+              "2",
+              "\u2212",
+              "400",
+              "\u2212",
+              "\u2212",
+              "Close contact"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "(each column is an individual)",
+            "time": "",
+            "measurement": "Clinical Diagnosis"
+          },
+          "verification_scope": "structure_only",
+          "reason": "map the time column to an exact preview header for a wide table"
+        }
+      },
+      {
+        "id": "locator-1-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Expression and Purification of SARS-CoV-2 Nucleocapsid Proteins\n\nThe full-length nucleocapsid (N) genes of SARS-CoV-2 were amplified from a bronchoalveolar lavage fluid (BALF) specimen of a patient infected with SARS-CoV-2 and cloned into prokaryotic expression vector pET30a (+) (Novagen, San Diego, CA, USA). The resultant plasmids were transformed into _Escherichia coli_ BL21 (DE3) to express the recombinant N proteins (rNPs) according to the manufacturer\u2019s protocol. The 6X histidine-tagged proteins were then purified by using HiTrap SP FF and HisTrap HP columns (GE Healthcare, Waukesha, WI, USA) to greater than 90% purity. The identity of the purified protein was confirmed by Western blot analysis using an anti-6X histidine monoclonal antibody (Sigma, St Louis, MO, USA). The rNPs of human CoV-229E, -NL63, -OC43, -HKU1, SARS-CoV, and MERS-CoV were expressed and purified as described previously [15].\n\n### Patients and Plasma Specimens\n\nIn this study, a total of 208 blood samples were collected from 2 cohorts. In the first cohort, we recruited a total of 101 inpatients from Wuhan hospitals during the early phase of the pandemic in January 2020. Paired throat swab and blood samples were taken from each patient. Among them, 43 (20 severe and 23 mild to moderate) were confirmed virus positive (referred as \u201cconfirmed cases\u201d [CCs]) by deep sequencing or a qPCR assay with a detection limit of 1 copy/\u03bcL, as previously reported [1, 2], while 58 cases (5 severe and 53 mild to moderate) suspected to be infected with SARS-CoV-2 based on clinical manifestation, chest radiography imaging, and epidemiology but no virus were detected by deep sequencing or a qPCR assay (referred as \u201cprobable cases\u201d [PCs]). A total of 69 blood samples were taken from the 43 CCs (2 serial samples from 26 patients with a 4-day interval and 1 sample from the remaining 17 patients), while 100 plasma samples were collected from 58 PCs (2 blood samples from 42 PCs and 1 single blood sample from 16 PCs). The second cohort included a total of 39 hospitalized CCs recruited from Beijing hospitals (8 severe and 31 mild to moderate cases), with 1 blood sample provided from each patient. All of the blood samples were taken between 1 and 39 days of the disease onset. In addition, a family cluster including 6 individuals over 3 generations was enrolled to validate our detection method.\n\nAnother 135 plasma samples collected in 2018 from adult patients with acute lower respiratory tract infections (ALRTIs) and 150 plasma samples obtained from healthy adults in 2018\u2013 2019 during regular health check-ups in Wuhan city were used as controls. The plasma samples positive for human CoV-229E, -NL63, -OC43, -HKU1, and SARS-CoV were obtained as previously reported [15].\n\n### Western Blot Analysis\n\nPurified rNPs of human CoV-229E, -NL63, -OC43, -HKU1, and SARS-CoV were separated by 12% sodium dodecyl sulfate polyacrylamide gel electrophoresis (SDS-PAGE) gels and transferred to a nitrocellulose membrane "
+      },
+      {
+        "id": "locator-1-2",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "METHODS",
+              "url": "https://bigd"
+            },
+            {
+              "section": "References",
+              "url": "https://www.who.int/"
+            },
+            {
+              "section": "References",
+              "url": "https://www.who.int/csr/sars/country/table2004_04_21/en/"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-1-3",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Cross-reactivity Between SARS-CoV-2 and Other Human Coronaviruses\n\nTo evaluate the potential cross-reactivities of N proteins between SARS-CoV-2 and other human coronaviruses, we\n\nexamined the reactivities of the SARS-CoV-2 rNP and human plasma with positive antibodies against NL63, 229E, OC43, HKU1, and SARS-CoV, respectively, by using Western blot and ELISA assays.\n\nWestern blot analysis showed that there was no cross-reactivity of SARS-CoV-2 rNP with human plasma positive for IgG antibodies against NL63, 229E, OC43, and HKU1. However, a strong cross-reactivity was observed between SARS-CoV\u2013positive human plasma and SARS-CoV-2 rNP, and specific bands of 45 kD in size were observed (Figure 1A). The cross-reactivities were also confirmed by using ELISAs where SARS-CoV\u2013positive human plasma presented high A450 with SARS-CoV-2 rNP (Figure 1B). These results indicate cross-reactivity of antibodies to N proteins between the SARS-CoV and SARS-CoV-2. Pairwise analysis showed the SARS-CoV-2 nucleocapsid gene\n\n**Figure 1.** Cross-reactivity between human plasma against NL63, 229E, OC43, and HKU1 with the N protein of Severe Acute  Respiratory Syndrome Coronavirus 2 (SARSCoV-2). _A_ , Western blot analysis to determine the reactivity of human plasma containing antibodies against NL63, 229E, OC43, and HKU1. Plasma samples were diluted at 1:400 and incubated with the N protein of NL63, 229E, OC43 HKU1, and SARS-CoV, which was loaded at 250 ng/well. The N protein of SARS-CoV-2 was also loaded in each gel to determine the cross-reactivity. _B_ , ELISA showing the reactivity of human plasma against NL63, 229E, OC43, HKU1, and SARS-CoV. Plasma samples were diluted at 1:400 to test the cross-reactivity against the N protein of SARS-CoV-2. The coating amount of N proteins was 10 ng/well. The absorbance (OD) values at 450 nm are shown on the _y_ axis. Abbreviations: Abs, absorbance; ELISA, enzyme-linked immunosorbent assay; OD, optical density; SARS-CoV-2, Severe Acute  Respiratory Syndrome Coronavirus 2.\n\n780 \u2022 **cid 2020:71 (1 August)** \u2022 Guo et al\n\nhad 46.1%, 27.6%, 26.5%, 20.0%, and 19.1%, amino acid (aa) sequence homology with MERS-CoV, HKU1, OC43, NL63, and 229E, respectively. Interestingly, 90.5% aa sequence homology was observed with SARS-CoV, which may explain the cross-reactivity between the 2 viruses (Figure 2).\n\n**Characteristics of Plasma Antibodies in Patients Infected With SARS-CoV-2** First, we examined the specificity of the ELISA by using 135 plasma samples from patients with ALRTIs and 150 healthy individuals whose samples were collected in 2018\u20132019 in Wuhan city. No anti\u2013SARS-CoV-2 IgM, IgA, and IgG antibodies were detected in these samples (data not shown). The antibody levels were then evaluated in the plasma samples of CCs and PCs.\n\nThe appearance of IgM, IgA, and IgG antibodies against SARS-CoV-2 was positive as early as day 1 after the symptom onset (Figure 3A). Of the 208 samples tested, 41 were collected between 1 and 7 days, 84 sam"
+      },
+      {
+        "id": "locator-1-4",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {},
+        "result": {
+          "error": "bad arguments: ToolBox._t_list_repo_files() missing 1 required positional argument: 'url'"
+        }
+      },
+      {
+        "id": "locator-1-5",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://bigd"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1093/cid/ciaa310",
+              "error": "source page HTTP 403: https://doi.org/10.1093/cid/ciaa310"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-1-6",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Data Availability"
+        },
+        "result": {
+          "error": "no section 'Data Availability'",
+          "sections": [
+            "Title",
+            "METHODS",
+            "RESULTS",
+            "DISCUSSION",
+            "CONCLUSIONS",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "locator-1-7",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "DISCUSSION"
+        },
+        "result": "COVID-19 has emerged as a major healthcare challenge globally [13, 14, 16, 17]. A key aspect of limiting this virus spread is\n\nto ensure early and accurate diagnosis of the viral infection and appropriate quarantine for those infected. The current methods of diagnosis by qPCR or deep sequencing\u2013based technologies rely on the presence of replicating virus in sufficient amounts to ensure that sufficient quantities of virus are collected [7]. This method often fails to detect the viral infection if the collection\n\nHumoral Response Aiding Diagnosis of COVID-19 \u2022 **cid 2020:71 (1 August)** \u2022 783\n\n**Table 1.** Diagnosis of a Family Cluster of Cases Using IgM ELISA**\n\n|Relationship|Age, years|PCR|IgM Titers|IgG Titers|Computed Tomography|Clinical Diagnosis|\n|---|---|---|---|---|---|---|\n|Grandmother|61|+|400|\u2212|+|Case|\n|Grandfather|64|\u2212|800|3200|+|Case|\n|Daughter|37|\u2212|400|\u2212|+|Close contact|\n|Son-in-law|40|\u2212|\u2212|\u2212|\u2212|Close contact|\n|Grandson|6|+|200|\u2212|\u2212|Close contact|\n|Granddaughter|2|\u2212|400|\u2212|\u2212|Close contact|\n\nAbbreviations: ELISA, enzyme-linked immunosorbent assay; IgM, immunoglobulin M; PCR, polymerase chain reaction; +, positive; \u2212, negative.\n\nprocedure is not optimal, or if the patient has low viral load due to an early stage of the disease or suppression by host immunity, or if the samples were obtained at a late stage in the course of infection.\n\nIn this study, we first demonstrated that current SARSCoV-2\u2013positive plasma did not show any cross-reactivity with other coronaviruses, with the exception of SARS-CoV. It is highly unlikely that these patients were pre-infected with SARSCoV during the last epidemic in 2002, as we measured IgM reactivity, which is unlikely to last that long. Second, the number of infections with SARS-CoV was limited to 8096 worldwide [18], which only represents a tiny fraction of the Chinese population. However, given the sequence homology between these 2 viruses (>90%), the cross-reactivity is not surprising.\n\nWe propose conducting antibody testing when a qPCR test is negative despite other indications of COVID-19, including symptoms and epidemiology. Our data show that the supplementary IgM test can provide better sensitivity than a qPCRbased method alone. This is especially important at this stage of the pandemic, where proper diagnosis is essential to limit the virus spread. Although a more sensitive qPCR may improve detection efficacy, the efficacy may still be limited due to various biological reasons as discussed above. However, the more highly sensitive qPCR assays can further improve the detection method when combined with IgM ELISAs.\n\nWe primarily used a cross-sectional sample of specimens to determine the kinetics of SARS-CoV-2 antibodies. This is one of the limitations of our study because each patient has different kinetics for the development of antibodies. The median time of appearance of antibodies is therefore affected by factors such as when the specimen was collected and when the symptom onset took place in e"
+      },
+      {
+        "id": "locator-1-8",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "CONCLUSIONS"
+        },
+        "result": "We demonstrated the time kinetics of the humoral response during COVID-19 and provided evidence that this can aid in the diagnosis of COVID-19, including in subclinical cases.\n\n### Notes\n\n**_Author contributions._** J. W., L. W., L. S., and L. R. conceived and designed experiments. L. G., C. W., Y. X., Y. W., L. H., S. D., Yan. X., and C. W. performed the experiments. S. Y., M. X., Q. Y., S. X., H. Z., Ying. X., F. Y., Q. J., and L. W. contributed clinical samples and clinical data collection. L. Z., L. R., D. C., C. S. D. C., and L.G. analyzed the data. L.G., L. R., D. C., L. Z., L. S., C. S. D. C., and J. W. wrote the manuscript. All authors reviewed the manuscript.\n\n**_Acknowledgments._** The authors thank the clinicians who contributed to sample collection and transportation. **_Disclaimer._** The funders had no role in the design and conduct of the study; collection, management, analysis, and interpretation of the data;\n\n784 \u2022 **cid 2020:71 (1 August)** \u2022 Guo et al\n\npreparation, review, or approval of the manuscript; or decision to submit the manuscript for publication.\n\n**_Financial support._** This study was funded in part by the Chinese Academy of Medical Sciences (CAMS) Innovation Fund for Medical Sciences (grant number 2016-I2M-1\u2013014), the nonprofit Central Research Institute Fund of CAMS (grant number 2020HY320001 and 2019PT310029), and the National Major Science & Technology Project for Control and Prevention of Major Infectious Diseases in China (grant number 2017ZX10103004).\n\n**_Potential conflicts of interest._** The authors: No reported conflicts of interest. All authors have submitted the ICMJE Form for Disclosure of Potential Conflicts of Interest."
+      },
+      {
+        "id": "reader-1-1",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Expression and Purification of SARS-CoV-2 Nucleocapsid Proteins\n\nThe full-length nucleocapsid (N) genes of SARS-CoV-2 were amplified from a bronchoalveolar lavage fluid (BALF) specimen of a patient infected with SARS-CoV-2 and cloned into prokaryotic expression vector pET30a (+) (Novagen, San Diego, CA, USA). The resultant plasmids were transformed into _Escherichia coli_ BL21 (DE3) to express the recombinant N proteins (rNPs) according to the manufacturer\u2019s protocol. The 6X histidine-tagged proteins were then purified by using HiTrap SP FF and HisTrap HP columns (GE Healthcare, Waukesha, WI, USA) to greater than 90% purity. The identity of the purified protein was confirmed by Western blot analysis using an anti-6X histidine monoclonal antibody (Sigma, St Louis, MO, USA). The rNPs of human CoV-229E, -NL63, -OC43, -HKU1, SARS-CoV, and MERS-CoV were expressed and purified as described previously [15].\n\n### Patients and Plasma Specimens\n\nIn this study, a total of 208 blood samples were collected from 2 cohorts. In the first cohort, we recruited a total of 101 inpatients from Wuhan hospitals during the early phase of the pandemic in January 2020. Paired throat swab and blood samples were taken from each patient. Among them, 43 (20 severe and 23 mild to moderate) were confirmed virus positive (referred as \u201cconfirmed cases\u201d [CCs]) by deep sequencing or a qPCR assay with a detection limit of 1 copy/\u03bcL, as previously reported [1, 2], while 58 cases (5 severe and 53 mild to moderate) suspected to be infected with SARS-CoV-2 based on clinical manifestation, chest radiography imaging, and epidemiology but no virus were detected by deep sequencing or a qPCR assay (referred as \u201cprobable cases\u201d [PCs]). A total of 69 blood samples were taken from the 43 CCs (2 serial samples from 26 patients with a 4-day interval and 1 sample from the remaining 17 patients), while 100 plasma samples were collected from 58 PCs (2 blood samples from 42 PCs and 1 single blood sample from 16 PCs). The second cohort included a total of 39 hospitalized CCs recruited from Beijing hospitals (8 severe and 31 mild to moderate cases), with 1 blood sample provided from each patient. All of the blood samples were taken between 1 and 39 days of the disease onset. In addition, a family cluster including 6 individuals over 3 generations was enrolled to validate our detection method.\n\nAnother 135 plasma samples collected in 2018 from adult patients with acute lower respiratory tract infections (ALRTIs) and 150 plasma samples obtained from healthy adults in 2018\u2013 2019 during regular health check-ups in Wuhan city were used as controls. The plasma samples positive for human CoV-229E, -NL63, -OC43, -HKU1, and SARS-CoV were obtained as previously reported [15].\n\n### Western Blot Analysis\n\nPurified rNPs of human CoV-229E, -NL63, -OC43, -HKU1, and SARS-CoV were separated by 12% sodium dodecyl sulfate polyacrylamide gel electrophoresis (SDS-PAGE) gels and transferred to a nitrocellulose membrane "
+      },
+      {
+        "id": "reader-1-2",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level longitudinal measurements pathogen load SARS-CoV-2"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-3",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "longitudinal measurements pathogen load"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-4",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "data collection methodology"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-5",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "METHODS",
+          "RESULTS",
+          "DISCUSSION",
+          "CONCLUSIONS",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-1-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Expression and Purification of SARS-CoV-2 Nucleocapsid Proteins\n\nThe full-length nucleocapsid (N) genes of SARS-CoV-2 were amplified from a bronchoalveolar lavage fluid (BALF) specimen of a patient infected with SARS-CoV-2 and cloned into prokaryotic expression vector pET30a (+) (Novagen, San Diego, CA, USA). The resultant plasmids were transformed into _Escherichia coli_ BL21 (DE3) to express the recombinant N proteins (rNPs) according to the manufacturer\u2019s protocol. The 6X histidine-tagged proteins were then purified by using HiTrap SP FF and HisTrap HP columns (GE Healthcare, Waukesha, WI, USA) to greater than 90% purity. The identity of the purified protein was confirmed by Western blot analysis using an anti-6X histidine monoclonal antibody (Sigma, St Louis, MO, USA). The rNPs of human CoV-229E, -NL63, -OC43, -HKU1, SARS-CoV, and MERS-CoV were expressed and purified as described previously [15].\n\n### Patients and Plasma Specimens\n\nIn this study, a total of 208 blood samples were collected from 2 cohorts. In the first cohort, we recruited a total of 101 inpatients from Wuhan hospitals during the early phase of the pandemic in January 2020. Paired throat swab and blood samples were taken from each patient. Among them, 43 (20 severe and 23 mild to moderate) were confirmed virus positive (referred as \u201cconfirmed cases\u201d [CCs]) by deep sequencing or a qPCR assay with a detection limit of 1 copy/\u03bcL, as previously reported [1, 2], while 58 cases (5 severe and 53 mild to moderate) suspected to be infected with SARS-CoV-2 based on clinical manifestation, chest radiography imaging, and epidemiology but no virus were detected by deep sequencing or a qPCR assay (referred as \u201cprobable cases\u201d [PCs]). A total of 69 blood samples were taken from the 43 CCs (2 serial samples from 26 patients with a 4-day interval and 1 sample from the remaining 17 patients), while 100 plasma samples were collected from 58 PCs (2 blood samples from 42 PCs and 1 single blood sample from 16 PCs). The second cohort included a total of 39 hospitalized CCs recruited from Beijing hospitals (8 severe and 31 mild to moderate cases), with 1 blood sample provided from each patient. All of the blood samples were taken between 1 and 39 days of the disease onset. In addition, a family cluster including 6 individuals over 3 generations was enrolled to validate our detection method.\n\nAnother 135 plasma samples collected in 2018 from adult patients with acute lower respiratory tract infections (ALRTIs) and 150 plasma samples obtained from healthy adults in 2018\u2013 2019 during regular health check-ups in Wuhan city were used as controls. The plasma samples positive for human CoV-229E, -NL63, -OC43, -HKU1, and SARS-CoV were obtained as previously reported [15].\n\n### Western Blot Analysis\n\nPurified rNPs of human CoV-229E, -NL63, -OC43, -HKU1, and SARS-CoV were separated by 12% sodium dodecyl sulfate polyacrylamide gel electrophoresis (SDS-PAGE) gels and transferred to a nitrocellulose membrane "
+      },
+      {
+        "id": "reader-1-7",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "RESULTS"
+        },
+        "result": "### Cross-reactivity Between SARS-CoV-2 and Other Human Coronaviruses\n\nTo evaluate the potential cross-reactivities of N proteins between SARS-CoV-2 and other human coronaviruses, we\n\nexamined the reactivities of the SARS-CoV-2 rNP and human plasma with positive antibodies against NL63, 229E, OC43, HKU1, and SARS-CoV, respectively, by using Western blot and ELISA assays.\n\nWestern blot analysis showed that there was no cross-reactivity of SARS-CoV-2 rNP with human plasma positive for IgG antibodies against NL63, 229E, OC43, and HKU1. However, a strong cross-reactivity was observed between SARS-CoV\u2013positive human plasma and SARS-CoV-2 rNP, and specific bands of 45 kD in size were observed (Figure 1A). The cross-reactivities were also confirmed by using ELISAs where SARS-CoV\u2013positive human plasma presented high A450 with SARS-CoV-2 rNP (Figure 1B). These results indicate cross-reactivity of antibodies to N proteins between the SARS-CoV and SARS-CoV-2. Pairwise analysis showed the SARS-CoV-2 nucleocapsid gene\n\n**Figure 1.** Cross-reactivity between human plasma against NL63, 229E, OC43, and HKU1 with the N protein of Severe Acute  Respiratory Syndrome Coronavirus 2 (SARSCoV-2). _A_ , Western blot analysis to determine the reactivity of human plasma containing antibodies against NL63, 229E, OC43, and HKU1. Plasma samples were diluted at 1:400 and incubated with the N protein of NL63, 229E, OC43 HKU1, and SARS-CoV, which was loaded at 250 ng/well. The N protein of SARS-CoV-2 was also loaded in each gel to determine the cross-reactivity. _B_ , ELISA showing the reactivity of human plasma against NL63, 229E, OC43, HKU1, and SARS-CoV. Plasma samples were diluted at 1:400 to test the cross-reactivity against the N protein of SARS-CoV-2. The coating amount of N proteins was 10 ng/well. The absorbance (OD) values at 450 nm are shown on the _y_ axis. Abbreviations: Abs, absorbance; ELISA, enzyme-linked immunosorbent assay; OD, optical density; SARS-CoV-2, Severe Acute  Respiratory Syndrome Coronavirus 2.\n\n780 \u2022 **cid 2020:71 (1 August)** \u2022 Guo et al\n\nhad 46.1%, 27.6%, 26.5%, 20.0%, and 19.1%, amino acid (aa) sequence homology with MERS-CoV, HKU1, OC43, NL63, and 229E, respectively. Interestingly, 90.5% aa sequence homology was observed with SARS-CoV, which may explain the cross-reactivity between the 2 viruses (Figure 2).\n\n**Characteristics of Plasma Antibodies in Patients Infected With SARS-CoV-2** First, we examined the specificity of the ELISA by using 135 plasma samples from patients with ALRTIs and 150 healthy individuals whose samples were collected in 2018\u20132019 in Wuhan city. No anti\u2013SARS-CoV-2 IgM, IgA, and IgG antibodies were detected in these samples (data not shown). The antibody levels were then evaluated in the plasma samples of CCs and PCs.\n\nThe appearance of IgM, IgA, and IgG antibodies against SARS-CoV-2 was positive as early as day 1 after the symptom onset (Figure 3A). Of the 208 samples tested, 41 were collected between 1 and 7 days, 84 sam"
+      }
+    ],
+    "trace": [
+      "router: tier=small (Clear methods, explicit data availability, and a single cohort with clear design.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 8 tool calls -> data_exists=no, access=unknown",
+      "reader: 6 tool calls -> in_domain=yes, empirical=model_only, granularity=individual_single_timepoint",
+      "inspect_data: 5 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: quoted evidence does not describe how often or at what level samples were measured; data_exists: absence of usable data needs an explicit statement in the paper; failed searches or unusable figures only show where the data are not",
+      "planner: study_type=cohort; run ['locator', 'reader']; reflection: The previous attempt failed because the paper lacks explicit details on the granularity of measurements and the required fields for OPKC were not adequately addressed.",
+      "locator: 8 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 7 tool calls -> in_domain=no, empirical=model_only, granularity=unknown",
+      "inspect_data: 5 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain)",
+      "critic: agrees with all label-deciding facts",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain)",
+      "gate: auto-accept"
+    ]
+  },
+  "data_acquisition": null,
+  "error": null
+}

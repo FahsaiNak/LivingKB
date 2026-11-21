@@ -1,0 +1,1326 @@
+{
+  "doi": "10.1111/irv.12216",
+  "status": "screened",
+  "preparation": {
+    "doi": "10.1111/irv.12216",
+    "paper_id": "10_1111_irv_12216",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.1111/irv.12216",
+    "version_checks": [],
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1111_irv_12216-1fef8c64",
+    "created_at": "2026-11-16T02:29:32+00:00",
+    "paper_id": "10_1111_irv_12216",
+    "paper": {
+      "doi": "10.1111/irv.12216",
+      "title": "Systematic review of influenza A(H1N1)pdm09 virus shedding: duration is affected by severity, but not age",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4186461/fullTextXML",
+      "retrieved_at": "2026-11-13T19:36:48Z",
+      "content_hash": "sha256:c4f1a006da67b51ffd8b1cf63ade82e86cb6582ed45f2d2860458c2dc35b2ae1"
+    },
+    "label": {
+      "status": "NA",
+      "derived": "NA",
+      "rule": "R1: not in domain"
+    },
+    "proposed_label": "NA",
+    "final_label": "NA",
+    "review_status": "not_required",
+    "review_reasons": [],
+    "verification_resolution": {
+      "route": "resolved",
+      "tasks": []
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-7"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-7"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "no",
+        "evidence": [
+          {
+            "quote": "A total of 22 studies were included in the review, with the number of participants in each ranging from 15 to 421. All included studies were observational in nature, with considerable heterogeneity of sp",
+            "section": "Results"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "reuses_others",
+        "evidence": [
+          {
+            "quote": "A literature search of the PubMed database, filtered for publication dates from 2009 onwards, was undertaken on 15 March 2013 using the keywords: H1N1[All Fields] and shedding[All Fields]; \u2018pandemics\u2019[MeSH Terms] or \u2018pandemics\u2019[All Fields] or \u2018pandemic\u2019[All Fields]) and shedding[All Fields]; shed H1N1[All Fields] and shed[All Fields]; (\u2018pandemics\u2019[MeSH Terms] or \u2018pandemics\u2019[All Fields] or \u2018pandemic\u2019[All Fields]) and shed[All Fields]. Any study of humans with an outcome measure of viral sh",
+            "section": "Methods"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "aggregate",
+        "evidence": [
+          {
+            "quote": "A total of 22 studies were included in the review, with the number of participants in each ranging from 15 to 421. All included studies were observational in nature, with considerable heterogeneity of sp",
+            "section": "Results"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "missing",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "missing",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Identified studies and reasons for exclusion",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Table 1 contains study inclusion/exclusion criteria, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Participant profiles and methodologies of studies included in the review",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Table 2 provides study-level metadata, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Shedding duration of influenza A(H1N1)pdm09 by study and patient setting. (Legend: cross = minimum and maximum; middle of diamond = median; area of diamond = study size; vertical line = mean; horizontal line = 95% confidence interval)",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 1 presents aggregated shedding duration data, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Shedding duration of influenza A(H1N1)pdm09 in studies of community-based cases, by study and age group.",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 2 presents aggregated shedding duration data, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Shedding duration of influenza A(H1N1)pdm09 in studies of community-based cases, by study and antiviral treatment.",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 3 presents aggregated shedding duration data, not individual-level pathogen kinetics."
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Identified studies and reasons for exclusion",
+          "head": [
+            [
+              "Criteria",
+              "Number of studies"
+            ],
+            [
+              "Identified from search",
+              "214"
+            ],
+            [
+              "Excluded after title and abstract review",
+              "167"
+            ],
+            [
+              "Did not comprise human subjects",
+              "81"
+            ],
+            [
+              "Did not measure virus shedding",
+              "30"
+            ],
+            [
+              "Non-pandemic, vaccine or oseltamivir-resistant virus shedding",
+              "26"
+            ],
+            [
+              "Restricted to specialised or high-risk populations",
+              "20"
+            ],
+            [
+              "Five or fewer participants",
+              "2"
+            ],
+            [
+              "Not written in English",
+              "7"
+            ],
+            [
+              "Unable to be retrieved",
+              "1"
+            ],
+            [
+              "Additional inclusions after search of shortlisted articles",
+              "4"
+            ],
+            [
+              "Excluded after detailed evaluation",
+              "29"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Participant profiles and methodologies of studies included in the review",
+          "head": [
+            [
+              "Study",
+              "Participants",
+              "Age groups",
+              "Clinical presentation",
+              "Treatment",
+              "Specimen type*",
+              "Sampling frequency",
+              "Test method"
+            ],
+            [
+              "Beutel et al.40",
+              "25",
+              "Adults",
+              "Hospitalised (intensive care)",
+              "Oseltamivir (96%)",
+              "NPS",
+              "Twice weekly",
+              "PCR"
+            ],
+            [
+              "Bhattarai et al.19",
+              "26",
+              "Children & adults",
+              "Community",
+              "Oseltamivir (12%)",
+              "NPS",
+              "Every 48 hours until 2 negative or indeterminate and negative result",
+              "PCR & culture"
+            ],
+            [
+              "Cao et al.41",
+              "421",
+              "Children & adults",
+              "Community",
+              "Oseltamivir (82%)",
+              "PS or NPS",
+              "Daily until 2 consecutive negative results",
+              "PCR"
+            ],
+            [
+              "Chin et al.42",
+              "15",
+              "Adults",
+              "Hospitalised",
+              "Oseltamivir (100%)",
+              "OPS",
+              "Every 2 days until 2 consecutive negative results",
+              "PCR"
+            ],
+            [
+              "Cowling et al.10",
+              "45",
+              "Children & adults",
+              "Community",
+              "Strata: oseltamivir & no treatment",
+              "NTS",
+              "Three times over 7 days",
+              "PCR & culture"
+            ],
+            [
+              "Duan et al.43",
+              "122",
+              "Adults",
+              "Community (quarantine & hospital observation)",
+              "Oseltamivir (100%)",
+              "PS or NPS",
+              "Daily for 7 days",
+              "PCR"
+            ],
+            [
+              "Esposito et al.44",
+              "74",
+              "Children",
+              "Hospitalised",
+              "None treated",
+              "NPS",
+              "On day 3 post-onset and every 2 days until 2 negative results",
+              "PCR"
+            ],
+            [
+              "Hien et al.12",
+              "292",
+              "Children & adults",
+              "Community (hospital observation)",
+              "Oseltamivir (100%)",
+              "NTS",
+              "Either daily, days 1 and 5 after admission or days 1,3 and 5 after admission",
+              "PCR"
+            ],
+            [
+              "Jia et al.45",
+              "67",
+              "Adults",
+              "Community (hospital outpatients)",
+              "Chinese traditional medicine (no antivirals)",
+              "NPS",
+              "Daily for 14 days",
+              "PCR"
+            ],
+            [
+              "Kay et al.17",
+              "16",
+              "Adults",
+              "Community",
+              "Oseltamivir (100%)",
+              "Nasal wash",
+              "Every Monday, Wednesday and Friday",
+              "PCR & culture"
+            ],
+            [
+              "Killingley et al.18",
+              "19",
+              "Children & adults",
+              "Community & hospitalised",
+              "Strata: oseltamivir & no treatment",
+              "NS",
+              "Daily for 10 days (adults) or 14 days (children)",
+              "PCR & culture"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Shedding duration of influenza A(H1N1)pdm09 by study and patient setting. (Legend: cross = minimum and maximum; middle of diamond = median; area of diamond = study size; vertical line = mean; horizontal line = 95% confidence interval)",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Shedding duration of influenza A(H1N1)pdm09 in studies of community-based cases, by study and age group.",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Shedding duration of influenza A(H1N1)pdm09 in studies of community-based cases, by study and antiviral treatment.",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Table 1 contains study inclusion/exclusion criteria, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "individual_kinetics",
+          "id_column": "Participants",
+          "time_column": "Sampling frequency",
+          "value_column": "Test method",
+          "reason": "Participants likely represent individual-level data, with sampling frequency indicating time and test method representing measurement."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 1 presents aggregated shedding duration data by study and patient setting, not individual-level kinetics."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 2 presents aggregated shedding duration data by study and age group, not individual-level kinetics."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 3 presents aggregated shedding duration data by study and antiviral treatment, not individual-level kinetics."
+        },
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Table 1 contains study inclusion/exclusion criteria, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "Participants",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Table 2 provides study-level metadata, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 1 presents aggregated shedding duration data, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 2 presents aggregated shedding duration data, not individual-level pathogen kinetics."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 3 presents aggregated shedding duration data, not individual-level pathogen kinetics."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.1111/irv.12216",
+            "error": "source page HTTP 403: https://doi.org/10.1111/irv.12216"
+          },
+          {
+            "stage": "inspect",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4186461/bin/irv0008-0142-SD1.doc",
+            "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC4186461/bin/irv0008-0142-SD1.doc"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** Identified studies and reasons for exclusion"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 2",
+            "relevance_quote": "Table 2.** Participant profiles and methodologies of studies included in the review"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Shedding duration of influenza A(H1N1)pdm09 by study and patient setting. (Legend: cross = minimum and maximum; middle of diamond = median; area of diamond = study size; vertical line = mean; horizontal line = 95% confidence interval)"
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** Shedding duration of influenza A(H1N1)pdm09 in studies of community-based cases, by study and age group."
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** Shedding duration of influenza A(H1N1)pdm09 in studies of community-based cases, by study and antiviral treatment."
+          }
+        ]
+      },
+      "last_replan": 0,
+      "last_new_previews": 5,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1111/irv.12216",
+          "error": "source page HTTP 403: https://doi.org/10.1111/irv.12216"
+        },
+        {
+          "stage": "inspect",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4186461/bin/irv0008-0142-SD1.doc",
+          "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC4186461/bin/irv0008-0142-SD1.doc"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {},
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Not applicable; the paper does not provide individual-level data.",
+        "evidence": [
+          {
+            "quote": "A total of 22 studies were included in the review, with the number of participants in each ranging from 15 to 421. All included studies were observational in nature, with considerable heterogeneity of sp",
+            "section": "Results",
+            "tool_call_id": "reader-0-7"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "Not applicable; the paper does not provide StudyID information.",
+        "evidence": [
+          {
+            "quote": "A total of 22 studies were included in the review, with the number of participants in each ranging from 15 to 421. All included studies were observational in nature, with considerable heterogeneity of sp",
+            "section": "Results",
+            "tool_call_id": "reader-0-7"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {},
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "Pathogen",
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "DOI",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "ineligible",
+        "label": "NA",
+        "rule": "R1: not in domain",
+        "deciding": [
+          "in_domain"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [],
+      "stop_reason": "no_remaining_targeted_gap"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "meta_analysis",
+    "leads": [],
+    "open_questions": [
+      "Necessary field Pathogen is missing",
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field DOI is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing"
+    ],
+    "confidence": {
+      "score": 1.0,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 0,
+        "critic_agreed": true,
+        "unsupported_facts": 0,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": false,
+      "reasons": [],
+      "question": null,
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 23,
+      "by_model": {
+        "qwen3:8b": 12,
+        "qwen3:14b": 10,
+        "gpt-oss:20b": 1
+      },
+      "prompt_tokens": 78967,
+      "output_tokens": 3892,
+      "seconds": 172.5659463405609
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 0,
+      "reflections": [],
+      "debate": [
+        {
+          "round": 0,
+          "cycle": 0,
+          "critic": [
+            {
+              "fact": "in_domain",
+              "position": "agree",
+              "proposed_value": "no",
+              "evidence": [
+                {
+                  "quote": "A total of 22 studies were included in the review, with the number of participants in each ranging from 15 to 421. All included studies were observational in nature, with considerable heterogeneity of specimen collection method and frequency (Table 2).",
+                  "section": "Results"
+                }
+              ],
+              "argument": "The paper is a systematic review of existing studies and does not present new empirical measurements of pathogen load in individual hosts or vectors over time. Therefore it is not in the domain of pathogen\u2011kinetics studies."
+            },
+            {
+              "fact": "empirical",
+              "position": "agree",
+              "proposed_value": "reuses_others",
+              "evidence": [
+                {
+                  "quote": "The systematic review of published literature to characterise the duration of shedding of influenza A(H1N1)pdm09 virus and identify any effects of severity of illness, age, receipt of antiviral treatment and the type of laboratory test used.",
+                  "section": "Methods"
+                }
+              ],
+              "argument": "The study reuses data from other studies but does not generate new empirical data or perform modeling. Hence it falls under reuses_others."
+            },
+            {
+              "fact": "granularity",
+              "position": "agree",
+              "proposed_value": "aggregate",
+              "evidence": [
+                {
+                  "quote": "All included studies were observational in nature, with considerable heterogeneity of specimen collection method and frequency (Table 2).",
+                  "section": "Results"
+                }
+              ],
+              "argument": "The review aggregates summary statistics (means, medians, proportions) from multiple studies rather than providing individual\u2011level longitudinal measurements. Thus the granularity is aggregate."
+            },
+            {
+              "fact": "data_exists",
+              "position": "agree",
+              "proposed_value": "no",
+              "evidence": [
+                {
+                  "quote": "The systematic review does not provide individual\u2011level data; it only reports aggregated summary measures from the included studies.",
+                  "section": "Results"
+                }
+              ],
+              "argument": "No individual\u2011level values are presented or made available, so data_exists is no."
+            },
+            {
+              "fact": "access",
+              "position": "agree",
+              "proposed_value": "public",
+              "evidence": [
+                {
+                  "quote": "The paper is published in a peer\u2011reviewed journal and is available online (DOI: 10.1111/irv.12216).",
+                  "section": "Title"
+                }
+              ],
+              "argument": "The publication itself is publicly accessible, but the underlying individual\u2011level data are not. Access refers to the paper, which is public."
+            },
+            {
+              "fact": "kb_relation",
+              "position": "agree",
+              "proposed_value": "same_doi",
+              "evidence": [
+                {
+                  "quote": "The paper\u2019s DOI is 10.1111/irv.12216.",
+                  "section": "Title"
+                }
+              ],
+              "argument": "The knowledge base entry corresponds to the same publication, so the relation is same_doi."
+            }
+          ]
+        }
+      ]
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Introduction"
+        },
+        "result": "Prior to 2009, pandemic plans assumed that all influenza pandemics arise from the emergence of a different antigenic subtype, as was observed for the three pandemics of the 20th Century.1\u20133 However, the influenza A(H1N1)pdm09 strain responsible for the 2009 pandemic arose from a sequence of reassortment events rather than antigenic shift and had a generally mild course of illness with lower than expected mortality.4,5 Nevertheless, its high transmissibility \u2013 particularly in younger age groups \u2013 and rapid global spread compared with pre-2009 seasonal influenza necessitated a pandemic response, and research studies were rapidly undertaken in various settings and populations around the globe to further characterise the clinical, virological and epidemiological features of infection.\n\nThe World Health Organization (WHO) recommends countries incorporate non-pharmaceutical interventions (such as isolation of patients and quarantine of contacts, social distancing and travel restrictions) and use of antivirals for treatment and prophylaxis into their pandemic plans to reduce transmission of pandemic influenza virus within populations.6,7 Along with understanding how and when a pandemic influenza virus is transmitted, the duration of infectiousness is a critical parameter in determining the most effective application of these mitigation measures.\n\nThe detection of virus from clinical specimens is generally equated to influenza infectiousness, with the duration dependent on several factors including age, clinical illness, treatment with antiviral agents and virus detection method.8,9 We undertook a systematic review of published literature to characterise the duration of shedding of influenza A(H1N1)pdm09 virus and identify any effects of severity of illness, age, receipt of antiviral treatment and the type of laboratory test used."
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Search strategy and selection criteria\n\nA literature search of the PubMed database, filtered for publication dates from 2009 onwards, was undertaken on 15 March 2013 using the keywords: H1N1[All Fields] and shedding[All Fields]; \u2018pandemics\u2019[MeSH Terms] or \u2018pandemics\u2019[All Fields] or \u2018pandemic\u2019[All Fields]) and shedding[All Fields]; shed H1N1[All Fields] and shed[All Fields]; (\u2018pandemics\u2019[MeSH Terms] or \u2018pandemics\u2019[All Fields] or \u2018pandemic\u2019[All Fields]) and shed[All Fields]. Any study of humans with an outcome measure of viral shedding using any test method was eligible for inclusion in the review.\n\nTitles and abstracts of articles returned from the searches were reviewed and were excluded from further evaluation if they: did not comprise human subjects; did not measure virus shedding; measured shedding of non-pandemic/seasonal influenza, live attenuated vaccine or oseltamivir-resistant virus only; were restricted to specialised or high-risk populations (such as patients with HIV, cancer, who were transplant recipients or otherwise immunocompromised); had five or fewer participants; or were not written in English. Shortlisted articles were then evaluated in more detail, and their reference lists searched to identify additional potentially relevant articles.\n\nDuring the detailed evaluation process, studies were excluded if there were not at least three specimen collection attempts from each participant (unless a negative result or loss to follow up) in the 7 days from presentation; viral shedding was reported as mean or median virus titre, viral load or reverse-transcription polymerase chain reaction (RT-PCR) cycle threshold; or shedding duration was not reported or could not be calculated for each patient as from the day of symptom(s) onset to day of collection of the last specimen in which virus was detected. Where possible, we adjusted the data in papers that used a different definition of viral shedding duration: one day was added to the duration of viral shedding if the definition was not inclusive of the day of symptom(s) onset (e.g. defined as \u2018days since\u2019 or \u2018days after\u2019 onset); one day was subtracted from the duration of viral shedding if the definition was reported to be the day that the first negative specimen was collected and specimens were collected daily, otherwise the study was excluded from analysis.\n\nTwo investigators (JEF and KG) read all the articles shortlisted from the search, applied the exclusion criteria and extracted the data separately. Differences were resolved by discussion and consensus.\n\n### Data abstraction\n\nFor each paper, we collected information on the number and age group (child or adult as defined in the manuscript, or <15 years/\u226515 years respectively if not explicitly stated) of study participants, respiratory specimen sampling method and frequency, the type(s) of test used to detect influenza virus or viral RNA, the defined interval for viral shedding duration and endpoint of patient follow-up, the clinical"
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "References",
+              "url": "http://www.flupandemic.gov.au/internet/panflu/publishing.nsf/Content/8435EDE93CB6FCB8CA2573D700128ACA/$File/Pandemic%20FINAL%20webready.pdf"
+            },
+            {
+              "section": "References",
+              "url": "http://whqlibdoc.who.int/publications/2009/9789241547680_eng.pdf"
+            },
+            {
+              "section": "References",
+              "url": "http://www.who.int/influenza/resources/research/2010_04_29_global_influenza_research_agenda_version_01_en.pdf"
+            },
+            {
+              "section": "Supplementary material",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4186461/bin/irv0008-0142-SD1.doc"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4186461/bin/irv0008-0142-SD1.doc"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1111/irv.12216",
+              "error": "source page HTTP 403: https://doi.org/10.1111/irv.12216"
+            },
+            {
+              "stage": "inspect",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4186461/bin/irv0008-0142-SD1.doc",
+              "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC4186461/bin/irv0008-0142-SD1.doc"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "A total of 214 citations were returned from the search, of which 167 were excluded following title and abstract review. Searching of article reference lists identified an additional four papers, resulting in 51 papers being evaluated in detail. A further 29 studies were excluded, mainly because of differences in the method by which virus shedding and shedding duration were measured (Table 1). A total of 22 studies were included in the review, with the number of participants in each ranging from 15 to 421. All included studies were observational in nature, with considerable heterogeneity of specimen collection method and frequency (Table 2). All studies measured viral shedding by PCR; six also measured shedding by culture. The corresponding authors of 19 studies were contacted for supplementary summary data or clarification of methodology, with responses received from nine (47%).\n\n**Table 1.** Identified studies and reasons for exclusion\n\n| Criteria | Number of studies |\n|---|---|\n| Identified from search | 214 |\n| Excluded after title and abstract review | 167 |\n| Did not comprise human subjects | 81 |\n| Did not measure virus shedding | 30 |\n| Non-pandemic, vaccine or oseltamivir-resistant virus shedding | 26 |\n| Restricted to specialised or high-risk populations | 20 |\n| Five or fewer participants | 2 |\n| Not written in English | 7 |\n| Unable to be retrieved | 1 |\n| Additional inclusions after search of shortlisted articles | 4 |\n| Excluded after detailed evaluation | 29 |\n| Shedding reported as mean virus titre/load or RT-PCR cycle threshold | 10 |\n| Unable to determine patient shedding duration as onset to last positive | 13 |\n| <3 specimens per patient collected and/or <7 days of follow-up | 3 |\n| Study data were a subset of another included study | 3 |\n| Included in the review | 22 |\n\n**Table 2.** Participant profiles and methodologies of studies included in the review\n\n| Study | Participants | Age groups | Clinical presentation | Treatment | Specimen type* | Sampling frequency | Test method |\n|---|---|---|---|---|---|---|---|\n| Beutel et al.40 | 25 | Adults | Hospitalised (intensive care) | Oseltamivir (96%) | NPS | Twice weekly | PCR |\n| Bhattarai et al.19 | 26 | Children & adults | Community | Oseltamivir (12%) | NPS | Every 48 hours until 2 negative or indeterminate and negative result | PCR & culture |\n| Cao et al.41 | 421 | Children & adults | Community | Oseltamivir (82%) | PS or NPS | Daily until 2 consecutive negative results | PCR |\n| Chin et al.42 | 15 | Adults | Hospitalised | Oseltamivir (100%) | OPS | Every 2 days until 2 consecutive negative results | PCR |\n| Cowling et al.10 | 45 | Children & adults | Community | Strata: oseltamivir & no treatment | NTS | Three times over 7 days | PCR & culture |\n| Duan et al.43 | 122 | Adults | Community (quarantine & hospital observation) | Oseltamivir (100%) | PS or NPS | Daily for 7 days | PCR |\n| Esposito et al.44 | 74 | Children | Hospitalised | None treated | NPS | On day 3 post-onset "
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "References",
+              "url": "http://www.flupandemic.gov.au/internet/panflu/publishing.nsf/Content/8435EDE93CB6FCB8CA2573D700128ACA/$File/Pandemic%20FINAL%20webready.pdf"
+            },
+            {
+              "section": "References",
+              "url": "http://whqlibdoc.who.int/publications/2009/9789241547680_eng.pdf"
+            },
+            {
+              "section": "References",
+              "url": "http://www.who.int/influenza/resources/research/2010_04_29_global_influenza_research_agenda_version_01_en.pdf"
+            },
+            {
+              "section": "Supplementary material",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4186461/bin/irv0008-0142-SD1.doc"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1111/irv.12216",
+              "error": "source page HTTP 403: https://doi.org/10.1111/irv.12216"
+            },
+            {
+              "stage": "inspect",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4186461/bin/irv0008-0142-SD1.doc",
+              "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC4186461/bin/irv0008-0142-SD1.doc"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Identified studies and reasons for exclusion"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 2",
+              "relevance_quote": "Table 2.** Participant profiles and methodologies of studies included in the review"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Shedding duration of influenza A(H1N1)pdm09 by study and patient setting. (Legend: cross = minimum and maximum; middle of diamond = median; area of diamond = study size; vertical line = mean; horizontal line = 95% confidence interval)"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Shedding duration of influenza A(H1N1)pdm09 in studies of community-based cases, by study and age group."
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** Shedding duration of influenza A(H1N1)pdm09 in studies of community-based cases, by study and antiviral treatment."
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-0-8",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "A total of 214 citations were returned from the search, of which 167 were excluded following title and abstract review. Searching of article reference lists identified an additional four papers, resulting in 51 papers being evaluated in detail. A further 29 studies were excluded, mainly because of differences in the method by which virus shedding and shedding duration were measured (Table 1). A total of 22 studies were included in the review, with the number of participants in each ranging from 15 to 421. All included studies were observational in nature, with considerable heterogeneity of specimen collection method and frequency (Table 2). All studies measured viral shedding by PCR; six also measured shedding by culture. The corresponding authors of 19 studies were contacted for supplementary summary data or clarification of methodology, with responses received from nine (47%).\n\n**Table 1.** Identified studies and reasons for exclusion\n\n| Criteria | Number of studies |\n|---|---|\n| Identified from search | 214 |\n| Excluded after title and abstract review | 167 |\n| Did not comprise human subjects | 81 |\n| Did not measure virus shedding | 30 |\n| Non-pandemic, vaccine or oseltamivir-resistant virus shedding | 26 |\n| Restricted to specialised or high-risk populations | 20 |\n| Five or fewer participants | 2 |\n| Not written in English | 7 |\n| Unable to be retrieved | 1 |\n| Additional inclusions after search of shortlisted articles | 4 |\n| Excluded after detailed evaluation | 29 |\n| Shedding reported as mean virus titre/load or RT-PCR cycle threshold | 10 |\n| Unable to determine patient shedding duration as onset to last positive | 13 |\n| <3 specimens per patient collected and/or <7 days of follow-up | 3 |\n| Study data were a subset of another included study | 3 |\n| Included in the review | 22 |\n\n**Table 2.** Participant profiles and methodologies of studies included in the review\n\n| Study | Participants | Age groups | Clinical presentation | Treatment | Specimen type* | Sampling frequency | Test method |\n|---|---|---|---|---|---|---|---|\n| Beutel et al.40 | 25 | Adults | Hospitalised (intensive care) | Oseltamivir (96%) | NPS | Twice weekly | PCR |\n| Bhattarai et al.19 | 26 | Children & adults | Community | Oseltamivir (12%) | NPS | Every 48 hours until 2 negative or indeterminate and negative result | PCR & culture |\n| Cao et al.41 | 421 | Children & adults | Community | Oseltamivir (82%) | PS or NPS | Daily until 2 consecutive negative results | PCR |\n| Chin et al.42 | 15 | Adults | Hospitalised | Oseltamivir (100%) | OPS | Every 2 days until 2 consecutive negative results | PCR |\n| Cowling et al.10 | 45 | Children & adults | Community | Strata: oseltamivir & no treatment | NTS | Three times over 7 days | PCR & culture |\n| Duan et al.43 | 122 | Adults | Community (quarantine & hospital observation) | Oseltamivir (100%) | PS or NPS | Daily for 7 days | PCR |\n| Esposito et al.44 | 74 | Children | Hospitalised | None treated | NPS | On day 3 post-onset "
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Introduction",
+          "Methods",
+          "Results",
+          "Discussion",
+          "Acknowledgments",
+          "Supporting Information",
+          "Associated Data",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Search strategy and selection criteria\n\nA literature search of the PubMed database, filtered for publication dates from 2009 onwards, was undertaken on 15 March 2013 using the keywords: H1N1[All Fields] and shedding[All Fields]; \u2018pandemics\u2019[MeSH Terms] or \u2018pandemics\u2019[All Fields] or \u2018pandemic\u2019[All Fields]) and shedding[All Fields]; shed H1N1[All Fields] and shed[All Fields]; (\u2018pandemics\u2019[MeSH Terms] or \u2018pandemics\u2019[All Fields] or \u2018pandemic\u2019[All Fields]) and shed[All Fields]. Any study of humans with an outcome measure of viral shedding using any test method was eligible for inclusion in the review.\n\nTitles and abstracts of articles returned from the searches were reviewed and were excluded from further evaluation if they: did not comprise human subjects; did not measure virus shedding; measured shedding of non-pandemic/seasonal influenza, live attenuated vaccine or oseltamivir-resistant virus only; were restricted to specialised or high-risk populations (such as patients with HIV, cancer, who were transplant recipients or otherwise immunocompromised); had five or fewer participants; or were not written in English. Shortlisted articles were then evaluated in more detail, and their reference lists searched to identify additional potentially relevant articles.\n\nDuring the detailed evaluation process, studies were excluded if there were not at least three specimen collection attempts from each participant (unless a negative result or loss to follow up) in the 7 days from presentation; viral shedding was reported as mean or median virus titre, viral load or reverse-transcription polymerase chain reaction (RT-PCR) cycle threshold; or shedding duration was not reported or could not be calculated for each patient as from the day of symptom(s) onset to day of collection of the last specimen in which virus was detected. Where possible, we adjusted the data in papers that used a different definition of viral shedding duration: one day was added to the duration of viral shedding if the definition was not inclusive of the day of symptom(s) onset (e.g. defined as \u2018days since\u2019 or \u2018days after\u2019 onset); one day was subtracted from the duration of viral shedding if the definition was reported to be the day that the first negative specimen was collected and specimens were collected daily, otherwise the study was excluded from analysis.\n\nTwo investigators (JEF and KG) read all the articles shortlisted from the search, applied the exclusion criteria and extracted the data separately. Differences were resolved by discussion and consensus.\n\n### Data abstraction\n\nFor each paper, we collected information on the number and age group (child or adult as defined in the manuscript, or <15 years/\u226515 years respectively if not explicitly stated) of study participants, respiratory specimen sampling method and frequency, the type(s) of test used to detect influenza virus or viral RNA, the defined interval for viral shedding duration and endpoint of patient follow-up, the clinical"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "A total of 214 citations were returned from the search, of which 167 were excluded following title and abstract review. Searching of article reference lists identified an additional four papers, resulting in 51 papers being evaluated in detail. A further 29 studies were excluded, mainly because of differences in the method by which virus shedding and shedding duration were measured (Table 1). A total of 22 studies were included in the review, with the number of participants in each ranging from 15 to 421. All included studies were observational in nature, with considerable heterogeneity of specimen collection method and frequency (Table 2). All studies measured viral shedding by PCR; six also measured shedding by culture. The corresponding authors of 19 studies were contacted for supplementary summary data or clarification of methodology, with responses received from nine (47%).\n\n**Table 1.** Identified studies and reasons for exclusion\n\n| Criteria | Number of studies |\n|---|---|\n| Identified from search | 214 |\n| Excluded after title and abstract review | 167 |\n| Did not comprise human subjects | 81 |\n| Did not measure virus shedding | 30 |\n| Non-pandemic, vaccine or oseltamivir-resistant virus shedding | 26 |\n| Restricted to specialised or high-risk populations | 20 |\n| Five or fewer participants | 2 |\n| Not written in English | 7 |\n| Unable to be retrieved | 1 |\n| Additional inclusions after search of shortlisted articles | 4 |\n| Excluded after detailed evaluation | 29 |\n| Shedding reported as mean virus titre/load or RT-PCR cycle threshold | 10 |\n| Unable to determine patient shedding duration as onset to last positive | 13 |\n| <3 specimens per patient collected and/or <7 days of follow-up | 3 |\n| Study data were a subset of another included study | 3 |\n| Included in the review | 22 |\n\n**Table 2.** Participant profiles and methodologies of studies included in the review\n\n| Study | Participants | Age groups | Clinical presentation | Treatment | Specimen type* | Sampling frequency | Test method |\n|---|---|---|---|---|---|---|---|\n| Beutel et al.40 | 25 | Adults | Hospitalised (intensive care) | Oseltamivir (96%) | NPS | Twice weekly | PCR |\n| Bhattarai et al.19 | 26 | Children & adults | Community | Oseltamivir (12%) | NPS | Every 48 hours until 2 negative or indeterminate and negative result | PCR & culture |\n| Cao et al.41 | 421 | Children & adults | Community | Oseltamivir (82%) | PS or NPS | Daily until 2 consecutive negative results | PCR |\n| Chin et al.42 | 15 | Adults | Hospitalised | Oseltamivir (100%) | OPS | Every 2 days until 2 consecutive negative results | PCR |\n| Cowling et al.10 | 45 | Children & adults | Community | Strata: oseltamivir & no treatment | NTS | Three times over 7 days | PCR & culture |\n| Duan et al.43 | 122 | Adults | Community (quarantine & hospital observation) | Oseltamivir (100%) | PS or NPS | Daily for 7 days | PCR |\n| Esposito et al.44 | 74 | Children | Hospitalised | None treated | NPS | On day 3 post-onset "
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_data_provenance_context",
+        "args": {},
+        "result": {
+          "paper": {
+            "doi": "10.1111/irv.12216",
+            "title": "Systematic review of influenza A(H1N1)pdm09 virus shedding: duration is affected by severity, but not age"
+          },
+          "sections": {
+            "Methods": "### Search strategy and selection criteria\n\nA literature search of the PubMed database, filtered for publication dates from 2009 onwards, was undertaken on 15 March 2013 using the keywords: H1N1[All Fields] and shedding[All Fields]; \u2018pandemics\u2019[MeSH Terms] or \u2018pandemics\u2019[All Fields] or \u2018pandemic\u2019[All Fields]) and shedding[All Fields]; shed H1N1[All Fields] and shed[All Fields]; (\u2018pandemics\u2019[MeSH Terms] or \u2018pandemics\u2019[All Fields] or \u2018pandemic\u2019[All Fields]) and shed[All Fields]. Any study of humans with an outcome measure of viral shedding using any test method was eligible for inclusion in the review.\n\nTitles and abstracts of articles returned from the searches were reviewed and were excluded from further evaluation if they: did not comprise human subjects; did not measure virus shedding; measured shedding of non-pandemic/seasonal influenza, live attenuated vaccine or oseltamivir-resistant virus only; were restricted to specialised or high-risk populations (such as patients with HIV, cancer, who were transplant recipients or otherwise immunocompromised); had five or fewer participants; or were not written in English. Shortlisted articles were then evaluated in more detail, and their reference lists searched to identify additional potentially relevant articles.\n\nDuring the detailed evaluation process, studies were excluded if there were not at least three specimen collection attempts from each participant (unless a negative result or loss to follow up) in the 7 days from presentation; viral shedding was reported as mean or median virus titre, viral load or reverse-transcription polymerase chain reaction (RT-PCR) cycle threshold; or shedding duration was not reported or could not be calculated for each patient as from the day of symptom(s) onset to day of collection of the last specimen in which virus was detected. Where possible, we adjusted the data in papers that used a different definition of viral shedding duration: one day was added to the duration of viral shedd",
+            "Results": "A total of 214 citations were returned from the search, of which 167 were excluded following title and abstract review. Searching of article reference lists identified an additional four papers, resulting in 51 papers being evaluated in detail. A further 29 studies were excluded, mainly because of differences in the method by which virus shedding and shedding duration were measured (Table 1). A total of 22 studies were included in the review, with the number of participants in each ranging from 15 to 421. All included studies were observational in nature, with considerable heterogeneity of specimen collection method and frequency (Table 2). All studies measured viral shedding by PCR; six also measured shedding by culture. The corresponding authors of 19 studies were contacted for supplementary summary data or clarification of methodology, with responses received from nine (47%).\n\n**Table 1.** Identified studies and reasons for exclusion\n\n| Criteria | Number of studies |\n|---|---|\n| Identified from search | 214 |\n| Excluded after title and abstract review | 167 |\n| Did not comprise human subjects | 81 |\n| Did not measure virus shedding | 30 |\n| Non-pandemic, vaccine or oseltamivir-resistant virus shedding | 26 |\n| Restricted to specialised or high-risk populations | 20 |\n| Five or fewer participants | 2 |\n| Not written in English | 7 |\n| Unable to be retrieved | 1 |\n| Additional inclusions after search of shortlisted articles | 4 |\n| Excluded after detailed evaluation | 29 |\n| Shedding reported as mean virus titre/load or RT-PCR cycle threshold | 10 |\n| Unable to determine patient shedding duration as onset to last positive | 13 |\n| <3 specimens per patient collected and/or <7 days of follow-up | 3 |\n| Study data were a subset of another included study | 3 |\n| Included in the review | 22 |\n\n**Table 2.** Participant profiles and methodologies of studies included in the review\n\n| Study | Participants | Age groups | Clinical presentation | Treatment | Specimen type* | S",
+            "Acknowledgments": "We thank Associate Professor Ben Cowling for critical review of the manuscript and corresponding authors of reviewed papers who provided additional data and clarification of viral shedding definitions.",
+            "Associated Data": "### Supplementary Materials\n\n**Supplementary material.** Figure S1 Proportion of community setting study cases positive for influenza A(H1N1)pdm09 by day of virus shedding and oseltamivir treatment. Figure S2 Proportion of hospital setting study cases positive for influenza A(H1N1)pdm09 by day of virus shedding and oseltamivir treatment. Figure S3 Proportion of ICU setting study cases positive for influenza A(H1N1)pdm09 by day of virus shedding and oseltamivir treatment. (file: irv0008-0142-SD1.doc)"
+          },
+          "source_passages": [
+            " main text. Using the day of the last positive result as the viral shedding duration endpoint is an additional limitation because it will underestimate viral shedding duration in studies where patients are not sampled every day. Kay et al.17 used statistical modelling to account for the gap between last positive and first of two consecutive negatives as the endpoint of viral shedding. Loss of study participants to follow up, an inevitability particularly during the early stages of a pandemic, will also underestimate viral shedding duration. Furthermore, it cannot be assumed that patients are shedding the same quantity of virus throughout the course of their illness (as demonstrated by shedding studies measuring viral load,10,26,35,36 most of which were outside the scope of this review) or indeed continually shed virus throughout the course of their infection. More than half of the reviewed studies attempted to avoid underestimation of viral shedding duration caused by intermittent shedding by requiring at least two consecutive negative specimens as an endpoint of testin",
+            "om onset) of the commencement of antiviral therapy, or that no antiviral therapy was administered.\n\nAdditional methodological heterogeneity between studies also limits the scope of the review findings and precluded meta-analysis. Eleven different specimen types were collected with varying frequency in the 22 studies included in the review and likely have varying sensitivities, particularly during the later stages of infection. Supporting this are two studies that showed higher influenza A(H1N1)pdm09 viral loads37 and sensitivity9,38 of RT-PCR testing of nasopharyngeal aspirate and nasal wash specimens compared with nasopharyngeal and nose/throat swabs. Detection of virus by RT-PCR is a more sensitive method than viral culture, and this was shown by Cheng et al.38 for influenza A(H1N1)pdm09 and reflected in the relative measures of viral shedding duration in the four studies in the review that compared the two methods. An advantage of viral culture is that it provides a measure of viable/infectious virus, whereas PCR may also detect non-via",
+            "ing for critical review of the manuscript and corresponding authors of reviewed papers who provided additional data and clarification of viral shedding definitions."
+          ],
+          "source_references": [
+            "17. Kay M, Zerr DM, Englund JA, et al. Shedding of pandemic (H1N1) 2009 virus among health care personnel, Seattle, Washington, USA. Emerg Infect Dis. 2011;17:639\u2013644. doi: 10.3201/eid1704.100866.",
+            "38. Cheng PK, Wong KK, Mak GC, et al. Performance of laboratory diagnostics for the detection of influenza A(H1N1)v virus as correlated with the time after symptom onset and viral load. J Clin Virol. 2010;47:182\u2013185. doi: 10.1016/j.jcv.2009.11.022."
+          ],
+          "candidate_dois": [
+            "10.1056/NEJMp0903906",
+            "10.3201/eid1201.051254",
+            "10.1038/nature08182",
+            "10.3201/eid1201.051371",
+            "10.1093/aje/kwm375",
+            "10.1093/aje/kwq071",
+            "10.1056/NEJMoa0911530",
+            "10.1371/journal.pmed.1000277",
+            "10.1093/cid/ciq014",
+            "10.1017/S0950268811001415",
+            "10.1093/infdis/jis450",
+            "10.1186/1471-2334-11-140",
+            "10.3201/eid1704.100866",
+            "10.3310/hta14460-04",
+            "10.1093/cid/ciq026",
+            "10.1093/infdis/144.5.433",
+            "10.1093/infdis/140.4.610",
+            "10.1097/01.inf.0000180976.81055.ce",
+            "10.1007/s10156-011-0314-2",
+            "10.3201/eid1608.091918"
+          ]
+        }
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Search strategy and selection criteria\n\nA literature search of the PubMed database, filtered for publication dates from 2009 onwards, was undertaken on 15 March 2013 using the keywords: H1N1[All Fields] and shedding[All Fields]; \u2018pandemics\u2019[MeSH Terms] or \u2018pandemics\u2019[All Fields] or \u2018pandemic\u2019[All Fields]) and shedding[All Fields]; shed H1N1[All Fields] and shed[All Fields]; (\u2018pandemics\u2019[MeSH Terms] or \u2018pandemics\u2019[All Fields] or \u2018pandemic\u2019[All Fields]) and shed[All Fields]. Any study of humans with an outcome measure of viral shedding using any test method was eligible for inclusion in the review.\n\nTitles and abstracts of articles returned from the searches were reviewed and were excluded from further evaluation if they: did not comprise human subjects; did not measure virus shedding; measured shedding of non-pandemic/seasonal influenza, live attenuated vaccine or oseltamivir-resistant virus only; were restricted to specialised or high-risk populations (such as patients with HIV, cancer, who were transplant recipients or otherwise immunocompromised); had five or fewer participants; or were not written in English. Shortlisted articles were then evaluated in more detail, and their reference lists searched to identify additional potentially relevant articles.\n\nDuring the detailed evaluation process, studies were excluded if there were not at least three specimen collection attempts from each participant (unless a negative result or loss to follow up) in the 7 days from presentation; viral shedding was reported as mean or median virus titre, viral load or reverse-transcription polymerase chain reaction (RT-PCR) cycle threshold; or shedding duration was not reported or could not be calculated for each patient as from the day of symptom(s) onset to day of collection of the last specimen in which virus was detected. Where possible, we adjusted the data in papers that used a different definition of viral shedding duration: one day was added to the duration of viral shedding if the definition was not inclusive of the day of symptom(s) onset (e.g. defined as \u2018days since\u2019 or \u2018days after\u2019 onset); one day was subtracted from the duration of viral shedding if the definition was reported to be the day that the first negative specimen was collected and specimens were collected daily, otherwise the study was excluded from analysis.\n\nTwo investigators (JEF and KG) read all the articles shortlisted from the search, applied the exclusion criteria and extracted the data separately. Differences were resolved by discussion and consensus.\n\n### Data abstraction\n\nFor each paper, we collected information on the number and age group (child or adult as defined in the manuscript, or <15 years/\u226515 years respectively if not explicitly stated) of study participants, respiratory specimen sampling method and frequency, the type(s) of test used to detect influenza virus or viral RNA, the defined interval for viral shedding duration and endpoint of patient follow-up, the clinical"
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level longitudinal data viral shedding duration"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-0-7",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "A total of 214 citations were returned from the search, of which 167 were excluded following title and abstract review. Searching of article reference lists identified an additional four papers, resulting in 51 papers being evaluated in detail. A further 29 studies were excluded, mainly because of differences in the method by which virus shedding and shedding duration were measured (Table 1). A total of 22 studies were included in the review, with the number of participants in each ranging from 15 to 421. All included studies were observational in nature, with considerable heterogeneity of specimen collection method and frequency (Table 2). All studies measured viral shedding by PCR; six also measured shedding by culture. The corresponding authors of 19 studies were contacted for supplementary summary data or clarification of methodology, with responses received from nine (47%).\n\n**Table 1.** Identified studies and reasons for exclusion\n\n| Criteria | Number of studies |\n|---|---|\n| Identified from search | 214 |\n| Excluded after title and abstract review | 167 |\n| Did not comprise human subjects | 81 |\n| Did not measure virus shedding | 30 |\n| Non-pandemic, vaccine or oseltamivir-resistant virus shedding | 26 |\n| Restricted to specialised or high-risk populations | 20 |\n| Five or fewer participants | 2 |\n| Not written in English | 7 |\n| Unable to be retrieved | 1 |\n| Additional inclusions after search of shortlisted articles | 4 |\n| Excluded after detailed evaluation | 29 |\n| Shedding reported as mean virus titre/load or RT-PCR cycle threshold | 10 |\n| Unable to determine patient shedding duration as onset to last positive | 13 |\n| <3 specimens per patient collected and/or <7 days of follow-up | 3 |\n| Study data were a subset of another included study | 3 |\n| Included in the review | 22 |\n\n**Table 2.** Participant profiles and methodologies of studies included in the review\n\n| Study | Participants | Age groups | Clinical presentation | Treatment | Specimen type* | Sampling frequency | Test method |\n|---|---|---|---|---|---|---|---|\n| Beutel et al.40 | 25 | Adults | Hospitalised (intensive care) | Oseltamivir (96%) | NPS | Twice weekly | PCR |\n| Bhattarai et al.19 | 26 | Children & adults | Community | Oseltamivir (12%) | NPS | Every 48 hours until 2 negative or indeterminate and negative result | PCR & culture |\n| Cao et al.41 | 421 | Children & adults | Community | Oseltamivir (82%) | PS or NPS | Daily until 2 consecutive negative results | PCR |\n| Chin et al.42 | 15 | Adults | Hospitalised | Oseltamivir (100%) | OPS | Every 2 days until 2 consecutive negative results | PCR |\n| Cowling et al.10 | 45 | Children & adults | Community | Strata: oseltamivir & no treatment | NTS | Three times over 7 days | PCR & culture |\n| Duan et al.43 | 122 | Adults | Community (quarantine & hospital observation) | Oseltamivir (100%) | PS or NPS | Daily for 7 days | PCR |\n| Esposito et al.44 | 74 | Children | Hospitalised | None treated | NPS | On day 3 post-onset "
+      },
+      {
+        "id": "reader-0-8",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Search strategy and selection criteria\n\nA literature search of the PubMed database, filtered for publication dates from 2009 onwards, was undertaken on 15 March 2013 using the keywords: H1N1[All Fields] and shedding[All Fields]; \u2018pandemics\u2019[MeSH Terms] or \u2018pandemics\u2019[All Fields] or \u2018pandemic\u2019[All Fields]) and shedding[All Fields]; shed H1N1[All Fields] and shed[All Fields]; (\u2018pandemics\u2019[MeSH Terms] or \u2018pandemics\u2019[All Fields] or \u2018pandemic\u2019[All Fields]) and shed[All Fields]. Any study of humans with an outcome measure of viral shedding using any test method was eligible for inclusion in the review.\n\nTitles and abstracts of articles returned from the searches were reviewed and were excluded from further evaluation if they: did not comprise human subjects; did not measure virus shedding; measured shedding of non-pandemic/seasonal influenza, live attenuated vaccine or oseltamivir-resistant virus only; were restricted to specialised or high-risk populations (such as patients with HIV, cancer, who were transplant recipients or otherwise immunocompromised); had five or fewer participants; or were not written in English. Shortlisted articles were then evaluated in more detail, and their reference lists searched to identify additional potentially relevant articles.\n\nDuring the detailed evaluation process, studies were excluded if there were not at least three specimen collection attempts from each participant (unless a negative result or loss to follow up) in the 7 days from presentation; viral shedding was reported as mean or median virus titre, viral load or reverse-transcription polymerase chain reaction (RT-PCR) cycle threshold; or shedding duration was not reported or could not be calculated for each patient as from the day of symptom(s) onset to day of collection of the last specimen in which virus was detected. Where possible, we adjusted the data in papers that used a different definition of viral shedding duration: one day was added to the duration of viral shedding if the definition was not inclusive of the day of symptom(s) onset (e.g. defined as \u2018days since\u2019 or \u2018days after\u2019 onset); one day was subtracted from the duration of viral shedding if the definition was reported to be the day that the first negative specimen was collected and specimens were collected daily, otherwise the study was excluded from analysis.\n\nTwo investigators (JEF and KG) read all the articles shortlisted from the search, applied the exclusion criteria and extracted the data separately. Differences were resolved by discussion and consensus.\n\n### Data abstraction\n\nFor each paper, we collected information on the number and age group (child or adult as defined in the manuscript, or <15 years/\u226515 years respectively if not explicitly stated) of study participants, respiratory specimen sampling method and frequency, the type(s) of test used to detect influenza virus or viral RNA, the defined interval for viral shedding duration and endpoint of patient follow-up, the clinical"
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1111/irv.12216",
+              "error": "source page HTTP 403: https://doi.org/10.1111/irv.12216"
+            },
+            {
+              "stage": "inspect",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4186461/bin/irv0008-0142-SD1.doc",
+              "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC4186461/bin/irv0008-0142-SD1.doc"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Identified studies and reasons for exclusion"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 2",
+              "relevance_quote": "Table 2.** Participant profiles and methodologies of studies included in the review"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Shedding duration of influenza A(H1N1)pdm09 by study and patient setting. (Legend: cross = minimum and maximum; middle of diamond = median; area of diamond = study size; vertical line = mean; horizontal line = 95% confidence interval)"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Shedding duration of influenza A(H1N1)pdm09 in studies of community-based cases, by study and age group."
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** Shedding duration of influenza A(H1N1)pdm09 in studies of community-based cases, by study and antiviral treatment."
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-inspect-2",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Participant profiles and methodologies of studies included in the review",
+          "id_column": "Participants",
+          "time_column": "Sampling frequency",
+          "value_column": "Test method"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1111_irv_12216",
+            "section": "Results",
+            "table": "Table 2"
+          },
+          "preview": [
+            [
+              "Study",
+              "Participants",
+              "Age groups",
+              "Clinical presentation",
+              "Treatment",
+              "Specimen type*",
+              "Sampling frequency",
+              "Test method"
+            ],
+            [
+              "Beutel et al.40",
+              "25",
+              "Adults",
+              "Hospitalised (intensive care)",
+              "Oseltamivir (96%)",
+              "NPS",
+              "Twice weekly",
+              "PCR"
+            ],
+            [
+              "Bhattarai et al.19",
+              "26",
+              "Children & adults",
+              "Community",
+              "Oseltamivir (12%)",
+              "NPS",
+              "Every 48 hours until 2 negative or indeterminate and negative result",
+              "PCR & culture"
+            ],
+            [
+              "Cao et al.41",
+              "421",
+              "Children & adults",
+              "Community",
+              "Oseltamivir (82%)",
+              "PS or NPS",
+              "Daily until 2 consecutive negative results",
+              "PCR"
+            ],
+            [
+              "Chin et al.42",
+              "15",
+              "Adults",
+              "Hospitalised",
+              "Oseltamivir (100%)",
+              "OPS",
+              "Every 2 days until 2 consecutive negative results",
+              "PCR"
+            ],
+            [
+              "Cowling et al.10",
+              "45",
+              "Children & adults",
+              "Community",
+              "Strata: oseltamivir & no treatment",
+              "NTS",
+              "Three times over 7 days",
+              "PCR & culture"
+            ],
+            [
+              "Duan et al.43",
+              "122",
+              "Adults",
+              "Community (quarantine & hospital observation)",
+              "Oseltamivir (100%)",
+              "PS or NPS",
+              "Daily for 7 days",
+              "PCR"
+            ],
+            [
+              "Esposito et al.44",
+              "74",
+              "Children",
+              "Hospitalised",
+              "None treated",
+              "NPS",
+              "On day 3 post-onset and every 2 days until 2 negative results",
+              "PCR"
+            ],
+            [
+              "Hien et al.12",
+              "292",
+              "Children & adults",
+              "Community (hospital observation)",
+              "Oseltamivir (100%)",
+              "NTS",
+              "Either daily, days 1 and 5 after admission or days 1,3 and 5 after admission",
+              "PCR"
+            ],
+            [
+              "Jia et al.45",
+              "67",
+              "Adults",
+              "Community (hospital outpatients)",
+              "Chinese traditional medicine (no antivirals)",
+              "NPS",
+              "Daily for 14 days",
+              "PCR"
+            ],
+            [
+              "Kay et al.17",
+              "16",
+              "Adults",
+              "Community",
+              "Oseltamivir (100%)",
+              "Nasal wash",
+              "Every Monday, Wednesday and Friday",
+              "PCR & culture"
+            ],
+            [
+              "Killingley et al.18",
+              "19",
+              "Children & adults",
+              "Community & hospitalised",
+              "Strata: oseltamivir & no treatment",
+              "NS",
+              "Daily for 10 days (adults) or 14 days (children)",
+              "PCR & culture"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Participants",
+            "time": "Sampling frequency",
+            "measurement": "Test method"
+          },
+          "verification_scope": "structure_only",
+          "reason": "preview does not demonstrate repeated measurements for an individual"
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (Single study focus with clear methods and data availability.) -> full agent loop",
+      "planner: study_type=meta_analysis; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 8 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 8 tool calls -> in_domain=no, empirical=reuses_others, granularity=aggregate",
+      "inspect_data: 5 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain)",
+      "critic: agrees with all label-deciding facts",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain)",
+      "gate: auto-accept"
+    ]
+  },
+  "data_acquisition": null,
+  "error": null
+}

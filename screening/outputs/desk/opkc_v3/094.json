@@ -1,0 +1,1126 @@
+{
+  "doi": "10.1126/sciadv.abd5393",
+  "status": "pending_review",
+  "preparation": {
+    "doi": "10.1126/sciadv.abd5393",
+    "paper_id": "10_1126_sciadv_abd5393",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.1126/sciadv.abd5393",
+    "version_checks": [],
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1126_sciadv_abd5393-adfae9d5",
+    "created_at": "2026-11-16T04:14:37+00:00",
+    "paper_id": "10_1126_sciadv_abd5393",
+    "paper": {
+      "doi": "10.1126/sciadv.abd5393",
+      "title": "Test sensitivity is secondary to frequency and turnaround time for COVID-19 screening",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775777/fullTextXML",
+      "retrieved_at": "2026-11-13T19:40:33Z",
+      "content_hash": "sha256:c0e33d332c4275ef9c836b4c527824f52b4b4f2998548b11125f0163fbeb6997"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: unresolved evidence or exclusion; curator must decide"
+    },
+    "proposed_label": "NA",
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "critic_disagreement",
+        "facts": [
+          "in_domain"
+        ],
+        "detail": "rejection label NA without Critic agreement"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "in_domain"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "human_review",
+      "tasks": []
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-2"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-5"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "no",
+        "evidence": [
+          {
+            "quote": "The COVID-19 pandemic has created a public health crisis. Because SARS-CoV-2 can spread from individuals with presymptomatic, symptomatic, and asymptomatic infections, the reopening of societies and the control of virus spread will be facilitated by robust population screening, for which virus testing will often be central.",
+            "section": "Abstract"
+          },
+          {
+            "quote": "Viral loads were drawn from a simple viral kinetics model intended to capture (i) a variable latent period, (ii) a rapid growth phase from the lower limit of PCR detectability to a peak viral load, (iii) a slower decay phase, and (iv) prolonged clearance for symptomatic infections versus asymptomatic infections.",
+            "section": "MATERIALS AND METHODS",
+            "tool_call_id": "reader-0-2"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "model_only",
+        "evidence": [
+          {
+            "quote": "Viral loads were drawn from a simple viral kinetics model intended to capture (i) a variable latent period, (ii) a rapid growth phase from the lower limit of PCR detectability to a peak viral load, (iii) a slower decay phase, and (iv) prolonged clearance for symptomatic infections versus asymptomatic infections.",
+            "section": "MATERIALS AND METHODS",
+            "tool_call_id": "reader-0-2"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "quote": "Viral loads were drawn from a simple viral kinetics model intended to capture (i) a variable latent period, (ii) a rapid growth phase from the lower limit of PCR detectability to a peak viral load, (iii) a slower decay phase, and (iv) prolonged clearance for symptomatic infections versus asymptomatic infections.",
+            "section": "MATERIALS AND METHODS",
+            "tool_call_id": "reader-0-2"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "missing",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "budget_limited",
+      "inventory": [
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "INTRODUCTION",
+          "figure": "Fig. 1",
+          "relevance_quote": "Fig. 1.** Population screening regimen effectiveness depends on frequency. (A ) An example viral load trajectory is shown with LOD thresholds of two tests and a hypothetical positive test on day 6, 2 days after peak viral load. Twenty other stochastically generated viral loads are shown to highlight trajectory diversity (light gray; see Materials and Methods). dx, diagnosis. (B ) Relative infectio",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure shows a viral load trajectory but does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Fig. 2",
+          "relevance_quote": "Fig. 2.** Repeated population screening affects disease dynamics. Both the fully mixed compartmental model (top row) and agent-based model (bottom row) are affected by repeated population screening. (A and B ) More frequent testing reduces the effective reproductive number R , shown as the percentage by which R 0 is reduced, 100 \u00d7 (R 0 \u2212 R )/R 0 . Values of R were estimated from 50 independent sim",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure presents model outputs rather than individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Fig. 3",
+          "relevance_quote": "Fig. 3.** Example simulation trajectories from fully mixed model with repeated population screening. Simulation trajectories show the number of infected individuals in a population of N = 20,000 with a constant rate of external infection set to 1/N per person per day, i.e., around one imported case per day, and full participation in the testing regimen. Infections are classified as freely mixing i",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure shows simulation trajectories for a population rather than individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Fig. 4",
+          "relevance_quote": "Fig. 4.** Effectiveness of screening is compromised by delays in reporting. (A ) An example viral load trajectory is shown with LOD thresholds of two tests and a hypothetical positive test on day 6 but with results reported on day 8. Twenty other stochastically generated viral loads are shown to highlight trajectory diversity (light gray; see Materials and Methods). (B ) Relative infectiousness fo",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure shows a viral load trajectory but does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Fig. 5",
+          "relevance_quote": "Fig. 5.** Delays in reporting decrease the epidemiological impact of testing-driven isolation. The effectiveness of population screening programs is markedly diminished by delays in reporting in both the fully mixed compartmental model (top row) and agent-based model (bottom row). (A and B ) The impact of testing every day, 3 days, weekly, or biweekly on the reproductive number R , calculated as 1",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure presents model outputs rather than individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-5",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Fig. 6",
+          "relevance_quote": "Fig. 6.** Repeated population screening suppresses an ongoing epidemic. Widespread testing and isolation of infected individuals drive prevalence downward for both (A ) the fully mixed compartmental model and (B ) the agent-based model. Time series of prevalence, measured as the total number of infectious individuals, are shown for no intervention (solid) and population screening scenarios (variou",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure shows simulation trajectories for a population rather than individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-6",
+          "format": "figure",
+          "section": "MATERIALS AND METHODS",
+          "figure": "Fig. 7",
+          "relevance_quote": "Fig. 7.** Example asymptomatic and symptomatic viral loads with model control points. Examples of model viral loads (lines) and corresponding stochastically drawn control points (squares and circles) are shown for (A ) an asymptomatic viral load trajectory and (B ) a symptomatic viral load trajectory. Because simulations took place in discrete time, black dots show points at which this example vir",
+          "status": "budget_limited"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_SM.pdf",
+          "file": "10_1126_sciadv_abd5393/data/a1a2172d939cea28-abd5393_SM.pdf",
+          "sha256": "c34b1e4b0e3f5a6015ec33fde684e09eab3517ba962acace79898ed06422ccc0",
+          "format": ".pdf",
+          "source_id": "file-0",
+          "status": "unsupported_format"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LarremoreLab/covid_testing/bc9b2a3d7db4d4436f278a70371ba7aa8e501015/COPYING.txt",
+          "file": "10_1126_sciadv_abd5393/data/f9f366dab5acda18-COPYING.txt",
+          "sha256": "32f7345240f11d524b4a455c2ef0afee360d3d8e71105ff86921f204044f0c36",
+          "format": ".txt",
+          "source_id": "file-1",
+          "status": "unsupported_format"
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "INTRODUCTION",
+          "figure": "Fig. 1",
+          "relevance_quote": "Fig. 1.** Population screening regimen effectiveness depends on frequency. (A ) An example viral load trajectory is shown with LOD thresholds of two tests and a hypothetical positive test on day 6, 2 days after peak viral load. Twenty other stochastically generated viral loads are shown to highlight trajectory diversity (light gray; see Materials and Methods). dx, diagnosis. (B ) Relative infectio",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Fig. 2",
+          "relevance_quote": "Fig. 2.** Repeated population screening affects disease dynamics. Both the fully mixed compartmental model (top row) and agent-based model (bottom row) are affected by repeated population screening. (A and B ) More frequent testing reduces the effective reproductive number R , shown as the percentage by which R 0 is reduced, 100 \u00d7 (R 0 \u2212 R )/R 0 . Values of R were estimated from 50 independent sim",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Fig. 3",
+          "relevance_quote": "Fig. 3.** Example simulation trajectories from fully mixed model with repeated population screening. Simulation trajectories show the number of infected individuals in a population of N = 20,000 with a constant rate of external infection set to 1/N per person per day, i.e., around one imported case per day, and full participation in the testing regimen. Infections are classified as freely mixing i",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Fig. 4",
+          "relevance_quote": "Fig. 4.** Effectiveness of screening is compromised by delays in reporting. (A ) An example viral load trajectory is shown with LOD thresholds of two tests and a hypothetical positive test on day 6 but with results reported on day 8. Twenty other stochastically generated viral loads are shown to highlight trajectory diversity (light gray; see Materials and Methods). (B ) Relative infectiousness fo",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Fig. 5",
+          "relevance_quote": "Fig. 5.** Delays in reporting decrease the epidemiological impact of testing-driven isolation. The effectiveness of population screening programs is markedly diminished by delays in reporting in both the fully mixed compartmental model (top row) and agent-based model (bottom row). (A and B ) The impact of testing every day, 3 days, weekly, or biweekly on the reproductive number R , calculated as 1",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-5",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Fig. 6",
+          "relevance_quote": "Fig. 6.** Repeated population screening suppresses an ongoing epidemic. Widespread testing and isolation of infected individuals drive prevalence downward for both (A ) the fully mixed compartmental model and (B ) the agent-based model. Time series of prevalence, measured as the total number of infectious individuals, are shown for no intervention (solid) and population screening scenarios (variou",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure shows a viral load trajectory but does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure presents model outputs rather than individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure shows simulation trajectories for a population rather than individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure shows a viral load trajectory but does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure presents model outputs rather than individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-5",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure shows simulation trajectories for a population rather than individual-level pathogen kinetics data."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.1126/sciadv.abd5393",
+            "error": "source page HTTP 403: https://doi.org/10.1126/sciadv.abd5393"
+          },
+          {
+            "stage": "inspect",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_index.html",
+            "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_index.html"
+          },
+          {
+            "stage": "inspect",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/supp_7_1_eabd5393__index.html",
+            "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/supp_7_1_eabd5393__index.html"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_SM.pdf",
+            "file": "10_1126_sciadv_abd5393/data/a1a2172d939cea28-abd5393_SM.pdf",
+            "sha256": "c34b1e4b0e3f5a6015ec33fde684e09eab3517ba962acace79898ed06422ccc0",
+            "format": ".pdf",
+            "source_id": "file-0"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/LarremoreLab/covid_testing/bc9b2a3d7db4d4436f278a70371ba7aa8e501015/COPYING.txt",
+            "file": "10_1126_sciadv_abd5393/data/f9f366dab5acda18-COPYING.txt",
+            "sha256": "32f7345240f11d524b4a455c2ef0afee360d3d8e71105ff86921f204044f0c36",
+            "format": ".txt",
+            "source_id": "file-1"
+          },
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "INTRODUCTION",
+            "figure": "Fig. 1",
+            "relevance_quote": "Fig. 1.** Population screening regimen effectiveness depends on frequency. (A ) An example viral load trajectory is shown with LOD thresholds of two tests and a hypothetical positive test on day 6, 2 days after peak viral load. Twenty other stochastically generated viral loads are shown to highlight trajectory diversity (light gray; see Materials and Methods). dx, diagnosis. (B ) Relative infectio"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Fig. 2",
+            "relevance_quote": "Fig. 2.** Repeated population screening affects disease dynamics. Both the fully mixed compartmental model (top row) and agent-based model (bottom row) are affected by repeated population screening. (A and B ) More frequent testing reduces the effective reproductive number R , shown as the percentage by which R 0 is reduced, 100 \u00d7 (R 0 \u2212 R )/R 0 . Values of R were estimated from 50 independent sim"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Fig. 3",
+            "relevance_quote": "Fig. 3.** Example simulation trajectories from fully mixed model with repeated population screening. Simulation trajectories show the number of infected individuals in a population of N = 20,000 with a constant rate of external infection set to 1/N per person per day, i.e., around one imported case per day, and full participation in the testing regimen. Infections are classified as freely mixing i"
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Fig. 4",
+            "relevance_quote": "Fig. 4.** Effectiveness of screening is compromised by delays in reporting. (A ) An example viral load trajectory is shown with LOD thresholds of two tests and a hypothetical positive test on day 6 but with results reported on day 8. Twenty other stochastically generated viral loads are shown to highlight trajectory diversity (light gray; see Materials and Methods). (B ) Relative infectiousness fo"
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Fig. 5",
+            "relevance_quote": "Fig. 5.** Delays in reporting decrease the epidemiological impact of testing-driven isolation. The effectiveness of population screening programs is markedly diminished by delays in reporting in both the fully mixed compartmental model (top row) and agent-based model (bottom row). (A and B ) The impact of testing every day, 3 days, weekly, or biweekly on the reproductive number R , calculated as 1"
+          },
+          {
+            "source_id": "paper-5",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Fig. 6",
+            "relevance_quote": "Fig. 6.** Repeated population screening suppresses an ongoing epidemic. Widespread testing and isolation of infected individuals drive prevalence downward for both (A ) the fully mixed compartmental model and (B ) the agent-based model. Time series of prevalence, measured as the total number of infectious individuals, are shown for no intervention (solid) and population screening scenarios (variou"
+          },
+          {
+            "source_id": "paper-6",
+            "format": "figure",
+            "section": "MATERIALS AND METHODS",
+            "figure": "Fig. 7",
+            "relevance_quote": "Fig. 7.** Example asymptomatic and symptomatic viral loads with model control points. Examples of model viral loads (lines) and corresponding stochastically drawn control points (squares and circles) are shown for (A ) an asymptomatic viral load trajectory and (B ) a symptomatic viral load trajectory. Because simulations took place in discrete time, black dots show points at which this example vir"
+          }
+        ]
+      },
+      "last_replan": 0,
+      "last_new_previews": 6,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1126/sciadv.abd5393",
+          "error": "source page HTTP 403: https://doi.org/10.1126/sciadv.abd5393"
+        },
+        {
+          "stage": "inspect",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_index.html",
+          "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_index.html"
+        },
+        {
+          "stage": "inspect",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/supp_7_1_eabd5393__index.html",
+          "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/supp_7_1_eabd5393__index.html"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {},
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Not applicable; no individual-level data are present.",
+        "evidence": [
+          {
+            "quote": "Viral loads were drawn from a simple viral kinetics model intended to capture (i) a variable latent period, (ii) a rapid growth phase from the lower limit of PCR detectability to a peak viral load, (iii) a slower decay phase, and (iv) prolonged clearance for symptomatic infections versus asymptomatic infections.",
+            "section": "MATERIALS AND METHODS",
+            "tool_call_id": "reader-0-2"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "Not applicable; no study ID is provided in the paper.",
+        "evidence": [
+          {
+            "quote": "The COVID-19 pandemic has created a public health crisis. Because SARS-CoV-2 can spread from individuals with presymptomatic, symptomatic, and asymptomatic infections, the reopening of societies and the control of virus spread will be facilitated by robust population screening, for which virus testing will often be central.",
+            "section": "Abstract"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {},
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "Pathogen",
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "ineligible",
+        "label": "NA",
+        "rule": "R1: not in domain",
+        "deciding": [
+          "in_domain"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [],
+      "stop_reason": "no_remaining_targeted_gap"
+    },
+    "human_tasks": [
+      {
+        "type": "curator_review",
+        "status": "pending",
+        "question": "Proposed label NA (R0: unresolved evidence or exclusion; curator must decide). Reason for review: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending. Accept NA, or give the correct label?\nEvidence:\n- in_domain = no (owner: reader); evidence: quote: \"The COVID-19 pandemic has created a public health crisis. Because SARS-CoV-2 can spread from individuals with presymptomatic, symptomatic, and asymptomatic infections, the reopening of societies and the control of virus spread will be facilitated by robust population screening, for which virus testing will often be central.\" | quote: \"Viral loads were drawn from a simple viral kinetics model intended to capture (i) a variable latent period, (ii) a rapid growth phase from the lower limit of PCR detectability to a peak viral load, (iii) a slower decay phase, and (iv) prolonged clearance for symptomatic infections versus asymptomatic infections.\"\nVerified data-coverage assessment: {\"mode\": \"creation\", \"status\": \"not_assessed\", \"kb_check\": \"skipped\", \"reason\": \"no_kb_index_provided\", \"verified\": false, \"critic_confirmed\": false, \"additional_data\": \"unknown\", \"matches\": [], \"issues\": []}"
+      }
+    ],
+    "tags": [],
+    "study_type": "modeling",
+    "leads": [],
+    "open_questions": [
+      "Necessary field Pathogen is missing",
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing",
+      "Proposed label NA (R0: unresolved evidence or exclusion; curator must decide). Reason for review: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending. Accept NA, or give the correct label?"
+    ],
+    "confidence": {
+      "score": 0.9,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 0,
+        "critic_agreed": false,
+        "unsupported_facts": 0,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "rejection label NA without Critic agreement",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "Proposed label NA (R0: unresolved evidence or exclusion; curator must decide). Reason for review: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending. Accept NA, or give the correct label?\nEvidence:\n- in_domain = no (owner: reader); evidence: quote: \"The COVID-19 pandemic has created a public health crisis. Because SARS-CoV-2 can spread from individuals with presymptomatic, symptomatic, and asymptomatic infections, the reopening of societies and the control of virus spread will be facilitated by robust population screening, for which virus testing will often be central.\" | quote: \"Viral loads were drawn from a simple viral kinetics model intended to capture (i) a variable latent period, (ii) a rapid growth phase from the lower limit of PCR detectability to a peak viral load, (iii) a slower decay phase, and (iv) prolonged clearance for symptomatic infections versus asymptomatic infections.\"\nVerified data-coverage assessment: {\"mode\": \"creation\", \"status\": \"not_assessed\", \"kb_check\": \"skipped\", \"reason\": \"no_kb_index_provided\", \"verified\": false, \"critic_confirmed\": false, \"additional_data\": \"unknown\", \"matches\": [], \"issues\": []}",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 21,
+      "by_model": {
+        "qwen3:8b": 11,
+        "qwen3:14b": 8,
+        "gpt-oss:20b": 2
+      },
+      "prompt_tokens": 89667,
+      "output_tokens": 3865,
+      "seconds": 169.74137234687805
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 0,
+      "reflections": [],
+      "debate": [
+        {
+          "round": 0,
+          "cycle": 0,
+          "critic": [
+            {
+              "fact": "in_domain",
+              "position": "challenge",
+              "proposed_value": "no",
+              "evidence": [
+                {
+                  "quote": "The COVID-19 pandemic has created a public health crisis. Because SARS-CoV-2 can spread from individuals with presymptomatic, symptomatic, and asymptomatic infections, the reopening of societies and the control of virus spread will be facilitated by robust population screening, for which virus testing will often be central.",
+                  "section": "Abstract"
+                },
+                {
+                  "quote": "Viral loads were drawn from a simple viral kinetics model intended to capture (i) a variable latent period, (ii) a rapid growth phase from the lower limit of PCR detectability to a peak viral load, (iii) a slower decay phase, and (iv) prolonged clearance for symptomatic infections versus asymptomatic infections.",
+                  "section": "MATERIALS AND METHODS"
+                }
+              ],
+              "argument": "The paper describes a computational model of viral load trajectories and screening strategies; it does not present empirical measurements of pathogen load in individual hosts over time. Therefore the study is not in the OPKC domain, which requires empirical, individual-level, longitudinal pathogen load data."
+            },
+            {
+              "fact": "empirical",
+              "position": "agree",
+              "proposed_value": "model_only",
+              "evidence": [
+                {
+                  "quote": "To examine how repeated population screening would reduce the average infectiousness of individuals, we first modeled the viral loads and infectiousness curves of 10,000 simulated individuals using the predicted viral trajectories of SARS-CoV-2 infections based on key features of latency, growth, peak, and decline identified in the literature (Fig. 1A; see Materials and Methods).",
+                  "section": "RESULTS"
+                },
+                {
+                  "quote": "We used simulations to monitor whether epidemics were contained or became uncontrolled while varying the frequencies at which the test was administered, ranging from daily testing to testing every 14 days, and considering tests with LOD of 103 and 105, analogous to RT-qPCR and RT-LAMP/rapid antigen tests, respectively.",
+                  "section": "RESULTS"
+                }
+              ],
+              "argument": "The study is purely a modeling study; it does not collect new empirical data, so its empirical status is model_only."
+            },
+            {
+              "fact": "granularity",
+              "position": "agree",
+              "proposed_value": "individual_longitudinal",
+              "evidence": [
+                {
+                  "quote": "We modeled viral load trajectories and infectiousness curves of 10,000 simulated individuals using the predicted viral trajectories of SARS-CoV-2 infections based on key features of latency, growth, peak, and decline identified in the literature.",
+                  "section": "RESULTS"
+                }
+              ],
+              "argument": "The model conceptually follows individual-level longitudinal trajectories, but no real individual data are used; the granularity is still individual_longitudinal in the sense of the model."
+            },
+            {
+              "fact": "data_exists",
+              "position": "challenge",
+              "proposed_value": "no",
+              "evidence": [
+                {
+                  "quote": "All data needed to evaluate the conclusions in the paper are present in the paper and/or the Supplementary Materials. Open-source code is available at https://github.com/LarremoreLab/covid_testing.",
+                  "section": "Acknowledgments"
+                }
+              ],
+              "argument": "The paper states that data are in the paper or supplementary materials, but no actual individual-level pathogen load data are provided; thus data_exists is no."
+            },
+            {
+              "fact": "access",
+              "position": "challenge",
+              "proposed_value": "unknown",
+              "evidence": [
+                {
+                  "quote": "All data needed to evaluate the conclusions in the paper are present in the paper and/or the Supplementary Materials. Open-source code is available at https://github.com/LarremoreLab/covid_testing.",
+                  "section": "Acknowledgments"
+                }
+              ],
+              "argument": "While the authors claim data are available, the supplementary materials and code do not contain individual-level pathogen load measurements; access status is unknown for such data."
+            },
+            {
+              "fact": "kb_relation",
+              "position": "agree",
+              "proposed_value": "same_doi",
+              "evidence": [
+                {
+                  "quote": "All data needed to evaluate the conclusions in the paper are present in the paper and/or the Supplementary Materials. Open-source code is available at https://github.com/LarremoreLab/covid_testing.",
+                  "section": "Acknowledgments"
+                }
+              ],
+              "argument": "The study is the same publication as the KB entry, so the relation is same_doi."
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "cycle": 0,
+          "owner": "reader",
+          "responses": [
+            {
+              "fact": "in_domain",
+              "value": "no",
+              "changed": false,
+              "evidence": [
+                {
+                  "quote": "The COVID-19 pandemic has created a public health crisis. Because SARS-CoV-2 can spread from individuals with presymptomatic, symptomatic, and asymptomatic infections, the reopening of societies and the control of virus spread will be facilitated by robust population screening, for which virus testing will often be central.",
+                  "section": "Abstract"
+                },
+                {
+                  "quote": "Viral loads were drawn from a simple viral kinetics model intended to capture (i) a variable latent period, (ii) a rapid growth phase from the lower limit of PCR detectability to a peak viral load, (iii) a slower decay phase, and (iv) prolonged clearance for symptomatic infections versus asymptomatic infections.",
+                  "section": "MATERIALS AND METHODS",
+                  "tool_call_id": "reader-0-2"
+                }
+              ],
+              "argument": "The paper describes a computational model of viral load trajectories and screening strategies; it does not present empirical measurements of pathogen load in individual hosts over time. Therefore the study is not in the OPKC domain, which requires empirical, individual-level, longitudinal pathogen load data."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "cycle": 0,
+          "critic": [
+            {
+              "fact": "in_domain",
+              "position": "agree",
+              "proposed_value": "no",
+              "evidence": [
+                {
+                  "quote": "The COVID-19 pandemic has created a public health crisis. Because SARS-CoV-2 can spread from individuals with presymptomatic, symptomatic, and asymptomatic infections, the reopening of societies and the control of virus spread will be facilitated by robust population screening, for which virus testing will often be central.",
+                  "section": "Abstract"
+                },
+                {
+                  "quote": "Viral loads were drawn from a simple viral kinetics model intended to capture (i) a variable latent period, (ii) a rapid growth phase from the lower limit of PCR detectability to a peak viral load, (iii) a slower decay phase, and (iv) prolonged clearance for symptomatic infections versus asymptomatic infections.",
+                  "section": "MATERIALS AND METHODS",
+                  "tool_call_id": "reader-0-2"
+                }
+              ],
+              "argument": "The paper describes a computational model of viral load trajectories and screening strategies; it does not present empirical measurements of pathogen load in individual hosts over time. Therefore the study is not in the OPKC domain, which requires empirical, individual-level, longitudinal pathogen load data."
+            }
+          ]
+        }
+      ]
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": {
+          "error": "no section 'Methods'",
+          "sections": [
+            "Title",
+            "Abstract",
+            "INTRODUCTION",
+            "RESULTS",
+            "DISCUSSION",
+            "MATERIALS AND METHODS",
+            "Supplementary Material",
+            "Acknowledgments",
+            "SUPPLEMENTARY MATERIALS",
+            "Associated Data",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "MATERIALS AND METHODS"
+        },
+        "result": "### Viral loads\n\nViral loads were drawn from a simple viral kinetics model intended to capture (i) a variable latent period, (ii) a rapid growth phase from the lower limit of PCR detectability to a peak viral load, (iii) a slower decay phase, and (iv) prolonged clearance for symptomatic infections versus asymptomatic infections. These dynamics were based on the following observations.\n\nLatent periods before symptoms have been estimated to be around 5 days (40). Latent periods before detection via virological tests at secondary sites of replication or shedding have been estimated to be up to 4 days (41), corresponding to a latent or eclipse phase observed with other viruses (42). Viral load appears to peak before symptom onset (21) and peaks within 2 days of challenge in a macaque model (43, 44), although it should be noted that macaque challenge doses were high. Viral load decreases monotonically from the time of symptom onset (21, 45\u201348) but may be high and detectable 3 or more days before symptom onset (1, 49). Peak viral loads are difficult to measure because of lack of prospective sampling studies of individuals before exposure and infection, but viral loads have been reported in the range of \ud835\udcaa(104) to \ud835\udcaa(109) cp/ml (12, 47, 48). Viral loads appear to become undetectable by PCR within 3 weeks of symptom onset (45, 48, 50), but detectability and timing may differ, depending on the degree or presence of symptoms (50, 51). The majority of studies reviewed by Cevik et al. (18) found initial viral loads to be similar between symptomatic and asymptomatic infections (1, 24\u201326), but viral clearance was significantly and substantially faster among asymptomatic infections (24, 26\u201329). Last, we note that the general understanding of viral kinetics may vary depending on the mode of sampling, as demonstrated via a comparison between sputum and swab samples (12). For a comprehensive review of viral load dynamics, duration of shedding, and infectiousness, see (18).\n\nTo mimic growth and decay, log10 viral loads were specified by a continuous piecewise linear \u201chinge\u201d function, specified uniquely with three control points: (t0,3), (tpeak, Vpeak),(tf,6) (Fig. 7A, green squares). The first point represents the time at which an individual\u2019s viral load first crosses 103, with t0 \u223c unif[2.5,3.5], measured in days since exposure. The second point represents the peak viral load. Peak height was drawn Vpeak \u223c unif[7,11], and peak timing was drawn with respect to the start of the exponential growth phase, tpeak \u2212 t0 \u223c 0.5 + gamma(1.5) with a maximum of 3. The third point represents the time at which an individual\u2019s viral load crosses beneath the 106 threshold, at which point viral loads no longer cause active cultures in laboratory experiments (11\u201313, 18). For asymptomatic infections, this point was drawn with respect to peak timing, tf \u2212 tpeak \u223c unif[4,9]. For symptomatic infections, a symptom onset time was first drawn with respect to peak timing, tsymptoms \u2212 tpeak \u223c "
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Supplementary Material"
+        },
+        "result": "**Supplementary material.** http://advances.sciencemag.org/cgi/content/full/sciadv.abd5393/DC1 (file: abd5393_index.html)\n\n**Supplementary material.** Adobe PDF - abd5393_SM.pdf (file: abd5393_SM.pdf)\n\n**Supplementary material.** Test sensitivity is secondary to frequency and turnaround time for COVID-19 screening (file: supp_7_1_eabd5393__index.html)"
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Supplementary Material",
+              "url": "http://advances.sciencemag.org/cgi/content/full/sciadv.abd5393/DC1"
+            },
+            {
+              "section": "Acknowledgments",
+              "url": "https://github.com/LarremoreLab/covid_testing"
+            },
+            {
+              "section": "SUPPLEMENTARY MATERIALS",
+              "url": "http://advances.sciencemag.org/cgi/content/full/sciadv.abd5393/DC1"
+            },
+            {
+              "section": "SUPPLEMENTARY MATERIALS",
+              "url": "https://en.bio-protocol.org/cjrap.aspx?eid=10.1126/sciadv.abd5393"
+            },
+            {
+              "section": "Associated Data",
+              "url": "http://advances.sciencemag.org/cgi/content/full/sciadv.abd5393/DC1"
+            },
+            {
+              "section": "Associated Data",
+              "url": "http://advances.sciencemag.org/cgi/content/full/sciadv.abd5393/DC1"
+            },
+            {
+              "section": "References",
+              "url": "https://www.fda.gov/news-events/press-announcements/coronavirus-covid-19-update-fda-informs-public-about-possible-accuracy-concerns-abbott-id-now-point"
+            },
+            {
+              "section": "Supplementary material",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_index.html"
+            },
+            {
+              "section": "Supplementary material",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_SM.pdf"
+            },
+            {
+              "section": "Supplementary material",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/supp_7_1_eabd5393__index.html"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "http://advances.sciencemag.org/cgi/content/full/sciadv.abd5393/DC1"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [
+            "10_1126_sciadv_abd5393/data/a1a2172d939cea28-abd5393_SM.pdf",
+            "10_1126_sciadv_abd5393/data/f9f366dab5acda18-COPYING.txt"
+          ],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1126/sciadv.abd5393",
+              "error": "source page HTTP 403: https://doi.org/10.1126/sciadv.abd5393"
+            },
+            {
+              "stage": "inspect",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_index.html",
+              "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_index.html"
+            },
+            {
+              "stage": "inspect",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/supp_7_1_eabd5393__index.html",
+              "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/supp_7_1_eabd5393__index.html"
+            }
+          ],
+          "provenance": [
+            {
+              "file": "10_1126_sciadv_abd5393/data/a1a2172d939cea28-abd5393_SM.pdf",
+              "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_SM.pdf"
+            },
+            {
+              "file": "10_1126_sciadv_abd5393/data/f9f366dab5acda18-COPYING.txt",
+              "source_url": "https://raw.githubusercontent.com/LarremoreLab/covid_testing/bc9b2a3d7db4d4436f278a70371ba7aa8e501015/COPYING.txt"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "DISCUSSION"
+        },
+        "result": "Our results lead us to conclude that repeated population screening of asymptomatic individuals can be used to limit the spread of SARS-CoV-2. However, our findings are subject to a number of limitations. First, the sensitivity of a test may depend on factors beyond LOD, including manufacturer variation and improper clinical sampling (33), although the latter may be ameliorated by different approaches to sample collection, such as saliva-based testing (34). Second, the exact performance differences between testing schemes will depend on whether our model truly captures viral kinetics and infectiousness profiles (21), particularly during the acceleration phase between exposure and peak viral load. Continued clarification of these within-host dynamics would increase the impact and value of this, and other (31, 32, 35, 36) modeling studies. Last, we modeled participation in screening regimens (or refusal thereof) as statistically independent between individuals, but health-related behaviors have been shown to be socially (37) and geographically (38, 39) correlated. Clustered refusal of testing or refusal to isolate upon testing positive could present challenging barriers to implementation.\n\nOur findings show that the impact of repeated population screening can be expressed as a reduction of the reproductive number R. By mapping a given testing regimen to a reduction in R, the impact of testing regimen can be approximated and generalized without complicated simulations. For instance, one could estimate the maximum allowable turnaround time delays or the minimum testing frequency required to bring R below one on the basis of user-specified and scenario-specific assumptions. To facilitate such generalizations and scenario planning, open-source calculation tools accompany this manuscript.\n\nA critical point is that the requirements for screening tests are distinct from clinical tests. Clinical diagnoses target symptomatic individuals, need high accuracy and sensitivity, and are not limited by cost. Because they focus on symptomatic individuals, those individuals can isolate such that a diagnosis delay does not lead to additional infections. In contrast, results from the screening of asymptomatic individuals need to be returned quickly since even a single-day diagnosis delay compromises the screening program\u2019s effectiveness. At least for viruses with infection kinetics similar to SARS-CoV-2, we find that speed of reporting is much more important than sensitivity, although more sensitive tests are nevertheless somewhat more effective.\n\nThe difference between clinical and screening tests highlights the need for additional tests to be approved and used for screening. These tests should not be held to the same degree of sensitivity as clinical tests, particularly if doing so encumbers rapid deployment of faster cheaper SARS-CoV-2 assays. We suggest that the U.S. Food and Drug Administration, other agencies, or state governments encourage the development and us"
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "INTRODUCTION",
+          "RESULTS",
+          "DISCUSSION",
+          "MATERIALS AND METHODS",
+          "Supplementary Material",
+          "Acknowledgments",
+          "SUPPLEMENTARY MATERIALS",
+          "Associated Data",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "MATERIALS AND METHODS"
+        },
+        "result": "### Viral loads\n\nViral loads were drawn from a simple viral kinetics model intended to capture (i) a variable latent period, (ii) a rapid growth phase from the lower limit of PCR detectability to a peak viral load, (iii) a slower decay phase, and (iv) prolonged clearance for symptomatic infections versus asymptomatic infections. These dynamics were based on the following observations.\n\nLatent periods before symptoms have been estimated to be around 5 days (40). Latent periods before detection via virological tests at secondary sites of replication or shedding have been estimated to be up to 4 days (41), corresponding to a latent or eclipse phase observed with other viruses (42). Viral load appears to peak before symptom onset (21) and peaks within 2 days of challenge in a macaque model (43, 44), although it should be noted that macaque challenge doses were high. Viral load decreases monotonically from the time of symptom onset (21, 45\u201348) but may be high and detectable 3 or more days before symptom onset (1, 49). Peak viral loads are difficult to measure because of lack of prospective sampling studies of individuals before exposure and infection, but viral loads have been reported in the range of \ud835\udcaa(104) to \ud835\udcaa(109) cp/ml (12, 47, 48). Viral loads appear to become undetectable by PCR within 3 weeks of symptom onset (45, 48, 50), but detectability and timing may differ, depending on the degree or presence of symptoms (50, 51). The majority of studies reviewed by Cevik et al. (18) found initial viral loads to be similar between symptomatic and asymptomatic infections (1, 24\u201326), but viral clearance was significantly and substantially faster among asymptomatic infections (24, 26\u201329). Last, we note that the general understanding of viral kinetics may vary depending on the mode of sampling, as demonstrated via a comparison between sputum and swab samples (12). For a comprehensive review of viral load dynamics, duration of shedding, and infectiousness, see (18).\n\nTo mimic growth and decay, log10 viral loads were specified by a continuous piecewise linear \u201chinge\u201d function, specified uniquely with three control points: (t0,3), (tpeak, Vpeak),(tf,6) (Fig. 7A, green squares). The first point represents the time at which an individual\u2019s viral load first crosses 103, with t0 \u223c unif[2.5,3.5], measured in days since exposure. The second point represents the peak viral load. Peak height was drawn Vpeak \u223c unif[7,11], and peak timing was drawn with respect to the start of the exponential growth phase, tpeak \u2212 t0 \u223c 0.5 + gamma(1.5) with a maximum of 3. The third point represents the time at which an individual\u2019s viral load crosses beneath the 106 threshold, at which point viral loads no longer cause active cultures in laboratory experiments (11\u201313, 18). For asymptomatic infections, this point was drawn with respect to peak timing, tf \u2212 tpeak \u223c unif[4,9]. For symptomatic infections, a symptom onset time was first drawn with respect to peak timing, tsymptoms \u2212 tpeak \u223c "
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Abstract"
+        },
+        "result": "The COVID-19 pandemic has created a public health crisis. Because SARS-CoV-2 can spread from individuals with presymptomatic, symptomatic, and asymptomatic infections, the reopening of societies and the control of virus spread will be facilitated by robust population screening, for which virus testing will often be central. After infection, individuals undergo a period of incubation during which viral titers are too low to detect, followed by exponential viral growth, leading to peak viral load and infectiousness and ending with declining titers and clearance. Given the pattern of viral load kinetics, we model the effectiveness of repeated population screening considering test sensitivities, frequency, and sample-to-answer reporting time. These results demonstrate that effective screening depends largely on frequency of testing and speed of reporting and is only marginally improved by high test sensitivity. We therefore conclude that screening should prioritize accessibility, frequency, and sample-to-answer time; analytical limits of detection should be secondary."
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1126/sciadv.abd5393",
+              "error": "source page HTTP 403: https://doi.org/10.1126/sciadv.abd5393"
+            },
+            {
+              "stage": "inspect",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_index.html",
+              "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_index.html"
+            },
+            {
+              "stage": "inspect",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/supp_7_1_eabd5393__index.html",
+              "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/supp_7_1_eabd5393__index.html"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_SM.pdf",
+              "file": "10_1126_sciadv_abd5393/data/a1a2172d939cea28-abd5393_SM.pdf",
+              "sha256": "c34b1e4b0e3f5a6015ec33fde684e09eab3517ba962acace79898ed06422ccc0",
+              "format": ".pdf",
+              "source_id": "file-0"
+            },
+            {
+              "url": "https://raw.githubusercontent.com/LarremoreLab/covid_testing/bc9b2a3d7db4d4436f278a70371ba7aa8e501015/COPYING.txt",
+              "file": "10_1126_sciadv_abd5393/data/f9f366dab5acda18-COPYING.txt",
+              "sha256": "32f7345240f11d524b4a455c2ef0afee360d3d8e71105ff86921f204044f0c36",
+              "format": ".txt",
+              "source_id": "file-1"
+            },
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "INTRODUCTION",
+              "figure": "Fig. 1",
+              "relevance_quote": "Fig. 1.** Population screening regimen effectiveness depends on frequency. (A ) An example viral load trajectory is shown with LOD thresholds of two tests and a hypothetical positive test on day 6, 2 days after peak viral load. Twenty other stochastically generated viral loads are shown to highlight trajectory diversity (light gray; see Materials and Methods). dx, diagnosis. (B ) Relative infectio"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Fig. 2",
+              "relevance_quote": "Fig. 2.** Repeated population screening affects disease dynamics. Both the fully mixed compartmental model (top row) and agent-based model (bottom row) are affected by repeated population screening. (A and B ) More frequent testing reduces the effective reproductive number R , shown as the percentage by which R 0 is reduced, 100 \u00d7 (R 0 \u2212 R )/R 0 . Values of R were estimated from 50 independent sim"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Fig. 3",
+              "relevance_quote": "Fig. 3.** Example simulation trajectories from fully mixed model with repeated population screening. Simulation trajectories show the number of infected individuals in a population of N = 20,000 with a constant rate of external infection set to 1/N per person per day, i.e., around one imported case per day, and full participation in the testing regimen. Infections are classified as freely mixing i"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Fig. 4",
+              "relevance_quote": "Fig. 4.** Effectiveness of screening is compromised by delays in reporting. (A ) An example viral load trajectory is shown with LOD thresholds of two tests and a hypothetical positive test on day 6 but with results reported on day 8. Twenty other stochastically generated viral loads are shown to highlight trajectory diversity (light gray; see Materials and Methods). (B ) Relative infectiousness fo"
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Fig. 5",
+              "relevance_quote": "Fig. 5.** Delays in reporting decrease the epidemiological impact of testing-driven isolation. The effectiveness of population screening programs is markedly diminished by delays in reporting in both the fully mixed compartmental model (top row) and agent-based model (bottom row). (A and B ) The impact of testing every day, 3 days, weekly, or biweekly on the reproductive number R , calculated as 1"
+            },
+            {
+              "source_id": "paper-5",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Fig. 6",
+              "relevance_quote": "Fig. 6.** Repeated population screening suppresses an ongoing epidemic. Widespread testing and isolation of infected individuals drive prevalence downward for both (A ) the fully mixed compartmental model and (B ) the agent-based model. Time series of prevalence, measured as the total number of infectious individuals, are shown for no intervention (solid) and population screening scenarios (variou"
+            },
+            {
+              "source_id": "paper-6",
+              "format": "figure",
+              "section": "MATERIALS AND METHODS",
+              "figure": "Fig. 7",
+              "relevance_quote": "Fig. 7.** Example asymptomatic and symptomatic viral loads with model control points. Examples of model viral loads (lines) and corresponding stochastically drawn control points (squares and circles) are shown for (A ) an asymptomatic viral load trajectory and (B ) a symptomatic viral load trajectory. Because simulations took place in discrete time, black dots show points at which this example vir"
+            }
+          ]
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (Clear methods, data availability statement, and no complex analysis or multiple cohorts.) -> full agent loop",
+      "planner: study_type=modeling; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 6 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 3 tool calls -> in_domain=no, empirical=model_only, granularity=unknown",
+      "inspect_data: 6 previews; 0 verified sources; budget_limited",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain)",
+      "critic: challenges in_domain -> no",
+      "reader(defend): in_domain: kept no",
+      "critic: final: all challenges resolved",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1: not in domain)",
+      "gate: ESCALATE: rejection label NA without Critic agreement; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1126_sciadv_abd5393",
+    "doi": "10.1126/sciadv.abd5393",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1126/sciadv.abd5393",
+      "https://github.com/LarremoreLab/covid_testing",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_index.html",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/supp_7_1_eabd5393__index.html",
+      "https://raw.githubusercontent.com/LarremoreLab/covid_testing/bc9b2a3d7db4d4436f278a70371ba7aa8e501015/README.md"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "inspect",
+        "url": "https://doi.org/10.1126/sciadv.abd5393",
+        "error": "source page HTTP 403: https://doi.org/10.1126/sciadv.abd5393"
+      },
+      {
+        "stage": "inspect",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_index.html",
+        "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_index.html"
+      },
+      {
+        "stage": "inspect",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/supp_7_1_eabd5393__index.html",
+        "error": "source page HTTP 404: https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/supp_7_1_eabd5393__index.html"
+      }
+    ],
+    "data_files_downloaded": 2,
+    "source_artifacts_downloaded": 2,
+    "artifacts": [
+      {
+        "downloaded": true,
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_SM.pdf",
+        "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7775777.1/abd5393_SM.pdf?md5=58380481fa739e5383193c79dc047876",
+        "file": "10_1126_sciadv_abd5393/data/a1a2172d939cea28-abd5393_SM.pdf",
+        "filename": "abd5393_SM.pdf",
+        "media_type": "binary/octet-stream",
+        "size_bytes": 1136635,
+        "sha256": "c34b1e4b0e3f5a6015ec33fde684e09eab3517ba962acace79898ed06422ccc0",
+        "retrieved_at": "2026-11-16T04:12:47Z",
+        "discovered_from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_SM.pdf",
+        "repository_revision": null,
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      },
+      {
+        "downloaded": true,
+        "source_url": "https://raw.githubusercontent.com/LarremoreLab/covid_testing/bc9b2a3d7db4d4436f278a70371ba7aa8e501015/COPYING.txt",
+        "download_url": "https://raw.githubusercontent.com/LarremoreLab/covid_testing/bc9b2a3d7db4d4436f278a70371ba7aa8e501015/COPYING.txt",
+        "file": "10_1126_sciadv_abd5393/data/f9f366dab5acda18-COPYING.txt",
+        "filename": "COPYING.txt",
+        "media_type": "text/plain; charset=utf-8",
+        "size_bytes": 32421,
+        "sha256": "32f7345240f11d524b4a455c2ef0afee360d3d8e71105ff86921f204044f0c36",
+        "retrieved_at": "2026-11-16T04:12:47Z",
+        "discovered_from": "https://github.com/LarremoreLab/covid_testing",
+        "repository_revision": "bc9b2a3d7db4d4436f278a70371ba7aa8e501015",
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      }
+    ],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

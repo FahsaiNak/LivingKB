@@ -14,9 +14,9 @@ def test_shared_index_points_to_saved_records(tmp_path):
         entry = index[record["paper"]["doi"]]
         saved = json.loads((tmp_path / entry["record_path"]).read_text())
         assert saved["record_id"] == entry["record_id"] == record["record_id"]
-        assert entry["screening_label"] == record["label"]["status"]
+        assert entry["screening_label"] == record["final_label"]
         assert entry["processing_status"] == "screened"
-    assert index[records[0]["paper"]["doi"]]["review_status"] == "auto_accepted"
+    assert index[records[0]["paper"]["doi"]]["review_status"] == "pending_recovery"
     assert index[records[1]["paper"]["doi"]]["review_status"] == "demo_auto_curator"
 
 

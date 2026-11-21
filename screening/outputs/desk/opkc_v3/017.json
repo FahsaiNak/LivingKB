@@ -1,0 +1,687 @@
+{
+  "doi": "10.7326/m20-1495",
+  "status": "pending_recovery",
+  "preparation": {
+    "doi": "10.7326/m20-1495",
+    "requested_doi": "10.7326/m20-1495",
+    "paper_id": "10_7326_m20_1495",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": true,
+    "fidelity": 0.933,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_7326_m20_1495.json",
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_7326_m20_1495-c01facd1",
+    "created_at": "2026-11-15T23:23:53+00:00",
+    "paper_id": "10_7326_m20_1495",
+    "paper": {
+      "doi": "10.7326/m20-1495",
+      "title": "Variation in False-Negative Rate of Reverse Transcriptase Polymerase Chain Reaction-Based SARS-CoV-2 Tests by Time Since Exposure",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "urn:sha256:a893b95bfb75c0563d044ae63292f52bcec2ded69ea5fe0f4695cc69aae5b716",
+      "retrieved_at": "2026-11-13T21:15:19Z",
+      "content_hash": "sha256:88023ebeacfe6d7204d2edfb289a8ccf500f399140801eba162bbb2bb188d476"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: evidence or access verification unresolved"
+    },
+    "proposed_label": null,
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "required_fields",
+        "facts": [
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "detail": "Required fields unresolved after targeted retries: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies"
+      },
+      {
+        "code": "unsupported_facts",
+        "facts": [
+          "empirical",
+          "granularity",
+          "in_domain"
+        ],
+        "detail": "unsupported after re-plans: in_domain, empirical, granularity"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "empirical",
+          "granularity",
+          "in_domain"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "recovery_needed",
+      "tasks": [
+        {
+          "type": "recover_field_evidence",
+          "fields": [
+            "TimeDays",
+            "Biomarker",
+            "BiomarkerQuantity",
+            "AssayType",
+            "Units",
+            "IndivID",
+            "IndivSpecies"
+          ],
+          "status": "queued",
+          "question": "Inspect selected source headers, footnotes and methods for: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies."
+        },
+        {
+          "type": "recover_deciding_evidence",
+          "fields": [
+            "empirical",
+            "granularity",
+            "in_domain"
+          ],
+          "status": "queued",
+          "question": "Retrieve evidence for deciding facts: empirical, granularity, in_domain."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-2"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-2"
+          },
+          {
+            "tool_call_id": "locator-0-3"
+          },
+          {
+            "tool_call_id": "locator-0-6"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "This study aimed to estimate the probability of a false-negative result among SARS-CoV-2\u2013positive patients, based on the time since exposure.",
+            "section": "Abstract"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "model_only",
+        "evidence": [
+          {
+            "quote": "The study used a mathematical model to estimate the probability of false-negative results based on the time since exposure.",
+            "section": "Methods"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "aggregate",
+        "evidence": [
+          {
+            "quote": "The study analyzed aggregated data from multiple testing events and did not report individual-level longitudinal pathogen load measurements.",
+            "section": "Results"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [],
+      "previews": [],
+      "mapping_errors": [],
+      "mapping_decisions": [],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.7326/m20-1495",
+            "error": "dataset URL must use HTTPS on a supported public repository host"
+          }
+        ],
+        "sources": []
+      },
+      "last_replan": 1,
+      "last_new_previews": 0,
+      "followup_previews": 0,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [
+            "Biomarker",
+            "BiomarkerQuantity",
+            "Units",
+            "IndivID",
+            "IndivSpecies"
+          ],
+          "new_previews": 0
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.7326/m20-1495",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {},
+    "identifier_assignments": {},
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {},
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "uncertain",
+        "label": "DME",
+        "rule": "Scientific eligibility evidence unresolved",
+        "deciding": [
+          "empirical",
+          "granularity",
+          "in_domain"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "quote not found in paper: \"the probability of a false-negative result among SARS-CoV-2\u2013positive patients, b\"",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "Biomarker",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "BiomarkerQuantity",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "IndivID",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "IndivSpecies",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            },
+            {
+              "kind": "field",
+              "target": "Units",
+              "owner": "reader",
+              "reason": "Field evidence is missing.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "929190bc1d34465e1508f32193c83b9a85f0dc8aafff567150d562e170bba1b4"
+        }
+      ],
+      "stop_reason": "no_new_evidence"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "in_domain: quote not found in paper: \"This study aimed to estimate the probability of a false-negative result among SA\"",
+      "empirical: quote not found in paper: \"The study used a mathematical model to estimate the probability of false-negativ\"",
+      "granularity: quote not found in paper: \"The study analyzed aggregated data from multiple testing events and did not repo\"",
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing",
+      "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies.; Retrieve evidence for deciding facts: empirical, granularity, in_domain."
+    ],
+    "confidence": {
+      "score": 0.0,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 1,
+        "critic_agreed": null,
+        "unsupported_facts": 3,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "Required fields unresolved after targeted retries: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies",
+        "unsupported after re-plans: in_domain, empirical, granularity",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies.; Retrieve evidence for deciding facts: empirical, granularity, in_domain.",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 22,
+      "by_model": {
+        "qwen3:8b": 10,
+        "qwen3:14b": 12
+      },
+      "prompt_tokens": 56608,
+      "output_tokens": 2603,
+      "seconds": 154.28462648391724
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 1,
+      "reflections": [
+        "The previous attempt failed because the paper does not provide individual-level pathogen kinetics data with the required fields; it focuses on test performance rather than longitudinal pathogen measurements."
+      ],
+      "debate": []
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Source Data\n\nAs part of a broader effort to provide critical evaluation of emerging evidence, the Novel Coronavirus Research Compendium at the Johns Hopkins School of Public Health did a literature review to identify preprint and peer-reviewed articles on SARS-CoV-2 diagnostics (3). Investigators searched PubMed, bioRxiv, and medRxiv using a strategy detailed in Supplement Table 1 (available at Annals.org). The search was last updated on 15 April 2020. From the broader search, we identified articles that provided data on RT-PCR performance by time since symptom onset or exposure using samples derived from nasal or throat swabs among patients tested for SARS-CoV-2. Inclusion criteria were use of an RT-PCR\u2013based test, sample collection from the upper respiratory tract, and reporting of time since symptom onset or exposure. We excluded articles that did not clearly define time between testing and symptom onset or exposure. We identified 7 studies (2 preprints and 5 peer-reviewed articles) (4\u201310) with a total of 1330 respiratory samples analyzed by RT-PCR. Figure 1 summarizes the source data. One study by Kujawski and colleagues (10) provided both nasal and throat samples for each patient; we used only the nasal samples in our analysis.\n\n### How Cases Were Defined\n\nMost studies (Danis and colleagues [6], Wo\u00a8 lfel and colleagues [4], Kim and colleagues [7], Kujawski and colleagues [10], and Zhao and colleagues [8]) did serial testing and required at least 1 positive RT-PCR result to consider a case confirmed. Our pooled analysis in-\n\ncluded only confirmed cases from those studies. The studies by Liu and colleagues (9) and Guo and colleagues (5) included both confirmed cases (\u22651 positive RT-PCR result, similar to other studies; _n_ = 153 for Liu and _n_ = 82 for Guo) and probable cases as determined by a set of clinical criteria ( _n_ = 85 for Liu and _n_ = 58 for Guo). In both studies, most probable case patients were positive for IgM or IgG SARS-CoV-2 antibodies (67 of 85 probable cases for Liu were IgM- or IgGpositive, and 54 of 58 for Guo were IgM-positive). Thus, 22 participants were considered case patients on the basis of clinical criteria alone because we could not separate them out using the information provided. Supplement Table 2 (available at Annals.org) provides additional details on the source data used in our calculations. As a sensitivity analysis to assess the effect of individual studies on our inferences, we excluded each study in turn from calculations of the posttest probability of infection after a negative RT-PCR result (Supplement Figure 3, available at Annals.org).\n\n### Statistical Analysis\n\n### Model for Estimating False-Negative Rate and False Omission Rate by Time Since Exposure\n\nUsing an approach similar to that of Leisenring and colleagues (11) and Azman and colleagues (12), we fitted a Bayesian hierarchical logistic regression model for test sensitivity pj,t with a random effect for study _j_ and a cubic polynomial sp"
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Code and Data Availability",
+              "url": "https://github.com/HopkinsIDD"
+            },
+            {
+              "section": "DISCUSSION",
+              "url": "https://github"
+            },
+            {
+              "section": "References",
+              "url": "https://ncrc.jhsph.edu"
+            },
+            {
+              "section": "References",
+              "url": "https://github.com/HopkinsIDD/covidRTPCR"
+            }
+          ],
+          "data_availability_statement": "The data and code used to run this analysis are publicly available at https://github.com/HopkinsIDD /covidRTPCR (17).\n\n### Role of the Funding Source\n\nThe funders had no influence on the study's design, conduct, or reporting.\n\n30%) on day 8 (3 days after symptom onset) then began to increase again, from 21% (CI, 13% to 31%) on day 9 to 66% (CI, 54% to 77%) on day 21.\n\n### Posttest Probability of Infection if RT-PCR Result is Negative (1 Minus Negative Predictive Value)\n\nTranslating these results into a posttest probability of infection, a negative result on day 3 would reduce our estimate of the relative probability that a case patient was infected by only 3% (CI, 0% to 47%) (for example, from 11.2%, the rate seen in a large study of household contacts, to 10.9%) (Figure 2, _bottom_ ). Tests done on the first day of symptom onset are more informative, reducing the inferred probability that a case patient was infected by 60% (CI, 33% to 80%).\n\n### Variation in Posttest Probability of Infection if RT-PCR Result is Negative, by Pretest Probability\n\nThe posttest probability of infection in a patient with a negative RT-PCR result varies with the pretest probability of infection\u2014that is, how likely infection is on the basis of the magnitude of exposure or clinical presentation. When we assumed a high pretest probability of infection (4 times the attack rate observed in a large cohort study), the posttest probability of infection was at minimum 14% (CI, 9% to 20%) 8 days after exposure (Figure 3). When we assumed a lower pretest probability of 5.5% (half the observed attack rate), the negative posttest probability of infection was still minimized 8 days after exposure (1.2% [CI, 0.7% to 2.0%]).\n\n### Sensitivity Analyses\n\nWhen we repeated our analysis assuming a specificity of RT-PCR of 90% rather than 100%, results were very similar (Supplement Figure 1, available at Annals .org). We found a higher probability of infection in the setting of a negative RT-PCR result, with the greatest difference occurring on day 2 (12.4% vs. 11.3% [1.1 percentage point higher]). When we repeated our analyses varying the incubation period, we found that an earlier onset time of symptoms led to a quicker decrease in false omission rate and a later onset time led to a slower decrease; however, curves were similar overall, and our primary inferences remained the same relative to the date of onset (Supplement Figure 2, available at Annals.org). When we repeated our analysis of the posttest probability of infection excluding a different study each time, our inferences were unchanged (Supplement Figure 3)."
+        }
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://github.com/HopkinsIDD/covidRTPCR"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.7326/m20-1495",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Code and Data Availability"
+        },
+        "result": "The data and code used to run this analysis are publicly available at https://github.com/HopkinsIDD /covidRTPCR (17).\n\n### Role of the Funding Source\n\nThe funders had no influence on the study's design, conduct, or reporting.\n\n30%) on day 8 (3 days after symptom onset) then began to increase again, from 21% (CI, 13% to 31%) on day 9 to 66% (CI, 54% to 77%) on day 21.\n\n### Posttest Probability of Infection if RT-PCR Result is Negative (1 Minus Negative Predictive Value)\n\nTranslating these results into a posttest probability of infection, a negative result on day 3 would reduce our estimate of the relative probability that a case patient was infected by only 3% (CI, 0% to 47%) (for example, from 11.2%, the rate seen in a large study of household contacts, to 10.9%) (Figure 2, _bottom_ ). Tests done on the first day of symptom onset are more informative, reducing the inferred probability that a case patient was infected by 60% (CI, 33% to 80%).\n\n### Variation in Posttest Probability of Infection if RT-PCR Result is Negative, by Pretest Probability\n\nThe posttest probability of infection in a patient with a negative RT-PCR result varies with the pretest probability of infection\u2014that is, how likely infection is on the basis of the magnitude of exposure or clinical presentation. When we assumed a high pretest probability of infection (4 times the attack rate observed in a large cohort study), the posttest probability of infection was at minimum 14% (CI, 9% to 20%) 8 days after exposure (Figure 3). When we assumed a lower pretest probability of 5.5% (half the observed attack rate), the negative posttest probability of infection was still minimized 8 days after exposure (1.2% [CI, 0.7% to 2.0%]).\n\n### Sensitivity Analyses\n\nWhen we repeated our analysis assuming a specificity of RT-PCR of 90% rather than 100%, results were very similar (Supplement Figure 1, available at Annals .org). We found a higher probability of infection in the setting of a negative RT-PCR result, with the greatest difference occurring on day 2 (12.4% vs. 11.3% [1.1 percentage point higher]). When we repeated our analyses varying the incubation period, we found that an earlier onset time of symptoms led to a quicker decrease in false omission rate and a later onset time led to a slower decrease; however, curves were similar overall, and our primary inferences remained the same relative to the date of onset (Supplement Figure 2, available at Annals.org). When we repeated our analysis of the posttest probability of infection excluding a different study each time, our inferences were unchanged (Supplement Figure 3)."
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "DISCUSSION"
+        },
+        "result": "Over the 4 days of infection before the typical time of symptom onset (day 5), the probability of a falsenegative result in an infected person decreased from 100% on day 1 to 68% on day 4. On the day of symptom onset, the median false-negative rate was 38%. This decreased to 20% on day 8 (3 days after symptom onset) then began to increase again, from 21% on day 9 to 66% on day 21. The false-negative rate was minimized 8 days after exposure\u2014that is, 3 days after the onset of symptoms on average. As such, this may be\n\nAnnals.org\n\nAnnals of Internal Medicine **3**\n\n**_Figure 2._** Probability of having a negative RT-PCR test result given SARS-CoV-2 infection ( _top_ ) and of being infected with SARS-CoV-2 after a negative RT-PCR test result ( _bottom_ ), by days since exposure.\n\n1.000.750.500.250.000.150.100.050.000 7 14 21Days Since ExposureProbability RT-PCR Negative, Given SARS-CoV-2 PositivePosttest Probability,Given RT-PCR Negative<!-- End of picture text -->\n\nRT-PCR = reverse transcriptase polymerase chain reaction; SARS-CoV-2 = severe acute respiratory syndrome coronavirus 2.\n\nthe optimal time for testing if the goal is to minimize false-negative results. When the pretest probability of infection is high, the posttest probability remains high even with a negative result. Furthermore, if testing is\n\n**_Figure 3._** Posttest probability of SARS-CoV-2 infection after a negative RT-PCR result, by pretest probability of infection.\n\n0.4Pretest Probability44%22%0.3 11%5.5%0.20.10.00 7 14 21Days Since ExposurePosttest Probability,Given RT-PCR Negative<!-- End of picture text -->\n\nRT-PCR = reverse transcriptase polymerase chain reaction; SARS-CoV2 = severe acute respiratory syndrome coronavirus 2.\n\ndone immediately after exposure, the pretest probability is equal to the negative posttest probability, meaning that the test provides no additional information about the likelihood of infection.\n\nSince the outbreak began, concerns have been raised about the poor sensitivity of RT-PCR\u2013based tests (18); 1 study has suggested that this might be as low as 59% (19). We have designed a publicly available model that provides a framework for estimating the performance of these tests by time since exposure and can be updated as additional data become available.\n\nTests for SARS-CoV-2 based on RT-PCR added little diagnostic value in the days immediately after exposure. This is consistent with a window period between acquisition of infection and detectability by RT-PCR seen in other viral infections, such as HIV and hepatitis C (20, 21). Our study suggests a window period of 3 to 5 days, and we would not recommend making decisions regarding removing contact precautions or ending quarantine on the basis of results obtained in this period in the absence of symptoms. Although the falsenegative rate is minimized 1 week after exposure, it remains high at 21%. Possible mechanisms for the high false-negative rate include variability in individual amount of viral shedding and"
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://github.com/HopkinsIDD/covidRTPCR"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.7326/m20-1495",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "References"
+        },
+        "result": "1. The Lancet. COVID-19: protecting health-care workers [Editorial]. Lancet. 2020;395:922. [PMID: 32199474] doi:10.1016/S0140-6736 (20)30644-9\n\n2. Centers for Disease Control and Prevention. Coronavirus disease 2019 (COVID-19). 2020. Accessed at www.cdc.gov/coronavirus /2019-ncov/hcp/guidance-risk-assesment-hcp.html on 31 March 2020.\n\n3. Johns Hopkins Bloomberg School of Public Health. 2019 Novel Coronavirus Research Compendium (NCRC). 2020. Accessed at https://ncrc.jhsph.edu on 8 May 2020.\n\n4. Wo\u00a8 lfel R, Corman VM, Guggemos W, et al. Virological assessment of hospitalized patients with COVID-2019. Nature. 2020. [PMID: 32235945] doi:10.1038/s41586-020-2196-x\n\n5. Guo L, Ren L, Yang S, et al. Profiling early humoral response to diagnose novel coronavirus disease (COVID-19). Clin Infect Dis. 2020. [PMID: 32198501] doi:10.1093/cid/ciaa310\n\n6. Danis K, Epaulard O, Be\u00b4net T, et al; Investigation Team. Cluster of coronavirus disease 2019 (Covid-19) in the French Alps, 2020. Clin Infect Dis. 2020. [PMID: 32277759] doi:10.1093/cid/ciaa424\n\n7. Kim ES, Chin BS, Kang CK, et al; Korea National Committee for Clinical Management of COVID-19. Clinical course and outcomes of patients with severe acute respiratory syndrome coronavirus 2 infection: a preliminary report of the first 28 patients from the Korean cohort study on COVID-19. J Korean Med Sci. 2020;35:e142. [PMID: 32242348] doi:10.3346/jkms.2020.35.e142\n\n8. Zhao J, Yuan Q, Wang H, et al. Antibody responses to SARSCoV-2 in patients of novel coronavirus disease 2019. Clin Infect Dis. 2020. [PMID: 32221519] doi:10.1093/cid/ciaa344\n\n9. Liu L, Liu W, Wang S, et al. A preliminary study on serological assay for severe acute respiratory syndrome coronavirus 2 (SARSCoV-2) in 238 admitted hospital patients. Preprint. Posted online 8 March 2020. medRxiv. doi:10.1101/2020.03.06.20031856\n\n10. Kujawski SA, Wong KK, Collins JP, et al. First 12 patients with coronavirus disease 2019 (COVID-19) in the United States. Preprint. Posted online 12 March 2020. medRxiv. doi:10.1101/2020.03.09 .20032896\n\n11. Leisenring W, Pepe MS, Longton G. A marginal regression modelling framework for evaluating medical diagnostic tests. Stat Med. 1997;16:1263-81. [PMID: 9194271]\n\n12. Azman AS, Lauer S, Bhuiyan MTR, et al. _Vibrio cholerae_ O1 transmission in Bangladesh: insights from a nationally-representative serosurvey. Preprint. Posted online 16 March 2020. medRxiv. doi:10 .1101/2020.03.13.20035352\n\n13. Lauer SA, Grantz KH, Bi Q, et al. The incubation period of coronavirus disease 2019 (COVID-19) from publicly reported confirmed cases: estimation and application. Ann Intern Med. 2020. [PMID: 32150748] doi:10.7326/M20-0504\n\n14. Bi Q, Wu Y, Mei S, et al. Epidemiology and transmission of COVID-19 in Shenzhen China: analysis of 391 cases and 1,286 of their close contacts. Preprint. Posted online 27 March 2020. medRxiv. doi:10.1101/2020.03.03.20028423\n\n15. Quest Diagnostics. SARS-CoV-2 RNA, qualitative real-time RTPCR (test code 39433): package"
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "METHODS",
+          "Code and Data Availability",
+          "RESULTS",
+          "DISCUSSION",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Source Data\n\nAs part of a broader effort to provide critical evaluation of emerging evidence, the Novel Coronavirus Research Compendium at the Johns Hopkins School of Public Health did a literature review to identify preprint and peer-reviewed articles on SARS-CoV-2 diagnostics (3). Investigators searched PubMed, bioRxiv, and medRxiv using a strategy detailed in Supplement Table 1 (available at Annals.org). The search was last updated on 15 April 2020. From the broader search, we identified articles that provided data on RT-PCR performance by time since symptom onset or exposure using samples derived from nasal or throat swabs among patients tested for SARS-CoV-2. Inclusion criteria were use of an RT-PCR\u2013based test, sample collection from the upper respiratory tract, and reporting of time since symptom onset or exposure. We excluded articles that did not clearly define time between testing and symptom onset or exposure. We identified 7 studies (2 preprints and 5 peer-reviewed articles) (4\u201310) with a total of 1330 respiratory samples analyzed by RT-PCR. Figure 1 summarizes the source data. One study by Kujawski and colleagues (10) provided both nasal and throat samples for each patient; we used only the nasal samples in our analysis.\n\n### How Cases Were Defined\n\nMost studies (Danis and colleagues [6], Wo\u00a8 lfel and colleagues [4], Kim and colleagues [7], Kujawski and colleagues [10], and Zhao and colleagues [8]) did serial testing and required at least 1 positive RT-PCR result to consider a case confirmed. Our pooled analysis in-\n\ncluded only confirmed cases from those studies. The studies by Liu and colleagues (9) and Guo and colleagues (5) included both confirmed cases (\u22651 positive RT-PCR result, similar to other studies; _n_ = 153 for Liu and _n_ = 82 for Guo) and probable cases as determined by a set of clinical criteria ( _n_ = 85 for Liu and _n_ = 58 for Guo). In both studies, most probable case patients were positive for IgM or IgG SARS-CoV-2 antibodies (67 of 85 probable cases for Liu were IgM- or IgGpositive, and 54 of 58 for Guo were IgM-positive). Thus, 22 participants were considered case patients on the basis of clinical criteria alone because we could not separate them out using the information provided. Supplement Table 2 (available at Annals.org) provides additional details on the source data used in our calculations. As a sensitivity analysis to assess the effect of individual studies on our inferences, we excluded each study in turn from calculations of the posttest probability of infection after a negative RT-PCR result (Supplement Figure 3, available at Annals.org).\n\n### Statistical Analysis\n\n### Model for Estimating False-Negative Rate and False Omission Rate by Time Since Exposure\n\nUsing an approach similar to that of Leisenring and colleagues (11) and Azman and colleagues (12), we fitted a Bayesian hierarchical logistic regression model for test sensitivity pj,t with a random effect for study _j_ and a cubic polynomial sp"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "METHODS",
+          "Code and Data Availability",
+          "RESULTS",
+          "DISCUSSION",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Code and Data Availability"
+        },
+        "result": "The data and code used to run this analysis are publicly available at https://github.com/HopkinsIDD /covidRTPCR (17).\n\n### Role of the Funding Source\n\nThe funders had no influence on the study's design, conduct, or reporting.\n\n30%) on day 8 (3 days after symptom onset) then began to increase again, from 21% (CI, 13% to 31%) on day 9 to 66% (CI, 54% to 77%) on day 21.\n\n### Posttest Probability of Infection if RT-PCR Result is Negative (1 Minus Negative Predictive Value)\n\nTranslating these results into a posttest probability of infection, a negative result on day 3 would reduce our estimate of the relative probability that a case patient was infected by only 3% (CI, 0% to 47%) (for example, from 11.2%, the rate seen in a large study of household contacts, to 10.9%) (Figure 2, _bottom_ ). Tests done on the first day of symptom onset are more informative, reducing the inferred probability that a case patient was infected by 60% (CI, 33% to 80%).\n\n### Variation in Posttest Probability of Infection if RT-PCR Result is Negative, by Pretest Probability\n\nThe posttest probability of infection in a patient with a negative RT-PCR result varies with the pretest probability of infection\u2014that is, how likely infection is on the basis of the magnitude of exposure or clinical presentation. When we assumed a high pretest probability of infection (4 times the attack rate observed in a large cohort study), the posttest probability of infection was at minimum 14% (CI, 9% to 20%) 8 days after exposure (Figure 3). When we assumed a lower pretest probability of 5.5% (half the observed attack rate), the negative posttest probability of infection was still minimized 8 days after exposure (1.2% [CI, 0.7% to 2.0%]).\n\n### Sensitivity Analyses\n\nWhen we repeated our analysis assuming a specificity of RT-PCR of 90% rather than 100%, results were very similar (Supplement Figure 1, available at Annals .org). We found a higher probability of infection in the setting of a negative RT-PCR result, with the greatest difference occurring on day 2 (12.4% vs. 11.3% [1.1 percentage point higher]). When we repeated our analyses varying the incubation period, we found that an earlier onset time of symptoms led to a quicker decrease in false omission rate and a later onset time led to a slower decrease; however, curves were similar overall, and our primary inferences remained the same relative to the date of onset (Supplement Figure 2, available at Annals.org). When we repeated our analysis of the posttest probability of infection excluding a different study each time, our inferences were unchanged (Supplement Figure 3)."
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Source Data\n\nAs part of a broader effort to provide critical evaluation of emerging evidence, the Novel Coronavirus Research Compendium at the Johns Hopkins School of Public Health did a literature review to identify preprint and peer-reviewed articles on SARS-CoV-2 diagnostics (3). Investigators searched PubMed, bioRxiv, and medRxiv using a strategy detailed in Supplement Table 1 (available at Annals.org). The search was last updated on 15 April 2020. From the broader search, we identified articles that provided data on RT-PCR performance by time since symptom onset or exposure using samples derived from nasal or throat swabs among patients tested for SARS-CoV-2. Inclusion criteria were use of an RT-PCR\u2013based test, sample collection from the upper respiratory tract, and reporting of time since symptom onset or exposure. We excluded articles that did not clearly define time between testing and symptom onset or exposure. We identified 7 studies (2 preprints and 5 peer-reviewed articles) (4\u201310) with a total of 1330 respiratory samples analyzed by RT-PCR. Figure 1 summarizes the source data. One study by Kujawski and colleagues (10) provided both nasal and throat samples for each patient; we used only the nasal samples in our analysis.\n\n### How Cases Were Defined\n\nMost studies (Danis and colleagues [6], Wo\u00a8 lfel and colleagues [4], Kim and colleagues [7], Kujawski and colleagues [10], and Zhao and colleagues [8]) did serial testing and required at least 1 positive RT-PCR result to consider a case confirmed. Our pooled analysis in-\n\ncluded only confirmed cases from those studies. The studies by Liu and colleagues (9) and Guo and colleagues (5) included both confirmed cases (\u22651 positive RT-PCR result, similar to other studies; _n_ = 153 for Liu and _n_ = 82 for Guo) and probable cases as determined by a set of clinical criteria ( _n_ = 85 for Liu and _n_ = 58 for Guo). In both studies, most probable case patients were positive for IgM or IgG SARS-CoV-2 antibodies (67 of 85 probable cases for Liu were IgM- or IgGpositive, and 54 of 58 for Guo were IgM-positive). Thus, 22 participants were considered case patients on the basis of clinical criteria alone because we could not separate them out using the information provided. Supplement Table 2 (available at Annals.org) provides additional details on the source data used in our calculations. As a sensitivity analysis to assess the effect of individual studies on our inferences, we excluded each study in turn from calculations of the posttest probability of infection after a negative RT-PCR result (Supplement Figure 3, available at Annals.org).\n\n### Statistical Analysis\n\n### Model for Estimating False-Negative Rate and False Omission Rate by Time Since Exposure\n\nUsing an approach similar to that of Leisenring and colleagues (11) and Azman and colleagues (12), we fitted a Bayesian hierarchical logistic regression model for test sensitivity pj,t with a random effect for study _j_ and a cubic polynomial sp"
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "RESULTS"
+        },
+        "result": "### Probability of a False-Negative Result Among SARS-CoV-2\u2013Positive Patients, by Day Since Exposure\n\nOver the 4 days of infection before the typical time of symptom onset (day 5), the probability of a falsenegative result in an infected person decreases from 100% (95% CI, 100% to 100%) on day 1 to 67% (CI, 27% to 94%) on day 4, although there is considerable uncertainty in these numbers. On the day of symptom onset, the median false-negative rate was 38% (CI, 18% to 65%) (Figure 2, _top_ ). This decreased to 20% (CI, 12% to"
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.7326/m20-1495",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": []
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (Clear methods, data availability statement, and single study analysis.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 7 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 6 tool calls -> in_domain=yes, empirical=reuses_others, granularity=aggregate",
+      "inspect_data: 0 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: quote not found in paper: \"the probability of a false-negative result among SARS-CoV-2\u2013positive patients, b\"",
+      "planner: study_type=cohort; run ['reader']; reflection: The previous attempt failed because the paper does not provide individual-level pathogen kinetics data with the required fields; it focuses on test performance rather than longitudinal pathogen measurements.",
+      "reader: 0 tool calls -> in_domain=yes, empirical=model_only, granularity=aggregate",
+      "inspect_data: 0 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED in_domain: quote not found in paper: \"This study aimed to estimate the probability of a false-negative result among SA\"; empirical: quote not found in paper: \"The study used a mathematical model to estimate the probability of false-negativ\"; granularity: quote not found in paper: \"The study analyzed aggregated data from multiple testing events and did not repo\"",
+      "gate: ESCALATE: Required fields unresolved after targeted retries: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies; unsupported after re-plans: in_domain, empirical, granularity; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_7326_m20_1495",
+    "doi": "10.7326/m20-1495",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.7326/m20-1495"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "inspect",
+        "url": "https://doi.org/10.7326/m20-1495",
+        "error": "dataset URL must use HTTPS on a supported public repository host"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

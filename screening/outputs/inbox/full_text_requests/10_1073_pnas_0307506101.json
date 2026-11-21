@@ -1,0 +1,92 @@
+{
+  "requested_doi": "10.1073/pnas.0307506101",
+  "doi": "10.1073/pnas.0307506101",
+  "title": "Factors that make an infectious disease outbreak controllable",
+  "status": "resolved",
+  "created_at": "2026-11-13T19:41:00Z",
+  "updated_at": "2026-11-13T22:30:32Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "download_blocked",
+    "no_source_found",
+    "unsupported_source"
+  ],
+  "attempts": [
+    {
+      "route": "jats_pmc",
+      "failure_type": "no_source_found",
+      "error": "no PMC XML with a body for PMC395937 (Europe PMC or NCBI)"
+    },
+    {
+      "route": "jats_pmc_cloud",
+      "failure_type": "no_source_found",
+      "error": "no published-version PMC cloud XML found"
+    },
+    {
+      "route": "jats_pmc_oai",
+      "failure_type": "no_source_found",
+      "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+    },
+    {
+      "route": "pdf",
+      "failure_type": "download_blocked",
+      "error": "HTTP 403 from https://europepmc.org/articles/PMC395937?pdf=render"
+    },
+    {
+      "route": "publisher_pdf",
+      "failure_type": "unsupported_source",
+      "error": "ValueError: dataset URL must use HTTPS on a supported public repository host"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "The aim of this study is to identify general properties of emerging infectious agents that determine the likely success of two simple public health measures in controlling outbreaks, namely (i) isolating symptomatic individuals and (ii) tracing and quarantining their contacts. Because these measures depend on the recognition of specific disease symptoms, we investigate the relative timing of infectiousness and the appearance of symptoms by using a mathematical model. We show that the success of these control measures is determined as much by the proportion of transmission occurring prior to the onset of overt clinical symptoms (or via asymptomatic infection) as the inherent transmissibility of the etiological agent (measured by the reproductive number R(0)). From published studies, we estimate these quantities for two moderately transmissible viruses, severe acute respiratory syndrome coronavirus and HIV, and for two highly transmissible viruses, smallpox and pandemic influenza. We conclude that severe acute respiratory syndrome and smallpox are easier to control using these simple public health measures. Direct estimation of the proportion of asymptomatic and presymptomatic infections is achievable by contact tracing and should be a priority during an outbreak of a novel infectious agent.",
+  "authors": [
+    "Fraser",
+    "Riley",
+    "Anderson",
+    "Ferguson"
+  ],
+  "published_date": "2004-04-07",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision).",
+  "last_submission": {
+    "provided_by": "FN",
+    "provided_at": "2026-11-13T22:29:53Z",
+    "declared_version": "published",
+    "filename": "103.pdf",
+    "source_hash": "sha256:e24bf442968d200de472f70f7d5b84f38ca75a55a92fbc35d69c7df0f55a2fc9",
+    "source_pdf": "human_submissions/e24bf442968d200de472f70f7d5b84f38ca75a55a92fbc35d69c7df0f55a2fc9/source.pdf",
+    "identity": "title_and_first_author",
+    "first_author": "Fraser",
+    "first_author_pdf_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "validation_issues": [
+      {
+        "code": "R1_UNSTRUCTURED",
+        "severity": "warning",
+        "message": "0 standard '## ' sections; accepted with 7 other headings (short-format paper?)"
+      },
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      }
+    ]
+  },
+  "prepared": {
+    "doi": "10.1073/pnas.0307506101",
+    "requested_doi": "10.1073/pnas.0307506101",
+    "paper_id": "10_1073_pnas_0307506101",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": false,
+    "fidelity": 1.0,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1073_pnas_0307506101.json"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "requested_doi": "10.1016/j.sste.2022.100497",
+  "doi": "10.1016/j.sste.2022.100497",
+  "title": "Computationally efficient parameter estimation for spatial individual-level models of infectious disease transmission",
+  "status": "awaiting_full_text",
+  "created_at": "2026-11-13T19:44:26Z",
+  "updated_at": "2026-11-14T15:56:41Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "content_validation_failed",
+    "no_source_found"
+  ],
+  "attempts": [
+    {
+      "route": "pdf",
+      "fidelity": 0.429,
+      "chars": 111842,
+      "source_url": "https://atrium.lib.uoguelph.ca/bitstreams/94553d47-db84-4292-8ce1-a5dd93efad09/download",
+      "issues": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        },
+        {
+          "code": "FIDELITY",
+          "severity": "error",
+          "message": "only 43% of abstract sentences survive verbatim; the screener will reject quotes from damaged text"
+        }
+      ],
+      "failure_type": "content_validation_failed"
+    },
+    {
+      "route": "publisher_pdf",
+      "failure_type": "no_source_found",
+      "error": "no exact-DOI linked publisher PDF found"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "Individual-level models incorporate individual-specific covariate information, such as spatial location, to model infectious disease transmission. However, fitting these models with traditional Bayesian methods becomes cumbersome as model complexity or population size increases. We consider a spatial individual-level model with a binary susceptibility covariate. A method for fitting this model to aggregate-level data using traditional Metropolis-Hastings MCMC and then disaggregating the results to obtain individual-level estimates for epidemic metrics is proposed. This so-called \"Cluster-Aggregate-Disaggregate\" (CAD) method is compared to two approximate Bayesian computation (ABC) algorithms in a simulation study. The methods are also applied to a data set from the 2001 U.K. foot and mouth disease epidemic. While the CAD and ABC methods both performed reasonably well at capturing epidemic metrics, the CAD method was found to be much easier to implement and reduced computation time (relative to the traditional model-fitting method) more consistently than the ABC methods.",
+  "authors": [
+    "Ward",
+    "Deeth",
+    "Deardon"
+  ],
+  "published_date": "2022-03-26",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision)."
+}

@@ -5,16 +5,17 @@
 
 --mode mock   replays fixtures/mock_responses.json (tests every branch).
 --mode ollama uses the small local models in config.py (run `ollama pull` first).
+--mode hybrid uses NVIDIA for Reader, and Ollama for the other roles.
 The curator answers automatically with the gold label unless --interactive.
 Records are written to outputs/<paper>.json.
 """
 import argparse
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from config import Config
-from core.llm import MockLLM, OllamaLLM
+from core.llm import MockLLM, create_llm
 from core.paper import list_paper_ids, load_paper
 
 ROOT = Path(__file__).resolve().parent
@@ -24,6 +25,7 @@ ROOT = Path(__file__).resolve().parent
 class Ctx:
     llm: object
     cfg: Config
+    kb_enabled: bool = True  # This demo explicitly uses fixtures/kb_index.csv.
 
 
 def make_curator(paper_id, interactive):
@@ -47,7 +49,8 @@ def check_ollama(cfg):
         raise SystemExit(f"Cannot reach Ollama ({e}). Start it with `ollama serve`.")
     have |= {h.removesuffix(":latest") for h in have}
     tiers = list(cfg.models) if cfg.tiering else [cfg.default_tier]
-    needed = {m for t in tiers for m in cfg.models[t].values()}
+    needed = {m for t in tiers for role, m in cfg.models[t].items()
+              if m and (cfg.backend != 'hybrid' or role != 'reader')}
     missing = sorted(m for m in needed if m not in have)
     if missing:
         raise SystemExit("Missing models. Run:\n" + "\n".join(f"  ollama pull {m}" for m in missing))
@@ -59,7 +62,10 @@ def update_shared_index(record, record_path, out_dir, interactive):
     index = json.loads(index_path.read_text()) if index_path.exists() else {}
     review = record["review"]
     review_status = "auto_accepted"
-    if review["curator"]:
+    if record.get('review_status') == 'pending':
+        review_status = ('pending_recovery' if record.get('verification_resolution', {}).get('route') == 'recovery_needed'
+                         else 'pending_review')
+    elif review["curator"]:
         review_status = "curator_reviewed" if interactive else "demo_auto_curator"
     elif review["required"]:
         review_status = "pending_review"
@@ -67,7 +73,7 @@ def update_shared_index(record, record_path, out_dir, interactive):
     index[key] = {
         "paper_id": record["paper_id"],
         "record_id": record["record_id"],
-        "screening_label": record["label"]["status"],
+        "screening_label": record.get("final_label") if "final_label" in record else record["label"]["status"],
         "review_status": review_status,
         "processing_status": "screened",
         "record_path": str(record_path.relative_to(Path(out_dir))),
@@ -81,12 +87,16 @@ def update_shared_index(record, record_path, out_dir, interactive):
 def run(mode, paper_ids, interactive=False, verbose=False, out_dir=ROOT / "outputs",
         cfg=None, quiet=False):
     cfg = cfg or Config()
-    if mode == "ollama":
+    if mode not in {'mock', 'ollama', 'hybrid'}:
+        raise ValueError('mode must be mock, ollama or hybrid')
+    if mode != 'mock' and cfg.backend != mode:
+        cfg = replace(cfg, backend=mode)
+    if mode != "mock":
         check_ollama(cfg)
     from screener_graph import screen_paper
     rows = []
     for pid in paper_ids:
-        llm = MockLLM(cfg) if mode == "mock" else OllamaLLM(cfg)
+        llm = MockLLM(cfg) if mode == "mock" else create_llm(cfg)
         ctx = Ctx(llm, cfg)
         if quiet:
             import contextlib, io
@@ -129,13 +139,12 @@ def summarize(rows):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mode", choices=["mock", "ollama"], default="mock")
+    ap.add_argument("--mode", choices=["mock", "ollama", "hybrid"], default="mock")
     ap.add_argument("--paper", default="all", help="paper id (p1..p5) or 'all'")
     ap.add_argument("--interactive", action="store_true", help="you answer curator questions")
     ap.add_argument("--verbose", action="store_true", help="print each agent's step")
-    ap.add_argument("--router", choices=["confidence", "vote", "off"], default="confidence",
-                    help="confidence = one screen + token-probability threshold (default); "
-                         "vote = 3 screens; off = always the full loop")
+    ap.add_argument("--router", choices=["tier", "off"], default="tier",
+                    help="tier = select model tier only (default); off = fixed tier; both use the full loop")
     ap.add_argument("--no-tiers", action="store_true", help="always use the small models")
     a = ap.parse_args()
     ids = list_paper_ids() if a.paper == "all" else [a.paper]

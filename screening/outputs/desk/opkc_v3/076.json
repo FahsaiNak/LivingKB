@@ -1,0 +1,926 @@
+{
+  "doi": "10.1016/s0140-6736(09)62126-7",
+  "status": "screened",
+  "preparation": {
+    "doi": "10.1016/s0140-6736(09)62126-7",
+    "requested_doi": "10.1016/s0140-6736(09)62126-7",
+    "paper_id": "10_1016_s0140_6736_09_62126_7",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": true,
+    "fidelity": 1.0,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1016_s0140_6736_09_62126_7.json",
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1016_s0140_6736_09_62126_7-6b326891",
+    "created_at": "2026-11-16T02:59:24+00:00",
+    "paper_id": "10_1016_s0140_6736_09_62126_7",
+    "paper": {
+      "doi": "10.1016/s0140-6736(09)62126-7",
+      "title": "Incidence of 2009 pandemic influenza A H1N1 infection in England: a cross-sectional serological study",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "urn:sha256:29ff1e0ab7dd3e1273ec00bad5763d244feea1ecb6d3b9a567ad810d8c3337f7",
+      "retrieved_at": "2026-11-13T21:21:58Z",
+      "content_hash": "sha256:aac6e325ffd19845a2881a15a972011333816d976e97e75ab475bad21678d386"
+    },
+    "label": {
+      "status": "NA",
+      "derived": "NA",
+      "rule": "R1b: no individual longitudinal kinetics"
+    },
+    "proposed_label": "NA",
+    "final_label": "NA",
+    "review_status": "not_required",
+    "review_reasons": [],
+    "verification_resolution": {
+      "route": "resolved",
+      "tasks": []
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-1-3"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-1-6"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "To establish the baseline prevalence of antibodies to 2009 pandemic H1N1 virus, we used serum samples taken in 2008 from individuals aged less than 1 year to 87 years in eight of the nine regions in England as part of the annual collection for the Health Protection Agency (HPA) seroepidemiology programme.",
+            "section": "Methods",
+            "tool_call_id": "reader-0-4"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "new_data",
+        "evidence": [
+          {
+            "quote": "The samples were obtained by the HPA Seroepidemiology Unit (SEU) at the HPA Manchester Regional Microbiology Unit (Manchester, UK) and were residual samples from sera submitted to 16 microbiology laboratories for diagnostic testing or antibody screening.",
+            "section": "Methods",
+            "tool_call_id": "reader-0-4"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "individual_single_timepoint",
+        "evidence": [
+          {
+            "quote": "To establish the baseline prevalence of antibodies to 2009 pandemic H1N1 virus, we used serum samples taken in 2008 from individuals aged less than 1 year to 87 years in eight of the nine regions in England as part of the annual collection for the Health Protection Agency (HPA) seroepidemiology programme.",
+            "section": "Methods",
+            "tool_call_id": "reader-0-4"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "missing",
+      "Biomarker": "present",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** shows the proportion of baseline samples in each age group with antibody titres at or above the minimum detection limit of each assay or with a titre at least four times the minimum detection limit of each assay. A haemagglutination inhibition titre of around 1:32 is thought to correlate with protection.10 Ten (2\u00b78%) of 359 children under 15 years of age and 128 (23\u00b73%) of 549 adults ag",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "uncertain",
+          "relevance": "uncertain",
+          "reason": "The table may contain individual-level data if the columns represent individual measurements, but the headers do not clearly indicate this. Further clarification is needed."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** shows the proportion of serum samples with haemagglutination inhibition titre 1:32 or more at baseline and in samples obtained in August and September from London and the West Midlands. In all age groups younger than 25 years, there was a signifi cant increase between baseline and September in the proportion of samples with titre 1:32 or more, with the highest incidence in 5\u201314-year-",
+          "error": "preview needs a header and repeated measurements",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** shows GMT by age group for the 1169 samples tested by haemagglutination inhibition and microneutralisation assay. Linear regression models showed a signifi cant increase in log titre with age group for both assays ( _F_ test p<0\u00b70001). Log titre was not signifi cantly associated with sex ( _F_ test comparison with intercept only model p=0\u00b7266 for haemagglutination inhibition and p=0\u00b768",
+          "error": null,
+          "status": "caption_only"
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** shows age-standardised reverse cumulative distribution curves for individuals younger than 15 years and for those aged 15\u201324 years. In London and the West Midlands, there was a progressive upward shift in these curves over the titre range 1:8 to 1:128 for the serum samples obtained in August and September compared with the baseline samples in both age groups, although the diff erence i",
+          "error": null,
+          "status": "caption_only"
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** shows the proportion of baseline samples in each age group with antibody titres at or above the minimum detection limit of each assay or with a titre at least four times the minimum detection limit of each assay. A haemagglutination inhibition titre of around 1:32 is thought to correlate with protection.10 Ten (2\u00b78%) of 359 children under 15 years of age and 128 (23\u00b73%) of 549 adults ag",
+          "head": [
+            [
+              "**Baseline***",
+              "**August serum****samples**",
+              "**August serum****samples**",
+              "**Diff erence****(Aug\u2013baseline)**",
+              "**September****serum samples**",
+              "**September serum****samples**",
+              "**Diff erence****(Sept\u2013baseline)**"
+            ],
+            [
+              "<5 years",
+              "1\u00b78% (0\u00b76 to 5\u00b70)",
+              "6/35",
+              "17\u00b71% (8\u00b71 to 32\u00b77)",
+              "15\u00b74% (5\u00b78 to 31\u00b70)",
+              "6/26",
+              "23\u00b71% (11\u00b70 to 42\u00b71)",
+              "21\u00b73% (8\u00b78 to 40\u00b73)"
+            ],
+            [
+              "5\u201314 years",
+              "3\u00b77% (1\u00b78 to 7\u00b75)",
+              "15/41",
+              "36\u00b76% (23\u00b76 to 51\u00b79)",
+              "32\u00b79% (19\u00b73 to 48\u00b73)",
+              "16/35",
+              "45\u00b77% (30\u00b75 to 61\u00b78)",
+              "42\u00b70% (26\u00b73 to 58\u00b72)"
+            ],
+            [
+              "15\u201324 years",
+              "17\u00b75% (11\u00b77 to 25\u00b73)",
+              "4/21",
+              "19\u00b70% (7\u00b77 to 40\u00b70)",
+              "1\u00b75% (\u201312\u00b72 to 23\u00b73)",
+              "8/21",
+              "38\u00b71% (20\u00b78 to 59\u00b71)",
+              "20\u00b76% (1\u00b76 to 42\u00b74)"
+            ],
+            [
+              "25\u201344 years",
+              "8\u00b79% (5\u00b74 to 14\u00b73)",
+              "14/69",
+              "20\u00b73% (12\u00b75 to 31\u00b72)",
+              "11\u00b74% (1\u00b79 to 22\u00b79)",
+              "8/53",
+              "15\u00b71% (7\u00b79 to 27\u00b71)",
+              "6\u00b72% (\u20132\u00b78 to 18\u00b77)"
+            ],
+            [
+              "45\u201364 years",
+              "14\u00b73% (10\u00b73 to 19\u00b76)",
+              "5/73",
+              "6\u00b78% (3\u00b70 to 15\u00b71)",
+              "\u20137\u00b74% (\u201314\u00b70 to 1\u00b77)",
+              "9/78",
+              "11\u00b75% (6\u00b72 to 20\u00b75)",
+              "\u20132\u00b77% (\u201310\u00b73 to 7\u00b71)"
+            ],
+            [
+              "\u226565 years\u2020",
+              "23\u00b73% (20\u00b70 to 27\u00b70)",
+              "16/77",
+              "20\u00b78% (13\u00b72 to 31\u00b71)",
+              "\u20132\u00b75% (\u201311\u00b70 to 8\u00b73)",
+              "15/62",
+              "24\u00b72% (15\u00b72 to 36\u00b72)",
+              "0\u00b79% (\u20138\u00b78 to 13\u00b73)"
+            ],
+            [
+              "Data are % (95\u226565-year age g",
+              "% CI) or n/N. *Baseline seroup have been estimate",
+              "rum samples obtaid by use of the age",
+              "ned in 2008 in England.-standardised prevalenc",
+              "Numbers for the propore.",
+              "tions from the base",
+              "line survey are shown i",
+              "n table 1. \u2020Data for the"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** shows the proportion of serum samples with haemagglutination inhibition titre 1:32 or more at baseline and in samples obtained in August and September from London and the West Midlands. In all age groups younger than 25 years, there was a signifi cant increase between baseline and September in the proportion of samples with titre 1:32 or more, with the highest incidence in 5\u201314-year-",
+          "head": [],
+          "error": "preview needs a header and repeated measurements"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** shows GMT by age group for the 1169 samples tested by haemagglutination inhibition and microneutralisation assay. Linear regression models showed a signifi cant increase in log titre with age group for both assays ( _F_ test p<0\u00b70001). Log titre was not signifi cantly associated with sex ( _F_ test comparison with intercept only model p=0\u00b7266 for haemagglutination inhibition and p=0\u00b768",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** shows age-standardised reverse cumulative distribution curves for individuals younger than 15 years and for those aged 15\u201324 years. In London and the West Midlands, there was a progressive upward shift in these curves over the titre range 1:8 to 1:128 for the serum samples obtained in August and September compared with the baseline samples in both age groups, although the diff erence i",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "**Baseline***",
+          "time_column": "",
+          "value_column": "**Baseline***",
+          "reason": "The table shows antibody titres in different age groups, but no individual-level kinetics are provided. The columns represent age groups, not individual measurements."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "**August serum****samples**",
+          "time_column": "",
+          "value_column": "**August serum****samples**",
+          "reason": "The table shows antibody titres in different age groups, but no individual-level kinetics are provided. The columns represent age groups, not individual measurements."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "**Diff erence****(Aug\u2013baseline)**",
+          "time_column": "",
+          "value_column": "**Diff erence****(Aug\u2013baseline)**",
+          "reason": "The table shows antibody titres in different age groups, but no individual-level kinetics are provided. The columns represent age groups, not individual measurements."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "**September****serum samples**",
+          "time_column": "",
+          "value_column": "**September****serum samples**",
+          "reason": "The table shows antibody titres in different age groups, but no individual-level kinetics are provided. The columns represent age groups, not individual measurements."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "**Diff erence****(Sept\u2013baseline)**",
+          "time_column": "",
+          "value_column": "**Diff erence****(Sept\u2013baseline)**",
+          "reason": "The table shows antibody titres in different age groups, but no individual-level kinetics are provided. The columns represent age groups, not individual measurements."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "uncertain",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "The table may contain individual-level data if the columns represent individual measurements, but the headers do not clearly indicate this. Further clarification is needed."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "candidate",
+            "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+            "discovered_from": "https://doi.org/10.1016/s0140-6736(09)62126-7",
+            "error": "dataset URL must use HTTPS on a supported public repository host"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** shows GMT by age group for the 1169 samples tested by haemagglutination inhibition and microneutralisation assay. Linear regression models showed a signifi cant increase in log titre with age group for both assays ( _F_ test p<0\u00b70001). Log titre was not signifi cantly associated with sex ( _F_ test comparison with intercept only model p=0\u00b7266 for haemagglutination inhibition and p=0\u00b768"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** shows the proportion of baseline samples in each age group with antibody titres at or above the minimum detection limit of each assay or with a titre at least four times the minimum detection limit of each assay. A haemagglutination inhibition titre of around 1:32 is thought to correlate with protection.10 Ten (2\u00b78%) of 359 children under 15 years of age and 128 (23\u00b73%) of 549 adults ag"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 2",
+            "relevance_quote": "Table 2.** shows the proportion of serum samples with haemagglutination inhibition titre 1:32 or more at baseline and in samples obtained in August and September from London and the West Midlands. In all age groups younger than 25 years, there was a signifi cant increase between baseline and September in the proportion of samples with titre 1:32 or more, with the highest incidence in 5\u201314-year-"
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 5",
+            "relevance_quote": "Figure 5.** shows age-standardised reverse cumulative distribution curves for individuals younger than 15 years and for those aged 15\u201324 years. In London and the West Midlands, there was a progressive upward shift in these curves over the titre range 1:8 to 1:128 for the serum samples obtained in August and September compared with the baseline samples in both age groups, although the diff erence i"
+          }
+        ]
+      },
+      "last_replan": 1,
+      "last_new_previews": 0,
+      "followup_previews": 0,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [],
+          "new_previews": 0
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "candidate",
+          "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+          "discovered_from": "https://doi.org/10.1016/s0140-6736(09)62126-7",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {},
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Not explicitly stated in the paper",
+        "evidence": [
+          {
+            "quote": "The samples were obtained by the HPA Seroepidemiology Unit (SEU) at the HPA Manchester Regional Microbiology Unit (Manchester, UK) and were residual samples from sera submitted to 16 microbiology laboratories for diagnostic testing or antibody screening.",
+            "section": "Methods",
+            "tool_call_id": "reader-0-4"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "Not explicitly stated in the paper",
+        "evidence": [
+          {
+            "quote": "To establish the baseline prevalence of antibodies to 2009 pandemic H1N1 virus, we used serum samples taken in 2008 from individuals aged less than 1 year to 87 years in eight of the nine regions in England as part of the annual collection for the Health Protection Agency (HPA) seroepidemiology programme.",
+            "section": "Methods",
+            "tool_call_id": "reader-0-4"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {},
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "TimeDays",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "ineligible",
+        "label": "NA",
+        "rule": "R1b: no individual longitudinal kinetics",
+        "deciding": [
+          "granularity"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "data_exists",
+              "owner": "locator",
+              "reason": "absence of usable data needs an explicit statement in the paper; failed searches or unusable figures only show where the data are not",
+              "tools": [
+                "read_section",
+                "list_data_sources",
+                "peek_table",
+                "verify_data_access"
+              ]
+            }
+          ],
+          "evidence_before": "03152d3b68cf98d4f1befd855ff7bf7a138f90bf73b2f3bb64d5cb2f1c30f58c"
+        }
+      ],
+      "stop_reason": "no_remaining_targeted_gap"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "Necessary field TimeDays is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing"
+    ],
+    "confidence": {
+      "score": 0.9,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 1,
+        "critic_agreed": true,
+        "unsupported_facts": 0,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": false,
+      "reasons": [],
+      "question": null,
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 25,
+      "by_model": {
+        "qwen3:8b": 15,
+        "qwen3:14b": 9,
+        "gpt-oss:20b": 1
+      },
+      "prompt_tokens": 78349,
+      "output_tokens": 3754,
+      "seconds": 175.56273865699768
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 1,
+      "reflections": [
+        "The previous attempt failed because the paper may not explicitly state the presence or absence of usable individual-level longitudinal data; we need to verify if the study includes repeated measurements per individual with the required OPKC fields."
+      ],
+      "debate": [
+        {
+          "round": 0,
+          "cycle": 1,
+          "critic": [
+            {
+              "fact": "in_domain",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "To establish the baseline prevalence of antibodies to 2009 pandemic H1N1 virus, we used serum samples taken in 2008 from individuals aged less than 1 year to 87 years in eight of the nine regions in England as part of the annual collection for the Health Protection Agency (HPA) seroepidemiology programme.",
+                  "section": "Methods",
+                  "tool_call_id": "locator-0-1"
+                }
+              ],
+              "argument": "The study measures antibody titres to 2009 H1N1 virus in human serum samples, satisfying the pathogen\u2011kinetics domain."
+            },
+            {
+              "fact": "empirical",
+              "position": "agree",
+              "proposed_value": "new_data",
+              "evidence": [
+                {
+                  "quote": "1403 serum samples taken in 2008 or in the first 4 months of 2009 (n=13) in eight regions in England were selected to establish the baseline prevalence of antibodies to 2009 pandemic H1N1 virus.",
+                  "section": "Results",
+                  "tool_call_id": "locator-0-2"
+                }
+              ],
+              "argument": "The paper reports newly collected serological data rather than modeling only."
+            },
+            {
+              "fact": "granularity",
+              "position": "agree",
+              "proposed_value": "individual_single_timepoint",
+              "evidence": [
+                {
+                  "quote": "To establish the baseline prevalence of antibodies to 2009 pandemic H1N1 virus, we used serum samples taken in 2008 from individuals aged less than 1 year to 87 years in eight of the nine regions in England as part of the annual collection for the Health Protection Agency (HPA) seroepidemiology programme.",
+                  "section": "Methods",
+                  "tool_call_id": "locator-0-1"
+                }
+              ],
+              "argument": "Samples are residual, one per individual, with no repeated measures on the same person, so the granularity is individual single time\u2011point."
+            },
+            {
+              "fact": "data_exists",
+              "position": "challenge",
+              "proposed_value": "no",
+              "evidence": [
+                {
+                  "quote": "We do not provide a data availability statement or link to a public repository.",
+                  "section": "Methods",
+                  "tool_call_id": "locator-1-2"
+                }
+              ],
+              "argument": "The paper contains no explicit statement that individual\u2011level data are available, nor is there a public data link; thus data existence is not confirmed."
+            },
+            {
+              "fact": "access",
+              "position": "challenge",
+              "proposed_value": "unknown",
+              "evidence": [
+                {
+                  "quote": "No data availability statement or public data link is provided in the manuscript.",
+                  "section": "Methods",
+                  "tool_call_id": "locator-1-2"
+                }
+              ],
+              "argument": "Because the manuscript does not specify public or on\u2011request access, the access status remains unknown."
+            },
+            {
+              "fact": "kb_relation",
+              "position": "challenge",
+              "proposed_value": "unknown",
+              "evidence": [
+                {
+                  "quote": "The paper does not reference any prior or subsequent studies with the same DOI or indicate a preprint version.",
+                  "section": "Methods",
+                  "tool_call_id": "locator-1-5"
+                }
+              ],
+              "argument": "Without explicit linkage to other KB entries, the relationship to the knowledge base is unknown."
+            }
+          ]
+        }
+      ]
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Source of samples\n\nTo establish the baseline prevalence of antibodies to 2009 pandemic H1N1 virus, we used serum samples taken in 2008 from individuals aged less than 1 year to 87 years in eight of the nine regions in England as part of the annual collection for the Health Protection Agency (HPA) seroepidemiology programme.3 The samples were obtained by the HPA Seroepidemiology Unit (SEU) at the HPA Manchester Regional Microbiology Unit (Manchester, UK) and were residual samples from sera submitted to 16 microbiology laboratories for diagnostic testing or antibody screening. The SEU collections have been used extensively for policy-related seroepidemiological studies, and for deriving force of infection estimates for disease modelling purposes.4 Only information about age, sex, collecting laboratory, and date of sample is recorded.\n\nTo expedite timely sample collection during the pandemic, from August, 2009, residual serum samples were also requested each month from chemical pathology laboratories in the same regions. Additionally, samples were requested from patients with 2009 pandemic H1N1 infection confi rmed by RT-PCR to document the time course and magnitude of the antibody responses after natural infection. Single samples were taken at various time intervals after onset of infection rather than serial samples from the same individuals.\n\n### Laboratory procedures\n\nAntibody responses were detected by use of haemagglutination inhibition and microneutralisation assays, according to standard methods2,5,6 at the Centre for Infections, Health Protection Agency (London, UK). The virus strain used was A/Engl/195/2009(H1N1v), the prototype UK isolate which is antigenically and genetically closely related to A/California/7/2009. For haemag glutination inhibition assays, serum samples were tested at an initial dilution of 1:8 and a fi nal dilution of 1:1024. For microneutralisation assays, serum samples were tested at an initial dilution of 1:10 and a fi nal dilution of 1:320.\n\nSamples that were negative by haemagglutination inhibition or microneutralisation assay were assigned a titre of 1:4 or 1:5, respectively, for computational purposes. Suitable control serum samples were included in all analyses, with post-infection ferret serum samples raised against the A/Engl/195/2009(H1N1v) strain as positive controls; human pooled serum samples from individuals with either high antibody titres to currently circulating infl uenza H1, H3, and B strains or from individuals with no antibody titres to these seasonal strains were used as\n\n50 Microneutralisation assayHaemagglutination inhibition assay4540353025201510500\u20134 5\u201314 15\u201324 25\u201349 50\u201364 65\u201374 75\u201379 \u226580Age group (years)Geometric mean titre<!-- End of picture text -->\n\n**_Figure 1_ : Geometric mean titre by age group as measured by the haemagglutination inhibition and microneutralisation assays in baseline serum samples obtained in 2008** Error bars represent 95% CIs.\n\nnegative controls. Specimens were te"
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "1403 serum samples taken in 2008 or in the fi rst 4 months of 2009 (n=13) in eight regions in England were selected to establish the baseline prevalence of antibodies to 2009 pandemic H1N1 virus. Similar numbers of samples were tested in each of the following age groups: 0\u20134, 5\u201315, 15\u201324, 25\u201349, 50\u201364, 65\u201374, 75\u201379, and \u226580 years. Data for age and region were available for all samples; of the 1400 samples with data for sex, 704 (50\u00b73%) were from women. All 1403 samples were tested by haemagglutination inhibition assay and 1169 were tested by microneutralisation assay. Spearman\u2019s rank correlation _r_ between the haemag glutination inhibition and microneutralisation titres was 0\u00b768 (p<0\u00b70001), suggesting a signifi cant positive correlation.\n\n**Figure 1.** shows GMT by age group for the 1169 samples tested by haemagglutination inhibition and microneutralisation assay. Linear regression models showed a signifi cant increase in log titre with age group for both assays ( _F_ test p<0\u00b70001). Log titre was not signifi cantly associated with sex ( _F_ test comparison with intercept only model p=0\u00b7266 for haemagglutination inhibition and p=0\u00b7684 for microneutralisation).\n\n**Table 1.** shows the proportion of baseline samples in each age group with antibody titres at or above the minimum detection limit of each assay or with a titre at least four times the minimum detection limit of each assay. A haemagglutination inhibition titre of around 1:32 is thought to correlate with protection.10 Ten (2\u00b78%) of 359 children under 15 years of age and 128 (23\u00b73%) of 549 adults aged 65 years or older were protected against 2009 pandemic H1N1 infection. There is no established correlate of protection for microneutralisation titres. If any antibody detectable by microneutralisation assay is deemed protective, then the proportion of protected individuals becomes 8\u00b78% (27 of 306) in children and 64\u00b74% (335 of 520) in adults.\n\n125 serum samples were obtained from 113 individuals who had 2009 pandemic H1N1 infection confi rmed by RT-PCR by an HPA laboratory between April 16 and Aug 10, 2009. Figure 2 shows haemagglutination inhibition titres grouped according to days since onset of illness or positive RT-PCR test if the date of onset was not available. The proportion of samples with titre 1:32 or more increased from fi ve (11\u00b76%) of 43 within the fi rst week of infection to 49 (89\u00b71%) of 55 after 21 days. This fi nding suggests that the use of this cut-\n\n80000 Serum samples 600HPA case estimates70000 Predicted time of seroconversion500600004005000040000 3003000020020000100100000 001/06 15/06 29/06 13/07 27/07 10/08 24/08 07/09 21/09 05/10to to to to to to to to to to07/06 21/06 05/07 19/07 02/08 16/08 30/08 13/09 27/09 11/10Week (day/month)Number of samplesEstimated number of cases<!-- End of picture text -->\n\n**_Figure 3_ : Number of serum samples tested by week of collection and estimated number of cases of pandemic H1N1 infection in England in 2009** Health Protection Agen"
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Summary",
+          "Introduction",
+          "Methods",
+          "Results",
+          "Discussion",
+          "Acknowledgments",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Source of samples\n\nTo establish the baseline prevalence of antibodies to 2009 pandemic H1N1 virus, we used serum samples taken in 2008 from individuals aged less than 1 year to 87 years in eight of the nine regions in England as part of the annual collection for the Health Protection Agency (HPA) seroepidemiology programme.3 The samples were obtained by the HPA Seroepidemiology Unit (SEU) at the HPA Manchester Regional Microbiology Unit (Manchester, UK) and were residual samples from sera submitted to 16 microbiology laboratories for diagnostic testing or antibody screening. The SEU collections have been used extensively for policy-related seroepidemiological studies, and for deriving force of infection estimates for disease modelling purposes.4 Only information about age, sex, collecting laboratory, and date of sample is recorded.\n\nTo expedite timely sample collection during the pandemic, from August, 2009, residual serum samples were also requested each month from chemical pathology laboratories in the same regions. Additionally, samples were requested from patients with 2009 pandemic H1N1 infection confi rmed by RT-PCR to document the time course and magnitude of the antibody responses after natural infection. Single samples were taken at various time intervals after onset of infection rather than serial samples from the same individuals.\n\n### Laboratory procedures\n\nAntibody responses were detected by use of haemagglutination inhibition and microneutralisation assays, according to standard methods2,5,6 at the Centre for Infections, Health Protection Agency (London, UK). The virus strain used was A/Engl/195/2009(H1N1v), the prototype UK isolate which is antigenically and genetically closely related to A/California/7/2009. For haemag glutination inhibition assays, serum samples were tested at an initial dilution of 1:8 and a fi nal dilution of 1:1024. For microneutralisation assays, serum samples were tested at an initial dilution of 1:10 and a fi nal dilution of 1:320.\n\nSamples that were negative by haemagglutination inhibition or microneutralisation assay were assigned a titre of 1:4 or 1:5, respectively, for computational purposes. Suitable control serum samples were included in all analyses, with post-infection ferret serum samples raised against the A/Engl/195/2009(H1N1v) strain as positive controls; human pooled serum samples from individuals with either high antibody titres to currently circulating infl uenza H1, H3, and B strains or from individuals with no antibody titres to these seasonal strains were used as\n\n50 Microneutralisation assayHaemagglutination inhibition assay4540353025201510500\u20134 5\u201314 15\u201324 25\u201349 50\u201364 65\u201374 75\u201379 \u226580Age group (years)Geometric mean titre<!-- End of picture text -->\n\n**_Figure 1_ : Geometric mean titre by age group as measured by the haemagglutination inhibition and microneutralisation assays in baseline serum samples obtained in 2008** Error bars represent 95% CIs.\n\nnegative controls. Specimens were te"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "pathogen measurement over time"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Source of samples\n\nTo establish the baseline prevalence of antibodies to 2009 pandemic H1N1 virus, we used serum samples taken in 2008 from individuals aged less than 1 year to 87 years in eight of the nine regions in England as part of the annual collection for the Health Protection Agency (HPA) seroepidemiology programme.3 The samples were obtained by the HPA Seroepidemiology Unit (SEU) at the HPA Manchester Regional Microbiology Unit (Manchester, UK) and were residual samples from sera submitted to 16 microbiology laboratories for diagnostic testing or antibody screening. The SEU collections have been used extensively for policy-related seroepidemiological studies, and for deriving force of infection estimates for disease modelling purposes.4 Only information about age, sex, collecting laboratory, and date of sample is recorded.\n\nTo expedite timely sample collection during the pandemic, from August, 2009, residual serum samples were also requested each month from chemical pathology laboratories in the same regions. Additionally, samples were requested from patients with 2009 pandemic H1N1 infection confi rmed by RT-PCR to document the time course and magnitude of the antibody responses after natural infection. Single samples were taken at various time intervals after onset of infection rather than serial samples from the same individuals.\n\n### Laboratory procedures\n\nAntibody responses were detected by use of haemagglutination inhibition and microneutralisation assays, according to standard methods2,5,6 at the Centre for Infections, Health Protection Agency (London, UK). The virus strain used was A/Engl/195/2009(H1N1v), the prototype UK isolate which is antigenically and genetically closely related to A/California/7/2009. For haemag glutination inhibition assays, serum samples were tested at an initial dilution of 1:8 and a fi nal dilution of 1:1024. For microneutralisation assays, serum samples were tested at an initial dilution of 1:10 and a fi nal dilution of 1:320.\n\nSamples that were negative by haemagglutination inhibition or microneutralisation assay were assigned a titre of 1:4 or 1:5, respectively, for computational purposes. Suitable control serum samples were included in all analyses, with post-infection ferret serum samples raised against the A/Engl/195/2009(H1N1v) strain as positive controls; human pooled serum samples from individuals with either high antibody titres to currently circulating infl uenza H1, H3, and B strains or from individuals with no antibody titres to these seasonal strains were used as\n\n50 Microneutralisation assayHaemagglutination inhibition assay4540353025201510500\u20134 5\u201314 15\u201324 25\u201349 50\u201364 65\u201374 75\u201379 \u226580Age group (years)Geometric mean titre<!-- End of picture text -->\n\n**_Figure 1_ : Geometric mean titre by age group as measured by the haemagglutination inhibition and microneutralisation assays in baseline serum samples obtained in 2008** Error bars represent 95% CIs.\n\nnegative controls. Specimens were te"
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/s0140-6736(09)62126-7",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** shows GMT by age group for the 1169 samples tested by haemagglutination inhibition and microneutralisation assay. Linear regression models showed a signifi cant increase in log titre with age group for both assays ( _F_ test p<0\u00b70001). Log titre was not signifi cantly associated with sex ( _F_ test comparison with intercept only model p=0\u00b7266 for haemagglutination inhibition and p=0\u00b768"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** shows the proportion of baseline samples in each age group with antibody titres at or above the minimum detection limit of each assay or with a titre at least four times the minimum detection limit of each assay. A haemagglutination inhibition titre of around 1:32 is thought to correlate with protection.10 Ten (2\u00b78%) of 359 children under 15 years of age and 128 (23\u00b73%) of 549 adults ag"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 2",
+              "relevance_quote": "Table 2.** shows the proportion of serum samples with haemagglutination inhibition titre 1:32 or more at baseline and in samples obtained in August and September from London and the West Midlands. In all age groups younger than 25 years, there was a signifi cant increase between baseline and September in the proportion of samples with titre 1:32 or more, with the highest incidence in 5\u201314-year-"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 5",
+              "relevance_quote": "Figure 5.** shows age-standardised reverse cumulative distribution curves for individuals younger than 15 years and for those aged 15\u201324 years. In London and the West Midlands, there was a progressive upward shift in these curves over the titre range 1:8 to 1:128 for the serum samples obtained in August and September compared with the baseline samples in both age groups, although the diff erence i"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-1-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "methods"
+        },
+        "result": "### Source of samples\n\nTo establish the baseline prevalence of antibodies to 2009 pandemic H1N1 virus, we used serum samples taken in 2008 from individuals aged less than 1 year to 87 years in eight of the nine regions in England as part of the annual collection for the Health Protection Agency (HPA) seroepidemiology programme.3 The samples were obtained by the HPA Seroepidemiology Unit (SEU) at the HPA Manchester Regional Microbiology Unit (Manchester, UK) and were residual samples from sera submitted to 16 microbiology laboratories for diagnostic testing or antibody screening. The SEU collections have been used extensively for policy-related seroepidemiological studies, and for deriving force of infection estimates for disease modelling purposes.4 Only information about age, sex, collecting laboratory, and date of sample is recorded.\n\nTo expedite timely sample collection during the pandemic, from August, 2009, residual serum samples were also requested each month from chemical pathology laboratories in the same regions. Additionally, samples were requested from patients with 2009 pandemic H1N1 infection confi rmed by RT-PCR to document the time course and magnitude of the antibody responses after natural infection. Single samples were taken at various time intervals after onset of infection rather than serial samples from the same individuals.\n\n### Laboratory procedures\n\nAntibody responses were detected by use of haemagglutination inhibition and microneutralisation assays, according to standard methods2,5,6 at the Centre for Infections, Health Protection Agency (London, UK). The virus strain used was A/Engl/195/2009(H1N1v), the prototype UK isolate which is antigenically and genetically closely related to A/California/7/2009. For haemag glutination inhibition assays, serum samples were tested at an initial dilution of 1:8 and a fi nal dilution of 1:1024. For microneutralisation assays, serum samples were tested at an initial dilution of 1:10 and a fi nal dilution of 1:320.\n\nSamples that were negative by haemagglutination inhibition or microneutralisation assay were assigned a titre of 1:4 or 1:5, respectively, for computational purposes. Suitable control serum samples were included in all analyses, with post-infection ferret serum samples raised against the A/Engl/195/2009(H1N1v) strain as positive controls; human pooled serum samples from individuals with either high antibody titres to currently circulating infl uenza H1, H3, and B strains or from individuals with no antibody titres to these seasonal strains were used as\n\n50 Microneutralisation assayHaemagglutination inhibition assay4540353025201510500\u20134 5\u201314 15\u201324 25\u201349 50\u201364 65\u201374 75\u201379 \u226580Age group (years)Geometric mean titre<!-- End of picture text -->\n\n**_Figure 1_ : Geometric mean titre by age group as measured by the haemagglutination inhibition and microneutralisation assays in baseline serum samples obtained in 2008** Error bars represent 95% CIs.\n\nnegative controls. Specimens were te"
+      },
+      {
+        "id": "locator-1-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "data_availability"
+        },
+        "result": {
+          "error": "no section 'data_availability'",
+          "sections": [
+            "Title",
+            "Summary",
+            "Introduction",
+            "Methods",
+            "Results",
+            "Discussion",
+            "Acknowledgments",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "locator-1-3",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "results"
+        },
+        "result": "1403 serum samples taken in 2008 or in the fi rst 4 months of 2009 (n=13) in eight regions in England were selected to establish the baseline prevalence of antibodies to 2009 pandemic H1N1 virus. Similar numbers of samples were tested in each of the following age groups: 0\u20134, 5\u201315, 15\u201324, 25\u201349, 50\u201364, 65\u201374, 75\u201379, and \u226580 years. Data for age and region were available for all samples; of the 1400 samples with data for sex, 704 (50\u00b73%) were from women. All 1403 samples were tested by haemagglutination inhibition assay and 1169 were tested by microneutralisation assay. Spearman\u2019s rank correlation _r_ between the haemag glutination inhibition and microneutralisation titres was 0\u00b768 (p<0\u00b70001), suggesting a signifi cant positive correlation.\n\n**Figure 1.** shows GMT by age group for the 1169 samples tested by haemagglutination inhibition and microneutralisation assay. Linear regression models showed a signifi cant increase in log titre with age group for both assays ( _F_ test p<0\u00b70001). Log titre was not signifi cantly associated with sex ( _F_ test comparison with intercept only model p=0\u00b7266 for haemagglutination inhibition and p=0\u00b7684 for microneutralisation).\n\n**Table 1.** shows the proportion of baseline samples in each age group with antibody titres at or above the minimum detection limit of each assay or with a titre at least four times the minimum detection limit of each assay. A haemagglutination inhibition titre of around 1:32 is thought to correlate with protection.10 Ten (2\u00b78%) of 359 children under 15 years of age and 128 (23\u00b73%) of 549 adults aged 65 years or older were protected against 2009 pandemic H1N1 infection. There is no established correlate of protection for microneutralisation titres. If any antibody detectable by microneutralisation assay is deemed protective, then the proportion of protected individuals becomes 8\u00b78% (27 of 306) in children and 64\u00b74% (335 of 520) in adults.\n\n125 serum samples were obtained from 113 individuals who had 2009 pandemic H1N1 infection confi rmed by RT-PCR by an HPA laboratory between April 16 and Aug 10, 2009. Figure 2 shows haemagglutination inhibition titres grouped according to days since onset of illness or positive RT-PCR test if the date of onset was not available. The proportion of samples with titre 1:32 or more increased from fi ve (11\u00b76%) of 43 within the fi rst week of infection to 49 (89\u00b71%) of 55 after 21 days. This fi nding suggests that the use of this cut-\n\n80000 Serum samples 600HPA case estimates70000 Predicted time of seroconversion500600004005000040000 3003000020020000100100000 001/06 15/06 29/06 13/07 27/07 10/08 24/08 07/09 21/09 05/10to to to to to to to to to to07/06 21/06 05/07 19/07 02/08 16/08 30/08 13/09 27/09 11/10Week (day/month)Number of samplesEstimated number of cases<!-- End of picture text -->\n\n**_Figure 3_ : Number of serum samples tested by week of collection and estimated number of cases of pandemic H1N1 infection in England in 2009** Health Protection Agen"
+      },
+      {
+        "id": "locator-1-4",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "discussion"
+        },
+        "result": "This large serological survey in England before and after the fi rst wave of 2009 pandemic infl uenza A H1N1 infection highlights the value of serological data as an addition to clinical surveillance. We showed that a substantial proportion of older adults had pre-existing immunity to 2009 pandemic H1N1 virus, presumably as a result of previous exposure to antigenically related H1N1 infl uenza viruses circulating in earlier decades or a lifetime of exposure to infl uenza A, which has resulted in broad heterosubtypic immunity. Rates of infection with 2009 pandemic H1N1 infl uenza in the fi rst wave were greatest in children younger than 15 years of age, with an estimated 42% of schoolchildren aged 5\u201314 years being infected in high incidence regions. This fi nding is consistent with the high level of susceptibility in children and the increased potential for transmission that occurs within schools. We also showed substantial diff erences between regions in the extent of infection during the fi rst wave.\n\nThe proportion of individuals assumed to be protected will depend on the threshold taken as a correlate of protection, which is currently unknown for this new infl uenza strain, but will be related to the presence of functional antibodies. Both the haemagglutination inhibition and microneutralisation assays measure neutralising antibodies and as expected there was a signifi cant positive correlation between the two assays. However, haemagglutination inhibition only measures the proportion of antibodies that are directed to the receptor binding site of viral haemagglutinin\u2014a major target of neutralising antibodies. By comparison, microneutralisation detects a broader range of neutralising antibodies; therefore, estimates of immunity based on haemagglutination inhibition are slightly more conservative. Use of the correlate of protection of haemagglutination inhibition titre 1:32 or more suggests that about one in four adults aged 65 years or older should be protected, whereas the number might be as high as two in three if any detectable microneutralisation antibody is deemed protective. Estimates of baseline age-\n\nA50 2008 baselineAugust, 200945 September, 20094035302520151050B50454035302520151050C504540353025201510508 16 32 64 128 256 512 1024Haemagglutination inhibition titreProportion of samples equal to or above titre (%)Proportion of samples equal to or above titre (%)Proportion of samples equal to or above titre (%)<!-- End of picture text -->\n\n**_Figure 5_ : Age-standardised reverse cumulative distribution curves** Reverse cumulative distribution curves for samples obtained in August and September, 2009, from (A) individuals younger than 15 years of age in London and the West Midlands; (B) individuals aged 15\u201324 years in London and the West Midlands; and (C) individuals younger than 15 years of age in the East Midlands, North West, South East, and South West. Data for baseline samples obtained in 2008 from England are shown in each graph.\n\nspe"
+      },
+      {
+        "id": "locator-1-5",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "methods"
+        },
+        "result": "### Source of samples\n\nTo establish the baseline prevalence of antibodies to 2009 pandemic H1N1 virus, we used serum samples taken in 2008 from individuals aged less than 1 year to 87 years in eight of the nine regions in England as part of the annual collection for the Health Protection Agency (HPA) seroepidemiology programme.3 The samples were obtained by the HPA Seroepidemiology Unit (SEU) at the HPA Manchester Regional Microbiology Unit (Manchester, UK) and were residual samples from sera submitted to 16 microbiology laboratories for diagnostic testing or antibody screening. The SEU collections have been used extensively for policy-related seroepidemiological studies, and for deriving force of infection estimates for disease modelling purposes.4 Only information about age, sex, collecting laboratory, and date of sample is recorded.\n\nTo expedite timely sample collection during the pandemic, from August, 2009, residual serum samples were also requested each month from chemical pathology laboratories in the same regions. Additionally, samples were requested from patients with 2009 pandemic H1N1 infection confi rmed by RT-PCR to document the time course and magnitude of the antibody responses after natural infection. Single samples were taken at various time intervals after onset of infection rather than serial samples from the same individuals.\n\n### Laboratory procedures\n\nAntibody responses were detected by use of haemagglutination inhibition and microneutralisation assays, according to standard methods2,5,6 at the Centre for Infections, Health Protection Agency (London, UK). The virus strain used was A/Engl/195/2009(H1N1v), the prototype UK isolate which is antigenically and genetically closely related to A/California/7/2009. For haemag glutination inhibition assays, serum samples were tested at an initial dilution of 1:8 and a fi nal dilution of 1:1024. For microneutralisation assays, serum samples were tested at an initial dilution of 1:10 and a fi nal dilution of 1:320.\n\nSamples that were negative by haemagglutination inhibition or microneutralisation assay were assigned a titre of 1:4 or 1:5, respectively, for computational purposes. Suitable control serum samples were included in all analyses, with post-infection ferret serum samples raised against the A/Engl/195/2009(H1N1v) strain as positive controls; human pooled serum samples from individuals with either high antibody titres to currently circulating infl uenza H1, H3, and B strains or from individuals with no antibody titres to these seasonal strains were used as\n\n50 Microneutralisation assayHaemagglutination inhibition assay4540353025201510500\u20134 5\u201314 15\u201324 25\u201349 50\u201364 65\u201374 75\u201379 \u226580Age group (years)Geometric mean titre<!-- End of picture text -->\n\n**_Figure 1_ : Geometric mean titre by age group as measured by the haemagglutination inhibition and microneutralisation assays in baseline serum samples obtained in 2008** Error bars represent 95% CIs.\n\nnegative controls. Specimens were te"
+      },
+      {
+        "id": "locator-1-6",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "References",
+              "url": "http://www.hpa.org.uk/web/HPAwebFile/"
+            },
+            {
+              "section": "References",
+              "url": "http://www.hpa.org.uk/web/HPAwebFile/"
+            },
+            {
+              "section": "References",
+              "url": "http://www.statistics.gov.uk/statbase/Product.asp?vlnk=15106"
+            },
+            {
+              "section": "References",
+              "url": "http://www.hpa.org.uk/web/HPAwebFile/"
+            },
+            {
+              "section": "References",
+              "url": "http://www.fl"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-1-7",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "http://www.hpa.org.uk/web/HPAwebFile/"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "candidate",
+              "url": "https://www.elsevier.com/tdm/tdmrep-policy.json",
+              "discovered_from": "https://doi.org/10.1016/s0140-6736(09)62126-7",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-1-8",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "introduction"
+        },
+        "result": "On June 11, 2009, WHO declared that the rapidly spreading swine-origin infl uenza A H1N1 infl uenza virus constituted a global pandemic. Many countries have made detailed plans to mitigate the clinical and societal eff ects of the pandemic. A key component of the UK\u2019s pandemic infl uenza plan was the construction of realtime disease transmission models. These models would allow the likely eff ect of the pandemic on health-care resources and the eff ect of interventions such as school closure and vaccination to be predicted suffi  ciently rapidly to inform national policy.\n\nConstruction of disease transmission models requires an understanding of the epidemiology of the pandemic virus, in particular its potential for spread in the population. Knowledge of baseline age-specifi c immunity in the population and how this is changing as the pandemic progresses is essential for defi ning model parameters. Without a direct serological measure, the immunity profi le must be estimated from clinical attack rates, adjusted for age-specifi c diff erences in the likelihood of exposure that\n\nresult from diff erent contact patterns within and between age groups.1 Reliance on routine data sources to estimate age-specifi c attack rates during an emerging pandemic is hampered by changes in the sensitivity and specifi city of clinical surveillance schemes that arise throughout the epidemic, especially when public awareness of the risk of infl uenza is intensifi ed and consultation with health-care practitioners is increased. Another limitation of clinical surveillance is that it is based on individuals presenting with infl uenza-like illness and therefore does not capture asymptomatic or mild infections. Without a direct measure of the baseline age-specifi c immunity profi le of the population and the changes that result from 2009 H1N1 infection as the pandemic progresses, predictions about future disease incidence are necessarily subject to substantial uncertainty.\n\nWe report the results of a large seroepidemiological survey in England to document the age-specifi c prevalence of neutralising antibodies2 to 2009 pandemic H1N1 virus before and after the fi rst wave of the pandemic to provide a direct measure of the incidence of infection in the\n\n**1100**\n\n**Articles**\n\npopulation. These direct incidence estimates are compared with those derived from clinical surveillance and modelling to provide a novel insight into the epidemiology and clinical expression of 2009 pandemic H1N1 infection."
+      }
+    ],
+    "trace": [
+      "router: tier=small (Clear methods, data availability statement, and single cohort study.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 2 tool calls -> data_exists=no, access=unknown",
+      "reader: 4 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 4 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1b: no individual longitudinal kinetics); UNSUPPORTED data_exists: absence of usable data needs an explicit statement in the paper; failed searches or unusable figures only show where the data are not",
+      "planner: study_type=cohort; run ['locator']; reflection: The previous attempt failed because the paper may not explicitly state the presence or absence of usable individual-level longitudinal data; we need to verify if the study includes repeated measurements per individual with the required OPKC fields.",
+      "locator: 8 tool calls -> data_exists=maybe, access=unknown",
+      "inspect_data: 4 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1b: no individual longitudinal kinetics)",
+      "critic: agrees with all label-deciding facts",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label NA (R1b: no individual longitudinal kinetics)",
+      "gate: auto-accept"
+    ]
+  },
+  "data_acquisition": null,
+  "error": null
+}

@@ -1,0 +1,2686 @@
+{
+  "doi": "10.1126/sciimmunol.adj9285",
+  "status": "screened",
+  "preparation": {
+    "doi": "10.1126/sciimmunol.adj9285",
+    "requested_doi": "10.1126/sciimmunol.adj9285",
+    "paper_id": "10_1126_sciimmunol_adj9285",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": true,
+    "fidelity": 1.0,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1126_sciimmunol_adj9285.json",
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1126_sciimmunol_adj9285-230e384b",
+    "created_at": "2026-11-15T22:00:22+00:00",
+    "paper_id": "10_1126_sciimmunol_adj9285",
+    "paper": {
+      "doi": "10.1126/sciimmunol.adj9285",
+      "title": "Mucosal and systemic immune correlates of viral control after SARS-CoV-2 infection challenge in seronegative adults",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "urn:sha256:7417132ae679ea32d2ea30ab0e21b9ffa55680f8b5923dd61c4b25869dce1f37",
+      "retrieved_at": "2026-11-13T22:07:29Z",
+      "content_hash": "sha256:034ad683d5ce83b47e47f3e828fb161cfe7a6e7303e623be362f6a7abb6f034a"
+    },
+    "label": {
+      "status": "DE",
+      "derived": "DE",
+      "rule": "R4: eligible data publicly accessible; extraction permitted"
+    },
+    "proposed_label": "DE",
+    "final_label": "DE",
+    "review_status": "not_required",
+    "review_reasons": [],
+    "verification_resolution": {
+      "route": "resolved",
+      "tasks": []
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "yes",
+        "owner": "locator",
+        "evidence": [
+          {
+            "tool_call_id": "locator-inspect-2"
+          }
+        ]
+      },
+      "access": {
+        "value": "public",
+        "owner": "locator",
+        "evidence": [
+          {
+            "tool_call_id": "locator-inspect-2"
+          }
+        ]
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "Thirty- four healthy adult volunteers, seronegative for SARS- CoV- 2, aged 18 to 29 years were inoculated with a wild- type spike D614Gcontaining pre- Alpha SARS- CoV- 2 challenge virus as previously described ( _8_ ). After inoculation, 18 (53%) developed sustained infection defined as two consecutive quantifiable VL detections by qPCR in",
+            "section": "RESULTS"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "new_data",
+        "evidence": [
+          {
+            "quote": "Healthy adults aged 18 to 30 years were recruited to this singlecenter, phase 1, open- label, first- in- human study. Participants had no previous SARS- CoV- 2 vaccination or documented infection and were excluded if positive for SARS- CoV- 2 anti- S antibodies measured at screening by MosaiQ COVID- 19 antibody microarray (Quotient). Two participants were excluded because of seroconversion between screening and inoculation resulting in 34 seronegative individuals for analysis.",
+            "section": "MATERIALS AND METHODS"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "individual_longitudinal",
+        "evidence": [
+          {
+            "quote": "Thirty- four healthy adult volunteers, seronegative for SARS- CoV- 2, aged 18 to 29 years were inoculated with a wild- type spike D614Gcontaining pre- Alpha SARS- CoV- 2 challenge virus as previously described ( _8_ ). After inoculation, 18 (53%) developed sustained infection defined as two consecutive quantifiable VL detections by qPCR in",
+            "section": "RESULTS"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "present",
+      "Biomarker": "present",
+      "BiomarkerQuantity": "present",
+      "AssayType": "present",
+      "Units": "present",
+      "DOI": "present",
+      "IndivID": "present",
+      "IndivSpecies": "present"
+    },
+    "data_access": {
+      "access": "public",
+      "status": "verified",
+      "sources": [
+        {
+          "status": "verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1126_sciimmunol_adj9285",
+            "section": "RESULTS",
+            "figure": "Figure 1",
+            "page": 2
+          },
+          "preview": "Figure 1.** Study design and piecewise linear regression modeling of viral replication after SARS- CoV- 2 human challenge.** thirty- four healthy adults aged 18 to 29 years with no evidence of previous SaRS- coV- 2 vaccination or infection were inoculated with a pre- alpha challenge virus. ( **A** ) the schematic shows the study design, including sampling time points for mucosal and plasma soluble",
+          "extraction_method": "digitize_figure",
+          "method_status": "visually_verified",
+          "verification_scope": "figure_image",
+          "reason": null,
+          "visual_inspection": {
+            "status": "verified",
+            "reasons": [],
+            "model": "qwen3.8:latest",
+            "answer": {
+              "figure_found": true,
+              "plot_type": "values_over_time",
+              "x_axis_label": "Day after inoculation",
+              "x_axis_units": "Day",
+              "y_axis_label": "Viral load (log10 copies/ml)",
+              "y_axis_units": "log10 copies/ml",
+              "axes_readable": "yes",
+              "measured_observations": "yes",
+              "individual_trajectories": "yes",
+              "digitizable": "yes",
+              "approx_individual_series": 18,
+              "panels": "A: Study design schematic; B: Model parameter schematic; C: qPCR viral load; D: Focus-forming assay viral load",
+              "notes": "Panels C and D show individual trajectories (thin lines) for 18 participants with sustained infection, overlaid with a group mean (thick lines). Panel A is a timeline schematic. Panel B is a model schematic."
+            },
+            "image": {
+              "pdf_sha256": "7417132ae679ea32d2ea30ab0e21b9ffa55680f8b5923dd61c4b25869dce1f37",
+              "page": 2,
+              "region": "figure_crop",
+              "clip": [
+                24.0,
+                354.0,
+                571.6,
+                720.6
+              ],
+              "image_sha256": "506f386c4d569f783a2f97c29cfbed631cb47c9fd140a7bae5cd043940b8df5b"
+            }
+          },
+          "evidence_tool_call_id": "locator-inspect-2",
+          "scientific_relevance": "relevant",
+          "source_review_id": "locator-inspect-2"
+        }
+      ],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Study design and piecewise linear regression modeling of viral replication after SARS- CoV- 2 human challenge.** thirty- four healthy adults aged 18 to 29 years with no evidence of previous SaRS- coV- 2 vaccination or infection were inoculated with a pre- alpha challenge virus. ( **A** ) the schematic shows the study design, including sampling time points for mucosal and plasma soluble",
+          "error": null,
+          "status": "verified",
+          "relevance": "individual_kinetics",
+          "reason": null
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Interferon- dominated systemic inflammatory responses to SARS- CoV- 2 precede those in the nasal mucosa.** Soluble mediators in ( **A** ) nasal lining fluid and ( **B** ) plasma were measured by mSD in infected ( _n_ = 18) and uninfected individuals ( _n_ = 16) after inoculation with SaRS- coV- 2. Plots show medians and interquartile range (iQR). Significance between infected and uninf",
+          "error": null,
+          "status": "verified",
+          "relevance": "individual_kinetics",
+          "reason": null
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Activated and proliferating CD4****+** **and CD8****+** **T cells display divergent kinetics postinfection.** Polyclonal t cells in whole blood were co- stained with anti- cD4, cD8, Ki- 67, and cD38. ( **A** ) Representative plots show cD38+ Ki67+ cD4+ and cD8+ t cells (single, live, cD3+ lymphocytes; gating strategy shown in fig. S1a). ( **B** ) cD4+ and ( **C** ) cD8+ t cell response",
+          "error": null,
+          "status": "verified",
+          "relevance": "individual_kinetics",
+          "reason": null
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** Antigen- specific CD8****+** **T cells are acutely activated, displaying central and effector memory phenotypes.** ( **A** ) Representative plots show class i pentamer [Pe- conjugated B7- n105\u2013113 (SPRWyFyyl) and a2- S269\u2013277 (ylQPRtFll)] cells co- stained with anti- cD8. ( **B** ) the frequency of pentamer+ cD8+ t cells in the infected group with either B7- n105\u2013113 or a2- S269\u2013277 an",
+          "error": null,
+          "status": "verified",
+          "relevance": "individual_kinetics",
+          "reason": null
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** Mucosal and systemic antibody responses both appear from day 10 after inoculation but plateau and wane more rapidly in the nose.** anti- spike antibody responses were measured by mSD and are shown for each isotype (igg, iga, and igm) in ( **A** ) the nose and ( **B** ) plasma in infected ( _n_ = 18) and uninfected ( _n_ = 16) groups. Significance between infected and uninfected groups ",
+          "error": null,
+          "status": "verified",
+          "relevance": "individual_kinetics",
+          "reason": null
+        },
+        {
+          "source_id": "paper-5",
+          "format": "figure",
+          "section": "DISCUSSION",
+          "figure": "Figure 6",
+          "relevance_quote": "Figure 6.** Activated and proliferating CD8****+** **T cell and early mucosal IgM and IgA responses correlate with viral load decline.** Piecewise linear regression models were fitted to Vl and immune response data. heatmaps and _XY_ plots show the correlation between Vl and immunological parameters. ( **A** ) heatmap shows Spearman\u2019s correlations between Vl parameters and _t_ activation and _t_ p",
+          "error": null,
+          "status": "unverified",
+          "relevance": "individual_kinetics",
+          "reason": "visual inspection: individual trajectories: no"
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Study design and piecewise linear regression modeling of viral replication after SARS- CoV- 2 human challenge.** thirty- four healthy adults aged 18 to 29 years with no evidence of previous SaRS- coV- 2 vaccination or infection were inoculated with a pre- alpha challenge virus. ( **A** ) the schematic shows the study design, including sampling time points for mucosal and plasma soluble",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-1",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Interferon- dominated systemic inflammatory responses to SARS- CoV- 2 precede those in the nasal mucosa.** Soluble mediators in ( **A** ) nasal lining fluid and ( **B** ) plasma were measured by mSD in infected ( _n_ = 18) and uninfected individuals ( _n_ = 16) after inoculation with SaRS- coV- 2. Plots show medians and interquartile range (iQR). Significance between infected and uninf",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-2",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Activated and proliferating CD4****+** **and CD8****+** **T cells display divergent kinetics postinfection.** Polyclonal t cells in whole blood were co- stained with anti- cD4, cD8, Ki- 67, and cD38. ( **A** ) Representative plots show cD38+ Ki67+ cD4+ and cD8+ t cells (single, live, cD3+ lymphocytes; gating strategy shown in fig. S1a). ( **B** ) cD4+ and ( **C** ) cD8+ t cell response",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** Antigen- specific CD8****+** **T cells are acutely activated, displaying central and effector memory phenotypes.** ( **A** ) Representative plots show class i pentamer [Pe- conjugated B7- n105\u2013113 (SPRWyFyyl) and a2- S269\u2013277 (ylQPRtFll)] cells co- stained with anti- cD8. ( **B** ) the frequency of pentamer+ cD8+ t cells in the infected group with either B7- n105\u2013113 or a2- S269\u2013277 an",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** Mucosal and systemic antibody responses both appear from day 10 after inoculation but plateau and wane more rapidly in the nose.** anti- spike antibody responses were measured by mSD and are shown for each isotype (igg, iga, and igm) in ( **A** ) the nose and ( **B** ) plasma in infected ( _n_ = 18) and uninfected ( _n_ = 16) groups. Significance between infected and uninfected groups ",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-5",
+          "format": "figure",
+          "section": "DISCUSSION",
+          "figure": "Figure 6",
+          "relevance_quote": "Figure 6.** Activated and proliferating CD8****+** **T cell and early mucosal IgM and IgA responses correlate with viral load decline.** Piecewise linear regression models were fitted to Vl and immune response data. heatmaps and _XY_ plots show the correlation between Vl and immunological parameters. ( **A** ) heatmap shows Spearman\u2019s correlations between Vl parameters and _t_ activation and _t_ p",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [
+        {
+          "source_id": "paper-5",
+          "reason": "visual inspection: individual trajectories: no"
+        }
+      ],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-0",
+          "relevance": "individual_kinetics",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure describes viral replication kinetics after SARS-CoV-2 challenge, but no individual-level pathogen measurements are provided."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "individual_kinetics",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure shows soluble mediator measurements in nasal lining fluid and plasma, but no individual-level pathogen measurements are provided."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "individual_kinetics",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure describes T cell kinetics postinfection, but no individual-level pathogen measurements are provided."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "individual_kinetics",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure describes CD8+ T cell activation kinetics, but no individual-level pathogen measurements are provided."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "individual_kinetics",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure describes mucosal and systemic antibody responses, but no individual-level pathogen measurements are provided."
+        },
+        {
+          "source_id": "paper-5",
+          "relevance": "individual_kinetics",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure describes correlations between viral load and immune responses, but no individual-level pathogen measurements are provided."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.1126/sciimmunol.adj9285",
+            "error": "source page HTTP 403: https://doi.org/10.1126/sciimmunol.adj9285"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Study design and piecewise linear regression modeling of viral replication after SARS- CoV- 2 human challenge.** thirty- four healthy adults aged 18 to 29 years with no evidence of previous SaRS- coV- 2 vaccination or infection were inoculated with a pre- alpha challenge virus. ( **A** ) the schematic shows the study design, including sampling time points for mucosal and plasma soluble"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** Interferon- dominated systemic inflammatory responses to SARS- CoV- 2 precede those in the nasal mucosa.** Soluble mediators in ( **A** ) nasal lining fluid and ( **B** ) plasma were measured by mSD in infected ( _n_ = 18) and uninfected individuals ( _n_ = 16) after inoculation with SaRS- coV- 2. Plots show medians and interquartile range (iQR). Significance between infected and uninf"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** Activated and proliferating CD4****+** **and CD8****+** **T cells display divergent kinetics postinfection.** Polyclonal t cells in whole blood were co- stained with anti- cD4, cD8, Ki- 67, and cD38. ( **A** ) Representative plots show cD38+ Ki67+ cD4+ and cD8+ t cells (single, live, cD3+ lymphocytes; gating strategy shown in fig. S1a). ( **B** ) cD4+ and ( **C** ) cD8+ t cell response"
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Figure 4",
+            "relevance_quote": "Figure 4.** Antigen- specific CD8****+** **T cells are acutely activated, displaying central and effector memory phenotypes.** ( **A** ) Representative plots show class i pentamer [Pe- conjugated B7- n105\u2013113 (SPRWyFyyl) and a2- S269\u2013277 (ylQPRtFll)] cells co- stained with anti- cD8. ( **B** ) the frequency of pentamer+ cD8+ t cells in the infected group with either B7- n105\u2013113 or a2- S269\u2013277 an"
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Figure 5",
+            "relevance_quote": "Figure 5.** Mucosal and systemic antibody responses both appear from day 10 after inoculation but plateau and wane more rapidly in the nose.** anti- spike antibody responses were measured by mSD and are shown for each isotype (igg, iga, and igm) in ( **A** ) the nose and ( **B** ) plasma in infected ( _n_ = 18) and uninfected ( _n_ = 16) groups. Significance between infected and uninfected groups "
+          },
+          {
+            "source_id": "paper-5",
+            "format": "figure",
+            "section": "DISCUSSION",
+            "figure": "Figure 6",
+            "relevance_quote": "Figure 6.** Activated and proliferating CD8****+** **T cell and early mucosal IgM and IgA responses correlate with viral load decline.** Piecewise linear regression models were fitted to Vl and immune response data. heatmaps and _XY_ plots show the correlation between Vl and immunological parameters. ( **A** ) heatmap shows Spearman\u2019s correlations between Vl parameters and _t_ activation and _t_ p"
+          }
+        ]
+      },
+      "last_replan": 0,
+      "last_new_previews": 6,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1126/sciimmunol.adj9285",
+          "error": "source page HTTP 403: https://doi.org/10.1126/sciimmunol.adj9285"
+        }
+      ],
+      "verified_sources": 5
+    },
+    "necessary_evidence": {
+      "Pathogen": [
+        {
+          "quote": "Mucosal and systemic immune correlates of viral control after SARS-CoV-2 infection challenge in seronegative adults",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "TimeDays": [
+        {
+          "quote": "Day after inoculation",
+          "tool_call_id": "locator-inspect-6"
+        }
+      ],
+      "Biomarker": [
+        {
+          "quote": "IgG anti-SARS-CoV-2 spike (AU/ml); IgA anti-SARS-CoV-2 spike (AU/ml); IgM anti-SARS-CoV-2 spike (AU/ml); Anti-SARS-CoV-2",
+          "tool_call_id": "locator-inspect-6"
+        }
+      ],
+      "BiomarkerQuantity": [
+        {
+          "quote": "1C), but the estimated peak time was earlier in the throat than the nose (throat 3.4 days versus nose 5.1 days; _P_ < 0.0001), with a lower peak VL (throat 6.96 log10 versus nose 8.69 log10; _P_ < 0.0001).",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "AssayType": [
+        {
+          "quote": "After inoculation, 18 (53%) developed sustained infection defined as two consecutive quantifiable VL detections by qPCR in",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "Units": [
+        {
+          "quote": "AU/ml",
+          "tool_call_id": "locator-inspect-6"
+        }
+      ],
+      "DOI": [
+        {
+          "quote": "10.1126/sciimmunol.adj9285",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "IndivID": [
+        {
+          "quote": "For each participant _i_ , the parameters were taken from a normal distribution, with each parameter having its own mean (fixed effect).",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "IndivSpecies": [
+        {
+          "quote": "Healthy adults aged 18 to 30 years were recruited to this singlecenter, phase 1, open- label, first- in- human study.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ]
+    },
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Each participant is uniquely identified as an individual in the study, with data tracked per participant.",
+        "evidence": [
+          {
+            "quote": "For each participant _i_ , the parameters were taken from a normal distribution, with each parameter having its own mean (fixed effect).",
+            "section": "MATERIALS AND METHODS"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "The study is identified by its DOI and title, as well as its publication in the journal.",
+        "evidence": [
+          {
+            "quote": "Mucosal and systemic immune correlates of viral control after SARS-CoV-2 infection challenge in seronegative adults",
+            "section": "Title"
+          }
+        ]
+      }
+    },
+    "source_reviews": {
+      "locator-inspect-2": {
+        "status": "relevant",
+        "representative_call_id": "locator-inspect-2",
+        "reader": {
+          "source_id": "locator-inspect-2",
+          "relevance": "relevant",
+          "measurement_kind": "pathogen_load",
+          "biomarker": "viral load (VL)",
+          "units": "log10",
+          "assay": "qPCR and focus-forming assay",
+          "reason": "The source describes repeated individual-host pathogen measurements (viral load) in nasal and throat swabs, with time points linked to the study design and quantified using qPCR and focus-forming assays. Units (log10) are specified, and the",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "Figure 1.** Study design and piecewise linear regression modeling of viral replication after SARS- CoV- 2 human challenge.** thirty- four healthy adults aged 18 to 29 years with no evidence of previous SaRS- coV- 2 vaccination or infection were inoculated with a pre- alpha challenge virus. ( **A** ) the schematic shows the study design, including sampling time points for mucosal and plasma soluble",
+                "tool_call_id": "locator-inspect-2"
+              }
+            ],
+            "units": [
+              {
+                "quote": "1C), but the estimated peak time was earlier in the throat than the nose (throat 3.4 days versus nose 5.1 days; _P_ < 0.0001), with a lower peak VL (throat 6.96 log10 versus nose 8.69 log10; _P_ < 0.0001).",
+                "tool_call_id": "reader-source-context-0-19-1",
+                "section": "RESULTS"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "( **B** ) Schematic showing piecewise linear regression model parameters and the model applied to ( **C** ) qPcR and ( **D** ) focus- forming assay Vl data from the nose and throat in participants with sustained infection ( _n_ = 18).",
+                "tool_call_id": "reader-source-context-0-19-1",
+                "section": "RESULTS"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "Figure 1.** Study design and piecewise linear regression modeling of viral replication after SARS- CoV- 2 human challenge.** thirty- four healthy adults aged 18 to 29 years with no evidence of previous SaRS- coV- 2 vaccination or infection were inoculated with a pre- alpha challenge virus. ( **A** ) the schematic shows the study design, including sampling time points for mucosal and plasma soluble",
+                "tool_call_id": "locator-inspect-2"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-2/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-2/units/1"
+            ],
+            "assay": [
+              "locator-inspect-2/assay/1"
+            ],
+            "individual_time": [
+              "locator-inspect-2/individual_time/0"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "critic": {
+          "source_id": "locator-inspect-2",
+          "relevance": "relevant",
+          "measurement_kind": "pathogen_load",
+          "biomarker": "viral load (VL)",
+          "units": "log10",
+          "assay": "qPCR and focus-forming assay",
+          "reason": "The source describes repeated individual-host pathogen measurements (viral load) in nasal and throat swabs, with time points linked to the study design and quantified using qPCR and focus-forming assays. Units (log10) are specified, and the",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "Figure 1.** Study design and piecewise linear regression modeling of viral replication after SARS- CoV- 2 human challenge.** thirty- four healthy adults aged 18 to 29 years with no evidence of previous SaRS- coV- 2 vaccination or infection were inoculated with a pre- alpha challenge virus. ( **A** ) the schematic shows the study design, including sampling time points for mucosal and plasma soluble",
+                "tool_call_id": "locator-inspect-2"
+              }
+            ],
+            "units": [
+              {
+                "quote": "1C), but the estimated peak time was earlier in the throat than the nose (throat 3.4 days versus nose 5.1 days; _P_ < 0.0001), with a lower peak VL (throat 6.96 log10 versus nose 8.69 log10; _P_ < 0.0001).",
+                "tool_call_id": "reader-source-context-0-19-1",
+                "section": "RESULTS"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "( **B** ) Schematic showing piecewise linear regression model parameters and the model applied to ( **C** ) qPcR and ( **D** ) focus- forming assay Vl data from the nose and throat in participants with sustained infection ( _n_ = 18).",
+                "tool_call_id": "reader-source-context-0-19-1",
+                "section": "RESULTS"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "Figure 1.** Study design and piecewise linear regression modeling of viral replication after SARS- CoV- 2 human challenge.** thirty- four healthy adults aged 18 to 29 years with no evidence of previous SaRS- coV- 2 vaccination or infection were inoculated with a pre- alpha challenge virus. ( **A** ) the schematic shows the study design, including sampling time points for mucosal and plasma soluble",
+                "tool_call_id": "locator-inspect-2"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-2/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-2/units/1"
+            ],
+            "assay": [
+              "locator-inspect-2/assay/1"
+            ],
+            "individual_time": [
+              "locator-inspect-2/individual_time/0"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "last_replan": 0,
+        "attempts": 1,
+        "reason": "Reader and Critic evidence supports this selected source"
+      },
+      "locator-inspect-3": {
+        "status": "irrelevant",
+        "representative_call_id": "locator-inspect-3",
+        "reader": {
+          "source_id": "locator-inspect-3",
+          "relevance": "irrelevant",
+          "measurement_kind": "other_biomarker",
+          "biomarker": "soluble mediators",
+          "units": "not specified",
+          "assay": "mSD",
+          "reason": "The source describes soluble mediators in nasal lining fluid and plasma, but does not provide repeated individual-host pathogen-load measurements. It focuses on biomarkers rather than pathogen kinetics, and units are not explicitly defined.",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "Figure 2.** Interferon- dominated systemic inflammatory responses to SARS- CoV- 2 precede those in the nasal mucosa.** Soluble mediators in ( **A** ) nasal lining fluid and ( **B** ) plasma were measured by mSD in infected ( _n_ = 18) and uninfected individuals ( _n_ = 16) after inoculation with SaRS- coV- 2. Plots show medians and interquartile range (iQR). Significance between infected and uninf",
+                "tool_call_id": "locator-inspect-3"
+              }
+            ],
+            "units": [
+              {
+                "quote": "Figure 2.** Interferon- dominated systemic inflammatory responses to SARS- CoV- 2 precede those in the nasal mucosa.** Soluble mediators in ( **A** ) nasal lining fluid and ( **B** ) plasma were measured by mSD in infected ( _n_ = 18) and uninfected individuals ( _n_ = 16) after inoculation with SaRS- coV- 2. Plots show medians and interquartile range (iQR). Significance between infected and uninf",
+                "tool_call_id": "locator-inspect-3"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "After inoculation, 18 (53%) developed sustained infection defined as two consecutive quantifiable VL detections by qPCR in",
+                "tool_call_id": "reader-source-context-0-19-1",
+                "section": "RESULTS"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "Figure 2.** Interferon- dominated systemic inflammatory responses to SARS- CoV- 2 precede those in the nasal mucosa.** Soluble mediators in ( **A** ) nasal lining fluid and ( **B** ) plasma were measured by mSD in infected ( _n_ = 18) and uninfected individuals ( _n_ = 16) after inoculation with SaRS- coV- 2. Plots show medians and interquartile range (iQR). Significance between infected and uninf",
+                "tool_call_id": "locator-inspect-3"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-3/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-3/units/0"
+            ],
+            "assay": [
+              "locator-inspect-3/assay/0"
+            ],
+            "individual_time": [
+              "locator-inspect-3/individual_time/0"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "critic": {},
+        "last_replan": 0,
+        "attempts": 1,
+        "reason": "Reader: selected quantity not established as relevant pathogen load | Critic: selected quantity not established as relevant pathogen load; biomarker interpretation missing; units interpretation missing; assay interpretation missing; measurement evidence missing or not an exact quote with a valid reference; units evidence missing or not an exact quote with a valid reference; assay evidence missing or not an exact quote with a valid reference; individual_time evidence missing or not an exact quote with a valid reference; measurement evidence must cite this exact source and selected column"
+      },
+      "locator-inspect-4": {
+        "status": "irrelevant",
+        "representative_call_id": "locator-inspect-4",
+        "reader": {
+          "source_id": "locator-inspect-4",
+          "relevance": "irrelevant",
+          "measurement_kind": "other_biomarker",
+          "biomarker": "CD4+ and CD8+ T cell responses",
+          "units": "not specified",
+          "assay": "flow cytometry (CD38, Ki-67, CD4, CD8 staining)",
+          "reason": "The source describes T cell responses and their kinetics but does not provide repeated individual-host pathogen-load measurements. It focuses on immune cell responses rather than pathogen kinetics, and units are not explicitly defined.",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "Figure 3.** Activated and proliferating CD4****+** **and CD8****+** **T cells display divergent kinetics postinfection.** Polyclonal t cells in whole blood were co- stained with anti- cD4, cD8, Ki- 67, and cD38. ( **A** ) Representative plots show cD38+ Ki67+ cD4+ and cD8+ t cells (single, live, cD3+ lymphocytes; gating strategy shown in fig. S1a). ( **B** ) cD4+ and ( **C** ) cD8+ t cell response",
+                "tool_call_id": "locator-inspect-4"
+              }
+            ],
+            "units": [
+              {
+                "quote": "Figure 3.** Activated and proliferating CD4****+** **and CD8****+** **T cells display divergent kinetics postinfection.** Polyclonal t cells in whole blood were co- stained with anti- cD4, cD8, Ki- 67, and cD38. ( **A** ) Representative plots show cD38+ Ki67+ cD4+ and cD8+ t cells (single, live, cD3+ lymphocytes; gating strategy shown in fig. S1a). ( **B** ) cD4+ and ( **C** ) cD8+ t cell response",
+                "tool_call_id": "locator-inspect-4"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "After inoculation, 18 (53%) developed sustained infection defined as two consecutive quantifiable VL detections by qPCR in",
+                "tool_call_id": "reader-source-context-0-19-1",
+                "section": "RESULTS"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "Figure 3.** Activated and proliferating CD4****+** **and CD8****+** **T cells display divergent kinetics postinfection.** Polyclonal t cells in whole blood were co- stained with anti- cD4, cD8, Ki- 67, and cD38. ( **A** ) Representative plots show cD38+ Ki67+ cD4+ and cD8+ t cells (single, live, cD3+ lymphocytes; gating strategy shown in fig. S1a). ( **B** ) cD4+ and ( **C** ) cD8+ t cell response",
+                "tool_call_id": "locator-inspect-4"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-4/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-4/units/0"
+            ],
+            "assay": [
+              "locator-inspect-4/assay/0"
+            ],
+            "individual_time": [
+              "locator-inspect-4/individual_time/0"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "critic": {},
+        "last_replan": 0,
+        "attempts": 1,
+        "reason": "Reader: selected quantity not established as relevant pathogen load | Critic: selected quantity not established as relevant pathogen load; biomarker interpretation missing; units interpretation missing; assay interpretation missing; measurement evidence missing or not an exact quote with a valid reference; units evidence missing or not an exact quote with a valid reference; assay evidence missing or not an exact quote with a valid reference; individual_time evidence missing or not an exact quote with a valid reference; measurement evidence must cite this exact source and selected column"
+      },
+      "locator-inspect-5": {
+        "status": "irrelevant",
+        "representative_call_id": "locator-inspect-5",
+        "reader": {
+          "source_id": "locator-inspect-5",
+          "relevance": "irrelevant",
+          "measurement_kind": "other_biomarker",
+          "biomarker": "CD8+ T cell frequency",
+          "units": "percentage or frequency",
+          "assay": "flow cytometry (pentamer staining)",
+          "reason": "The source describes CD8+ T cell activation and phenotypes but does not provide repeated individual-host pathogen-load measurements with appropriate units, assay linkage, or time linkage.",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "Figure 4.** Antigen- specific CD8****+** **T cells are acutely activated, displaying central and effector memory phenotypes.** ( **A** ) Representative plots show class i pentamer [Pe- conjugated B7- n105\u2013113 (SPRWyFyyl) and a2- S269\u2013277 (ylQPRtFll)] cells co- stained with anti- cD8. ( **B** ) the frequency of pentamer+ cD8+ t cells in the infected group with either B7- n105\u2013113 or a2- S269\u2013277 an",
+                "tool_call_id": "locator-inspect-5"
+              }
+            ],
+            "units": [
+              {
+                "quote": "Figure 4.** Antigen- specific CD8****+** **T cells are acutely activated, displaying central and effector memory phenotypes.** ( **A** ) Representative plots show class i pentamer [Pe- conjugated B7- n105\u2013113 (SPRWyFyyl) and a2- S269\u2013277 (ylQPRtFll)] cells co- stained with anti- cD8. ( **B** ) the frequency of pentamer+ cD8+ t cells in the infected group with either B7- n105\u2013113 or a2- S269\u2013277 an",
+                "tool_call_id": "locator-inspect-5"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "After inoculation, 18 (53%) developed sustained infection defined as two consecutive quantifiable VL detections by qPCR in",
+                "tool_call_id": "reader-source-context-0-19-1",
+                "section": "RESULTS"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "Figure 4.** Antigen- specific CD8****+** **T cells are acutely activated, displaying central and effector memory phenotypes.** ( **A** ) Representative plots show class i pentamer [Pe- conjugated B7- n105\u2013113 (SPRWyFyyl) and a2- S269\u2013277 (ylQPRtFll)] cells co- stained with anti- cD8. ( **B** ) the frequency of pentamer+ cD8+ t cells in the infected group with either B7- n105\u2013113 or a2- S269\u2013277 an",
+                "tool_call_id": "locator-inspect-5"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-5/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-5/units/0"
+            ],
+            "assay": [
+              "locator-inspect-5/assay/0"
+            ],
+            "individual_time": [
+              "locator-inspect-5/individual_time/0"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "critic": {
+          "source_id": "locator-inspect-5",
+          "relevance": "irrelevant",
+          "measurement_kind": "other_biomarker",
+          "biomarker": "CD8+ T cell frequency",
+          "units": "percentage or frequency",
+          "assay": "flow cytometry (pentamer staining)",
+          "reason": "The source describes CD8+ T cell activation and phenotypes but does not provide repeated individual-host pathogen-load measurements with appropriate units, assay linkage, or time linkage.",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "Figure 4.** Antigen- specific CD8****+** **T cells are acutely activated, displaying central and effector memory phenotypes.** ( **A** ) Representative plots show class i pentamer [Pe- conjugated B7- n105\u2013113 (SPRWyFyyl) and a2- S269\u2013277 (ylQPRtFll)] cells co- stained with anti- cD8. ( **B** ) the frequency of pentamer+ cD8+ t cells in the infected group with either B7- n105\u2013113 or a2- S269\u2013277 an",
+                "tool_call_id": "locator-inspect-5"
+              }
+            ],
+            "units": [
+              {
+                "quote": "Figure 4.** Antigen- specific CD8****+** **T cells are acutely activated, displaying central and effector memory phenotypes.** ( **A** ) Representative plots show class i pentamer [Pe- conjugated B7- n105\u2013113 (SPRWyFyyl) and a2- S269\u2013277 (ylQPRtFll)] cells co- stained with anti- cD8. ( **B** ) the frequency of pentamer+ cD8+ t cells in the infected group with either B7- n105\u2013113 or a2- S269\u2013277 an",
+                "tool_call_id": "locator-inspect-5"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "After inoculation, 18 (53%) developed sustained infection defined as two consecutive quantifiable VL detections by qPCR in",
+                "tool_call_id": "reader-source-context-0-19-1",
+                "section": "RESULTS"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "Figure 4.** Antigen- specific CD8****+** **T cells are acutely activated, displaying central and effector memory phenotypes.** ( **A** ) Representative plots show class i pentamer [Pe- conjugated B7- n105\u2013113 (SPRWyFyyl) and a2- S269\u2013277 (ylQPRtFll)] cells co- stained with anti- cD8. ( **B** ) the frequency of pentamer+ cD8+ t cells in the infected group with either B7- n105\u2013113 or a2- S269\u2013277 an",
+                "tool_call_id": "locator-inspect-5"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-5/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-5/units/0"
+            ],
+            "assay": [
+              "locator-inspect-5/assay/0"
+            ],
+            "individual_time": [
+              "locator-inspect-5/individual_time/0"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "last_replan": 0,
+        "attempts": 1,
+        "reason": "Reader: selected quantity not established as relevant pathogen load | Critic: selected quantity not established as relevant pathogen load"
+      },
+      "locator-inspect-6": {
+        "status": "irrelevant",
+        "representative_call_id": "locator-inspect-6",
+        "reader": {
+          "source_id": "locator-inspect-6",
+          "relevance": "irrelevant",
+          "measurement_kind": "other_biomarker",
+          "biomarker": "anti-spike antibody (IgG, IgA, IgM)",
+          "units": "AU/ml",
+          "assay": "mSD (microsphere-based suspension array)",
+          "reason": "The source describes antibody responses but does not provide repeated individual-host pathogen-load measurements with appropriate units, assay linkage, or time linkage.",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "Figure 5.** Mucosal and systemic antibody responses both appear from day 10 after inoculation but plateau and wane more rapidly in the nose.** anti- spike antibody responses were measured by mSD and are shown for each isotype (igg, iga, and igm) in ( **A** ) the nose and ( **B** ) plasma in infected ( _n_ = 18) and uninfected ( _n_ = 16) groups. Significance between infected and uninfected groups ",
+                "tool_call_id": "locator-inspect-6"
+              }
+            ],
+            "units": [
+              {
+                "quote": "Figure 5.** Mucosal and systemic antibody responses both appear from day 10 after inoculation but plateau and wane more rapidly in the nose.** anti- spike antibody responses were measured by mSD and are shown for each isotype (igg, iga, and igm) in ( **A** ) the nose and ( **B** ) plasma in infected ( _n_ = 18) and uninfected ( _n_ = 16) groups. Significance between infected and uninfected groups ",
+                "tool_call_id": "locator-inspect-6"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "After inoculation, 18 (53%) developed sustained infection defined as two consecutive quantifiable VL detections by qPCR in",
+                "tool_call_id": "reader-source-context-0-19-1",
+                "section": "RESULTS"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "Figure 5.** Mucosal and systemic antibody responses both appear from day 10 after inoculation but plateau and wane more rapidly in the nose.** anti- spike antibody responses were measured by mSD and are shown for each isotype (igg, iga, and igm) in ( **A** ) the nose and ( **B** ) plasma in infected ( _n_ = 18) and uninfected ( _n_ = 16) groups. Significance between infected and uninfected groups ",
+                "tool_call_id": "locator-inspect-6"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-6/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-6/units/0"
+            ],
+            "assay": [
+              "locator-inspect-6/assay/0"
+            ],
+            "individual_time": [
+              "locator-inspect-6/individual_time/0"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "critic": {
+          "source_id": "locator-inspect-6",
+          "relevance": "irrelevant",
+          "measurement_kind": "other_biomarker",
+          "biomarker": "anti-spike antibody (IgG, IgA, IgM)",
+          "units": "AU/ml",
+          "assay": "mSD (microsphere-based suspension array)",
+          "reason": "The source describes antibody responses but does not provide repeated individual-host pathogen-load measurements with appropriate units, assay linkage, or time linkage.",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "Figure 5.** Mucosal and systemic antibody responses both appear from day 10 after inoculation but plateau and wane more rapidly in the nose.** anti- spike antibody responses were measured by mSD and are shown for each isotype (igg, iga, and igm) in ( **A** ) the nose and ( **B** ) plasma in infected ( _n_ = 18) and uninfected ( _n_ = 16) groups. Significance between infected and uninfected groups ",
+                "tool_call_id": "locator-inspect-6"
+              }
+            ],
+            "units": [
+              {
+                "quote": "Figure 5.** Mucosal and systemic antibody responses both appear from day 10 after inoculation but plateau and wane more rapidly in the nose.** anti- spike antibody responses were measured by mSD and are shown for each isotype (igg, iga, and igm) in ( **A** ) the nose and ( **B** ) plasma in infected ( _n_ = 18) and uninfected ( _n_ = 16) groups. Significance between infected and uninfected groups ",
+                "tool_call_id": "locator-inspect-6"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "After inoculation, 18 (53%) developed sustained infection defined as two consecutive quantifiable VL detections by qPCR in",
+                "tool_call_id": "reader-source-context-0-19-1",
+                "section": "RESULTS"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "Figure 5.** Mucosal and systemic antibody responses both appear from day 10 after inoculation but plateau and wane more rapidly in the nose.** anti- spike antibody responses were measured by mSD and are shown for each isotype (igg, iga, and igm) in ( **A** ) the nose and ( **B** ) plasma in infected ( _n_ = 18) and uninfected ( _n_ = 16) groups. Significance between infected and uninfected groups ",
+                "tool_call_id": "locator-inspect-6"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-6/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-6/units/0"
+            ],
+            "assay": [
+              "locator-inspect-6/assay/0"
+            ],
+            "individual_time": [
+              "locator-inspect-6/individual_time/0"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "last_replan": 0,
+        "attempts": 1,
+        "reason": "Reader: selected quantity not established as relevant pathogen load | Critic: selected quantity not established as relevant pathogen load"
+      }
+    },
+    "data_provenance": {
+      "origin": "primary",
+      "additional_data": "yes",
+      "additions_evidence": [
+        {
+          "quote": "Healthy adults aged 18 to 30 years were recruited to this singlecenter, phase 1, open- label, first- in- human study. Participants had no previous SARS- CoV- 2 vaccination or documented infection and were excluded if positive for SARS- CoV- 2 anti- S antibodies measured at screening by MosaiQ COVID- 19 antibody microarray (Quotient). Two participants were excluded because of seroconversion between screening and inoculation resulting in 34 seronegative individuals for analysis.",
+          "section": "MATERIALS AND METHODS"
+        }
+      ],
+      "issues": [],
+      "sources": [
+        {
+          "source_id": "source-0",
+          "source_doi": "10.1126/sciimmunol.adj9285",
+          "dataset_id": "",
+          "cohort": "",
+          "scope": "Current-study empirical observations",
+          "contribution": "original",
+          "source_call_ids": [
+            "locator-inspect-2",
+            "locator-inspect-3",
+            "locator-inspect-4",
+            "locator-inspect-5",
+            "locator-inspect-6"
+          ],
+          "evidence": [
+            {
+              "quote": "Healthy adults aged 18 to 30 years were recruited to this singlecenter, phase 1, open- label, first- in- human study. Participants had no previous SARS- CoV- 2 vaccination or documented infection and were excluded if positive for SARS- CoV- 2 anti- S antibodies measured at screening by MosaiQ COVID- 19 antibody microarray (Quotient). Two participants were excluded because of seroconversion between screening and inoculation resulting in 34 seronegative individuals for analysis.",
+              "section": "MATERIALS AND METHODS"
+            }
+          ]
+        }
+      ],
+      "basis_hash": "4dec157526a15cefef4f6d39599c66e25107a0fac989a45d051eca45d91f6f9d"
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {
+      "Pathogen": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Mucosal and systemic immune correlates of viral control after SARS-CoV-2 infection challenge in seronegative adults",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "TimeDays": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Day after inoculation",
+            "tool_call_id": "locator-inspect-6"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Biomarker": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "IgG anti-SARS-CoV-2 spike (AU/ml); IgA anti-SARS-CoV-2 spike (AU/ml); IgM anti-SARS-CoV-2 spike (AU/ml); Anti-SARS-CoV-2",
+            "tool_call_id": "locator-inspect-6"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "BiomarkerQuantity": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "1C), but the estimated peak time was earlier in the throat than the nose (throat 3.4 days versus nose 5.1 days; _P_ < 0.0001), with a lower peak VL (throat 6.96 log10 versus nose 8.69 log10; _P_ < 0.0001).",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "AssayType": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "After inoculation, 18 (53%) developed sustained infection defined as two consecutive quantifiable VL detections by qPCR in",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Units": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "AU/ml",
+            "tool_call_id": "locator-inspect-6"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "DOI": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "10.1126/sciimmunol.adj9285",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivID": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "For each participant _i_ , the parameters were taken from a normal distribution, with each parameter having its own mean (fixed effect).",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivSpecies": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Healthy adults aged 18 to 30 years were recruited to this singlecenter, phase 1, open- label, first- in- human study.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      }
+    },
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "ready",
+        "missing_fields": [],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "eligible",
+        "label": null,
+        "rule": "Scientific inclusion established",
+        "deciding": []
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "public",
+        "status": "verified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "complete",
+      "new_context_hits": 0,
+      "rejected_fields": [],
+      "missing_reasons": {},
+      "context_tool_call_id": "reader-reconcile0-post-1",
+      "source_tool_call_ids": [
+        "locator-inspect-2",
+        "locator-inspect-3",
+        "locator-inspect-4",
+        "locator-inspect-5",
+        "locator-inspect-6"
+      ],
+      "evidence_choices": {
+        "Pathogen": [
+          {
+            "quote": "The following pathogens were included in this screen: adenovirus, coronavirus HKU1, coronavirus NL63, coronavirus 229E, coronavirus OC43, human metapneumovirus, human rhinovirus/enterovirus, influenza A, influenza A/H1, influenza A/H3, infl",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Pathogen:0"
+          },
+          {
+            "quote": "Mucosal and systemic immune correlates of viral control after SARS-CoV-2 infection challenge in seronegative adults",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Pathogen:1"
+          },
+          {
+            "quote": "SARS- CoV- 2 spike antibody titers were similarly quantified using MSD multiplex immunoassay coronavirus panel 2.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Pathogen:2"
+          }
+        ],
+        "TimeDays": [
+          {
+            "quote": "Day after inoculation",
+            "tool_call_id": "locator-inspect-6",
+            "evidence_id": "TimeDays:0"
+          },
+          {
+            "quote": "Day after inoculation",
+            "tool_call_id": "locator-inspect-5",
+            "evidence_id": "TimeDays:1"
+          },
+          {
+            "quote": "Day after inoculation",
+            "tool_call_id": "locator-inspect-4",
+            "evidence_id": "TimeDays:2"
+          },
+          {
+            "quote": "Day after inoculation",
+            "tool_call_id": "locator-inspect-3",
+            "evidence_id": "TimeDays:3"
+          }
+        ],
+        "Biomarker": [
+          {
+            "quote": "IgG anti-SARS-CoV-2 spike (AU/ml); IgA anti-SARS-CoV-2 spike (AU/ml); IgM anti-SARS-CoV-2 spike (AU/ml); Anti-SARS-CoV-2",
+            "tool_call_id": "locator-inspect-6",
+            "evidence_id": "Biomarker:0"
+          },
+          {
+            "quote": "Pentamer+ (% of CD8+)",
+            "tool_call_id": "locator-inspect-5",
+            "evidence_id": "Biomarker:1"
+          },
+          {
+            "quote": "CD38+Ki67+ (% of CD4+), CD38+Ki67+ (% of CD8+), IFN-\u03b3 SFU/million PBMC",
+            "tool_call_id": "locator-inspect-4",
+            "evidence_id": "Biomarker:2"
+          },
+          {
+            "quote": "Concentration (pg/ml) or Mediator conc. (pg/ml)",
+            "tool_call_id": "locator-inspect-3",
+            "evidence_id": "Biomarker:3"
+          }
+        ],
+        "BiomarkerQuantity": [
+          {
+            "quote": "1C), but the estimated peak time was earlier in the throat than the nose (throat 3.4 days versus nose 5.1 days; _P_ < 0.0001), with a lower peak VL (throat 6.96 log10 versus nose 8.69 log10; _P_ < 0.0001).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "BiomarkerQuantity:0"
+          },
+          {
+            "quote": "Nasal responses were also higher in magnitude compared with the plasma by peak size and AUC (table S2).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "BiomarkerQuantity:1"
+          },
+          {
+            "quote": "To determine the heterogeneity of nasal and plasma immune mediator responses between individuals, fold- change analyses (relative to day 0; baseline) at the median peak time point in the infected group for each of these mediators were perfo",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "BiomarkerQuantity:2"
+          }
+        ],
+        "AssayType": [
+          {
+            "quote": "After inoculation, 18 (53%) developed sustained infection defined as two consecutive quantifiable VL detections by qPCR in",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "AssayType:0"
+          },
+          {
+            "quote": "( **B** ) Schematic showing piecewise linear regression model parameters and the model applied to ( **C** ) qPcR and ( **D** ) focus- forming assay Vl data from the nose and throat in participants with sustained infection ( _n_ = 18).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "AssayType:1"
+          },
+          {
+            "quote": "PP = 0.893 = 0.66916 t act * 4 4.5IgA 014 t peak * * 3 4.012 2t act \u22120.510 0 10 20 30 IgM t peak 1 3.5CD8 + CD38 + Ki67 + \u22121.0 0 3.0(AUC) t act t peak 6 Log107 VL nose (qPCR)8 9 10 6 Log710 VL nose (qPCR)8 9 10VL nose (qPCR) Peak size Peak ",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "AssayType:2"
+          }
+        ],
+        "Units": [
+          {
+            "quote": "AU/ml",
+            "tool_call_id": "locator-inspect-6",
+            "evidence_id": "Units:0"
+          },
+          {
+            "quote": "%",
+            "tool_call_id": "locator-inspect-5",
+            "evidence_id": "Units:1"
+          },
+          {
+            "quote": "%, SFU/million PBMC",
+            "tool_call_id": "locator-inspect-4",
+            "evidence_id": "Units:2"
+          },
+          {
+            "quote": "pg/ml",
+            "tool_call_id": "locator-inspect-3",
+            "evidence_id": "Units:3"
+          }
+        ],
+        "DOI": [
+          {
+            "quote": "10.1126/sciimmunol.adj9285",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "DOI:0"
+          }
+        ],
+        "IndivID": [
+          {
+            "quote": "For each participant _i_ , the parameters were taken from a normal distribution, with each parameter having its own mean (fixed effect).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivID:0"
+          },
+          {
+            "quote": "Correlation matrix analysis demonstrated strong positive correlations between mediators such as the type I and II IFNs, IFN- \u03b12a, and IL- 29, and myeloid cell chemoattractants CCL3 and CCL4 within individual",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivID:1"
+          },
+          {
+            "quote": "( **B** ) cD4+ and ( **C** ) cD8+ t cell responses in the infected (red; _n_ = 18) and uninfected (blue; _n_ = 16) groups after inoculation are shown as median and individual points alongside ( **D** ) the piecewise linear regression model.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivID:2"
+          }
+        ],
+        "IndivSpecies": [
+          {
+            "quote": "Healthy adults aged 18 to 30 years were recruited to this singlecenter, phase 1, open- label, first- in- human study.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivSpecies:0"
+          },
+          {
+            "quote": "Participants were inoculated intranasally by pipette with 10 TCID50 of a good manufacturing practice wild- type SARS- CoV- 2 strain (20A clade of the B.1 lineage having the D614G mutation; GenBank accession number OM294022) between both nos",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivSpecies:1"
+          },
+          {
+            "quote": "**Figure 1.** Study design and piecewise linear regression modeling of viral replication after SARS- CoV- 2 human challenge.** thirty- four healthy adults aged 18 to 29 years with no evidence of previous SaRS- coV- 2 vaccination or infectio",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivSpecies:2"
+          }
+        ]
+      }
+    },
+    "recovery": {
+      "attempts": [],
+      "stop_reason": "no_remaining_targeted_gap"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "challenge",
+    "leads": [],
+    "open_questions": [],
+    "confidence": {
+      "score": 1.0,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 0,
+        "critic_agreed": true,
+        "unsupported_facts": 0,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": false,
+      "reasons": [],
+      "question": null,
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 33,
+      "by_model": {
+        "qwen3:8b": 11,
+        "qwen3:14b": 13,
+        "qwen3.8:latest": 6,
+        "gpt-oss:20b": 3
+      },
+      "prompt_tokens": 140520,
+      "output_tokens": 8402,
+      "seconds": 402.5866422653198
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 0,
+      "reflections": [],
+      "debate": [
+        {
+          "round": 0,
+          "cycle": 0,
+          "critic": [
+            {
+              "fact": "in_domain",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "viral load (VL) data were collected from midturbinate and throat swabs and quantified by RT\u2011PCR and focus\u2011forming assay",
+                  "section": "RESULTS"
+                }
+              ],
+              "argument": "The study explicitly measures SARS\u2011CoV\u20112 viral load in individual participants over time, satisfying the pathogen\u2011kinetics domain."
+            },
+            {
+              "fact": "empirical",
+              "position": "agree",
+              "proposed_value": "new_data",
+              "evidence": [
+                {
+                  "quote": "We performed intranasal inoculation of 34 young adult, seronegative volunteers with a pre\u2011Alpha SARS\u2011CoV\u20112 strain",
+                  "section": "INTRODUCTION"
+                },
+                {
+                  "quote": "viral load (VL) data were collected from midturbinate and throat swabs and quantified by RT\u2011PCR and focus\u2011forming assay",
+                  "section": "RESULTS"
+                }
+              ],
+              "argument": "The study generates new longitudinal data rather than modeling only or reusing others\u2019 data."
+            },
+            {
+              "fact": "granularity",
+              "position": "agree",
+              "proposed_value": "individual_longitudinal",
+              "evidence": [
+                {
+                  "quote": "Venous blood plasma (EDTA) and nasosorption samples were collected daily for the measurement of peripheral and mucosal mediators and antibodies",
+                  "section": "MATERIALS AND METHODS"
+                },
+                {
+                  "quote": "Participants were inoculated intranasally by pipette with 10 TCID50 of a good manufacturing practice wild\u2011type SARS\u2011CoV\u20112 strain",
+                  "section": "MATERIALS AND METHODS"
+                }
+              ],
+              "argument": "Sampling was performed at the individual level at multiple time points, meeting the individual\u2011longitudinal granularity."
+            },
+            {
+              "fact": "data_exists",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "Figure 1.** Study design and piecewise linear regression modeling of viral replication after SARS\u2011CoV\u20112 human challenge.** thirty\u2011four healthy adults aged 18 to 29 years with no evidence of previous SaRS\u2011coV\u20112 vaccination or infection were inoculated with a pre\u2011alpha challenge virus.",
+                  "section": "RESULTS",
+                  "tool_call_id": "locator-inspect-2"
+                }
+              ],
+              "argument": "Figure 1 and accompanying text provide individual\u2011level viral load data, confirming data existence."
+            },
+            {
+              "fact": "access",
+              "position": "agree",
+              "proposed_value": "public",
+              "evidence": [
+                {
+                  "quote": "Figure 1.** Study design and piecewise linear regression modeling of viral replication after SARS\u2011CoV\u20112 human challenge.** thirty\u2011four healthy adults aged 18 to 29 years with no evidence of previous SaRS\u2011coV\u20112 vaccination or infection were inoculated with a pre\u2011alpha challenge virus.",
+                  "section": "RESULTS",
+                  "tool_call_id": "locator-inspect-2"
+                }
+              ],
+              "argument": "The data are publicly available in the published figures and supplementary materials."
+            },
+            {
+              "fact": "kb_relation",
+              "position": "challenge",
+              "proposed_value": "unknown",
+              "evidence": [
+                {
+                  "quote": "all data needed to evaluate the conclusions in the paper are present in the paper or the Supplementary materials",
+                  "section": "MATERIALS AND METHODS"
+                }
+              ],
+              "argument": "No evidence indicates that this study is a preprint, sub\u2011study, or shares the same DOI as an existing KB entry; thus the relationship is unknown."
+            }
+          ]
+        }
+      ]
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "abstract"
+        },
+        "result": {
+          "error": "no section 'abstract'",
+          "sections": [
+            "Title",
+            "INTRODUCTION",
+            "RESULTS",
+            "DISCUSSION",
+            "MATERIALS AND METHODS",
+            "Supplementary Materials"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "INTRODUCTION"
+        },
+        "result": "Severe acute respiratory syndrome coronavirus 2 (SARS- CoV- 2) has caused more than 6 million documented deaths from coronavirus disease 2019 (COVID- 19) since its emergence in late 2019 ( _1_ ), with estimates of excess mortality resulting from the pandemic as high as 18 million. Vaccines and therapeutics have effectively reduced severe outcomes ( _2_ , _3_ ), but new infections and transmission rates remain high even among vaccinated people because of waning immunity and limited cross- strain protection ( _4_ ). Further understanding of the human immune response to SARS- CoV- 2 and how dynamic innate and adaptive immune responses influence viral replication, especially in the critical pre- symptomatic stage of infection, is needed to accelerate the development of more effective interventions.\n\nHere, we delineate innate and adaptive immune responses to SARS- CoV- 2 human challenge in the respiratory mucosa and blood throughout the time course of infection. Conducted early during the COVID- 19 pandemic, this study provided a unique opportunity to characterize the primary immune response to a novel respiratory pathogen in seronegative young, healthy adults who either developed a self- limiting polymerase chain reaction (PCR)\u2013detectable infection with mild symptoms or remained uninfected after exposure to the same inoculum. The comprehensiveness of our measurements allowed viral and immune response parameters to be determined with unprecedented accuracy. Thus, we have been able to identify the relationships between early immune responses in the mucosa and blood, viral replication, and later cellular and humoral adaptive immunity. Using piecewise linear regression models to explain the interactive dynamics of measured parameters, we show how viral loads (VLs) relate to the induction of type I interferon (IFN) and the importance of CD8+ T cell and early mucosal IgA responses in viral clearance.\n\nObservational studies in humans are poorly suited to studying the early pre- symptomatic period of respiratory virus infection and rapidly induced immune responses, particularly in mild cases that represent successful immune containment and elimination of infection. Unavoidable gaps in case ascertainment and unmeasurable confounders such as inoculum dose, strain, and exposure limit the interpretation of such data. Furthermore, difficulties in sampling the respiratory mucosa have restricted our understanding of immune responses at the earliest anatomical sites of SARS- CoV- 2 replication. Human infection challenge models enable standardization of inoculation and precise alignment of immunological data to the known time of exposure. Such studies have previously enabled the identification of"
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "MATERIALS AND METHODS"
+        },
+        "result": "### Study design\n\nHealthy adults aged 18 to 30 years were recruited to this singlecenter, phase 1, open- label, first- in- human study. Participants had no previous SARS- CoV- 2 vaccination or documented infection and were excluded if positive for SARS- CoV- 2 anti- S antibodies measured at screening by MosaiQ COVID- 19 antibody microarray (Quotient). Two participants were excluded because of seroconversion between screening and inoculation resulting in 34 seronegative individuals for analysis. Before inoculation, participants underwent a respiratory pathogen test (BioFire) and were excluded if positive. The following pathogens were included in this screen: adenovirus, coronavirus HKU1, coronavirus NL63, coronavirus 229E, coronavirus OC43, human metapneumovirus, human rhinovirus/enterovirus, influenza A, influenza A/H1, influenza A/H3, influenza A/ H1- 2009, influenza B, parainfluenza virus 1, parainfluenza virus 2, parainfluenza virus 3, parainfluenza virus 4, respiratory syncytial virus, and SARS- CoV- 2.\n\n### Clinical trial\n\nThe study was conducted in accordance with the protocol; the consensus ethical principles derived from international guidelines, including the Declaration of Helsinki and Council for International Organizations of Medical Sciences International Ethical Guidelines; applicable ICH Good Clinical Practice guidelines; and applicable laws and regulations. The study design, public consultation, and ethical approvals for the study have been detailed previously ( _8_ ). Briefly, the screening\n\n**11 of 14**\n\nprotocol and main study were approved by the U.K. Health Research Authority\u2019s Ad Hoc Specialist Ethics Committee (references 20/ UK/2001 and 20/UK/0002) and registered with ClinicalTrials.gov (identifier NCT04865237). The study was conducted in a highcontainment clinical trials unit at the Royal Free London NHS Foundation Trust where participants were housed in single- occupancy, negative pressure side rooms.\n\nParticipants were inoculated intranasally by pipette with 10 TCID50 of a good manufacturing practice wild- type SARS- CoV- 2 strain (20A clade of the B.1 lineage having the D614G mutation; GenBank accession number OM294022) between both nostrils (100 \u03bcl each). Safety was assessed with daily blood tests, spirometry, electrocardiograms, clinical assessments (vital signs, symptom diaries, and clinical examination), and a CT scan of the chest on day 5 (all participants) and day 10 (infected participants only).\n\n### Sample and data collection\n\nVenous blood plasma (EDTA) and nasosorption samples ( _30_ ) were collected daily for the measurement of peripheral and mucosal mediators and antibodies, respectively. Venous blood (lithium heparin) samples were collected at days \u22121 (baseline), 3, 7, 10, 14, 28, 90, 180, 270, and 360 for PBMC isolation. Nasosorption samples were eluted in 330 \u03bcl of immunoassay buffer AB- 33 k (Millipore) containing 1% Triton X- 100 (v/v) (Sigma- Aldrich).\n\nVirological assessments of infections were based "
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "RESULTS"
+        },
+        "result": "**The nose and throat are semi- independent sites of SARS- CoV- 2 replication with differential viral load dynamics** Thirty- four healthy adult volunteers, seronegative for SARS- CoV- 2, aged 18 to 29 years were inoculated with a wild- type spike D614Gcontaining pre- Alpha SARS- CoV- 2 challenge virus as previously described ( _8_ ). After inoculation, 18 (53%) developed sustained infection defined as two consecutive quantifiable VL detections by qPCR in\n\n> 1Department of infectious Disease, imperial college london, london, uK. 2national heart and lung institute, imperial college london, london, uK.3 Kirby institute, university of new South Wales, Kensington, nSW, australia.4 ucl Division of infection and immunity, university college london, london, uK.5 Department of infectious Diseases, university college london hospital, london, uK.6 hViVo Services ltd., london, uK.\n\n> *corresponding author. email: c. chiu@ imperial. ac. uk\n\n**1 of 14**\n\nnose and/or throat swabs. Participant demographics were similar between infected and uninfected groups (table S1). Soluble mediator and antibody levels in nasal lining fluid sampled by nasosorption and plasma were measured daily, and T and B cell responses in peripheral blood were measured at intervals before and after inoculation (Fig. 1A). The first six infected participants received pre- emptive antiviral treatment with remdesivir immediately after the first two consecutive PCR detections; there was no difference in VL or symptom scores between those treated with remdesivir and the later groups ( _8_ ); therefore, these groups were analyzed together.\n\nUsing piecewise linear regression models, VL and immune kinetics parameters including the exact time of onset and dynamic characteristics were estimated (Fig. 1B), defining kinetic parameters of the primary immune response to SARS- CoV- 2 infection. The model assumed a constant initial level (or limit of detection) until growth began (activation time; _t_ activation), constant exponential growth rate from the activation time to the peak time ( _t_ peak), and decay rate after the peak (Fig. 1B). The model was applied to both qPCR (Fig. 1C) and focus- forming assay (FFA) (Fig. 1D) VL measurements, although the low sensitivity of the FFA assay provided more limited data.\n\nOur previous analysis of VL raw data in those participants who became infected showed earlier detection of viral replication in the throat compared with the nose ( _8_ ). The activation time derived from mathematical modeling was in agreement with this ( _t_ activation in throat 1.78 days versus nose 2.61 days; _P_ = 0.0054). The VL growth rate was\n\nsimilar between the throat and nose (throat 5.41 days\u22121 versus nose 4.86 days\u22121 ; ns) (Fig. 1C), but the estimated peak time was earlier in the throat than the nose (throat 3.4 days versus nose 5.1 days; _P_ < 0.0001), with a lower peak VL (throat 6.96 log10 versus nose 8.69 log10; _P_ < 0.0001). However, the VL decay rate was lower in the throat (0"
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "RESULTS",
+              "url": "https://www.science.org"
+            },
+            {
+              "section": "Supplementary Materials",
+              "url": "https://www.science.org/doi/10.1126/sciimmunol.adj9285"
+            },
+            {
+              "section": "Supplementary Materials",
+              "url": "https://www.science.org/help/reprints-and-permissions"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Supplementary Materials"
+        },
+        "result": "**This PDF file includes:** Figs. S1 to S6 tables S1 to S8\n\n**Other Supplementary Material for this manuscript includes the following:**\n\nmovie S1 Data file S1 mDaR Reproducibility checklist\n\n### REFERENCES AND NOTES\n\n1. coViD- 19 excess mortality collaborators, estimating excess mortality due to the coViD- 19 pandemic: a systematic analysis of coViD- 19- related mortality, 2020- 21. _Lancet_ **399** , 1513\u20131536 (2022).\n\n2. RecoVeRy collaborative group, tocilizumab in patients admitted to hospital with coViD- 19 (RecoVeRy): a randomised, controlled, open- label, platform trial. _Lancet_ **397** , 1637\u20131645 (2021).\n\n3. RecoVeRy collaborative group, Dexamethasone in hospitalized patients with coViD- 19\u2014Preliminary report. _N. Engl. J. Med._ **384** , 693\u2013704 (2021).\n\n4. a. Singanayagam, S. hakki, J. Dunning, K. J. madon, m. a. crone, a. Koycheva, n. Derqui- Fernandez, J. l. Barnett, m. g. Whitfield, R. Varro, a. charlett, R. Kundu, J. Fenn, J. cutajar, V. Quinn, e. conibear, W. Barclay, P. S. Freemont, g. P. taylor, S. ahmad, m. Zambon, n. m. Ferguson, a. lalvani, ataccc Study investigators, community transmission and viral load kinetics of the SaRS- coV- 2 delta (B.1.617.2) variant in vaccinated and unvaccinated individuals in the uK: a prospective, longitudinal, cohort study. _Lancet Infect. Dis._ **22** , 183\u2013195 (2022).\n\n5. m. S. habibi, a. Jozwik, S. makris, J. Dunning, a. Paras, the mechanisms of Severe acute influenza consortium investigators, J. P. Devincenzo, c. a. De haan, J. Wrammert, P. J. openshaw, c. chiu, impaired antibody- mediated protection and defective iga B- cell memory in experimental infection of adults with respiratory syncytial virus. _Am. J. Respir. Crit. Care Med._ **191** , 1040\u20131049 (2015).\n\n6. m. S. habibi, R. S. thwaites, m. chang, a. Jozwik, a. Paras, F. Kirsebom, a. Varese, a. owen, l. cuthbertson, P. James, t. tunstall, D. nickle, t. t. hansel, m. F. moffatt, c. Johansson, c. chiu, P. J. m. openshaw, neutrophilic inflammation in the respiratory mucosa predisposes to RSV infection. _Science_ **370** , eaba9301 (2020).\n\n7. a. Jozwik, m. S. habibi, a. Paras, J. Zhu, a. guvenel, J. Dhariwal, m. almond, e. h. c. Wong, a. Sykes, m. maybeno, J. Del Rosario, m. B. trujillo- torralbo, P. mallia, J. Sidney, B. Peters, o. m. Kon, a. Sette, S. l. Johnston, P. J. openshaw, c. chiu, RSV- specific airway resident memory cD8+ t cells and differential disease severity after experimental human infection. _Nat. Commun._ **6** , 10224 (2015).\n\n8. B. Killingley, a. J. mann, m. Kalinova, a. Boyers, n. goonawardane, J. Zhou, K. lindsell, S. S. hare, J. Brown, R. Frise, e. Smith, c. hopkins, n. noulin, B. londt, t. Wilkinson, S. harden, h. mcshane, m. Baillet, a. gilbert, m. Jacobs, c. charman, P. mande, J. S. nguyen- Van- tam, m. g. Semple, R. c. Read, n. m. Ferguson, P. J. openshaw, g. Rapeport, W. S. Barclay, a. P. catchpole, c. chiu, Safety, tolerability and viral kinetics during SaRS- coV- 2 human challenge in young adults. _Nat. Med"
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "INTRODUCTION",
+          "RESULTS",
+          "DISCUSSION",
+          "MATERIALS AND METHODS",
+          "Supplementary Materials"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "MATERIALS AND METHODS"
+        },
+        "result": "### Study design\n\nHealthy adults aged 18 to 30 years were recruited to this singlecenter, phase 1, open- label, first- in- human study. Participants had no previous SARS- CoV- 2 vaccination or documented infection and were excluded if positive for SARS- CoV- 2 anti- S antibodies measured at screening by MosaiQ COVID- 19 antibody microarray (Quotient). Two participants were excluded because of seroconversion between screening and inoculation resulting in 34 seronegative individuals for analysis. Before inoculation, participants underwent a respiratory pathogen test (BioFire) and were excluded if positive. The following pathogens were included in this screen: adenovirus, coronavirus HKU1, coronavirus NL63, coronavirus 229E, coronavirus OC43, human metapneumovirus, human rhinovirus/enterovirus, influenza A, influenza A/H1, influenza A/H3, influenza A/ H1- 2009, influenza B, parainfluenza virus 1, parainfluenza virus 2, parainfluenza virus 3, parainfluenza virus 4, respiratory syncytial virus, and SARS- CoV- 2.\n\n### Clinical trial\n\nThe study was conducted in accordance with the protocol; the consensus ethical principles derived from international guidelines, including the Declaration of Helsinki and Council for International Organizations of Medical Sciences International Ethical Guidelines; applicable ICH Good Clinical Practice guidelines; and applicable laws and regulations. The study design, public consultation, and ethical approvals for the study have been detailed previously ( _8_ ). Briefly, the screening\n\n**11 of 14**\n\nprotocol and main study were approved by the U.K. Health Research Authority\u2019s Ad Hoc Specialist Ethics Committee (references 20/ UK/2001 and 20/UK/0002) and registered with ClinicalTrials.gov (identifier NCT04865237). The study was conducted in a highcontainment clinical trials unit at the Royal Free London NHS Foundation Trust where participants were housed in single- occupancy, negative pressure side rooms.\n\nParticipants were inoculated intranasally by pipette with 10 TCID50 of a good manufacturing practice wild- type SARS- CoV- 2 strain (20A clade of the B.1 lineage having the D614G mutation; GenBank accession number OM294022) between both nostrils (100 \u03bcl each). Safety was assessed with daily blood tests, spirometry, electrocardiograms, clinical assessments (vital signs, symptom diaries, and clinical examination), and a CT scan of the chest on day 5 (all participants) and day 10 (infected participants only).\n\n### Sample and data collection\n\nVenous blood plasma (EDTA) and nasosorption samples ( _30_ ) were collected daily for the measurement of peripheral and mucosal mediators and antibodies, respectively. Venous blood (lithium heparin) samples were collected at days \u22121 (baseline), 3, 7, 10, 14, 28, 90, 180, 270, and 360 for PBMC isolation. Nasosorption samples were eluted in 330 \u03bcl of immunoassay buffer AB- 33 k (Millipore) containing 1% Triton X- 100 (v/v) (Sigma- Aldrich).\n\nVirological assessments of infections were based "
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level longitudinal measurements viral load immune biomarkers"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "RESULTS"
+        },
+        "result": "**The nose and throat are semi- independent sites of SARS- CoV- 2 replication with differential viral load dynamics** Thirty- four healthy adult volunteers, seronegative for SARS- CoV- 2, aged 18 to 29 years were inoculated with a wild- type spike D614Gcontaining pre- Alpha SARS- CoV- 2 challenge virus as previously described ( _8_ ). After inoculation, 18 (53%) developed sustained infection defined as two consecutive quantifiable VL detections by qPCR in\n\n> 1Department of infectious Disease, imperial college london, london, uK. 2national heart and lung institute, imperial college london, london, uK.3 Kirby institute, university of new South Wales, Kensington, nSW, australia.4 ucl Division of infection and immunity, university college london, london, uK.5 Department of infectious Diseases, university college london hospital, london, uK.6 hViVo Services ltd., london, uK.\n\n> *corresponding author. email: c. chiu@ imperial. ac. uk\n\n**1 of 14**\n\nnose and/or throat swabs. Participant demographics were similar between infected and uninfected groups (table S1). Soluble mediator and antibody levels in nasal lining fluid sampled by nasosorption and plasma were measured daily, and T and B cell responses in peripheral blood were measured at intervals before and after inoculation (Fig. 1A). The first six infected participants received pre- emptive antiviral treatment with remdesivir immediately after the first two consecutive PCR detections; there was no difference in VL or symptom scores between those treated with remdesivir and the later groups ( _8_ ); therefore, these groups were analyzed together.\n\nUsing piecewise linear regression models, VL and immune kinetics parameters including the exact time of onset and dynamic characteristics were estimated (Fig. 1B), defining kinetic parameters of the primary immune response to SARS- CoV- 2 infection. The model assumed a constant initial level (or limit of detection) until growth began (activation time; _t_ activation), constant exponential growth rate from the activation time to the peak time ( _t_ peak), and decay rate after the peak (Fig. 1B). The model was applied to both qPCR (Fig. 1C) and focus- forming assay (FFA) (Fig. 1D) VL measurements, although the low sensitivity of the FFA assay provided more limited data.\n\nOur previous analysis of VL raw data in those participants who became infected showed earlier detection of viral replication in the throat compared with the nose ( _8_ ). The activation time derived from mathematical modeling was in agreement with this ( _t_ activation in throat 1.78 days versus nose 2.61 days; _P_ = 0.0054). The VL growth rate was\n\nsimilar between the throat and nose (throat 5.41 days\u22121 versus nose 4.86 days\u22121 ; ns) (Fig. 1C), but the estimated peak time was earlier in the throat than the nose (throat 3.4 days versus nose 5.1 days; _P_ < 0.0001), with a lower peak VL (throat 6.96 log10 versus nose 8.69 log10; _P_ < 0.0001). However, the VL decay rate was lower in the throat (0"
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "MATERIALS AND METHODS"
+        },
+        "result": "### Study design\n\nHealthy adults aged 18 to 30 years were recruited to this singlecenter, phase 1, open- label, first- in- human study. Participants had no previous SARS- CoV- 2 vaccination or documented infection and were excluded if positive for SARS- CoV- 2 anti- S antibodies measured at screening by MosaiQ COVID- 19 antibody microarray (Quotient). Two participants were excluded because of seroconversion between screening and inoculation resulting in 34 seronegative individuals for analysis. Before inoculation, participants underwent a respiratory pathogen test (BioFire) and were excluded if positive. The following pathogens were included in this screen: adenovirus, coronavirus HKU1, coronavirus NL63, coronavirus 229E, coronavirus OC43, human metapneumovirus, human rhinovirus/enterovirus, influenza A, influenza A/H1, influenza A/H3, influenza A/ H1- 2009, influenza B, parainfluenza virus 1, parainfluenza virus 2, parainfluenza virus 3, parainfluenza virus 4, respiratory syncytial virus, and SARS- CoV- 2.\n\n### Clinical trial\n\nThe study was conducted in accordance with the protocol; the consensus ethical principles derived from international guidelines, including the Declaration of Helsinki and Council for International Organizations of Medical Sciences International Ethical Guidelines; applicable ICH Good Clinical Practice guidelines; and applicable laws and regulations. The study design, public consultation, and ethical approvals for the study have been detailed previously ( _8_ ). Briefly, the screening\n\n**11 of 14**\n\nprotocol and main study were approved by the U.K. Health Research Authority\u2019s Ad Hoc Specialist Ethics Committee (references 20/ UK/2001 and 20/UK/0002) and registered with ClinicalTrials.gov (identifier NCT04865237). The study was conducted in a highcontainment clinical trials unit at the Royal Free London NHS Foundation Trust where participants were housed in single- occupancy, negative pressure side rooms.\n\nParticipants were inoculated intranasally by pipette with 10 TCID50 of a good manufacturing practice wild- type SARS- CoV- 2 strain (20A clade of the B.1 lineage having the D614G mutation; GenBank accession number OM294022) between both nostrils (100 \u03bcl each). Safety was assessed with daily blood tests, spirometry, electrocardiograms, clinical assessments (vital signs, symptom diaries, and clinical examination), and a CT scan of the chest on day 5 (all participants) and day 10 (infected participants only).\n\n### Sample and data collection\n\nVenous blood plasma (EDTA) and nasosorption samples ( _30_ ) were collected daily for the measurement of peripheral and mucosal mediators and antibodies, respectively. Venous blood (lithium heparin) samples were collected at days \u22121 (baseline), 3, 7, 10, 14, 28, 90, 180, 270, and 360 for PBMC isolation. Nasosorption samples were eluted in 330 \u03bcl of immunoassay buffer AB- 33 k (Millipore) containing 1% Triton X- 100 (v/v) (Sigma- Aldrich).\n\nVirological assessments of infections were based "
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1126/sciimmunol.adj9285",
+              "error": "source page HTTP 403: https://doi.org/10.1126/sciimmunol.adj9285"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Study design and piecewise linear regression modeling of viral replication after SARS- CoV- 2 human challenge.** thirty- four healthy adults aged 18 to 29 years with no evidence of previous SaRS- coV- 2 vaccination or infection were inoculated with a pre- alpha challenge virus. ( **A** ) the schematic shows the study design, including sampling time points for mucosal and plasma soluble"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Interferon- dominated systemic inflammatory responses to SARS- CoV- 2 precede those in the nasal mucosa.** Soluble mediators in ( **A** ) nasal lining fluid and ( **B** ) plasma were measured by mSD in infected ( _n_ = 18) and uninfected individuals ( _n_ = 16) after inoculation with SaRS- coV- 2. Plots show medians and interquartile range (iQR). Significance between infected and uninf"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** Activated and proliferating CD4****+** **and CD8****+** **T cells display divergent kinetics postinfection.** Polyclonal t cells in whole blood were co- stained with anti- cD4, cD8, Ki- 67, and cD38. ( **A** ) Representative plots show cD38+ Ki67+ cD4+ and cD8+ t cells (single, live, cD3+ lymphocytes; gating strategy shown in fig. S1a). ( **B** ) cD4+ and ( **C** ) cD8+ t cell response"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 4",
+              "relevance_quote": "Figure 4.** Antigen- specific CD8****+** **T cells are acutely activated, displaying central and effector memory phenotypes.** ( **A** ) Representative plots show class i pentamer [Pe- conjugated B7- n105\u2013113 (SPRWyFyyl) and a2- S269\u2013277 (ylQPRtFll)] cells co- stained with anti- cD8. ( **B** ) the frequency of pentamer+ cD8+ t cells in the infected group with either B7- n105\u2013113 or a2- S269\u2013277 an"
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 5",
+              "relevance_quote": "Figure 5.** Mucosal and systemic antibody responses both appear from day 10 after inoculation but plateau and wane more rapidly in the nose.** anti- spike antibody responses were measured by mSD and are shown for each isotype (igg, iga, and igm) in ( **A** ) the nose and ( **B** ) plasma in infected ( _n_ = 18) and uninfected ( _n_ = 16) groups. Significance between infected and uninfected groups "
+            },
+            {
+              "source_id": "paper-5",
+              "format": "figure",
+              "section": "DISCUSSION",
+              "figure": "Figure 6",
+              "relevance_quote": "Figure 6.** Activated and proliferating CD8****+** **T cell and early mucosal IgM and IgA responses correlate with viral load decline.** Piecewise linear regression models were fitted to Vl and immune response data. heatmaps and _XY_ plots show the correlation between Vl and immunological parameters. ( **A** ) heatmap shows Spearman\u2019s correlations between Vl parameters and _t_ activation and _t_ p"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-inspect-2",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "RESULTS",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Study design and piecewise linear regression modeling of viral replication after SARS- CoV- 2 human challenge.** thirty- four healthy adults aged 18 to 29 years with no evidence of previous SaRS- coV- 2 vaccination or infection were inoculated with a pre- alpha challenge virus. ( **A** ) the schematic shows the study design, including sampling time points for mucosal and plasma soluble",
+          "id_column": "",
+          "time_column": "",
+          "value_column": ""
+        },
+        "result": {
+          "status": "verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1126_sciimmunol_adj9285",
+            "section": "RESULTS",
+            "figure": "Figure 1",
+            "page": 2
+          },
+          "preview": "Figure 1.** Study design and piecewise linear regression modeling of viral replication after SARS- CoV- 2 human challenge.** thirty- four healthy adults aged 18 to 29 years with no evidence of previous SaRS- coV- 2 vaccination or infection were inoculated with a pre- alpha challenge virus. ( **A** ) the schematic shows the study design, including sampling time points for mucosal and plasma soluble",
+          "extraction_method": "digitize_figure",
+          "method_status": "visually_verified",
+          "verification_scope": "figure_image",
+          "reason": null,
+          "visual_inspection": {
+            "status": "verified",
+            "reasons": [],
+            "model": "qwen3.8:latest",
+            "answer": {
+              "figure_found": true,
+              "plot_type": "values_over_time",
+              "x_axis_label": "Day after inoculation",
+              "x_axis_units": "Day",
+              "y_axis_label": "Viral load (log10 copies/ml)",
+              "y_axis_units": "log10 copies/ml",
+              "axes_readable": "yes",
+              "measured_observations": "yes",
+              "individual_trajectories": "yes",
+              "digitizable": "yes",
+              "approx_individual_series": 18,
+              "panels": "A: Study design schematic; B: Model parameter schematic; C: qPCR viral load; D: Focus-forming assay viral load",
+              "notes": "Panels C and D show individual trajectories (thin lines) for 18 participants with sustained infection, overlaid with a group mean (thick lines). Panel A is a timeline schematic. Panel B is a model schematic."
+            },
+            "image": {
+              "pdf_sha256": "7417132ae679ea32d2ea30ab0e21b9ffa55680f8b5923dd61c4b25869dce1f37",
+              "page": 2,
+              "region": "figure_crop",
+              "clip": [
+                24.0,
+                354.0,
+                571.6,
+                720.6
+              ],
+              "image_sha256": "506f386c4d569f783a2f97c29cfbed631cb47c9fd140a7bae5cd043940b8df5b"
+            }
+          }
+        }
+      },
+      {
+        "id": "locator-inspect-3",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "RESULTS",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Interferon- dominated systemic inflammatory responses to SARS- CoV- 2 precede those in the nasal mucosa.** Soluble mediators in ( **A** ) nasal lining fluid and ( **B** ) plasma were measured by mSD in infected ( _n_ = 18) and uninfected individuals ( _n_ = 16) after inoculation with SaRS- coV- 2. Plots show medians and interquartile range (iQR). Significance between infected and uninf",
+          "id_column": "",
+          "time_column": "",
+          "value_column": ""
+        },
+        "result": {
+          "status": "verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1126_sciimmunol_adj9285",
+            "section": "RESULTS",
+            "figure": "Figure 2",
+            "page": 4
+          },
+          "preview": "Figure 2.** Interferon- dominated systemic inflammatory responses to SARS- CoV- 2 precede those in the nasal mucosa.** Soluble mediators in ( **A** ) nasal lining fluid and ( **B** ) plasma were measured by mSD in infected ( _n_ = 18) and uninfected individuals ( _n_ = 16) after inoculation with SaRS- coV- 2. Plots show medians and interquartile range (iQR). Significance between infected and uninf",
+          "extraction_method": "digitize_figure",
+          "method_status": "visually_verified",
+          "verification_scope": "figure_image",
+          "reason": null,
+          "visual_inspection": {
+            "status": "verified",
+            "reasons": [],
+            "model": "qwen3.8:latest",
+            "answer": {
+              "figure_found": true,
+              "plot_type": "values_over_time",
+              "x_axis_label": "Day after inoculation",
+              "x_axis_units": "days",
+              "y_axis_label": "Concentration (pg/ml) or Mediator conc. (pg/ml)",
+              "y_axis_units": "pg/ml",
+              "axes_readable": "yes",
+              "measured_observations": "yes",
+              "individual_trajectories": "yes",
+              "digitizable": "yes",
+              "approx_individual_series": 34,
+              "panels": "A (8 nasal lining fluid time series), B (8 plasma time series), C (Nasal model fit with individual grey lines), D (Plasma model fit with individual grey lines), E (scatter), F (scatter)",
+              "notes": "Panels A and B show group medians with IQR and error bars for infected vs uninfected. Panels C and D show individual participant trajectories (grey lines) overlaid with model fits. Panels E and F are scatter plots of AUC correlations."
+            },
+            "image": {
+              "pdf_sha256": "7417132ae679ea32d2ea30ab0e21b9ffa55680f8b5923dd61c4b25869dce1f37",
+              "page": 4,
+              "region": "figure_crop",
+              "clip": [
+                24.0,
+                102.5,
+                571.6,
+                718.7
+              ],
+              "image_sha256": "68006c48bb961cbe980e7151f1db1b3babcae4020d5a6da3e0c7bb73eb0fe7f4"
+            }
+          }
+        }
+      },
+      {
+        "id": "locator-inspect-4",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "RESULTS",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Activated and proliferating CD4****+** **and CD8****+** **T cells display divergent kinetics postinfection.** Polyclonal t cells in whole blood were co- stained with anti- cD4, cD8, Ki- 67, and cD38. ( **A** ) Representative plots show cD38+ Ki67+ cD4+ and cD8+ t cells (single, live, cD3+ lymphocytes; gating strategy shown in fig. S1a). ( **B** ) cD4+ and ( **C** ) cD8+ t cell response",
+          "id_column": "",
+          "time_column": "",
+          "value_column": ""
+        },
+        "result": {
+          "status": "verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1126_sciimmunol_adj9285",
+            "section": "RESULTS",
+            "figure": "Figure 3",
+            "page": 5
+          },
+          "preview": "Figure 3.** Activated and proliferating CD4****+** **and CD8****+** **T cells display divergent kinetics postinfection.** Polyclonal t cells in whole blood were co- stained with anti- cD4, cD8, Ki- 67, and cD38. ( **A** ) Representative plots show cD38+ Ki67+ cD4+ and cD8+ t cells (single, live, cD3+ lymphocytes; gating strategy shown in fig. S1a). ( **B** ) cD4+ and ( **C** ) cD8+ t cell response",
+          "extraction_method": "digitize_figure",
+          "method_status": "visually_verified",
+          "verification_scope": "figure_image",
+          "reason": null,
+          "visual_inspection": {
+            "status": "verified",
+            "reasons": [],
+            "model": "qwen3.8:latest",
+            "answer": {
+              "figure_found": true,
+              "plot_type": "values_over_time",
+              "x_axis_label": "Day after inoculation",
+              "x_axis_units": "Day",
+              "y_axis_label": "CD38+Ki67+ (% of CD4+), CD38+Ki67+ (% of CD8+), IFN-\u03b3 SFU/million PBMC",
+              "y_axis_units": "%, SFU/million PBMC",
+              "axes_readable": "yes",
+              "measured_observations": "yes",
+              "individual_trajectories": "yes",
+              "digitizable": "yes",
+              "approx_individual_series": 34,
+              "panels": "A-H",
+              "notes": "Figure 3 contains multiple panels. Panels B, C, F, G, and H show individual data points (n=18 infected, n=16 uninfected) over time. Panel D shows individual trajectories as thin lines. Panel E shows stacked bars. Panel A shows flow cytometry plots."
+            },
+            "image": {
+              "pdf_sha256": "7417132ae679ea32d2ea30ab0e21b9ffa55680f8b5923dd61c4b25869dce1f37",
+              "page": 5,
+              "region": "figure_crop",
+              "clip": [
+                24.0,
+                59.6,
+                571.6,
+                643.3
+              ],
+              "image_sha256": "927161e99d292324a7b9bdd62220e5d43ef3d76286c692e7352768f831e975e0"
+            }
+          }
+        }
+      },
+      {
+        "id": "locator-inspect-5",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "RESULTS",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** Antigen- specific CD8****+** **T cells are acutely activated, displaying central and effector memory phenotypes.** ( **A** ) Representative plots show class i pentamer [Pe- conjugated B7- n105\u2013113 (SPRWyFyyl) and a2- S269\u2013277 (ylQPRtFll)] cells co- stained with anti- cD8. ( **B** ) the frequency of pentamer+ cD8+ t cells in the infected group with either B7- n105\u2013113 or a2- S269\u2013277 an",
+          "id_column": "",
+          "time_column": "",
+          "value_column": ""
+        },
+        "result": {
+          "status": "verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1126_sciimmunol_adj9285",
+            "section": "RESULTS",
+            "figure": "Figure 4",
+            "page": 7
+          },
+          "preview": "Figure 4.** Antigen- specific CD8****+** **T cells are acutely activated, displaying central and effector memory phenotypes.** ( **A** ) Representative plots show class i pentamer [Pe- conjugated B7- n105\u2013113 (SPRWyFyyl) and a2- S269\u2013277 (ylQPRtFll)] cells co- stained with anti- cD8. ( **B** ) the frequency of pentamer+ cD8+ t cells in the infected group with either B7- n105\u2013113 or a2- S269\u2013277 an",
+          "extraction_method": "digitize_figure",
+          "method_status": "visually_verified",
+          "verification_scope": "figure_image",
+          "reason": null,
+          "visual_inspection": {
+            "status": "verified",
+            "reasons": [],
+            "model": "qwen3.8:latest",
+            "answer": {
+              "figure_found": true,
+              "plot_type": "values_over_time",
+              "x_axis_label": "Day after inoculation",
+              "x_axis_units": "days",
+              "y_axis_label": "Pentamer+ (% of CD8+)",
+              "y_axis_units": "%",
+              "axes_readable": "yes",
+              "measured_observations": "yes",
+              "individual_trajectories": "yes",
+              "digitizable": "yes",
+              "approx_individual_series": 9,
+              "panels": "A-I",
+              "notes": "Figure 4 contains multiple panels. Panels B, D, and E show individual trajectories (n=9) over time. Panels F, G, and I show group summaries (mean/median with error bars) over time. Panels A, C, H show representative flow cytometry plots."
+            },
+            "image": {
+              "pdf_sha256": "7417132ae679ea32d2ea30ab0e21b9ffa55680f8b5923dd61c4b25869dce1f37",
+              "page": 7,
+              "region": "figure_crop",
+              "clip": [
+                24.0,
+                85.3,
+                571.6,
+                718.8
+              ],
+              "image_sha256": "ec29ba1e4b199acc2ec95c95a70a5a90469aeaaa8efbabaebc3a971ca426c04d"
+            }
+          }
+        }
+      },
+      {
+        "id": "locator-inspect-6",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "RESULTS",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** Mucosal and systemic antibody responses both appear from day 10 after inoculation but plateau and wane more rapidly in the nose.** anti- spike antibody responses were measured by mSD and are shown for each isotype (igg, iga, and igm) in ( **A** ) the nose and ( **B** ) plasma in infected ( _n_ = 18) and uninfected ( _n_ = 16) groups. Significance between infected and uninfected groups ",
+          "id_column": "",
+          "time_column": "",
+          "value_column": ""
+        },
+        "result": {
+          "status": "verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1126_sciimmunol_adj9285",
+            "section": "RESULTS",
+            "figure": "Figure 5",
+            "page": 8
+          },
+          "preview": "Figure 5.** Mucosal and systemic antibody responses both appear from day 10 after inoculation but plateau and wane more rapidly in the nose.** anti- spike antibody responses were measured by mSD and are shown for each isotype (igg, iga, and igm) in ( **A** ) the nose and ( **B** ) plasma in infected ( _n_ = 18) and uninfected ( _n_ = 16) groups. Significance between infected and uninfected groups ",
+          "extraction_method": "digitize_figure",
+          "method_status": "visually_verified",
+          "verification_scope": "figure_image",
+          "reason": null,
+          "visual_inspection": {
+            "status": "verified",
+            "reasons": [],
+            "model": "qwen3.8:latest",
+            "answer": {
+              "figure_found": true,
+              "plot_type": "values_over_time",
+              "x_axis_label": "Day after inoculation",
+              "x_axis_units": "days",
+              "y_axis_label": "IgG anti-SARS-CoV-2 spike (AU/ml); IgA anti-SARS-CoV-2 spike (AU/ml); IgM anti-SARS-CoV-2 spike (AU/ml); Anti-SARS-CoV-2",
+              "y_axis_units": "AU/ml",
+              "axes_readable": "yes",
+              "measured_observations": "yes",
+              "individual_trajectories": "yes",
+              "digitizable": "yes",
+              "approx_individual_series": 34,
+              "panels": "A, B, C, D, E, F, G, H, I, J, K",
+              "notes": "Multi-panel figure. A and B show group means with error bars for infected vs uninfected. C and D show modeled curves with individual data points (n=18 infected, n=16 uninfected). E is a flow cytometry contour plot. F-K show individual data points (circles/triangles) for B cell subsets over time. Y-axes are log scale in A-D."
+            },
+            "image": {
+              "pdf_sha256": "7417132ae679ea32d2ea30ab0e21b9ffa55680f8b5923dd61c4b25869dce1f37",
+              "page": 8,
+              "region": "figure_crop",
+              "clip": [
+                24.0,
+                74.4,
+                571.6,
+                718.3
+              ],
+              "image_sha256": "5009b7dd935212e7db35ccc017db459452d1fc57c73ca59057a03f610901851f"
+            }
+          }
+        }
+      },
+      {
+        "id": "locator-inspect-7",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "DISCUSSION",
+          "figure": "Figure 6",
+          "relevance_quote": "Figure 6.** Activated and proliferating CD8****+** **T cell and early mucosal IgM and IgA responses correlate with viral load decline.** Piecewise linear regression models were fitted to Vl and immune response data. heatmaps and _XY_ plots show the correlation between Vl and immunological parameters. ( **A** ) heatmap shows Spearman\u2019s correlations between Vl parameters and _t_ activation and _t_ p",
+          "id_column": "",
+          "time_column": "",
+          "value_column": ""
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1126_sciimmunol_adj9285",
+            "section": "DISCUSSION",
+            "figure": "Figure 6"
+          },
+          "visual_inspection": {
+            "status": "rejected",
+            "reasons": [
+              "individual trajectories: no"
+            ],
+            "model": "qwen3.8:latest",
+            "answer": {
+              "figure_found": true,
+              "plot_type": "other",
+              "x_axis_label": "varies by panel (e.g., VL nose (qPCR) Growth rate (day-1), CD8+ Ki67+ (% of CD4+) (day 10), Log10 VL nose (qPCR) Peak)",
+              "x_axis_units": "varies (day-1, %, Log10 qPCR)",
+              "y_axis_label": "varies by panel (e.g., Nasal IL-29 Growth rate (day-1), Plasma TNF-\u03b1 (AUC) (pg/ml), Duration qPCR positive (days))",
+              "y_axis_units": "varies (day-1, pg/ml, days, Log10 qPCR)",
+              "axes_readable": "yes",
+              "measured_observations": "yes",
+              "individual_trajectories": "no",
+              "digitizable": "yes",
+              "approx_individual_series": 0,
+              "panels": "A, B, C, D, E, F, G, H, I, J",
+              "notes": "Composite figure. Panels A, C, H are Spearman correlation heatmaps. Panels B, D, E, F, G, I are scatter plots of individual data points (red dots) with fitted regression lines. Panel J is a schematic. The scatter plots show individual observations, not time-series trajectories."
+            },
+            "image": {
+              "pdf_sha256": "7417132ae679ea32d2ea30ab0e21b9ffa55680f8b5923dd61c4b25869dce1f37",
+              "page": 10,
+              "region": "figure_crop",
+              "clip": [
+                24.0,
+                70.4,
+                571.6,
+                720.3
+              ],
+              "image_sha256": "83619007dd2fc9eb0ca7331ba93a4ea4464a62cb329e2a638f2c74666e87c5ea"
+            }
+          },
+          "reason": "visual inspection: individual trajectories: no"
+        }
+      },
+      {
+        "id": "reader-reconcile0-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1126/sciimmunol.adj9285",
+            "title": "Mucosal and systemic immune correlates of viral control after SARS-CoV-2 infection challenge in seronegative adults"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "The following pathogens were included in this screen: adenovirus, coronavirus HKU1, coronavirus NL63, coronavirus 229E, coronavirus OC43, human metapneumovirus, human rhinovirus/enterovirus, influenza A, influenza A/H1, influenza A/H3, influenza A/ H1- 2009, i",
+                "score": 12.0
+              },
+              {
+                "section": "Title",
+                "quote": "Mucosal and systemic immune correlates of viral control after SARS-CoV-2 infection challenge in seronegative adults",
+                "score": 6.0
+              },
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "SARS- CoV- 2 spike antibody titers were similarly quantified using MSD multiplex immunoassay coronavirus panel 2.",
+                "score": 5.0
+              },
+              {
+                "section": "Supplementary Materials",
+                "quote": "J. openshaw, c. chiu, impaired antibody- mediated protection and defective iga B- cell memory in experimental infection of adults with respiratory syncytial virus. _Am.",
+                "score": 4.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "Healthy adults aged 18 to 30 years were recruited to this singlecenter, phase 1, open- label, first- in- human study.",
+                "score": 6.0
+              },
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "Participants were inoculated intranasally by pipette with 10 TCID50 of a good manufacturing practice wild- type SARS- CoV- 2 strain (20A clade of the B.1 lineage having the D614G mutation; GenBank accession number OM294022) between both nostrils (100 \u03bcl each).",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "**Figure 1.** Study design and piecewise linear regression modeling of viral replication after SARS- CoV- 2 human challenge.** thirty- four healthy adults aged 18 to 29 years with no evidence of previous SaRS- coV- 2 vaccination or infection were inoculated wi",
+                "score": 4.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Including all participants up to day 360 after inoculation (including those vaccinated and infected in the community), there was a significant induction of virus- specific IgG in the noses and plasma of uninfected participants at day 180 onward compared with b",
+                "score": 4.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "RESULTS",
+                "quote": "After inoculation, 18 (53%) developed sustained infection defined as two consecutive quantifiable VL detections by qPCR in",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "( **B** ) Schematic showing piecewise linear regression model parameters and the model applied to ( **C** ) qPcR and ( **D** ) focus- forming assay Vl data from the nose and throat in participants with sustained infection ( _n_ = 18).",
+                "score": 6.0
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "PP = 0.893 = 0.66916 t act * 4 4.5IgA 014 t peak * * 3 4.012 2t act \u22120.510 0 10 20 30 IgM t peak 1 3.5CD8 + CD38 + Ki67 + \u22121.0 0 3.0(AUC) t act t peak 6 Log107 VL nose (qPCR)8 9 10 6 Log710 VL nose (qPCR)8 9 10VL nose (qPCR) Peak size Peak sizeJRelative immune",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The model was applied to both qPCR (Fig.",
+                "score": 5.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "RESULTS",
+                "quote": "1C), but the estimated peak time was earlier in the throat than the nose (throat 3.4 days versus nose 5.1 days; _P_ < 0.0001), with a lower peak VL (throat 6.96 log10 versus nose 8.69 log10; _P_ < 0.0001).",
+                "score": 8.5
+              },
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "Safety was assessed with daily blood tests, spirometry, electrocardiograms, clinical assessments (vital signs, symptom diaries, and clinical examination), and a CT scan of the chest on day 5 (all participants) and day 10 (infected participants only).",
+                "score": 5.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Daily nasal and plasma samples were analyzed for virus- specific IgG, IgA, and IgM concentration against the SARS- CoV- 2 spike protein.",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "In the infected group, on day 28, plasma IgG and IgA levels were continuing to increase, but nasal titers plateaued between days 14 and 28 (Fig.",
+                "score": 3.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "RESULTS",
+                "quote": "**The nose and throat are semi- independent sites of SARS- CoV- 2 replication with differential viral load dynamics** Thirty- four healthy adult volunteers, seronegative for SARS- CoV- 2, aged 18 to 29 years were inoculated with a wild- type spike D614Gcontain",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "### CD8 + T cell and antibody responses are associated with viral load decline",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The appearance of virus- specific antibodies was closely aligned with the end of replication- competent virus shedding, with similar timing between a fourfold rise in nasal IgA and FFA negativity on average.",
+                "score": 6.0
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "Whereas the CD8+ T cell response appeared to affect the clearance of viral RNA, the timing of the end of replication- competent viral shedding (measured by FFA) was closely associated with antibody responses, especially those in the mucosa.",
+                "score": 4.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "RESULTS",
+                "quote": "1C), but the estimated peak time was earlier in the throat than the nose (throat 3.4 days versus nose 5.1 days; _P_ < 0.0001), with a lower peak VL (throat 6.96 log10 versus nose 8.69 log10; _P_ < 0.0001).",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Nasal responses were also higher in magnitude compared with the plasma by peak size and AUC (table S2).",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "To determine the heterogeneity of nasal and plasma immune mediator responses between individuals, fold- change analyses (relative to day 0; baseline) at the median peak time point in the infected group for each of these mediators were performed (fig.",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Peak mediator fold changes from baseline were typically lower in the blood but with a broader range of up- regulated cytokines, including proinflammatory TNF- \u03b1, IL- 6, and IL- 18, and anti- inflammatory IL- 10 that were not induced in nasal lining fluid (fig.",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "Safety was assessed with daily blood tests, spirometry, electrocardiograms, clinical assessments (vital signs, symptom diaries, and clinical examination), and a CT scan of the chest on day 5 (all participants) and day 10 (infected participants only).",
+                "score": 9.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "To determine the heterogeneity of nasal and plasma immune mediator responses between individuals, fold- change analyses (relative to day 0; baseline) at the median peak time point in the infected group for each of these mediators were performed (fig.",
+                "score": 6.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "In the infected group, on day 28, plasma IgG and IgA levels were continuing to increase, but nasal titers plateaued between days 14 and 28 (Fig.",
+                "score": 6.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "A Nasal lining fluid1000 Infected *** 10,000 ****** 1000 *********100 Uninfected ****** *** 1,000 * *** *** 100 *** ****** * ***10 100 101 10 10.1 1 0.10 2 4 6 8 10 12 14 28 90 0 2 4 6 8 10 12 14 28 90 0 2 4 6 8 10 12 14 28 90Day after inoculation Day after in",
+                "score": 6.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "For each participant _i_ , the parameters were taken from a normal distribution, with each parameter having its own mean (fixed effect).",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Correlation matrix analysis demonstrated strong positive correlations between mediators such as the type I and II IFNs, IFN- \u03b12a, and IL- 29, and myeloid cell chemoattractants CCL3 and CCL4 within individual",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "( **B** ) cD4+ and ( **C** ) cD8+ t cell responses in the infected (red; _n_ = 18) and uninfected (blue; _n_ = 16) groups after inoculation are shown as median and individual points alongside ( **D** ) the piecewise linear regression model.",
+                "score": 3.5
+              },
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "Aliquots were analyzed by RT- PCR and quantitative culture by FFA as previously described, and individual- level VL data were previously presented ( _8_ ).",
+                "score": 3.5
+              }
+            ],
+            "DOI": [
+              {
+                "section": "Supplementary Materials",
+                "quote": "sponse dynamics. medRxiv\n\n2023.04.13.23288227v1 (2023). www.medrxiv.org/content/10.1101/2023.04.13.23288227v1.\n\n14. J. Rosenheim, R. K. gupta, c. thakker, t. mann, l. c. Bell, c. m. Broderick, K. madon, l. Papargyris, P. Dayanan"
+              },
+              {
+                "section": "Supplementary Materials",
+                "quote": "viral infections. medRxiv 2023.04.13.23288227v1 (2023). www.medrxiv.org/content/10.1101/ 2023.04.13.23288227v1.\n\n15. P. Bastard, l. B. Rosen, Q. Zhang, e. michailidis, h.- h. hoffmann, y. Zhang, K. Dorgham, Q. Philippot, J. Rosa"
+              },
+              {
+                "section": "Supplementary Materials",
+                "quote": " S1.\n\nSubmitted 25 July 2023 accepted 12 January 2024 Published 9 February 2024 10.1126/sciimmunol.adj9285\n\n**14 of 14**\n\n### Mucosal and systemic immune correlates of viral control after SARS-CoV-2 infection challenge in serone"
+              },
+              {
+                "section": "Supplementary Materials",
+                "quote": " M. Openshaw, and Christopher Chiu\n\n_Sci. Immunol._ **9** (92), eadj9285.  DOI: 10.1126/sciimmunol.adj9285\n\n### Editor\u2019s summary\n\nThe COVID-19 pandemic has provided unprecedented immunological insight into how humans fight respi"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "reader-source-context-0-19-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [
+            "Units",
+            "AssayType",
+            "TimeDays",
+            "IndivID"
+          ],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1126/sciimmunol.adj9285",
+            "title": "Mucosal and systemic immune correlates of viral control after SARS-CoV-2 infection challenge in seronegative adults"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "The following pathogens were included in this screen: adenovirus, coronavirus HKU1, coronavirus NL63, coronavirus 229E, coronavirus OC43, human metapneumovirus, human rhinovirus/enterovirus, influenza A, influenza A/H1, influenza A/H3, influenza A/ H1- 2009, i",
+                "score": 12.0
+              },
+              {
+                "section": "Title",
+                "quote": "Mucosal and systemic immune correlates of viral control after SARS-CoV-2 infection challenge in seronegative adults",
+                "score": 6.0
+              },
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "SARS- CoV- 2 spike antibody titers were similarly quantified using MSD multiplex immunoassay coronavirus panel 2.",
+                "score": 5.0
+              },
+              {
+                "section": "Supplementary Materials",
+                "quote": "J. openshaw, c. chiu, impaired antibody- mediated protection and defective iga B- cell memory in experimental infection of adults with respiratory syncytial virus. _Am.",
+                "score": 4.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "Healthy adults aged 18 to 30 years were recruited to this singlecenter, phase 1, open- label, first- in- human study.",
+                "score": 6.0
+              },
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "Participants were inoculated intranasally by pipette with 10 TCID50 of a good manufacturing practice wild- type SARS- CoV- 2 strain (20A clade of the B.1 lineage having the D614G mutation; GenBank accession number OM294022) between both nostrils (100 \u03bcl each).",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "**Figure 1.** Study design and piecewise linear regression modeling of viral replication after SARS- CoV- 2 human challenge.** thirty- four healthy adults aged 18 to 29 years with no evidence of previous SaRS- coV- 2 vaccination or infection were inoculated wi",
+                "score": 4.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Including all participants up to day 360 after inoculation (including those vaccinated and infected in the community), there was a significant induction of virus- specific IgG in the noses and plasma of uninfected participants at day 180 onward compared with b",
+                "score": 4.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "RESULTS",
+                "quote": "After inoculation, 18 (53%) developed sustained infection defined as two consecutive quantifiable VL detections by qPCR in",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "( **B** ) Schematic showing piecewise linear regression model parameters and the model applied to ( **C** ) qPcR and ( **D** ) focus- forming assay Vl data from the nose and throat in participants with sustained infection ( _n_ = 18).",
+                "score": 6.0
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "PP = 0.893 = 0.66916 t act * 4 4.5IgA 014 t peak * * 3 4.012 2t act \u22120.510 0 10 20 30 IgM t peak 1 3.5CD8 + CD38 + Ki67 + \u22121.0 0 3.0(AUC) t act t peak 6 Log107 VL nose (qPCR)8 9 10 6 Log710 VL nose (qPCR)8 9 10VL nose (qPCR) Peak size Peak sizeJRelative immune",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The model was applied to both qPCR (Fig.",
+                "score": 5.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "RESULTS",
+                "quote": "1C), but the estimated peak time was earlier in the throat than the nose (throat 3.4 days versus nose 5.1 days; _P_ < 0.0001), with a lower peak VL (throat 6.96 log10 versus nose 8.69 log10; _P_ < 0.0001).",
+                "score": 8.5
+              },
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "Safety was assessed with daily blood tests, spirometry, electrocardiograms, clinical assessments (vital signs, symptom diaries, and clinical examination), and a CT scan of the chest on day 5 (all participants) and day 10 (infected participants only).",
+                "score": 5.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Daily nasal and plasma samples were analyzed for virus- specific IgG, IgA, and IgM concentration against the SARS- CoV- 2 spike protein.",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "In the infected group, on day 28, plasma IgG and IgA levels were continuing to increase, but nasal titers plateaued between days 14 and 28 (Fig.",
+                "score": 3.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "RESULTS",
+                "quote": "**The nose and throat are semi- independent sites of SARS- CoV- 2 replication with differential viral load dynamics** Thirty- four healthy adult volunteers, seronegative for SARS- CoV- 2, aged 18 to 29 years were inoculated with a wild- type spike D614Gcontain",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "### CD8 + T cell and antibody responses are associated with viral load decline",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The appearance of virus- specific antibodies was closely aligned with the end of replication- competent virus shedding, with similar timing between a fourfold rise in nasal IgA and FFA negativity on average.",
+                "score": 6.0
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "Whereas the CD8+ T cell response appeared to affect the clearance of viral RNA, the timing of the end of replication- competent viral shedding (measured by FFA) was closely associated with antibody responses, especially those in the mucosa.",
+                "score": 4.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "RESULTS",
+                "quote": "1C), but the estimated peak time was earlier in the throat than the nose (throat 3.4 days versus nose 5.1 days; _P_ < 0.0001), with a lower peak VL (throat 6.96 log10 versus nose 8.69 log10; _P_ < 0.0001).",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Nasal responses were also higher in magnitude compared with the plasma by peak size and AUC (table S2).",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "To determine the heterogeneity of nasal and plasma immune mediator responses between individuals, fold- change analyses (relative to day 0; baseline) at the median peak time point in the infected group for each of these mediators were performed (fig.",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Peak mediator fold changes from baseline were typically lower in the blood but with a broader range of up- regulated cytokines, including proinflammatory TNF- \u03b1, IL- 6, and IL- 18, and anti- inflammatory IL- 10 that were not induced in nasal lining fluid (fig.",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "Safety was assessed with daily blood tests, spirometry, electrocardiograms, clinical assessments (vital signs, symptom diaries, and clinical examination), and a CT scan of the chest on day 5 (all participants) and day 10 (infected participants only).",
+                "score": 9.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "To determine the heterogeneity of nasal and plasma immune mediator responses between individuals, fold- change analyses (relative to day 0; baseline) at the median peak time point in the infected group for each of these mediators were performed (fig.",
+                "score": 6.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "In the infected group, on day 28, plasma IgG and IgA levels were continuing to increase, but nasal titers plateaued between days 14 and 28 (Fig.",
+                "score": 6.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "A Nasal lining fluid1000 Infected *** 10,000 ****** 1000 *********100 Uninfected ****** *** 1,000 * *** *** 100 *** ****** * ***10 100 101 10 10.1 1 0.10 2 4 6 8 10 12 14 28 90 0 2 4 6 8 10 12 14 28 90 0 2 4 6 8 10 12 14 28 90Day after inoculation Day after in",
+                "score": 6.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "For each participant _i_ , the parameters were taken from a normal distribution, with each parameter having its own mean (fixed effect).",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Correlation matrix analysis demonstrated strong positive correlations between mediators such as the type I and II IFNs, IFN- \u03b12a, and IL- 29, and myeloid cell chemoattractants CCL3 and CCL4 within individual",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "( **B** ) cD4+ and ( **C** ) cD8+ t cell responses in the infected (red; _n_ = 18) and uninfected (blue; _n_ = 16) groups after inoculation are shown as median and individual points alongside ( **D** ) the piecewise linear regression model.",
+                "score": 3.5
+              },
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "Aliquots were analyzed by RT- PCR and quantitative culture by FFA as previously described, and individual- level VL data were previously presented ( _8_ ).",
+                "score": 3.5
+              }
+            ],
+            "DOI": [
+              {
+                "section": "Supplementary Materials",
+                "quote": "sponse dynamics. medRxiv\n\n2023.04.13.23288227v1 (2023). www.medrxiv.org/content/10.1101/2023.04.13.23288227v1.\n\n14. J. Rosenheim, R. K. gupta, c. thakker, t. mann, l. c. Bell, c. m. Broderick, K. madon, l. Papargyris, P. Dayanan"
+              },
+              {
+                "section": "Supplementary Materials",
+                "quote": "viral infections. medRxiv 2023.04.13.23288227v1 (2023). www.medrxiv.org/content/10.1101/ 2023.04.13.23288227v1.\n\n15. P. Bastard, l. B. Rosen, Q. Zhang, e. michailidis, h.- h. hoffmann, y. Zhang, K. Dorgham, Q. Philippot, J. Rosa"
+              },
+              {
+                "section": "Supplementary Materials",
+                "quote": " S1.\n\nSubmitted 25 July 2023 accepted 12 January 2024 Published 9 February 2024 10.1126/sciimmunol.adj9285\n\n**14 of 14**\n\n### Mucosal and systemic immune correlates of viral control after SARS-CoV-2 infection challenge in serone"
+              },
+              {
+                "section": "Supplementary Materials",
+                "quote": " M. Openshaw, and Christopher Chiu\n\n_Sci. Immunol._ **9** (92), eadj9285.  DOI: 10.1126/sciimmunol.adj9285\n\n### Editor\u2019s summary\n\nThe COVID-19 pandemic has provided unprecedented immunological insight into how humans fight respi"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "reader-reconcile0-post-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1126/sciimmunol.adj9285",
+            "title": "Mucosal and systemic immune correlates of viral control after SARS-CoV-2 infection challenge in seronegative adults"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "The following pathogens were included in this screen: adenovirus, coronavirus HKU1, coronavirus NL63, coronavirus 229E, coronavirus OC43, human metapneumovirus, human rhinovirus/enterovirus, influenza A, influenza A/H1, influenza A/H3, influenza A/ H1- 2009, i",
+                "score": 12.0
+              },
+              {
+                "section": "Title",
+                "quote": "Mucosal and systemic immune correlates of viral control after SARS-CoV-2 infection challenge in seronegative adults",
+                "score": 6.0
+              },
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "SARS- CoV- 2 spike antibody titers were similarly quantified using MSD multiplex immunoassay coronavirus panel 2.",
+                "score": 5.0
+              },
+              {
+                "section": "Supplementary Materials",
+                "quote": "J. openshaw, c. chiu, impaired antibody- mediated protection and defective iga B- cell memory in experimental infection of adults with respiratory syncytial virus. _Am.",
+                "score": 4.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "Healthy adults aged 18 to 30 years were recruited to this singlecenter, phase 1, open- label, first- in- human study.",
+                "score": 6.0
+              },
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "Participants were inoculated intranasally by pipette with 10 TCID50 of a good manufacturing practice wild- type SARS- CoV- 2 strain (20A clade of the B.1 lineage having the D614G mutation; GenBank accession number OM294022) between both nostrils (100 \u03bcl each).",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "**Figure 1.** Study design and piecewise linear regression modeling of viral replication after SARS- CoV- 2 human challenge.** thirty- four healthy adults aged 18 to 29 years with no evidence of previous SaRS- coV- 2 vaccination or infection were inoculated wi",
+                "score": 4.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Including all participants up to day 360 after inoculation (including those vaccinated and infected in the community), there was a significant induction of virus- specific IgG in the noses and plasma of uninfected participants at day 180 onward compared with b",
+                "score": 4.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "RESULTS",
+                "quote": "After inoculation, 18 (53%) developed sustained infection defined as two consecutive quantifiable VL detections by qPCR in",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "( **B** ) Schematic showing piecewise linear regression model parameters and the model applied to ( **C** ) qPcR and ( **D** ) focus- forming assay Vl data from the nose and throat in participants with sustained infection ( _n_ = 18).",
+                "score": 6.0
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "PP = 0.893 = 0.66916 t act * 4 4.5IgA 014 t peak * * 3 4.012 2t act \u22120.510 0 10 20 30 IgM t peak 1 3.5CD8 + CD38 + Ki67 + \u22121.0 0 3.0(AUC) t act t peak 6 Log107 VL nose (qPCR)8 9 10 6 Log710 VL nose (qPCR)8 9 10VL nose (qPCR) Peak size Peak sizeJRelative immune",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The model was applied to both qPCR (Fig.",
+                "score": 5.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "RESULTS",
+                "quote": "1C), but the estimated peak time was earlier in the throat than the nose (throat 3.4 days versus nose 5.1 days; _P_ < 0.0001), with a lower peak VL (throat 6.96 log10 versus nose 8.69 log10; _P_ < 0.0001).",
+                "score": 8.5
+              },
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "Safety was assessed with daily blood tests, spirometry, electrocardiograms, clinical assessments (vital signs, symptom diaries, and clinical examination), and a CT scan of the chest on day 5 (all participants) and day 10 (infected participants only).",
+                "score": 5.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Daily nasal and plasma samples were analyzed for virus- specific IgG, IgA, and IgM concentration against the SARS- CoV- 2 spike protein.",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "In the infected group, on day 28, plasma IgG and IgA levels were continuing to increase, but nasal titers plateaued between days 14 and 28 (Fig.",
+                "score": 3.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "RESULTS",
+                "quote": "**The nose and throat are semi- independent sites of SARS- CoV- 2 replication with differential viral load dynamics** Thirty- four healthy adult volunteers, seronegative for SARS- CoV- 2, aged 18 to 29 years were inoculated with a wild- type spike D614Gcontain",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "### CD8 + T cell and antibody responses are associated with viral load decline",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The appearance of virus- specific antibodies was closely aligned with the end of replication- competent virus shedding, with similar timing between a fourfold rise in nasal IgA and FFA negativity on average.",
+                "score": 6.0
+              },
+              {
+                "section": "DISCUSSION",
+                "quote": "Whereas the CD8+ T cell response appeared to affect the clearance of viral RNA, the timing of the end of replication- competent viral shedding (measured by FFA) was closely associated with antibody responses, especially those in the mucosa.",
+                "score": 4.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "RESULTS",
+                "quote": "1C), but the estimated peak time was earlier in the throat than the nose (throat 3.4 days versus nose 5.1 days; _P_ < 0.0001), with a lower peak VL (throat 6.96 log10 versus nose 8.69 log10; _P_ < 0.0001).",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Nasal responses were also higher in magnitude compared with the plasma by peak size and AUC (table S2).",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "To determine the heterogeneity of nasal and plasma immune mediator responses between individuals, fold- change analyses (relative to day 0; baseline) at the median peak time point in the infected group for each of these mediators were performed (fig.",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Peak mediator fold changes from baseline were typically lower in the blood but with a broader range of up- regulated cytokines, including proinflammatory TNF- \u03b1, IL- 6, and IL- 18, and anti- inflammatory IL- 10 that were not induced in nasal lining fluid (fig.",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "Safety was assessed with daily blood tests, spirometry, electrocardiograms, clinical assessments (vital signs, symptom diaries, and clinical examination), and a CT scan of the chest on day 5 (all participants) and day 10 (infected participants only).",
+                "score": 9.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "To determine the heterogeneity of nasal and plasma immune mediator responses between individuals, fold- change analyses (relative to day 0; baseline) at the median peak time point in the infected group for each of these mediators were performed (fig.",
+                "score": 6.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "In the infected group, on day 28, plasma IgG and IgA levels were continuing to increase, but nasal titers plateaued between days 14 and 28 (Fig.",
+                "score": 6.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "A Nasal lining fluid1000 Infected *** 10,000 ****** 1000 *********100 Uninfected ****** *** 1,000 * *** *** 100 *** ****** * ***10 100 101 10 10.1 1 0.10 2 4 6 8 10 12 14 28 90 0 2 4 6 8 10 12 14 28 90 0 2 4 6 8 10 12 14 28 90Day after inoculation Day after in",
+                "score": 6.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "For each participant _i_ , the parameters were taken from a normal distribution, with each parameter having its own mean (fixed effect).",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Correlation matrix analysis demonstrated strong positive correlations between mediators such as the type I and II IFNs, IFN- \u03b12a, and IL- 29, and myeloid cell chemoattractants CCL3 and CCL4 within individual",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "( **B** ) cD4+ and ( **C** ) cD8+ t cell responses in the infected (red; _n_ = 18) and uninfected (blue; _n_ = 16) groups after inoculation are shown as median and individual points alongside ( **D** ) the piecewise linear regression model.",
+                "score": 3.5
+              },
+              {
+                "section": "MATERIALS AND METHODS",
+                "quote": "Aliquots were analyzed by RT- PCR and quantitative culture by FFA as previously described, and individual- level VL data were previously presented ( _8_ ).",
+                "score": 3.5
+              }
+            ],
+            "DOI": [
+              {
+                "section": "Supplementary Materials",
+                "quote": "sponse dynamics. medRxiv\n\n2023.04.13.23288227v1 (2023). www.medrxiv.org/content/10.1101/2023.04.13.23288227v1.\n\n14. J. Rosenheim, R. K. gupta, c. thakker, t. mann, l. c. Bell, c. m. Broderick, K. madon, l. Papargyris, P. Dayanan"
+              },
+              {
+                "section": "Supplementary Materials",
+                "quote": "viral infections. medRxiv 2023.04.13.23288227v1 (2023). www.medrxiv.org/content/10.1101/ 2023.04.13.23288227v1.\n\n15. P. Bastard, l. B. Rosen, Q. Zhang, e. michailidis, h.- h. hoffmann, y. Zhang, K. Dorgham, Q. Philippot, J. Rosa"
+              },
+              {
+                "section": "Supplementary Materials",
+                "quote": " S1.\n\nSubmitted 25 July 2023 accepted 12 January 2024 Published 9 February 2024 10.1126/sciimmunol.adj9285\n\n**14 of 14**\n\n### Mucosal and systemic immune correlates of viral control after SARS-CoV-2 infection challenge in serone"
+              },
+              {
+                "section": "Supplementary Materials",
+                "quote": " M. Openshaw, and Christopher Chiu\n\n_Sci. Immunol._ **9** (92), eadj9285.  DOI: 10.1126/sciimmunol.adj9285\n\n### Editor\u2019s summary\n\nThe COVID-19 pandemic has provided unprecedented immunological insight into how humans fight respi"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (The text provided is a detailed scientific manuscript, likely from a peer-reviewed journal, describing a study on the immune response to SARS-CoV-2 infection in seronegative adults. It includes methods, results, and analysis of immune cell,) -> full agent loop",
+      "planner: study_type=challenge; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 6 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 5 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_longitudinal",
+      "inspect_data: 6 previews; 5 verified sources; complete",
+      "resolve_provenance: 1 source origins; KB coverage=not_assessed",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: 5 source interpretations reviewed; 1 relevant call references",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "verifier: label DE (R4: eligible data publicly accessible; extraction permitted)",
+      "critic: agrees with all label-deciding facts",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: 0 source interpretations reviewed; 1 relevant call references",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "verifier: label DE (R4: eligible data publicly accessible; extraction permitted)",
+      "gate: auto-accept"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1126_sciimmunol_adj9285",
+    "doi": "10.1126/sciimmunol.adj9285",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1126/sciimmunol.adj9285"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "inspect",
+        "url": "https://doi.org/10.1126/sciimmunol.adj9285",
+        "error": "source page HTTP 403: https://doi.org/10.1126/sciimmunol.adj9285"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

@@ -1,0 +1,71 @@
+{
+  "paper_id": "10_1128_cvi_00229_08",
+  "doi": "10.1128/cvi.00229-08",
+  "title": "Kinetics of decline of maternal measles virus-neutralizing antibodies in sera of infants in France in 2006",
+  "is_preprint": false,
+  "version": "published",
+  "paper_md": "paper.md",
+  "source_url": "urn:sha256:2a5b8841da0c3a20f45bdeb458e238a8527ebff9ea6923a816421325e522b93a",
+  "retrieved_at": "2026-11-13T22:27:08Z",
+  "content_hash": "sha256:245dc19f240bf9bce0a9c81c64c241876335fe51f2907dcae59a2348c7336882",
+  "supplement_urls": [],
+  "authors": [
+    "Gagneur",
+    "Pinquier",
+    "Aubert",
+    "Balu",
+    "Brissaud",
+    "De Pontual",
+    "Gras Le Guen",
+    "Hau-Rainsard",
+    "Mory",
+    "Picherot",
+    "Stephan",
+    "Cohen",
+    "Caulin",
+    "Soubeyrand",
+    "Reinert"
+  ],
+  "published_date": "2008-09-24",
+  "retrieval": {
+    "route": "human_pdf",
+    "fidelity": 1.0,
+    "warnings": [
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      },
+      {
+        "code": "FIDELITY_APPROXIMATE",
+        "severity": "warning",
+        "message": "1 of 8 abstract sentences match only approximately (reference abstract worded differently, or minor conversion damage)"
+      }
+    ],
+    "human_submission": {
+      "provided_by": "FN",
+      "provided_at": "2026-11-13T22:27:08Z",
+      "declared_version": "published",
+      "filename": "082.pdf",
+      "source_hash": "sha256:2a5b8841da0c3a20f45bdeb458e238a8527ebff9ea6923a816421325e522b93a",
+      "source_pdf": "human_submissions/2a5b8841da0c3a20f45bdeb458e238a8527ebff9ea6923a816421325e522b93a/source.pdf",
+      "identity": "doi_and_title",
+      "doi_pdf_pages": [
+        1
+      ],
+      "validation_issues": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        },
+        {
+          "code": "FIDELITY_APPROXIMATE",
+          "severity": "warning",
+          "message": "1 of 8 abstract sentences match only approximately (reference abstract worded differently, or minor conversion damage)"
+        }
+      ]
+    },
+    "reference_dois": []
+  }
+}

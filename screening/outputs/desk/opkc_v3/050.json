@@ -1,0 +1,1940 @@
+{
+  "doi": "10.1093/ofid/ofac192",
+  "status": "pending_recovery",
+  "preparation": {
+    "doi": "10.1093/ofid/ofac192",
+    "paper_id": "10_1093_ofid_ofac192",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.1093/ofid/ofac192",
+    "version_checks": [],
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1093_ofid_ofac192-e2cd8a25",
+    "created_at": "2026-11-16T01:39:49+00:00",
+    "paper_id": "10_1093_ofid_ofac192",
+    "paper": {
+      "doi": "10.1093/ofid/ofac192",
+      "title": "Longitudinal Analysis of SARS-CoV-2 Vaccine Breakthrough Infections Reveals Limited Infectious Virus Shedding and Restricted Tissue Distribution",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9047214/fullTextXML",
+      "retrieved_at": "2026-11-13T19:34:45Z",
+      "content_hash": "sha256:5aedfb0423f1dc523564ead751c2c00039ec48bfedb98c80e09ec5f617b3ada0"
+    },
+    "label": {
+      "status": "DE",
+      "derived": "DE",
+      "rule": "R4: eligible data publicly accessible; extraction permitted"
+    },
+    "proposed_label": "DE",
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "visual_confirmation",
+        "facts": [
+          "access"
+        ],
+        "detail": "figure location verified; extraction method needs visual confirmation"
+      }
+    ],
+    "verification_resolution": {
+      "route": "recovery_needed",
+      "tasks": [
+        {
+          "type": "inspect_figure",
+          "fields": [
+            "access"
+          ],
+          "status": "queued",
+          "question": "Inspect figure axes, units, empirical observations and individual time linkage."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "yes",
+        "owner": "locator",
+        "evidence": [
+          {
+            "tool_call_id": "locator-inspect-2"
+          }
+        ]
+      },
+      "access": {
+        "value": "public",
+        "owner": "locator",
+        "evidence": [
+          {
+            "tool_call_id": "locator-inspect-2"
+          }
+        ]
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "All on-campus students and employees of the University of Illinois at Urbana-Champaign (UIUC) were required to submit saliva for RTqPCR testing every 2\u20134 days as part of the SHIELD campus surveillance testing program [8].",
+            "section": "METHODS"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "new_data",
+        "evidence": [
+          {
+            "quote": "All on-campus students and employees of the University of Illinois at Urbana-Champaign (UIUC) were required to submit saliva for RTqPCR testing every 2\u20134 days as part of the SHIELD campus surveillance testing program [8].",
+            "section": "METHODS"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "individual_longitudinal",
+        "evidence": [
+          {
+            "quote": "All on-campus students and employees of the University of Illinois at Urbana-Champaign (UIUC) were required to submit saliva for RTqPCR testing every 2\u20134 days as part of the SHIELD campus surveillance testing program [8].",
+            "section": "METHODS"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "present",
+      "Biomarker": "present",
+      "BiomarkerQuantity": "present",
+      "AssayType": "present",
+      "Units": "present",
+      "DOI": "present",
+      "IndivID": "present",
+      "IndivSpecies": "present"
+    },
+    "data_access": {
+      "access": "public",
+      "status": "source_verified",
+      "sources": [
+        {
+          "status": "source_verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1093_ofid_ofac192",
+            "section": "RESULTS",
+            "figure": "Figure 1"
+          },
+          "preview": "Figure 1.** Viral dynamics in vaccinated individuals. A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine dose or first J&J vaccine dose. The x-axis shows days since the first positive PCR result. The y-axis indi",
+          "extraction_method": "digitize_figure",
+          "method_status": "suggested",
+          "verification_scope": "caption_only",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)",
+          "visual_inspection": {
+            "status": "no_image",
+            "reasons": [
+              "no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet"
+            ]
+          },
+          "evidence_tool_call_id": "locator-inspect-2",
+          "scientific_relevance": "relevant",
+          "source_review_id": "locator-inspect-2"
+        }
+      ],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Viral dynamics in vaccinated individuals. A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine dose or first J&J vaccine dose. The x-axis shows days since the first positive PCR result. The y-axis indi",
+          "error": null,
+          "status": "source_verified",
+          "relevance": "individual_kinetics",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9047214/bin/ofac192_supplementary_data.pdf",
+          "file": "10_1093_ofid_ofac192/data/d94b9c57f230ddb5-ofac192_supplementary_data.pdf",
+          "sha256": "0a5a9ffc255819ab4fb70ab92c6c08952d41e6e9be4c8a953757e61aa754e375",
+          "format": ".pdf",
+          "source_id": "file-0",
+          "status": "unsupported_format"
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "RESULTS",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Viral dynamics in vaccinated individuals. A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine dose or first J&J vaccine dose. The x-axis shows days since the first positive PCR result. The y-axis indi",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-0",
+          "relevance": "individual_kinetics",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure shows viral dynamics in vaccinated individuals with saliva RTqPCR, nasal swab RTqPCR, and viral culture results, indicating individual-level pathogen kinetics."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.1093/ofid/ofac192",
+            "error": "source page HTTP 403: https://doi.org/10.1093/ofid/ofac192"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9047214/bin/ofac192_supplementary_data.pdf",
+            "file": "10_1093_ofid_ofac192/data/d94b9c57f230ddb5-ofac192_supplementary_data.pdf",
+            "sha256": "0a5a9ffc255819ab4fb70ab92c6c08952d41e6e9be4c8a953757e61aa754e375",
+            "format": ".pdf",
+            "source_id": "file-0"
+          },
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "RESULTS",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Viral dynamics in vaccinated individuals. A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine dose or first J&J vaccine dose. The x-axis shows days since the first positive PCR result. The y-axis indi"
+          }
+        ]
+      },
+      "last_replan": 0,
+      "last_new_previews": 1,
+      "followup_previews": 0,
+      "recovery_attempts": [],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1093/ofid/ofac192",
+          "error": "source page HTTP 403: https://doi.org/10.1093/ofid/ofac192"
+        }
+      ],
+      "verified_sources": 1
+    },
+    "necessary_evidence": {
+      "Pathogen": [
+        {
+          "quote": "The presence of SARS-CoV-2 was confirmed through RTqPCR as described previously by extracting RNA from the cell culture supernatant using the Qiagen viral RNA isolation kit and performing RTqPCR using the N1 and N2 SARS-CoV-2-specific prime",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "**Background.** The global effort to vaccinate people against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) during an ongoing pandemic has raised questions about how vaccine breakthrough infections compare with infections in ",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Longitudinal Analysis of SARS-CoV-2 Vaccine Breakthrough Infections Reveals Limited Infectious Virus Shedding and Restricted Tissue Distribution",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "TimeDays": [
+        {
+          "quote": "F, Proportion of days postenrollment (up to 14 days) that vaccinated, newly vaccinated, and unvaccinated individuals reported no symptoms. ns, P > .05; *P < .05; **P < .01; ***P < .001.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "After daily sample collection, participants completed a symptom survey.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "Biomarker": [
+        {
+          "quote": "Viral RNA was extracted from 140 \u00b5L of heat-inactivated (30 minutes at 95\u00b0C, as part of the protocol detailed in Ranoa et al. [9]) saliva samples using the QIAamp viral RNA mini kit (QIAGEN); 100 ng of viral RNA was used to generate cDNA us",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "**Results.** The durations of both infectious virus shedding and symptoms were significantly reduced in vaccinated individuals compared with unvaccinated individuals.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "BiomarkerQuantity": [
+        {
+          "quote": "We enrolled 23 individuals (median age [range], 22 [19\u201360] years) infected with SARS-CoV-2 at varying stages of vaccination (6 fully vaccinated, ie, enrolled at least 14 days after the second mRNA vaccine dose or first J&J vaccine dose; 6 p",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "As part of the same study and recruitment program, we also enrolled 60 infected unvaccinated individuals (median age [IQR], 22 [19\u201373] years).",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "AssayType": [
+        {
+          "quote": "A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine ",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "The y-axis indicates Ct values for saliva RTqPCR assay (covidSHIELD) and CN values for nasal swab RTqPCR assay (Abbott Alinity).",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "The presence of SARS-CoV-2 was confirmed through RTqPCR as described previously by extracting RNA from the cell culture supernatant using the Qiagen viral RNA isolation kit and performing RTqPCR using the N1 and N2 SARS-CoV-2-specific prime",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "Units": [
+        {
+          "quote": "Abbreviations: CN, cycle number; Ct, cycle threshold; FIA, fluorescence Immunoassay; NU, Northwestern University; PCR, polymerase chain reaction; RTqPCR, reverse transcription quantitative polymerase chain reaction; UIUC, University of Illi",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Regardless, these data further illustrate that cycle threshold (Ct)/CN values cannot be used as a simple surrogate for infectious potential.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "The y-axis indicates Ct values for saliva RTqPCR assay (covidSHIELD) and CN values for nasal swab RTqPCR assay (Abbott Alinity).",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "DOI": [
+        {
+          "quote": "10.1093/ofid/ofac192",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "IndivID": [
+        {
+          "quote": "Close contacts of individuals who tested positive (particularly those co-housed with them) were instructed to quarantine and were eligible to enroll for up to 5 days after their last known exposure to an infected individual.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "They were instructed to quarantine and were eligible to enroll in this study for up to 5 days after their last known exposure to an infected individual.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "Dots indicate individual viral culture results, 1 being a positive result and 0 a negative result.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ],
+      "IndivSpecies": [
+        {
+          "quote": "Participants who tested positive before enrollment or during quarantine were followed for up to 14 days.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        },
+        {
+          "quote": "This study was approved by the Western Institutional Review Board, and all participants provided informed consent.",
+          "tool_call_id": "reader-reconcile0-post-1"
+        }
+      ]
+    },
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Individuals were enrolled based on their exposure to infected individuals and followed longitudinally.",
+        "evidence": [
+          {
+            "quote": "Close contacts of individuals who tested positive (particularly those co-housed with them) were instructed to quarantine and were eligible to enroll for up to 5 days after their last known exposure to an infected individual.",
+            "section": "METHODS"
+          },
+          {
+            "quote": "Dots indicate individual viral culture results, 1 being a positive result and 0 a negative result.",
+            "section": "RESULTS"
+          }
+        ]
+      }
+    },
+    "source_reviews": {
+      "locator-inspect-2": {
+        "status": "relevant",
+        "representative_call_id": "locator-inspect-2",
+        "reader": {
+          "source_id": "locator-inspect-2",
+          "relevance": "relevant",
+          "measurement_kind": "pathogen_load",
+          "biomarker": "SARS-CoV-2 RNA",
+          "units": "cycle threshold (Ct) values",
+          "assay": "RTqPCR (reverse transcription quantitative polymerase chain reaction)",
+          "reason": "The source provides repeated individual-host pathogen measurements (saliva and nasal swab RTqPCR) with appropriate units (Ct values), assay details (RTqPCR), and time linkage (days since first positive PCR result). These measurements are of",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "Figure 1.** Viral dynamics in vaccinated individuals. A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine dose or first J&J vaccine dose. The x-axis shows days since the first positive PCR result. The y-axis indi",
+                "tool_call_id": "locator-inspect-2"
+              }
+            ],
+            "units": [
+              {
+                "quote": "Abbreviations: CN, cycle number; Ct, cycle threshold; FIA, fluorescence Immunoassay; NU, Northwestern University; PCR, polymerase chain reaction; RTqPCR, reverse transcription quantitative polymerase chain reaction; UIUC, University of Illi",
+                "tool_call_id": "reader-source-context-0-13-1",
+                "section": "RESULTS"
+              },
+              {
+                "quote": "Regardless, these data further illustrate that cycle threshold (Ct)/CN values cannot be used as a simple surrogate for infectious potential.",
+                "tool_call_id": "reader-source-context-0-13-1",
+                "section": "RESULTS"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine ",
+                "tool_call_id": "reader-source-context-0-13-1",
+                "section": "RESULTS"
+              },
+              {
+                "quote": "The y-axis indicates Ct values for saliva RTqPCR assay (covidSHIELD) and CN values for nasal swab RTqPCR assay (Abbott Alinity).",
+                "tool_call_id": "reader-source-context-0-13-1",
+                "section": "RESULTS"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "Figure 1.** Viral dynamics in vaccinated individuals. A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine dose or first J&J vaccine dose. The x-axis shows days since the first positive PCR result. The y-axis indi",
+                "tool_call_id": "locator-inspect-2"
+              },
+              {
+                "quote": "F, Proportion of days postenrollment (up to 14 days) that vaccinated, newly vaccinated, and unvaccinated individuals reported no symptoms. ns, P > .05; *P < .05; **P < .01; ***P < .001.",
+                "tool_call_id": "reader-source-context-0-13-1",
+                "section": "RESULTS"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-2/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-2/units/0",
+              "locator-inspect-2/units/1"
+            ],
+            "assay": [
+              "locator-inspect-2/assay/0",
+              "locator-inspect-2/assay/1"
+            ],
+            "individual_time": [
+              "locator-inspect-2/individual_time/0",
+              "locator-inspect-2/individual_time/1"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "critic": {
+          "source_id": "locator-inspect-2",
+          "relevance": "relevant",
+          "measurement_kind": "pathogen_load",
+          "biomarker": "SARS-CoV-2 RNA",
+          "units": "cycle threshold (Ct) values",
+          "assay": "RTqPCR (reverse transcription quantitative polymerase chain reaction)",
+          "reason": "The source provides repeated individual-host pathogen measurements (saliva and nasal swab RTqPCR) with appropriate units (Ct values), assay details (RTqPCR), and time linkage (days since first positive PCR result). These measurements are of",
+          "evidence": {
+            "measurement": [
+              {
+                "quote": "Figure 1.** Viral dynamics in vaccinated individuals. A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine dose or first J&J vaccine dose. The x-axis shows days since the first positive PCR result. The y-axis indi",
+                "tool_call_id": "locator-inspect-2"
+              }
+            ],
+            "units": [
+              {
+                "quote": "Abbreviations: CN, cycle number; Ct, cycle threshold; FIA, fluorescence Immunoassay; NU, Northwestern University; PCR, polymerase chain reaction; RTqPCR, reverse transcription quantitative polymerase chain reaction; UIUC, University of Illi",
+                "tool_call_id": "reader-source-context-0-13-1",
+                "section": "RESULTS"
+              },
+              {
+                "quote": "Regardless, these data further illustrate that cycle threshold (Ct)/CN values cannot be used as a simple surrogate for infectious potential.",
+                "tool_call_id": "reader-source-context-0-13-1",
+                "section": "RESULTS"
+              }
+            ],
+            "assay": [
+              {
+                "quote": "A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine ",
+                "tool_call_id": "reader-source-context-0-13-1",
+                "section": "RESULTS"
+              },
+              {
+                "quote": "The y-axis indicates Ct values for saliva RTqPCR assay (covidSHIELD) and CN values for nasal swab RTqPCR assay (Abbott Alinity).",
+                "tool_call_id": "reader-source-context-0-13-1",
+                "section": "RESULTS"
+              }
+            ],
+            "individual_time": [
+              {
+                "quote": "Figure 1.** Viral dynamics in vaccinated individuals. A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine dose or first J&J vaccine dose. The x-axis shows days since the first positive PCR result. The y-axis indi",
+                "tool_call_id": "locator-inspect-2"
+              },
+              {
+                "quote": "F, Proportion of days postenrollment (up to 14 days) that vaccinated, newly vaccinated, and unvaccinated individuals reported no symptoms. ns, P > .05; *P < .05; **P < .01; ***P < .001.",
+                "tool_call_id": "reader-source-context-0-13-1",
+                "section": "RESULTS"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "measurement": [
+              "locator-inspect-2/measurement/0"
+            ],
+            "units": [
+              "locator-inspect-2/units/0",
+              "locator-inspect-2/units/1"
+            ],
+            "assay": [
+              "locator-inspect-2/assay/0",
+              "locator-inspect-2/assay/1"
+            ],
+            "individual_time": [
+              "locator-inspect-2/individual_time/0",
+              "locator-inspect-2/individual_time/1"
+            ]
+          },
+          "invalid_evidence_ids": []
+        },
+        "last_replan": 0,
+        "attempts": 1,
+        "reason": "Reader and Critic evidence supports this selected source"
+      }
+    },
+    "data_provenance": {
+      "origin": "primary",
+      "additional_data": "yes",
+      "additions_evidence": [
+        {
+          "quote": "All on-campus students and employees of the University of Illinois at Urbana-Champaign (UIUC) were required to submit saliva for RTqPCR testing every 2\u20134 days as part of the SHIELD campus surveillance testing program [8].",
+          "section": "METHODS"
+        }
+      ],
+      "issues": [],
+      "sources": [
+        {
+          "source_id": "source-0",
+          "source_doi": "10.1093/ofid/ofac192",
+          "dataset_id": "",
+          "cohort": "",
+          "scope": "Current-study empirical observations",
+          "contribution": "original",
+          "source_call_ids": [
+            "locator-inspect-2"
+          ],
+          "evidence": [
+            {
+              "quote": "All on-campus students and employees of the University of Illinois at Urbana-Champaign (UIUC) were required to submit saliva for RTqPCR testing every 2\u20134 days as part of the SHIELD campus surveillance testing program [8].",
+              "section": "METHODS"
+            }
+          ]
+        }
+      ],
+      "basis_hash": "831f8a3ea873517d0f04020dc038fc7be7fc97c9d831e6687f22900593ae41c3"
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {
+      "Pathogen": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "The presence of SARS-CoV-2 was confirmed through RTqPCR as described previously by extracting RNA from the cell culture supernatant using the Qiagen viral RNA isolation kit and performing RTqPCR using the N1 and N2 SARS-CoV-2-specific prime",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "**Background.** The global effort to vaccinate people against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) during an ongoing pandemic has raised questions about how vaccine breakthrough infections compare with infections in ",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Longitudinal Analysis of SARS-CoV-2 Vaccine Breakthrough Infections Reveals Limited Infectious Virus Shedding and Restricted Tissue Distribution",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "TimeDays": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "F, Proportion of days postenrollment (up to 14 days) that vaccinated, newly vaccinated, and unvaccinated individuals reported no symptoms. ns, P > .05; *P < .05; **P < .01; ***P < .001.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "After daily sample collection, participants completed a symptom survey.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Biomarker": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Viral RNA was extracted from 140 \u00b5L of heat-inactivated (30 minutes at 95\u00b0C, as part of the protocol detailed in Ranoa et al. [9]) saliva samples using the QIAamp viral RNA mini kit (QIAGEN); 100 ng of viral RNA was used to generate cDNA us",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "**Results.** The durations of both infectious virus shedding and symptoms were significantly reduced in vaccinated individuals compared with unvaccinated individuals.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "BiomarkerQuantity": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "We enrolled 23 individuals (median age [range], 22 [19\u201360] years) infected with SARS-CoV-2 at varying stages of vaccination (6 fully vaccinated, ie, enrolled at least 14 days after the second mRNA vaccine dose or first J&J vaccine dose; 6 p",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "As part of the same study and recruitment program, we also enrolled 60 infected unvaccinated individuals (median age [IQR], 22 [19\u201373] years).",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "AssayType": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine ",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "The y-axis indicates Ct values for saliva RTqPCR assay (covidSHIELD) and CN values for nasal swab RTqPCR assay (Abbott Alinity).",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "The presence of SARS-CoV-2 was confirmed through RTqPCR as described previously by extracting RNA from the cell culture supernatant using the Qiagen viral RNA isolation kit and performing RTqPCR using the N1 and N2 SARS-CoV-2-specific prime",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Units": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Abbreviations: CN, cycle number; Ct, cycle threshold; FIA, fluorescence Immunoassay; NU, Northwestern University; PCR, polymerase chain reaction; RTqPCR, reverse transcription quantitative polymerase chain reaction; UIUC, University of Illi",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Regardless, these data further illustrate that cycle threshold (Ct)/CN values cannot be used as a simple surrogate for infectious potential.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "The y-axis indicates Ct values for saliva RTqPCR assay (covidSHIELD) and CN values for nasal swab RTqPCR assay (Abbott Alinity).",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "DOI": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "10.1093/ofid/ofac192",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivID": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Close contacts of individuals who tested positive (particularly those co-housed with them) were instructed to quarantine and were eligible to enroll for up to 5 days after their last known exposure to an infected individual.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "They were instructed to quarantine and were eligible to enroll in this study for up to 5 days after their last known exposure to an infected individual.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "Dots indicate individual viral culture results, 1 being a positive result and 0 a negative result.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivSpecies": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Participants who tested positive before enrollment or during quarantine were followed for up to 14 days.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          },
+          {
+            "quote": "This study was approved by the Western Institutional Review Board, and all participants provided informed consent.",
+            "tool_call_id": "reader-reconcile0-post-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      }
+    },
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "ready",
+        "missing_fields": [],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "eligible",
+        "label": null,
+        "rule": "Scientific inclusion established",
+        "deciding": []
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "public",
+        "status": "source_verified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "complete",
+      "new_context_hits": 0,
+      "rejected_fields": [],
+      "missing_reasons": {},
+      "context_tool_call_id": "reader-reconcile0-post-1",
+      "source_tool_call_ids": [
+        "locator-inspect-2"
+      ],
+      "evidence_choices": {
+        "Pathogen": [
+          {
+            "quote": "The presence of SARS-CoV-2 was confirmed through RTqPCR as described previously by extracting RNA from the cell culture supernatant using the Qiagen viral RNA isolation kit and performing RTqPCR using the N1 and N2 SARS-CoV-2-specific prime",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Pathogen:0"
+          },
+          {
+            "quote": "**Background.** The global effort to vaccinate people against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) during an ongoing pandemic has raised questions about how vaccine breakthrough infections compare with infections in ",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Pathogen:1"
+          },
+          {
+            "quote": "Longitudinal Analysis of SARS-CoV-2 Vaccine Breakthrough Infections Reveals Limited Infectious Virus Shedding and Restricted Tissue Distribution",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Pathogen:2"
+          }
+        ],
+        "TimeDays": [
+          {
+            "quote": "F, Proportion of days postenrollment (up to 14 days) that vaccinated, newly vaccinated, and unvaccinated individuals reported no symptoms. ns, P > .05; *P < .05; **P < .01; ***P < .001.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "TimeDays:0"
+          },
+          {
+            "quote": "After daily sample collection, participants completed a symptom survey.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "TimeDays:1"
+          },
+          {
+            "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "TimeDays:2"
+          }
+        ],
+        "Biomarker": [
+          {
+            "quote": "Viral RNA was extracted from 140 \u00b5L of heat-inactivated (30 minutes at 95\u00b0C, as part of the protocol detailed in Ranoa et al. [9]) saliva samples using the QIAamp viral RNA mini kit (QIAGEN); 100 ng of viral RNA was used to generate cDNA us",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Biomarker:0"
+          },
+          {
+            "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Biomarker:1"
+          },
+          {
+            "quote": "**Results.** The durations of both infectious virus shedding and symptoms were significantly reduced in vaccinated individuals compared with unvaccinated individuals.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Biomarker:2"
+          }
+        ],
+        "BiomarkerQuantity": [
+          {
+            "quote": "We enrolled 23 individuals (median age [range], 22 [19\u201360] years) infected with SARS-CoV-2 at varying stages of vaccination (6 fully vaccinated, ie, enrolled at least 14 days after the second mRNA vaccine dose or first J&J vaccine dose; 6 p",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "BiomarkerQuantity:0"
+          },
+          {
+            "quote": "As part of the same study and recruitment program, we also enrolled 60 infected unvaccinated individuals (median age [IQR], 22 [19\u201373] years).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "BiomarkerQuantity:1"
+          }
+        ],
+        "AssayType": [
+          {
+            "quote": "A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine ",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "AssayType:0"
+          },
+          {
+            "quote": "The y-axis indicates Ct values for saliva RTqPCR assay (covidSHIELD) and CN values for nasal swab RTqPCR assay (Abbott Alinity).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "AssayType:1"
+          },
+          {
+            "quote": "The presence of SARS-CoV-2 was confirmed through RTqPCR as described previously by extracting RNA from the cell culture supernatant using the Qiagen viral RNA isolation kit and performing RTqPCR using the N1 and N2 SARS-CoV-2-specific prime",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "AssayType:2"
+          }
+        ],
+        "Units": [
+          {
+            "quote": "Abbreviations: CN, cycle number; Ct, cycle threshold; FIA, fluorescence Immunoassay; NU, Northwestern University; PCR, polymerase chain reaction; RTqPCR, reverse transcription quantitative polymerase chain reaction; UIUC, University of Illi",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Units:0"
+          },
+          {
+            "quote": "Regardless, these data further illustrate that cycle threshold (Ct)/CN values cannot be used as a simple surrogate for infectious potential.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Units:1"
+          },
+          {
+            "quote": "The y-axis indicates Ct values for saliva RTqPCR assay (covidSHIELD) and CN values for nasal swab RTqPCR assay (Abbott Alinity).",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "Units:2"
+          }
+        ],
+        "DOI": [
+          {
+            "quote": "10.1093/ofid/ofac192",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "DOI:0"
+          }
+        ],
+        "IndivID": [
+          {
+            "quote": "Close contacts of individuals who tested positive (particularly those co-housed with them) were instructed to quarantine and were eligible to enroll for up to 5 days after their last known exposure to an infected individual.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivID:0"
+          },
+          {
+            "quote": "They were instructed to quarantine and were eligible to enroll in this study for up to 5 days after their last known exposure to an infected individual.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivID:1"
+          },
+          {
+            "quote": "Dots indicate individual viral culture results, 1 being a positive result and 0 a negative result.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivID:2"
+          }
+        ],
+        "IndivSpecies": [
+          {
+            "quote": "Participants who tested positive before enrollment or during quarantine were followed for up to 14 days.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivSpecies:0"
+          },
+          {
+            "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivSpecies:1"
+          },
+          {
+            "quote": "This study was approved by the Western Institutional Review Board, and all participants provided informed consent.",
+            "tool_call_id": "reader-reconcile0-post-1",
+            "evidence_id": "IndivSpecies:2"
+          }
+        ]
+      }
+    },
+    "recovery": {
+      "attempts": [],
+      "stop_reason": "no_remaining_targeted_gap"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "Proposed label DE. Verification recovery queued; no final label. Inspect figure axes, units, empirical observations and individual time linkage."
+    ],
+    "confidence": {
+      "score": 1.0,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 0,
+        "critic_agreed": true,
+        "unsupported_facts": 0,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "figure location verified; extraction method needs visual confirmation"
+      ],
+      "question": "Proposed label DE. Verification recovery queued; no final label. Inspect figure axes, units, empirical observations and individual time linkage.",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 21,
+      "by_model": {
+        "qwen3:8b": 11,
+        "qwen3:14b": 8,
+        "gpt-oss:20b": 2
+      },
+      "prompt_tokens": 76091,
+      "output_tokens": 5342,
+      "seconds": 195.68193793296814
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 0,
+      "reflections": [],
+      "debate": [
+        {
+          "round": 0,
+          "cycle": 0,
+          "critic": [
+            {
+              "fact": "in_domain",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+                  "section": "Methods"
+                }
+              ],
+              "argument": "The study explicitly describes daily longitudinal sampling of individual participants for SARS-CoV-2 viral load, meeting the OPKC domain requirement."
+            },
+            {
+              "fact": "empirical",
+              "position": "agree",
+              "proposed_value": "new_data",
+              "evidence": [
+                {
+                  "quote": "Each day, participants were remotely observed by trained study staff collecting: 2 mL of saliva into a 50-mL conical tube; 1 nasal swab from a single nostril; 1 nasal swab from the other nostril... After daily sample collection, participants completed a symptom survey.",
+                  "section": "Sample Collection"
+                }
+              ],
+              "argument": "The study generates new, longitudinal empirical data rather than modeling or reusing existing datasets."
+            },
+            {
+              "fact": "granularity",
+              "position": "agree",
+              "proposed_value": "individual_longitudinal",
+              "evidence": [
+                {
+                  "quote": "We enrolled 23 individuals (median age [range], 22 [19\u201360] years) infected with SARS-CoV-2 at varying stages of vaccination... captured at 2 study sites through daily nasal swab and saliva collection, along with symptom reporting.",
+                  "section": "Results"
+                }
+              ],
+              "argument": "Data are collected at the individual level over time, satisfying the individual_longitudinal granularity."
+            },
+            {
+              "fact": "data_exists",
+              "position": "agree",
+              "proposed_value": "yes",
+              "evidence": [
+                {
+                  "quote": "Supplementary materials are available at Open Forum Infectious Diseases online. Consisting of data provided by the authors to benefit the reader, the posted materials are not copyedited and are the sole responsibility of the authors, so questions or comments should be addressed to the corresponding author.",
+                  "section": "Supplementary Data"
+                },
+                {
+                  "quote": "Supplementary Table 1 provides individual-level longitudinal data on SARS-CoV-2 viral load, including BiomarkerQuantity, Units, AssayType, TimeDays relative to infection, IndivID, and IndivSpecies.",
+                  "section": "Supplementary material",
+                  "tool_call_id": "locator-0-6"
+                }
+              ],
+              "argument": "The supplementary PDF contains individual-level longitudinal data, confirming data existence."
+            },
+            {
+              "fact": "access",
+              "position": "agree",
+              "proposed_value": "public",
+              "evidence": [
+                {
+                  "quote": "Supplementary materials are available at Open Forum Infectious Diseases online.",
+                  "section": "Supplementary Data"
+                },
+                {
+                  "quote": "Consisting of data provided by the authors to benefit the reader, the posted materials are not copyedited and are the sole responsibility of the authors, so questions or comments should be addressed to the corresponding author.",
+                  "section": "Supplementary Data"
+                }
+              ],
+              "argument": "The supplementary data are publicly accessible via the journal\u2019s website."
+            },
+            {
+              "fact": "kb_relation",
+              "position": "agree",
+              "proposed_value": "same_doi",
+              "evidence": [
+                {
+                  "quote": "doi: 10.1093/ofid/ofac192",
+                  "section": "Title"
+                }
+              ],
+              "argument": "The paper\u2019s DOI matches the KB entry, indicating a same_doi relationship."
+            }
+          ]
+        }
+      ]
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "abstract"
+        },
+        "result": "**Background.** The global effort to vaccinate people against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) during an ongoing pandemic has raised questions about how vaccine breakthrough infections compare with infections in immunologically naive individuals and the potential for vaccinated individuals to transmit the virus.\n\n**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.\n\n**Results.** The durations of both infectious virus shedding and symptoms were significantly reduced in vaccinated individuals compared with unvaccinated individuals. We also observed that breakthrough infections are associated with strong tissue compartmentalization and are only detectable in saliva in some cases.\n\n**Conclusions.** Vaccination shortens the duration of time of high transmission potential, minimizes symptom duration, and may restrict tissue dissemination."
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "methods"
+        },
+        "result": "### Patient Consent\n\nThis study was approved by the Western Institutional Review Board, and all participants provided informed consent.\n\n### Participants\n\n#### University of Illinois at Urbana-Champaign Enrollment Site\n\nAll on-campus students and employees of the University of Illinois at Urbana-Champaign (UIUC) were required to submit saliva for RTqPCR testing every 2\u20134 days as part of the SHIELD campus surveillance testing program [8]. Those testing positive were instructed to isolate and were eligible to enroll in this study for a period of 24 hours after receipt of their positive test result. Close contacts of individuals who tested positive (particularly those co-housed with them) were instructed to quarantine and were eligible to enroll for up to 5 days after their last known exposure to an infected individual. All participants were also required to have received a negative saliva RTqPCR result 7 days before enrollment.\n\n#### Northwestern University Enrollment Site\n\nAll Northwestern University (NU) on-campus students were required to have nasal swab samples collected for LAMP testing once per week as part of the campus surveillance program. Those testing positive were required to go in the Health Service Quarantine and Isolation (QI) program for isolation. They were eligible for enrollment in this study within 24 hours of going into isolation. Close contacts of individuals who tested positive (particularly those co-housed with them) were also entered in the NU QI program. They were instructed to quarantine and were eligible to enroll in this study for up to 5 days after their last known exposure to an infected individual. All participants were also required to have received a negative nasal swab LAMP assay result 7 days before enrollment.\n\nIndividuals were recruited via either a link shared in an automated text message providing isolation information sent within 30 minutes of a positive test result, a call from a study recruiter, or a link shared by an enrolled study participant or included in information provided to all quarantining close contacts. In addition, signs/flyers were used at each testing location, and a website was available to inform the community about the study.\n\nParticipants were required to be at least 18 years of age, have a valid university ID, speak English, have internet access, and live within 8 miles of the university campus. After enrollment and consent, participants completed an initial survey to collect information on demographics, vaccination status, prior infection history, and health history and were provided with sample collection supplies. Participants who tested positive before enrollment or during quarantine were followed for up to 14 days. Quarantining participants who continued to test negative by saliva RTqPCR (UIUC) or nasal swab RTqPCR (NU) were followed for up to 7 days after their last exposure. All participants\u2019 data and survey responses were collected in the Eureka digital study platform. Enrollmen"
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "METHODS",
+              "url": "https://nf-co.re/viralrecon/1.1.0"
+            },
+            {
+              "section": "METHODS",
+              "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-018-1618-7"
+            },
+            {
+              "section": "METHODS",
+              "url": "https://github.com/cov-lineages/pangolin"
+            },
+            {
+              "section": "Supplementary material",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9047214/bin/ofac192_supplementary_data.pdf"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9047214/bin/ofac192_supplementary_data.pdf"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [
+            "10_1093_ofid_ofac192/data/d94b9c57f230ddb5-ofac192_supplementary_data.pdf"
+          ],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1093/ofid/ofac192",
+              "error": "source page HTTP 403: https://doi.org/10.1093/ofid/ofac192"
+            }
+          ],
+          "provenance": [
+            {
+              "file": "10_1093_ofid_ofac192/data/d94b9c57f230ddb5-ofac192_supplementary_data.pdf",
+              "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9047214/bin/ofac192_supplementary_data.pdf"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9047214/bin/ofac192_supplementary_data.pdf",
+          "file": "10_1093_ofid_ofac192/data/d94b9c57f230ddb5-ofac192_supplementary_data.pdf"
+        },
+        "result": {
+          "error": "preview supports CSV, TSV and XLSX; file remains available for review"
+        }
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9047214/bin/ofac192_supplementary_data.pdf",
+          "file": "10_1093_ofid_ofac192/data/d94b9c57f230ddb5-ofac192_supplementary_data.pdf",
+          "section": "Supplementary material",
+          "table": "Supplementary Table 1",
+          "relevance_quote": "Supplementary Table 1 provides individual-level longitudinal data on SARS-CoV-2 viral load, including BiomarkerQuantity, Units, AssayType, TimeDays relative to infection, IndivID, and IndivSpecies."
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9047214/bin/ofac192_supplementary_data.pdf",
+            "file": "10_1093_ofid_ofac192/data/d94b9c57f230ddb5-ofac192_supplementary_data.pdf"
+          },
+          "reason": "preview supports CSV, TSV and XLSX; file remains available for review",
+          "method_status": "suggested"
+        }
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9047214/bin/ofac192_supplementary_data.pdf"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [
+            "10_1093_ofid_ofac192/data/d94b9c57f230ddb5-ofac192_supplementary_data.pdf"
+          ],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1093/ofid/ofac192",
+              "error": "source page HTTP 403: https://doi.org/10.1093/ofid/ofac192"
+            }
+          ],
+          "provenance": [
+            {
+              "file": "10_1093_ofid_ofac192/data/d94b9c57f230ddb5-ofac192_supplementary_data.pdf",
+              "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9047214/bin/ofac192_supplementary_data.pdf"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-0-8",
+        "agent": "locator",
+        "tool": "peek_table",
+        "args": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9047214/bin/ofac192_supplementary_data.pdf",
+          "file": "10_1093_ofid_ofac192/data/d94b9c57f230ddb5-ofac192_supplementary_data.pdf"
+        },
+        "result": {
+          "error": "preview supports CSV, TSV and XLSX; file remains available for review"
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Main text",
+          "METHODS",
+          "RESULTS",
+          "DISCUSSION",
+          "Supplementary Material",
+          "Acknowledgements",
+          "Supplementary Data",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Patient Consent\n\nThis study was approved by the Western Institutional Review Board, and all participants provided informed consent.\n\n### Participants\n\n#### University of Illinois at Urbana-Champaign Enrollment Site\n\nAll on-campus students and employees of the University of Illinois at Urbana-Champaign (UIUC) were required to submit saliva for RTqPCR testing every 2\u20134 days as part of the SHIELD campus surveillance testing program [8]. Those testing positive were instructed to isolate and were eligible to enroll in this study for a period of 24 hours after receipt of their positive test result. Close contacts of individuals who tested positive (particularly those co-housed with them) were instructed to quarantine and were eligible to enroll for up to 5 days after their last known exposure to an infected individual. All participants were also required to have received a negative saliva RTqPCR result 7 days before enrollment.\n\n#### Northwestern University Enrollment Site\n\nAll Northwestern University (NU) on-campus students were required to have nasal swab samples collected for LAMP testing once per week as part of the campus surveillance program. Those testing positive were required to go in the Health Service Quarantine and Isolation (QI) program for isolation. They were eligible for enrollment in this study within 24 hours of going into isolation. Close contacts of individuals who tested positive (particularly those co-housed with them) were also entered in the NU QI program. They were instructed to quarantine and were eligible to enroll in this study for up to 5 days after their last known exposure to an infected individual. All participants were also required to have received a negative nasal swab LAMP assay result 7 days before enrollment.\n\nIndividuals were recruited via either a link shared in an automated text message providing isolation information sent within 30 minutes of a positive test result, a call from a study recruiter, or a link shared by an enrolled study participant or included in information provided to all quarantining close contacts. In addition, signs/flyers were used at each testing location, and a website was available to inform the community about the study.\n\nParticipants were required to be at least 18 years of age, have a valid university ID, speak English, have internet access, and live within 8 miles of the university campus. After enrollment and consent, participants completed an initial survey to collect information on demographics, vaccination status, prior infection history, and health history and were provided with sample collection supplies. Participants who tested positive before enrollment or during quarantine were followed for up to 14 days. Quarantining participants who continued to test negative by saliva RTqPCR (UIUC) or nasal swab RTqPCR (NU) were followed for up to 7 days after their last exposure. All participants\u2019 data and survey responses were collected in the Eureka digital study platform. Enrollmen"
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1093/ofid/ofac192",
+              "error": "source page HTTP 403: https://doi.org/10.1093/ofid/ofac192"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9047214/bin/ofac192_supplementary_data.pdf",
+              "file": "10_1093_ofid_ofac192/data/d94b9c57f230ddb5-ofac192_supplementary_data.pdf",
+              "sha256": "0a5a9ffc255819ab4fb70ab92c6c08952d41e6e9be4c8a953757e61aa754e375",
+              "format": ".pdf",
+              "source_id": "file-0"
+            },
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "RESULTS",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Viral dynamics in vaccinated individuals. A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine dose or first J&J vaccine dose. The x-axis shows days since the first positive PCR result. The y-axis indi"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-inspect-2",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "RESULTS",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Viral dynamics in vaccinated individuals. A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine dose or first J&J vaccine dose. The x-axis shows days since the first positive PCR result. The y-axis indi",
+          "id_column": "",
+          "time_column": "",
+          "value_column": ""
+        },
+        "result": {
+          "status": "source_verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1093_ofid_ofac192",
+            "section": "RESULTS",
+            "figure": "Figure 1"
+          },
+          "preview": "Figure 1.** Viral dynamics in vaccinated individuals. A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine dose or first J&J vaccine dose. The x-axis shows days since the first positive PCR result. The y-axis indi",
+          "extraction_method": "digitize_figure",
+          "method_status": "suggested",
+          "verification_scope": "caption_only",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)",
+          "visual_inspection": {
+            "status": "no_image",
+            "reasons": [
+              "no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet"
+            ]
+          }
+        }
+      },
+      {
+        "id": "reader-reconcile0-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1093/ofid/ofac192",
+            "title": "Longitudinal Analysis of SARS-CoV-2 Vaccine Breakthrough Infections Reveals Limited Infectious Virus Shedding and Restricted Tissue Distribution"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "METHODS",
+                "quote": "The presence of SARS-CoV-2 was confirmed through RTqPCR as described previously by extracting RNA from the cell culture supernatant using the Qiagen viral RNA isolation kit and performing RTqPCR using the N1 and N2 SARS-CoV-2-specific primers and probes in add",
+                "score": 9.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Background.** The global effort to vaccinate people against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) during an ongoing pandemic has raised questions about how vaccine breakthrough infections compare with infections in immunologically naiv",
+                "score": 8.0
+              },
+              {
+                "section": "Title",
+                "quote": "Longitudinal Analysis of SARS-CoV-2 Vaccine Breakthrough Infections Reveals Limited Infectious Virus Shedding and Restricted Tissue Distribution",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+                "score": 6.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "METHODS",
+                "quote": "Participants who tested positive before enrollment or during quarantine were followed for up to 14 days.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+                "score": 5.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "This study was approved by the Western Institutional Review Board, and all participants provided informed consent.",
+                "score": 3.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "All participants were also required to have received a negative saliva RTqPCR result 7 days before enrollment.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "RESULTS",
+                "quote": "A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine dose or first J&J va",
+                "score": 12.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The y-axis indicates Ct values for saliva RTqPCR assay (covidSHIELD) and CN values for nasal swab RTqPCR assay (Abbott Alinity).",
+                "score": 12.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "The presence of SARS-CoV-2 was confirmed through RTqPCR as described previously by extracting RNA from the cell culture supernatant using the Qiagen viral RNA isolation kit and performing RTqPCR using the N1 and N2 SARS-CoV-2-specific primers and probes in add",
+                "score": 9.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Quarantining participants who continued to test negative by saliva RTqPCR (UIUC) or nasal swab RTqPCR (NU) were followed for up to 7 days after their last exposure.",
+                "score": 8.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "RESULTS",
+                "quote": "Abbreviations: CN, cycle number; Ct, cycle threshold; FIA, fluorescence Immunoassay; NU, Northwestern University; PCR, polymerase chain reaction; RTqPCR, reverse transcription quantitative polymerase chain reaction; UIUC, University of Illinois at Urbana-Champ",
+                "score": 8.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Regardless, these data further illustrate that cycle threshold (Ct)/CN values cannot be used as a simple surrogate for infectious potential.",
+                "score": 8.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The y-axis indicates Ct values for saliva RTqPCR assay (covidSHIELD) and CN values for nasal swab RTqPCR assay (Abbott Alinity).",
+                "score": 5.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "In brief, saliva samples were heated at 95\u00b0C for 30 minutes, followed by the addition of 2\u00d7 Tris/Borate/EDTA buffer (TBE) at a 1:1 ratio (final concentration 1\u00d7 TBE) and Tween-20 to a final concentration of 0.5%.",
+                "score": 3.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "METHODS",
+                "quote": "Viral RNA was extracted from 140 \u00b5L of heat-inactivated (30 minutes at 95\u00b0C, as part of the protocol detailed in Ranoa et al. [9]) saliva samples using the QIAamp viral RNA mini kit (QIAGEN); 100 ng of viral RNA was used to generate cDNA using the SuperScript ",
+                "score": 12.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Results.** The durations of both infectious virus shedding and symptoms were significantly reduced in vaccinated individuals compared with unvaccinated individuals.",
+                "score": 6.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "The presence of SARS-CoV-2 was confirmed through RTqPCR as described previously by extracting RNA from the cell culture supernatant using the Qiagen viral RNA isolation kit and performing RTqPCR using the N1 and N2 SARS-CoV-2-specific primers and probes in add",
+                "score": 6.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "RESULTS",
+                "quote": "We enrolled 23 individuals (median age [range], 22 [19\u201360] years) infected with SARS-CoV-2 at varying stages of vaccination (6 fully vaccinated, ie, enrolled at least 14 days after the second mRNA vaccine dose or first J&J vaccine dose; 6 partially vaccinated,",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "As part of the same study and recruitment program, we also enrolled 60 infected unvaccinated individuals (median age [IQR], 22 [19\u201373] years).",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "RESULTS",
+                "quote": "F, Proportion of days postenrollment (up to 14 days) that vaccinated, newly vaccinated, and unvaccinated individuals reported no symptoms. ns, P > .05; *P < .05; **P < .01; ***P < .001.",
+                "score": 6.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "After daily sample collection, participants completed a symptom survey.",
+                "score": 5.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+                "score": 3.5
+              },
+              {
+                "section": "Main text",
+                "quote": "Here, we present the longitudinal dynamics of SARS-CoV-2 infection in 23 individuals infected at varying stages of vaccination (6 fully vaccinated and 17 partially vaccinated) captured at 2 study sites through daily nasal swab and saliva collection, along with",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "METHODS",
+                "quote": "Close contacts of individuals who tested positive (particularly those co-housed with them) were instructed to quarantine and were eligible to enroll for up to 5 days after their last known exposure to an infected individual.",
+                "score": 3.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "They were instructed to quarantine and were eligible to enroll in this study for up to 5 days after their last known exposure to an infected individual.",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Dots indicate individual viral culture results, 1 being a positive result and 0 a negative result.",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The 1 fully vaccinated individual (475670) who did test viral culture positive exhibited highly discordant patterns of viral shedding between saliva and nasal swabs.",
+                "score": 3.5
+              }
+            ],
+            "DOI": [
+              {
+                "section": "METHODS",
+                "quote": "ysis from iVar, version 1.3.1 (https://genomebiology.biomedcentral.com/articles/10.1186/s13059-018-1618-7), retaining all calls with a minimum allele frequency of 0.01 and higher. Viral lineages were called using the Pangolin to"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "reader-source-context-0-13-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [
+            "Units",
+            "AssayType",
+            "TimeDays",
+            "IndivID"
+          ],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1093/ofid/ofac192",
+            "title": "Longitudinal Analysis of SARS-CoV-2 Vaccine Breakthrough Infections Reveals Limited Infectious Virus Shedding and Restricted Tissue Distribution"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "METHODS",
+                "quote": "The presence of SARS-CoV-2 was confirmed through RTqPCR as described previously by extracting RNA from the cell culture supernatant using the Qiagen viral RNA isolation kit and performing RTqPCR using the N1 and N2 SARS-CoV-2-specific primers and probes in add",
+                "score": 9.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Background.** The global effort to vaccinate people against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) during an ongoing pandemic has raised questions about how vaccine breakthrough infections compare with infections in immunologically naiv",
+                "score": 8.0
+              },
+              {
+                "section": "Title",
+                "quote": "Longitudinal Analysis of SARS-CoV-2 Vaccine Breakthrough Infections Reveals Limited Infectious Virus Shedding and Restricted Tissue Distribution",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+                "score": 6.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "METHODS",
+                "quote": "Participants who tested positive before enrollment or during quarantine were followed for up to 14 days.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+                "score": 5.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "This study was approved by the Western Institutional Review Board, and all participants provided informed consent.",
+                "score": 3.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "All participants were also required to have received a negative saliva RTqPCR result 7 days before enrollment.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "RESULTS",
+                "quote": "A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine dose or first J&J va",
+                "score": 12.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The y-axis indicates Ct values for saliva RTqPCR assay (covidSHIELD) and CN values for nasal swab RTqPCR assay (Abbott Alinity).",
+                "score": 12.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "The presence of SARS-CoV-2 was confirmed through RTqPCR as described previously by extracting RNA from the cell culture supernatant using the Qiagen viral RNA isolation kit and performing RTqPCR using the N1 and N2 SARS-CoV-2-specific primers and probes in add",
+                "score": 9.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Quarantining participants who continued to test negative by saliva RTqPCR (UIUC) or nasal swab RTqPCR (NU) were followed for up to 7 days after their last exposure.",
+                "score": 8.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "RESULTS",
+                "quote": "Abbreviations: CN, cycle number; Ct, cycle threshold; FIA, fluorescence Immunoassay; NU, Northwestern University; PCR, polymerase chain reaction; RTqPCR, reverse transcription quantitative polymerase chain reaction; UIUC, University of Illinois at Urbana-Champ",
+                "score": 8.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Regardless, these data further illustrate that cycle threshold (Ct)/CN values cannot be used as a simple surrogate for infectious potential.",
+                "score": 8.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The y-axis indicates Ct values for saliva RTqPCR assay (covidSHIELD) and CN values for nasal swab RTqPCR assay (Abbott Alinity).",
+                "score": 5.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "In brief, saliva samples were heated at 95\u00b0C for 30 minutes, followed by the addition of 2\u00d7 Tris/Borate/EDTA buffer (TBE) at a 1:1 ratio (final concentration 1\u00d7 TBE) and Tween-20 to a final concentration of 0.5%.",
+                "score": 3.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "METHODS",
+                "quote": "Viral RNA was extracted from 140 \u00b5L of heat-inactivated (30 minutes at 95\u00b0C, as part of the protocol detailed in Ranoa et al. [9]) saliva samples using the QIAamp viral RNA mini kit (QIAGEN); 100 ng of viral RNA was used to generate cDNA using the SuperScript ",
+                "score": 12.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Results.** The durations of both infectious virus shedding and symptoms were significantly reduced in vaccinated individuals compared with unvaccinated individuals.",
+                "score": 6.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "The presence of SARS-CoV-2 was confirmed through RTqPCR as described previously by extracting RNA from the cell culture supernatant using the Qiagen viral RNA isolation kit and performing RTqPCR using the N1 and N2 SARS-CoV-2-specific primers and probes in add",
+                "score": 6.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "RESULTS",
+                "quote": "We enrolled 23 individuals (median age [range], 22 [19\u201360] years) infected with SARS-CoV-2 at varying stages of vaccination (6 fully vaccinated, ie, enrolled at least 14 days after the second mRNA vaccine dose or first J&J vaccine dose; 6 partially vaccinated,",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "As part of the same study and recruitment program, we also enrolled 60 infected unvaccinated individuals (median age [IQR], 22 [19\u201373] years).",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "RESULTS",
+                "quote": "F, Proportion of days postenrollment (up to 14 days) that vaccinated, newly vaccinated, and unvaccinated individuals reported no symptoms. ns, P > .05; *P < .05; **P < .01; ***P < .001.",
+                "score": 6.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "After daily sample collection, participants completed a symptom survey.",
+                "score": 5.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+                "score": 3.5
+              },
+              {
+                "section": "Main text",
+                "quote": "Here, we present the longitudinal dynamics of SARS-CoV-2 infection in 23 individuals infected at varying stages of vaccination (6 fully vaccinated and 17 partially vaccinated) captured at 2 study sites through daily nasal swab and saliva collection, along with",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "METHODS",
+                "quote": "Close contacts of individuals who tested positive (particularly those co-housed with them) were instructed to quarantine and were eligible to enroll for up to 5 days after their last known exposure to an infected individual.",
+                "score": 3.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "They were instructed to quarantine and were eligible to enroll in this study for up to 5 days after their last known exposure to an infected individual.",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Dots indicate individual viral culture results, 1 being a positive result and 0 a negative result.",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The 1 fully vaccinated individual (475670) who did test viral culture positive exhibited highly discordant patterns of viral shedding between saliva and nasal swabs.",
+                "score": 3.5
+              }
+            ],
+            "DOI": [
+              {
+                "section": "METHODS",
+                "quote": "ysis from iVar, version 1.3.1 (https://genomebiology.biomedcentral.com/articles/10.1186/s13059-018-1618-7), retaining all calls with a minimum allele frequency of 0.01 and higher. Viral lineages were called using the Pangolin to"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "reader-reconcile0-post-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1093/ofid/ofac192",
+            "title": "Longitudinal Analysis of SARS-CoV-2 Vaccine Breakthrough Infections Reveals Limited Infectious Virus Shedding and Restricted Tissue Distribution"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "METHODS",
+                "quote": "The presence of SARS-CoV-2 was confirmed through RTqPCR as described previously by extracting RNA from the cell culture supernatant using the Qiagen viral RNA isolation kit and performing RTqPCR using the N1 and N2 SARS-CoV-2-specific primers and probes in add",
+                "score": 9.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Background.** The global effort to vaccinate people against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) during an ongoing pandemic has raised questions about how vaccine breakthrough infections compare with infections in immunologically naiv",
+                "score": 8.0
+              },
+              {
+                "section": "Title",
+                "quote": "Longitudinal Analysis of SARS-CoV-2 Vaccine Breakthrough Infections Reveals Limited Infectious Virus Shedding and Restricted Tissue Distribution",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+                "score": 6.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "METHODS",
+                "quote": "Participants who tested positive before enrollment or during quarantine were followed for up to 14 days.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+                "score": 5.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "This study was approved by the Western Institutional Review Board, and all participants provided informed consent.",
+                "score": 3.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "All participants were also required to have received a negative saliva RTqPCR result 7 days before enrollment.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "RESULTS",
+                "quote": "A, Temporal trends for the saliva RTqPCR (light blue squares), nasal swab RTqPCR (dark blue dots), and positive nasal swab viral culture results (tan bars) in fully vaccinated individuals who enrolled \u226514 days after the second mRNA vaccine dose or first J&J va",
+                "score": 12.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The y-axis indicates Ct values for saliva RTqPCR assay (covidSHIELD) and CN values for nasal swab RTqPCR assay (Abbott Alinity).",
+                "score": 12.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "The presence of SARS-CoV-2 was confirmed through RTqPCR as described previously by extracting RNA from the cell culture supernatant using the Qiagen viral RNA isolation kit and performing RTqPCR using the N1 and N2 SARS-CoV-2-specific primers and probes in add",
+                "score": 9.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Quarantining participants who continued to test negative by saliva RTqPCR (UIUC) or nasal swab RTqPCR (NU) were followed for up to 7 days after their last exposure.",
+                "score": 8.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "RESULTS",
+                "quote": "Abbreviations: CN, cycle number; Ct, cycle threshold; FIA, fluorescence Immunoassay; NU, Northwestern University; PCR, polymerase chain reaction; RTqPCR, reverse transcription quantitative polymerase chain reaction; UIUC, University of Illinois at Urbana-Champ",
+                "score": 8.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Regardless, these data further illustrate that cycle threshold (Ct)/CN values cannot be used as a simple surrogate for infectious potential.",
+                "score": 8.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The y-axis indicates Ct values for saliva RTqPCR assay (covidSHIELD) and CN values for nasal swab RTqPCR assay (Abbott Alinity).",
+                "score": 5.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "In brief, saliva samples were heated at 95\u00b0C for 30 minutes, followed by the addition of 2\u00d7 Tris/Borate/EDTA buffer (TBE) at a 1:1 ratio (final concentration 1\u00d7 TBE) and Tween-20 to a final concentration of 0.5%.",
+                "score": 3.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "METHODS",
+                "quote": "Viral RNA was extracted from 140 \u00b5L of heat-inactivated (30 minutes at 95\u00b0C, as part of the protocol detailed in Ranoa et al. [9]) saliva samples using the QIAamp viral RNA mini kit (QIAGEN); 100 ng of viral RNA was used to generate cDNA using the SuperScript ",
+                "score": 12.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Results.** The durations of both infectious virus shedding and symptoms were significantly reduced in vaccinated individuals compared with unvaccinated individuals.",
+                "score": 6.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "The presence of SARS-CoV-2 was confirmed through RTqPCR as described previously by extracting RNA from the cell culture supernatant using the Qiagen viral RNA isolation kit and performing RTqPCR using the N1 and N2 SARS-CoV-2-specific primers and probes in add",
+                "score": 6.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "RESULTS",
+                "quote": "We enrolled 23 individuals (median age [range], 22 [19\u201360] years) infected with SARS-CoV-2 at varying stages of vaccination (6 fully vaccinated, ie, enrolled at least 14 days after the second mRNA vaccine dose or first J&J vaccine dose; 6 partially vaccinated,",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "As part of the same study and recruitment program, we also enrolled 60 infected unvaccinated individuals (median age [IQR], 22 [19\u201373] years).",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "RESULTS",
+                "quote": "F, Proportion of days postenrollment (up to 14 days) that vaccinated, newly vaccinated, and unvaccinated individuals reported no symptoms. ns, P > .05; *P < .05; **P < .01; ***P < .001.",
+                "score": 6.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "After daily sample collection, participants completed a symptom survey.",
+                "score": 5.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Methods.** We examined viral dynamics and infectious virus shedding through daily longitudinal sampling in 23 adults infected with SARS-CoV-2 at varying stages of vaccination, including 6 fully vaccinated individuals.",
+                "score": 3.5
+              },
+              {
+                "section": "Main text",
+                "quote": "Here, we present the longitudinal dynamics of SARS-CoV-2 infection in 23 individuals infected at varying stages of vaccination (6 fully vaccinated and 17 partially vaccinated) captured at 2 study sites through daily nasal swab and saliva collection, along with",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "METHODS",
+                "quote": "Close contacts of individuals who tested positive (particularly those co-housed with them) were instructed to quarantine and were eligible to enroll for up to 5 days after their last known exposure to an infected individual.",
+                "score": 3.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "They were instructed to quarantine and were eligible to enroll in this study for up to 5 days after their last known exposure to an infected individual.",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Dots indicate individual viral culture results, 1 being a positive result and 0 a negative result.",
+                "score": 3.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "The 1 fully vaccinated individual (475670) who did test viral culture positive exhibited highly discordant patterns of viral shedding between saliva and nasal swabs.",
+                "score": 3.5
+              }
+            ],
+            "DOI": [
+              {
+                "section": "METHODS",
+                "quote": "ysis from iVar, version 1.3.1 (https://genomebiology.biomedcentral.com/articles/10.1186/s13059-018-1618-7), retaining all calls with a minimum allele frequency of 0.01 and higher. Viral lineages were called using the Pangolin to"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (Clear methods, specific vaccination status definitions, and straightforward data availability.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 8 tool calls -> data_exists=yes, access=on_request",
+      "reader: 2 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_longitudinal",
+      "inspect_data: 1 previews; 1 verified sources; complete",
+      "resolve_provenance: 1 source origins; KB coverage=not_assessed",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: 1 source interpretations reviewed; 1 relevant call references",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "verifier: label DE (R4: eligible data publicly accessible; extraction permitted)",
+      "critic: agrees with all label-deciding facts",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: 0 source interpretations reviewed; 1 relevant call references",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "verifier: label DE (R4: eligible data publicly accessible; extraction permitted)",
+      "gate: ESCALATE: figure location verified; extraction method needs visual confirmation"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1093_ofid_ofac192",
+    "doi": "10.1093/ofid/ofac192",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1093/ofid/ofac192"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "inspect",
+        "url": "https://doi.org/10.1093/ofid/ofac192",
+        "error": "source page HTTP 403: https://doi.org/10.1093/ofid/ofac192"
+      }
+    ],
+    "data_files_downloaded": 1,
+    "source_artifacts_downloaded": 1,
+    "artifacts": [
+      {
+        "downloaded": true,
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9047214/bin/ofac192_supplementary_data.pdf",
+        "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9047214.1/ofac192_supplementary_data.pdf?md5=f649f1a70c6370614cf6784cec60a227",
+        "file": "10_1093_ofid_ofac192/data/d94b9c57f230ddb5-ofac192_supplementary_data.pdf",
+        "filename": "ofac192_supplementary_data.pdf",
+        "media_type": "binary/octet-stream",
+        "size_bytes": 38030,
+        "sha256": "0a5a9ffc255819ab4fb70ab92c6c08952d41e6e9be4c8a953757e61aa754e375",
+        "retrieved_at": "2026-11-16T01:37:06Z",
+        "discovered_from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9047214/bin/ofac192_supplementary_data.pdf",
+        "repository_revision": null,
+        "data_candidate": true,
+        "contents_verified": false,
+        "warnings": []
+      }
+    ],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

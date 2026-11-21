@@ -1,0 +1,69 @@
+{
+  "paper_id": "10_1126_science_1086616",
+  "doi": "10.1126/science.1086616",
+  "title": "Transmission dynamics and control of severe acute respiratory syndrome",
+  "is_preprint": false,
+  "version": "published",
+  "paper_md": "paper.md",
+  "source_url": "urn:sha256:25d95b1849142e940bd9e6f6297dc4c8cf5745927e3c0ffbb2dcc74e35b68478",
+  "retrieved_at": "2026-11-13T22:26:28Z",
+  "content_hash": "sha256:f9940f7d124b9986ae08f8966056411e6b20dfcc0a32f4b4c9f089271532ab9f",
+  "supplement_urls": [],
+  "authors": [
+    "Lipsitch",
+    "Cohen",
+    "Cooper",
+    "Robins",
+    "Ma",
+    "James",
+    "Gopalakrishna",
+    "Chew",
+    "Tan",
+    "Samore",
+    "Fisman",
+    "Murray"
+  ],
+  "published_date": "2003-05-23",
+  "retrieval": {
+    "route": "human_pdf",
+    "fidelity": 1.0,
+    "warnings": [
+      {
+        "code": "R1_UNSTRUCTURED",
+        "severity": "warning",
+        "message": "0 standard '## ' sections; accepted with 4 other headings (short-format paper?)"
+      },
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      }
+    ],
+    "human_submission": {
+      "provided_by": "FN",
+      "provided_at": "2026-11-13T22:26:28Z",
+      "declared_version": "published",
+      "filename": "079.pdf",
+      "source_hash": "sha256:25d95b1849142e940bd9e6f6297dc4c8cf5745927e3c0ffbb2dcc74e35b68478",
+      "source_pdf": "human_submissions/25d95b1849142e940bd9e6f6297dc4c8cf5745927e3c0ffbb2dcc74e35b68478/source.pdf",
+      "identity": "doi_and_title",
+      "doi_pdf_pages": [
+        5,
+        6
+      ],
+      "validation_issues": [
+        {
+          "code": "R1_UNSTRUCTURED",
+          "severity": "warning",
+          "message": "0 standard '## ' sections; accepted with 4 other headings (short-format paper?)"
+        },
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        }
+      ]
+    },
+    "reference_dois": []
+  }
+}

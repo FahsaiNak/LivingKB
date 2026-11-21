@@ -1,0 +1,77 @@
+{
+  "paper_id": "10_3181_00379727_122_31255",
+  "doi": "10.3181/00379727-122-31255",
+  "title": "Human influenza resulting from aerosol inhalation",
+  "is_preprint": false,
+  "version": "published",
+  "paper_md": "paper.md",
+  "source_url": "urn:sha256:649c962dad3369feae695066118824d00aa405a76099d7b6439c65205042e5e4",
+  "retrieved_at": "2026-11-13T22:23:06Z",
+  "content_hash": "sha256:20905d416d20ff1a4eb7c6b5adc909b55c911bf5cb0e8c7bbaf9a69ee0a8df4d",
+  "supplement_urls": [],
+  "authors": [
+    "Alford",
+    "Kasel",
+    "Gerone",
+    "Knight"
+  ],
+  "published_date": "1966-07-01",
+  "retrieval": {
+    "route": "human_pdf",
+    "fidelity": null,
+    "warnings": [
+      {
+        "code": "R1_UNSTRUCTURED",
+        "severity": "warning",
+        "message": "0 standard '## ' sections; accepted with 2 other headings (short-format paper?)"
+      },
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      },
+      {
+        "code": "FIDELITY_UNVERIFIED",
+        "severity": "warning",
+        "message": "no usable independent abstract; fidelity unverified"
+      },
+      {
+        "code": "IDENTITY_NO_DOI",
+        "severity": "warning",
+        "message": "DOI not printed in the PDF; identity from title and first author 'Alford'"
+      }
+    ],
+    "human_submission": {
+      "provided_by": "FN",
+      "provided_at": "2026-11-13T22:23:06Z",
+      "declared_version": "published",
+      "filename": "071.pdf",
+      "source_hash": "sha256:649c962dad3369feae695066118824d00aa405a76099d7b6439c65205042e5e4",
+      "source_pdf": "human_submissions/649c962dad3369feae695066118824d00aa405a76099d7b6439c65205042e5e4/source.pdf",
+      "identity": "title_and_first_author",
+      "first_author": "Alford",
+      "first_author_pdf_pages": [
+        1,
+        5
+      ],
+      "validation_issues": [
+        {
+          "code": "R1_UNSTRUCTURED",
+          "severity": "warning",
+          "message": "0 standard '## ' sections; accepted with 2 other headings (short-format paper?)"
+        },
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        },
+        {
+          "code": "FIDELITY_UNVERIFIED",
+          "severity": "warning",
+          "message": "no usable independent abstract; fidelity unverified"
+        }
+      ]
+    },
+    "reference_dois": []
+  }
+}

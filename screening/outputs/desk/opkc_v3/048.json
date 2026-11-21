@@ -1,0 +1,1777 @@
+{
+  "doi": "10.1093/cid/civ909",
+  "status": "pending_recovery",
+  "preparation": {
+    "doi": "10.1093/cid/civ909",
+    "requested_doi": "10.1093/cid/civ909",
+    "paper_id": "10_1093_cid_civ909",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": true,
+    "fidelity": 1.0,
+    "human_request_file": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/inbox/full_text_requests/10_1093_cid_civ909.json",
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1093_cid_civ909-d8e6b533",
+    "created_at": "2026-11-16T01:32:11+00:00",
+    "paper_id": "10_1093_cid_civ909",
+    "paper": {
+      "doi": "10.1093/cid/civ909",
+      "title": "The Dynamic Relationship Between Clinical Symptomatology and Viral Shedding in Naturally Acquired Seasonal and Pandemic Influenza Virus Infections",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "urn:sha256:89d45ea754ee66e48db6e11e63e3a1912aff4b23c3b25bc8f4d59c1e8c1dccf7",
+      "retrieved_at": "2026-11-13T21:17:21Z",
+      "content_hash": "sha256:710f9d8a1115089dbcb9222be4be8b3c21dd9e5d3c2d6d173ac4c65b61cc0595"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: evidence or access verification unresolved"
+    },
+    "proposed_label": null,
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "required_fields",
+        "facts": [
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "detail": "Required fields unresolved after targeted retries: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies"
+      },
+      {
+        "code": "unsupported_facts",
+        "facts": [
+          "granularity"
+        ],
+        "detail": "unsupported after re-plans: granularity"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "granularity"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "recovery_needed",
+      "tasks": [
+        {
+          "type": "recover_field_evidence",
+          "fields": [
+            "TimeDays",
+            "Biomarker",
+            "BiomarkerQuantity",
+            "AssayType",
+            "Units",
+            "IndivID",
+            "IndivSpecies"
+          ],
+          "status": "queued",
+          "question": "Inspect selected source headers, footnotes and methods for: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies."
+        },
+        {
+          "type": "recover_deciding_evidence",
+          "fields": [
+            "granularity"
+          ],
+          "status": "queued",
+          "question": "Retrieve evidence for deciding facts: granularity."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-3"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-7"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "This study described the clinical pattern of 224 cases of natural influenza virus infection, including seasonal and pandemic influenza cases, spanning 7 years, and examined the dynamic temporal relationship between clinical symptomatology and viral shedding in 127 cases having an ARI clinical picture.",
+            "section": "DISCUSSION"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "new_data",
+        "evidence": [
+          {
+            "quote": "A community-based randomized controlled trial investigating the efficacy of nonpharmaceutical interventions against influenza transmission in households was conducted in Hong Kong in 2008 [9]. An observational study with similar recruitment and follow-up protocols, but no randomly allocated interventions, was conducted in 2009 during the influenza A(H1N1) 2009 pandemic [10], and this protocol was continued in the influenza seasons of 2010\u20132014.",
+            "section": "METHODS"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "individual_single_timepoint",
+        "evidence": [
+          {
+            "quote": "Over the study period of 7 years, we enrolled 824 households, each with an index case that tested positive for influenza on the rapid test, and obtained NTS specimens from 2494 household contacts in those 824 households.",
+            "section": "RESULTS"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "missing",
+      "Biomarker": "missing",
+      "BiomarkerQuantity": "missing",
+      "AssayType": "missing",
+      "Units": "missing",
+      "DOI": "present",
+      "IndivID": "missing",
+      "IndivSpecies": "missing"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "RESULTS",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Characteristics of 224 Naturally Acquired Influenza Virus Infections",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The table contains characteristics of individuals but does not provide individual-level pathogen kinetics. Each column represents an individual, but no time or measurement columns are present."
+        },
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "RESULTS",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Signs or Symptoms of 127 Naturally Acquired Cases of Influenza Virus Infection That Met the Case Definition of Acute Respiratory Illnessa",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The table contains signs or symptoms of individuals but does not provide individual-level pathogen kinetics. Each column represents an individual, but no time or measurement columns are present."
+        },
+        {
+          "source_id": "paper-2",
+          "format": "table",
+          "section": "RESULTS",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Geometric Mean of Viral Load According to Time in Relation to Acute Respiratory Illness Onset",
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)",
+          "status": "unverified",
+          "relevance": "individual_kinetics",
+          "reason": "preview does not demonstrate repeated measurements for an individual"
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "DISCUSSION",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Patterns of viral shedding and clinical symptomatology in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). First column: 33 cases with pandemic A(H1N1); second column: 73 cases with seasonal A(H1N1); third column: 69 cases with seasonal A(H3N2); and fourth column: 49 cases with seasonal B influenza B viral infection",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure presents patterns of viral shedding and clinical symptomatology but does not provide individual-level pathogen kinetics. It is a summary of group data rather than individual measurements."
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "DISCUSSION",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Scatterplot showing correlation (R2 ) and line of best fit between tympanic temperature and influenza viral shedding by reverse transcription polymerase chain reaction (RT-PCR) by day since acute respiratory illness (ARI) onset in 175 cases with naturally acquired influenza A virus infections. ARI onset is defined as at the first day with \u22652 of the 7 symptoms or signs listed in Table 2",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure presents a scatterplot showing the correlation between tympanic temperature and viral shedding but does not provide individual-level pathogen kinetics. It is a summary of group data rather than individual measurements."
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-0",
+          "format": "table",
+          "section": "RESULTS",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Characteristics of 224 Naturally Acquired Influenza Virus Infections",
+          "head": [
+            [
+              "Characteristic",
+              "Pandemic A(H1N1)(n = 33)",
+              "Seasonal A(H1N1)(n = 73)",
+              "Seasonal A(H3N2)(n = 69)",
+              "Seasonal B(n = 49)"
+            ],
+            [
+              "Male sex",
+              "9 (27)",
+              "34 (47)",
+              "22 (32)",
+              "19 (39)"
+            ],
+            [
+              "Age, y"
+            ],
+            [
+              "0\u201315",
+              "7 (21)",
+              "17 (24)",
+              "15 (22)",
+              "18 (38)"
+            ],
+            [
+              "16\u201330",
+              "4 (12)",
+              "7 (10)",
+              "7 (10)",
+              "3 (6)"
+            ],
+            [
+              "31\u201345",
+              "17 (52)",
+              "39 (54)",
+              "29 (43)",
+              "23 (48)"
+            ],
+            [
+              ">45",
+              "5 (15)",
+              "9 (12)",
+              "17 (25)",
+              "4 (8)"
+            ],
+            [
+              "Illnessa"
+            ],
+            [
+              "ILI",
+              "9 (27)",
+              "28 (38)",
+              "24 (35)",
+              "15 (31)"
+            ],
+            [
+              "ARI",
+              "24 (73)",
+              "61 (84)",
+              "53 (77)",
+              "31 (63)"
+            ],
+            [
+              "Paucisymptomaticb",
+              "7 (21)",
+              "7 (10)",
+              "8 (12)",
+              "8 (16)"
+            ],
+            [
+              "Asymptomaticc",
+              "2 (6)",
+              "5 (7)",
+              "8 (12)",
+              "10 (20)"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "RESULTS",
+          "table": "Table 2",
+          "relevance_quote": "Table 2.** Signs or Symptoms of 127 Naturally Acquired Cases of Influenza Virus Infection That Met the Case Definition of Acute Respiratory Illnessa",
+          "head": [
+            [
+              "Sign or SymptomP",
+              "andemic A(H1N1)(n = 17)",
+              "Seasonal A(H1N1)(n = 43)",
+              "Seasonal A(H3N2)(n = 43)",
+              "Seasonal B(n = 24)"
+            ],
+            [
+              "Reported at ARI onset"
+            ],
+            [
+              "Cough",
+              "14 (82)",
+              "35 (81)",
+              "30 (70)",
+              "19 (79)"
+            ],
+            [
+              "Runny nose",
+              "10 (59)",
+              "27 (63)",
+              "35 (81)",
+              "15 (62)"
+            ],
+            [
+              "Sore throat",
+              "9 (53)",
+              "23 (53)",
+              "18 (42)",
+              "12 (50)"
+            ],
+            [
+              "Sputum",
+              "6 (35)",
+              "16 (37)",
+              "19 (44)",
+              "8 (33)"
+            ],
+            [
+              "Fever (\u226537.8\u00b0C)",
+              "5 (29)",
+              "13 (30)",
+              "13 (30)",
+              "11 (46)"
+            ],
+            [
+              "Headache",
+              "3 (18)",
+              "10 (23)",
+              "19 (44)",
+              "6 (25)"
+            ],
+            [
+              "Myalgia",
+              "4 (24)",
+              "9 (21)",
+              "15 (35)",
+              "7 (29)"
+            ],
+            [
+              "ILI",
+              "5 (29)",
+              "12 (28)",
+              "10 (23)",
+              "10 (42)"
+            ],
+            [
+              "Reported on at least 1",
+              "day of follow",
+              "-up"
+            ],
+            [
+              "Cough",
+              "14 (82)",
+              "41 (95)",
+              "36 (84)",
+              "21 (88)"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-2",
+          "format": "table",
+          "section": "RESULTS",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Geometric Mean of Viral Load According to Time in Relation to Acute Respiratory Illness Onset",
+          "head": [
+            [
+              "1 or 2 d Before",
+              "Day of",
+              "1 or 2 d After"
+            ],
+            [
+              "Subtype",
+              "ARI Onset",
+              "ARI Onset",
+              "ARI Onset"
+            ],
+            [
+              "Pandemic A(H1N1)",
+              "2.7",
+              "4.3",
+              "4.5"
+            ],
+            [
+              "Seasonal A(H1N1)",
+              "3.0",
+              "5.1",
+              "5.2"
+            ],
+            [
+              "Seasonal A(H3N2)",
+              "2.9",
+              "5.3",
+              "5.6"
+            ],
+            [
+              "Seasonal B",
+              "3.5",
+              "5.8",
+              "4.4"
+            ]
+          ],
+          "error": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "DISCUSSION",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Patterns of viral shedding and clinical symptomatology in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). First column: 33 cases with pandemic A(H1N1); second column: 73 cases with seasonal A(H1N1); third column: 69 cases with seasonal A(H3N2); and fourth column: 49 cases with seasonal B influenza B viral infection",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "DISCUSSION",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Scatterplot showing correlation (R2 ) and line of best fit between tympanic temperature and influenza viral shedding by reverse transcription polymerase chain reaction (RT-PCR) by day since acute respiratory illness (ARI) onset in 175 cases with naturally acquired influenza A virus infections. ARI onset is defined as at the first day with \u22652 of the 7 symptoms or signs listed in Table 2",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [
+        {
+          "source_id": "paper-2",
+          "reason": "preview does not demonstrate repeated measurements for an individual"
+        }
+      ],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "The table lists characteristics of individuals but does not provide individual-level pathogen kinetics. Each column represents an individual, but no time or measurement columns are present."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "The table lists signs or symptoms of individuals but does not provide individual-level pathogen kinetics. Each column represents an individual, but no time or measurement columns are present."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "individual_kinetics",
+          "id_column": "Pandemic A(H1N1)(n = 33)",
+          "time_column": "1 or 2 d Before",
+          "value_column": "1 or 2 d Before",
+          "reason": "The table provides viral load measurements for individuals with pandemic A(H1N1) infection across different time points relative to ARI onset. The '1 or 2 d Before' and 'Day of' columns represent time, and the values represent viral load."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "individual_kinetics",
+          "id_column": "Seasonal A(H1N1)(n = 73)",
+          "time_column": "1 or 2 d Before",
+          "value_column": "1 or 2 d Before",
+          "reason": "The table provides viral load measurements for individuals with seasonal A(H1N1) infection across different time points relative to ARI onset. The '1 or 2 d Before' and 'Day of' columns represent time, and the values represent viral load."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "individual_kinetics",
+          "id_column": "Seasonal A(H3N2)(n = 69)",
+          "time_column": "1 or 2 d Before",
+          "value_column": "1 or 2 d Before",
+          "reason": "The table provides viral load measurements for individuals with seasonal A(H3N2) infection across different time points relative to ARI onset. The '1 or 2 d Before' and 'Day of' columns represent time, and the values represent viral load."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "individual_kinetics",
+          "id_column": "Seasonal B(n = 49)",
+          "time_column": "1 or 2 d Before",
+          "value_column": "1 or 2 d Before",
+          "reason": "The table provides viral load measurements for individuals with seasonal B infection across different time points relative to ARI onset. The '1 or 2 d Before' and 'Day of' columns represent time, and the values represent viral load."
+        },
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "The table contains characteristics of individuals but does not provide individual-level pathogen kinetics. Each column represents an individual, but no time or measurement columns are present."
+        },
+        {
+          "source_id": "paper-1",
+          "relevance": "other",
+          "id_column": "(each column is an individual)",
+          "time_column": "",
+          "value_column": "(each column is an individual)",
+          "reason": "The table contains signs or symptoms of individuals but does not provide individual-level pathogen kinetics. Each column represents an individual, but no time or measurement columns are present."
+        },
+        {
+          "source_id": "paper-2",
+          "relevance": "individual_kinetics",
+          "id_column": "1 or 2 d Before",
+          "time_column": "Day of",
+          "value_column": "1 or 2 d After",
+          "reason": "The table provides viral load measurements (geometric mean) for different time points relative to ARI onset. Each column represents a different time point, and the rows represent individual measurements."
+        },
+        {
+          "source_id": "paper-3",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure presents patterns of viral shedding and clinical symptomatology but does not provide individual-level pathogen kinetics. It is a summary of group data rather than individual measurements."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure presents a scatterplot showing the correlation between tympanic temperature and viral shedding but does not provide individual-level pathogen kinetics. It is a summary of group data rather than individual measurements."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.1093/cid/civ909",
+            "error": "source page HTTP 403: https://doi.org/10.1093/cid/civ909"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "table",
+            "section": "RESULTS",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** Characteristics of 224 Naturally Acquired Influenza Virus Infections"
+          },
+          {
+            "source_id": "paper-1",
+            "format": "table",
+            "section": "RESULTS",
+            "table": "Table 2",
+            "relevance_quote": "Table 2.** Signs or Symptoms of 127 Naturally Acquired Cases of Influenza Virus Infection That Met the Case Definition of Acute Respiratory Illnessa"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "table",
+            "section": "RESULTS",
+            "table": "Table 3",
+            "relevance_quote": "Table 3.** Geometric Mean of Viral Load According to Time in Relation to Acute Respiratory Illness Onset"
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "DISCUSSION",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Patterns of viral shedding and clinical symptomatology in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). First column: 33 cases with pandemic A(H1N1); second column: 73 cases with seasonal A(H1N1); third column: 69 cases with seasonal A(H3N2); and fourth column: 49 cases with seasonal B influenza B viral infection"
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "DISCUSSION",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** Scatterplot showing correlation (R2 ) and line of best fit between tympanic temperature and influenza viral shedding by reverse transcription polymerase chain reaction (RT-PCR) by day since acute respiratory illness (ARI) onset in 175 cases with naturally acquired influenza A virus infections. ARI onset is defined as at the first day with \u22652 of the 7 symptoms or signs listed in Table 2"
+          }
+        ]
+      },
+      "last_replan": 1,
+      "last_new_previews": 0,
+      "followup_previews": 0,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [
+            "IndivID"
+          ],
+          "new_previews": 0
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1093/cid/civ909",
+          "error": "source page HTTP 403: https://doi.org/10.1093/cid/civ909"
+        }
+      ],
+      "verified_sources": 0
+    },
+    "necessary_evidence": {
+      "Pathogen": [
+        {
+          "quote": "Plots were stratified according to type/subtype of influenza virus (pandemic A [H1N1]pdm09, seasonal A[H1N1], seasonal A[H3N2], and seasonal B).",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "An observational study with similar recruitment and follow-up protocols, but no randomly allocated interventions, was conducted in 2009 during the influenza A(H1N1) 2009 pandemic [10], and this protocol was continued in the influenza season",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "To assess the dynamic relationship between clinical symptoms and viral shedding, we focused on a subset of 127 secondary cases with a clinical picture of ARI, including 17 cases of pandemic A(H1N1), 43 seasonal A(H1N1), 43 A(H3N2), and 24 i",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "TimeDays": [
+        {
+          "quote": "All 235 secondary cases were initially negative on both viral culture and PCR at day 0 but had a positive finding later, including 88 cases (37.4%) positive only at visit 2, 67 cases (28.5%) positive only at visit 3, and 80 cases (34%) posi",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "At the time of ARI onset (day 0), cough and runny nose were the 2 most common presenting symptoms for secondary cases with seasonal influenza infections, being reported in 70%\u201382% and 59%\u201381% of cases, respectively, of different influenza t",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "Mean symptom scores for systemic and respiratory symptoms were generally highest on the day of symptom onset (day 0), and gradually declined thereafter over a course of 6\u20138 days.",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "Biomarker": [
+        {
+          "quote": "Influenza Virus Shedding and Symptoms \u2022 CID 2016:62 (15 February) \u2022 431",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "Detection of influenza A or B virus infection and quantification of viral shedding were done by standard reverse transcription polymerase chain reaction (RT-PCR) testing on collected NTS specimens.",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "NTS specimens were additionally tested by quantitative viral dilutions to detect median tissue culture infectious dose (TCID50) and determine replicating viral load.",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "BiomarkerQuantity": [
+        {
+          "quote": "For undetectable values, half of the lower limit of detection (ie, 450 copies/mL and 0.15 log10 TCID50) was imputed when calculating daily geometric means.",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "Data are presented as geometric mean of viral shedding (mean log10 copies per mL).",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, approximately 900 copies/mL).",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "AssayType": [
+        {
+          "quote": "We did not observe any statistically significant trend on the ratio of RT-PCR vs TCID50 over time since illness onset, and the ratios of RT-PCR to TCID50 (both measured in the same volume of Viral Transport Medium) were 708, 547, and 185 ma",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "The dynamics of viral shedding were analyzed by plotting the daily geometric mean RT-PCR and mean TCID50 levels by time since the day of ARI onset.",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "RT-PCR or TCID50 could be detected in some cases before ARI onset, and peaked within 2 days of ARI onset (Figure 1 and Table 3).",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "Units": [
+        {
+          "quote": "Data are presented as geometric mean of viral shedding (mean log10 copies per mL).",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, approximately 900 copies/mL).",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "For undetectable values, half of the lower limit of detection (ie, 450 copies/mL and 0.15 log10 TCID50) was imputed when calculating daily geometric means.",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "DOI": [
+        {
+          "quote": "10.1093/cid/civ909",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ],
+      "IndivSpecies": [
+        {
+          "quote": "In these studies, participants were recruited as household index cases from primary healthcare providers if they presented with acute respiratory signs or symptoms and were the first member within their household with recent acute respirato",
+          "tool_call_id": "reader-reconcile0-1"
+        },
+        {
+          "quote": "Patients with illness fitting the ILI definition had a similar viral shedding trajectory in terms of the duration and pattern of shedding compared with the ARI cases.",
+          "tool_call_id": "reader-reconcile0-1"
+        }
+      ]
+    },
+    "identifier_assignments": {},
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {
+      "Pathogen": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Plots were stratified according to type/subtype of influenza virus (pandemic A [H1N1]pdm09, seasonal A[H1N1], seasonal A[H3N2], and seasonal B).",
+            "tool_call_id": "reader-reconcile0-1"
+          },
+          {
+            "quote": "An observational study with similar recruitment and follow-up protocols, but no randomly allocated interventions, was conducted in 2009 during the influenza A(H1N1) 2009 pandemic [10], and this protocol was continued in the influenza season",
+            "tool_call_id": "reader-reconcile0-1"
+          },
+          {
+            "quote": "To assess the dynamic relationship between clinical symptoms and viral shedding, we focused on a subset of 127 secondary cases with a clinical picture of ARI, including 17 cases of pandemic A(H1N1), 43 seasonal A(H1N1), 43 A(H3N2), and 24 i",
+            "tool_call_id": "reader-reconcile0-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "DOI": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "10.1093/cid/civ909",
+            "tool_call_id": "reader-reconcile0-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      }
+    },
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "incomplete",
+        "missing_fields": [
+          "TimeDays",
+          "Biomarker",
+          "BiomarkerQuantity",
+          "AssayType",
+          "Units",
+          "IndivID",
+          "IndivSpecies"
+        ],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "uncertain",
+        "label": "DME",
+        "rule": "Scientific eligibility evidence unresolved",
+        "deciding": [
+          "granularity"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "not_required",
+      "reason": "scientific exclusion or KB relation; no verified data preview"
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "field",
+              "target": "IndivID",
+              "owner": "reader",
+              "reason": "The paper does not provide explicit evidence of individual-level identifiers or a plan for assigning them.",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "1cc7ee1bc767017bf281c7db20e5253b644689ad61a9821dc0f3dff33a7dbe36"
+        }
+      ],
+      "stop_reason": "no_new_evidence"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "Necessary field TimeDays is missing",
+      "Necessary field Biomarker is missing",
+      "Necessary field BiomarkerQuantity is missing",
+      "Necessary field AssayType is missing",
+      "Necessary field Units is missing",
+      "Necessary field IndivID is missing",
+      "Necessary field IndivSpecies is missing",
+      "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies.; Retrieve evidence for deciding facts: granularity."
+    ],
+    "confidence": {
+      "score": 0.5,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 1,
+        "critic_agreed": null,
+        "unsupported_facts": 1,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "Required fields unresolved after targeted retries: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies",
+        "unsupported after re-plans: granularity",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "No supported label yet. Verification recovery queued; no final label. Inspect selected source headers, footnotes and methods for: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies.; Retrieve evidence for deciding facts: granularity.",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 31,
+      "by_model": {
+        "qwen3:8b": 12,
+        "qwen3:14b": 19
+      },
+      "prompt_tokens": 83262,
+      "output_tokens": 5628,
+      "seconds": 252.41404151916504
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 1,
+      "reflections": [
+        "The previous attempt failed because the paper does not provide explicit evidence of individual-level identifiers or a plan for assigning them."
+      ],
+      "debate": []
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "abstract"
+        },
+        "result": {
+          "error": "no section 'abstract'",
+          "sections": [
+            "Title",
+            "METHODS",
+            "RESULTS",
+            "DISCUSSION",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Participants\n\nA community-based randomized controlled trial investigating the efficacy of nonpharmaceutical interventions against influenza transmission in households was conducted in Hong Kong in 2008 [9]. An observational study with similar recruitment and follow-up protocols, but no randomly allocated interventions, was conducted in 2009 during the influenza A(H1N1) 2009 pandemic [10], and this protocol was continued in the influenza seasons of 2010\u20132014. In these studies, participants were recruited as household index cases from primary healthcare providers if they presented with acute respiratory signs or symptoms and were the first member within their household with recent acute respiratory signs or symptoms. Index cases who tested positive for influenza with the QuickVue Influenza A + B rapid diagnostic test (Quidel, San Diego, California) were\n\nInfluenza Virus Shedding and Symptoms \u2022 CID 2016:62 (15 February) \u2022 431\n\ninvited to participate in the study. If recruited, the whole household was followed up with 3 home visits that were conducted on the day of recruitment, followed by additional visits 3 and 6 days later. Nose and throat swabs (NTSs) were collected from all household members at every home visit, regardless of the presence or absence of respiratory symptoms, allowing identification of symptomatic and asymptomatic infections. Daily symptom diaries were completed by all household members, and digital thermometers were distributed to each household for standardized recording of daily tympanic temperature. Specific symptoms and signs recorded in the symptom diaries included fever \u226537.8\u00b0C, headache, myalgia, cough, sore throat, runny nose, and sputum.\n\nHousehold members excluding the index case were referred to as household contacts. A secondary case was defined as any household contact who tested negative for influenza virus on the first home visit and tested positive for influenza virus on a subsequent visit by laboratory testing. The analyses in this study will focus on these naturally acquired secondary influenza virus infections. Based on the symptoms recorded in the diaries, acute respiratory illness (ARI) was defined as \u22652 respiratory signs or symptoms from the 7 listed above, and influenza-like illness (ILI) was defined as the presence of fever (\u226537.8\u00b0C) plus cough and/or sore throat [10].\n\n### Laboratory Methods\n\nDetection of influenza A or B virus infection and quantification of viral shedding were done by standard reverse transcription polymerase chain reaction (RT-PCR) testing on collected NTS specimens. Nucleic acid was extracted using the NucliSens easyMAG extraction system (bioM\u00e9rieux, Boxtel, the Netherlands) according to the manufacturer\u2019s instructions. Complementary DNA was prepared using extracted nucleic acid by using an Invitrogen Superscript III kit (Invitrogen) with random primer [11].\n\nFor detection of influenza A viruses, complementary DNA was amplified in a LightCycler 2.0 (Roche Diagnostics). The forward"
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "RESULTS"
+        },
+        "result": "Over the study period of 7 years, we enrolled 824 households, each with an index case that tested positive for influenza on the rapid test, and obtained NTS specimens from 2494 household contacts in those 824 households. Two hundred thirtyfive household contacts (9%) were identified as laboratoryconfirmed secondary cases of influenza virus infection, with identification of influenza virus by either RT-PCR or virus culture. Of these 235 cases, 165 (70%) were identified in 2008 and 2009, and the remainder were identified in the subsequent years. These included 33 cases of pandemic A(H1N1)pdm09, 73 cases of seasonal A(H1N1), 69 cases of A(H3N2), and 49\n\n> 432 \u2022 CID 2016:62 (15 February) \u2022 Ip et al\n\ncases of influenza B virus infections. All 235 secondary cases were initially negative on both viral culture and PCR at day 0 but had a positive finding later, including 88 cases (37.4%) positive only at visit 2, 67 cases (28.5%) positive only at visit 3, and 80 cases (34%) positive at both visit 2 and 3. Among these, 11 positive cases of influenza A could not be subtyped due to insufficient quantity of biological material available, and were excluded from the subsequent analyses in this study, leaving 224 confirmed natural influenza virus infections for our analyses.\n\nThe age and sex distributions of the 224 cases were largely similar across all 4 types/subtypes (Table 1). Among the 224 secondary cases, 179 (76%) presented with a typical clinical picture of ARI, reporting 2 or more symptoms during their illness episode. Overall, 83 cases (35%) also reported an episode of febrile illness that met the definition of ILI, and this proportion ranged from 27% to 38% for different influenza types/subtypes (Table 1).\n\nTo assess the dynamic relationship between clinical symptoms and viral shedding, we focused on a subset of 127 secondary cases with a clinical picture of ARI, including 17 cases of pandemic A(H1N1), 43 seasonal A(H1N1), 43 A(H3N2), and 24 influenza B virus infections. A total of 97 cases were excluded from these particular analyses, including 25 asymptomatic cases and 30 cases that reported only 1 symptom and thus could not be included, and 42 cases that were already symptomatic in the first household visit and thus the time of illness onset could not be precisely determined. At the time of ARI onset (day 0), cough and runny nose were the 2 most common presenting symptoms for secondary cases with seasonal influenza infections, being reported in 70%\u201382% and 59%\u201381% of cases, respectively, of different influenza types/subtypes (Table 2). For influenza A(H1N1)pdm09 cases, cough (82%) and sore throat\n\n**Table 1.** Characteristics of 224 Naturally Acquired Influenza Virus Infections\n\n|Characteristic|Pandemic A(H1N1)(n = 33)|Seasonal A(H1N1)(n = 73)|Seasonal A(H3N2)(n = 69)|Seasonal B(n = 49)|\n|---|---|---|---|---|\n|Male sex|9 (27)|34 (47)|22 (32)|19 (39)|\n|Age, y|||||\n|0\u201315|7 (21)|17 (24)|15 (22)|18 (38)|\n|16\u201330|4 (12)|7 (10)|7 (10)|3 (6)|\n|31\u201345|17 (52"
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "DISCUSSION",
+              "url": "http://cid.oxfordjournals.org"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "DISCUSSION"
+        },
+        "result": "This study described the clinical pattern of 224 cases of natural influenza virus infection, including seasonal and pandemic\n\ninfluenza cases, spanning 7 years, and examined the dynamic temporal relationship between clinical symptomatology and viral shedding in 127 cases having an ARI clinical picture. The duration and patterns of viral shedding observed in seasonal A (H1N1), A(H3N2), and pandemic A(H1N1)pdm09 influenza virus infections were generally comparable, rapidly rising and peaking on the day of or on day 1\u20132 following ARI onset before declining, whereas in cases of influenza B virus infection, viral shedding followed a more prolonged plateau pattern (Figure 1). This divergence between influenza A and B viral shedding patterns was largely compatible with previous observations from volunteer challenge studies [4]. The pattern in viral shedding by PCR was generally consistent with that observed by TCID50, indicating that viral shedding by PCR does correlate with infectious virus.\n\nGiven that the patterns of symptoms were very comparable between influenza A and B virus infections (Figure 1), it is not clear why their viral shedding patterns are so different. Consistent with previous findings [7, 8], the close matching of the dynamics of clinical illness and viral shedding in influenza A infection allowed the use of the illness profiles as a proxy for clinical infectiousness, assuming that it is proportional to the amount of viral shedding. The high level of shedding during the initial 1\u20132 days of clinical illness may also explain our previous finding that nonpharmacological interventions, including hand hygiene and face masks, would be most effective in preventing transmission in a household setting if implemented within 36 hours of symptom onset in the index case [9]. Largely identical to findings in experimental studies, the bimodal course with early peak and prolonged period of viral shedding in influenza B infection might reflect a different temporal course of immune response for the less variable virus as compared to influenza A virus, and may imply the potential infectiousness before symptom onset and after clinical improvement.\n\nThe start of viral shedding before symptom onset, albeit at low levels as demonstrated by both RT-PCR and TCID50 (Figure 1), indicates the potential for influenza virus transmission in the presymptomatic phase of the illness before it becomes clinically apparent [15]. As a consequence, symptom-based preventive measures may be inadequate, whereas more effective control of epidemics may be achieved through general preventive measures including hygiene campaigns, improvements in general immunity by healthier lifestyle, and the use of influenza vaccination, especially for individuals with high risk of severe disease.\n\nAlthough the trajectory of viral shedding over time has been relatively better documented in volunteer challenge studies [4], there are very few studies with viral shedding data from naturally acquir"
+      },
+      {
+        "id": "locator-0-6",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "DISCUSSION",
+              "url": "http://cid.oxfordjournals.org"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-7",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "http://cid.oxfordjournals.org"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1093/cid/civ909",
+              "error": "source page HTTP 403: https://doi.org/10.1093/cid/civ909"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-8",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "DISCUSSION",
+              "url": "http://cid.oxfordjournals.org"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "METHODS",
+          "RESULTS",
+          "DISCUSSION",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Participants\n\nA community-based randomized controlled trial investigating the efficacy of nonpharmaceutical interventions against influenza transmission in households was conducted in Hong Kong in 2008 [9]. An observational study with similar recruitment and follow-up protocols, but no randomly allocated interventions, was conducted in 2009 during the influenza A(H1N1) 2009 pandemic [10], and this protocol was continued in the influenza seasons of 2010\u20132014. In these studies, participants were recruited as household index cases from primary healthcare providers if they presented with acute respiratory signs or symptoms and were the first member within their household with recent acute respiratory signs or symptoms. Index cases who tested positive for influenza with the QuickVue Influenza A + B rapid diagnostic test (Quidel, San Diego, California) were\n\nInfluenza Virus Shedding and Symptoms \u2022 CID 2016:62 (15 February) \u2022 431\n\ninvited to participate in the study. If recruited, the whole household was followed up with 3 home visits that were conducted on the day of recruitment, followed by additional visits 3 and 6 days later. Nose and throat swabs (NTSs) were collected from all household members at every home visit, regardless of the presence or absence of respiratory symptoms, allowing identification of symptomatic and asymptomatic infections. Daily symptom diaries were completed by all household members, and digital thermometers were distributed to each household for standardized recording of daily tympanic temperature. Specific symptoms and signs recorded in the symptom diaries included fever \u226537.8\u00b0C, headache, myalgia, cough, sore throat, runny nose, and sputum.\n\nHousehold members excluding the index case were referred to as household contacts. A secondary case was defined as any household contact who tested negative for influenza virus on the first home visit and tested positive for influenza virus on a subsequent visit by laboratory testing. The analyses in this study will focus on these naturally acquired secondary influenza virus infections. Based on the symptoms recorded in the diaries, acute respiratory illness (ARI) was defined as \u22652 respiratory signs or symptoms from the 7 listed above, and influenza-like illness (ILI) was defined as the presence of fever (\u226537.8\u00b0C) plus cough and/or sore throat [10].\n\n### Laboratory Methods\n\nDetection of influenza A or B virus infection and quantification of viral shedding were done by standard reverse transcription polymerase chain reaction (RT-PCR) testing on collected NTS specimens. Nucleic acid was extracted using the NucliSens easyMAG extraction system (bioM\u00e9rieux, Boxtel, the Netherlands) according to the manufacturer\u2019s instructions. Complementary DNA was prepared using extracted nucleic acid by using an Invitrogen Superscript III kit (Invitrogen) with random primer [11].\n\nFor detection of influenza A viruses, complementary DNA was amplified in a LightCycler 2.0 (Roche Diagnostics). The forward"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "viral load measurement, reference event, individual-level data"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "viral load, time relative to illness onset, individual-level data"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1093/cid/civ909",
+              "error": "source page HTTP 403: https://doi.org/10.1093/cid/civ909"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "table",
+              "section": "RESULTS",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Characteristics of 224 Naturally Acquired Influenza Virus Infections"
+            },
+            {
+              "source_id": "paper-1",
+              "format": "table",
+              "section": "RESULTS",
+              "table": "Table 2",
+              "relevance_quote": "Table 2.** Signs or Symptoms of 127 Naturally Acquired Cases of Influenza Virus Infection That Met the Case Definition of Acute Respiratory Illnessa"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "table",
+              "section": "RESULTS",
+              "table": "Table 3",
+              "relevance_quote": "Table 3.** Geometric Mean of Viral Load According to Time in Relation to Acute Respiratory Illness Onset"
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "DISCUSSION",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Patterns of viral shedding and clinical symptomatology in naturally acquired influenza A and B virus infections by day relative to acute respiratory illness (ARI) onset (day 0). First column: 33 cases with pandemic A(H1N1); second column: 73 cases with seasonal A(H1N1); third column: 69 cases with seasonal A(H3N2); and fourth column: 49 cases with seasonal B influenza B viral infection"
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "DISCUSSION",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Scatterplot showing correlation (R2 ) and line of best fit between tympanic temperature and influenza viral shedding by reverse transcription polymerase chain reaction (RT-PCR) by day since acute respiratory illness (ARI) onset in 175 cases with naturally acquired influenza A virus infections. ARI onset is defined as at the first day with \u22652 of the 7 symptoms or signs listed in Table 2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-inspect-2",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "RESULTS",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Geometric Mean of Viral Load According to Time in Relation to Acute Respiratory Illness Onset",
+          "id_column": "Pandemic A(H1N1)(n = 33)",
+          "time_column": "1 or 2 d Before",
+          "value_column": "1 or 2 d Before"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1093_cid_civ909",
+            "section": "RESULTS",
+            "table": "Table 3"
+          },
+          "preview": [
+            [
+              "1 or 2 d Before",
+              "Day of",
+              "1 or 2 d After"
+            ],
+            [
+              "Subtype",
+              "ARI Onset",
+              "ARI Onset",
+              "ARI Onset"
+            ],
+            [
+              "Pandemic A(H1N1)",
+              "2.7",
+              "4.3",
+              "4.5"
+            ],
+            [
+              "Seasonal A(H1N1)",
+              "3.0",
+              "5.1",
+              "5.2"
+            ],
+            [
+              "Seasonal A(H3N2)",
+              "2.9",
+              "5.3",
+              "5.6"
+            ],
+            [
+              "Seasonal B",
+              "3.5",
+              "5.8",
+              "4.4"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Pandemic A(H1N1)(n = 33)",
+            "time": "1 or 2 d Before",
+            "measurement": "1 or 2 d Before"
+          },
+          "verification_scope": "structure_only",
+          "reason": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        }
+      },
+      {
+        "id": "locator-inspect-3",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "RESULTS",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Geometric Mean of Viral Load According to Time in Relation to Acute Respiratory Illness Onset",
+          "id_column": "Seasonal A(H1N1)(n = 73)",
+          "time_column": "1 or 2 d Before",
+          "value_column": "1 or 2 d Before"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1093_cid_civ909",
+            "section": "RESULTS",
+            "table": "Table 3"
+          },
+          "preview": [
+            [
+              "1 or 2 d Before",
+              "Day of",
+              "1 or 2 d After"
+            ],
+            [
+              "Subtype",
+              "ARI Onset",
+              "ARI Onset",
+              "ARI Onset"
+            ],
+            [
+              "Pandemic A(H1N1)",
+              "2.7",
+              "4.3",
+              "4.5"
+            ],
+            [
+              "Seasonal A(H1N1)",
+              "3.0",
+              "5.1",
+              "5.2"
+            ],
+            [
+              "Seasonal A(H3N2)",
+              "2.9",
+              "5.3",
+              "5.6"
+            ],
+            [
+              "Seasonal B",
+              "3.5",
+              "5.8",
+              "4.4"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Seasonal A(H1N1)(n = 73)",
+            "time": "1 or 2 d Before",
+            "measurement": "1 or 2 d Before"
+          },
+          "verification_scope": "structure_only",
+          "reason": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        }
+      },
+      {
+        "id": "locator-inspect-4",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "RESULTS",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Geometric Mean of Viral Load According to Time in Relation to Acute Respiratory Illness Onset",
+          "id_column": "Seasonal A(H3N2)(n = 69)",
+          "time_column": "1 or 2 d Before",
+          "value_column": "1 or 2 d Before"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1093_cid_civ909",
+            "section": "RESULTS",
+            "table": "Table 3"
+          },
+          "preview": [
+            [
+              "1 or 2 d Before",
+              "Day of",
+              "1 or 2 d After"
+            ],
+            [
+              "Subtype",
+              "ARI Onset",
+              "ARI Onset",
+              "ARI Onset"
+            ],
+            [
+              "Pandemic A(H1N1)",
+              "2.7",
+              "4.3",
+              "4.5"
+            ],
+            [
+              "Seasonal A(H1N1)",
+              "3.0",
+              "5.1",
+              "5.2"
+            ],
+            [
+              "Seasonal A(H3N2)",
+              "2.9",
+              "5.3",
+              "5.6"
+            ],
+            [
+              "Seasonal B",
+              "3.5",
+              "5.8",
+              "4.4"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Seasonal A(H3N2)(n = 69)",
+            "time": "1 or 2 d Before",
+            "measurement": "1 or 2 d Before"
+          },
+          "verification_scope": "structure_only",
+          "reason": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        }
+      },
+      {
+        "id": "locator-inspect-5",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "RESULTS",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Geometric Mean of Viral Load According to Time in Relation to Acute Respiratory Illness Onset",
+          "id_column": "Seasonal B(n = 49)",
+          "time_column": "1 or 2 d Before",
+          "value_column": "1 or 2 d Before"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1093_cid_civ909",
+            "section": "RESULTS",
+            "table": "Table 3"
+          },
+          "preview": [
+            [
+              "1 or 2 d Before",
+              "Day of",
+              "1 or 2 d After"
+            ],
+            [
+              "Subtype",
+              "ARI Onset",
+              "ARI Onset",
+              "ARI Onset"
+            ],
+            [
+              "Pandemic A(H1N1)",
+              "2.7",
+              "4.3",
+              "4.5"
+            ],
+            [
+              "Seasonal A(H1N1)",
+              "3.0",
+              "5.1",
+              "5.2"
+            ],
+            [
+              "Seasonal A(H3N2)",
+              "2.9",
+              "5.3",
+              "5.6"
+            ],
+            [
+              "Seasonal B",
+              "3.5",
+              "5.8",
+              "4.4"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "Seasonal B(n = 49)",
+            "time": "1 or 2 d Before",
+            "measurement": "1 or 2 d Before"
+          },
+          "verification_scope": "structure_only",
+          "reason": "map individual_id, time and measurement to exact preview headers (or individual_id='(each column is an individual)' when each column is one individual)"
+        }
+      },
+      {
+        "id": "locator-inspect-6",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "RESULTS",
+          "table": "Table 3",
+          "relevance_quote": "Table 3.** Geometric Mean of Viral Load According to Time in Relation to Acute Respiratory Illness Onset",
+          "id_column": "1 or 2 d Before",
+          "time_column": "Day of",
+          "value_column": "1 or 2 d After"
+        },
+        "result": {
+          "status": "unverified",
+          "location": {
+            "paper_id": "10_1093_cid_civ909",
+            "section": "RESULTS",
+            "table": "Table 3"
+          },
+          "preview": [
+            [
+              "1 or 2 d Before",
+              "Day of",
+              "1 or 2 d After"
+            ],
+            [
+              "Subtype",
+              "ARI Onset",
+              "ARI Onset",
+              "ARI Onset"
+            ],
+            [
+              "Pandemic A(H1N1)",
+              "2.7",
+              "4.3",
+              "4.5"
+            ],
+            [
+              "Seasonal A(H1N1)",
+              "3.0",
+              "5.1",
+              "5.2"
+            ],
+            [
+              "Seasonal A(H3N2)",
+              "2.9",
+              "5.3",
+              "5.6"
+            ],
+            [
+              "Seasonal B",
+              "3.5",
+              "5.8",
+              "4.4"
+            ]
+          ],
+          "extraction_method": "parse_paper_table",
+          "method_status": "suggested",
+          "columns": {
+            "individual_id": "1 or 2 d Before",
+            "time": "Day of",
+            "measurement": "1 or 2 d After"
+          },
+          "verification_scope": "structure_only",
+          "reason": "preview does not demonstrate repeated measurements for an individual"
+        }
+      },
+      {
+        "id": "reader-reconcile0-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1093/cid/civ909",
+            "title": "The Dynamic Relationship Between Clinical Symptomatology and Viral Shedding in Naturally Acquired Seasonal and Pandemic Influenza Virus Infections"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "METHODS",
+                "quote": "Plots were stratified according to type/subtype of influenza virus (pandemic A [H1N1]pdm09, seasonal A[H1N1], seasonal A[H3N2], and seasonal B).",
+                "score": 12.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "An observational study with similar recruitment and follow-up protocols, but no randomly allocated interventions, was conducted in 2009 during the influenza A(H1N1) 2009 pandemic [10], and this protocol was continued in the influenza seasons of 2010\u20132014.",
+                "score": 11.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "To assess the dynamic relationship between clinical symptoms and viral shedding, we focused on a subset of 127 secondary cases with a clinical picture of ARI, including 17 cases of pandemic A(H1N1), 43 seasonal A(H1N1), 43 A(H3N2), and 24 influenza B virus inf",
+                "score": 10.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "A secondary case was defined as any household contact who tested negative for influenza virus on the first home visit and tested positive for influenza virus on a subsequent visit by laboratory testing.",
+                "score": 9.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "METHODS",
+                "quote": "In these studies, participants were recruited as household index cases from primary healthcare providers if they presented with acute respiratory signs or symptoms and were the first member within their household with recent acute respiratory signs or symptoms",
+                "score": 6.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Patients with illness fitting the ILI definition had a similar viral shedding trajectory in terms of the duration and pattern of shedding compared with the ARI cases.",
+                "score": 1.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "RESULTS",
+                "quote": "We did not observe any statistically significant trend on the ratio of RT-PCR vs TCID50 over time since illness onset, and the ratios of RT-PCR to TCID50 (both measured in the same volume of Viral Transport Medium) were 708, 547, and 185 matrix gene copies per",
+                "score": 12.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "The dynamics of viral shedding were analyzed by plotting the daily geometric mean RT-PCR and mean TCID50 levels by time since the day of ARI onset.",
+                "score": 9.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "RT-PCR or TCID50 could be detected in some cases before ARI onset, and peaked within 2 days of ARI onset (Figure 1 and Table 3).",
+                "score": 9.0
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Duration of influenza B viral shedding as reflected by TCID50 generally followed a largely similar trajectory, but with a shorter total shedding duration of 4\u20136 days than that reflected by RT-PCR (Figure 1).",
+                "score": 9.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "RESULTS",
+                "quote": "Data are presented as geometric mean of viral shedding (mean log10 copies per mL).",
+                "score": 9.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, approximately 900 copies/mL).",
+                "score": 8.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "For undetectable values, half of the lower limit of detection (ie, 450 copies/mL and 0.15 log10 TCID50) was imputed when calculating daily geometric means.",
+                "score": 8.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "We did not observe any statistically significant trend on the ratio of RT-PCR vs TCID50 over time since illness onset, and the ratios of RT-PCR to TCID50 (both measured in the same volume of Viral Transport Medium) were 708, 547, and 185 matrix gene copies per",
+                "score": 5.5
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "METHODS",
+                "quote": "Influenza Virus Shedding and Symptoms \u2022 CID 2016:62 (15 February) \u2022 431",
+                "score": 6.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "Detection of influenza A or B virus infection and quantification of viral shedding were done by standard reverse transcription polymerase chain reaction (RT-PCR) testing on collected NTS specimens.",
+                "score": 6.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "NTS specimens were additionally tested by quantitative viral dilutions to detect median tissue culture infectious dose (TCID50) and determine replicating viral load.",
+                "score": 6.0
+              },
+              {
+                "section": "METHODS",
+                "quote": "The dynamics of viral shedding were analyzed by plotting the daily geometric mean RT-PCR and mean TCID50 levels by time since the day of ARI onset.",
+                "score": 6.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "METHODS",
+                "quote": "For undetectable values, half of the lower limit of detection (ie, 450 copies/mL and 0.15 log10 TCID50) was imputed when calculating daily geometric means.",
+                "score": 6.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Data are presented as geometric mean of viral shedding (mean log10 copies per mL).",
+                "score": 6.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "The lower limit of detection of the RT-PCR assay was 23 virus gene copies per reaction (ie, approximately 900 copies/mL).",
+                "score": 3.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "The lower limit of detection was approximately 100.3 TCID50.",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "RESULTS",
+                "quote": "All 235 secondary cases were initially negative on both viral culture and PCR at day 0 but had a positive finding later, including 88 cases (37.4%) positive only at visit 2, 67 cases (28.5%) positive only at visit 3, and 80 cases (34%) positive at both visit 2",
+                "score": 6.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "At the time of ARI onset (day 0), cough and runny nose were the 2 most common presenting symptoms for secondary cases with seasonal influenza infections, being reported in 70%\u201382% and 59%\u201381% of cases, respectively, of different influenza types/subtypes (Table",
+                "score": 6.5
+              },
+              {
+                "section": "RESULTS",
+                "quote": "Mean symptom scores for systemic and respiratory symptoms were generally highest on the day of symptom onset (day 0), and gradually declined thereafter over a course of 6\u20138 days.",
+                "score": 6.5
+              },
+              {
+                "section": "METHODS",
+                "quote": "An observational study with similar recruitment and follow-up protocols, but no randomly allocated interventions, was conducted in 2009 during the influenza A(H1N1) 2009 pandemic [10], and this protocol was continued in the influenza seasons of 2010\u20132014.",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "reader-1-1",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level identifiers OR plan for assigning identifiers OR participant ID OR patient ID OR IndivID"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-2",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "METHODS",
+          "RESULTS",
+          "DISCUSSION",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-1-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Participants\n\nA community-based randomized controlled trial investigating the efficacy of nonpharmaceutical interventions against influenza transmission in households was conducted in Hong Kong in 2008 [9]. An observational study with similar recruitment and follow-up protocols, but no randomly allocated interventions, was conducted in 2009 during the influenza A(H1N1) 2009 pandemic [10], and this protocol was continued in the influenza seasons of 2010\u20132014. In these studies, participants were recruited as household index cases from primary healthcare providers if they presented with acute respiratory signs or symptoms and were the first member within their household with recent acute respiratory signs or symptoms. Index cases who tested positive for influenza with the QuickVue Influenza A + B rapid diagnostic test (Quidel, San Diego, California) were\n\nInfluenza Virus Shedding and Symptoms \u2022 CID 2016:62 (15 February) \u2022 431\n\ninvited to participate in the study. If recruited, the whole household was followed up with 3 home visits that were conducted on the day of recruitment, followed by additional visits 3 and 6 days later. Nose and throat swabs (NTSs) were collected from all household members at every home visit, regardless of the presence or absence of respiratory symptoms, allowing identification of symptomatic and asymptomatic infections. Daily symptom diaries were completed by all household members, and digital thermometers were distributed to each household for standardized recording of daily tympanic temperature. Specific symptoms and signs recorded in the symptom diaries included fever \u226537.8\u00b0C, headache, myalgia, cough, sore throat, runny nose, and sputum.\n\nHousehold members excluding the index case were referred to as household contacts. A secondary case was defined as any household contact who tested negative for influenza virus on the first home visit and tested positive for influenza virus on a subsequent visit by laboratory testing. The analyses in this study will focus on these naturally acquired secondary influenza virus infections. Based on the symptoms recorded in the diaries, acute respiratory illness (ARI) was defined as \u22652 respiratory signs or symptoms from the 7 listed above, and influenza-like illness (ILI) was defined as the presence of fever (\u226537.8\u00b0C) plus cough and/or sore throat [10].\n\n### Laboratory Methods\n\nDetection of influenza A or B virus infection and quantification of viral shedding were done by standard reverse transcription polymerase chain reaction (RT-PCR) testing on collected NTS specimens. Nucleic acid was extracted using the NucliSens easyMAG extraction system (bioM\u00e9rieux, Boxtel, the Netherlands) according to the manufacturer\u2019s instructions. Complementary DNA was prepared using extracted nucleic acid by using an Invitrogen Superscript III kit (Invitrogen) with random primer [11].\n\nFor detection of influenza A viruses, complementary DNA was amplified in a LightCycler 2.0 (Roche Diagnostics). The forward"
+      },
+      {
+        "id": "reader-1-4",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "RESULTS"
+        },
+        "result": "Over the study period of 7 years, we enrolled 824 households, each with an index case that tested positive for influenza on the rapid test, and obtained NTS specimens from 2494 household contacts in those 824 households. Two hundred thirtyfive household contacts (9%) were identified as laboratoryconfirmed secondary cases of influenza virus infection, with identification of influenza virus by either RT-PCR or virus culture. Of these 235 cases, 165 (70%) were identified in 2008 and 2009, and the remainder were identified in the subsequent years. These included 33 cases of pandemic A(H1N1)pdm09, 73 cases of seasonal A(H1N1), 69 cases of A(H3N2), and 49\n\n> 432 \u2022 CID 2016:62 (15 February) \u2022 Ip et al\n\ncases of influenza B virus infections. All 235 secondary cases were initially negative on both viral culture and PCR at day 0 but had a positive finding later, including 88 cases (37.4%) positive only at visit 2, 67 cases (28.5%) positive only at visit 3, and 80 cases (34%) positive at both visit 2 and 3. Among these, 11 positive cases of influenza A could not be subtyped due to insufficient quantity of biological material available, and were excluded from the subsequent analyses in this study, leaving 224 confirmed natural influenza virus infections for our analyses.\n\nThe age and sex distributions of the 224 cases were largely similar across all 4 types/subtypes (Table 1). Among the 224 secondary cases, 179 (76%) presented with a typical clinical picture of ARI, reporting 2 or more symptoms during their illness episode. Overall, 83 cases (35%) also reported an episode of febrile illness that met the definition of ILI, and this proportion ranged from 27% to 38% for different influenza types/subtypes (Table 1).\n\nTo assess the dynamic relationship between clinical symptoms and viral shedding, we focused on a subset of 127 secondary cases with a clinical picture of ARI, including 17 cases of pandemic A(H1N1), 43 seasonal A(H1N1), 43 A(H3N2), and 24 influenza B virus infections. A total of 97 cases were excluded from these particular analyses, including 25 asymptomatic cases and 30 cases that reported only 1 symptom and thus could not be included, and 42 cases that were already symptomatic in the first household visit and thus the time of illness onset could not be precisely determined. At the time of ARI onset (day 0), cough and runny nose were the 2 most common presenting symptoms for secondary cases with seasonal influenza infections, being reported in 70%\u201382% and 59%\u201381% of cases, respectively, of different influenza types/subtypes (Table 2). For influenza A(H1N1)pdm09 cases, cough (82%) and sore throat\n\n**Table 1.** Characteristics of 224 Naturally Acquired Influenza Virus Infections\n\n|Characteristic|Pandemic A(H1N1)(n = 33)|Seasonal A(H1N1)(n = 73)|Seasonal A(H3N2)(n = 69)|Seasonal B(n = 49)|\n|---|---|---|---|---|\n|Male sex|9 (27)|34 (47)|22 (32)|19 (39)|\n|Age, y|||||\n|0\u201315|7 (21)|17 (24)|15 (22)|18 (38)|\n|16\u201330|4 (12)|7 (10)|7 (10)|3 (6)|\n|31\u201345|17 (52"
+      },
+      {
+        "id": "reader-1-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "DISCUSSION"
+        },
+        "result": "This study described the clinical pattern of 224 cases of natural influenza virus infection, including seasonal and pandemic\n\ninfluenza cases, spanning 7 years, and examined the dynamic temporal relationship between clinical symptomatology and viral shedding in 127 cases having an ARI clinical picture. The duration and patterns of viral shedding observed in seasonal A (H1N1), A(H3N2), and pandemic A(H1N1)pdm09 influenza virus infections were generally comparable, rapidly rising and peaking on the day of or on day 1\u20132 following ARI onset before declining, whereas in cases of influenza B virus infection, viral shedding followed a more prolonged plateau pattern (Figure 1). This divergence between influenza A and B viral shedding patterns was largely compatible with previous observations from volunteer challenge studies [4]. The pattern in viral shedding by PCR was generally consistent with that observed by TCID50, indicating that viral shedding by PCR does correlate with infectious virus.\n\nGiven that the patterns of symptoms were very comparable between influenza A and B virus infections (Figure 1), it is not clear why their viral shedding patterns are so different. Consistent with previous findings [7, 8], the close matching of the dynamics of clinical illness and viral shedding in influenza A infection allowed the use of the illness profiles as a proxy for clinical infectiousness, assuming that it is proportional to the amount of viral shedding. The high level of shedding during the initial 1\u20132 days of clinical illness may also explain our previous finding that nonpharmacological interventions, including hand hygiene and face masks, would be most effective in preventing transmission in a household setting if implemented within 36 hours of symptom onset in the index case [9]. Largely identical to findings in experimental studies, the bimodal course with early peak and prolonged period of viral shedding in influenza B infection might reflect a different temporal course of immune response for the less variable virus as compared to influenza A virus, and may imply the potential infectiousness before symptom onset and after clinical improvement.\n\nThe start of viral shedding before symptom onset, albeit at low levels as demonstrated by both RT-PCR and TCID50 (Figure 1), indicates the potential for influenza virus transmission in the presymptomatic phase of the illness before it becomes clinically apparent [15]. As a consequence, symptom-based preventive measures may be inadequate, whereas more effective control of epidemics may be achieved through general preventive measures including hygiene campaigns, improvements in general immunity by healthier lifestyle, and the use of influenza vaccination, especially for individuals with high risk of severe disease.\n\nAlthough the trajectory of viral shedding over time has been relatively better documented in volunteer challenge studies [4], there are very few studies with viral shedding data from naturally acquir"
+      },
+      {
+        "id": "reader-1-6",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level identifiers OR plan for assigning identifiers OR participant ID OR patient ID OR IndivID"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-7",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Participants"
+        },
+        "result": {
+          "error": "no section 'Participants'",
+          "sections": [
+            "Title",
+            "METHODS",
+            "RESULTS",
+            "DISCUSSION",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "reader-1-8",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "METHODS"
+        },
+        "result": "### Participants\n\nA community-based randomized controlled trial investigating the efficacy of nonpharmaceutical interventions against influenza transmission in households was conducted in Hong Kong in 2008 [9]. An observational study with similar recruitment and follow-up protocols, but no randomly allocated interventions, was conducted in 2009 during the influenza A(H1N1) 2009 pandemic [10], and this protocol was continued in the influenza seasons of 2010\u20132014. In these studies, participants were recruited as household index cases from primary healthcare providers if they presented with acute respiratory signs or symptoms and were the first member within their household with recent acute respiratory signs or symptoms. Index cases who tested positive for influenza with the QuickVue Influenza A + B rapid diagnostic test (Quidel, San Diego, California) were\n\nInfluenza Virus Shedding and Symptoms \u2022 CID 2016:62 (15 February) \u2022 431\n\ninvited to participate in the study. If recruited, the whole household was followed up with 3 home visits that were conducted on the day of recruitment, followed by additional visits 3 and 6 days later. Nose and throat swabs (NTSs) were collected from all household members at every home visit, regardless of the presence or absence of respiratory symptoms, allowing identification of symptomatic and asymptomatic infections. Daily symptom diaries were completed by all household members, and digital thermometers were distributed to each household for standardized recording of daily tympanic temperature. Specific symptoms and signs recorded in the symptom diaries included fever \u226537.8\u00b0C, headache, myalgia, cough, sore throat, runny nose, and sputum.\n\nHousehold members excluding the index case were referred to as household contacts. A secondary case was defined as any household contact who tested negative for influenza virus on the first home visit and tested positive for influenza virus on a subsequent visit by laboratory testing. The analyses in this study will focus on these naturally acquired secondary influenza virus infections. Based on the symptoms recorded in the diaries, acute respiratory illness (ARI) was defined as \u22652 respiratory signs or symptoms from the 7 listed above, and influenza-like illness (ILI) was defined as the presence of fever (\u226537.8\u00b0C) plus cough and/or sore throat [10].\n\n### Laboratory Methods\n\nDetection of influenza A or B virus infection and quantification of viral shedding were done by standard reverse transcription polymerase chain reaction (RT-PCR) testing on collected NTS specimens. Nucleic acid was extracted using the NucliSens easyMAG extraction system (bioM\u00e9rieux, Boxtel, the Netherlands) according to the manufacturer\u2019s instructions. Complementary DNA was prepared using extracted nucleic acid by using an Invitrogen Superscript III kit (Invitrogen) with random primer [11].\n\nFor detection of influenza A viruses, complementary DNA was amplified in a LightCycler 2.0 (Roche Diagnostics). The forward"
+      }
+    ],
+    "trace": [
+      "router: tier=small (Clear methods, data availability statement, and single cohort analysis.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 8 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 4 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_longitudinal",
+      "inspect_data: 5 previews; 0 verified sources; complete",
+      "resolve_provenance: 1 source origins; KB coverage=not_assessed",
+      "reconcile_fields: 8/9 fields supported; rejected []",
+      "review_sources: 0 source interpretations reviewed; 0 relevant call references",
+      "resolve_provenance: reuse source/coverage assessment for unchanged evidence and KB snapshot",
+      "verifier: label DME (R6: data existence uncertain)",
+      "planner: study_type=cohort; run ['reader']; reflection: The previous attempt failed because the paper does not provide explicit evidence of individual-level identifiers or a plan for assigning them.",
+      "reader: 8 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 5 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: no verified preview to reconcile for this exclusion/KB case",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "gate: ESCALATE: Required fields unresolved after targeted retries: TimeDays, Biomarker, BiomarkerQuantity, AssayType, Units, IndivID, IndivSpecies; unsupported after re-plans: granularity; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1093_cid_civ909",
+    "doi": "10.1093/cid/civ909",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1093/cid/civ909"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "inspect",
+        "url": "https://doi.org/10.1093/cid/civ909",
+        "error": "source page HTTP 403: https://doi.org/10.1093/cid/civ909"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}

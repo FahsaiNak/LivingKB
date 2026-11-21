@@ -1,0 +1,2261 @@
+{
+  "doi": "10.1371/journal.pone.0051653",
+  "status": "pending_recovery",
+  "preparation": {
+    "doi": "10.1371/journal.pone.0051653",
+    "paper_id": "10_1371_journal_pone_0051653",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.1371/journal.pone.0051653",
+    "version_checks": [],
+    "reused_from": "/scratch/alpine/fana6609/ai-agents/LivingKB/screening/outputs/desk/opkc_all"
+  },
+  "record": {
+    "schema_version": "1.6",
+    "record_id": "scr-10_1371_journal_pone_0051653-0912d8da",
+    "created_at": "2026-11-16T02:18:56+00:00",
+    "paper_id": "10_1371_journal_pone_0051653",
+    "paper": {
+      "doi": "10.1371/journal.pone.0051653",
+      "title": "Comparison of Shedding Characteristics of Seasonal Influenza Virus (Sub)Types and Influenza A(H1N1)pdm09; Germany, 2007\u20132011",
+      "is_preprint": false,
+      "version": "published",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3519848/fullTextXML",
+      "retrieved_at": "2026-11-13T19:36:09Z",
+      "content_hash": "sha256:1d923930c06597a4dca62e0133b17c856987c3a10709949682b9688768a80672"
+    },
+    "label": {
+      "status": "DME",
+      "derived": "DME",
+      "rule": "R0: evidence or access verification unresolved"
+    },
+    "proposed_label": null,
+    "final_label": null,
+    "review_status": "pending",
+    "review_reasons": [
+      {
+        "code": "unsupported_facts",
+        "facts": [
+          "granularity"
+        ],
+        "detail": "unsupported after re-plans: granularity"
+      },
+      {
+        "code": "review_required",
+        "facts": [
+          "granularity"
+        ],
+        "detail": "uncertain eligibility, data or access; decision remains pending"
+      }
+    ],
+    "verification_resolution": {
+      "route": "recovery_needed",
+      "tasks": [
+        {
+          "type": "recover_deciding_evidence",
+          "fields": [
+            "granularity"
+          ],
+          "status": "queued",
+          "question": "Retrieve evidence for deciding facts: granularity."
+        }
+      ]
+    },
+    "kb_match": null,
+    "facts": {
+      "kb_relation": {
+        "value": "unknown",
+        "owner": "librarian",
+        "evidence": []
+      },
+      "data_exists": {
+        "value": "maybe",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-4"
+          }
+        ],
+        "owner": "locator"
+      },
+      "access": {
+        "value": "unknown",
+        "evidence": [
+          {
+            "tool_call_id": "locator-0-4"
+          }
+        ],
+        "owner": "locator"
+      },
+      "in_domain": {
+        "value": "yes",
+        "evidence": [
+          {
+            "quote": "From general practitioners and pediatricians in Berlin and Munich (Germany) we recruited influenza households during four consecutive influenza seasons: January 2008-April 2008 (season 1 - dominated by seasonal/prepandemic influenza A(H1N1) and influenza B), January 2009-April 2009 (season 2 - dominated by influenza A(H3N2) and influenza B), November 2009-January 2010 (season 3 - dominated by influenza A(H1N1)pdm09), and January-April 2011 (season 4 - dominated by influenza A(H1N1)pdm09 and influenza B).",
+            "section": "Methods",
+            "tool_call_id": "reader-2-3"
+          }
+        ],
+        "owner": "reader"
+      },
+      "empirical": {
+        "value": "new_data",
+        "evidence": [
+          {
+            "quote": "From general practitioners and pediatricians in Berlin and Munich (Germany) we recruited influenza households during four consecutive influenza seasons: January 2008-April 2008 (season 1 - dominated by seasonal/prepandemic influenza A(H1N1) and influenza B), January 2009-April 2009 (season 2 - dominated by influenza A(H3N2) and influenza B), November 2009-January 2010 (season 3 - dominated by influenza A(H1N1)pdm09), and January-April 2011 (season 4 - dominated by influenza A(H1N1)pdm09 and influenza B).",
+            "section": "Methods",
+            "tool_call_id": "reader-2-3"
+          }
+        ],
+        "owner": "reader"
+      },
+      "granularity": {
+        "value": "individual_single_timepoint",
+        "evidence": [
+          {
+            "quote": "We recruited 127 households over the four study periods. Five households had to be excluded from analysis because the initial rapid antigen test could not be confirmed by RT-PCR or the participants declined further participation, respectively (figure 1). The remaining 122 households comprised 442 participants (122 index patients and 320 household contacts).",
+            "section": "Results",
+            "tool_call_id": "reader-2-5"
+          }
+        ],
+        "owner": "reader"
+      }
+    },
+    "necessary_fields": {
+      "Pathogen": "present",
+      "TimeDays": "present",
+      "Biomarker": "present",
+      "BiomarkerQuantity": "present",
+      "AssayType": "present",
+      "Units": "present",
+      "DOI": "present",
+      "IndivID": "present",
+      "IndivSpecies": "present"
+    },
+    "data_access": {
+      "access": "unknown",
+      "status": "unverified",
+      "sources": [],
+      "contact_basis": null,
+      "issues": []
+    },
+    "inspection": {
+      "status": "complete",
+      "inventory": [
+        {
+          "source_id": "paper-2",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1.** Baseline characteristics of index patients and household contacts.",
+          "status": "duplicate"
+        },
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1 shows the baseline characteristics of index patients and household contacts stratified by influenza virus (sub)type of the household. In all study seasons index patients were almost exclusively children, while most household contacts were adults. The proportion of vaccinated household contacts differed significantly between (sub)types (p = 0.03, table 1), with the highest proportion observ",
+          "error": "preview needs a header and repeated measurements",
+          "status": "unpreviewable"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Study flow diagram.",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "Figure 1 is a study flow diagram and does not contain individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Viral shedding in laboratory confirmed symptomatic index and secondary cases. Median and interquartile range of log Copies/ml in index patients (green line) and secondary symptomatic cases (orange line) as well as individual values for participants with presymptomatic shedding (blue dots). For negative tests a value of 0 was used. By definition, symptom onset started on day 1.",
+          "error": null,
+          "status": "source_verified",
+          "relevance": "individual_kinetics",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)"
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Viral shedding and symptom scores in patients with influenza-like illness symptoms. Viral shedding (expressed as median of log Copies/ml) and symptom scores (expressed as median) for all cases with influenza-like illness symptoms. Top left: viral shedding, top middle: symptom scores; top right: seasonal/prepandemic influenza A(H1N1), bottom left: influenza A(H1N1)pdm09, bottom middle: ",
+          "error": null,
+          "status": "uncertain",
+          "relevance": "uncertain",
+          "reason": "Figure 4 includes group-level data for viral shedding and symptom scores, but it is unclear if individual-level measurements are explicitly provided."
+        },
+        {
+          "source_id": "paper-5",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** Symptomatic and asymptomatic shedding in influenza patients. Median and interquartile range of log Copies/ml in 6 asymptomatic influenza patients (green; 2 A(H1N1)pdm09, 2 A(H3N2), 2 B) as well as in influenza patients with influenza-like illness of any type or subtype (red).",
+          "error": null,
+          "status": "source_verified",
+          "relevance": "individual_kinetics",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)"
+        },
+        {
+          "source_id": "paper-6",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** Viral shedding and symptom scores in patients with influenza-like illness stratified by age. Viral shedding (expressed as median and interquartile range of log Copies/ml) and symptom scores (expressed as median and interquartile range) for adult and child patients with influenza-like illness symptoms. adults - continuous line, children - dashed line) starting on the day of symptom onse",
+          "error": null,
+          "status": "source_verified",
+          "relevance": "individual_kinetics",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)"
+        },
+        {
+          "source_id": "paper-7",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 6",
+          "relevance_quote": "Figure 6.** Influence of antiviral therapy and vaccination on viral shedding and symptoms in influenza patients. Viral shedding expressed as median and interquartile range of log Copies/ml and influenza symptoms expressed as median and interquartile range. Top: patients with influenza-like illness, by antiviral treatment, bottom: not vaccinated patients (all with influenza-like illness) in green, ",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure shows viral shedding expressed as median and interquartile range of log Copies/ml, but it does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-8",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 7",
+          "relevance_quote": "Figure 7.** Viral load in specimens measured by qRT-PCR or viral culture, by (sub)type. Viral load in specimens of patients with influenza-like illness measured by qRT-PCR (expressed as median of log Copies/ml) as well as in patients with any symptoms measured by viral culture expressed as median of log Plaque forming units (PFU), stratified by (sub)type. No data available for influenza A(H1N1)pdm",
+          "error": null,
+          "status": "irrelevant",
+          "relevance": "other",
+          "reason": "The figure presents viral load in specimens measured by qRT-PCR or viral culture, but it does not provide individual-level pathogen kinetics data."
+        }
+      ],
+      "previews": [
+        {
+          "source_id": "paper-1",
+          "format": "table",
+          "section": "Results",
+          "table": "Table 1",
+          "relevance_quote": "Table 1 shows the baseline characteristics of index patients and household contacts stratified by influenza virus (sub)type of the household. In all study seasons index patients were almost exclusively children, while most household contacts were adults. The proportion of vaccinated household contacts differed significantly between (sub)types (p = 0.03, table 1), with the highest proportion observ",
+          "head": [],
+          "error": "preview needs a header and repeated measurements"
+        },
+        {
+          "source_id": "paper-0",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 1",
+          "relevance_quote": "Figure 1.** Study flow diagram.",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-3",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Viral shedding in laboratory confirmed symptomatic index and secondary cases. Median and interquartile range of log Copies/ml in index patients (green line) and secondary symptomatic cases (orange line) as well as individual values for participants with presymptomatic shedding (blue dots). For negative tests a value of 0 was used. By definition, symptom onset started on day 1.",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-4",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Viral shedding and symptom scores in patients with influenza-like illness symptoms. Viral shedding (expressed as median of log Copies/ml) and symptom scores (expressed as median) for all cases with influenza-like illness symptoms. Top left: viral shedding, top middle: symptom scores; top right: seasonal/prepandemic influenza A(H1N1), bottom left: influenza A(H1N1)pdm09, bottom middle: ",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-5",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** Symptomatic and asymptomatic shedding in influenza patients. Median and interquartile range of log Copies/ml in 6 asymptomatic influenza patients (green; 2 A(H1N1)pdm09, 2 A(H3N2), 2 B) as well as in influenza patients with influenza-like illness of any type or subtype (red).",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-6",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** Viral shedding and symptom scores in patients with influenza-like illness stratified by age. Viral shedding (expressed as median and interquartile range of log Copies/ml) and symptom scores (expressed as median and interquartile range) for adult and child patients with influenza-like illness symptoms. adults - continuous line, children - dashed line) starting on the day of symptom onse",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-7",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 6",
+          "relevance_quote": "Figure 6.** Influence of antiviral therapy and vaccination on viral shedding and symptoms in influenza patients. Viral shedding expressed as median and interquartile range of log Copies/ml and influenza symptoms expressed as median and interquartile range. Top: patients with influenza-like illness, by antiviral treatment, bottom: not vaccinated patients (all with influenza-like illness) in green, ",
+          "head": [],
+          "error": null
+        },
+        {
+          "source_id": "paper-8",
+          "format": "figure",
+          "section": "Results",
+          "figure": "Figure 7",
+          "relevance_quote": "Figure 7.** Viral load in specimens measured by qRT-PCR or viral culture, by (sub)type. Viral load in specimens of patients with influenza-like illness measured by qRT-PCR (expressed as median of log Copies/ml) as well as in patients with any symptoms measured by viral culture expressed as median of log Plaque forming units (PFU), stratified by (sub)type. No data available for influenza A(H1N1)pdm",
+          "head": [],
+          "error": null
+        }
+      ],
+      "mapping_errors": [],
+      "mapping_decisions": [
+        {
+          "source_id": "paper-3",
+          "relevance": "individual_kinetics",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 2 shows individual values for presymptomatic shedding, with a defined day 1 as symptom onset. The data includes log Copies/ml measurements for individual patients."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "individual_kinetics",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 4 presents viral shedding data for individual cases with influenza-like illness symptoms, including median log Copies/ml values for different subtypes."
+        },
+        {
+          "source_id": "paper-5",
+          "relevance": "individual_kinetics",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 5 includes individual data for asymptomatic and symptomatic influenza patients, with viral shedding measured as log Copies/ml."
+        },
+        {
+          "source_id": "paper-6",
+          "relevance": "individual_kinetics",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 6 stratifies viral shedding by age group, with individual measurements of log Copies/ml for adult and child patients."
+        },
+        {
+          "source_id": "paper-0",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 1 is a study flow diagram and does not contain individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-4",
+          "relevance": "uncertain",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "Figure 4 includes group-level data for viral shedding and symptom scores, but it is unclear if individual-level measurements are explicitly provided."
+        },
+        {
+          "source_id": "paper-7",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure shows viral shedding expressed as median and interquartile range of log Copies/ml, but it does not provide individual-level pathogen kinetics data."
+        },
+        {
+          "source_id": "paper-8",
+          "relevance": "other",
+          "id_column": "",
+          "time_column": "",
+          "value_column": "",
+          "reason": "The figure presents viral load in specimens measured by qRT-PCR or viral culture, but it does not provide individual-level pathogen kinetics data."
+        }
+      ],
+      "catalog": {
+        "status": "partial",
+        "source_errors": [
+          {
+            "stage": "inspect",
+            "url": "https://doi.org/10.1371/journal.pone.0051653",
+            "error": "dataset URL must use HTTPS on a supported public repository host"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "paper-0",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 1",
+            "relevance_quote": "Figure 1.** Study flow diagram."
+          },
+          {
+            "source_id": "paper-1",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 1",
+            "relevance_quote": "Table 1 shows the baseline characteristics of index patients and household contacts stratified by influenza virus (sub)type of the household. In all study seasons index patients were almost exclusively children, while most household contacts were adults. The proportion of vaccinated household contacts differed significantly between (sub)types (p = 0.03, table 1), with the highest proportion observ"
+          },
+          {
+            "source_id": "paper-2",
+            "format": "table",
+            "section": "Results",
+            "table": "Table 1",
+            "relevance_quote": "Table 1.** Baseline characteristics of index patients and household contacts."
+          },
+          {
+            "source_id": "paper-3",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 2",
+            "relevance_quote": "Figure 2.** Viral shedding in laboratory confirmed symptomatic index and secondary cases. Median and interquartile range of log Copies/ml in index patients (green line) and secondary symptomatic cases (orange line) as well as individual values for participants with presymptomatic shedding (blue dots). For negative tests a value of 0 was used. By definition, symptom onset started on day 1."
+          },
+          {
+            "source_id": "paper-4",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 3",
+            "relevance_quote": "Figure 3.** Viral shedding and symptom scores in patients with influenza-like illness symptoms. Viral shedding (expressed as median of log Copies/ml) and symptom scores (expressed as median) for all cases with influenza-like illness symptoms. Top left: viral shedding, top middle: symptom scores; top right: seasonal/prepandemic influenza A(H1N1), bottom left: influenza A(H1N1)pdm09, bottom middle: "
+          },
+          {
+            "source_id": "paper-5",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 4",
+            "relevance_quote": "Figure 4.** Symptomatic and asymptomatic shedding in influenza patients. Median and interquartile range of log Copies/ml in 6 asymptomatic influenza patients (green; 2 A(H1N1)pdm09, 2 A(H3N2), 2 B) as well as in influenza patients with influenza-like illness of any type or subtype (red)."
+          },
+          {
+            "source_id": "paper-6",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 5",
+            "relevance_quote": "Figure 5.** Viral shedding and symptom scores in patients with influenza-like illness stratified by age. Viral shedding (expressed as median and interquartile range of log Copies/ml) and symptom scores (expressed as median and interquartile range) for adult and child patients with influenza-like illness symptoms. adults - continuous line, children - dashed line) starting on the day of symptom onse"
+          },
+          {
+            "source_id": "paper-7",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 6",
+            "relevance_quote": "Figure 6.** Influence of antiviral therapy and vaccination on viral shedding and symptoms in influenza patients. Viral shedding expressed as median and interquartile range of log Copies/ml and influenza symptoms expressed as median and interquartile range. Top: patients with influenza-like illness, by antiviral treatment, bottom: not vaccinated patients (all with influenza-like illness) in green, "
+          },
+          {
+            "source_id": "paper-8",
+            "format": "figure",
+            "section": "Results",
+            "figure": "Figure 7",
+            "relevance_quote": "Figure 7.** Viral load in specimens measured by qRT-PCR or viral culture, by (sub)type. Viral load in specimens of patients with influenza-like illness measured by qRT-PCR (expressed as median of log Copies/ml) as well as in patients with any symptoms measured by viral culture expressed as median of log Plaque forming units (PFU), stratified by (sub)type. No data available for influenza A(H1N1)pdm"
+          }
+        ]
+      },
+      "last_replan": 2,
+      "last_new_previews": 0,
+      "followup_previews": 2,
+      "recovery_attempts": [
+        {
+          "replan": 1,
+          "fields": [],
+          "new_previews": 2
+        },
+        {
+          "replan": 2,
+          "fields": [],
+          "new_previews": 0
+        }
+      ],
+      "acquisition_status": "partial",
+      "source_errors": [
+        {
+          "stage": "inspect",
+          "url": "https://doi.org/10.1371/journal.pone.0051653",
+          "error": "dataset URL must use HTTPS on a supported public repository host"
+        }
+      ],
+      "verified_sources": 4
+    },
+    "necessary_evidence": {
+      "Pathogen": [
+        {
+          "quote": "Top left: viral shedding, top middle: symptom scores; top right: seasonal/prepandemic influenza A(H1N1), bottom left: influenza A(H1N1)pdm09, bottom middle: influenza A(H3N2), bottom right: influenza B.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "The shedding profiles measured by viral culture for influenza viruses of (sub)types seasonal/prepandemic A(H1N1), A(H3N2) and influenza B (figure 7, continuous lines) compared with shedding profiles measured by qRT-PCR in ILI patients (figu",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "We defined a symptomatic secondary influenza virus infection as a laboratory confirmed influenza infection in a household member who developed fever (>38.0\u00b0C), cough, or sore throat in the observation period.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "TimeDays": [
+        {
+          "quote": "By definition, symptom onset started on day 1.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Median viral load of influenza A(H1N1)pdm09 was lower than that of the other (sub)types on days 3\u20136.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "If one of the household contacts developed symptoms (fever/chills, cough or sore throat) and was laboratory confirmed as a secondary case two further visits were scheduled for days 10 and 12.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "Biomarker": [
+        {
+          "quote": "Clinical symptom scores roughly paralleled viral shedding dynamics.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Viral load in 6 asymptomatic/subclinical patients was similar to that in ILI-patients.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Viral load did not seem to be influenced by antiviral therapy, age or vaccination status.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "BiomarkerQuantity": [
+        {
+          "quote": "For seasonal influenza A(H3N2), influenza B and influenza A(H1N1)pdm09 the mean serial intervals were 1.9\u00b10.7 days (based on 7 secondary cases), 2.4\u00b11.5 days (based on 14 secondary cases) and 2.4\u00b11.5 days (based on 19 cases), respectively.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "The number of copies detected in specimens from secondary cases starts on a lower level than those among index cases, but reaches a peak on illness day 3.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Median viral load of influenza A(H1N1)pdm09 was lower than that of the other (sub)types on days 3\u20136.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "AssayType": [
+        {
+          "quote": "Samples were stored refrigerated (at a temperature of approximately 5\u00b0C) before analysis with the exception of samples tested by viral culture which were stored frozen (at approximately \u221280\u00b0C) before analysis (see below) [10].",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Nasal wash specimens were analysed by qRT-PCR at the Centre for Biological Security, Unit for Highly-Pathogenic Viruses (season 3) and the National Reference Centre for Influenza (seasons 1, 2 and 4) both located at the Robert Koch Institut",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "A convenience sample of specimens from seasons 1 and 2 was also tested for quantification of infectious viruses by using a plaque assay in MDCK cell culture monolayer.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "Units": [
+        {
+          "quote": "Viral shedding (expressed as median and interquartile range of log Copies/ml) and symptom scores (expressed as median and interquartile range) for adult and child patients with influenza-like illness symptoms. adults - continuous line, chil",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Viral shedding expressed as median and interquartile range of log Copies/ml and influenza symptoms expressed as median and interquartile range.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Viral load in specimens of patients with influenza-like illness measured by qRT-PCR (expressed as median of log Copies/ml) as well as in patients with any symptoms measured by viral culture expressed as median of log Plaque forming units (P",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "DOI": [
+        {
+          "quote": "10.1371/journal.pone.0051653",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "IndivID": [
+        {
+          "quote": "A subgroup of participants (aged 14 years or older) in seasons 1 and 2 agreed to provide blood samples (a maximum of five EDTA samples per participant collected before symptom onset, on the day of symptom onset, and on the first three after",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "To illustrate presymptomatic shedding, we show individual viral load values before symptom onset in figure 2.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Median and interquartile range of log Copies/ml in index patients (green line) and secondary symptomatic cases (orange line) as well as individual values for participants with presymptomatic shedding (blue dots).",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ],
+      "IndivSpecies": [
+        {
+          "quote": "**Methods.** Study physicians recruited index patients and their household members.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "Serial nasal specimens were obtained from all household members over at least eight days and tested quantitatively by qRT-PCR for the influenza virus (sub)type of the index patient.",
+          "tool_call_id": "reader-reconcile2-1"
+        },
+        {
+          "quote": "**Results.** We recruited 122 index patients and 320 household contacts, of which 67 became secondary household cases.",
+          "tool_call_id": "reader-reconcile2-1"
+        }
+      ]
+    },
+    "identifier_assignments": {
+      "IndivID": {
+        "basis": "Individuals were identified by their participation in households and tracked over time, with data on symptom onset and viral load measured per participant.",
+        "evidence": [
+          {
+            "quote": "A subgroup of participants (aged 14 years or older) in seasons 1 and 2 agreed to provide blood samples (a maximum of five EDTA samples per participant collected before symptom onset, on the day of symptom onset, and on the first three after symptom onset).",
+            "section": "Methods",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "To illustrate presymptomatic shedding, we show individual viral load values before symptom onset in figure 2.",
+            "section": "Results",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Median and interquartile range of log Copies/ml in index patients (green line) and secondary symptomatic cases (orange line) as well as individual values for participants with presymptomatic shedding (blue dots).",
+            "section": "Results",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ]
+      },
+      "StudyID": {
+        "basis": "The study is identified by its DOI and title, which are explicitly provided in the paper.",
+        "evidence": [
+          {
+            "quote": "10.1371/journal.pone.0051653",
+            "section": "DOI",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ]
+      }
+    },
+    "source_reviews": {},
+    "data_provenance": {
+      "origin": "not_applicable",
+      "sources": [],
+      "additional_data": "unknown",
+      "additions_evidence": [],
+      "issues": []
+    },
+    "data_coverage": {
+      "mode": "creation",
+      "status": "not_assessed",
+      "kb_check": "skipped",
+      "reason": "no_kb_index_provided",
+      "verified": false,
+      "critic_confirmed": false,
+      "additional_data": "unknown",
+      "matches": [],
+      "issues": []
+    },
+    "schema_vocabulary": {
+      "version": "1.1.0",
+      "source": "https://openpkcommons.org/charts/data_standard/"
+    },
+    "field_mappings": {
+      "Pathogen": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Top left: viral shedding, top middle: symptom scores; top right: seasonal/prepandemic influenza A(H1N1), bottom left: influenza A(H1N1)pdm09, bottom middle: influenza A(H3N2), bottom right: influenza B.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "The shedding profiles measured by viral culture for influenza viruses of (sub)types seasonal/prepandemic A(H1N1), A(H3N2) and influenza B (figure 7, continuous lines) compared with shedding profiles measured by qRT-PCR in ILI patients (figu",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "We defined a symptomatic secondary influenza virus infection as a laboratory confirmed influenza infection in a household member who developed fever (>38.0\u00b0C), cough, or sore throat in the observation period.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "TimeDays": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "By definition, symptom onset started on day 1.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Median viral load of influenza A(H1N1)pdm09 was lower than that of the other (sub)types on days 3\u20136.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "If one of the household contacts developed symptoms (fever/chills, cough or sore throat) and was laboratory confirmed as a secondary case two further visits were scheduled for days 10 and 12.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Biomarker": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Clinical symptom scores roughly paralleled viral shedding dynamics.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Viral load in 6 asymptomatic/subclinical patients was similar to that in ILI-patients.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Viral load did not seem to be influenced by antiviral therapy, age or vaccination status.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "BiomarkerQuantity": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "For seasonal influenza A(H3N2), influenza B and influenza A(H1N1)pdm09 the mean serial intervals were 1.9\u00b10.7 days (based on 7 secondary cases), 2.4\u00b11.5 days (based on 14 secondary cases) and 2.4\u00b11.5 days (based on 19 cases), respectively.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "The number of copies detected in specimens from secondary cases starts on a lower level than those among index cases, but reaches a peak on illness day 3.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Median viral load of influenza A(H1N1)pdm09 was lower than that of the other (sub)types on days 3\u20136.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "AssayType": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Samples were stored refrigerated (at a temperature of approximately 5\u00b0C) before analysis with the exception of samples tested by viral culture which were stored frozen (at approximately \u221280\u00b0C) before analysis (see below) [10].",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Nasal wash specimens were analysed by qRT-PCR at the Centre for Biological Security, Unit for Highly-Pathogenic Viruses (season 3) and the National Reference Centre for Influenza (seasons 1, 2 and 4) both located at the Robert Koch Institut",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "A convenience sample of specimens from seasons 1 and 2 was also tested for quantification of infectious viruses by using a plaque assay in MDCK cell culture monolayer.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "Units": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "Viral shedding (expressed as median and interquartile range of log Copies/ml) and symptom scores (expressed as median and interquartile range) for adult and child patients with influenza-like illness symptoms. adults - continuous line, chil",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Viral shedding expressed as median and interquartile range of log Copies/ml and influenza symptoms expressed as median and interquartile range.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Viral load in specimens of patients with influenza-like illness measured by qRT-PCR (expressed as median of log Copies/ml) as well as in patients with any symptoms measured by viral culture expressed as median of log Plaque forming units (P",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "DOI": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "10.1371/journal.pone.0051653",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivID": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "A subgroup of participants (aged 14 years or older) in seasons 1 and 2 agreed to provide blood samples (a maximum of five EDTA samples per participant collected before symptom onset, on the day of symptom onset, and on the first three after",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "To illustrate presymptomatic shedding, we show individual viral load values before symptom onset in figure 2.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Median and interquartile range of log Copies/ml in index patients (green line) and secondary symptomatic cases (orange line) as well as individual values for participants with presymptomatic shedding (blue dots).",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      },
+      "IndivSpecies": {
+        "status": "present",
+        "evidence": [
+          {
+            "quote": "**Methods.** Study physicians recruited index patients and their household members.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "Serial nasal specimens were obtained from all household members over at least eight days and tested quantitatively by qRT-PCR for the influenza virus (sub)type of the index patient.",
+            "tool_call_id": "reader-reconcile2-1"
+          },
+          {
+            "quote": "**Results.** We recruited 122 index patients and 320 household contacts, of which 67 became secondary household cases.",
+            "tool_call_id": "reader-reconcile2-1"
+          }
+        ],
+        "source_columns": [],
+        "vocabulary_version": "1.1.0"
+      }
+    },
+    "check_results": {
+      "opkc_compatibility": {
+        "status": "ready",
+        "missing_fields": [],
+        "assignable_fields": [],
+        "scope": "screening_evidence_only"
+      },
+      "screening_eligibility": {
+        "status": "uncertain",
+        "label": "DME",
+        "rule": "Scientific eligibility evidence unresolved",
+        "deciding": [
+          "granularity"
+        ]
+      },
+      "database_coverage": {
+        "mode": "creation",
+        "status": "not_assessed",
+        "kb_check": "skipped",
+        "reason": "no_kb_index_provided",
+        "verified": false,
+        "critic_confirmed": false,
+        "additional_data": "unknown",
+        "matches": [],
+        "issues": []
+      },
+      "access_policy": {
+        "access": "unknown",
+        "status": "unverified",
+        "contact_basis": null,
+        "issues": []
+      }
+    },
+    "reconciliation": {
+      "status": "complete",
+      "new_context_hits": 8,
+      "rejected_fields": [],
+      "missing_reasons": {},
+      "context_tool_call_id": "reader-reconcile2-1",
+      "source_tool_call_ids": [
+        "locator-inspect-2",
+        "locator-inspect-3",
+        "locator-inspect-4",
+        "locator-inspect-5"
+      ],
+      "evidence_choices": {
+        "Pathogen": [
+          {
+            "quote": "Top left: viral shedding, top middle: symptom scores; top right: seasonal/prepandemic influenza A(H1N1), bottom left: influenza A(H1N1)pdm09, bottom middle: influenza A(H3N2), bottom right: influenza B.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Pathogen:0"
+          },
+          {
+            "quote": "The shedding profiles measured by viral culture for influenza viruses of (sub)types seasonal/prepandemic A(H1N1), A(H3N2) and influenza B (figure 7, continuous lines) compared with shedding profiles measured by qRT-PCR in ILI patients (figu",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Pathogen:1"
+          },
+          {
+            "quote": "We defined a symptomatic secondary influenza virus infection as a laboratory confirmed influenza infection in a household member who developed fever (>38.0\u00b0C), cough, or sore throat in the observation period.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Pathogen:2"
+          }
+        ],
+        "TimeDays": [
+          {
+            "quote": "By definition, symptom onset started on day 1.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "TimeDays:0"
+          },
+          {
+            "quote": "Median viral load of influenza A(H1N1)pdm09 was lower than that of the other (sub)types on days 3\u20136.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "TimeDays:1"
+          },
+          {
+            "quote": "If one of the household contacts developed symptoms (fever/chills, cough or sore throat) and was laboratory confirmed as a secondary case two further visits were scheduled for days 10 and 12.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "TimeDays:2"
+          }
+        ],
+        "Biomarker": [
+          {
+            "quote": "Clinical symptom scores roughly paralleled viral shedding dynamics.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Biomarker:0"
+          },
+          {
+            "quote": "Viral load in 6 asymptomatic/subclinical patients was similar to that in ILI-patients.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Biomarker:1"
+          },
+          {
+            "quote": "Viral load did not seem to be influenced by antiviral therapy, age or vaccination status.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Biomarker:2"
+          }
+        ],
+        "BiomarkerQuantity": [
+          {
+            "quote": "For seasonal influenza A(H3N2), influenza B and influenza A(H1N1)pdm09 the mean serial intervals were 1.9\u00b10.7 days (based on 7 secondary cases), 2.4\u00b11.5 days (based on 14 secondary cases) and 2.4\u00b11.5 days (based on 19 cases), respectively.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "BiomarkerQuantity:0"
+          },
+          {
+            "quote": "The number of copies detected in specimens from secondary cases starts on a lower level than those among index cases, but reaches a peak on illness day 3.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "BiomarkerQuantity:1"
+          },
+          {
+            "quote": "Median viral load of influenza A(H1N1)pdm09 was lower than that of the other (sub)types on days 3\u20136.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "BiomarkerQuantity:2"
+          }
+        ],
+        "AssayType": [
+          {
+            "quote": "Samples were stored refrigerated (at a temperature of approximately 5\u00b0C) before analysis with the exception of samples tested by viral culture which were stored frozen (at approximately \u221280\u00b0C) before analysis (see below) [10].",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "AssayType:0"
+          },
+          {
+            "quote": "Nasal wash specimens were analysed by qRT-PCR at the Centre for Biological Security, Unit for Highly-Pathogenic Viruses (season 3) and the National Reference Centre for Influenza (seasons 1, 2 and 4) both located at the Robert Koch Institut",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "AssayType:1"
+          },
+          {
+            "quote": "A convenience sample of specimens from seasons 1 and 2 was also tested for quantification of infectious viruses by using a plaque assay in MDCK cell culture monolayer.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "AssayType:2"
+          }
+        ],
+        "Units": [
+          {
+            "quote": "Viral shedding (expressed as median and interquartile range of log Copies/ml) and symptom scores (expressed as median and interquartile range) for adult and child patients with influenza-like illness symptoms. adults - continuous line, chil",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Units:0"
+          },
+          {
+            "quote": "Viral shedding expressed as median and interquartile range of log Copies/ml and influenza symptoms expressed as median and interquartile range.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Units:1"
+          },
+          {
+            "quote": "Viral load in specimens of patients with influenza-like illness measured by qRT-PCR (expressed as median of log Copies/ml) as well as in patients with any symptoms measured by viral culture expressed as median of log Plaque forming units (P",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "Units:2"
+          }
+        ],
+        "DOI": [
+          {
+            "quote": "10.1371/journal.pone.0051653",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "DOI:0"
+          }
+        ],
+        "IndivID": [
+          {
+            "quote": "A subgroup of participants (aged 14 years or older) in seasons 1 and 2 agreed to provide blood samples (a maximum of five EDTA samples per participant collected before symptom onset, on the day of symptom onset, and on the first three after",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivID:0"
+          },
+          {
+            "quote": "To illustrate presymptomatic shedding, we show individual viral load values before symptom onset in figure 2.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivID:1"
+          },
+          {
+            "quote": "Median and interquartile range of log Copies/ml in index patients (green line) and secondary symptomatic cases (orange line) as well as individual values for participants with presymptomatic shedding (blue dots).",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivID:2"
+          }
+        ],
+        "IndivSpecies": [
+          {
+            "quote": "**Methods.** Study physicians recruited index patients and their household members.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivSpecies:0"
+          },
+          {
+            "quote": "Serial nasal specimens were obtained from all household members over at least eight days and tested quantitatively by qRT-PCR for the influenza virus (sub)type of the index patient.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivSpecies:1"
+          },
+          {
+            "quote": "**Results.** We recruited 122 index patients and 320 household contacts, of which 67 became secondary household cases.",
+            "tool_call_id": "reader-reconcile2-1",
+            "evidence_id": "IndivSpecies:2"
+          }
+        ]
+      }
+    },
+    "recovery": {
+      "attempts": [
+        {
+          "cycle": 1,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "quoted evidence does not describe how often or at what level samples were measured",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "57d0f94df202e352868ba006713c7c9b0ec5e6ced5cd56577898a8cb6d2f681b"
+        },
+        {
+          "cycle": 2,
+          "requests": [
+            {
+              "kind": "fact",
+              "target": "granularity",
+              "owner": "reader",
+              "reason": "quoted evidence does not describe how often or at what level samples were measured",
+              "tools": [
+                "search_paper",
+                "read_section",
+                "read_required_context"
+              ]
+            }
+          ],
+          "evidence_before": "5dc5dd6ef0b261fee4b60cc2b32be049a9939fec3048c2d912d8e10eca04411f"
+        }
+      ],
+      "stop_reason": "replan_budget_exhausted"
+    },
+    "human_tasks": [],
+    "tags": [],
+    "study_type": "cohort",
+    "leads": [],
+    "open_questions": [
+      "granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "No supported label yet. Verification recovery queued; no final label. Retrieve evidence for deciding facts: granularity."
+    ],
+    "confidence": {
+      "score": 0.4,
+      "signals": {
+        "router_unanimous": false,
+        "replans": 2,
+        "critic_agreed": null,
+        "unsupported_facts": 1,
+        "flips_without_evidence": 0
+      },
+      "kind": "heuristic",
+      "calibrated": false,
+      "used_for_review": false
+    },
+    "review": {
+      "required": true,
+      "reasons": [
+        "unsupported after re-plans: granularity",
+        "uncertain eligibility, data or access; decision remains pending"
+      ],
+      "question": "No supported label yet. Verification recovery queued; no final label. Retrieve evidence for deciding facts: granularity.",
+      "curator": null
+    },
+    "routing": {
+      "mode": "tier",
+      "confidence": null,
+      "tier": "small",
+      "router_labels": []
+    },
+    "agent_versions": {
+      "framework": "langgraph",
+      "prompts": "7eb2ade213e1",
+      "rules": "e920e9e31eff",
+      "vocabulary": "ec57a19ccbef",
+      "models": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:8b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "usage": {
+      "calls": 44,
+      "by_model": {
+        "qwen3:8b": 11,
+        "qwen3:14b": 33
+      },
+      "prompt_tokens": 137588,
+      "output_tokens": 9742,
+      "seconds": 410.8485505580902
+    },
+    "path": {
+      "route": "full",
+      "router_labels": [],
+      "replans": 2,
+      "reflections": [
+        "The previous attempt failed because the evidence did not clearly specify the sampling frequency or the level of detail in viral load measurements, which are essential for determining individual-level pathogen kinetics.",
+        "The previous attempt failed because the evidence did not clearly specify the sampling frequency or the level of detail in viral load measurements, which are essential for determining individual-level pathogen kinetics."
+      ],
+      "debate": []
+    },
+    "tool_log": [
+      {
+        "id": "locator-0-1",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Recruitment and Follow-up of Participants\n\nFrom general practitioners and pediatricians in Berlin and Munich (Germany) we recruited influenza households during four consecutive influenza seasons: January 2008-April 2008 (season 1 - dominated by seasonal/prepandemic influenza A(H1N1) and influenza B), January 2009-April 2009 (season 2 - dominated by influenza A(H3N2) and influenza B), November 2009-January 2010 (season 3 - dominated by influenza A(H1N1)pdm09), and January-April 2011 (season 4 - dominated by influenza A(H1N1)pdm09 and influenza B). Munich was a study site only in seasons 1 and 2. During seasons 3 and 4, the study was embedded in a cluster randomised trial on the effectiveness of facemasks and hand hygiene to reduce influenza transmission in households [8].\n\nHousehold index patients eligible for inclusion had to have influenza-like illness (defined as fever and [cough or sore throat]) and to present at the recruiting physician within two days of symptom onset, had to have a positive rapid antigen test for influenza (later to be confirmed by quantitative reverse transcription polymerase chain reaction [qRT-PCR]), and had to be more than two years of age. Exclusion criteria were pregnancy, severely reduced health status, HIV infection, and belonging to a single person household.\n\nWe obtained written informed consent from all study participants. If these were less than 18 years of age we asked their parents or legal guardians to provide proxy written consent, with additional written consent from those participants aged 14 to 17 years of age.\n\nThe observation period for each household lasted 8 days, starting on the day of symptom onset or up to two days after symptom onset of the index patient counting the day of symptom onset as day 1 for the household. We collected specimens and data from all household members. Household visits were scheduled daily during the observation period of seasons 1 and 2 and on days 2, 3, 4, 6, and 8 (five times) or on days 3, 4, 6, and 8 (four times) depending on the day of recruitment in seasons 3 and 4. If one of the household contacts developed symptoms (fever/chills, cough or sore throat) and was laboratory confirmed as a secondary case two further visits were scheduled for days 10 and 12.\n\n### Specimen Collection\n\nDuring all household visits we obtained nasal wash specimens (or \u2013 if these were not possible \u2013 nasal swabs) from all participating household members. For the collection of nasal wash, we used 5 mL of isotonic saline, which were instilled into one nostril with participant\u2019s heads tilted backwards. Participants were asked to remain in this position for 10\u201315 s while making hard \u2018K\u2019 sounds without swallowing. Subsequently, the participants were told to tilt their heads forward and the fluid was collected in a sterile cup [9]. Nasal swabs were collected by using virus transport swabs (Mastaswab\u2122; MAST Diagnostica, Reinfeld, Germany). A subgroup of participants (aged 14 years or older) in seas"
+      },
+      {
+        "id": "locator-0-2",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Data Availability"
+        },
+        "result": {
+          "error": "no section 'Data Availability'",
+          "sections": [
+            "Title",
+            "Abstract",
+            "Introduction",
+            "Methods",
+            "Results",
+            "Discussion",
+            "Acknowledgments",
+            "Funding Statement",
+            "References"
+          ]
+        }
+      },
+      {
+        "id": "locator-0-3",
+        "agent": "locator",
+        "tool": "find_data_links",
+        "args": {},
+        "result": {
+          "links": [
+            {
+              "section": "Funding Statement",
+              "url": "http://www.bmg.bund.de"
+            },
+            {
+              "section": "Funding Statement",
+              "url": "http://www.bmbf.de"
+            }
+          ],
+          "data_availability_statement": null
+        }
+      },
+      {
+        "id": "locator-0-4",
+        "agent": "locator",
+        "tool": "list_repo_files",
+        "args": {
+          "url": "https://doi.org/10.1371/journal.pone.0051653"
+        },
+        "result": {
+          "scope": "all acquired sources linked to this paper",
+          "status": "partial",
+          "files": [],
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1371/journal.pone.0051653",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "provenance": []
+        }
+      },
+      {
+        "id": "locator-0-5",
+        "agent": "locator",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Study Population\n\nWe recruited 127 households over the four study periods. Five households had to be excluded from analysis because the initial rapid antigen test could not be confirmed by RT-PCR or the participants declined further participation, respectively (figure 1). The remaining 122 households comprised 442 participants (122 index patients and 320 household contacts). The index patient of six households (22 participants) was infected with seasonal/prepandemic influenza A(H1N1) infection (recruited in season 1), of eight households (31 participants) with influenza A(H3N2) (season 2), of 38 households (137 participants) with influenza B (seasons 1, 2, and 4) and of 70 households (252 participants) with influenza A(H1N1)pdm09 (seasons 3 and 4). This resulted in 12 laboratory confirmed cases of seasonal/prepandemic influenza A(H1N1)(6 index, 6 household contacts), in 19 laboratory confirmed cases of influenza A(H3N2) (8 index, 11 household contacts), in 60 laboratory confirmed cases of influenza B (38 index, 22 household contacts), and in 98 laboratory confirmed cases of influenza A(H1N1)pdm09 (70 index, 28 household contacts).\n\n**Figure 1.** Study flow diagram.\n\n### Baseline Characteristics\n\nTable 1 shows the baseline characteristics of index patients and household contacts stratified by influenza virus (sub)type of the household. In all study seasons index patients were almost exclusively children, while most household contacts were adults. The proportion of vaccinated household contacts differed significantly between (sub)types (p = 0.03, table 1), with the highest proportion observed in seasonal/prepandemic influenza A(H1N1) households (13%) and the lowest in A(H1N1)pdm09 (3%) households. Sixty-seven household contacts contracted influenza. Among 20 vaccinated household contacts two (10%) became laboratory confirmed cases (both A(H1N1)pdm09, both symptomatic), while among 300 non-vaccinated contacts 65 (22%) were laboratory confirmed cases, of whom 56 (86%) were symptomatic and 9 (14%) asymptomatic.\n\n**Table 1.** Baseline characteristics of index patients and household contacts.\n\n| Variable | All (sub)types | Seasonal/prepandemic influenza A(H1N1) | SeasonalInfluenzaA(H3N2) | Seasonal influenza B | Influenza A(H1N1) pdm09 | p-value |\n|---|---|---|---|---|---|---|\n| Index Cases \u2013 n | 122 | 6 | 8 | 38 | 70 |  |\n| Age (years) \u2013 median (IQR) | 8.1 (6.0) | 6.5 (5\u201312) | 6.5 (2\u201311) | 7 (5\u201310) | 8 (5\u201310) |  |\n| Age<14 years \u2013 n/n (%) | 113/122 (93) | 5/6 (83) | 7/8 (88) | 35/38 (92) | 66/70 (94) | 0.7 |\n| Sex, male \u2013 n/n (%) | 72/122 (59) | 4/6 (67) | 4/8 (50) | 24/38 (63) | 40/70 (57) | 0.9 |\n| Vaccinated* \u2013 n/n (%) | 5/122 (4) | 1/6 (17) | 0/8 | 3/38 (8) | 1/70 (1) | 0.1 |\n| Antiviral Therapy** \u2013 n/n (%) | 41/122 (34) | 2/6 (33) | 0/8 | 15/38 (40) | 24/70 (34) | 0.2 |\n| Symptoms: |  |  |  |  |  |  |\n| ILI*** \u2013 n/n (%) | 112/122 (92) | 6/6 (100) | 8/8 (100) | 33/38 (87) | 65/70 (93) | 0.5 |\n| Fever/Chills \u2013 n/n (%) | 122/122 (100) | 6/6 (100)"
+      },
+      {
+        "id": "reader-0-1",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Introduction",
+          "Methods",
+          "Results",
+          "Discussion",
+          "Acknowledgments",
+          "Funding Statement",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-0-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Recruitment and Follow-up of Participants\n\nFrom general practitioners and pediatricians in Berlin and Munich (Germany) we recruited influenza households during four consecutive influenza seasons: January 2008-April 2008 (season 1 - dominated by seasonal/prepandemic influenza A(H1N1) and influenza B), January 2009-April 2009 (season 2 - dominated by influenza A(H3N2) and influenza B), November 2009-January 2010 (season 3 - dominated by influenza A(H1N1)pdm09), and January-April 2011 (season 4 - dominated by influenza A(H1N1)pdm09 and influenza B). Munich was a study site only in seasons 1 and 2. During seasons 3 and 4, the study was embedded in a cluster randomised trial on the effectiveness of facemasks and hand hygiene to reduce influenza transmission in households [8].\n\nHousehold index patients eligible for inclusion had to have influenza-like illness (defined as fever and [cough or sore throat]) and to present at the recruiting physician within two days of symptom onset, had to have a positive rapid antigen test for influenza (later to be confirmed by quantitative reverse transcription polymerase chain reaction [qRT-PCR]), and had to be more than two years of age. Exclusion criteria were pregnancy, severely reduced health status, HIV infection, and belonging to a single person household.\n\nWe obtained written informed consent from all study participants. If these were less than 18 years of age we asked their parents or legal guardians to provide proxy written consent, with additional written consent from those participants aged 14 to 17 years of age.\n\nThe observation period for each household lasted 8 days, starting on the day of symptom onset or up to two days after symptom onset of the index patient counting the day of symptom onset as day 1 for the household. We collected specimens and data from all household members. Household visits were scheduled daily during the observation period of seasons 1 and 2 and on days 2, 3, 4, 6, and 8 (five times) or on days 3, 4, 6, and 8 (four times) depending on the day of recruitment in seasons 3 and 4. If one of the household contacts developed symptoms (fever/chills, cough or sore throat) and was laboratory confirmed as a secondary case two further visits were scheduled for days 10 and 12.\n\n### Specimen Collection\n\nDuring all household visits we obtained nasal wash specimens (or \u2013 if these were not possible \u2013 nasal swabs) from all participating household members. For the collection of nasal wash, we used 5 mL of isotonic saline, which were instilled into one nostril with participant\u2019s heads tilted backwards. Participants were asked to remain in this position for 10\u201315 s while making hard \u2018K\u2019 sounds without swallowing. Subsequently, the participants were told to tilt their heads forward and the fluid was collected in a sterile cup [9]. Nasal swabs were collected by using virus transport swabs (Mastaswab\u2122; MAST Diagnostica, Reinfeld, Germany). A subgroup of participants (aged 14 years or older) in seas"
+      },
+      {
+        "id": "reader-0-3",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "pathogen measurement over time"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-0-4",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "viral load measurement"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-0-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Study Population\n\nWe recruited 127 households over the four study periods. Five households had to be excluded from analysis because the initial rapid antigen test could not be confirmed by RT-PCR or the participants declined further participation, respectively (figure 1). The remaining 122 households comprised 442 participants (122 index patients and 320 household contacts). The index patient of six households (22 participants) was infected with seasonal/prepandemic influenza A(H1N1) infection (recruited in season 1), of eight households (31 participants) with influenza A(H3N2) (season 2), of 38 households (137 participants) with influenza B (seasons 1, 2, and 4) and of 70 households (252 participants) with influenza A(H1N1)pdm09 (seasons 3 and 4). This resulted in 12 laboratory confirmed cases of seasonal/prepandemic influenza A(H1N1)(6 index, 6 household contacts), in 19 laboratory confirmed cases of influenza A(H3N2) (8 index, 11 household contacts), in 60 laboratory confirmed cases of influenza B (38 index, 22 household contacts), and in 98 laboratory confirmed cases of influenza A(H1N1)pdm09 (70 index, 28 household contacts).\n\n**Figure 1.** Study flow diagram.\n\n### Baseline Characteristics\n\nTable 1 shows the baseline characteristics of index patients and household contacts stratified by influenza virus (sub)type of the household. In all study seasons index patients were almost exclusively children, while most household contacts were adults. The proportion of vaccinated household contacts differed significantly between (sub)types (p = 0.03, table 1), with the highest proportion observed in seasonal/prepandemic influenza A(H1N1) households (13%) and the lowest in A(H1N1)pdm09 (3%) households. Sixty-seven household contacts contracted influenza. Among 20 vaccinated household contacts two (10%) became laboratory confirmed cases (both A(H1N1)pdm09, both symptomatic), while among 300 non-vaccinated contacts 65 (22%) were laboratory confirmed cases, of whom 56 (86%) were symptomatic and 9 (14%) asymptomatic.\n\n**Table 1.** Baseline characteristics of index patients and household contacts.\n\n| Variable | All (sub)types | Seasonal/prepandemic influenza A(H1N1) | SeasonalInfluenzaA(H3N2) | Seasonal influenza B | Influenza A(H1N1) pdm09 | p-value |\n|---|---|---|---|---|---|---|\n| Index Cases \u2013 n | 122 | 6 | 8 | 38 | 70 |  |\n| Age (years) \u2013 median (IQR) | 8.1 (6.0) | 6.5 (5\u201312) | 6.5 (2\u201311) | 7 (5\u201310) | 8 (5\u201310) |  |\n| Age<14 years \u2013 n/n (%) | 113/122 (93) | 5/6 (83) | 7/8 (88) | 35/38 (92) | 66/70 (94) | 0.7 |\n| Sex, male \u2013 n/n (%) | 72/122 (59) | 4/6 (67) | 4/8 (50) | 24/38 (63) | 40/70 (57) | 0.9 |\n| Vaccinated* \u2013 n/n (%) | 5/122 (4) | 1/6 (17) | 0/8 | 3/38 (8) | 1/70 (1) | 0.1 |\n| Antiviral Therapy** \u2013 n/n (%) | 41/122 (34) | 2/6 (33) | 0/8 | 15/38 (40) | 24/70 (34) | 0.2 |\n| Symptoms: |  |  |  |  |  |  |\n| ILI*** \u2013 n/n (%) | 112/122 (92) | 6/6 (100) | 8/8 (100) | 33/38 (87) | 65/70 (93) | 0.5 |\n| Fever/Chills \u2013 n/n (%) | 122/122 (100) | 6/6 (100)"
+      },
+      {
+        "id": "reader-0-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Recruitment and Follow-up of Participants\n\nFrom general practitioners and pediatricians in Berlin and Munich (Germany) we recruited influenza households during four consecutive influenza seasons: January 2008-April 2008 (season 1 - dominated by seasonal/prepandemic influenza A(H1N1) and influenza B), January 2009-April 2009 (season 2 - dominated by influenza A(H3N2) and influenza B), November 2009-January 2010 (season 3 - dominated by influenza A(H1N1)pdm09), and January-April 2011 (season 4 - dominated by influenza A(H1N1)pdm09 and influenza B). Munich was a study site only in seasons 1 and 2. During seasons 3 and 4, the study was embedded in a cluster randomised trial on the effectiveness of facemasks and hand hygiene to reduce influenza transmission in households [8].\n\nHousehold index patients eligible for inclusion had to have influenza-like illness (defined as fever and [cough or sore throat]) and to present at the recruiting physician within two days of symptom onset, had to have a positive rapid antigen test for influenza (later to be confirmed by quantitative reverse transcription polymerase chain reaction [qRT-PCR]), and had to be more than two years of age. Exclusion criteria were pregnancy, severely reduced health status, HIV infection, and belonging to a single person household.\n\nWe obtained written informed consent from all study participants. If these were less than 18 years of age we asked their parents or legal guardians to provide proxy written consent, with additional written consent from those participants aged 14 to 17 years of age.\n\nThe observation period for each household lasted 8 days, starting on the day of symptom onset or up to two days after symptom onset of the index patient counting the day of symptom onset as day 1 for the household. We collected specimens and data from all household members. Household visits were scheduled daily during the observation period of seasons 1 and 2 and on days 2, 3, 4, 6, and 8 (five times) or on days 3, 4, 6, and 8 (four times) depending on the day of recruitment in seasons 3 and 4. If one of the household contacts developed symptoms (fever/chills, cough or sore throat) and was laboratory confirmed as a secondary case two further visits were scheduled for days 10 and 12.\n\n### Specimen Collection\n\nDuring all household visits we obtained nasal wash specimens (or \u2013 if these were not possible \u2013 nasal swabs) from all participating household members. For the collection of nasal wash, we used 5 mL of isotonic saline, which were instilled into one nostril with participant\u2019s heads tilted backwards. Participants were asked to remain in this position for 10\u201315 s while making hard \u2018K\u2019 sounds without swallowing. Subsequently, the participants were told to tilt their heads forward and the fluid was collected in a sterile cup [9]. Nasal swabs were collected by using virus transport swabs (Mastaswab\u2122; MAST Diagnostica, Reinfeld, Germany). A subgroup of participants (aged 14 years or older) in seas"
+      },
+      {
+        "id": "reader-0-7",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Study Population\n\nWe recruited 127 households over the four study periods. Five households had to be excluded from analysis because the initial rapid antigen test could not be confirmed by RT-PCR or the participants declined further participation, respectively (figure 1). The remaining 122 households comprised 442 participants (122 index patients and 320 household contacts). The index patient of six households (22 participants) was infected with seasonal/prepandemic influenza A(H1N1) infection (recruited in season 1), of eight households (31 participants) with influenza A(H3N2) (season 2), of 38 households (137 participants) with influenza B (seasons 1, 2, and 4) and of 70 households (252 participants) with influenza A(H1N1)pdm09 (seasons 3 and 4). This resulted in 12 laboratory confirmed cases of seasonal/prepandemic influenza A(H1N1)(6 index, 6 household contacts), in 19 laboratory confirmed cases of influenza A(H3N2) (8 index, 11 household contacts), in 60 laboratory confirmed cases of influenza B (38 index, 22 household contacts), and in 98 laboratory confirmed cases of influenza A(H1N1)pdm09 (70 index, 28 household contacts).\n\n**Figure 1.** Study flow diagram.\n\n### Baseline Characteristics\n\nTable 1 shows the baseline characteristics of index patients and household contacts stratified by influenza virus (sub)type of the household. In all study seasons index patients were almost exclusively children, while most household contacts were adults. The proportion of vaccinated household contacts differed significantly between (sub)types (p = 0.03, table 1), with the highest proportion observed in seasonal/prepandemic influenza A(H1N1) households (13%) and the lowest in A(H1N1)pdm09 (3%) households. Sixty-seven household contacts contracted influenza. Among 20 vaccinated household contacts two (10%) became laboratory confirmed cases (both A(H1N1)pdm09, both symptomatic), while among 300 non-vaccinated contacts 65 (22%) were laboratory confirmed cases, of whom 56 (86%) were symptomatic and 9 (14%) asymptomatic.\n\n**Table 1.** Baseline characteristics of index patients and household contacts.\n\n| Variable | All (sub)types | Seasonal/prepandemic influenza A(H1N1) | SeasonalInfluenzaA(H3N2) | Seasonal influenza B | Influenza A(H1N1) pdm09 | p-value |\n|---|---|---|---|---|---|---|\n| Index Cases \u2013 n | 122 | 6 | 8 | 38 | 70 |  |\n| Age (years) \u2013 median (IQR) | 8.1 (6.0) | 6.5 (5\u201312) | 6.5 (2\u201311) | 7 (5\u201310) | 8 (5\u201310) |  |\n| Age<14 years \u2013 n/n (%) | 113/122 (93) | 5/6 (83) | 7/8 (88) | 35/38 (92) | 66/70 (94) | 0.7 |\n| Sex, male \u2013 n/n (%) | 72/122 (59) | 4/6 (67) | 4/8 (50) | 24/38 (63) | 40/70 (57) | 0.9 |\n| Vaccinated* \u2013 n/n (%) | 5/122 (4) | 1/6 (17) | 0/8 | 3/38 (8) | 1/70 (1) | 0.1 |\n| Antiviral Therapy** \u2013 n/n (%) | 41/122 (34) | 2/6 (33) | 0/8 | 15/38 (40) | 24/70 (34) | 0.2 |\n| Symptoms: |  |  |  |  |  |  |\n| ILI*** \u2013 n/n (%) | 112/122 (92) | 6/6 (100) | 8/8 (100) | 33/38 (87) | 65/70 (93) | 0.5 |\n| Fever/Chills \u2013 n/n (%) | 122/122 (100) | 6/6 (100)"
+      },
+      {
+        "id": "locator-inspect-1",
+        "agent": "locator",
+        "tool": "list_data_sources",
+        "args": {},
+        "result": {
+          "status": "partial",
+          "source_errors": [
+            {
+              "stage": "inspect",
+              "url": "https://doi.org/10.1371/journal.pone.0051653",
+              "error": "dataset URL must use HTTPS on a supported public repository host"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "paper-0",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 1",
+              "relevance_quote": "Figure 1.** Study flow diagram."
+            },
+            {
+              "source_id": "paper-1",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 1",
+              "relevance_quote": "Table 1 shows the baseline characteristics of index patients and household contacts stratified by influenza virus (sub)type of the household. In all study seasons index patients were almost exclusively children, while most household contacts were adults. The proportion of vaccinated household contacts differed significantly between (sub)types (p = 0.03, table 1), with the highest proportion observ"
+            },
+            {
+              "source_id": "paper-2",
+              "format": "table",
+              "section": "Results",
+              "table": "Table 1",
+              "relevance_quote": "Table 1.** Baseline characteristics of index patients and household contacts."
+            },
+            {
+              "source_id": "paper-3",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 2",
+              "relevance_quote": "Figure 2.** Viral shedding in laboratory confirmed symptomatic index and secondary cases. Median and interquartile range of log Copies/ml in index patients (green line) and secondary symptomatic cases (orange line) as well as individual values for participants with presymptomatic shedding (blue dots). For negative tests a value of 0 was used. By definition, symptom onset started on day 1."
+            },
+            {
+              "source_id": "paper-4",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 3",
+              "relevance_quote": "Figure 3.** Viral shedding and symptom scores in patients with influenza-like illness symptoms. Viral shedding (expressed as median of log Copies/ml) and symptom scores (expressed as median) for all cases with influenza-like illness symptoms. Top left: viral shedding, top middle: symptom scores; top right: seasonal/prepandemic influenza A(H1N1), bottom left: influenza A(H1N1)pdm09, bottom middle: "
+            },
+            {
+              "source_id": "paper-5",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 4",
+              "relevance_quote": "Figure 4.** Symptomatic and asymptomatic shedding in influenza patients. Median and interquartile range of log Copies/ml in 6 asymptomatic influenza patients (green; 2 A(H1N1)pdm09, 2 A(H3N2), 2 B) as well as in influenza patients with influenza-like illness of any type or subtype (red)."
+            },
+            {
+              "source_id": "paper-6",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 5",
+              "relevance_quote": "Figure 5.** Viral shedding and symptom scores in patients with influenza-like illness stratified by age. Viral shedding (expressed as median and interquartile range of log Copies/ml) and symptom scores (expressed as median and interquartile range) for adult and child patients with influenza-like illness symptoms. adults - continuous line, children - dashed line) starting on the day of symptom onse"
+            },
+            {
+              "source_id": "paper-7",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 6",
+              "relevance_quote": "Figure 6.** Influence of antiviral therapy and vaccination on viral shedding and symptoms in influenza patients. Viral shedding expressed as median and interquartile range of log Copies/ml and influenza symptoms expressed as median and interquartile range. Top: patients with influenza-like illness, by antiviral treatment, bottom: not vaccinated patients (all with influenza-like illness) in green, "
+            },
+            {
+              "source_id": "paper-8",
+              "format": "figure",
+              "section": "Results",
+              "figure": "Figure 7",
+              "relevance_quote": "Figure 7.** Viral load in specimens measured by qRT-PCR or viral culture, by (sub)type. Viral load in specimens of patients with influenza-like illness measured by qRT-PCR (expressed as median of log Copies/ml) as well as in patients with any symptoms measured by viral culture expressed as median of log Plaque forming units (PFU), stratified by (sub)type. No data available for influenza A(H1N1)pdm"
+            }
+          ]
+        }
+      },
+      {
+        "id": "locator-inspect-2",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results",
+          "figure": "Figure 2",
+          "relevance_quote": "Figure 2.** Viral shedding in laboratory confirmed symptomatic index and secondary cases. Median and interquartile range of log Copies/ml in index patients (green line) and secondary symptomatic cases (orange line) as well as individual values for participants with presymptomatic shedding (blue dots). For negative tests a value of 0 was used. By definition, symptom onset started on day 1.",
+          "id_column": "",
+          "time_column": "",
+          "value_column": ""
+        },
+        "result": {
+          "status": "source_verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1371_journal_pone_0051653",
+            "section": "Results",
+            "figure": "Figure 2"
+          },
+          "preview": "Figure 2.** Viral shedding in laboratory confirmed symptomatic index and secondary cases. Median and interquartile range of log Copies/ml in index patients (green line) and secondary symptomatic cases (orange line) as well as individual values for participants with presymptomatic shedding (blue dots). For negative tests a value of 0 was used. By definition, symptom onset started on day 1.",
+          "extraction_method": "digitize_figure",
+          "method_status": "suggested",
+          "verification_scope": "caption_only",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)",
+          "visual_inspection": {
+            "status": "no_image",
+            "reasons": [
+              "no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet"
+            ]
+          }
+        }
+      },
+      {
+        "id": "locator-inspect-3",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results",
+          "figure": "Figure 3",
+          "relevance_quote": "Figure 3.** Viral shedding and symptom scores in patients with influenza-like illness symptoms. Viral shedding (expressed as median of log Copies/ml) and symptom scores (expressed as median) for all cases with influenza-like illness symptoms. Top left: viral shedding, top middle: symptom scores; top right: seasonal/prepandemic influenza A(H1N1), bottom left: influenza A(H1N1)pdm09, bottom middle: ",
+          "id_column": "",
+          "time_column": "",
+          "value_column": ""
+        },
+        "result": {
+          "status": "source_verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1371_journal_pone_0051653",
+            "section": "Results",
+            "figure": "Figure 3"
+          },
+          "preview": "Figure 3.** Viral shedding and symptom scores in patients with influenza-like illness symptoms. Viral shedding (expressed as median of log Copies/ml) and symptom scores (expressed as median) for all cases with influenza-like illness symptoms. Top left: viral shedding, top middle: symptom scores; top right: seasonal/prepandemic influenza A(H1N1), bottom left: influenza A(H1N1)pdm09, bottom middle: ",
+          "extraction_method": "digitize_figure",
+          "method_status": "suggested",
+          "verification_scope": "caption_only",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)",
+          "visual_inspection": {
+            "status": "no_image",
+            "reasons": [
+              "no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet"
+            ]
+          }
+        }
+      },
+      {
+        "id": "locator-inspect-4",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results",
+          "figure": "Figure 4",
+          "relevance_quote": "Figure 4.** Symptomatic and asymptomatic shedding in influenza patients. Median and interquartile range of log Copies/ml in 6 asymptomatic influenza patients (green; 2 A(H1N1)pdm09, 2 A(H3N2), 2 B) as well as in influenza patients with influenza-like illness of any type or subtype (red).",
+          "id_column": "",
+          "time_column": "",
+          "value_column": ""
+        },
+        "result": {
+          "status": "source_verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1371_journal_pone_0051653",
+            "section": "Results",
+            "figure": "Figure 4"
+          },
+          "preview": "Figure 4.** Symptomatic and asymptomatic shedding in influenza patients. Median and interquartile range of log Copies/ml in 6 asymptomatic influenza patients (green; 2 A(H1N1)pdm09, 2 A(H3N2), 2 B) as well as in influenza patients with influenza-like illness of any type or subtype (red).",
+          "extraction_method": "digitize_figure",
+          "method_status": "suggested",
+          "verification_scope": "caption_only",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)",
+          "visual_inspection": {
+            "status": "no_image",
+            "reasons": [
+              "no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet"
+            ]
+          }
+        }
+      },
+      {
+        "id": "locator-inspect-5",
+        "agent": "locator",
+        "tool": "verify_data_access",
+        "args": {
+          "section": "Results",
+          "figure": "Figure 5",
+          "relevance_quote": "Figure 5.** Viral shedding and symptom scores in patients with influenza-like illness stratified by age. Viral shedding (expressed as median and interquartile range of log Copies/ml) and symptom scores (expressed as median and interquartile range) for adult and child patients with influenza-like illness symptoms. adults - continuous line, children - dashed line) starting on the day of symptom onse",
+          "id_column": "",
+          "time_column": "",
+          "value_column": ""
+        },
+        "result": {
+          "status": "source_verified",
+          "access": "public",
+          "location": {
+            "paper_id": "10_1371_journal_pone_0051653",
+            "section": "Results",
+            "figure": "Figure 5"
+          },
+          "preview": "Figure 5.** Viral shedding and symptom scores in patients with influenza-like illness stratified by age. Viral shedding (expressed as median and interquartile range of log Copies/ml) and symptom scores (expressed as median and interquartile range) for adult and child patients with influenza-like illness symptoms. adults - continuous line, children - dashed line) starting on the day of symptom onse",
+          "extraction_method": "digitize_figure",
+          "method_status": "suggested",
+          "verification_scope": "caption_only",
+          "reason": "figure location found; visual confirmation of individual trajectories and axes required (visual check: no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet)",
+          "visual_inspection": {
+            "status": "no_image",
+            "reasons": [
+              "no retained PDF for this paper (route jats_pmc); figure images from XML sources are not supported yet"
+            ]
+          }
+        }
+      },
+      {
+        "id": "reader-reconcile0-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 0
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1371/journal.pone.0051653",
+            "title": "Comparison of Shedding Characteristics of Seasonal Influenza Virus (Sub)Types and Influenza A(H1N1)pdm09; Germany, 2007\u20132011"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Title",
+                "quote": "Comparison of Shedding Characteristics of Seasonal Influenza Virus (Sub)Types and Influenza A(H1N1)pdm09; Germany, 2007\u20132011",
+                "score": 12.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Among all 189 influenza cases, 12 were infected with seasonal/prepandemic influenza A(H1N1), 19 with A(H3N2), 60 with influenza B, and 98 with A(H1N1)pdm09.",
+                "score": 11.0
+              },
+              {
+                "section": "Methods",
+                "quote": "From general practitioners and pediatricians in Berlin and Munich (Germany) we recruited influenza households during four consecutive influenza seasons: January 2008-April 2008 (season 1 - dominated by seasonal/prepandemic influenza A(H1N1) and influenza B), J",
+                "score": 11.0
+              },
+              {
+                "section": "Results",
+                "quote": "This patient was infected with influenza A(H1N1)pdm09 and shed influenza virus on three out of five days prior to symptom onset.",
+                "score": 10.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Methods",
+                "quote": "If these were less than 18 years of age we asked their parents or legal guardians to provide proxy written consent, with additional written consent from those participants aged 14 to 17 years of age.",
+                "score": 6.0
+              },
+              {
+                "section": "Methods",
+                "quote": "A subgroup of participants (aged 14 years or older) in seasons 1 and 2 agreed to provide blood samples (a maximum of five EDTA samples per participant collected before symptom onset, on the day of symptom onset, and on the first three after symptom onset).",
+                "score": 6.0
+              },
+              {
+                "section": "Methods",
+                "quote": "We defined children as persons aged less than 14 years, adults were at least 14 years old. \u201cTimely antiviral therapy\u201d (if prescribed by their physician) started within two days of symptom onset.",
+                "score": 5.0
+              },
+              {
+                "section": "Results",
+                "quote": "Analysis of shedding curves among symptomatic influenza patients included data from 180 individuals (122 index patients, 58 household contacts).",
+                "score": 4.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Results",
+                "quote": "Five households had to be excluded from analysis because the initial rapid antigen test could not be confirmed by RT-PCR or the participants declined further participation, respectively (figure 1).",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "The shedding profiles measured by viral culture for influenza viruses of (sub)types seasonal/prepandemic A(H1N1), A(H3N2) and influenza B (figure 7, continuous lines) compared with shedding profiles measured by qRT-PCR in ILI patients (figure 7, dashed lines) ",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "**Figure 7.** Viral load in specimens measured by qRT-PCR or viral culture, by (sub)type.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Viral load in specimens of patients with influenza-like illness measured by qRT-PCR (expressed as median of log Copies/ml) as well as in patients with any symptoms measured by viral culture expressed as median of log Plaque forming units (PFU), stratified by (",
+                "score": 9.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Methods",
+                "quote": "Quantitative results were expressed as log of RNA copies/ml (log Copies/ml).",
+                "score": 8.0
+              },
+              {
+                "section": "Results",
+                "quote": "Median and interquartile range of log Copies/ml in 6 asymptomatic influenza patients (green; 2 A(H1N1)pdm09, 2 A(H3N2), 2 B) as well as in influenza patients with influenza-like illness of any type or subtype (red).",
+                "score": 5.5
+              },
+              {
+                "section": "Results",
+                "quote": "Median and interquartile range of log Copies/ml in index patients (green line) and secondary symptomatic cases (orange line) as well as individual values for participants with presymptomatic shedding (blue dots).",
+                "score": 5.0
+              },
+              {
+                "section": "Results",
+                "quote": "Viral shedding (expressed as median of log Copies/ml) and symptom scores (expressed as median) for all cases with influenza-like illness symptoms.",
+                "score": 5.0
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Introduction",
+                "quote": "Among the parameters that can be obtained from viral shedding studies are the degree of viral shedding before/after symptom onset, duration of viral shedding, course of clinical symptoms, serial interval, age dependency of the shedding profile and proportion o",
+                "score": 7.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Background.** Influenza viral shedding studies provide fundamental information for preventive strategies and modelling exercises.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "We conducted a prospective household study to investigate viral shedding in seasonal and pandemic influenza between 2007 and 2011 in Berlin and Munich, Germany.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Viral load among patients with influenza-like illness (ILI) peaked on illness days 1, 2 or 3 for all (sub)types and declined steadily until days 7\u20139.",
+                "score": 6.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "For seasonal influenza A(H3N2), influenza B and influenza A(H1N1)pdm09 the mean serial intervals were 1.9\u00b10.7 days (based on 7 secondary cases), 2.4\u00b11.5 days (based on 14 secondary cases) and 2.4\u00b11.5 days (based on 19 cases), respectively.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "The number of copies detected in specimens from secondary cases starts on a lower level than those among index cases, but reaches a peak on illness day 3.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "Median viral load of influenza A(H1N1)pdm09 was lower than that of the other (sub)types on days 3\u20136.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "Also noteworthy is the shedding curve of influenza B which starts from the lowest point, rises to it\u2019s peak by day 2 and 3 and continues to have the highest viral load until day 7 (figure 3, upper panel, left).",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Results",
+                "quote": "Specimens from asymptomatic/subclinical individuals were available from 6 participants (2 with A(H1N1)pdm09, 2 with A(H3N2) and 2 with influenza B infections) on day 1, from 3 participants on day 2 and from 4 participants on day 3.",
+                "score": 12.5
+              },
+              {
+                "section": "Methods",
+                "quote": "Household visits were scheduled daily during the observation period of seasons 1 and 2 and on days 2, 3, 4, 6, and 8 (five times) or on days 3, 4, 6, and 8 (four times) depending on the day of recruitment in seasons 3 and 4.",
+                "score": 9.5
+              },
+              {
+                "section": "Methods",
+                "quote": "The observation period for each household lasted 8 days, starting on the day of symptom onset or up to two days after symptom onset of the index patient counting the day of symptom onset as day 1 for the household.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "In seasons 1 and 2, we obtained a total of 18 EDTA blood samples from four laboratory confirmed cases \u2013 all collected from symptomatic secondary household cases before and during the first three days after symptom onset.",
+                "score": 6.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "Methods",
+                "quote": "A subgroup of participants (aged 14 years or older) in seasons 1 and 2 agreed to provide blood samples (a maximum of five EDTA samples per participant collected before symptom onset, on the day of symptom onset, and on the first three after symptom onset).",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "To illustrate presymptomatic shedding, we show individual viral load values before symptom onset in figure 2.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "Median and interquartile range of log Copies/ml in index patients (green line) and secondary symptomatic cases (orange line) as well as individual values for participants with presymptomatic shedding (blue dots).",
+                "score": 3.0
+              },
+              {
+                "section": "Discussion",
+                "quote": "In 1997, a randomized controlled trial with experimental infection of human volunteers demonstrated that very early administration of oseltamivir (in this case 28 hours after inoculation, i.e. approximately at the time of symptom onset) can reduce viral sheddi",
+                "score": 0.5
+              }
+            ],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "reader-1-1",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "individual-level data viral load longitudinal"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-2",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Recruitment and Follow-up of Participants\n\nFrom general practitioners and pediatricians in Berlin and Munich (Germany) we recruited influenza households during four consecutive influenza seasons: January 2008-April 2008 (season 1 - dominated by seasonal/prepandemic influenza A(H1N1) and influenza B), January 2009-April 2009 (season 2 - dominated by influenza A(H3N2) and influenza B), November 2009-January 2010 (season 3 - dominated by influenza A(H1N1)pdm09), and January-April 2011 (season 4 - dominated by influenza A(H1N1)pdm09 and influenza B). Munich was a study site only in seasons 1 and 2. During seasons 3 and 4, the study was embedded in a cluster randomised trial on the effectiveness of facemasks and hand hygiene to reduce influenza transmission in households [8].\n\nHousehold index patients eligible for inclusion had to have influenza-like illness (defined as fever and [cough or sore throat]) and to present at the recruiting physician within two days of symptom onset, had to have a positive rapid antigen test for influenza (later to be confirmed by quantitative reverse transcription polymerase chain reaction [qRT-PCR]), and had to be more than two years of age. Exclusion criteria were pregnancy, severely reduced health status, HIV infection, and belonging to a single person household.\n\nWe obtained written informed consent from all study participants. If these were less than 18 years of age we asked their parents or legal guardians to provide proxy written consent, with additional written consent from those participants aged 14 to 17 years of age.\n\nThe observation period for each household lasted 8 days, starting on the day of symptom onset or up to two days after symptom onset of the index patient counting the day of symptom onset as day 1 for the household. We collected specimens and data from all household members. Household visits were scheduled daily during the observation period of seasons 1 and 2 and on days 2, 3, 4, 6, and 8 (five times) or on days 3, 4, 6, and 8 (four times) depending on the day of recruitment in seasons 3 and 4. If one of the household contacts developed symptoms (fever/chills, cough or sore throat) and was laboratory confirmed as a secondary case two further visits were scheduled for days 10 and 12.\n\n### Specimen Collection\n\nDuring all household visits we obtained nasal wash specimens (or \u2013 if these were not possible \u2013 nasal swabs) from all participating household members. For the collection of nasal wash, we used 5 mL of isotonic saline, which were instilled into one nostril with participant\u2019s heads tilted backwards. Participants were asked to remain in this position for 10\u201315 s while making hard \u2018K\u2019 sounds without swallowing. Subsequently, the participants were told to tilt their heads forward and the fluid was collected in a sterile cup [9]. Nasal swabs were collected by using virus transport swabs (Mastaswab\u2122; MAST Diagnostica, Reinfeld, Germany). A subgroup of participants (aged 14 years or older) in seas"
+      },
+      {
+        "id": "reader-1-3",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "sample collection frequency viral load measurements"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-1-4",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Introduction",
+          "Methods",
+          "Results",
+          "Discussion",
+          "Acknowledgments",
+          "Funding Statement",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-1-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Study Population\n\nWe recruited 127 households over the four study periods. Five households had to be excluded from analysis because the initial rapid antigen test could not be confirmed by RT-PCR or the participants declined further participation, respectively (figure 1). The remaining 122 households comprised 442 participants (122 index patients and 320 household contacts). The index patient of six households (22 participants) was infected with seasonal/prepandemic influenza A(H1N1) infection (recruited in season 1), of eight households (31 participants) with influenza A(H3N2) (season 2), of 38 households (137 participants) with influenza B (seasons 1, 2, and 4) and of 70 households (252 participants) with influenza A(H1N1)pdm09 (seasons 3 and 4). This resulted in 12 laboratory confirmed cases of seasonal/prepandemic influenza A(H1N1)(6 index, 6 household contacts), in 19 laboratory confirmed cases of influenza A(H3N2) (8 index, 11 household contacts), in 60 laboratory confirmed cases of influenza B (38 index, 22 household contacts), and in 98 laboratory confirmed cases of influenza A(H1N1)pdm09 (70 index, 28 household contacts).\n\n**Figure 1.** Study flow diagram.\n\n### Baseline Characteristics\n\nTable 1 shows the baseline characteristics of index patients and household contacts stratified by influenza virus (sub)type of the household. In all study seasons index patients were almost exclusively children, while most household contacts were adults. The proportion of vaccinated household contacts differed significantly between (sub)types (p = 0.03, table 1), with the highest proportion observed in seasonal/prepandemic influenza A(H1N1) households (13%) and the lowest in A(H1N1)pdm09 (3%) households. Sixty-seven household contacts contracted influenza. Among 20 vaccinated household contacts two (10%) became laboratory confirmed cases (both A(H1N1)pdm09, both symptomatic), while among 300 non-vaccinated contacts 65 (22%) were laboratory confirmed cases, of whom 56 (86%) were symptomatic and 9 (14%) asymptomatic.\n\n**Table 1.** Baseline characteristics of index patients and household contacts.\n\n| Variable | All (sub)types | Seasonal/prepandemic influenza A(H1N1) | SeasonalInfluenzaA(H3N2) | Seasonal influenza B | Influenza A(H1N1) pdm09 | p-value |\n|---|---|---|---|---|---|---|\n| Index Cases \u2013 n | 122 | 6 | 8 | 38 | 70 |  |\n| Age (years) \u2013 median (IQR) | 8.1 (6.0) | 6.5 (5\u201312) | 6.5 (2\u201311) | 7 (5\u201310) | 8 (5\u201310) |  |\n| Age<14 years \u2013 n/n (%) | 113/122 (93) | 5/6 (83) | 7/8 (88) | 35/38 (92) | 66/70 (94) | 0.7 |\n| Sex, male \u2013 n/n (%) | 72/122 (59) | 4/6 (67) | 4/8 (50) | 24/38 (63) | 40/70 (57) | 0.9 |\n| Vaccinated* \u2013 n/n (%) | 5/122 (4) | 1/6 (17) | 0/8 | 3/38 (8) | 1/70 (1) | 0.1 |\n| Antiviral Therapy** \u2013 n/n (%) | 41/122 (34) | 2/6 (33) | 0/8 | 15/38 (40) | 24/70 (34) | 0.2 |\n| Symptoms: |  |  |  |  |  |  |\n| ILI*** \u2013 n/n (%) | 112/122 (92) | 6/6 (100) | 8/8 (100) | 33/38 (87) | 65/70 (93) | 0.5 |\n| Fever/Chills \u2013 n/n (%) | 122/122 (100) | 6/6 (100)"
+      },
+      {
+        "id": "reader-1-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Discussion"
+        },
+        "result": "In this study, conducted in Germany during four consecutive influenza seasons (including the pandemic and first postpandemic wave), we provide important data on virologic and epidemiologic parameters of pre- and postpandemic influenza viruses, i.e. seasonal/prepandemic A(H1N1), pandemic (H1N1)pdm09, A(H3N2) and B. The household based approach to gather this type of information is an efficient and appropriate design to collect those kind of data in the natural setting. Advantages are that it permits identification and measurement of presymptomatic and asymptomatic shedding and that clinical symptoms of secondary cases can be described without surveillance bias because secondary household cases were identified through serial testing without the use of a case definition.\n\nOverall 63% of non-vaccinated secondary household cases had an ILI-syndrome and the proportion of asymptomatic/subclinical secondary cases was 14%. Frequency distribution of clinical symptoms did not differ between A(H1N1)pdm09 cases and non-pandemic influenza cases. These observations are similar to results of other studies that analysed naturally occurring pandemic [12] or prepandemic/seasonal infections [6], [13]. However, we might have missed short-lived shedding in infected asymptomatic/subclinical participants, as we did not conduct additional serologic testing. Interestingly, 21% of adult secondary cases were asymptomatic/subclinical, while all children that contracted influenza were symptomatic. If replicated in other studies this finding may be important for public health measures as children are known to play an important role in the transmission of influenza, and high rates of asymptomatic/subclinical infection in this age group might diminish the probability for the success of potential prevention strategies.\n\nRecent research has shown that serial intervals may be different in different settings, i.e. school, community or household [14]. From our household data we estimated the serial interval for A(H1N1)pdm09 to be 2.4 days which is similar to an estimate of 2.6 days derived from a review of thirteen studies [15]. The true serial interval may be different because we have discarded secondary household cases that occurred at least one day after the onset of the first secondary case in the household because we do not know if this case represents a secondary or tertiary case. For seasonal influenza viruses, our estimates were 2.4 days (seasonal/prepandemic A(H1N1)), 1.9 days A(H3N2) and 2.4 days (B), respectively. Two other publications on prepandemic influenza approximated the serial interval as 3.6 days (no (sub)type specified) [16] or as 2 days for A(H3N2) [17]. In a review of challenge studies conducted before the pandemic (H1N1) 2009, Carrat et al. computed the generation time of seasonal influenza viruses as 2.3 days (H1N1), 3.1 days (H3N2) and 3.4 days (B) [5]. Overall it appears that serial intervals are similarly short for all virus (sub)types. This supports the n"
+      },
+      {
+        "id": "reader-1-7",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Introduction"
+        },
+        "result": "Influenza viral shedding studies are important as they help to understand the epidemiology of the virus and form the basis for rational preventive strategies. Among the parameters that can be obtained from viral shedding studies are the degree of viral shedding before/after symptom onset, duration of viral shedding, course of clinical symptoms, serial interval, age dependency of the shedding profile and proportion of asymptomatic/subclinical infections. Furthermore, results such as incubation period or latency period can be used for the parameterization of modelling studies on population level[1]\u2013[3]. Finally, mathematical manipulation of data can aid to estimate the basic reproduction number, the recovery rate or the proportion of transmission events prior to symptoms [4].\n\nBefore the influenza A(H1N1)pdm09 pandemic volunteer challenge studies with seasonal virus (sub)types had been conducted and were summarized in a meta-analysis by Carrat et al. in 2008 [5]. On the other hand studies investigating shedding properties of the A(H1N1)pdm09 virus have been based on naturally occurring infections, therefore limiting comparability. To date only two studies have compared shedding and symptom characteristics of the pandemic A(H1N1)pdm09 virus with seasonal, pre-pandemic influenza virus [6], [7]. However, both studies did not include shedding dynamics of influenza B. In addition, although both have addressed asymptomatic and presymptomatic shedding the number of individuals where these aspects could be investigated was limited.\n\nWe conducted a prospective household based study of seasonal (A(H3N2), A(H1N1), B), and pandemic (A(H1N1)pdm09) influenza during four consecutive influenza seasons from 2007/2008 to 2010/2011 in Berlin and Munich, Germany. Objectives were to describe shedding dynamics and course of illness by (sub)type and age, to compare shedding dynamics in asymptomatic (subclinical) vs. symptomatic patients, in vaccinated vs. non-vaccinated patients, as well as in those treated with oseltamivir vs. those not treated, and to describe the relationship of molecular viral load with results using tissue-culture methods."
+      },
+      {
+        "id": "reader-1-8",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Study Population\n\nWe recruited 127 households over the four study periods. Five households had to be excluded from analysis because the initial rapid antigen test could not be confirmed by RT-PCR or the participants declined further participation, respectively (figure 1). The remaining 122 households comprised 442 participants (122 index patients and 320 household contacts). The index patient of six households (22 participants) was infected with seasonal/prepandemic influenza A(H1N1) infection (recruited in season 1), of eight households (31 participants) with influenza A(H3N2) (season 2), of 38 households (137 participants) with influenza B (seasons 1, 2, and 4) and of 70 households (252 participants) with influenza A(H1N1)pdm09 (seasons 3 and 4). This resulted in 12 laboratory confirmed cases of seasonal/prepandemic influenza A(H1N1)(6 index, 6 household contacts), in 19 laboratory confirmed cases of influenza A(H3N2) (8 index, 11 household contacts), in 60 laboratory confirmed cases of influenza B (38 index, 22 household contacts), and in 98 laboratory confirmed cases of influenza A(H1N1)pdm09 (70 index, 28 household contacts).\n\n**Figure 1.** Study flow diagram.\n\n### Baseline Characteristics\n\nTable 1 shows the baseline characteristics of index patients and household contacts stratified by influenza virus (sub)type of the household. In all study seasons index patients were almost exclusively children, while most household contacts were adults. The proportion of vaccinated household contacts differed significantly between (sub)types (p = 0.03, table 1), with the highest proportion observed in seasonal/prepandemic influenza A(H1N1) households (13%) and the lowest in A(H1N1)pdm09 (3%) households. Sixty-seven household contacts contracted influenza. Among 20 vaccinated household contacts two (10%) became laboratory confirmed cases (both A(H1N1)pdm09, both symptomatic), while among 300 non-vaccinated contacts 65 (22%) were laboratory confirmed cases, of whom 56 (86%) were symptomatic and 9 (14%) asymptomatic.\n\n**Table 1.** Baseline characteristics of index patients and household contacts.\n\n| Variable | All (sub)types | Seasonal/prepandemic influenza A(H1N1) | SeasonalInfluenzaA(H3N2) | Seasonal influenza B | Influenza A(H1N1) pdm09 | p-value |\n|---|---|---|---|---|---|---|\n| Index Cases \u2013 n | 122 | 6 | 8 | 38 | 70 |  |\n| Age (years) \u2013 median (IQR) | 8.1 (6.0) | 6.5 (5\u201312) | 6.5 (2\u201311) | 7 (5\u201310) | 8 (5\u201310) |  |\n| Age<14 years \u2013 n/n (%) | 113/122 (93) | 5/6 (83) | 7/8 (88) | 35/38 (92) | 66/70 (94) | 0.7 |\n| Sex, male \u2013 n/n (%) | 72/122 (59) | 4/6 (67) | 4/8 (50) | 24/38 (63) | 40/70 (57) | 0.9 |\n| Vaccinated* \u2013 n/n (%) | 5/122 (4) | 1/6 (17) | 0/8 | 3/38 (8) | 1/70 (1) | 0.1 |\n| Antiviral Therapy** \u2013 n/n (%) | 41/122 (34) | 2/6 (33) | 0/8 | 15/38 (40) | 24/70 (34) | 0.2 |\n| Symptoms: |  |  |  |  |  |  |\n| ILI*** \u2013 n/n (%) | 112/122 (92) | 6/6 (100) | 8/8 (100) | 33/38 (87) | 65/70 (93) | 0.5 |\n| Fever/Chills \u2013 n/n (%) | 122/122 (100) | 6/6 (100)"
+      },
+      {
+        "id": "reader-reconcile1-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 4
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1371/journal.pone.0051653",
+            "title": "Comparison of Shedding Characteristics of Seasonal Influenza Virus (Sub)Types and Influenza A(H1N1)pdm09; Germany, 2007\u20132011"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Methods",
+                "quote": "From general practitioners and pediatricians in Berlin and Munich (Germany) we recruited influenza households during four consecutive influenza seasons: January 2008-April 2008 (season 1 - dominated by seasonal/prepandemic influenza A(H1N1) and influenza B), J",
+                "score": 11.0
+              },
+              {
+                "section": "Results",
+                "quote": "This patient was infected with influenza A(H1N1)pdm09 and shed influenza virus on three out of five days prior to symptom onset.",
+                "score": 10.0
+              },
+              {
+                "section": "Results",
+                "quote": "Top left: viral shedding, top middle: symptom scores; top right: seasonal/prepandemic influenza A(H1N1), bottom left: influenza A(H1N1)pdm09, bottom middle: influenza A(H3N2), bottom right: influenza B.",
+                "score": 10.0
+              },
+              {
+                "section": "Results",
+                "quote": "The shedding profiles measured by viral culture for influenza viruses of (sub)types seasonal/prepandemic A(H1N1), A(H3N2) and influenza B (figure 7, continuous lines) compared with shedding profiles measured by qRT-PCR in ILI patients (figure 7, dashed lines) ",
+                "score": 10.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Methods",
+                "quote": "We defined children as persons aged less than 14 years, adults were at least 14 years old. \u201cTimely antiviral therapy\u201d (if prescribed by their physician) started within two days of symptom onset.",
+                "score": 5.0
+              },
+              {
+                "section": "Results",
+                "quote": "Analysis of shedding curves among symptomatic influenza patients included data from 180 individuals (122 index patients, 58 household contacts).",
+                "score": 4.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Methods.** Study physicians recruited index patients and their household members.",
+                "score": 3.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Serial nasal specimens were obtained from all household members over at least eight days and tested quantitatively by qRT-PCR for the influenza virus (sub)type of the index patient.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Results",
+                "quote": "**Figure 7.** Viral load in specimens measured by qRT-PCR or viral culture, by (sub)type.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "Viral load in specimens of patients with influenza-like illness measured by qRT-PCR (expressed as median of log Copies/ml) as well as in patients with any symptoms measured by viral culture expressed as median of log Plaque forming units (PFU), stratified by (",
+                "score": 9.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Samples were stored refrigerated (at a temperature of approximately 5\u00b0C) before analysis with the exception of samples tested by viral culture which were stored frozen (at approximately \u221280\u00b0C) before analysis (see below) [10].",
+                "score": 6.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Nasal wash specimens were analysed by qRT-PCR at the Centre for Biological Security, Unit for Highly-Pathogenic Viruses (season 3) and the National Reference Centre for Influenza (seasons 1, 2 and 4) both located at the Robert Koch Institute in Berlin, Germany",
+                "score": 6.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Results",
+                "quote": "Median and interquartile range of log Copies/ml in index patients (green line) and secondary symptomatic cases (orange line) as well as individual values for participants with presymptomatic shedding (blue dots).",
+                "score": 5.0
+              },
+              {
+                "section": "Results",
+                "quote": "Viral shedding (expressed as median of log Copies/ml) and symptom scores (expressed as median) for all cases with influenza-like illness symptoms.",
+                "score": 5.0
+              },
+              {
+                "section": "Results",
+                "quote": "Viral shedding (expressed as median and interquartile range of log Copies/ml) and symptom scores (expressed as median and interquartile range) for adult and child patients with influenza-like illness symptoms. adults - continuous line, children - dashed line) ",
+                "score": 5.0
+              },
+              {
+                "section": "Results",
+                "quote": "Viral shedding expressed as median and interquartile range of log Copies/ml and influenza symptoms expressed as median and interquartile range.",
+                "score": 5.0
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Abstract",
+                "quote": "We conducted a prospective household study to investigate viral shedding in seasonal and pandemic influenza between 2007 and 2011 in Berlin and Munich, Germany.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Viral load among patients with influenza-like illness (ILI) peaked on illness days 1, 2 or 3 for all (sub)types and declined steadily until days 7\u20139.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Clinical symptom scores roughly paralleled viral shedding dynamics.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Viral load in 6 asymptomatic/subclinical patients was similar to that in ILI-patients.",
+                "score": 6.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "Median viral load of influenza A(H1N1)pdm09 was lower than that of the other (sub)types on days 3\u20136.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "Also noteworthy is the shedding curve of influenza B which starts from the lowest point, rises to it\u2019s peak by day 2 and 3 and continues to have the highest viral load until day 7 (figure 3, upper panel, left).",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Methods",
+                "quote": "The observation period for each household lasted 8 days, starting on the day of symptom onset or up to two days after symptom onset of the index patient counting the day of symptom onset as day 1 for the household.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "In seasons 1 and 2, we obtained a total of 18 EDTA blood samples from four laboratory confirmed cases \u2013 all collected from symptomatic secondary household cases before and during the first three days after symptom onset.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "By definition, symptom onset started on day 1.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "Median viral load of influenza A(H1N1)pdm09 was lower than that of the other (sub)types on days 3\u20136.",
+                "score": 6.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "Results",
+                "quote": "Median and interquartile range of log Copies/ml in index patients (green line) and secondary symptomatic cases (orange line) as well as individual values for participants with presymptomatic shedding (blue dots).",
+                "score": 3.0
+              },
+              {
+                "section": "Discussion",
+                "quote": "In 1997, a randomized controlled trial with experimental infection of human volunteers demonstrated that very early administration of oseltamivir (in this case 28 hours after inoculation, i.e. approximately at the time of symptom onset) can reduce viral sheddi",
+                "score": 0.5
+              }
+            ],
+            "DOI": []
+          }
+        }
+      },
+      {
+        "id": "reader-2-1",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "sample collection frequency viral load measurements"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-2-2",
+        "agent": "reader",
+        "tool": "search_paper",
+        "args": {
+          "query": "methods section sample collection frequency viral load"
+        },
+        "result": {
+          "error": "no match; try fewer or different words"
+        }
+      },
+      {
+        "id": "reader-2-3",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Recruitment and Follow-up of Participants\n\nFrom general practitioners and pediatricians in Berlin and Munich (Germany) we recruited influenza households during four consecutive influenza seasons: January 2008-April 2008 (season 1 - dominated by seasonal/prepandemic influenza A(H1N1) and influenza B), January 2009-April 2009 (season 2 - dominated by influenza A(H3N2) and influenza B), November 2009-January 2010 (season 3 - dominated by influenza A(H1N1)pdm09), and January-April 2011 (season 4 - dominated by influenza A(H1N1)pdm09 and influenza B). Munich was a study site only in seasons 1 and 2. During seasons 3 and 4, the study was embedded in a cluster randomised trial on the effectiveness of facemasks and hand hygiene to reduce influenza transmission in households [8].\n\nHousehold index patients eligible for inclusion had to have influenza-like illness (defined as fever and [cough or sore throat]) and to present at the recruiting physician within two days of symptom onset, had to have a positive rapid antigen test for influenza (later to be confirmed by quantitative reverse transcription polymerase chain reaction [qRT-PCR]), and had to be more than two years of age. Exclusion criteria were pregnancy, severely reduced health status, HIV infection, and belonging to a single person household.\n\nWe obtained written informed consent from all study participants. If these were less than 18 years of age we asked their parents or legal guardians to provide proxy written consent, with additional written consent from those participants aged 14 to 17 years of age.\n\nThe observation period for each household lasted 8 days, starting on the day of symptom onset or up to two days after symptom onset of the index patient counting the day of symptom onset as day 1 for the household. We collected specimens and data from all household members. Household visits were scheduled daily during the observation period of seasons 1 and 2 and on days 2, 3, 4, 6, and 8 (five times) or on days 3, 4, 6, and 8 (four times) depending on the day of recruitment in seasons 3 and 4. If one of the household contacts developed symptoms (fever/chills, cough or sore throat) and was laboratory confirmed as a secondary case two further visits were scheduled for days 10 and 12.\n\n### Specimen Collection\n\nDuring all household visits we obtained nasal wash specimens (or \u2013 if these were not possible \u2013 nasal swabs) from all participating household members. For the collection of nasal wash, we used 5 mL of isotonic saline, which were instilled into one nostril with participant\u2019s heads tilted backwards. Participants were asked to remain in this position for 10\u201315 s while making hard \u2018K\u2019 sounds without swallowing. Subsequently, the participants were told to tilt their heads forward and the fluid was collected in a sterile cup [9]. Nasal swabs were collected by using virus transport swabs (Mastaswab\u2122; MAST Diagnostica, Reinfeld, Germany). A subgroup of participants (aged 14 years or older) in seas"
+      },
+      {
+        "id": "reader-2-4",
+        "agent": "reader",
+        "tool": "list_sections",
+        "args": {},
+        "result": [
+          "Title",
+          "Abstract",
+          "Introduction",
+          "Methods",
+          "Results",
+          "Discussion",
+          "Acknowledgments",
+          "Funding Statement",
+          "References"
+        ]
+      },
+      {
+        "id": "reader-2-5",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Study Population\n\nWe recruited 127 households over the four study periods. Five households had to be excluded from analysis because the initial rapid antigen test could not be confirmed by RT-PCR or the participants declined further participation, respectively (figure 1). The remaining 122 households comprised 442 participants (122 index patients and 320 household contacts). The index patient of six households (22 participants) was infected with seasonal/prepandemic influenza A(H1N1) infection (recruited in season 1), of eight households (31 participants) with influenza A(H3N2) (season 2), of 38 households (137 participants) with influenza B (seasons 1, 2, and 4) and of 70 households (252 participants) with influenza A(H1N1)pdm09 (seasons 3 and 4). This resulted in 12 laboratory confirmed cases of seasonal/prepandemic influenza A(H1N1)(6 index, 6 household contacts), in 19 laboratory confirmed cases of influenza A(H3N2) (8 index, 11 household contacts), in 60 laboratory confirmed cases of influenza B (38 index, 22 household contacts), and in 98 laboratory confirmed cases of influenza A(H1N1)pdm09 (70 index, 28 household contacts).\n\n**Figure 1.** Study flow diagram.\n\n### Baseline Characteristics\n\nTable 1 shows the baseline characteristics of index patients and household contacts stratified by influenza virus (sub)type of the household. In all study seasons index patients were almost exclusively children, while most household contacts were adults. The proportion of vaccinated household contacts differed significantly between (sub)types (p = 0.03, table 1), with the highest proportion observed in seasonal/prepandemic influenza A(H1N1) households (13%) and the lowest in A(H1N1)pdm09 (3%) households. Sixty-seven household contacts contracted influenza. Among 20 vaccinated household contacts two (10%) became laboratory confirmed cases (both A(H1N1)pdm09, both symptomatic), while among 300 non-vaccinated contacts 65 (22%) were laboratory confirmed cases, of whom 56 (86%) were symptomatic and 9 (14%) asymptomatic.\n\n**Table 1.** Baseline characteristics of index patients and household contacts.\n\n| Variable | All (sub)types | Seasonal/prepandemic influenza A(H1N1) | SeasonalInfluenzaA(H3N2) | Seasonal influenza B | Influenza A(H1N1) pdm09 | p-value |\n|---|---|---|---|---|---|---|\n| Index Cases \u2013 n | 122 | 6 | 8 | 38 | 70 |  |\n| Age (years) \u2013 median (IQR) | 8.1 (6.0) | 6.5 (5\u201312) | 6.5 (2\u201311) | 7 (5\u201310) | 8 (5\u201310) |  |\n| Age<14 years \u2013 n/n (%) | 113/122 (93) | 5/6 (83) | 7/8 (88) | 35/38 (92) | 66/70 (94) | 0.7 |\n| Sex, male \u2013 n/n (%) | 72/122 (59) | 4/6 (67) | 4/8 (50) | 24/38 (63) | 40/70 (57) | 0.9 |\n| Vaccinated* \u2013 n/n (%) | 5/122 (4) | 1/6 (17) | 0/8 | 3/38 (8) | 1/70 (1) | 0.1 |\n| Antiviral Therapy** \u2013 n/n (%) | 41/122 (34) | 2/6 (33) | 0/8 | 15/38 (40) | 24/70 (34) | 0.2 |\n| Symptoms: |  |  |  |  |  |  |\n| ILI*** \u2013 n/n (%) | 112/122 (92) | 6/6 (100) | 8/8 (100) | 33/38 (87) | 65/70 (93) | 0.5 |\n| Fever/Chills \u2013 n/n (%) | 122/122 (100) | 6/6 (100)"
+      },
+      {
+        "id": "reader-2-6",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Methods"
+        },
+        "result": "### Recruitment and Follow-up of Participants\n\nFrom general practitioners and pediatricians in Berlin and Munich (Germany) we recruited influenza households during four consecutive influenza seasons: January 2008-April 2008 (season 1 - dominated by seasonal/prepandemic influenza A(H1N1) and influenza B), January 2009-April 2009 (season 2 - dominated by influenza A(H3N2) and influenza B), November 2009-January 2010 (season 3 - dominated by influenza A(H1N1)pdm09), and January-April 2011 (season 4 - dominated by influenza A(H1N1)pdm09 and influenza B). Munich was a study site only in seasons 1 and 2. During seasons 3 and 4, the study was embedded in a cluster randomised trial on the effectiveness of facemasks and hand hygiene to reduce influenza transmission in households [8].\n\nHousehold index patients eligible for inclusion had to have influenza-like illness (defined as fever and [cough or sore throat]) and to present at the recruiting physician within two days of symptom onset, had to have a positive rapid antigen test for influenza (later to be confirmed by quantitative reverse transcription polymerase chain reaction [qRT-PCR]), and had to be more than two years of age. Exclusion criteria were pregnancy, severely reduced health status, HIV infection, and belonging to a single person household.\n\nWe obtained written informed consent from all study participants. If these were less than 18 years of age we asked their parents or legal guardians to provide proxy written consent, with additional written consent from those participants aged 14 to 17 years of age.\n\nThe observation period for each household lasted 8 days, starting on the day of symptom onset or up to two days after symptom onset of the index patient counting the day of symptom onset as day 1 for the household. We collected specimens and data from all household members. Household visits were scheduled daily during the observation period of seasons 1 and 2 and on days 2, 3, 4, 6, and 8 (five times) or on days 3, 4, 6, and 8 (four times) depending on the day of recruitment in seasons 3 and 4. If one of the household contacts developed symptoms (fever/chills, cough or sore throat) and was laboratory confirmed as a secondary case two further visits were scheduled for days 10 and 12.\n\n### Specimen Collection\n\nDuring all household visits we obtained nasal wash specimens (or \u2013 if these were not possible \u2013 nasal swabs) from all participating household members. For the collection of nasal wash, we used 5 mL of isotonic saline, which were instilled into one nostril with participant\u2019s heads tilted backwards. Participants were asked to remain in this position for 10\u201315 s while making hard \u2018K\u2019 sounds without swallowing. Subsequently, the participants were told to tilt their heads forward and the fluid was collected in a sterile cup [9]. Nasal swabs were collected by using virus transport swabs (Mastaswab\u2122; MAST Diagnostica, Reinfeld, Germany). A subgroup of participants (aged 14 years or older) in seas"
+      },
+      {
+        "id": "reader-2-7",
+        "agent": "reader",
+        "tool": "read_section",
+        "args": {
+          "name": "Results"
+        },
+        "result": "### Study Population\n\nWe recruited 127 households over the four study periods. Five households had to be excluded from analysis because the initial rapid antigen test could not be confirmed by RT-PCR or the participants declined further participation, respectively (figure 1). The remaining 122 households comprised 442 participants (122 index patients and 320 household contacts). The index patient of six households (22 participants) was infected with seasonal/prepandemic influenza A(H1N1) infection (recruited in season 1), of eight households (31 participants) with influenza A(H3N2) (season 2), of 38 households (137 participants) with influenza B (seasons 1, 2, and 4) and of 70 households (252 participants) with influenza A(H1N1)pdm09 (seasons 3 and 4). This resulted in 12 laboratory confirmed cases of seasonal/prepandemic influenza A(H1N1)(6 index, 6 household contacts), in 19 laboratory confirmed cases of influenza A(H3N2) (8 index, 11 household contacts), in 60 laboratory confirmed cases of influenza B (38 index, 22 household contacts), and in 98 laboratory confirmed cases of influenza A(H1N1)pdm09 (70 index, 28 household contacts).\n\n**Figure 1.** Study flow diagram.\n\n### Baseline Characteristics\n\nTable 1 shows the baseline characteristics of index patients and household contacts stratified by influenza virus (sub)type of the household. In all study seasons index patients were almost exclusively children, while most household contacts were adults. The proportion of vaccinated household contacts differed significantly between (sub)types (p = 0.03, table 1), with the highest proportion observed in seasonal/prepandemic influenza A(H1N1) households (13%) and the lowest in A(H1N1)pdm09 (3%) households. Sixty-seven household contacts contracted influenza. Among 20 vaccinated household contacts two (10%) became laboratory confirmed cases (both A(H1N1)pdm09, both symptomatic), while among 300 non-vaccinated contacts 65 (22%) were laboratory confirmed cases, of whom 56 (86%) were symptomatic and 9 (14%) asymptomatic.\n\n**Table 1.** Baseline characteristics of index patients and household contacts.\n\n| Variable | All (sub)types | Seasonal/prepandemic influenza A(H1N1) | SeasonalInfluenzaA(H3N2) | Seasonal influenza B | Influenza A(H1N1) pdm09 | p-value |\n|---|---|---|---|---|---|---|\n| Index Cases \u2013 n | 122 | 6 | 8 | 38 | 70 |  |\n| Age (years) \u2013 median (IQR) | 8.1 (6.0) | 6.5 (5\u201312) | 6.5 (2\u201311) | 7 (5\u201310) | 8 (5\u201310) |  |\n| Age<14 years \u2013 n/n (%) | 113/122 (93) | 5/6 (83) | 7/8 (88) | 35/38 (92) | 66/70 (94) | 0.7 |\n| Sex, male \u2013 n/n (%) | 72/122 (59) | 4/6 (67) | 4/8 (50) | 24/38 (63) | 40/70 (57) | 0.9 |\n| Vaccinated* \u2013 n/n (%) | 5/122 (4) | 1/6 (17) | 0/8 | 3/38 (8) | 1/70 (1) | 0.1 |\n| Antiviral Therapy** \u2013 n/n (%) | 41/122 (34) | 2/6 (33) | 0/8 | 15/38 (40) | 24/70 (34) | 0.2 |\n| Symptoms: |  |  |  |  |  |  |\n| ILI*** \u2013 n/n (%) | 112/122 (92) | 6/6 (100) | 8/8 (100) | 33/38 (87) | 65/70 (93) | 0.5 |\n| Fever/Chills \u2013 n/n (%) | 122/122 (100) | 6/6 (100)"
+      },
+      {
+        "id": "reader-reconcile2-1",
+        "agent": "reader",
+        "tool": "read_required_context",
+        "args": {
+          "fields": [],
+          "offset": 8
+        },
+        "result": {
+          "paper": {
+            "doi": "10.1371/journal.pone.0051653",
+            "title": "Comparison of Shedding Characteristics of Seasonal Influenza Virus (Sub)Types and Influenza A(H1N1)pdm09; Germany, 2007\u20132011"
+          },
+          "snippets": {
+            "Pathogen": [
+              {
+                "section": "Results",
+                "quote": "Top left: viral shedding, top middle: symptom scores; top right: seasonal/prepandemic influenza A(H1N1), bottom left: influenza A(H1N1)pdm09, bottom middle: influenza A(H3N2), bottom right: influenza B.",
+                "score": 10.0
+              },
+              {
+                "section": "Results",
+                "quote": "The shedding profiles measured by viral culture for influenza viruses of (sub)types seasonal/prepandemic A(H1N1), A(H3N2) and influenza B (figure 7, continuous lines) compared with shedding profiles measured by qRT-PCR in ILI patients (figure 7, dashed lines) ",
+                "score": 10.0
+              },
+              {
+                "section": "Methods",
+                "quote": "We defined a symptomatic secondary influenza virus infection as a laboratory confirmed influenza infection in a household member who developed fever (>38.0\u00b0C), cough, or sore throat in the observation period.",
+                "score": 9.0
+              },
+              {
+                "section": "Results",
+                "quote": "The index patient of six households (22 participants) was infected with seasonal/prepandemic influenza A(H1N1) infection (recruited in season 1), of eight households (31 participants) with influenza A(H3N2) (season 2), of 38 households (137 participants) with ",
+                "score": 9.0
+              }
+            ],
+            "IndivSpecies": [
+              {
+                "section": "Abstract",
+                "quote": "**Methods.** Study physicians recruited index patients and their household members.",
+                "score": 3.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Serial nasal specimens were obtained from all household members over at least eight days and tested quantitatively by qRT-PCR for the influenza virus (sub)type of the index patient.",
+                "score": 3.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Results.** We recruited 122 index patients and 320 household contacts, of which 67 became secondary household cases.",
+                "score": 3.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Viral load among patients with influenza-like illness (ILI) peaked on illness days 1, 2 or 3 for all (sub)types and declined steadily until days 7\u20139.",
+                "score": 3.0
+              }
+            ],
+            "AssayType": [
+              {
+                "section": "Methods",
+                "quote": "Samples were stored refrigerated (at a temperature of approximately 5\u00b0C) before analysis with the exception of samples tested by viral culture which were stored frozen (at approximately \u221280\u00b0C) before analysis (see below) [10].",
+                "score": 6.0
+              },
+              {
+                "section": "Methods",
+                "quote": "Nasal wash specimens were analysed by qRT-PCR at the Centre for Biological Security, Unit for Highly-Pathogenic Viruses (season 3) and the National Reference Centre for Influenza (seasons 1, 2 and 4) both located at the Robert Koch Institute in Berlin, Germany",
+                "score": 6.0
+              },
+              {
+                "section": "Methods",
+                "quote": "A convenience sample of specimens from seasons 1 and 2 was also tested for quantification of infectious viruses by using a plaque assay in MDCK cell culture monolayer.",
+                "score": 6.0
+              },
+              {
+                "section": "Results",
+                "quote": "Results for all samples were qRT-PCR negative.",
+                "score": 6.0
+              }
+            ],
+            "Units": [
+              {
+                "section": "Results",
+                "quote": "Viral shedding (expressed as median and interquartile range of log Copies/ml) and symptom scores (expressed as median and interquartile range) for adult and child patients with influenza-like illness symptoms. adults - continuous line, children - dashed line) ",
+                "score": 5.0
+              },
+              {
+                "section": "Results",
+                "quote": "Viral shedding expressed as median and interquartile range of log Copies/ml and influenza symptoms expressed as median and interquartile range.",
+                "score": 5.0
+              },
+              {
+                "section": "Results",
+                "quote": "Viral load in specimens of patients with influenza-like illness measured by qRT-PCR (expressed as median of log Copies/ml) as well as in patients with any symptoms measured by viral culture expressed as median of log Plaque forming units (PFU), stratified by (",
+                "score": 5.0
+              }
+            ],
+            "Biomarker": [
+              {
+                "section": "Abstract",
+                "quote": "Clinical symptom scores roughly paralleled viral shedding dynamics.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Viral load in 6 asymptomatic/subclinical patients was similar to that in ILI-patients.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "Viral load did not seem to be influenced by antiviral therapy, age or vaccination status.",
+                "score": 6.0
+              },
+              {
+                "section": "Abstract",
+                "quote": "**Conclusion.** Asymptomatic/subclinical infections occur infrequently, but may be associated with substantial amounts of viral shedding.",
+                "score": 6.0
+              }
+            ],
+            "BiomarkerQuantity": [
+              {
+                "section": "Results",
+                "quote": "For seasonal influenza A(H3N2), influenza B and influenza A(H1N1)pdm09 the mean serial intervals were 1.9\u00b10.7 days (based on 7 secondary cases), 2.4\u00b11.5 days (based on 14 secondary cases) and 2.4\u00b11.5 days (based on 19 cases), respectively.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "The number of copies detected in specimens from secondary cases starts on a lower level than those among index cases, but reaches a peak on illness day 3.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "Median viral load of influenza A(H1N1)pdm09 was lower than that of the other (sub)types on days 3\u20136.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "Also noteworthy is the shedding curve of influenza B which starts from the lowest point, rises to it\u2019s peak by day 2 and 3 and continues to have the highest viral load until day 7 (figure 3, upper panel, left).",
+                "score": 3.5
+              }
+            ],
+            "TimeDays": [
+              {
+                "section": "Results",
+                "quote": "By definition, symptom onset started on day 1.",
+                "score": 6.5
+              },
+              {
+                "section": "Results",
+                "quote": "Median viral load of influenza A(H1N1)pdm09 was lower than that of the other (sub)types on days 3\u20136.",
+                "score": 6.5
+              },
+              {
+                "section": "Methods",
+                "quote": "If one of the household contacts developed symptoms (fever/chills, cough or sore throat) and was laboratory confirmed as a secondary case two further visits were scheduled for days 10 and 12.",
+                "score": 3.5
+              },
+              {
+                "section": "Methods",
+                "quote": "A subgroup of participants (aged 14 years or older) in seasons 1 and 2 agreed to provide blood samples (a maximum of five EDTA samples per participant collected before symptom onset, on the day of symptom onset, and on the first three after symptom onset).",
+                "score": 3.5
+              }
+            ],
+            "IndivID": [
+              {
+                "section": "Methods",
+                "quote": "A subgroup of participants (aged 14 years or older) in seasons 1 and 2 agreed to provide blood samples (a maximum of five EDTA samples per participant collected before symptom onset, on the day of symptom onset, and on the first three after symptom onset).",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "To illustrate presymptomatic shedding, we show individual viral load values before symptom onset in figure 2.",
+                "score": 3.5
+              },
+              {
+                "section": "Results",
+                "quote": "Median and interquartile range of log Copies/ml in index patients (green line) and secondary symptomatic cases (orange line) as well as individual values for participants with presymptomatic shedding (blue dots).",
+                "score": 3.0
+              },
+              {
+                "section": "Discussion",
+                "quote": "In 1997, a randomized controlled trial with experimental infection of human volunteers demonstrated that very early administration of oseltamivir (in this case 28 hours after inoculation, i.e. approximately at the time of symptom onset) can reduce viral sheddi",
+                "score": 0.5
+              }
+            ],
+            "DOI": []
+          }
+        }
+      }
+    ],
+    "trace": [
+      "router: tier=small (Single study with clear methods and data availability statement.) -> full agent loop",
+      "planner: study_type=cohort; run ['reader', 'locator', 'librarian']",
+      "librarian: KB duplicate assessment skipped: no index provided",
+      "locator: 5 tool calls -> data_exists=maybe, access=unknown",
+      "reader: 7 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 6 previews; 4 verified sources; budget_limited",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "planner: study_type=cohort; run ['reader']; reflection: The previous attempt failed because the evidence did not clearly specify the sampling frequency or the level of detail in viral load measurements, which are essential for determining individual-level pathogen kinetics.",
+      "reader: 8 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 8 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "planner: study_type=cohort; run ['reader']; reflection: The previous attempt failed because the evidence did not clearly specify the sampling frequency or the level of detail in viral load measurements, which are essential for determining individual-level pathogen kinetics.",
+      "reader: 7 tool calls -> in_domain=yes, empirical=new_data, granularity=individual_single_timepoint",
+      "inspect_data: 8 previews; 0 verified sources; complete",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "reconcile_fields: 9/9 fields supported; rejected []",
+      "review_sources: scientific exclusion/KB relation; no public-data handoff",
+      "resolve_provenance: scientific exclusion; no DAI assessment",
+      "verifier: label DME (R0: evidence or access verification unresolved); UNSUPPORTED granularity: quoted evidence does not describe how often or at what level samples were measured",
+      "gate: ESCALATE: unsupported after re-plans: granularity; uncertain eligibility, data or access; decision remains pending"
+    ]
+  },
+  "data_acquisition": {
+    "paper_id": "10_1371_journal_pone_0051653",
+    "doi": "10.1371/journal.pone.0051653",
+    "status": "partial",
+    "screening_handoff_ready": true,
+    "source_traversal_complete": true,
+    "inspected_sources": [
+      "https://doi.org/10.1371/journal.pone.0051653"
+    ],
+    "remaining_sources": [],
+    "source_errors": [
+      {
+        "stage": "inspect",
+        "url": "https://doi.org/10.1371/journal.pone.0051653",
+        "error": "dataset URL must use HTTPS on a supported public repository host"
+      }
+    ],
+    "data_files_downloaded": 0,
+    "source_artifacts_downloaded": 0,
+    "artifacts": [],
+    "empirical_eligibility_verified": false
+  },
+  "error": null
+}
