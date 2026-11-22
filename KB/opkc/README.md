@@ -85,4 +85,4 @@ Original source terms, IDs and all contributing row references stay in provenanc
 normalization does not authorize invented quotations or conflicting observations.
 Historical `Detected`/`Unspecified` values are not silently migrated. Cell provenance
 and transformation details belong to the extraction/application artifacts, rather
-than new ad hoc measurement columns. See [action ingestion](../../action/README.md#source-backed-table-ingestion).
+than new ad hoc measurement columns. See [action](../../agents/action/README.md).

@@ -1,0 +1,62 @@
+#!/bin/bash
+# Step 1 of 2: prepare full text for the OPKC desk (134 entries in scripts/hpc/opkc_desk.json).
+# CPU only, no model calls. Needs outbound internet (PMC / Europe PMC / publishers).
+#
+#   sbatch scripts/hpc/run_opkc_prepare.sbatch
+#   # then: sbatch scripts/hpc/run_opkc_screening.sbatch
+#   # or chain: jid=$(sbatch --parsable scripts/hpc/run_opkc_prepare.sbatch)
+#   #           sbatch --dependency=afterok:$jid scripts/hpc/run_opkc_screening.sbatch
+#
+# Overrides (export before sbatch, or --export=ALL,VAR=value):
+#   RUN_NAME  output dir under desk/runs                       (default: opkc_all)
+#   MODE      ollama | hybrid. MUST match the screening job: the run's saved
+#             configuration (models, backend, KB mode) is checked on resume (default: ollama)
+#
+# KB mode: CREATION (no --kb-index). Re-submitting retries failed preparations and keeps the rest.
+# Papers with no retrievable full text become awaiting_full_text; supply PDFs with
+#   .venv/bin/python agents/retrieval/tool.py requests --inbox desk/inbox
+
+#SBATCH --job-name=opkc-prepare
+#SBATCH --account=ucb535_asc5
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=8G
+#SBATCH --time=04:00:00
+#SBATCH --output=/scratch/alpine/fana6609/ai-agents/LivingKB/outputs/slurm-%x-%j.out
+
+set -euo pipefail
+
+REPO=/scratch/alpine/fana6609/ai-agents/LivingKB
+RUN_NAME=${RUN_NAME:-opkc_all}
+MODE=${MODE:-ollama}
+OUT="$REPO/desk/runs/$RUN_NAME"
+PY="$REPO/.venv/bin/python"
+export PYTHONUNBUFFERED=1
+
+cd "$REPO"
+echo "[$(date)] job $SLURM_JOB_ID on $(hostname); prepare run=$RUN_NAME mode=$MODE"
+
+# Creation mode: deliberately no --kb-index.
+DESK=${DESK:-scripts/hpc/opkc_desk.json}   # opkc_all was created from this list and order
+ARGS=(agents/screening/run_desk.py --prepare-only --mode "$MODE" --output "$OUT" --desk "$DESK")
+[[ -f "$OUT/run_configuration.json" ]] && ARGS+=(--resume)
+
+echo "[$(date)] ${PY} ${ARGS[*]}"
+STATUS=0
+"$PY" "${ARGS[@]}" || STATUS=$?
+echo "[$(date)] preparation exited with status $STATUS"
+
+# Readable per-run index (read-only; never a --kb-index input).
+"$PY" scripts/index_run.py "$OUT" || echo "index_run.py failed (run results are unaffected)"
+
+"$PY" - "$OUT" <<'EOF'
+import json, sys, collections, pathlib
+out = pathlib.Path(sys.argv[1])
+rows = [json.loads(p.read_text()) for p in sorted(out.glob('[0-9][0-9][0-9].json'))]
+print(f"{len(rows)} entry files in {out}")
+print("statuses:", dict(collections.Counter(r.get('status') for r in rows)))
+EOF
+exit $STATUS

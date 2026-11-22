@@ -61,7 +61,7 @@ A paper that cannot be prepared becomes `awaiting_full_text` (with a request und
 
 ### Human-supplied PDFs
 
-`retrieval/tool.py submit-pdf` imports one PDF for a pending request; `submit-dir` imports a folder. Filenames are only hints (desk entry number `NNN.pdf` with `--run-dir`, or a paper-id filename); a PDF is matched to the pending request whose identity it carries:
+`agents/retrieval/tool.py submit-pdf` imports one PDF for a pending request; `submit-dir` imports a folder. Filenames are only hints (desk entry number `NNN.pdf` with `--run-dir`, or a paper-id filename); a PDF is matched to the pending request whose identity it carries:
 
 - **Identity:** the requested title on the first two pages, plus the DOI anywhere in the PDF. When the PDF prints no DOI (older papers, scans), the first author's surname (from the request or OpenAlex) is required instead (`identity: title_and_first_author`, `IDENTITY_NO_DOI` warning). Title matching tolerates scan confusables (l/I/1, O/0).
 - **Book chapters:** a whole-book PDF named for a chapter request has the chapter cut out using its printed page range (OpenAlex) mapped through the printed page numbers, or `--chapter-pages KEY=START-END`. The chapter title must open the first extracted page.
@@ -94,7 +94,7 @@ Creation mode deliberately defers duplicate checking; it does not assert that ob
 | Deterministic harness | Validates evidence references, inspects sources, enforces budgets, computes the separate checks, derives labels, routes unresolved work and persists results. |
 | Curator | Resolves explicit human-review cases. Non-interactive runs keep questions pending without inventing approval. |
 
-Current model configuration (`screening/config.py`, Ollama backend):
+Current model configuration (`agents/screening/config.py`, Ollama backend):
 
 | Role | Small tier | Large tier |
 |---|---|---|
@@ -183,7 +183,7 @@ Each run writes two Markdown checklists, regenerated after every paper:
 - `human_tasks.md`: papers needing a person (curator review, author contact). Per paper: heading `## NNN · title`, DOI and entry links, the agent's label, rule and confidence, **Why it needs you**, **What the agent found** (deciding facts with owner and quote, missing fields, data sources), and **Actions** as checkboxes, including a one-of label decision.
 - `recovery_tasks.md`: papers with queued verification work. Per paper: the same header and findings, then per task a checklist (for figures: axes/units, measured points, individuals over time, digitizable) and an **Outcome** checklist.
 
-Ticked boxes survive regeneration (matched by entry number and checkbox text). Ticking a label does not record a decision in the run; decisions are recorded with `--interactive`. Regenerate for an existing run with `python screening/core/task_report.py desk/runs/<run>`.
+Ticked boxes survive regeneration (matched by entry number and checkbox text). Ticking a label does not record a decision in the run; decisions are recorded with `--interactive`. Regenerate for an existing run with `python agents/screening/core/task_report.py desk/runs/<run>`.
 
 ## Bounds, failures and persistence
 
@@ -205,7 +205,6 @@ Desk output directory:
 | `index_with_human.csv` | Optional review copy (`index_run.py --human-labels`) adding `human_label` and `derived_matches_human`. Never an input to a run. |
 | `label_disagreements.md` | Optional curator review (`scripts/label_disagreements.py`): each final label that differs from the human label, with the rule, deciding evidence, data sources and a curator decision/comment section. |
 | `data/` | Paper-scoped acquired source files and manifests. |
-| Optional `evaluation.json` | Post-hoc reference-label comparison. |
 
 The prepared inbox holds `papers.json`, each `paper.md` with metadata and content identity, retained PDFs, human submissions and full-text requests. Screening records keep field evidence, source previews/reviews (including any visual inspection), provenance/coverage checks, source locations, extraction suggestions, tool logs, model usage, routing and debate traces.
 
@@ -213,18 +212,14 @@ The prepared inbox holds `papers.json`, each `paper.md` with metadata and conten
 
 | Script | Purpose |
 |---|---|
-| `screening/scripts/run_opkc_prepare.sbatch` | Preparation only (CPU, no models). Adds `--resume` when the run exists. |
-| `screening/scripts/run_opkc_submit_pdfs.sbatch` | `submit-dir` between preparation and screening, so no other job writes the inbox at the same time. |
-| `screening/scripts/run_opkc_screening.sbatch` | Screening on one A100 with a private Ollama server; checks all configured models are installed, requeues itself before walltime, and evaluates against `fixtures/opkc/human_labels.json`. Resumes an existing run; a new `RUN_NAME` needs a prepared run, or `REUSE_PREPARATION=<run dir>` to reuse one. `DESK=<json>` screens a subset desk. |
-| `screening/scripts/resume_opkc.sh` | Runs `submit-dir` locally, then queues preparation and screening. |
-| `screening/scripts/run_figure_inspection_trial.sbatch` | Read-only check of the figure inspector on a run's figure recovery tasks. |
-| `screening/scripts/gate_full_run.sbatch` | After the figure trial, submits a full run only if the trial passes explicit criteria. |
+| `scripts/hpc/run_opkc_prepare.sbatch` | Preparation only (CPU, no models). Adds `--resume` when the run exists. |
+| `scripts/hpc/run_opkc_submit_pdfs.sbatch` | `submit-dir` between preparation and screening, so no other job writes the inbox at the same time. |
+| `scripts/hpc/run_opkc_screening.sbatch` | Screening on one A100 with a private Ollama server; checks all configured models are installed, requeues itself before walltime. Resumes an existing run; a new `RUN_NAME` needs a prepared run, or `REUSE_PREPARATION=<run dir>` to reuse one. `DESK=<json>` screens a subset desk (default: `scripts/hpc/opkc_desk.json`, the list and order `opkc_all` was created from). |
+| `scripts/hpc/resume_opkc.sh` | Runs `submit-dir` locally, then queues preparation and screening. |
 
 Typical chain: `prepare → submit-pdfs → screening`, each with `--dependency=afterok:` on the previous job. `RUN_NAME` selects the output directory and `MODE` (`ollama` or `hybrid`) must match the saved run. After a configuration or prompt change, screen into a new `RUN_NAME` with `REUSE_PREPARATION` pointing at the last prepared run. When the `gpu-normal` 40 GB pool is full (`QOSGrpGRES`), `--gres=gpu:a100_80gb:1` (or `scontrol update JobId=<id> Gres=gpu:a100_80gb:1`) uses the 80 GB pool.
 
-## Evaluation
-
-Reference labels are compared only after screening (`--reference-labels`). The comparison uses `label.derived`, maps human `DIGESTED` to `DE`, and counts labels outside DE/DE-NEA/DME/DAI/NA/MO (for example `IDED`, `MA`) as unmapped. It reports prediction accuracy (over entries with a record) and end-to-end accuracy (over eligible entries). Schema validity, label agreement, preparation coverage, scientific-source support and finalized human decisions should be reported separately.
+## Results
 
 Recent full OPKC runs (134 entries, creation mode):
 
@@ -251,18 +246,18 @@ Recent full OPKC runs (134 entries, creation mode):
 
 Repository root: `/scratch/alpine/fana6609/ai-agents/LivingKB`.
 
-- Desk CLI and mode selection: `screening/run_desk.py`; desk loading and evaluation: `screening/desk.py`.
-- Preparation, desk persistence and task files: `screening/desk_graph.py`, `screening/core/task_report.py`.
-- Per-paper LangGraph: `screening/screener_graph.py`.
-- Owners, verifier, Critic, gate and finalization: `screening/core/steps.py`.
-- Inspection and field evidence choices: `screening/core/inspection.py`.
-- Tools and per-role tool lists: `screening/core/tools.py`.
-- Access verification and table previews: `screening/core/data_access.py`; visual figure inspection: `screening/core/figures.py`; ranked required-field search: `screening/core/field_search.py`.
-- Targeted requests and progress checks: `screening/core/recovery.py`.
-- Scientific source review: `screening/core/source_review.py`.
-- Source-data provenance and coverage: `screening/core/provenance.py`.
-- Deterministic label rules: `screening/core/rules.py`.
-- Models and budgets: `screening/config.py`; LLM backends: `screening/core/llm.py`.
-- Vocabulary and record schema: `KB/opkc/schema.json`, `screening/schemas/screening_record.schema.json`.
-- Full-text preparation, human PDFs and validation: `retrieval/core/preparation.py`, `retrieval/core/human_fulltext.py`, `retrieval/core/validate.py`, `retrieval/core/convert.py`; CLI `retrieval/tool.py`.
+- Desk CLI and mode selection: `agents/screening/run_desk.py`; desk loading: `agents/screening/desk.py`.
+- Preparation, desk persistence and task files: `agents/screening/desk_graph.py`, `agents/screening/core/task_report.py`.
+- Per-paper LangGraph: `agents/screening/screener_graph.py`.
+- Owners, verifier, Critic, gate and finalization: `agents/screening/core/steps.py`.
+- Inspection and field evidence choices: `agents/screening/core/inspection.py`.
+- Tools and per-role tool lists: `agents/screening/core/tools.py`.
+- Access verification and table previews: `agents/screening/core/data_access.py`; visual figure inspection: `agents/screening/core/figures.py`; ranked required-field search: `agents/screening/core/field_search.py`.
+- Targeted requests and progress checks: `agents/screening/core/recovery.py`.
+- Scientific source review: `agents/screening/core/source_review.py`.
+- Source-data provenance and coverage: `agents/screening/core/provenance.py`.
+- Deterministic label rules: `agents/screening/core/rules.py`.
+- Models and budgets: `agents/screening/config.py`; LLM backends: `agents/screening/core/llm.py`.
+- Vocabulary and record schema: `KB/opkc/schema.json`, `agents/schemas/screening_record.schema.json`.
+- Full-text preparation, human PDFs and validation: `agents/retrieval/core/preparation.py`, `agents/retrieval/core/human_fulltext.py`, `agents/retrieval/core/validate.py`, `agents/retrieval/core/convert.py`; CLI `agents/retrieval/tool.py`.
 - Run index and review files: `scripts/index_run.py` (`--human-labels`), `scripts/label_disagreements.py`.

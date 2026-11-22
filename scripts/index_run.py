@@ -5,14 +5,10 @@ Read-only over the run and the inbox: it only creates <run>/index.csv (or prints
 Safe to run while a run is in progress; entries not yet written appear as `not_started`.
 
 The index is for people. It is NOT a KB index: never pass it to `run_desk.py --kb-index`.
-It contains no human reference labels; `name` is only a readable short name joined on DOI.
-With --human-labels it writes a separate <run>/index_with_human.csv for review instead, adding
-`human_label` and `derived_matches_human` (DIGESTED counts as DE, as in the run evaluation);
-index.csv itself always stays label-free.
+It contains no human reference labels; `name` is an optional readable short name joined on DOI.
 
     .venv/bin/python scripts/index_run.py desk/runs/opkc_all
     .venv/bin/python scripts/index_run.py desk/runs/opkc_all --stdout | column -s, -t
-    .venv/bin/python scripts/index_run.py desk/runs/opkc_all --human-labels
 """
 import argparse
 import collections
@@ -133,16 +129,13 @@ def write_csv(rows, fh, columns=COLUMNS):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('run', type=Path, help='desk run directory, e.g. desk/runs/opkc_all')
-    ap.add_argument('--desk', default=str(REPO / 'screening/fixtures/opkc/desk.json'),
+    ap.add_argument('--desk', default=str(REPO / 'scripts/hpc/opkc_desk.json'),
                     help="desk used for the run (gives order and not-yet-started entries); 'none' to skip")
     ap.add_argument('--inbox', type=Path, default=REPO / 'desk/inbox')
-    ap.add_argument('--names', default=str(REPO / 'retrieval/fixtures/opkc/opkc_papers.csv'),
-                    help="CSV with doi,name columns for readable short names; 'none' to skip")
+    ap.add_argument('--names', default='none',
+                    help="CSV with doi,name columns for readable short names (default: none)")
     ap.add_argument('--output', type=Path, help='default: <run>/index.csv')
     ap.add_argument('--stdout', action='store_true', help='print CSV instead of writing a file')
-    ap.add_argument('--human-labels', nargs='?', const=str(REPO / 'screening/fixtures/opkc/human_labels.json'),
-                    help='review copy with human reference labels (JSON doi->label; default: the OPKC labels), '
-                         'written to <run>/index_with_human.csv')
     args = ap.parse_args()
 
     run = args.run.resolve()
@@ -152,21 +145,11 @@ def main():
     desk = load_desk(desk_path) if desk_path else []
     rows = build_rows(run, desk, args.inbox.resolve(), load_names(names_path))
     columns = COLUMNS
-    if args.human_labels:
-        labels = {norm_doi(k): v for k, v in json.loads(Path(args.human_labels).read_text()).items()}
-        for row in rows:
-            human = labels.get(norm_doi(row['doi']), '')
-            row['human_label'] = human
-            reference = 'DE' if human == 'DIGESTED' else human
-            row['derived_matches_human'] = ('' if not human or not row['derived_label']
-                                            else str(row['derived_label'] == reference).lower())
-        columns = COLUMNS[:2] + ['human_label', 'derived_matches_human'] + COLUMNS[2:]
 
     if args.stdout:
         write_csv(rows, sys.stdout, columns)
     else:
-        default = 'index_with_human.csv' if args.human_labels else 'index.csv'
-        out = (args.output or run / default).resolve()
+        out = (args.output or run / 'index.csv').resolve()
         fd, tmp = tempfile.mkstemp(dir=out.parent, prefix='.index-', suffix='.csv')
         with os.fdopen(fd, 'w', newline='') as fh:
             write_csv(rows, fh, columns)
@@ -178,10 +161,6 @@ def main():
     print('status:', dict(counts), file=sys.stderr)
     if labels:
         print('proposed_label:', dict(labels), file=sys.stderr)
-    if args.human_labels:
-        scored = [r for r in rows if r['derived_matches_human']]
-        print(f"derived label matches human: {sum(r['derived_matches_human'] == 'true' for r in scored)}"
-              f"/{len(scored)} entries with both labels", file=sys.stderr)
 
 
 if __name__ == '__main__':

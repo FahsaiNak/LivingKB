@@ -2,10 +2,10 @@
 __pycache__/
 .pytest_cache/
 *.pyc
-screening/outputs/
-screening/docs/
-retrieval/outputs/
-retrieval/.cache/
+agents/*/outputs/
+agents/retrieval/.cache/
+docs/local/
+.DS_Store
 outputs/
 doc/
 

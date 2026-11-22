@@ -38,5 +38,5 @@ def test_emitted_record_schema_uses_the_shared_interpretation_contract():
     from pathlib import Path
     from KB.opkc.interpretation import CONTEXT_SCHEMA
     root=Path(__file__).resolve().parents[3]
-    schema=json.loads((root/'screening/schemas/screening_record.schema.json').read_text())
+    schema=json.loads((root/'agents/schemas/screening_record.schema.json').read_text())
     assert schema['$defs']['source_extraction_context']['anyOf'][0]==CONTEXT_SCHEMA

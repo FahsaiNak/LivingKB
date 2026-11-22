@@ -29,16 +29,16 @@ run of other characters replaced by `_` (for example
 Then screen the whole queue from the repository root:
 
 ```sh
-python screening/run_desk.py
+python agents/screening/run_desk.py
 ```
 
 ## Supply a PDF for a request
 
-List open requests with `python retrieval/tool.py requests`. Put the PDFs in
+List open requests with `python agents/retrieval/tool.py requests`. Put the PDFs in
 `upload/`, then run:
 
 ```sh
-python retrieval/tool.py submit-dir --provided-by "Your Name" --version published
+python agents/retrieval/tool.py submit-dir --provided-by "Your Name" --version published
 ```
 
 ## Moving an existing checkout to `desk/`

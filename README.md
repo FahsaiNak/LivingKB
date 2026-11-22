@@ -5,7 +5,7 @@ recommends changes to a curated knowledge base. People review uncertain screenin
 decisions and proposed KB changes.
 
 **Current branch: `opkc_rec`.** Retrieval and screening are connected through the
-screening desk. The independent `action/` agent is invoked separately against the
+screening desk. The independent `agents/action/` agent is invoked separately against the
 screening output. All stages share one OPKC field contract. Source-backed extraction plans can
 materialize complete CSV/TSV/XLSX tables into canonical rows. Independent
 verification and human approval of an exact diff precede recruitment insertion or
@@ -26,7 +26,7 @@ claiming an unattended end-to-end pipeline.
 flowchart TB
     Input["One paper: DOI or publisher URL"] --> Prepare
 
-    subgraph Retrieval["retrieval/ — reusable capabilities"]
+    subgraph Retrieval["agents/retrieval/ — reusable capabilities"]
         Prepare["Resolve version, retrieve full text,<br/>convert and validate metadata + content hash"]
         Inbox[("Prepared inbox:<br/>papers.json, paper.md, metadata, source files")]
         Acquire["Discover paper-linked repositories and supplements;<br/>download bounded original files; retain hashes"]
@@ -38,7 +38,7 @@ flowchart TB
     Prepare -->|full text unavailable| PDF["Durable request for human-supplied PDF"]
     PDF -->|submit and validate| Prepare
 
-    subgraph Screening["screening/ — desk + screening graph"]
+    subgraph Screening["agents/screening/ — desk + screening graph"]
         Plan["Router selects model tier; Planner assigns work"]
         Owners["Reader: scope, study design, fields<br/>Locator: data existence and access<br/>Librarian: coverage against configured KB index"]
         Inspect["Inspect selected tables or figures;<br/>resolve provenance and field evidence"]
@@ -59,7 +59,7 @@ flowchart TB
     Index[("Explicit target-KB index snapshot")] --> Owners
     Record --> Invoke["Manual handoff: invoke action CLI"]
 
-    subgraph Action["action/ — full recommendation graph"]
+    subgraph Action["agents/action/ — full recommendation graph"]
         Intake["Validate screened record and readiness;<br/>verify portable full-text/artifact hashes"]
         Explore["Use code-inspected KB/schema/source facts;<br/>optional tools for unresolved evidence"]
         Propose["Qwen: narrow semantic decision or manual recommendation;<br/>code assembles KBChangeProposal + extraction plan"]
@@ -128,8 +128,6 @@ records the remaining planning failures.
 The acquisition call is **inside screening when data tools are first needed**;
 the desk also records its result afterward. `PaperDataTools.acquire()` caches the
 result for that paper, so these calls do not inherently mean a second download.
-An optional literature-discovery agent exists in `retrieval/run.py --mode
-literature`; it is not an extra mandatory step for a known DOI.
 
 ## Follow one OPKC paper
 
@@ -140,7 +138,7 @@ infection reveals substantial heterogeneity in infectiousness*, DOI
 This walkthrough combines the current code with retained screening output and
 read-only inspection of the original populated KB, before its deliberate reset. It is **not a newly executed live model
 run**, a scientific revalidation of the paper, or a claim that its rows were
-extracted by `action/`.
+extracted by `agents/action/`.
 
 | Stage | What happens to this paper | Artifact or boundary |
 | --- | --- | --- |
@@ -153,7 +151,7 @@ extracted by `action/`.
 | KB update | A supported extraction plan produces exact row operations, with source-cell provenance, for independent verification and human review. | Approved recruitment/revision can execute through the journaled writer. This retained example was not re-extracted: its source paths are historical, and assay/column correspondence still needs checking. |
 
 The committed historical screening input for this paper is
-[action/tests/fixtures/screening_outputs/000.json](action/tests/fixtures/screening_outputs/000.json),
+[agents/action/tests/fixtures/screening_outputs/000.json](agents/action/tests/fixtures/screening_outputs/000.json),
 a historical screening-record `1.4` snapshot. A locally retained
 `desk/runs/opkc_v3/000.json` contains the `1.6` result described above;
 run outputs are ignored by Git and may be absent in another checkout. Historical
@@ -189,8 +187,7 @@ changing historical data. It is an inspection, not a scientific certification.
 
 Explicit custom KB/index/schema overrides remain available. A custom action CSV
 has no implicit central or frozen-reference coverage; supply an appropriate
-`OPKC_CORPUS_DIR` if needed. Frozen retrieval/screening evaluation fixtures remain
-separate. Scratch demos copy source data and the schema without writing to this KB.
+`OPKC_CORPUS_DIR` if needed.
 
 ## One shared OPKC field contract
 
@@ -225,9 +222,9 @@ use one generic envelope or share one schema-version number.
 
 | Component | Reads | Writes | Implementation |
 | --- | --- | --- | --- |
-| Retrieval preparation/acquisition | DOI/URL, inbox, public sources and HTTP cache | Validated paper text/metadata/source files, data artifacts and acquisition reports | [retrieval/tool.py](retrieval/tool.py), [preparation.py](retrieval/core/preparation.py), [data_graph.py](retrieval/data_graph.py) |
-| Screening desk and graph | Prepared inbox, acquired previews, shared contract, optional declared KB index | `NNN.json`, `summary.json`, `run_configuration.json`, task/report files; embedded screening record | [run_desk.py](screening/run_desk.py), [desk_graph.py](screening/desk_graph.py), [screener_graph.py](screening/screener_graph.py) |
-| Action, full mode | Screening envelope, available paper text or reconstructed evidence, shared target CSV, shared contract and derived target-KB index | Extraction reports, candidate row diffs, checkpoints, approved source-backed insertions/revisions and receipts | [run_maintenance.py](action/run_maintenance.py), [maintain_graph.py](action/maintain_graph.py), [database.py](action/agent/database.py) |
+| Retrieval preparation/acquisition | DOI/URL, inbox, public sources and HTTP cache | Validated paper text/metadata/source files, data artifacts and acquisition reports | [agents/retrieval/tool.py](agents/retrieval/tool.py), [preparation.py](agents/retrieval/core/preparation.py), [data_graph.py](agents/retrieval/data_graph.py) |
+| Screening desk and graph | Prepared inbox, acquired previews, shared contract, optional declared KB index | `NNN.json`, `summary.json`, `run_configuration.json`, task/report files; embedded screening record | [run_desk.py](agents/screening/run_desk.py), [desk_graph.py](agents/screening/desk_graph.py), [screener_graph.py](agents/screening/screener_graph.py) |
+| Action, full mode | Screening envelope, available paper text or reconstructed evidence, shared target CSV, shared contract and derived target-KB index | Extraction reports, candidate row diffs, checkpoints, approved source-backed insertions/revisions and receipts | [run_maintenance.py](agents/action/run_maintenance.py), [maintain_graph.py](agents/action/maintain_graph.py), [database.py](agents/action/agent/database.py) |
 | Human | Full-text requests, screening questions and proposed KB diffs | Supplied PDFs, curator decisions and action approvals/rejections | Retrieval submission tools; screening `--interactive`; action approval/resume commands |
 | Monitor/release | Future source watches and approved changes | Future refreshed indexes, release artifacts, changelog and provenance bundle | Not implemented |
 
@@ -242,25 +239,14 @@ them after application.
 
 Install the dependencies for the stages used; screening invokes retrieval with
 its own Python interpreter, so that environment needs both stages' dependencies.
-Full action requires [action/requirements-dev.txt](action/requirements-dev.txt).
+Full action requires [agents/action/requirements-dev.txt](agents/action/requirements-dev.txt).
 Configure the required model backends as described in the stage READMEs.
 
-From the repository root, create a label-free desk:
+From the repository root, queue the paper (one JSON file per paper) and screen it:
 
 ```sh
-python - <<'PY'
-import json
-from pathlib import Path
-Path("outputs").mkdir(exist_ok=True)
-Path("outputs/one-opkc-paper.json").write_text(json.dumps({"papers": [
-    {"doi": "10.1038/s41564-022-01105-z"}
-]}, indent=2))
-PY
-
-python screening/run_desk.py \
-  --desk outputs/one-opkc-paper.json \
-  --inbox outputs/one-opkc/inbox \
-  --output outputs/one-opkc/screening
+echo '{"doi": "10.1038/s41564-022-01105-z"}' > desk/queue/10_1038_s41564_022_01105_z.json
+python agents/screening/run_desk.py --output desk/runs/one-opkc
 ```
 
 By default, screening uses `KB/opkc/kb_index.csv`. Use `--creation` for
@@ -277,15 +263,12 @@ standalone JSON inputs share the same readiness checks. Pending review/recovery,
 unresolved final labels and explicit negative handoff readiness are rejected.
 Processed records cannot be reopened by switching to a filename. Demo review
 labels still require explicit `--allow-demo` on `run-screened`.
-Run from `action/`, using the full graph:
+Run from `agents/action/`, using the full graph:
 
 ```sh
-cd action
-python run_maintenance.py \
-  --screening-dir ../outputs/one-opkc/screening queue
-
-python run_maintenance.py \
-  --screening-dir ../outputs/one-opkc/screening \
+cd agents/action
+python run_maintenance.py --screening-dir ../../desk/runs/one-opkc queue
+python run_maintenance.py --screening-dir ../../desk/runs/one-opkc \
   run-screened 10.1038/s41564-022-01105-z --interactive
 ```
 
@@ -294,10 +277,6 @@ checkpoint thread ID. Resume from the same action directory, with the same KB,
 model and checkpoint configuration, using `python run_maintenance.py approve
 THREAD_ID` or `reject THREAD_ID`. The SQLite state survives process restarts.
 
-`run_demo.py --mode mock` uses scripted models and scratch copies. Light mode
-skips tool exploration and independent verification. It now produces recommendations
-only: approval defaults to pending, and no light-mode mutation is applied. Use the
-full source-backed workflow for actual KB changes.
 
 ## Current action outcomes
 
@@ -333,7 +312,7 @@ Remaining work includes durable screening review/recovery, joins and figure
 digitization, qualitative/censored-value interpretation, cross-publication lineage,
 identifier/schema migrations, retirement, release/rollback automation and held-out
 scientific evaluation. Default KB/index/reference storage is centralized.
-See the [ingestion instructions](action/README.md#source-backed-table-ingestion)
+See the [ingestion instructions](agents/action/README.md)
 for supported scope, export and recovery commands.
 
 
@@ -346,9 +325,11 @@ interpretation and KB mutations.
 
 ## Repository and scope
 
-- [retrieval/README.md](retrieval/README.md): preparation, data acquisition and optional literature discovery.
-- [screening/README.md](screening/README.md): screening desk, model roles, evidence and labels.
-- [action/README.md](action/README.md): independent copy of `maintenance/` from `origin/recommender_inputs`, adapted on `opkc_rec`.
+- [agents/README.md](agents/README.md): the three agents, how they hand off, and how to run and test them.
+- [agents/retrieval/README.md](agents/retrieval/README.md): paper preparation, data acquisition and curator PDF requests.
+- [agents/screening/README.md](agents/screening/README.md): screening desk, model roles, evidence and labels.
+- [agents/action/README.md](agents/action/README.md): extraction planning, checks, review and KB application.
+- [desk/README.md](desk/README.md): the shared queue, inbox, upload and run folders.
 - [KB/opkc/README.md](KB/opkc/README.md): authoritative KB, schema, derived index and inspection results.
 - [docs/unified-workflow-audit.md](docs/unified-workflow-audit.md): findings, evidence and implementation order.
 
