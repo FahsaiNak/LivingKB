@@ -35,6 +35,12 @@ paper is already in the KB and its values match. Choosing
 no_action is a success, not a failure: do not invent a
 revise just to have something to change.
 
+FIRST, before proposing anything, check whether the KB already
+represents this paper. Use the tools that find potential duplicates,
+search the OPKC database, and retrieve specific records to look up
+this paper's DOI/StudyID. If the KB already holds rows for it and no
+field genuinely differs from the stored value, choose no_action.
+
 SCHEMA_GAP
 The paper contains useful information that cannot be
 represented using the current schema.
@@ -134,8 +140,19 @@ How to build a REVISE correctly:
 3. For each field you change, set old_value to that row's CURRENT value exactly as
    the KB shows it, and new_value to the corrected value the paper supports.
 4. Include ONLY fields whose value actually changes. If new_value would equal the
-   current value, that is not a revision: drop it.
-5. If every field the KB holds for this study is already correct, the right action
+   current value, that is not a revision: drop it. The KB stores numbers as STRINGS
+   and the validator treats '0' and '0.0' (and '7' and '7.0') as EQUAL, so changing
+   only the numeric formatting is a no-op and is rejected. old_value must match the
+   KB's stored string EXACTLY (e.g. '0.0', keep the full decimal like
+   '4.08375378033746'); new_value must be a genuinely DIFFERENT value the paper
+   supports.
+5. A single old->new change must target a SINGLE row. If your target selects rows
+   that hold different values for the field, one old->new edit cannot apply to them
+   ("the targeted rows hold different values ... Target a SINGLE row"), and the edit
+   is rejected. Identify the one row with StudyID + Patient Identifier
+   (GlobalIndivID) + Time (TimeDays), adding InfectionID if those three still match
+   more than one row.
+6. If every field the KB holds for this study is already correct, the right action
    is no_action, not a revise with no real change.
 
 ==========================================================
@@ -155,11 +172,49 @@ Put any explanation or quote in an Evidence item, never in new_value. If you
 cannot find a short, column-appropriate value, leave that change out rather
 than filling it with a sentence.
 
-A RECRUIT must set every essential column (Pathogen, TimeDays, BiomarkerQuantity,
-Biomarker, AssayType, Units, DOI, GlobalIndivID, IndivSpecies) with real values
-from the paper or an upstream tool result. If the paper does not give you all of
-them, you cannot add rows: say so in unresolved_questions and use schema_gap or
-no_action instead of a partial recruit.
+A PER-STUDY CONSTANT's new_value must be a SHORT canonical cell value:
+  - Biomarker  -> the measured quantity's short name, e.g. "CtT1" (NOT "Ct value")
+  - AssayType  -> a short assay name, e.g. "RT-qPCR"
+  - Units      -> a short unit string from the schema's observed values,
+                  e.g. "Ct" or "log10(copies/mL)"
+NEVER a definition or a full sentence. If get_field_evidence hands back a long
+or definition-style sentence (e.g. "Rebounds are defined here as any trajectory
+with an initial Ct value <30, followed by ..."), do NOT copy it as the value:
+put that sentence in an Evidence item (its "quote") and set new_value to the
+short value the sentence implies.
+
+To derive the short value for Biomarker, AssayType and Units, call
+get_verified_data_source and read its column MAPPING: the measurement column
+name IS the Biomarker short name (e.g. a measurement column "CtT1" => Biomarker
+"CtT1"), and the assay and units follow from that measurement type. Prefer a
+value already present in the KB vocabulary (the observed_values from the schema
+tool) and reuse it EXACTLY rather than inventing a variant.
+
+Attach evidence for each per-study constant as EITHER an exact short quote OR an
+upstream tool_call_id (the tool_call_id items get_field_evidence returns when
+present, or the screening tool_log ids). Do NOT block the recruit by pasting a
+sentence into new_value just to have "evidence": the value stays short, the
+sentence lives in Evidence.
+
+The essential columns split into two kinds. Treat them differently.
+
+PER-STUDY CONSTANTS (the proposal MUST carry these as changes, each with
+Evidence): Pathogen, Biomarker, AssayType, Units, DOI, IndivSpecies, StudyID.
+These are one value for the whole study, so quote the paper or cite a
+tool_call_id for each. If the paper does not give you all of these, you cannot
+add rows: say so in unresolved_questions and use schema_gap or no_action.
+
+PER-ROW VALUES (do NOT enumerate these as changes): TimeDays, BiomarkerQuantity,
+GlobalIndivID, IndivID. These come from the screener's VERIFIED individual-level
+data table, not from the paper prose. Do NOT invent example values and do NOT
+paper-quote them: a bare number is not a sentence, so quote_in_paper cannot
+verify it and the change is dropped. Instead call get_verified_data_source to
+confirm the data table exists, and back the per-row fields with an Evidence item
+whose tool_call_id is the upstream data-source id (a locator-* / reader-* id from
+the screening tool_log), because that id always verifies. recruit.build_plan
+reads TimeDays, BiomarkerQuantity, GlobalIndivID and IndivID from that verified
+table via the screener's column mapping, so your proposal only needs the
+per-study constants plus DOI and StudyID.
 
 ==========================================================
 CONSERVATIVE BEHAVIOR
@@ -194,6 +249,9 @@ This paper was already screened by an upstream agent. Its findings
 are given below as CONTEXT.
 
 - Treat them as leads. Always check the KB yourself with your tools.
+- Check first whether the KB already has rows for this paper's DOI/StudyID
+  (use the duplicate-finding, database-search and record-retrieval tools).
+  If it is already represented and no field genuinely differs, choose no_action.
 - Evidence must be an EXACT sentence copied from the paper (field
   "quote") or an upstream tool call id (field "tool_call_id", for
   example "locator-0-2"). Never paraphrase a quote. Evidence that

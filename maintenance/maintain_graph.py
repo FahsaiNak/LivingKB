@@ -30,7 +30,26 @@ from agent.verifier import verify_proposal
 
 MODEL_NAME = settings.model_name()
 MAX_TOOL_STEPS = 8   # tool rounds per attempt (stops endless tool loops)
+PROPOSAL_TRIES = 3   # structured-output tries per attempt (1 + 2 retries) before a clean fail
 PROPOSALS_DIR = Path(os.environ.get("KB_PROPOSALS_DIR", "data/proposals"))
+
+# A short nudge appended after a malformed/None structured response, so a transient parse
+# failure (gpt-4o-mini intermittently drops required fields) recovers within the SAME attempt
+# instead of burning a whole graph attempt.
+RETRY_NUDGE = (
+    "\n\nYour previous response was missing required fields or was not valid JSON. "
+    "Return the COMPLETE proposal as ONE object with ALL required fields: action, "
+    "reasoning_summary, confidence, evidence, changes. Do not omit reasoning_summary "
+    "or confidence."
+)
+
+# langchain's structured output can raise OutputParserException on a malformed response;
+# import defensively so the retry loop can catch it when present.
+try:
+    from langchain_core.exceptions import OutputParserException as _OutputParserException
+    _PARSE_ERRORS = (ValidationError, _OutputParserException)
+except Exception:  # pragma: no cover - older/newer langchain without this symbol
+    _PARSE_ERRORS = (ValidationError,)
 
 # >>> CHANGED: was a hard-wired ChatOllama(...). Provider, model, key and URL now come from
 # settings (KB_PROVIDER / KB_MODEL / agent/keys.py). The Ollama-only knobs (num_ctx, reasoning)
@@ -90,6 +109,10 @@ def agent_node(state: AgentState):
               "before proposing a change. Use get_field_evidence and "
               "get_verified_data_source to pull real values and citable evidence "
               "from this paper; use search_paper to copy an exact sentence.\n\n"
+              "First check with your tools (find_opkc_duplicates, search_opkc, "
+              "get_opkc_record, lookup_corpus) whether the KB already has rows for "
+              "this paper's DOI/StudyID. If it is already represented and no field "
+              "genuinely differs from the stored value, prefer no_action.\n\n"
               "Do not directly modify the database.\n"
         )
         messages = [SystemMessage(content=SYSTEM_PROMPT), HumanMessage(content=prompt)]
@@ -162,14 +185,39 @@ those evidence_id values. Never put a tool_call_id directly in a change's
 evidence_ids.
 """
     attempt = state.get("attempt", 0) + 1
-    try:
-        proposal = proposal_llm.invoke(prompt)
-    except ValidationError as e:
-        # The model returned JSON that does not fit KBChangeProposal (e.g. a required
-        # field omitted). Turn it into a failed validation so the graph retries or
-        # stops cleanly, instead of crashing the whole run with a traceback.
-        issues = "; ".join(f"{'.'.join(str(p) for p in err['loc'])}: {err['msg']}"
-                           for err in e.errors()[:10])
+
+    # Bounded retry-with-nudge: gpt-4o-mini intermittently emits a KBChangeProposal missing a
+    # required field (or with_structured_output hands back None). A single-shot call turned that
+    # transient failure into a failed run; instead try up to PROPOSAL_TRIES times within this
+    # node, nudging after each failure, and only fall through to the clean-failure path below if
+    # every try fails. A well-formed first response is processed exactly as before.
+    proposal = None
+    last_error = None
+    for i in range(PROPOSAL_TRIES):
+        attempt_prompt = prompt if i == 0 else prompt + RETRY_NUDGE
+        try:
+            candidate = proposal_llm.invoke(attempt_prompt)
+        except _PARSE_ERRORS as e:
+            last_error = e
+            continue
+        if candidate is None:
+            # with_structured_output can return None on a malformed response; treat as a failure.
+            last_error = None
+            continue
+        proposal = candidate
+        break
+
+    if proposal is None:
+        # Every try failed to parse. Reproduce the existing clean-failure behavior: a no_action
+        # placeholder plus proposal_parse_errors (validation_node short-circuits on these), so the
+        # graph retries or stops cleanly instead of crashing. Never call repair/normalize on None.
+        if isinstance(last_error, ValidationError):
+            issues = "; ".join(f"{'.'.join(str(p) for p in err['loc'])}: {err['msg']}"
+                               for err in last_error.errors()[:10])
+        elif last_error is not None:
+            issues = str(last_error)
+        else:
+            issues = "the structured response was empty or malformed"
         placeholder = KBChangeProposal(action="no_action", confidence=0.0,
                                        reasoning_summary="model output did not parse")
         return {"proposal": placeholder, "attempt": attempt,
@@ -206,6 +254,11 @@ def validation_node(state: AgentState):
     if parse_errors:
         return {"validation": ValidationResult(valid=False, errors=parse_errors),
                 "proposal_parse_errors": None}
+    # Defensive: a None proposal with no recorded parse errors must still fail cleanly rather
+    # than crash validate()/normalize_proposal on None.
+    if state.get("proposal") is None:
+        return {"validation": ValidationResult(
+            valid=False, errors=["No proposal was produced (model output did not parse)."])}
     errors, warnings = validate(state["proposal"], state["paper_text"], state.get("screening"))
     warnings = (state.get("repair_warnings") or []) + warnings
     return {"validation": ValidationResult(valid=not errors, errors=errors, warnings=warnings)}

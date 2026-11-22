@@ -1,0 +1,425 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329241248
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329244862
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329536671
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329241322
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329539652
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329779883
+      }
+    ],
+    "3.1 Split per-study vs per-row essentials in `prompts.py` SYSTEM_PROMPT (RECRUIT section)": [
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329241359
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329786720
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329863350
+      }
+    ],
+    "3.2 Add tool-id evidence to the light path in `light.py` (LIGHT_SCHEMA + to_proposal)": [
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329241397
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329865915
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329972205
+      }
+    ],
+    "3.3 Update `light.py` SYSTEM and kb_context for the per-study/per-row split": [
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329241430
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329974801
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330071345
+      }
+    ],
+    "3.4 Narrowly relax the RECRUIT-essentials warning in `checks.py` validate": [
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329241494
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330073953
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330194163
+      }
+    ],
+    "3.5 Confirm `recruit.py` is unchanged": [
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329241532
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330196701
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330214306
+      }
+    ],
+    "4.1 Strengthen the \"already present\" signal in `light.py` kb_context and SYSTEM": [
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329241566
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330217282
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330299979
+      }
+    ],
+    "4.2 Reinforce the REVISE contract in `light.py` SYSTEM": [
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329241602
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330302416
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330377095
+      }
+    ],
+    "4.3 Mirror the contract for the full-graph path in `prompts.py`": [
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329241636
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330379591
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330484822
+      }
+    ],
+    "4.4 Add the \"prefer no_action when present\" line to `maintain_graph.py` agent_node": [
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329241670
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330487336
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330531671
+      },
+      {
+        "executionId": "e3f1afef-6a06-44de-880d-9cce689ee34e",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795384333570
+      },
+      {
+        "executionId": "e3f1afef-6a06-44de-880d-9cce689ee34e",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795384627770
+      }
+    ],
+    "4.5 Reinforce the verifier contract in `verifier.py` VERIFIER_PROMPT": [
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329241707
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330534198
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330588023
+      }
+    ],
+    "5. Add the deterministic unit tests from the design testing strategy": [
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329241741
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330590981
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330783839
+      }
+    ],
+    "6. Verify bug condition exploration test now passes": [
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329241776
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330787569
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330879946
+      }
+    ],
+    "7. Verify preservation tests still pass": [
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329241809
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330882432
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795331233334
+      }
+    ],
+    "8. Checkpoint — re-run the two reproduction commands and record expected outcomes": [
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795329241846
+      },
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795331238354
+      },
+      {
+        "executionId": "abbcd624-39df-42d8-ab85-5a0f0e466454",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795379720703
+      },
+      {
+        "executionId": "abbcd624-39df-42d8-ab85-5a0f0e466454",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795379721271
+      }
+    ],
+    "3. Area A — RECRUIT sources per-row essentials from the verified data table": [
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330214377
+      }
+    ],
+    "4. Area B — NO_ACTION / well-formed REVISE for an already-present paper": [
+      {
+        "executionId": "175ea6bf-35d2-4b65-94b5-fab17162395f",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795330588083
+      }
+    ],
+    "9. Fix the quote-as-value defect and strengthen per-study-constant guidance (full-graph path)": [
+      {
+        "executionId": "abbcd624-39df-42d8-ab85-5a0f0e466454",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795379721329
+      },
+      {
+        "executionId": "abbcd624-39df-42d8-ab85-5a0f0e466454",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795379724688
+      },
+      {
+        "executionId": "abbcd624-39df-42d8-ab85-5a0f0e466454",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795379813336
+      }
+    ],
+    "10. Narrow B — let a PER-STUDY essential be satisfied by the verified data source when paper prose lacks a clean value": [
+      {
+        "executionId": "abbcd624-39df-42d8-ab85-5a0f0e466454",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795379721376
+      },
+      {
+        "executionId": "abbcd624-39df-42d8-ab85-5a0f0e466454",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795379821350
+      },
+      {
+        "executionId": "abbcd624-39df-42d8-ab85-5a0f0e466454",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795379938921
+      }
+    ],
+    "11. Re-verify tasks 9-10 and re-run the RECRUIT reproduction": [
+      {
+        "executionId": "abbcd624-39df-42d8-ab85-5a0f0e466454",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795379721437
+      },
+      {
+        "executionId": "abbcd624-39df-42d8-ab85-5a0f0e466454",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795379975211
+      },
+      {
+        "executionId": "abbcd624-39df-42d8-ab85-5a0f0e466454",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795380309701
+      }
+    ],
+    "12. Teach the verifier the RECRUIT contract (verifier.py VERIFIER_PROMPT)": [
+      {
+        "executionId": "29ab165c-8bec-4e75-a866-0731b1b7aa07",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795380941077
+      },
+      {
+        "executionId": "29ab165c-8bec-4e75-a866-0731b1b7aa07",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795380943990
+      },
+      {
+        "executionId": "29ab165c-8bec-4e75-a866-0731b1b7aa07",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795382596074
+      }
+    ],
+    "13.1 Add retry-with-nudge around the structured proposal call, and guard the None path": [
+      {
+        "executionId": "e3f1afef-6a06-44de-880d-9cce689ee34e",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795383569064
+      },
+      {
+        "executionId": "e3f1afef-6a06-44de-880d-9cce689ee34e",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795383571794
+      },
+      {
+        "executionId": "e3f1afef-6a06-44de-880d-9cce689ee34e",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795383682158
+      },
+      {
+        "executionId": "e3f1afef-6a06-44de-880d-9cce689ee34e",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795383983721
+      },
+      {
+        "executionId": "e3f1afef-6a06-44de-880d-9cce689ee34e",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795384213536
+      }
+    ],
+    "13.2 Add an offline unit test for the retry/guard behavior (fake LLM only)": [
+      {
+        "executionId": "e3f1afef-6a06-44de-880d-9cce689ee34e",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795383569128
+      },
+      {
+        "executionId": "e3f1afef-6a06-44de-880d-9cce689ee34e",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795383683098
+      },
+      {
+        "executionId": "e3f1afef-6a06-44de-880d-9cce689ee34e",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795384628685
+      }
+    ],
+    "13. Make the full-graph proposal node resilient to malformed structured output": [
+      {
+        "executionId": "e3f1afef-6a06-44de-880d-9cce689ee34e",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795384628752
+      }
+    ]
+  }
+}

@@ -31,6 +31,11 @@ LIGHT_SCHEMA = {
         "confidence": {"type": "number"},
         "evidence_quote": {"type": "string",
                            "description": "ONE sentence copied exactly from the paper; empty for no_action."},
+        "evidence_tool_call_id": {"type": "string",
+                                  "description": "Optional: the id of an upstream verified tool call "
+                                                 "(e.g. a data-source locator-*/reader-* id) that backs "
+                                                 "per-row/data-source values. Prefer this over a quote for "
+                                                 "per-row essentials."},
         "target": {"type": "object",
                    "properties": {"StudyID": _STR, "GlobalIndivID": _STR, "TimeDays": _STR},
                    "description": "The existing row to revise or retire; empty otherwise."},
@@ -48,15 +53,40 @@ Answer with ONE JSON object.
 
 Actions:
 - recruit: the paper has NEW data that is not in the KB. List the columns you can fill in "changes".
-- revise: change one existing value. Give "target" (StudyID, GlobalIndivID, TimeDays) and the change with old_value exactly as it is in the KB.
+- revise: change ONE existing value in ONE row. Identify that single row with "target"
+  StudyID + GlobalIndivID + TimeDays (add InfectionID if those three still match more than
+  one row). A target that matches rows holding DIFFERENT values is rejected: one old->new
+  edit cannot apply to many differing rows. Set old_value to the KB's stored STRING value
+  EXACTLY as shown in KB CONTEXT (e.g. '0.0', not '0'; keep the full decimal like
+  '4.08375378033746'). new_value must be a genuinely DIFFERENT measured value the paper
+  supports. The KB stores numbers as strings and '0' and '0.0' (and '7' and '7.0') count as
+  EQUAL, so changing only the formatting is a no-op and is rejected. If no field's value
+  actually differs from what the KB stores, use no_action instead.
 - retire: an existing row should no longer be used.
 - no_action: the KB is already right, or the evidence is weak. PREFER THIS WHEN UNSURE.
+  If the KB CONTEXT says ALREADY PRESENT (the DOI/StudyID already has rows), no_action is
+  the expected, correct answer here, not a failure.
 - schema_gap: the paper has useful information that no KB column can hold.
+
+RECRUIT essentials split into two kinds:
+- PER-STUDY CONSTANTS (list each as a change with evidence_quote): Pathogen,
+  Biomarker, AssayType, Units, DOI, IndivSpecies, StudyID. One value for the
+  whole study, so copy ONE exact sentence from the paper for each.
+- PER-ROW VALUES (do NOT list these as changes): TimeDays, BiomarkerQuantity,
+  GlobalIndivID, IndivID. These come from the screener's VERIFIED data table,
+  not the paper. Do NOT invent or paper-quote them (a bare number is not a
+  sentence, so the quote cannot verify). Instead put the verified data-source
+  tool_call_id (a locator-*/reader-* id from the UPSTREAM TOOL LOG below) in
+  evidence_tool_call_id, which verifies. Code fills the per-row cells from the
+  verified table, so you only need the per-study constants plus DOI and StudyID.
 
 Rules:
 - evidence_quote must be ONE sentence copied EXACTLY from the paper. Never invent or paraphrase.
 - Use the CSV column names given below, and reuse existing values exactly as written.
-- Make the smallest change the paper justifies. Never invent values."""
+- Make the smallest change the paper justifies. Never invent values.
+- ALREADY PRESENT: when the KB already has rows for this DOI/StudyID, no_action is the
+  correct answer. Only propose revise if a specific field's paper value DIFFERS from the
+  stored value for one identified row. Do not invent a change just to "do something"."""
 
 STATUS = {"applied": "kb_updated", "approved_manual": "kb_proposal_approved",
           "rejected": "kb_proposal_rejected", "no_change": "kb_no_change", "failed": "kb_agent_failed"}
@@ -71,11 +101,13 @@ def kb_context(record, df=None, top=6):
     """What the tools would have told the model, fetched by code and kept short."""
     df = load_kb() if df is None else df
     doi = record["paper"].get("doi")
-    lines = [f"- Rows already in the KB with this paper's DOI ({doi}): "
-             f"{int((df['DOI'] == doi).sum()) if doi else 0}"]
+    doi_rows = int((df["DOI"] == doi).sum()) if doi else 0
+    lines = [f"- Rows already in the KB with this paper's DOI ({doi}): {doi_rows}"]
+    study_rows = 0
     match = record.get("kb_match")
     if match and match.get("study_id"):
         rows = df[df["StudyID"] == match["study_id"]]
+        study_rows = len(rows)
         if rows.empty:
             lines.append(f"- The screener matched KB study {match['study_id']}, but the OPKC CSV has NO rows for it.")
         else:
@@ -83,6 +115,11 @@ def kb_context(record, df=None, top=6):
             sample = "; ".join(json.dumps(compact(r)) for r in rows.head(3)[keys].to_dict(orient="records"))
             lines.append(f"- Matched KB study {match['study_id']} ({match.get('relation')}): {len(rows):,} rows. "
                          f"Sample rows: {sample}")
+    present = max(doi_rows, study_rows)
+    if present > 0:
+        lines.append(f"- ALREADY PRESENT: the KB already has {present:,} row(s) for this paper's DOI/StudyID. "
+                     "The expected action is no_action, UNLESS the paper gives a specific corrected value that "
+                     "differs from a stored value (then a single-row revise).")
     lines.append("- Values already in use (most common first):")
     for col in VOCAB_COLUMNS:
         if col in df.columns:
@@ -94,6 +131,13 @@ def kb_context(record, df=None, top=6):
         essential = "(schema not found)"
     lines.append(f"- Essential columns every new row needs: {essential}")
     lines.append("- All CSV columns: " + ", ".join(df.columns))
+    valid_ids = checks.valid_tool_ids(record)
+    tool_ids = [e["id"] for e in record.get("tool_log", []) if e.get("id") in valid_ids]
+    if tool_ids:
+        data_ids = [i for i in tool_ids if i.startswith(("locator-", "reader-"))]
+        lines.append("- UPSTREAM TOOL LOG (cite an id in evidence_tool_call_id): " + ", ".join(tool_ids))
+        if data_ids:
+            lines.append("    data-source (locator-*/reader-*) ids for per-row values: " + ", ".join(data_ids))
     return "\n".join(lines)
 
 
@@ -212,9 +256,16 @@ def to_proposal(decision, record):
     if action not in ACTIONS:
         raise ValueError(f"Unknown action {action!r}; use one of {', '.join(ACTIONS)}.")
     quote = (decision.get("evidence_quote") or "").strip()
-    evidence = ([NS(evidence_id="e1", claim=(decision.get("reasoning") or "")[:200], quote=quote,
+    tool_call_id = (decision.get("evidence_tool_call_id") or "").strip()
+    claim = (decision.get("reasoning") or "")[:200]
+    evidence = ([NS(evidence_id="e1", claim=claim, quote=quote,
                     tool_call_id=None, source_document=record["paper_id"], section=None, patient_id=None)]
                 if quote else [])
+    if tool_call_id:
+        # The quote Evidence (if any) is "e1"; the tool-id Evidence takes the next free id.
+        evidence.append(NS(evidence_id=f"e{len(evidence) + 1}", claim=claim, quote=None,
+                           tool_call_id=tool_call_id, source_document=record["paper_id"],
+                           section=None, patient_id=None))
     ids = [e.evidence_id for e in evidence]
     changes = [NS(field=c.get("field", ""), old_value=c.get("old_value") or None, new_value=c.get("new_value"),
                   evidence_ids=ids) for c in decision.get("changes") or [] if c.get("field")]

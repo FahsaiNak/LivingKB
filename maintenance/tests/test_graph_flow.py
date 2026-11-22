@@ -138,7 +138,7 @@ def test_unparseable_model_output_is_fed_back_not_crashed(flow, monkeypatch):
 
     key, entry = flow.run("p1")
     assert len(proposer.prompts) == 2                                     # retried after the parse error
-    assert "did not match the required format" in proposer.prompts[1]     # actionable feedback
+    assert "missing required fields or was not valid JSON" in proposer.prompts[1]  # in-node RETRY_NUDGE feedback
     assert entry["processing_status"] == "kb_review_pending"             # recovered to a real proposal
 
 

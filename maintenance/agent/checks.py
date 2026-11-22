@@ -24,6 +24,15 @@ _QUOTES = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": 
 
 MAX_ROWS_WARN = 100
 
+# Per-STUDY essentials this corpus expresses through the verified measurement data table
+# (the assay's measurement method and its units), not through paper prose. The paper rarely
+# states them as a clean, quotable cell value (e.g. AssayType "RT-qPCR", Units "Ct"), so the
+# model cannot ground them with a verbatim paper quote and there is no upstream tool_call_id
+# for them in necessary_evidence. When a verified tabular source is present, these are
+# derivable from that table's column mapping, so they are not warned-as-missing in that case.
+# recruit.build_plan remains the authoritative apply gate for all essentials.
+DATA_SOURCE_BACKED = {"AssayType", "Units"}
+
 
 def normalize(s):
     s = s.translate(_QUOTES).replace("**", "").casefold()
@@ -238,6 +247,24 @@ def validate(proposal, paper_text, record=None):
         except (FileNotFoundError, ValueError, json.JSONDecodeError):
             needed = []
         missing = [c for c in needed if c not in {ch.field for ch in proposal.changes}]
+        # A verified tabular data source supplies the per-row essentials (recruit.PER_ROW)
+        # via recruit.build_plan, so do not warn for those when such a source is present.
+        # It also pins down the two per-study essentials in DATA_SOURCE_BACKED (AssayType,
+        # Units): for this corpus the assay's measurement method and units come from the
+        # verified measurement table's column mapping, not the paper prose, so the model has
+        # no clean quotable value for them -- yet build_plan can still derive them. Drop those
+        # too so the warning does not block a well-formed recruit on AssayType/Units alone.
+        # Pathogen/Biomarker/DOI/IndivSpecies are NOT relaxed: they must stay grounded in paper
+        # evidence and are still warned when missing.
+        # recruit is imported lazily to avoid an import cycle (recruit does not import checks).
+        # With no verified source (or no record), behaviour is exactly as before: all missing
+        # essentials, including the per-row and data-source-backed ones, are warned. build_plan
+        # remains the authoritative block that stops a recruit whose essentials truly cannot be
+        # filled.
+        from agent import recruit
+        if record is not None and recruit.tabular_series(record)[0]:
+            missing = [c for c in missing
+                       if c not in recruit.PER_ROW and c not in DATA_SOURCE_BACKED]
         if missing:
             warnings.append("RECRUIT does not set essential column(s): " + ", ".join(missing)
                             + ". Rows cannot be added without them.")
