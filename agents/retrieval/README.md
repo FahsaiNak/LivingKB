@@ -14,7 +14,7 @@ DOI or publisher URL
   ├─ reuse the inbox copy only if DOI, paths, metadata and SHA-256 still match
   ├─ otherwise fetch full text (JATS from Europe PMC / PMC / preprint servers / eLife, PDF fallback),
   │  convert it to Markdown, validate it, and write desk/inbox/<paper_id>/
-  └─ no full text available → durable request in desk/inbox/full_text_requests/ for a curator
+  └─ no full text available → durable request in desk/uploads/open/ for a curator
   │
   ▼ acquire  (data_graph.py, a LangGraph of plain functions)
   prepare ─► discover ─► inspect (repeat per source) ─► download
@@ -26,7 +26,7 @@ DOI or publisher URL
 
 ## Commands
 
-`tool.py` prints one JSON result per call. Defaults use `desk/inbox` and `desk/upload`
+`tool.py` prints one JSON result per call. Defaults use `desk/inbox` and `desk/uploads`
 at the repository root.
 
 ```sh
@@ -34,12 +34,13 @@ python agents/retrieval/tool.py prepare --doi 10.1038/s41564-022-01105-z
 python agents/retrieval/tool.py acquire --doi 10.1038/s41564-022-01105-z
 python agents/retrieval/tool.py requests                     # open PDF requests
 python agents/retrieval/tool.py submit-pdf --doi <DOI> --pdf paper.pdf --provided-by "Name" --version published
-python agents/retrieval/tool.py submit-dir --provided-by "Name" --version published   # every PDF in desk/upload/
+python agents/retrieval/tool.py submit-dir --provided-by "Name" --version published   # every PDF in desk/uploads/
 ```
 
 - `submit-dir` matches each PDF to the pending request whose identity it carries (DOI in
-  the text, or title on the first pages); the filename is only a hint. `--run-dir` maps
-  `NNN.pdf` to desk entry `NNN.json`. `--version-override KEY=VERSION` and
+  the text, or title on the first pages); the filename (`<paper_id>.pdf`) is only a hint.
+  Accepted drops move to `uploads/done/<paper_id>.pdf`; rejected ones stay in `uploads/`
+  and a snapshot goes to `uploads/rejected/`. `--version-override KEY=VERSION` and
   `--chapter-pages KEY=START-END` handle exceptions and whole-book PDFs.
 - `--offline` uses only the HTTP cache (`.cache/http/`).
 
@@ -53,8 +54,12 @@ desk/inbox/
     <paper_id>.meta.json          DOI, title, version, source, retrieval provenance, content hash
     acquisition.json, datasets.json
     data/<original-file>          original bytes with source URL and SHA-256 (not tracked)
-  full_text_requests/<paper_id>.json
-  human_submissions/<hash>/source.pdf
+    human/<sha16>.pdf             accepted human PDF (chapter cut-outs: <sha16>_p<a>-<b>.pdf)
+desk/uploads/
+  <paper_id>.pdf                  drop folder
+  open/<paper_id>.json            requests awaiting a PDF
+  done/<paper_id>.json, .pdf      resolved requests and accepted drops
+  rejected/<paper_id>-<sha16>.pdf snapshots that failed validation
 ```
 
 Download sizes are capped (by default 200 MB per file, 1 GB per inbox, 500 MB per

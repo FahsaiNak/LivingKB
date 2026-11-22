@@ -8,6 +8,13 @@ from core.preparation import prepare_for_screening
 from fake_sources import world, NEW_DOI, fake_record
 
 
+PID='10_1000_new_paper'
+
+
+def uploads(world):
+    return world.inbox.parent/'uploads'
+
+
 def fail_retrieval(world,monkeypatch):
     monkeypatch.setattr(retrieve,'retrieve',lambda *a,**kw:{'doi':NEW_DOI,'paper_id':'10_1000_new_paper',
         'title':'Daily viral load in a synthetic household cohort','delivered':False,
@@ -132,7 +139,7 @@ def test_automatic_recovery_closes_existing_human_request(world,monkeypatch):
     pending=request_pdf(world,{'doi':NEW_DOI,'title':'Daily viral load in a synthetic household cohort'})
     result=prepare_for_screening(world,NEW_DOI)
     assert result['delivered']
-    assert json.loads(Path(pending['human_request_file']).read_text())['status']=='resolved'
+    assert json.loads((uploads(world)/'done'/f'{PID}.json').read_text())['status']=='resolved'
 
 
 def test_url_only_human_submission_resumes_without_network(world,monkeypatch,tmp_path):
@@ -210,24 +217,27 @@ def test_submit_dir_matches_by_doi_text_and_skips_unrelated(world,monkeypatch,tm
     assert {r['outcome'] for r in again['results']}=={'skipped'}
 
 
-def test_submit_dir_uses_desk_entry_number_and_version_override(world,monkeypatch,tmp_path):
+def test_paper_id_filename_hint_without_run_dir(world,monkeypatch,tmp_path):
     fail_retrieval(world,monkeypatch)
     from core.human_fulltext import submit_dir
     monkeypatch.setattr(convert,'pdf_to_markdown',valid_conversion)
-    run=tmp_path/'run';run.mkdir()
-    (run/'003.json').write_text(json.dumps({'doi':NEW_DOI,'status':'awaiting_full_text',
-        'preparation':{'requested_doi':NEW_DOI}}))
-    (run/'004.json').write_text(json.dumps({'doi':'10.1000/done','status':'prepared'}))
-    folder=tmp_path/'pdfs';folder.mkdir()
-    pdf(tmp_path).rename(folder/'003.pdf')
-    pdf(tmp_path).rename(folder/'004.pdf')
-    result=submit_dir(world,folder,'Rachel','published',run_dir=run,overrides={'003':'author_manuscript'})
-    rows={r['pdf']:r for r in result['results']}
-    assert rows['003.pdf']['matched_by']=='desk entry 003' and rows['003.pdf']['version']=='author_manuscript'
-    assert rows['003.pdf']['outcome']=='accepted'
-    assert rows['004.pdf']['outcome']=='skipped' and 'no pending request' in rows['004.pdf']['reason']
-    meta=json.loads((world.inbox/'papers.json').read_text())[rows['003.pdf']['paper_id']]
+    folder=uploads(world);folder.mkdir(parents=True,exist_ok=True)
+    pdf(tmp_path).rename(folder/(PID+'.pdf'))
+    result=submit_dir(world,folder,'Rachel','published',overrides={PID:'author_manuscript'})
+    row=result['results'][0]
+    assert row['matched_by']=='filename' and row['version']=='author_manuscript'
+    assert row['outcome']=='accepted'
+    meta=json.loads((world.inbox/'papers.json').read_text())[row['paper_id']]
     assert meta['version']=='author_manuscript'
+
+
+def test_entry_number_filenames_are_no_longer_hints(world,monkeypatch,tmp_path):
+    fail_retrieval(world,monkeypatch)
+    from core.human_fulltext import submit_dir
+    folder=uploads(world);folder.mkdir(parents=True,exist_ok=True)
+    pdf(tmp_path,title='Some other paper',doi='10.9999/x').rename(folder/'003.pdf')
+    row=submit_dir(world,folder,'Rachel','published')['results'][0]
+    assert row['outcome']=='skipped'
 
 
 def test_submit_dir_reports_rejected_validation(world,monkeypatch,tmp_path):
@@ -239,19 +249,15 @@ def test_submit_dir_reports_rejected_validation(world,monkeypatch,tmp_path):
     assert result['results'][0]['outcome']=='rejected' and result['still_pending']==1
 
 
-def test_submit_dir_misnumbered_pdf_falls_back_to_doi_in_text(world,monkeypatch,tmp_path):
+def test_submit_dir_misnamed_pdf_falls_back_to_doi_in_text(world,monkeypatch,tmp_path):
     fail_retrieval(world,monkeypatch)
     from core.human_fulltext import submit_dir
     monkeypatch.setattr(convert,'pdf_to_markdown',valid_conversion)
-    run=tmp_path/'run';run.mkdir()
-    (run/'003.json').write_text(json.dumps({'doi':NEW_DOI,'status':'awaiting_full_text'}))
-    (run/'004.json').write_text(json.dumps({'doi':'10.1000/done','status':'prepared'}))
     folder=tmp_path/'pdfs';folder.mkdir()
-    pdf(tmp_path).rename(folder/'004.pdf')   # belongs to entry 003, misnamed as a prepared entry
-    result=submit_dir(world,folder,'Rachel','published',run_dir=run)
-    row=result['results'][0]
+    pdf(tmp_path).rename(folder/'10_1000_something_else.pdf')   # belongs to NEW_DOI, named for another paper
+    row=submit_dir(world,folder,'Rachel','published')['results'][0]
     assert row['outcome']=='accepted' and row['requested_doi']==NEW_DOI
-    assert row['matched_by'].startswith('identity found in PDF') and 'desk entry 004' in row['matched_by']
+    assert row['matched_by']=='identity found in PDF'
 
 
 def test_submit_dir_ignores_pending_doi_cited_only_in_references(world,monkeypatch,tmp_path):
@@ -289,7 +295,7 @@ def test_pdf_without_doi_accepted_by_title_and_first_author(world,monkeypatch,tm
     monkeypatch.setattr(convert,'pdf_to_markdown',valid_conversion)
     report=submit_pdf(world,NEW_DOI,no_doi_pdf(tmp_path,line),'Rachel','published')
     assert report['delivered']==ok
-    task=json.loads(path.read_text());sub=task['last_submission']
+    path=request_path(world.inbox,NEW_DOI);task=json.loads(path.read_text());sub=task['last_submission']
     if ok:
         assert sub['identity']=='title_and_first_author' and sub['first_author']==authors[0]
         meta=json.loads((world.inbox/'papers.json').read_text())[report['paper_id']]
@@ -307,7 +313,7 @@ def test_pdf_without_doi_looks_up_missing_first_author(world,monkeypatch,tmp_pat
     monkeypatch.setattr(sources,'openalex_work',lambda http,doi:({'authors':['Rvachev','Longini']},{}))
     assert submit_pdf(world,NEW_DOI,no_doi_pdf(tmp_path,'Leonid A. Rvachev'),'Rachel','published')['delivered']
     monkeypatch.setattr(sources,'openalex_work',lambda http,doi:(_ for _ in ()).throw(OSError('offline')))
-    task=json.loads(path.read_text())
+    task=json.loads(request_path(world.inbox,NEW_DOI).read_text())
     assert task['authors']==['Rvachev','Longini']
 
 
@@ -341,7 +347,7 @@ def test_group_authored_pdf_without_doi_finds_first_author_on_later_page(world,m
         doc.new_page().insert_text((40,50),'Writing committee: Abdel Babiker, Sarah Darby',fontsize=10)
         doc.save(source)
     assert submit_pdf(world,NEW_DOI,source,'Rachel','published')['delivered']
-    sub=json.loads(path.read_text())['last_submission']
+    sub=json.loads(request_path(world.inbox,NEW_DOI).read_text())['last_submission']
     assert sub['first_author_pdf_pages']==[3]
 
 
@@ -366,37 +372,35 @@ def chapter_world(world,monkeypatch,tmp_path,first,last):
     fail_retrieval(world,monkeypatch)
     monkeypatch.setattr(convert,'pdf_to_markdown',valid_conversion)
     monkeypatch.setattr(sources,'openalex_work',lambda http,doi:({},{'biblio':{'first_page':first,'last_page':last}}))
-    run=tmp_path/'run';run.mkdir()
-    (run/'007.json').write_text(json.dumps({'doi':NEW_DOI,'status':'awaiting_full_text'}))
-    folder=tmp_path/'pdfs';folder.mkdir()
-    book(tmp_path).rename(folder/'007.pdf')
-    return run,folder
+    folder=uploads(world);folder.mkdir(parents=True,exist_ok=True)
+    book(tmp_path).rename(folder/(PID+'.pdf'))
+    return folder
 
 
 def test_whole_book_named_for_chapter_request_submits_only_that_chapter(world,monkeypatch,tmp_path):
     from core.human_fulltext import submit_dir
-    run,folder=chapter_world(world,monkeypatch,tmp_path,'10','17')   # printed 10-17 -> PDF 20-27
-    row=submit_dir(world,folder,'Rachel','published',run_dir=run)['results'][0]
+    folder=chapter_world(world,monkeypatch,tmp_path,'10','17')   # printed 10-17 -> PDF 20-27
+    row=submit_dir(world,folder,'Rachel','published')['results'][0]
     assert row['outcome']=='accepted' and row['chapter']['pdf_pages']==[20,27]
     sub=json.loads((world.inbox/'papers.json').read_text())[row['paper_id']]['retrieval']['human_submission']
-    assert sub['extracted_from']['source_filename']=='007.pdf' and sub['extracted_from']['source_pages']==50
+    assert sub['extracted_from']['source_filename']==PID+'.pdf' and sub['extracted_from']['source_pages']==50
     with pymupdf.open(world.inbox/sub['source_pdf']) as chapter:
         assert len(chapter)==8
 
 
 def test_chapter_extraction_refuses_when_title_does_not_open_the_range(world,monkeypatch,tmp_path):
     from core.human_fulltext import submit_dir
-    run,folder=chapter_world(world,monkeypatch,tmp_path,'12','17')   # PDF 22: not the chapter start
-    row=submit_dir(world,folder,'Rachel','published',run_dir=run)['results'][0]
+    folder=chapter_world(world,monkeypatch,tmp_path,'12','17')   # PDF 22: not the chapter start
+    row=submit_dir(world,folder,'Rachel','published')['results'][0]
     assert row['outcome']=='skipped' and 'chapter title is not on PDF page 22' in row['reason']
 
 
 def test_manual_chapter_pages_override(world,monkeypatch,tmp_path):
     from core.human_fulltext import submit_dir
-    run,folder=chapter_world(world,monkeypatch,tmp_path,None,None)
-    row=submit_dir(world,folder,'Rachel','published',run_dir=run)['results'][0]
+    folder=chapter_world(world,monkeypatch,tmp_path,None,None)
+    row=submit_dir(world,folder,'Rachel','published')['results'][0]
     assert row['outcome']=='skipped' and 'give --chapter-pages' in row['reason']
-    row=submit_dir(world,folder,'Rachel','published',run_dir=run,chapter_pages={'007':(20,30)})['results'][0]
+    row=submit_dir(world,folder,'Rachel','published',chapter_pages={PID:(20,30)})['results'][0]
     assert row['outcome']=='accepted' and row['chapter']['method']=='manual_page_range'
 
 
@@ -408,3 +412,106 @@ def test_author_manuscript_banner_cannot_be_declared_published(world,monkeypatch
     rejected=submit_pdf(world,NEW_DOI,source,'Rachel','published')
     assert not rejected['delivered'] and 'author_manuscript' in rejected['validation_issues'][0]['message']
     assert submit_pdf(world,NEW_DOI,source,'Rachel','author_manuscript')['delivered']
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def test_request_created_in_open_and_moved_to_done_on_acceptance(world,monkeypatch,tmp_path):
+    request=fail_retrieval(world,monkeypatch)
+    up=uploads(world)
+    assert (up/'open'/f'{PID}.json').exists() and not (up/'done'/f'{PID}.json').exists()
+    assert request['human_request_file']==str(up/'open'/f'{PID}.json')
+    from core.human_fulltext import submit_pdf
+    monkeypatch.setattr(convert,'pdf_to_markdown',valid_conversion)
+    report=submit_pdf(world,NEW_DOI,pdf(tmp_path),'Rachel','published')
+    assert not (up/'open'/f'{PID}.json').exists() and (up/'done'/f'{PID}.json').exists()
+    assert report['human_request_file']==str(up/'done'/f'{PID}.json')
+    assert json.loads((up/'done'/f'{PID}.json').read_text())['status']=='resolved'
+
+
+def test_accepted_pdf_stored_in_paper_folder(world,monkeypatch,tmp_path):
+    fail_retrieval(world,monkeypatch)
+    from core.human_fulltext import submit_pdf
+    monkeypatch.setattr(convert,'pdf_to_markdown',valid_conversion)
+    source=pdf(tmp_path)
+    report=submit_pdf(world,NEW_DOI,source,'Rachel','published')
+    meta=json.loads((world.inbox/'papers.json').read_text())[report['paper_id']]
+    rel=meta['retrieval']['human_submission']['source_pdf']
+    assert rel==f"{report['paper_id']}/human/{sha(source)[:16]}.pdf"
+    assert (world.inbox/rel).exists()
+    assert not list((uploads(world)/'.staging').glob('*'))
+
+
+def test_accepted_drop_moves_to_done(world,monkeypatch,tmp_path):
+    fail_retrieval(world,monkeypatch)
+    from core.human_fulltext import submit_dir
+    monkeypatch.setattr(convert,'pdf_to_markdown',valid_conversion)
+    up=uploads(world);up.mkdir(parents=True,exist_ok=True)
+    pdf(tmp_path).rename(up/f'{PID}.pdf')
+    assert submit_dir(world,up,'Rachel','published')['results'][0]['outcome']=='accepted'
+    assert not (up/f'{PID}.pdf').exists() and (up/'done'/f'{PID}.pdf').exists()
+
+
+def test_rejected_pdf_creates_no_inbox_folder(world,monkeypatch,tmp_path):
+    fail_retrieval(world,monkeypatch)
+    from core.human_fulltext import submit_dir
+    up=uploads(world);up.mkdir(parents=True,exist_ok=True)
+    pdf(tmp_path,banner='bioRxiv preprint').rename(up/f'{PID}.pdf')
+    row=submit_dir(world,up,'Rachel','published')['results'][0]
+    assert row['outcome']=='rejected'
+    assert (up/f'{PID}.pdf').exists()
+    assert list((up/'rejected').glob(f'{PID}-*.pdf'))
+    assert not (world.inbox/PID/'human').exists()
+    task=json.loads((up/'open'/f'{PID}.json').read_text())
+    assert task['last_submission']['source_pdf'].startswith('uploads/rejected/')
+    assert (world.inbox.parent/task['last_submission']['source_pdf']).exists()
+    assert not list((up/'.staging').glob('*'))
+
+
+def test_resolved_by_different_doi_uses_resolved_id_for_pdf_and_requested_id_for_request(world,monkeypatch,tmp_path):
+    from core.human_fulltext import request_pdf,submit_pdf
+    requested='10.1101/2020.01.01.123456'
+    request_pdf(world,{'doi':NEW_DOI,'requested_doi':requested,
+      'title':'Daily viral load in a synthetic household cohort'})
+    rid=retrieve.paper_id_for(requested)
+    assert (uploads(world)/'open'/f'{rid}.json').exists()
+    monkeypatch.setattr(convert,'pdf_to_markdown',valid_conversion)
+    report=submit_pdf(world,requested,pdf(tmp_path),'Rachel','published')
+    assert report['paper_id']==PID
+    assert (world.inbox/PID/'human').is_dir() and not (world.inbox/rid/'human').exists()
+    assert (uploads(world)/'done'/f'{rid}.json').exists()
+
+
+def test_rerequest_moves_done_back_to_open_keeping_last_submission(world,monkeypatch,tmp_path):
+    fail_retrieval(world,monkeypatch)
+    from core.human_fulltext import request_pdf,submit_pdf
+    monkeypatch.setattr(convert,'pdf_to_markdown',valid_conversion)
+    submit_pdf(world,NEW_DOI,pdf(tmp_path),'Rachel','published')
+    up=uploads(world)
+    again=request_pdf(world,{'doi':NEW_DOI,'title':'Daily viral load in a synthetic household cohort'})
+    assert (up/'open'/f'{PID}.json').exists() and not (up/'done'/f'{PID}.json').exists()
+    assert again['human_request_file']==str(up/'open'/f'{PID}.json')
+    task=json.loads((up/'open'/f'{PID}.json').read_text())
+    assert task['status']=='awaiting_full_text' and task['last_submission']['provided_by']=='Rachel'
+
+
+def test_automatic_recovery_moves_request_to_done(world,monkeypatch):
+    from core.human_fulltext import request_pdf
+    request_pdf(world,{'doi':NEW_DOI,'title':'Daily viral load in a synthetic household cohort'})
+    assert prepare_for_screening(world,NEW_DOI)['delivered']
+    up=uploads(world)
+    assert not (up/'open'/f'{PID}.json').exists() and (up/'done'/f'{PID}.json').exists()
+
+
+def test_chapter_cutout_in_paper_human_folder(world,monkeypatch,tmp_path):
+    import re
+    from core.human_fulltext import submit_dir
+    folder=chapter_world(world,monkeypatch,tmp_path,'10','17')
+    row=submit_dir(world,folder,'Rachel','published')['results'][0]
+    src=json.loads((world.inbox/'papers.json').read_text())[row['paper_id']]['retrieval']['human_submission']['source_pdf']
+    assert re.fullmatch(rf"{row['paper_id']}/human/[0-9a-f]{{16}}_p20-27\.pdf",src)
+    assert (world.inbox/src).exists()
+    assert (folder/'done'/f'{PID}.pdf').exists() and not (folder/f'{PID}.pdf').exists()
+    assert not list((folder/'.staging').glob('*'))

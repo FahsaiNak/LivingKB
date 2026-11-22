@@ -3,14 +3,18 @@ import copy
 import hashlib
 import json
 import re
+import shutil
 import unicodedata
 from pathlib import Path
+
+from KB.opkc import desk_layout
 
 from . import convert, retrieve, sources, validate
 
 
 def request_path(inbox, doi):
-    return Path(inbox) / 'full_text_requests' / (retrieve.paper_id_for(doi) + '.json')
+    pid = desk_layout.paper_id_for(doi)
+    return desk_layout.find_request(inbox, pid) or desk_layout.request_file(inbox, pid, 'awaiting_full_text')
 
 
 def _save(path, task):
@@ -18,6 +22,17 @@ def _save(path, task):
     temporary = path.with_suffix('.tmp')
     temporary.write_text(json.dumps(task, indent=2) + '\n')
     temporary.replace(path)
+
+
+def _move_request(inbox, paper_id, task):
+    """Save the request where its status belongs (uploads/open or uploads/done) and drop the other copy."""
+    path = desk_layout.request_file(inbox, paper_id, task['status'])
+    _save(path, task)
+    for status in ('awaiting_full_text', 'resolved'):
+        other = desk_layout.request_file(inbox, paper_id, status)
+        if other != path and other.exists():
+            other.unlink()
+    return path
 
 
 def request_pdf(deps, report):
@@ -46,7 +61,7 @@ def request_pdf(deps, report):
         task['publisher_url'] = report['publisher_url']
     if old.get('last_submission'):
         task['last_submission'] = old['last_submission']
-    _save(path, task)
+    path = _move_request(deps.inbox, desk_layout.paper_id_for(requested), task)
     return {**report, 'status':'awaiting_full_text', 'human_request_file':str(path),
             'human_question':task['question']}
 
@@ -145,7 +160,7 @@ def submit_pdf(deps, requested_doi, pdf_path, provided_by, version, extracted_fr
     if extracted_from:
         submission['extracted_from'] = extracted_from
     issues = []
-    conv, fid = None, None
+    conv, fid, staging = None, None, None
     try:
         source = Path(pdf_path)
         if source.stat().st_size > 80_000_000:
@@ -154,11 +169,11 @@ def submit_pdf(deps, requested_doi, pdf_path, provided_by, version, extracted_fr
         if not body.startswith(b'%PDF'):
             raise ValueError('supplied file is not a PDF')
         digest = hashlib.sha256(body).hexdigest()
-        relative = Path('human_submissions')/digest/'source.pdf'
-        snapshot = Path(deps.inbox)/relative
+        # Hash-named copy in staging; it moves into the paper's human/ folder only once accepted.
+        snapshot = staging = _staging_dir(deps.inbox)/f'{digest}.pdf'
         snapshot.parent.mkdir(parents=True, exist_ok=True)
         snapshot.write_bytes(body)
-        submission.update(source_hash='sha256:'+digest, source_pdf=str(relative))
+        submission.update(source_hash='sha256:'+digest)
         import pymupdf
         with pymupdf.open(snapshot) as pdf:
             texts = [unicodedata.normalize('NFKC', page.get_text()) for page in pdf]
@@ -193,12 +208,23 @@ def submit_pdf(deps, requested_doi, pdf_path, provided_by, version, extracted_fr
     submission['validation_issues'] = [i.as_dict() for i in issues]
     task['last_submission'] = submission
     task['updated_at'] = retrieve._now()
+    request_id = desk_layout.paper_id_for(requested)
     if validate.has_errors(issues):
-        _save(path, task)
+        if staging and staging.exists():
+            rejected = desk_layout.uploads_dir(deps.inbox)/'rejected'/f'{request_id}-{digest[:16]}.pdf'
+            rejected.parent.mkdir(parents=True, exist_ok=True)
+            staging.replace(rejected)
+            submission['source_pdf'] = rejected.relative_to(Path(deps.inbox).parent).as_posix()
+        path = _move_request(deps.inbox, request_id, task)
         return {'doi':doi, 'requested_doi':requested, 'delivered':False,
                 'status':'awaiting_full_text', 'human_request_file':str(path),
                 'reason':'supplied PDF failed validation', 'validation_issues':submission['validation_issues']}
     pid = retrieve.paper_id_for(doi)
+    relative = desk_layout.human_pdf_rel(pid, digest, (extracted_from or {}).get('pdf_pages'))
+    stored = Path(deps.inbox)/relative
+    stored.parent.mkdir(parents=True, exist_ok=True)
+    staging.replace(stored)
+    submission['source_pdf'] = relative
     if submission.get('identity') == 'title_and_first_author':
         issues.append(validate.Issue('IDENTITY_NO_DOI', 'warning', 'DOI not printed in the PDF; identity '
                                      f"from title and first author {submission['first_author']!r}"))
@@ -228,32 +254,26 @@ def submit_pdf(deps, requested_doi, pdf_path, provided_by, version, extracted_fr
     clean.gold_labels = {}
     retrieve._write(clean, pid, conv.markdown, meta)
     task.update(status='resolved', prepared=report)
-    _save(path, task)
+    report['human_request_file'] = str(_move_request(deps.inbox, request_id, task))
     return report
+
+
+def _staging_dir(inbox):
+    return desk_layout.uploads_dir(inbox)/'.staging'
 
 
 def _pending(inbox):
     pending = {}
-    for path in sorted((Path(inbox)/'full_text_requests').glob('*.json')):
+    for path in sorted((desk_layout.uploads_dir(inbox)/'open').glob('*.json')):
         task = json.loads(path.read_text())
         if task.get('status') == 'awaiting_full_text':
             pending[task['requested_doi']] = task
     return pending
 
 
-def _entry_doi(run_dir, stem):
-    entry = json.loads((Path(run_dir)/f'{stem}.json').read_text())
-    doi = (entry.get('preparation') or {}).get('requested_doi') or entry.get('doi')
-    return sources.normalize_doi(doi) if doi else None
-
-
-def filename_hint(pdf_path, pending, run_dir=None):
-    """The pending request a PDF's name points at (desk entry number or paper id), if any."""
-    stem = Path(pdf_path).stem
-    if run_dir and re.fullmatch(r'\d{3}', stem) and (Path(run_dir)/f'{stem}.json').exists():
-        doi = _entry_doi(run_dir, stem)
-        return doi if doi in pending else None
-    return {retrieve.paper_id_for(d): d for d in pending}.get(stem)
+def filename_hint(pdf_path, pending):
+    """The pending request a PDF's name points at (its paper id), if any."""
+    return {desk_layout.paper_id_for(d): d for d in pending}.get(Path(pdf_path).stem)
 
 
 def _page_number_tokens(text):
@@ -310,7 +330,7 @@ def extract_chapter(deps, requested, pdf_path, pages=None):
         if not _title_in(task['title'], texts[start - 1]):
             raise ValueError(f'chapter title is not on PDF page {start}, the first page of the range')
         digest = hashlib.sha256(body).hexdigest()
-        out = Path(deps.inbox)/'human_submissions'/'chapters'/f'{digest[:16]}_p{start}-{end}.pdf'
+        out = _staging_dir(deps.inbox)/f'{digest[:16]}_p{start}-{end}.pdf'
         out.parent.mkdir(parents=True, exist_ok=True)
         with pymupdf.open() as chapter:
             chapter.insert_pdf(book, from_page=start - 1, to_page=end - 1)
@@ -319,13 +339,13 @@ def extract_chapter(deps, requested, pdf_path, pages=None):
                  'source_pages':len(texts), 'pdf_pages':[start, end]}
 
 
-def match_pdf(pdf_path, pending, run_dir=None):
+def match_pdf(pdf_path, pending):
     """Find which pending request a PDF answers.
 
-    A desk entry number (NNN.pdf -> <run_dir>/NNN.json) or paper-id filename is only a hint:
+    A paper-id filename (<paper_id>.pdf) is only a hint:
     it is accepted when the PDF carries that request's identity (title on the first two pages,
-    plus the DOI in the text or, failing that, the first author). Otherwise (misnamed file,
-    entry already prepared) the PDF is matched to the one pending request whose identity it carries.
+    plus the DOI in the text or, failing that, the first author). Otherwise (misnamed file)
+    the PDF is matched to the one pending request whose identity it carries.
     Returns (requested_doi, how) or (None, reason).
     """
     pdf_path = Path(pdf_path)
@@ -351,24 +371,12 @@ def match_pdf(pdf_path, pending, run_dir=None):
         authors = task.get('authors') or []
         return not authors or _has_surname(text, authors[0])
 
-    hint, note = None, ''
-    if run_dir and re.fullmatch(r'\d{3}', stem) and (Path(run_dir)/f'{stem}.json').exists():
-        hint = _entry_doi(run_dir, stem)
-        entry = json.loads((Path(run_dir)/f'{stem}.json').read_text())
-        if hint not in pending:
-            note = f'desk entry {stem} ({hint}) has no pending request (status: {entry.get("status")})'
-            hint = None
-        elif found(hint):
-            return hint, f'desk entry {stem}'
-        else:
-            note = f'filename says desk entry {stem} ({hint}) but the PDF is not that paper'
-            hint = None
-    else:
-        hint = {retrieve.paper_id_for(d): d for d in pending}.get(stem)
-        if hint and found(hint):
-            return hint, 'filename'
-        if hint:
-            note = f'filename says {hint} but the PDF is not that paper'
+    note = ''
+    hint = {desk_layout.paper_id_for(d): d for d in pending}.get(stem)
+    if hint and found(hint):
+        return hint, 'filename'
+    if hint:
+        note = f'filename says {hint} but the PDF is not that paper'
     hits = sorted(d for d in pending if found(d))
     if len(hits) == 1:
         return hits[0], 'identity found in PDF' + (f' ({note})' if note else '')
@@ -390,7 +398,7 @@ def _keyed(mapping):
             for k, v in (mapping or {}).items()}
 
 
-def submit_dir(deps, directory, provided_by, version, run_dir=None, overrides=None, chapter_pages=None):
+def submit_dir(deps, directory, provided_by, version, overrides=None, chapter_pages=None):
     """Submit every PDF in a folder to its matching pending request; each goes through submit_pdf.
 
     A whole-book PDF named for a chapter request has that chapter cut out first
@@ -401,9 +409,9 @@ def submit_dir(deps, directory, provided_by, version, run_dir=None, overrides=No
     results = []
     for pdf_path in sorted(Path(directory).glob('*.pdf')) + sorted(Path(directory).glob('*.PDF')):
         row = {'pdf': pdf_path.name}
-        requested, how = match_pdf(pdf_path, pending, run_dir)
+        requested, how = match_pdf(pdf_path, pending)
         source, extracted = pdf_path, None
-        if not requested and (hint := filename_hint(pdf_path, pending, run_dir)):
+        if not requested and (hint := filename_hint(pdf_path, pending)):
             pages = (chapter_pages.get(pdf_path.name) or chapter_pages.get(pdf_path.stem)
                      or chapter_pages.get(hint))
             try:
@@ -428,7 +436,13 @@ def submit_dir(deps, directory, provided_by, version, run_dir=None, overrides=No
         except Exception as exc:
             results.append({**row, 'outcome': 'error', 'reason': f'{type(exc).__name__}: {exc}'})
             continue
+        finally:
+            if extracted:
+                source.unlink(missing_ok=True)   # the staged cut-out; accepted or rejected, submit_pdf kept its own copy
         if report.get('delivered'):
+            done = desk_layout.uploads_dir(deps.inbox)/'done'/f'{desk_layout.paper_id_for(requested)}.pdf'
+            done.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(pdf_path, done)
             pending.pop(requested, None)
             results.append({**row, 'outcome': 'accepted', 'paper_id': report['paper_id']})
         else:

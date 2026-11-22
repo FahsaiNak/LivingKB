@@ -7,6 +7,8 @@ from html.parser import HTMLParser
 
 from pathlib import Path
 
+from KB.opkc import desk_layout
+
 from .http import check_public_url
 
 from . import retrieve, sources, validate, versions
@@ -172,10 +174,10 @@ def _prepare_online(deps, doi=None, url=None):
 
 def prepare_for_screening(deps, doi=None, url=None):
     """Prepare automatically, or leave a durable request for a human full-text PDF."""
-    from .human_fulltext import request_pdf, ready_submission, request_path, _save
+    from .human_fulltext import request_pdf, ready_submission, request_path, _move_request
     requested = sources.normalize_doi(doi)
     if not requested and url:
-        for path in (Path(deps.inbox)/'full_text_requests').glob('*.json'):
+        for path in (desk_layout.uploads_dir(deps.inbox)/'done').glob('*.json'):
             task = json.loads(path.read_text())
             if task.get('publisher_url') == url and task.get('status') == 'resolved':
                 requested = task['requested_doi']
@@ -194,5 +196,5 @@ def prepare_for_screening(deps, doi=None, url=None):
         if path.exists():
             task = json.loads(path.read_text())
             task.update(status='resolved', prepared=result, updated_at=retrieve._now())
-            _save(path, task)
+            _move_request(deps.inbox, desk_layout.paper_id_for(task['requested_doi']), task)
     return result

@@ -23,8 +23,7 @@ def main():
     ap.add_argument('--pdf', help='local full-text PDF supplied by a human')
     ap.add_argument('--provided-by', help='name of the person supplying the PDF')
     ap.add_argument('--version', help='published, author_manuscript, or preprint revision vN')
-    ap.add_argument('--dir', default=str(DESK / 'upload'), help='submit-dir: folder of PDFs to match to pending requests (default: %(default)s)')
-    ap.add_argument('--run-dir', help='submit-dir: desk run folder, so NNN.pdf maps to entry NNN.json')
+    ap.add_argument('--dir', default=str(DESK / 'uploads'), help='submit-dir: folder of PDFs to match to pending requests (default: %(default)s)')
     ap.add_argument('--version-override', action='append', default=[], metavar='KEY=VERSION',
                     help='submit-dir: per-PDF version; KEY is a filename, filename stem or DOI (repeatable)')
     ap.add_argument('--chapter-pages', action='append', default=[], metavar='KEY=START-END',
@@ -65,10 +64,9 @@ def main():
             elif args.action == 'submit-dir':
                 from core.human_fulltext import submit_dir
                 result = submit_dir(deps, args.dir, args.provided_by, args.version,
-                                    run_dir=args.run_dir, overrides=overrides,
-                                    chapter_pages=chapter_pages)
+                                    overrides=overrides, chapter_pages=chapter_pages)
             elif args.action == 'requests':
-                result = {'requests':[r for p in sorted((deps.inbox/'full_text_requests').glob('*.json'))
+                result = {'requests':[r for p in sorted((deps.inbox.parent/'uploads'/'open').glob('*.json'))
                                       if (r := json.loads(p.read_text()))['status'] == 'awaiting_full_text']}
             else:
                 from data_graph import run_acquisition
