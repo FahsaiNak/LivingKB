@@ -1,0 +1,96 @@
+{
+  "requested_doi": "10.1093/cid/ciaa638",
+  "doi": "10.1093/cid/ciaa638",
+  "title": "Predicting Infectious Severe Acute Respiratory Syndrome Coronavirus 2 From Diagnostic Samples",
+  "status": "resolved",
+  "created_at": "2026-11-13T19:35:55Z",
+  "updated_at": "2026-11-13T21:18:16Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "download_blocked",
+    "no_source_found"
+  ],
+  "attempts": [
+    {
+      "route": "jats_pmc",
+      "failure_type": "no_source_found",
+      "error": "no PMC XML with a body for PMC7314198 (Europe PMC or NCBI)"
+    },
+    {
+      "route": "jats_pmc_cloud",
+      "failure_type": "no_source_found",
+      "error": "no published-version PMC cloud XML found"
+    },
+    {
+      "route": "jats_pmc_oai",
+      "failure_type": "no_source_found",
+      "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+    },
+    {
+      "route": "pdf",
+      "failure_type": "download_blocked",
+      "error": "HTTP 403 from https://europepmc.org/articles/PMC7314198?pdf=render"
+    },
+    {
+      "route": "pdf",
+      "failure_type": "download_blocked",
+      "error": "HTTP 403 from https://academic.oup.com/cid/article-pdf/71/10/2663/34933379/ciaa638.pdf"
+    },
+    {
+      "route": "publisher_pdf",
+      "failure_type": "download_blocked",
+      "error": "ValueError: HTTP 403 from https://doi.org/10.1093/cid/ciaa638"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "Background Reverse-transcription polymerase chain reaction (RT-PCR) has become the primary method to diagnose viral diseases, including severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2). RT-PCR detects RNA, not infectious virus; thus, its ability to determine duration of infectivity of patients is limited. Infectivity is a critical determinant in informing public health guidelines/interventions. Our goal was to determine the relationship between E gene SARS-CoV-2 RT-PCR cycle threshold (Ct) values from respiratory samples, symptom onset to test (STT), and infectivity in cell culture. Methods In this retrospective cross-sectional study, we took SARS-CoV-2 RT-PCR-confirmed positive samples and determined their ability to infect Vero cell lines. Results Ninety RT-PCR SARS-CoV-2-positive samples were incubated on Vero cells. Twenty-six samples (28.9%) demonstrated viral growth. Median tissue culture infectious dose/mL was 1780 (interquartile range, 282-8511). There was no growth in samples with a Ct > 24 or STT > 8 days. Multivariate logistic regression using positive viral culture as a binary predictor variable, STT, and Ct demonstrated an odds ratio (OR) for positive viral culture of 0.64 (95% confidence interval [CI], .49-.84; P < .001) for every 1-unit increase in Ct. Area under the receiver operating characteristic curve for Ct vs positive culture was OR, 0.91 (95% CI, .85-.97; P < .001), with 97% specificity obtained at a Ct of > 24. Conclusions SARS-CoV-2 Vero cell infectivity was only observed for RT-PCR Ct < 24 and STT < 8 days. Infectivity of patients with Ct > 24 and duration of symptoms > 8 days may be low. This information can inform public health policy and guide clinical, infection control, and occupational health decisions. Further studies of larger size are needed.",
+  "authors": [
+    "Bullard",
+    "Dust",
+    "Funk",
+    "Strong",
+    "Alexander",
+    "Garnett",
+    "Boodman",
+    "Bello",
+    "Hedley",
+    "Schiffman",
+    "Doan",
+    "Bastien",
+    "Li",
+    "Van Caeseele",
+    "Poliquin"
+  ],
+  "published_date": "2020-12-01",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision).",
+  "last_submission": {
+    "provided_by": "FN",
+    "provided_at": "2026-11-13T21:18:10Z",
+    "declared_version": "published",
+    "filename": "057.pdf",
+    "source_hash": "sha256:27f343743c4d730d4363111e4a482719dbf823350675e1ad21bc2b18f0a301b2",
+    "source_pdf": "10_1093_cid_ciaa638/human/27f343743c4d730d.pdf",
+    "identity": "doi_and_title",
+    "doi_pdf_pages": [
+      1
+    ],
+    "validation_issues": [
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      }
+    ]
+  },
+  "prepared": {
+    "doi": "10.1093/cid/ciaa638",
+    "requested_doi": "10.1093/cid/ciaa638",
+    "paper_id": "10_1093_cid_ciaa638",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": false,
+    "fidelity": 1.0,
+    "human_request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB/desk/uploads/done/10_1093_cid_ciaa638.json"
+  }
+}

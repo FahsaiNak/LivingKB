@@ -18,9 +18,10 @@ doc/
 desk/runs/
 desk/status.csv
 desk/status.md
-desk/upload/*
-!desk/upload/.gitkeep
-desk/inbox/human_submissions/
+desk/uploads/*.pdf
+desk/uploads/done/*.pdf
+desk/uploads/rejected/
+desk/uploads/.staging/
 desk/inbox/**/data/
 desk/**/*.pdf
 desk/**/*.PDF

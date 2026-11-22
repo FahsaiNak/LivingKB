@@ -1,0 +1,71 @@
+{
+  "requested_doi": "10.3181/00379727-122-31255",
+  "doi": "10.3181/00379727-122-31255",
+  "title": "Human influenza resulting from aerosol inhalation",
+  "status": "resolved",
+  "created_at": "2026-11-13T19:37:14Z",
+  "updated_at": "2026-11-13T22:23:45Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "unsupported_source"
+  ],
+  "attempts": [
+    {
+      "route": "publisher_pdf",
+      "failure_type": "unsupported_source",
+      "error": "ValueError: dataset URL must use HTTPS on a supported public repository host"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "",
+  "authors": [
+    "Alford",
+    "Kasel",
+    "Gerone",
+    "Knight"
+  ],
+  "published_date": "1966-07-01",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision).",
+  "last_submission": {
+    "provided_by": "FN",
+    "provided_at": "2026-11-13T22:23:06Z",
+    "declared_version": "published",
+    "filename": "071.pdf",
+    "source_hash": "sha256:649c962dad3369feae695066118824d00aa405a76099d7b6439c65205042e5e4",
+    "source_pdf": "10_3181_00379727_122_31255/human/649c962dad3369fe.pdf",
+    "identity": "title_and_first_author",
+    "first_author": "Alford",
+    "first_author_pdf_pages": [
+      1,
+      5
+    ],
+    "validation_issues": [
+      {
+        "code": "R1_UNSTRUCTURED",
+        "severity": "warning",
+        "message": "0 standard '## ' sections; accepted with 2 other headings (short-format paper?)"
+      },
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      },
+      {
+        "code": "FIDELITY_UNVERIFIED",
+        "severity": "warning",
+        "message": "no usable independent abstract; fidelity unverified"
+      }
+    ]
+  },
+  "prepared": {
+    "doi": "10.3181/00379727-122-31255",
+    "requested_doi": "10.3181/00379727-122-31255",
+    "paper_id": "10_3181_00379727_122_31255",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": false,
+    "fidelity": null,
+    "human_request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB/desk/uploads/done/10_3181_00379727_122_31255.json"
+  }
+}

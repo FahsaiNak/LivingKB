@@ -1,0 +1,77 @@
+{
+  "requested_doi": "10.1056/nejmoa2116154",
+  "doi": "10.1056/nejmoa2116154",
+  "title": "Vaccine Efficacy in Adults in a Respiratory Syncytial Virus Challenge Study",
+  "status": "resolved",
+  "created_at": "2026-11-13T19:34:31Z",
+  "updated_at": "2026-11-13T21:17:21Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "download_blocked",
+    "unsupported_source"
+  ],
+  "attempts": [
+    {
+      "route": "pdf",
+      "failure_type": "download_blocked",
+      "error": "HTTP 403 from https://www.nejm.org/doi/pdf/10.1056/NEJMoa2116154?articleTools=true"
+    },
+    {
+      "route": "publisher_pdf",
+      "failure_type": "unsupported_source",
+      "error": "ValueError: dataset URL must use HTTPS on a supported public repository host"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "Background Although human respiratory syncytial virus (RSV) is an important cause of illness and death in older adults, no RSV vaccine has been licensed. Methods In a phase 2a study, we randomly assigned healthy adults (18 to 50 years of age), in a 1:1 ratio, to receive a single intramuscular injection of either bivalent prefusion F (RSVpreF) vaccine or placebo. Approximately 28 days after injection, participants were inoculated intranasally with the RSV A Memphis 37b challenge virus and observed for 12 days. The per-protocol prespecified primary end points were the following: reverse-transcriptase-quantitative polymerase-chain-reaction (RT-qPCR)-confirmed detectable RSV infection on at least 2 consecutive days with at least one clinical symptom of any grade from two categories or at least one grade 2 symptom from any category, the total symptom score from day 1 to discharge, and the area under the curve (AUC) for the RSV viral load in nasal-wash samples measured by means of RT-qPCR from day 2 after challenge to discharge. In addition, we assessed immunogenicity and safety. Results After participants were inoculated with the challenge virus, vaccine efficacy of 86.7% (95% CI, 53.8 to 96.5) was observed for symptomatic RSV infection confirmed by any detectable viral RNA on at least 2 consecutive days. The median AUC for the RSV viral load (hours \u00d7 log10 copies per milliliter) as measured by RT-qPCR assay was 0.0 (interquartile range, 0.0 to 19.0) in the vaccine group and 96.7 (interquartile range, 0.0 to 675.3) in the placebo group. The geometric mean factor increase from baseline in RSV A-neutralizing titers 28 days after injection was 20.5 (95% CI, 16.6 to 25.3) in the vaccine group and 1.1 (95% CI, 0.9 to 1.3) in the placebo group. More local injection-site pain was noted in the vaccine group than in the placebo group. No serious adverse events were observed in either group. Conclusions RSVpreF vaccine was effective against symptomatic RSV infection and viral shedding. No evident safety concerns were identified. These findings provide support for further evaluation of RSVpreF vaccine in a phase 3 efficacy study. (Funded by Pfizer; EudraCT number, 2020-003887-21; ClinicalTrials.gov number, NCT04785612.).",
+  "authors": [
+    "Schmoele-Thoma",
+    "Zareba",
+    "Jiang",
+    "Maddur",
+    "Danaf",
+    "Mann",
+    "Eze",
+    "Fok-Seang",
+    "Kabir",
+    "Catchpole",
+    "Scott",
+    "Gurtman",
+    "Jansen",
+    "Gruber",
+    "Dormitzer",
+    "Swanson"
+  ],
+  "published_date": "2022-06-01",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision).",
+  "last_submission": {
+    "provided_by": "FN",
+    "provided_at": "2026-11-13T21:17:05Z",
+    "declared_version": "published",
+    "filename": "047.pdf",
+    "source_hash": "sha256:b9c79f77379289cb06f8c650418bea16b4cedaf26accc78bd6d5d493c882524f",
+    "source_pdf": "10_1056_nejmoa2116154/human/b9c79f77379289cb.pdf",
+    "identity": "doi_and_title",
+    "doi_pdf_pages": [
+      1
+    ],
+    "validation_issues": [
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      }
+    ]
+  },
+  "prepared": {
+    "doi": "10.1056/nejmoa2116154",
+    "requested_doi": "10.1056/nejmoa2116154",
+    "paper_id": "10_1056_nejmoa2116154",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": false,
+    "fidelity": 0.923,
+    "human_request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB/desk/uploads/done/10_1056_nejmoa2116154.json"
+  }
+}

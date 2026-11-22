@@ -1,0 +1,106 @@
+{
+  "requested_doi": "10.1093/cid/ciaa344",
+  "doi": "10.1093/cid/ciaa344",
+  "title": "Antibody Responses to SARS-CoV-2 in Patients With Novel Coronavirus Disease 2019",
+  "status": "resolved",
+  "created_at": "2026-11-13T19:26:54Z",
+  "updated_at": "2026-11-13T21:15:41Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "download_blocked",
+    "no_source_found"
+  ],
+  "attempts": [
+    {
+      "route": "jats_pmc",
+      "failure_type": "no_source_found",
+      "error": "no PMC XML with a body for PMC7184337 (Europe PMC or NCBI)"
+    },
+    {
+      "route": "jats_pmc_cloud",
+      "failure_type": "no_source_found",
+      "error": "no published-version PMC cloud XML found"
+    },
+    {
+      "route": "jats_pmc_oai",
+      "failure_type": "no_source_found",
+      "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+    },
+    {
+      "route": "pdf",
+      "failure_type": "download_blocked",
+      "error": "HTTP 403 from https://academic.oup.com/cid/article-pdf/71/16/2027/34393358/ciaa344.pdf"
+    },
+    {
+      "route": "pdf",
+      "failure_type": "download_blocked",
+      "error": "HTTP 403 from https://europepmc.org/articles/PMC7184337?pdf=render"
+    },
+    {
+      "route": "publisher_pdf",
+      "failure_type": "download_blocked",
+      "error": "ValueError: HTTP 403 from https://doi.org/10.1093/cid/ciaa344"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "Background The novel coronavirus SARS-CoV-2 is a newly emerging virus. The antibody response in infected patients remains largely unknown, and the clinical value of antibody testing has not been fully demonstrated. Methods 173 patients with SARS-CoV-2 infection were enrolled. Their serial plasma samples (n = 535) collected during hospitalization were tested for total antibodies (Ab), IgM, and IgG against SARS-CoV-2. The dynamics of antibodies with disease progress were analyzed. Results Among 173 patients, the seroconversion rates for Ab, IgM, and IgG were 93.1%, 82.7%, and 64.7%, respectively. The reason for the negative antibody findings in 12 patients might be due to the lack of blood samples at the later stage of illness. The median seroconversion times for Ab, IgM, and then IgG were days 11, 12, and 4, respectively. The presence of antibodies was <40% among patients within 1 week of onset, and rapidly increased to 100.0% (Ab), 94.3% (IgM), and 79.8% (IgG) by day 15 after onset. In contrast, RNA detectability decreased from 66.7% (58/87) in samples collected before day 7 to 45.5% (25/55) during days 15-39. Combining RNA and antibody detection significantly improved the sensitivity of pathogenic diagnosis for COVID-19 (P < .001), even in the early phase of 1 week from onset (P = .007). Moreover, a higher titer of Ab was independently associated with a worse clinical classification (P = .006). Conclusions Antibody detection offers vital clinical information during the course of SARS-CoV-2 infection. The findings provide strong empirical support for the routine application of serological testing in the diagnosis and management of COVID-19 patients.",
+  "authors": [
+    "Zhao",
+    "Yuan",
+    "Wang",
+    "Liu",
+    "Liao",
+    "Su",
+    "Wang",
+    "Yuan",
+    "Li",
+    "Li",
+    "Qian",
+    "Hong",
+    "Wang",
+    "Liu",
+    "Wang",
+    "He",
+    "Li",
+    "He",
+    "Zhang",
+    "Fu",
+    "Ge",
+    "Liu",
+    "Zhang",
+    "Xia",
+    "Zhang"
+  ],
+  "published_date": "2020-11-01",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision).",
+  "last_submission": {
+    "provided_by": "FN",
+    "provided_at": "2026-11-13T21:15:27Z",
+    "declared_version": "published",
+    "filename": "021.pdf",
+    "source_hash": "sha256:77b81946a90dffab149533fb6523f22a99f81b39eb076e41e5011224a628b8af",
+    "source_pdf": "10_1093_cid_ciaa344/human/77b81946a90dffab.pdf",
+    "identity": "doi_and_title",
+    "doi_pdf_pages": [
+      1
+    ],
+    "validation_issues": [
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      }
+    ]
+  },
+  "prepared": {
+    "doi": "10.1093/cid/ciaa344",
+    "requested_doi": "10.1093/cid/ciaa344",
+    "paper_id": "10_1093_cid_ciaa344",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": false,
+    "fidelity": 1.0,
+    "human_request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB/desk/uploads/done/10_1093_cid_ciaa344.json"
+  }
+}

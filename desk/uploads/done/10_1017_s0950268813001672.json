@@ -1,0 +1,111 @@
+{
+  "requested_doi": "10.1017/s0950268813001672",
+  "doi": "10.1017/s0950268813001672",
+  "title": "Viral load dynamics in adult patients with A(H1N1)pdm09 influenza",
+  "status": "resolved",
+  "created_at": "2026-11-13T19:47:07Z",
+  "updated_at": "2026-11-14T15:27:15Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "content_validation_failed",
+    "download_blocked",
+    "no_source_found",
+    "unsupported_source"
+  ],
+  "attempts": [
+    {
+      "route": "jats_pmc",
+      "failure_type": "no_source_found",
+      "error": "no PMC XML with a body for PMC9151081 (Europe PMC or NCBI)"
+    },
+    {
+      "route": "jats_pmc_cloud",
+      "failure_type": "no_source_found",
+      "error": "no published-version PMC cloud XML found"
+    },
+    {
+      "route": "jats_pmc_oai",
+      "failure_type": "no_source_found",
+      "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+    },
+    {
+      "route": "pdf",
+      "fidelity": 0.889,
+      "chars": 18631,
+      "source_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/8A9A3AEB0BF5F3B9602F1A14F745F77D/S0950268813001672a.pdf/div-class-title-viral-load-dynamics-in-adult-patients-with-a-h1n1-pdm09-influenza-div.pdf",
+      "issues": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        },
+        {
+          "code": "FIDELITY",
+          "severity": "error",
+          "message": "only 89% of abstract sentences survive verbatim; the screener will reject quotes from damaged text"
+        }
+      ],
+      "failure_type": "content_validation_failed"
+    },
+    {
+      "route": "pdf",
+      "failure_type": "download_blocked",
+      "error": "HTTP 403 from https://europepmc.org/articles/PMC9151081?pdf=render"
+    },
+    {
+      "route": "publisher_pdf",
+      "failure_type": "unsupported_source",
+      "error": "ValueError: dataset URL must use HTTPS on a supported public repository host"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "SUMMARY The dynamics of influenza A viral load in respiratory samples collected from adult A(H1N1)pdm09 influenza patients were investigated. Three respiratory specimens were obtained every 2-4 days and clinical findings were recorded at the time each specimen was collected. A total of 105 serial specimens were collected from 35 patients. Viral clearance was more rapid in patients aged 15-29 years than patients aged 30-49 years (P < 0.01) or \u2265 50 years (P < 0.01). Hospitalized patients showed slow viral clearance compared to outpatients (P < 0.01). Resolution of cough and headache was correlated with viral load reduction in respiratory specimens. Viral shedding was found in 17 patients (48.6%) 5 days after symptom onset. Time to hospital visit after symptom onset was significantly correlated with prolonged viral shedding (odds ratio 9.0, 95% confidence interval 1.56-51.87, P = 0.01). These findings will contribute to infection control aspects with respect to managing patients with influenza virus infections.",
+  "authors": [
+    "Noh",
+    "Song",
+    "Hwang",
+    "Choi",
+    "Heo",
+    "Cheong",
+    "Kim"
+  ],
+  "published_date": "2013-07-18",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision).",
+  "last_submission": {
+    "provided_by": "FN",
+    "provided_at": "2026-11-13T21:27:25Z",
+    "declared_version": "published",
+    "filename": "133.pdf",
+    "source_hash": "sha256:bc05cf59cc8a1b48e04437d600dae6f2f826f424fa5c96716152e7c4c59e5728",
+    "source_pdf": "uploads/rejected/10_1017_s0950268813001672-bc05cf59cc8a1b48.pdf",
+    "identity": "doi_and_title",
+    "doi_pdf_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "validation_issues": [
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      },
+      {
+        "code": "FIDELITY",
+        "severity": "error",
+        "message": "only 89% of abstract sentences survive verbatim; the screener will reject quotes from damaged text"
+      }
+    ]
+  },
+  "prepared": {
+    "doi": "10.1017/s0950268813001672",
+    "paper_id": "10_1017_s0950268813001672",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.1017/s0950268813001672",
+    "version_checks": []
+  }
+}

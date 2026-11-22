@@ -1,0 +1,95 @@
+{
+  "requested_doi": "10.1093/cid/ciq028",
+  "doi": "10.1093/cid/ciq028",
+  "title": "Serial intervals and the temporal distribution of secondary infections within households of 2009 pandemic influenza A (H1N1): implications for influenza control recommendations",
+  "status": "resolved",
+  "created_at": "2026-11-13T19:36:51Z",
+  "updated_at": "2026-11-13T21:20:39Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "download_blocked",
+    "no_source_found"
+  ],
+  "attempts": [
+    {
+      "route": "jats_pmc",
+      "failure_type": "no_source_found",
+      "error": "no PMC XML with a body for PMC3106264 (Europe PMC or NCBI)"
+    },
+    {
+      "route": "jats_pmc_cloud",
+      "failure_type": "no_source_found",
+      "error": "no published-version PMC cloud XML found"
+    },
+    {
+      "route": "jats_pmc_oai",
+      "failure_type": "no_source_found",
+      "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+    },
+    {
+      "route": "pdf",
+      "failure_type": "download_blocked",
+      "error": "HTTP 403 from https://academic.oup.com/cid/article-pdf/52/suppl_1/S123/20910447/ciq028.pdf"
+    },
+    {
+      "route": "pdf",
+      "failure_type": "download_blocked",
+      "error": "HTTP 403 from https://europepmc.org/articles/PMC3106264?pdf=render"
+    },
+    {
+      "route": "publisher_pdf",
+      "failure_type": "download_blocked",
+      "error": "ValueError: HTTP 403 from https://doi.org/10.1093/cid/ciq028"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "A critical issue during the 2009 influenza A (H1N1) pandemic was determining the appropriate duration of time individuals with influenza-like illness (ILI) should remain isolated to reduce onward transmission while limiting societal disruption. Ideally this is based on knowledge of the relative infectiousness of ill individuals at each point during the course of the infection. Data on 261 clinically apparent pH1N1 infector-infectee pairs in households, from 7 epidemiological studies conducted in the United States early in 2009, were analyzed to estimate the distribution of times from symptom onset in an infector to symptom onset in the household contacts they infect (mean, 2.9 days, not correcting for tertiary transmission). Only 5% of transmission events were estimated to take place >3 days after the onset of clinical symptoms among those ill with pH1N1 virus. These results will inform future recommendations on duration of isolation of individuals with ILI.",
+  "authors": [
+    "Donnelly",
+    "Finelli",
+    "Cauchemez",
+    "Olsen",
+    "Doshi",
+    "Jackson",
+    "Kennedy",
+    "Kamimoto",
+    "Marchbanks",
+    "Morgan",
+    "Patel",
+    "Swerdlow",
+    "Ferguson",
+    ""
+  ],
+  "published_date": "2011-01-01",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision).",
+  "last_submission": {
+    "provided_by": "FN",
+    "provided_at": "2026-11-13T21:20:28Z",
+    "declared_version": "published",
+    "filename": "067.pdf",
+    "source_hash": "sha256:34ec948c9eaa518166568d9f3d536fe818b4ebd94fe2736707cd3cf518c29dc1",
+    "source_pdf": "10_1093_cid_ciq028/human/34ec948c9eaa5181.pdf",
+    "identity": "doi_and_title",
+    "doi_pdf_pages": [
+      1
+    ],
+    "validation_issues": [
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      }
+    ]
+  },
+  "prepared": {
+    "doi": "10.1093/cid/ciq028",
+    "requested_doi": "10.1093/cid/ciq028",
+    "paper_id": "10_1093_cid_ciq028",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": false,
+    "fidelity": 1.0,
+    "human_request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB/desk/uploads/done/10_1093_cid_ciq028.json"
+  }
+}

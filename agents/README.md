@@ -12,7 +12,7 @@ desk/queue/<paper>.json
         │      → desk/inbox/<paper>/
         ▼
  screening/   decide eligibility and whether extraction is possible; map the OPKC fields
-        │      → desk/runs/<run>/NNN.json  (record + portable, hashed evidence bundle)
+        │      → desk/runs/<run>/<paper_id>.json  (record + portable, hashed evidence bundle)
         ▼
  action/      turn a screened source table into exact KB row changes, check them, ask a person
         │      → approved, journalled write to KB/opkc/opkc.csv
@@ -35,13 +35,13 @@ The messages between agents follow two shared contracts in [`schemas/`](schemas/
 - **Retrieval → screening:** screening calls `retrieval/tool.py` as a command for
   `prepare` and `acquire`. The two stages never import each other's code. Prepared
   papers live in `desk/inbox/`.
-- **Screening → action:** each desk entry `desk/runs/<run>/NNN.json` holds the
+- **Screening → action:** each desk entry `desk/runs/<run>/<paper_id>.json` holds the
   screening record and a hashed evidence bundle (paper text and selected data files).
   Action starts manually and refuses records whose review or recovery is pending.
 - **Shared contract:** all three read `KB/opkc/schema.json` (41 columns and the field
   vocabulary) and the shared helpers in `KB/opkc/` (`handoff.py`, `interpretation.py`,
   `store.py`).
-- **People:** curators add papers to `desk/queue/`, supply PDFs in `desk/upload/`,
+- **People:** curators add papers to `desk/queue/`, supply PDFs in `desk/uploads/`,
   answer screening questions, and approve or reject each KB change.
 
 ## Run one OPKC paper

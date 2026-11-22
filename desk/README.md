@@ -7,11 +7,14 @@ in [`../KB/opkc/`](../KB/opkc/).
 | Folder | What goes here | Who writes it | In Git? |
 | --- | --- | --- | --- |
 | `queue/` | One `<paper_id>.json` per paper to screen: `{"doi": "...", "title": "..."}` (`title` and `url` optional) | Curators, or any agent proposing papers | Yes |
-| `inbox/` | Prepared papers: `papers.json`, `<paper_id>/<paper_id>.meta.json`, plus `paper.md`, `source.*` and `data/` | Retrieval | Metadata only |
-| `inbox/full_text_requests/` | Open requests for a PDF that could not be retrieved automatically | Retrieval | Yes |
-| `inbox/human_submissions/` | Curator PDFs after they are matched and checked | Retrieval `submit-dir` | No |
-| `upload/` | PDFs curators drop in to answer a request | Curators | No |
-| `runs/<run>/` | Screening results (`NNN.json`, `summary.json`), task reports and action status | Screening and action | No |
+| `inbox/` | Prepared papers: `papers.json`, `<paper_id>/<paper_id>.meta.json`, plus `paper.md`, `source.*`, `data/` and accepted human PDFs in `human/<sha16>.pdf` | Retrieval | Metadata only |
+| `uploads/` | PDFs curators drop in as `<paper_id>.pdf` (see its README) | Curators | No (PDFs) |
+| `uploads/open/` | One request `<paper_id>.json` per paper still waiting for a PDF | Retrieval | Yes |
+| `uploads/done/` | Resolved requests (and the original dropped PDF) | Retrieval `submit-dir` | Requests only |
+| `uploads/rejected/` | Snapshots of submitted PDFs that failed validation | Retrieval `submit-dir` | No |
+| `inbox/full_text_requests/` | Only two leftover PDFs (`008.pdf`, `091.pdf`, papers with no request) until the curator decides | Nobody | No |
+| `status.csv`, `status.md` | Generated: one retrieval-status row per queued paper, and the list of PDFs still owed | `scripts/desk_status.py` | No |
+| `runs/<run>/` | `<paper_id>.json` per paper, `data/`, `evidence/` and `reports/` (summary, index, task files) | Screening and action | No |
 
 Paper PDFs, full text (`paper.md`, `source.*`), downloaded data and run results
 stay on disk and are never committed.
@@ -34,12 +37,24 @@ python agents/screening/run_desk.py
 
 ## Supply a PDF for a request
 
-List open requests with `python agents/retrieval/tool.py requests`. Put the PDFs in
-`upload/`, then run:
+`status.md` lists the PDFs still owed, and `uploads/open/` holds the requests. Drop
+each PDF into `uploads/` as `<paper_id>.pdf`, then run:
 
 ```sh
 python agents/retrieval/tool.py submit-dir --provided-by "Your Name" --version published
 ```
+
+## Migrating an existing checkout (cluster)
+
+The layout above replaced numbered run entries, `upload/`, `inbox/human_submissions/`
+and the mixed `inbox/full_text_requests/`. `scripts/migrate_desk_layout.py` converts a
+checkout in place and is safe to run twice. Do it in this order:
+
+1. Commit and push the migrated tracked files from the checkout where it was applied.
+2. On the cluster: `git pull`.
+3. Immediately run `.venv/bin/python scripts/migrate_desk_layout.py --apply`.
+4. No cluster job may run between the pull and the migration. Check `squeue` first,
+   because the script cannot see SLURM jobs.
 
 ## Moving an existing checkout to `desk/`
 

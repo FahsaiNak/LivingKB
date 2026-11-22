@@ -1,0 +1,102 @@
+{
+  "requested_doi": "10.1128/cvi.00229-08",
+  "doi": "10.1128/cvi.00229-08",
+  "title": "Kinetics of decline of maternal measles virus-neutralizing antibodies in sera of infants in France in 2006",
+  "status": "resolved",
+  "created_at": "2026-11-13T19:39:42Z",
+  "updated_at": "2026-11-13T22:27:50Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "download_blocked",
+    "no_source_found",
+    "unsupported_source"
+  ],
+  "attempts": [
+    {
+      "route": "jats_pmc",
+      "failure_type": "no_source_found",
+      "error": "no PMC XML with a body for PMC2593172 (Europe PMC or NCBI)"
+    },
+    {
+      "route": "jats_pmc_cloud",
+      "failure_type": "no_source_found",
+      "error": "no published-version PMC cloud XML found"
+    },
+    {
+      "route": "jats_pmc_oai",
+      "failure_type": "no_source_found",
+      "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+    },
+    {
+      "route": "pdf",
+      "failure_type": "download_blocked",
+      "error": "HTTP 403 from http://intl-cvi.asm.org/cgi/reprint/15/12/1845.pdf"
+    },
+    {
+      "route": "pdf",
+      "failure_type": "download_blocked",
+      "error": "HTTP 403 from https://europepmc.org/articles/PMC2593172?pdf=render"
+    },
+    {
+      "route": "publisher_pdf",
+      "failure_type": "unsupported_source",
+      "error": "ValueError: dataset URL must use HTTPS on a supported public repository host"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "The optimal age for measles vaccination is an important health issue, since maternal antibodies may neutralize the vaccine antigen before a specific immune response develops, while delaying vaccination may increase the risk of complicated diseases in infants. However, measles vaccination impacts the duration of protection afforded by transplacental transfer of maternal antibodies: vaccination-induced maternal antibodies disappear faster than disease-induced antibodies. In order to maintain protection against measles in infants, it is important to monitor the dynamics of this phenomenon in vaccinated populations. To assess the current situation in France, a multicenter, prospective seroepidemiological study was conducted in seven French hospitals between October 2005 and January 2007. Maternal measles antibody concentrations from 348 infants 0 to 15 months old were measured using the plaque reduction neutralization assay. Geometric mean concentrations and the percentage of infants with maternal measles antibody concentrations above the protection threshold (>or=120 mIU/ml) were assessed according to age. Results show that after more than 20 years of routine measles vaccination in France, maternal measles-neutralizing antibodies decrease dramatically in French infants by 6 months of age, from 1,740 mIU/ml for infants 0 to 1 month old to 223 mIU/ml for infants 5 to 6 months old, and that 90% of infants are not protected against measles after 6 months of age. Infant protection against measles could be optimized both by increasing herd immunity through an increased vaccine coverage and by lowering the age of routine vaccination from 12 to 9 months.",
+  "authors": [
+    "Gagneur",
+    "Pinquier",
+    "Aubert",
+    "Balu",
+    "Brissaud",
+    "De Pontual",
+    "Gras Le Guen",
+    "Hau-Rainsard",
+    "Mory",
+    "Picherot",
+    "Stephan",
+    "Cohen",
+    "Caulin",
+    "Soubeyrand",
+    "Reinert"
+  ],
+  "published_date": "2008-09-24",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision).",
+  "last_submission": {
+    "provided_by": "FN",
+    "provided_at": "2026-11-13T22:27:08Z",
+    "declared_version": "published",
+    "filename": "082.pdf",
+    "source_hash": "sha256:2a5b8841da0c3a20f45bdeb458e238a8527ebff9ea6923a816421325e522b93a",
+    "source_pdf": "10_1128_cvi_00229_08/human/2a5b8841da0c3a20.pdf",
+    "identity": "doi_and_title",
+    "doi_pdf_pages": [
+      1
+    ],
+    "validation_issues": [
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      },
+      {
+        "code": "FIDELITY_APPROXIMATE",
+        "severity": "warning",
+        "message": "1 of 8 abstract sentences match only approximately (reference abstract worded differently, or minor conversion damage)"
+      }
+    ]
+  },
+  "prepared": {
+    "doi": "10.1128/cvi.00229-08",
+    "requested_doi": "10.1128/cvi.00229-08",
+    "paper_id": "10_1128_cvi_00229_08",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": false,
+    "fidelity": 1.0,
+    "human_request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB/desk/uploads/done/10_1128_cvi_00229_08.json"
+  }
+}

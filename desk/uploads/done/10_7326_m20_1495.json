@@ -1,0 +1,112 @@
+{
+  "requested_doi": "10.7326/m20-1495",
+  "doi": "10.7326/m20-1495",
+  "title": "Variation in False-Negative Rate of Reverse Transcriptase Polymerase Chain Reaction-Based SARS-CoV-2 Tests by Time Since Exposure",
+  "status": "resolved",
+  "created_at": "2026-11-13T19:25:52Z",
+  "updated_at": "2026-11-13T21:15:27Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "download_blocked",
+    "no_source_found",
+    "unsupported_source",
+    "wrong_version"
+  ],
+  "attempts": [
+    {
+      "route": "jats_pmc",
+      "failure_type": "no_source_found",
+      "error": "no PMC XML with a body for PMC7240870 (Europe PMC or NCBI)"
+    },
+    {
+      "route": "jats_pmc_cloud",
+      "failure_type": "no_source_found",
+      "error": "no published-version PMC cloud XML found"
+    },
+    {
+      "route": "jats_pmc_oai",
+      "failure_type": "no_source_found",
+      "error": "ValueError: PMC OAI cannotDisseminateFormat: The document is unsupported for the given prefix."
+    },
+    {
+      "route": "pdf",
+      "failure_type": "download_blocked",
+      "error": "HTTP 403 from https://europepmc.org/articles/PMC7240870?pdf=render"
+    },
+    {
+      "route": "pdf",
+      "fidelity": 0.067,
+      "chars": 10917,
+      "source_url": "https://www.medrxiv.org/content/medrxiv/early/2020/04/10/2020.04.07.20051474.full.pdf",
+      "issues": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        },
+        {
+          "code": "FIDELITY",
+          "severity": "error",
+          "message": "only 7% of abstract sentences survive verbatim; the screener will reject quotes from damaged text"
+        },
+        {
+          "code": "VERSION",
+          "severity": "error",
+          "message": "the open PDF is the preprint (the preprint 2020.04.07.20051474), not this journal version; retrieve the preprint DOI instead if that version is acceptable"
+        }
+      ],
+      "failure_type": "wrong_version"
+    },
+    {
+      "route": "publisher_pdf",
+      "failure_type": "unsupported_source",
+      "error": "ValueError: dataset URL must use HTTPS on a supported public repository host"
+    }
+  ],
+  "version_checks": [
+    {
+      "requested_doi": "10.7326/m20-1495",
+      "resolved_doi": "10.7326/m20-1495",
+      "provider": "medrxiv",
+      "relation": "published_version",
+      "revision": "v1",
+      "preprint_doi": "10.1101/2020.04.07.20051474",
+      "verified": true,
+      "evidence_url": "https://api.biorxiv.org/details/medrxiv/10.1101/2020.04.07.20051474"
+    }
+  ],
+  "reference_abstract": "Background Tests for severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) based on reverse transcriptase polymerase chain reaction (RT-PCR) are being used to rule out infection among high-risk persons, such as exposed inpatients and health care workers. It is critical to understand how the predictive value of the test varies with time from exposure and symptom onset to avoid being falsely reassured by negative test results. Objective To estimate the false-negative rate by day since infection. Design Literature review and pooled analysis. Setting 7 previously published studies providing data on RT-PCR performance by time since symptom onset or SARS-CoV-2 exposure using samples from the upper respiratory tract (n = 1330). Patients A mix of inpatients and outpatients with SARS-CoV-2 infection. Measurements A Bayesian hierarchical model was fitted to estimate the false-negative rate by day since exposure and symptom onset. Results Over the 4 days of infection before the typical time of symptom onset (day 5), the probability of a false-negative result in an infected person decreases from 100% (95% CI, 100% to 100%) on day 1 to 67% (CI, 27% to 94%) on day 4. On the day of symptom onset, the median false-negative rate was 38% (CI, 18% to 65%). This decreased to 20% (CI, 12% to 30%) on day 8 (3 days after symptom onset) then began to increase again, from 21% (CI, 13% to 31%) on day 9 to 66% (CI, 54% to 77%) on day 21. Limitation Imprecise estimates due to heterogeneity in the design of studies on which results were based. Conclusion Care must be taken in interpreting RT-PCR tests for SARS-CoV-2 infection-particularly early in the course of infection-when using these results as a basis for removing precautions intended to prevent onward transmission. If clinical suspicion is high, infection should not be ruled out on the basis of RT-PCR alone, and the clinical and epidemiologic situation should be carefully considered. Primary funding source National Institute of Allergy and Infectious Diseases, Johns Hopkins Health System, and U.S. Centers for Disease Control and Prevention.",
+  "authors": [
+    "Kucirka",
+    "Lauer",
+    "Laeyendecker",
+    "Boon",
+    "Lessler"
+  ],
+  "published_date": "2020-05-13",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision).",
+  "last_submission": {
+    "provided_by": "FN",
+    "provided_at": "2026-11-13T21:15:19Z",
+    "declared_version": "published",
+    "filename": "017.pdf",
+    "source_hash": "sha256:a893b95bfb75c0563d044ae63292f52bcec2ded69ea5fe0f4695cc69aae5b716",
+    "source_pdf": "10_7326_m20_1495/human/a893b95bfb75c056.pdf",
+    "identity": "doi_and_title",
+    "doi_pdf_pages": [
+      1
+    ],
+    "validation_issues": []
+  },
+  "prepared": {
+    "doi": "10.7326/m20-1495",
+    "requested_doi": "10.7326/m20-1495",
+    "paper_id": "10_7326_m20_1495",
+    "delivered": true,
+    "route": "human_pdf",
+    "status": "prepared",
+    "cached": false,
+    "fidelity": 0.933,
+    "human_request_file": "/Users/fana6609/Cowork/agentic-workflow/LivingKB/desk/uploads/done/10_7326_m20_1495.json"
+  }
+}

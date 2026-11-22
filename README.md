@@ -46,7 +46,7 @@ flowchart TB
         Check["Deterministic verification and label derivation;<br/>Critic challenge and owner defense when needed"]
         Gate{"Supported decision?"}
         Pending["Pending recovery or curator review;<br/>DE-NEA also queues a data-request task"]
-        Record[("Desk NNN.json envelope + summary.json<br/>screening record, field mappings, acquisition report,<br/>portable hashed paper + selected artifact bundle")]
+        Record[("Desk &lt;paper_id&gt;.json envelope + reports/summary.json<br/>screening record, field mappings, acquisition report,<br/>portable hashed paper + selected artifact bundle")]
         Plan --> Owners --> Inspect --> Sources --> Check --> Gate
         Check -->|targeted recovery; bounded retries| Plan
         Gate -->|resolved| Record
@@ -145,7 +145,7 @@ extracted by `agents/action/`.
 | Input and preparation | The desk receives the DOI. Retrieval resolves supported version relationships, reuses a validated cached paper or retrieves/converts a full-text source. Missing full text becomes a human PDF request. | The paper ID is `10_1038_s41564_022_01105_z`; prepared text and metadata live in the chosen inbox. |
 | Data acquisition | Locator tools discover and download paper-linked data. A retained snapshot reports 78 data-candidate artifacts and 79 total source artifacts. Counts describe acquisition, not verified OPKC rows. | Hashed artifacts and the acquisition report. A selected worksheet is `data_samples`, with `Ind`, `Time`, and `Saliva_Ct` mapped as individual, time, and measurement columns. |
 | Screening | Reader, Locator and Librarian establish facts; source inspection, provenance, reconciliation and source review feed deterministic rules and Critic review. | The retained local desk result is screening-record version `1.6`, label `DE`, with all nine essential fields present. Its KB coverage is **creation mode: not assessed**, because no target index was supplied. |
-| Handoff | The desk writes the record, preparation and acquisition report to `NNN.json`; action is started separately. | New desk runs emit portable hashed evidence. Historical JSON needs an export using the original inbox/artifacts; JSON alone is insufficient. |
+| Handoff | The desk writes the record, preparation and acquisition report to `<paper_id>.json`; action is started separately. | New desk runs emit portable hashed evidence. Historical JSON needs an export using the original inbox/artifacts; JSON alone is insufficient. |
 | Recommendation | Action must inspect the actual configured CSV rather than treating creation-mode `DE` as proof of novelty. | The original populated snapshot contained **2,802 `Ke2022` rows** for this DOI; the active target is now empty. Coverage is determined from the actual target, not that backup or the old creation-mode label. |
 | Decision | Check whether the selected measurements are already represented and whether the paper establishes a correction or additional data. | `no_action` is appropriate if coverage and values are already correct; `revise` requires a supported old/new difference. Source-backed table extraction is supported; ambiguous mappings, unsupported joins and figure digitization remain explicit unresolved work. |
 | KB update | A supported extraction plan produces exact row operations, with source-cell provenance, for independent verification and human review. | Approved recruitment/revision can execute through the journaled writer. This retained example was not re-extracted: its source paths are historical, and assay/column correspondence still needs checking. |
@@ -153,7 +153,7 @@ extracted by `agents/action/`.
 The committed historical screening input for this paper is
 [agents/action/tests/fixtures/screening_outputs/000.json](agents/action/tests/fixtures/screening_outputs/000.json),
 a historical screening-record `1.4` snapshot. A locally retained
-`desk/runs/opkc_v3/000.json` contains the `1.6` result described above;
+`desk/runs/opkc_v3/10_1038_s41564_022_01105_z.json` contains the `1.6` result described above;
 run outputs are ignored by Git and may be absent in another checkout. Historical
 records retain their original vocabulary version; sharing a schema does not
 retroactively re-screen them.
@@ -161,7 +161,7 @@ retroactively re-screen them.
 ## Shared desk
 
 Papers move through [`desk/`](desk/README.md) at the repository root: `queue/` holds one
-JSON per paper to screen, `inbox/` the prepared papers, `upload/` curator PDFs and
+JSON per paper to screen, `inbox/` the prepared papers, `uploads/` curator PDFs and
 `runs/` screening results. Every stage defaults to these folders. Git tracks the
 queue and paper metadata only; PDFs, full text, data and runs stay on disk.
 
@@ -223,7 +223,7 @@ use one generic envelope or share one schema-version number.
 | Component | Reads | Writes | Implementation |
 | --- | --- | --- | --- |
 | Retrieval preparation/acquisition | DOI/URL, inbox, public sources and HTTP cache | Validated paper text/metadata/source files, data artifacts and acquisition reports | [agents/retrieval/tool.py](agents/retrieval/tool.py), [preparation.py](agents/retrieval/core/preparation.py), [data_graph.py](agents/retrieval/data_graph.py) |
-| Screening desk and graph | Prepared inbox, acquired previews, shared contract, optional declared KB index | `NNN.json`, `summary.json`, `run_configuration.json`, task/report files; embedded screening record | [run_desk.py](agents/screening/run_desk.py), [desk_graph.py](agents/screening/desk_graph.py), [screener_graph.py](agents/screening/screener_graph.py) |
+| Screening desk and graph | Prepared inbox, acquired previews, shared contract, optional declared KB index | `<paper_id>.json` entries; `reports/` with `summary.json`, `run_configuration.json`, task/report files; embedded screening record | [run_desk.py](agents/screening/run_desk.py), [desk_graph.py](agents/screening/desk_graph.py), [screener_graph.py](agents/screening/screener_graph.py) |
 | Action, full mode | Screening envelope, available paper text or reconstructed evidence, shared target CSV, shared contract and derived target-KB index | Extraction reports, candidate row diffs, checkpoints, approved source-backed insertions/revisions and receipts | [run_maintenance.py](agents/action/run_maintenance.py), [maintain_graph.py](agents/action/maintain_graph.py), [database.py](agents/action/agent/database.py) |
 | Human | Full-text requests, screening questions and proposed KB diffs | Supplied PDFs, curator decisions and action approvals/rejections | Retrieval submission tools; screening `--interactive`; action approval/resume commands |
 | Monitor/release | Future source watches and approved changes | Future refreshed indexes, release artifacts, changelog and provenance bundle | Not implemented |

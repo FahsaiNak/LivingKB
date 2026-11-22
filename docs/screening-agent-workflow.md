@@ -57,11 +57,11 @@ Every converted text must pass validation before screening sees it:
 
 Scanned PDFs whose OCR text layer the Markdown converter skips fall back to plain text extraction.
 
-A paper that cannot be prepared becomes `awaiting_full_text` (with a request under `<inbox>/full_text_requests/`) or `preparation_failed`; it never receives a fabricated scientific decision.
+A paper that cannot be prepared becomes `awaiting_full_text` (with a request under `desk/uploads/open/`) or `preparation_failed`; it never receives a fabricated scientific decision.
 
 ### Human-supplied PDFs
 
-`agents/retrieval/tool.py submit-pdf` imports one PDF for a pending request; `submit-dir` imports a folder. Filenames are only hints (desk entry number `NNN.pdf` with `--run-dir`, or a paper-id filename); a PDF is matched to the pending request whose identity it carries:
+`agents/retrieval/tool.py submit-pdf` imports one PDF for a pending request; `submit-dir` imports a folder. Filenames are only hints (preferably `<paper_id>.pdf`; a desk entry number `NNN.pdf` with `--run-dir` also works); a PDF is matched to the pending request whose identity it carries:
 
 - **Identity:** the requested title on the first two pages, plus the DOI anywhere in the PDF. When the PDF prints no DOI (older papers, scans), the first author's surname (from the request or OpenAlex) is required instead (`identity: title_and_first_author`, `IDENTITY_NO_DOI` warning). Title matching tolerates scan confusables (l/I/1, O/0).
 - **Book chapters:** a whole-book PDF named for a chapter request has the chapter cut out using its printed page range (OpenAlex) mapped through the printed page numbers, or `--chapter-pages KEY=START-END`. The chapter title must open the first extracted page.
@@ -180,10 +180,10 @@ Recovery runs inside the screening loop, without a separate recovery agent or bu
 
 Each run writes two Markdown checklists, regenerated after every paper:
 
-- `human_tasks.md`: papers needing a person (curator review, author contact). Per paper: heading `## NNN · title`, DOI and entry links, the agent's label, rule and confidence, **Why it needs you**, **What the agent found** (deciding facts with owner and quote, missing fields, data sources), and **Actions** as checkboxes, including a one-of label decision.
+- `human_tasks.md`: papers needing a person (curator review, author contact). Per paper: heading `## <paper_id> · title`, DOI and entry links, the agent's label, rule and confidence, **Why it needs you**, **What the agent found** (deciding facts with owner and quote, missing fields, data sources), and **Actions** as checkboxes, including a one-of label decision.
 - `recovery_tasks.md`: papers with queued verification work. Per paper: the same header and findings, then per task a checklist (for figures: axes/units, measured points, individuals over time, digitizable) and an **Outcome** checklist.
 
-Ticked boxes survive regeneration (matched by entry number and checkbox text). Ticking a label does not record a decision in the run; decisions are recorded with `--interactive`. Regenerate for an existing run with `python agents/screening/core/task_report.py desk/runs/<run>`.
+Ticked boxes survive regeneration (matched by paper and checkbox text). Ticking a label does not record a decision in the run; decisions are recorded with `--interactive`. Regenerate for an existing run with `python agents/screening/core/task_report.py desk/runs/<run>`.
 
 ## Bounds, failures and persistence
 
@@ -197,13 +197,12 @@ Desk output directory:
 
 | Artifact | Contents |
 |---|---|
-| `run_configuration.json` | Models, budgets, KB mode and optional snapshot identity. |
-| `000.json`, … | Per entry: preparation outcome, screening record, acquisition outcome, error. |
-| `summary.json` | All desk rows. |
-| `human_tasks.md`, `recovery_tasks.md` | Per-paper checklists (above). |
-| `index.csv` | Readable per-entry index written by `scripts/index_run.py`; deliberately contains no reference labels. |
-| `index_with_human.csv` | Optional review copy (`index_run.py --human-labels`) adding `human_label` and `derived_matches_human`. Never an input to a run. |
-| `label_disagreements.md` | Optional curator review (`scripts/label_disagreements.py`): each final label that differs from the human label, with the rule, deciding evidence, data sources and a curator decision/comment section. |
+| `reports/run_configuration.json` | Models, budgets, KB mode and optional snapshot identity. |
+| `<paper_id>.json`, … | Per entry: preparation outcome, screening record, acquisition outcome, error. |
+| `reports/summary.json` | All desk rows. |
+| `reports/human_tasks.md`, `reports/recovery_tasks.md` | Per-paper checklists (above). |
+| `reports/index.csv` | Readable per-entry index written by `scripts/index_run.py`; deliberately contains no reference labels. |
+| `reports/index_with_human.csv` | Optional review copy (`index_run.py --human-labels`) adding `human_label` and `derived_matches_human`. Never an input to a run. |
 | `data/` | Paper-scoped acquired source files and manifests. |
 
 The prepared inbox holds `papers.json`, each `paper.md` with metadata and content identity, retained PDFs, human submissions and full-text requests. Screening records keep field evidence, source previews/reviews (including any visual inspection), provenance/coverage checks, source locations, extraction suggestions, tool logs, model usage, routing and debate traces.
@@ -260,4 +259,4 @@ Repository root: `/scratch/alpine/fana6609/ai-agents/LivingKB`.
 - Models and budgets: `agents/screening/config.py`; LLM backends: `agents/screening/core/llm.py`.
 - Vocabulary and record schema: `KB/opkc/schema.json`, `agents/schemas/screening_record.schema.json`.
 - Full-text preparation, human PDFs and validation: `agents/retrieval/core/preparation.py`, `agents/retrieval/core/human_fulltext.py`, `agents/retrieval/core/validate.py`, `agents/retrieval/core/convert.py`; CLI `agents/retrieval/tool.py`.
-- Run index and review files: `scripts/index_run.py` (`--human-labels`), `scripts/label_disagreements.py`.
+- Run index and review files: `scripts/index_run.py` (`--human-labels`).

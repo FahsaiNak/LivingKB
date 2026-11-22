@@ -1,0 +1,128 @@
+{
+  "requested_doi": "10.1097/qad.0000000000000953",
+  "doi": "10.1097/qad.0000000000000953",
+  "title": "The size of the expressed HIV reservoir predicts timing of viral rebound after treatment interruption",
+  "status": "resolved",
+  "created_at": "2026-11-13T19:40:08Z",
+  "updated_at": "2026-11-14T12:35:54Z",
+  "reason": "available full-text routes exhausted; see attempts",
+  "failure_types": [
+    "content_validation_failed",
+    "download_blocked",
+    "no_source_found",
+    "unsupported_source"
+  ],
+  "attempts": [
+    {
+      "route": "jats_pmc",
+      "fidelity": 0.417,
+      "chars": 43491,
+      "source_url": "PMC4840470",
+      "issues": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        },
+        {
+          "code": "FIDELITY",
+          "severity": "error",
+          "message": "only 42% of abstract sentences survive verbatim; the screener will reject quotes from damaged text"
+        },
+        {
+          "code": "AUTHOR_MANUSCRIPT",
+          "severity": "warning",
+          "message": "PMC supplied an author manuscript for this DOI, not publisher typeset full text"
+        }
+      ],
+      "failure_type": "content_validation_failed"
+    },
+    {
+      "route": "jats_pmc_cloud",
+      "failure_type": "no_source_found",
+      "error": "no published-version PMC cloud XML found"
+    },
+    {
+      "route": "jats_pmc_oai",
+      "fidelity": 0.417,
+      "chars": 43491,
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:4840470&metadataPrefix=pmc",
+      "issues": [
+        {
+          "code": "R2",
+          "severity": "warning",
+          "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+        },
+        {
+          "code": "FIDELITY",
+          "severity": "error",
+          "message": "only 42% of abstract sentences survive verbatim; the screener will reject quotes from damaged text"
+        },
+        {
+          "code": "AUTHOR_MANUSCRIPT",
+          "severity": "warning",
+          "message": "PMC supplied an author manuscript for this DOI, not publisher typeset full text"
+        }
+      ],
+      "failure_type": "content_validation_failed"
+    },
+    {
+      "route": "pdf",
+      "failure_type": "download_blocked",
+      "error": "HTTP 403 from https://europepmc.org/articles/PMC4840470?pdf=render"
+    },
+    {
+      "route": "publisher_pdf",
+      "failure_type": "unsupported_source",
+      "error": "ValueError: dataset URL must use HTTPS on a supported public repository host"
+    }
+  ],
+  "version_checks": [],
+  "reference_abstract": "Objectives Therapies to achieve sustained antiretroviral therapy-free HIV remission will require validation in analytic treatment interruption (ATI) trials. Identifying biomarkers that predict time to viral rebound could accelerate the development of such therapeutics. Design A pooled analysis of participants from six AIDS Clinical Trials Group ATI studies to identify predictors of viral rebound. Methods Cell-associated DNA (CA-DNA) and CA-RNA were quantified in pre-ATI peripheral blood mononuclear cell samples, and residual plasma viremia was measured using the single-copy assay. Results Participants who initiated antiretroviral therapy (ART) during acute/early HIV infection and those on a non-nucleoside reverse transcriptase inhibitor-containing regimen had significantly delayed viral rebound. Participants who initiated ART during acute/early infection had lower levels of pre-ATI CA-RNA (acute/early vs. chronic-treated: median <92 vs. 156 HIV-1 RNA copies/10 CD4 cells, P < 0.01). Higher pre-ATI CA-RNA levels were significantly associated with shorter time to viral rebound (\u22644 vs. 5-8 vs. >8 weeks: median 182 vs. 107 vs. <92 HIV-1 RNA copies/10 CD4 cells, Kruskal-Wallis P < 0.01). The proportion of participants with detectable plasma residual viremia prior to ATI was significantly higher among those with shorter time to viral rebound. Conclusion Higher levels of HIV expression while on ART are associated with shorter time to HIV rebound after treatment interruption. Quantification of the active HIV reservoir may provide a biomarker of efficacy for therapies that aim to achieve ART-free HIV remission.",
+  "authors": [
+    "Li",
+    "Etemad",
+    "Ahmed",
+    "Aga",
+    "Bosch",
+    "Mellors",
+    "Kuritzkes",
+    "Lederman",
+    "Para",
+    "Gandhi"
+  ],
+  "published_date": "2016-01-01",
+  "question": "Please provide this paper's full-text PDF, your name, and its version (published, author_manuscript, or the requested preprint revision).",
+  "last_submission": {
+    "provided_by": "FN",
+    "provided_at": "2026-11-13T21:23:52Z",
+    "declared_version": "published",
+    "filename": "090.pdf",
+    "source_hash": "sha256:57be88daf055914b23242cfd9d0a67bb4b7d1805e94f4f8d65834669675afa3c",
+    "source_pdf": "uploads/rejected/10_1097_qad_0000000000000953-57be88daf055914b.pdf",
+    "identity": "doi_and_title",
+    "doi_pdf_pages": [
+      1
+    ],
+    "validation_issues": [
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      },
+      {
+        "code": "FIDELITY",
+        "severity": "error",
+        "message": "only 33% of abstract sentences survive verbatim; the screener will reject quotes from damaged text"
+      }
+    ]
+  },
+  "prepared": {
+    "doi": "10.1097/qad.0000000000000953",
+    "paper_id": "10_1097_qad_0000000000000953",
+    "delivered": true,
+    "cached": true,
+    "requested_doi": "10.1097/qad.0000000000000953",
+    "version_checks": []
+  }
+}
