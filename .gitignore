@@ -16,6 +16,8 @@ doc/
 
 # Shared desk: track the queue and paper metadata; never paper PDFs, full text, data or runs.
 desk/runs/
+desk/status.csv
+desk/status.md
 desk/upload/*
 !desk/upload/.gitkeep
 desk/inbox/human_submissions/

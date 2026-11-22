@@ -4,6 +4,8 @@ import contextlib
 import io
 import json
 import re
+import sys
+from pathlib import Path
 
 from deps import REPO, ROOT, make_deps
 
@@ -72,6 +74,13 @@ def main():
                 from data_graph import run_acquisition
                 result = run_acquisition(deps, doi=args.doi, paper_id=args.paper_id)
         print(json.dumps(result))
+        if args.action == 'submit-dir':
+            try:
+                sys.path.insert(0, str(REPO))
+                from scripts.desk_status import write_status
+                write_status(Path(args.inbox).parent)
+            except Exception as exc:
+                print(f'warning: desk status report not written: {exc}', file=sys.stderr)
     except Exception as exc:
         print(json.dumps({'error':type(exc).__name__, 'message':str(exc), 'delivered':False}))
         return 1

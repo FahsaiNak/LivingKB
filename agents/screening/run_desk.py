@@ -90,6 +90,11 @@ def main():
     if pending:
         print(f"{pending} papers need a human-supplied full-text PDF. "
               f"List requests with: python retrieval/tool.py requests --inbox {args.inbox}")
+    try:
+        from scripts.desk_status import write_status
+        write_status(args.inbox.parent)
+    except Exception as exc:
+        print(f"warning: desk status report not written: {exc}", file=sys.stderr)
 
 
 if __name__ == '__main__':
