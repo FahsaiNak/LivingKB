@@ -1,7 +1,7 @@
 """Runs the real screening graph on the synthetic papers in tests/fixtures, with a scripted (mock)
 or live model. Used by the whole-workflow tests; not a user command."""
 import json
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from pathlib import Path
 
 from config import Config
@@ -39,7 +39,7 @@ def check_ollama(cfg):
     have |= {h.removesuffix(":latest") for h in have}
     tiers = list(cfg.models) if cfg.tiering else [cfg.default_tier]
     needed = {m for t in tiers for role, m in cfg.models[t].items()
-              if m and (cfg.backend != 'hybrid' or role != 'reader')}
+              if m}
     missing = sorted(m for m in needed if m not in have)
     if missing:
         raise SystemExit("Missing models. Run:\n" + "\n".join(f"  ollama pull {m}" for m in missing))
@@ -76,10 +76,8 @@ def update_shared_index(record, record_path, out_dir, interactive):
 def run(mode, paper_ids, out_dir, interactive=False, verbose=False,
         cfg=None, quiet=False):
     cfg = cfg or Config()
-    if mode not in {'mock', 'ollama', 'hybrid'}:
-        raise ValueError('mode must be mock, ollama or hybrid')
-    if mode != 'mock' and cfg.backend != mode:
-        cfg = replace(cfg, backend=mode)
+    if mode not in {'mock', 'ollama'}:
+        raise ValueError('mode must be mock or ollama')
     if mode != "mock":
         check_ollama(cfg)
     from screener_graph import screen_paper

@@ -18,7 +18,7 @@
 #   VERSION      default declared version for every PDF                   (default: published)
 #   PDF_DIR      folder of PDFs named <paper_id>.pdf (default: desk/uploads)
 #   RUN_NAME     run dir under desk/runs                     (default: opkc_all)
-#   MODE         ollama | hybrid; must match the original run             (default: ollama)
+#   MODE         ollama; must match the original run             (default: ollama)
 #   SCREEN       1 = also queue screening after preparation               (default: 1)
 #   SUBMIT_ONLY  1 = only run submit-dir, do not queue any Slurm jobs     (default: 0)
 # Any arguments are passed through to `agents/retrieval/tool.py submit-dir`.

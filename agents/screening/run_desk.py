@@ -22,8 +22,8 @@ from KB.opkc import desk_layout, store
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--mode', choices=['ollama', 'hybrid'], default='ollama',
-                    help='hybrid: NVIDIA Reader, local Ollama for other roles')
+    ap.add_argument('--mode', choices=['ollama'], default='ollama',
+                    help='local Ollama inference')
     ap.add_argument('--desk', type=Path, default=DESK/desk_layout.PAPERS, help='JSON or CSV paper list (default: %(default)s)')
     ap.add_argument('--inbox', type=Path, default=DESK/'inbox', help='prepared papers (default: %(default)s)')
     output = ap.add_mutually_exclusive_group()
@@ -33,7 +33,7 @@ def main():
     target = ap.add_mutually_exclusive_group()
     target.add_argument('--kb-index', type=Path, help='target KB index (default: KB/opkc/kb_index.csv)')
     target.add_argument('--creation', action='store_true', help='skip KB coverage checks and DAI explicitly')
-    ap.add_argument('--offline', action='store_true', help='acquisition uses cached responses; hybrid model inference still requires internet')
+    ap.add_argument('--offline', action='store_true', help='acquisition uses cached HTTP responses')
     ap.add_argument('--prepare-only', action='store_true', help='build the validated inbox without making model calls')
     ap.add_argument('--resume', action='store_true', help='resume the specified output run; preserve completed screening results')
     ap.add_argument('--reuse-preparation', type=Path, metavar='RUN_DIR',
@@ -61,7 +61,7 @@ def main():
                      'kb_index':str(args.kb_index.resolve()) if args.kb_index is not None else None,
                      'kb_snapshot_sha256':result['snapshot_sha256'] if args.kb_index is not None else None}
     if args.output.is_dir() and (any((args.output/n).exists() for n in ('run_configuration.json','summary.json')) or any(args.output.glob('[0-9][0-9][0-9].json'))):
-        ap.error(f'{args.output} uses the old run layout; run scripts/migrate_desk_layout.py --apply first')
+        ap.error(f'{args.output} uses the old run layout; choose a new run name or output directory')
     args.output.mkdir(parents=True,exist_ok=True)
     (args.output/desk_layout.REPORTS).mkdir(exist_ok=True)
     config_path = args.output/desk_layout.REPORTS/'run_configuration.json'

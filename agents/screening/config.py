@@ -11,9 +11,7 @@ load_dotenv(Path(__file__).resolve().parents[2] / '.env', override=False)
 
 @dataclass
 class Config:
-    backend: str = 'ollama'          # hybrid sends Reader to NVIDIA
-    nvidia_max_tokens: int = 8192    # includes reasoning; separate from local num_predict
-    glm_reasoning_effort: str = 'low'  # bound hosted Reader latency; high/max are optional
+    backend: str = 'ollama'
     # tier -> role -> model tag. The Router picks the tier once per paper
     # ("model router in the harness"). The Critic is always a different family
     # from the Reader in the same tier.
@@ -45,12 +43,8 @@ class Config:
     num_predict: int = 2048          # bound each structured response
 
     def __post_init__(self):
-        if self.backend not in {'ollama', 'hybrid'}:
-            raise ValueError('backend must be ollama or hybrid')
-        if self.backend == 'hybrid':
-            self.models = {tier:{**roles, 'reader':'z-ai/glm-5.3-flash',
-                                'critic':'gpt-oss:20b'}
-                           for tier, roles in self.models.items()}
+        if self.backend != 'ollama':
+            raise ValueError('backend must be ollama')
 
     def model_for(self, role, tier):
         # figure_inspector is optional: None (or absent) disables visual figure checks.
@@ -61,4 +55,4 @@ class Config:
 
 # Rough parameter counts (billions) for a hardware-free cost proxy in mock runs.
 MODEL_SIZE_B = {"granite4.1:3b": 3, "qwen3:4b": 4, "qwen3:8b": 8, "gemma4:12b": 12, "gpt-oss:20b": 20,
-                "qwen3.8:latest": 27, "z-ai/glm-5.3-flash": 320, "deepseek-ai/deepseek-v4.1-flash": 552}
+                "qwen3.8:latest": 27}

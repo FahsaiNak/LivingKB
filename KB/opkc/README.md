@@ -1,17 +1,21 @@
 # Shared OPKC knowledge base
 
-This folder is the default OPKC target for retrieval, screening and action.
-It is outside the agent implementations so they inspect the same state.
+Retrieval, screening and action use this shared target so they inspect the same
+KB and field vocabulary.
 
-| File | Role | Owner |
-| --- | --- | --- |
-| `opkc.csv` | Authoritative working measurement rows | Approved action applications or deliberate curator updates |
-| `schema.json` | Canonical 41 columns, types, tiers and field vocabulary | Reviewed schema changes |
-| `kb_index.csv` | Paper/study index derived from actual CSV rows | `store.py`; do not edit separately |
-| `inspection/summary.json` | Row/study/DOI counts, missing values, type conflicts and hashes | `store.py`; do not edit separately |
-| `handoff.py` | Portable hashed full-text and selected-source evidence bundles | Screening export and action intake |
-| `interpretation.py` | Shared source/cohort contract and extraction-readiness checks; separate from measurement columns | Screening source reviews and action extraction |
-| `store.py` | Shared paths, deterministic index/inspection generation and freshness checks | Reusable infrastructure, with no LLM or evaluation-label dependency |
+| File | Workflow role |
+| --- | --- |
+| [opkc.csv](opkc.csv) | Authoritative measurement rows; currently headers with no data rows |
+| [schema.json](schema.json) | The 41 canonical columns, types, tiers, field guidance and ingestion policy |
+| [kb_index.csv](kb_index.csv) | Derived paper/study coverage; do not edit separately |
+| [inspection summary](inspection/summary.json) | Derived counts, missing values, type conflicts and content hashes |
+| [store.py](store.py) | Shared paths, index/inspection generation and freshness checks |
+| [handoff.py](handoff.py) | Hash-verified full text and selected source evidence |
+| [interpretation.py](interpretation.py) | Source/cohort interpretation and extraction-readiness checks |
+| [mappings.py](mappings.py) | Shared field-mapping validation |
+| [desk_layout.py](desk_layout.py) | Shared workspace path rules |
+
+## Refresh derived files
 
 From the repository root:
 
@@ -19,83 +23,50 @@ From the repository root:
 python KB/opkc/store.py
 ```
 
-The utility can also run by absolute path from any directory. It never rewrites
-`opkc.csv`. Generated metadata records source/schema/index SHA-256 hashes and UTC
-generation time. Each index entry also includes its source CSV hash, so even a
-measurement-only revision changes the index snapshot identity. Default retrieval/action index reads and the screening desk check
-freshness; approved central action revisions refresh it immediately. A header-only
-CSV produces an empty index. Missing/malformed headers or rows raise an error rather
-than replacing a good index with partial results. Historical value conflicts are
-reported, not silently converted. This does not replace scientific validation.
+The refresh never rewrites the authoritative CSV. It records hashes and generation
+time, and raises errors for malformed inputs rather than publishing a partial
+index. A header-only CSV produces an empty coverage index. Default runtime reads
+check freshness, and an approved central action update refreshes the derived files.
 
 ## Agent access
 
-- Retrieval's OPKC domain defaults to this `kb_index.csv`; `--kb-index` can override it.
-- Screening defaults to this index and loads `schema.json` for its essential-field
-  meanings. `--creation` deliberately disables coverage checks and DAI; it is
-  mutually exclusive with `--kb-index`.
-- Action defaults to this `opkc.csv` and `schema.json`. `OPKC_KB_PATH` and
-  `OPKC_SCHEMA_PATH` remain explicit overrides. Its default corpus lookup uses this
-  derived index, not frozen reference labels. A custom CSV does not inherit this
-  target's coverage; `OPKC_CORPUS_DIR` can explicitly select its own reference/index.
+- Retrieval uses the derived index to check known papers.
+- Screening uses the index and shared field guidance. `--creation` disables KB
+  coverage and DAI; `--kb-index PATH` selects a different index.
+- Action uses the authoritative CSV and schema. `OPKC_KB_PATH` and
+  `OPKC_SCHEMA_PATH` select custom targets. `OPKC_CORPUS_DIR` can explicitly select
+  reference/index data for a custom target; a custom CSV does not inherit central coverage.
 
-An `IN_KB` index entry means that measurement rows exist for the DOI/study. It does
-not establish that every dataset or measurement from the paper is already included.
-Titles/cohorts are left blank unless represented by a future explicit metadata
-source; generation does not import held-out evaluation labels or invent metadata.
+An index entry establishes existing measurement rows for a DOI/study, not complete
+coverage of every dataset in a paper. Inspection reports structural issues; it
+does not establish scientific correctness.
 
-## Shared vocabulary and identifiers
+## Shared vocabulary
 
-`schema.json` follows upstream OPKC's 41-column `STANDARD_SCHEMA`. The nine fields
-marked essential retain screening's evidence requirements, allowed derivations and
-counterexamples. Screening checks this subset; action can look up every canonical
-field. Agent message schemas remain separate because they represent different stages.
+Screening checks evidence for nine essential fields: `Pathogen`, `TimeDays`,
+`Biomarker`, `BiomarkerQuantity`, `AssayType`, `Units`, `DOI`, `IndivID` and
+`IndivSpecies`. Action uses the full canonical measurement schema.
 
-`IndivID` is study-local. Recruitment proposals derive
-`GlobalIndivID = StudyID + "_" + IndivID` only when both inputs are available.
-`GlobalInfectionID` is an infection counter within an individual, not a standalone
-dataset-wide infection key. Existing source IDs and measurements are preserved.
+`IndivID` retains a study-local identity. Recruitment derives
+`GlobalIndivID = StudyID + "_" + IndivID` when both values are available.
+`GlobalInfectionID` is a counter within an individual, not an independent global key.
+Vocabulary aliases guide source interpretation; they are not observed values or
+automatic proof of a column mapping. Time anchors and units need source evidence.
 
-`legacy_field_names` are proposal input compatibility mappings. Source aliases
-such as a table's `DOI` meaning day of illness are vocabulary hints, not automatic
-KB column mappings or observed data evidence.
+The schema's `version` is the shared release authority, currently `2.4.0`.
+New screening records use it for the report, vocabulary and accepted mappings.
+[The screening-record contract](../../agents/schemas/screening_record.schema.json)
+validates these fields; [action](../../agents/action/README.md) validates intake
+before extracting rows.
 
-## Storage boundaries
+## Applied changes
 
-Raw papers, downloads, model traces, proposals and checkpoints belong in their run
-folders. Frozen fixtures stay in their test/evaluation folders. Scratch demos use
-copies. The original CSV bytes were preserved during centralization, then backed up in
-`../backups/` before a deliberate curator reset. The active CSV now has zero data
-rows and all 41 canonical headers; backups are not decision inputs. The unused
-byte-identical action demo CSV was removed.
+Only approved, supported action plans update the CSV. The writer rechecks target,
+schema and source hashes and creates a journal with before/after snapshots and
+an immutable receipt. These application files are generated beside the target
+CSV; they do not exist before an application. Interrupted applications can be
+replayed with action's recovery command.
 
-Source-backed action applications now use a locked journal with approved hashes,
-before/after snapshots and immutable receipts in `.opkc.csv.applications/` beside
-the CSV. A pending application blocks another action writer; recovery completes
-CSV/derived metadata and can retry screening status. External edits must coordinate
-with this advisory lock. Publication and automated rollback remain open work in the
-[workflow audit](../../docs/unified-workflow-audit.md).
-
-The shared schema's `ingestion_policy` defines canonical measurement identity,
-identifier derivation, source time anchors, and new true/false/blank boolean values.
-Schema version 2.4.0 also governs semantic aliases, metadata header names,
-evidence-backed participant-ID annotation cleanup, missing observations and
-identical-observation collapse. These rules change no measurement columns.
-Original source terms, IDs and all contributing row references stay in provenance;
-normalization does not authorize invented quotations or conflicting observations.
-Historical `Detected`/`Unspecified` values are not silently migrated. Cell provenance
-and transformation details belong to the extraction/application artifacts, rather
-than new ad hoc measurement columns. See [action](../../agents/action/README.md).
-
-## Shared release version
-
-The `version` in `schema.json` is the shared release authority (currently
-`2.4.0`). Screening derives new records' `schema_version` from it, and records
-that same value in `schema_vocabulary.version` and accepted field mappings.
-The published screening-record schema validates agreement, and action derives
-its accepted versions from that schema. Historical `1.0`–`1.7` records remain
-readable without rewriting their versions.
-
-When releasing a new contract, update the KB version and the published
-screening-record schema together, retaining the supported historical rules.
-The producer/validator compatibility tests enforce that they agree.
+Paper text and downloaded data belong in the shared desk inbox; screening
+results and selected evidence belong in their run folders. Action proposals and
+checkpoints use its configured storage. See [the desk layout](../../desk/README.md#generated-workspace).

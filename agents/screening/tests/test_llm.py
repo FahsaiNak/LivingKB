@@ -299,6 +299,19 @@ def test_local_critic_has_room_for_full_paper(monkeypatch, role):
             return SimpleNamespace(message=SimpleNamespace(content='{}'),
                                    prompt_eval_count=1, eval_count=1)
     monkeypatch.setattr('ollama.Client', Client)
-    cfg = Config(backend='hybrid')
+    cfg = Config()
     OllamaLLM(cfg).complete(role, 'p1', 'system', 'user', {'type':'object'})
     assert requests[0]['options']['num_ctx'] == (65536 if role.startswith('critic') else 16384)
+
+
+def test_screening_config_supports_only_ollama():
+    with pytest.raises(ValueError,match='backend must be ollama'):
+        Config(backend='hybrid')
+
+
+def test_screening_factory_uses_local_backend(monkeypatch):
+    from core import llm
+    cfg=Config()
+    local=object()
+    monkeypatch.setattr(llm,'OllamaLLM',lambda actual:local if actual is cfg else None)
+    assert llm.create_llm(cfg) is local

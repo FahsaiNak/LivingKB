@@ -13,7 +13,7 @@
 #
 # Environment overrides:
 #   RUN_NAME     run dir under desk/runs              (default: <paper_id>-<UTC timestamp>)
-#   MODE         ollama | hybrid (hybrid needs NVIDIA_API_KEY in .env)   (default: ollama)
+#   MODE         ollama (local inference)   (default: ollama)
 #   KB_MODE      snapshot = check coverage against KB/opkc/kb_index.csv;
 #                creation = skip KB coverage checks                       (default: snapshot)
 #   INTERACTIVE  1 = answer curator questions and approve/reject in this terminal;
@@ -115,7 +115,7 @@ local = json.loads(os.environ['SCREEN_MODELS'])
 _post_init = config.Config.__post_init__
 def post_init(self):
     self.models = {'small': dict(local), 'large': dict(local)}
-    _post_init(self)   # hybrid still swaps in the hosted Reader
+    _post_init(self)
 config.Config.__post_init__ = post_init
 sys.argv = ['run_desk.py', *sys.argv[1:]]
 runpy.run_path('run_desk.py', run_name='__main__')

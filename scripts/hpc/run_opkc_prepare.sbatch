@@ -9,7 +9,7 @@
 #
 # Overrides (export before sbatch, or --export=ALL,VAR=value):
 #   RUN_NAME  output dir under desk/runs                       (default: opkc_all)
-#   MODE      ollama | hybrid. MUST match the screening job: the run's saved
+#   MODE      ollama. MUST match the screening job: the run's saved
 #             configuration (models, backend, KB mode) is checked on resume (default: ollama)
 #
 # KB mode: CREATION (no --kb-index). Re-submitting retries failed preparations and keeps the rest.

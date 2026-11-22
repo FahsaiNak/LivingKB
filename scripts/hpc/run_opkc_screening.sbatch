@@ -8,7 +8,7 @@
 #
 # Overrides (export before sbatch, or pass with --export=ALL,VAR=value):
 #   RUN_NAME      output dir name under desk/runs   (default: opkc_all)
-#   MODE          ollama | hybrid; must match the prepare job (hybrid needs NVIDIA_API_KEY in .env)
+#   MODE          ollama; must match the prepare job
 #                 (default: ollama)
 #   MAX_RESUBMITS times the job requeues itself when walltime runs out     (default: 4)
 #   DESK          desk JSON for a subset run (default: desk/opkc_papers.json)

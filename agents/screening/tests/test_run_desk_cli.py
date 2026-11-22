@@ -53,3 +53,10 @@ def test_custom_output_path_still_works(invoke,tmp_path):
     output=tmp_path/'custom/location'
     invoke('--output',str(output))
     assert (output/'reports/run_configuration.json').is_file()
+
+
+def test_screening_rejects_removed_hosted_mode(invoke,capsys):
+    with pytest.raises(SystemExit) as error:
+        invoke('--mode','hybrid')
+    assert error.value.code==2
+    assert "choose from 'ollama'" in capsys.readouterr().err

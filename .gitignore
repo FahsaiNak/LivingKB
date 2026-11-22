@@ -4,15 +4,15 @@ __pycache__/
 *.pyc
 agents/*/outputs/
 agents/retrieval/.cache/
-docs/local/
+/docs/
 .DS_Store
+.claude/
 outputs/
 doc/
 
 # Local API keys
 .env
 .env.*
-!.env.example
 
 # Shared desk: track the paper list and paper metadata; never paper PDFs, full text, data or runs.
 desk/runs/
@@ -28,3 +28,4 @@ desk/**/*.PDF
 desk/inbox/**/paper.md
 desk/inbox/**/source.*
 desk/inbox/**/versions/
+.superpowers/
