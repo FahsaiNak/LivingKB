@@ -6,7 +6,7 @@
 #   sbatch --dependency=afterok:$pid scripts/hpc/run_opkc_screening.sbatch
 #
 # Overrides: PROVIDED_BY (default FN), VERSION (default published), RUN_NAME (default opkc_all),
-# EXTRA_ARGS (extra submit-dir arguments, e.g. --version-override 072=author_manuscript).
+# EXTRA_ARGS (extra submit-dir arguments, e.g. --version-override 10_1016_xxx=author_manuscript, key = paper_id stem or DOI).
 
 #SBATCH --job-name=opkc-submit-pdfs
 #SBATCH --account=ucb535_asc5
@@ -27,8 +27,8 @@ LOG="$REPO/outputs/submit-dir-$(date +%Y%m%dT%H%M%S).json"
 cd "$REPO"
 echo "[$(date)] job ${SLURM_JOB_ID:-local}: submit-dir -> $LOG"
 # shellcheck disable=SC2086
-.venv/bin/python agents/retrieval/tool.py submit-dir --dir "$INBOX/full_text_requests/pdfs" \
-    --run-dir "$REPO/desk/runs/$RUN_NAME" --provided-by "${PROVIDED_BY:-FN}" \
+.venv/bin/python agents/retrieval/tool.py submit-dir --dir "$REPO/desk/uploads" \
+    --provided-by "${PROVIDED_BY:-FN}" \
     --version "${VERSION:-published}" --inbox "$INBOX" ${EXTRA_ARGS:-} > "$LOG"
 .venv/bin/python - "$LOG" <<'EOF'
 import json, sys

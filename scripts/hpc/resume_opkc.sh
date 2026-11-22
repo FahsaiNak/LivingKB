@@ -9,13 +9,14 @@
 # Usage (from anywhere):
 #   PROVIDED_BY='Your Name' scripts/hpc/resume_opkc.sh [--version-override KEY=VERSION ...]
 #
-# Example: entry 031 is an accepted manuscript, everything else is the published version:
-#   PROVIDED_BY='Your Name' scripts/hpc/resume_opkc.sh --version-override 031=author_manuscript
+# Example: one paper is an accepted manuscript, everything else is the published version
+# (KEY is a paper_id stem or a DOI):
+#   PROVIDED_BY='Your Name' scripts/hpc/resume_opkc.sh --version-override 10_1016_xxx=author_manuscript
 #
 # Environment overrides:
 #   PROVIDED_BY  name recorded as the PDF provider                        (required)
 #   VERSION      default declared version for every PDF                   (default: published)
-#   PDF_DIR      folder of PDFs (NNN.pdf = desk entry NNN)  (default: <inbox>/full_text_requests/pdfs)
+#   PDF_DIR      folder of PDFs named <paper_id>.pdf (default: desk/uploads)
 #   RUN_NAME     run dir under desk/runs                     (default: opkc_all)
 #   MODE         ollama | hybrid; must match the original run             (default: ollama)
 #   SCREEN       1 = also queue screening after preparation               (default: 1)
@@ -30,14 +31,14 @@ INBOX="$REPO/desk/inbox"
 export RUN_NAME=${RUN_NAME:-opkc_all}
 export MODE=${MODE:-ollama}
 VERSION=${VERSION:-published}
-PDF_DIR=${PDF_DIR:-$INBOX/full_text_requests/pdfs}
+PDF_DIR=${PDF_DIR:-$REPO/desk/uploads}
 SCREEN=${SCREEN:-1}
 SUBMIT_ONLY=${SUBMIT_ONLY:-0}
 RUN_DIR="$REPO/desk/runs/$RUN_NAME"
 
 : "${PROVIDED_BY:?set PROVIDED_BY='Your Name'}"
 [[ -d "$PDF_DIR" ]] || { echo "PDF folder not found: $PDF_DIR" >&2; exit 1; }
-[[ -f "$RUN_DIR/run_configuration.json" ]] || { echo "no existing run to resume: $RUN_DIR" >&2; exit 1; }
+[[ -f "$RUN_DIR/reports/run_configuration.json" || -f "$RUN_DIR/run_configuration.json" ]] || { echo "no existing run to resume: $RUN_DIR" >&2; exit 1; }
 
 cd "$REPO"
 mkdir -p outputs
@@ -45,7 +46,7 @@ LOG="outputs/submit-dir-$(date +%Y%m%dT%H%M%S).json"
 
 echo "[$(date)] submitting PDFs from $PDF_DIR (run=$RUN_NAME, default version=$VERSION)"
 STATUS=0
-"$PY" agents/retrieval/tool.py submit-dir --dir "$PDF_DIR" --run-dir "$RUN_DIR" \
+"$PY" agents/retrieval/tool.py submit-dir --dir "$PDF_DIR" \
     --provided-by "$PROVIDED_BY" --version "$VERSION" --inbox "$INBOX" "$@" \
     > "$LOG" || STATUS=$?
 
