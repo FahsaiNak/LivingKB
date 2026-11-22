@@ -47,12 +47,15 @@ def make_empty_kb(dest, header=None) -> Path:
     return dest
 
 
-def prepare_workspace(work_dir, real_kb=None) -> dict:
+def prepare_workspace(work_dir, real_kb=None, keep_existing=False) -> dict:
     """Create an empty KB under work_dir and return the environment that points the agent at it.
     OPKC_CORPUS_DIR is an empty folder, so the retrieval/screening corpus knows nothing.
-    The real KB is only read for its header, never written."""
+    The real KB is only read for its header, never written. An existing work KB is replaced by an
+    empty one unless keep_existing is set (the demo's second run builds on the first run's KB)."""
     work = Path(work_dir).resolve()
-    kb = make_empty_kb(work / "kb" / "opkc.csv", kb_header(real_kb))
+    kb = work / "kb" / "opkc.csv"
+    if not (keep_existing and kb.exists()):
+        make_empty_kb(kb, kb_header(real_kb))
     corpus = work / "no_corpus"
     corpus.mkdir(parents=True, exist_ok=True)
     return {
