@@ -5,7 +5,7 @@
 #   pid=$(sbatch --parsable --dependency=afterok:$jid scripts/hpc/run_opkc_submit_pdfs.sbatch)
 #   sbatch --dependency=afterok:$pid scripts/hpc/run_opkc_screening.sbatch
 #
-# Overrides: PROVIDED_BY (default FN), VERSION (default published), RUN_NAME (default opkc_all),
+# Overrides: PROVIDED_BY (default FN), VERSION (default published),
 # EXTRA_ARGS (extra submit-dir arguments, e.g. --version-override 10_1016_xxx=author_manuscript, key = paper_id stem or DOI).
 
 #SBATCH --job-name=opkc-submit-pdfs
@@ -21,7 +21,6 @@
 
 set -euo pipefail
 REPO=/scratch/alpine/fana6609/ai-agents/LivingKB
-RUN_NAME=${RUN_NAME:-opkc_all}
 INBOX="$REPO/desk/inbox"
 LOG="$REPO/outputs/submit-dir-$(date +%Y%m%dT%H%M%S).json"
 cd "$REPO"

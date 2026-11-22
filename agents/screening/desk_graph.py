@@ -169,7 +169,7 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
         rows = state['rows'] + [row]
         later = [old for old in map(previous_for, state['entries'][len(rows):]) if old]
         summary_path.write_text(json.dumps(rows + later, indent=2) + '\n')
-        write_task_files(output, rows)
+        write_task_files(output, rows + later)
         return {'rows':rows, 'index':state['index'] + 1}
 
     graph = StateGraph(DeskState)

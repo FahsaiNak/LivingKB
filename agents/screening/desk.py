@@ -27,7 +27,7 @@ def load_desk(path):
         data = json.loads(path.read_text())
         rows = data['papers'] if isinstance(data, dict) else data
         names = [None] * len(rows)
-    entries, seen = [], {}
+    entries, seen, seen_ids = [], {}, {}
     for row, name in zip(rows, names):
         doi = re.sub(r'^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)', '', row.get('doi', '').strip(), flags=re.I).lower()
         if doi and not re.fullmatch(r'10\.\d{4,9}/\S+', doi):
@@ -45,7 +45,13 @@ def load_desk(path):
             raise ValueError(f'duplicate desk DOI: {doi}{where}')
         seen[key] = name
         entry = {'doi':doi or None, 'title':row.get('title', ''), **({'url':url} if url else {})}
-        entries.append({**entry, 'paper_id':desk_layout.entry_id(entry, name)})
+        paper_id = desk_layout.entry_id(entry, name)
+        if paper_id in seen_ids:
+            first_key, first_name = seen_ids[paper_id]
+            where = f' (queue files {first_name} and {name})' if name else ''
+            raise ValueError(f'duplicate desk paper_id: {paper_id} ({first_key} and {key}){where}')
+        seen_ids[paper_id] = (key, name)
+        entries.append({**entry, 'paper_id':paper_id})
     return entries
 
 

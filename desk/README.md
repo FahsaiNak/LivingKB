@@ -69,6 +69,8 @@ mv screening/outputs/inbox desk/inbox
 mv screening/outputs/desk/* desk/runs/
 ```
 
+After moving, run `scripts/migrate_desk_layout.py` (dry run first, then `--apply`) to convert numbered runs and old upload folders.
+
 If they were stored with Git LFS and appear as small text placeholders, run
 `git lfs pull` on the old commit first, so the moved files are the real ones.
 

@@ -55,6 +55,8 @@ def main():
     configuration = {'screening':asdict(cfg),'kb_mode':'snapshot' if args.kb_index is not None else 'creation',
                      'kb_index':str(args.kb_index.resolve()) if args.kb_index is not None else None,
                      'kb_snapshot_sha256':result['snapshot_sha256'] if args.kb_index is not None else None}
+    if args.output.is_dir() and (any((args.output/n).exists() for n in ('run_configuration.json','summary.json')) or any(args.output.glob('[0-9][0-9][0-9].json'))):
+        ap.error(f'{args.output} uses the old run layout; run scripts/migrate_desk_layout.py --apply first')
     args.output.mkdir(parents=True,exist_ok=True)
     (args.output/desk_layout.REPORTS).mkdir(exist_ok=True)
     config_path = args.output/desk_layout.REPORTS/'run_configuration.json'

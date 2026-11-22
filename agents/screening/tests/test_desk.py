@@ -424,3 +424,40 @@ def test_resume_refuses_old_layout_run(tmp_path):
     out = tmp_path/'out'; out.mkdir(); (out/'summary.json').write_text('[]')
     with pytest.raises(ValueError, match='reports/summary.json'):
         run_desk(desk, tmp_path/'inbox', out, lambda *a, **k: pytest.fail('no'), None, resume=True)
+
+
+def test_resume_persist_keeps_ticks_of_papers_not_yet_reached(tmp_path):
+    desk = tmp_path/'desk.json'; desk.write_text(json.dumps([{'doi': '10.1000/one'}, {'doi': '10.1000/two'}]))
+    inbox = tmp_path/'inbox'; out = tmp_path/'out'
+    def screen(pid):
+        return {'label': {'status': 'DE-NEA', 'derived': 'DE-NEA'}, 'review': {'required': False, 'curator': None},
+                'human_tasks': [{'type': 'request_data', 'question': 'Contact the authors.'}]}
+    def first(doi):  # paper one is still awaiting its PDF, so resume re-processes it before reaching paper two
+        if doi.endswith('one'):
+            return {'doi': doi, 'delivered': False, 'status': 'awaiting_full_text', 'reason': 'PDF needed'}
+        return publish(inbox, pid='p2', doi=doi)
+    run_desk(desk, inbox, out, first, screen)
+    tasks = out/'reports/human_tasks.md'
+    assert tasks.read_text().count('- [ ] Send the data request') == 1
+    tasks.write_text(tasks.read_text().replace('- [ ] Send the data request', '- [x] Send the data request'))
+    seen = {}
+    def second(doi):
+        assert doi.endswith('one')
+        return publish(inbox, pid='p1', doi=doi)
+    def screen_one(pid):
+        seen['p1'] = True
+        return {'label': {'status': 'NA', 'derived': 'NA'}, 'review': {'required': False, 'curator': None}}
+    run_desk(desk, inbox, out, second, screen_one, resume=True)
+    assert seen and '- [x] Send the data request' in tasks.read_text()
+
+
+def test_desk_rejects_dois_mapping_to_the_same_paper_id(tmp_path):
+    for a, b in [('10.1000/x.v1', '10.1000/x.v2'), ('10.1000/a-b', '10.1000/a.b')]:
+        desk = tmp_path/'desk.json'; desk.write_text(json.dumps([{'doi': a}, {'doi': b}]))
+        try:
+            ids = {e['paper_id'] for e in load_desk(desk)}
+        except ValueError as exc:
+            assert 'duplicate desk paper_id' in str(exc) and a in str(exc) and b in str(exc)
+        else:
+            assert len(ids) == 2, (a, b)
+

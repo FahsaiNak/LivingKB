@@ -151,7 +151,7 @@ extracted by `agents/action/`.
 | KB update | A supported extraction plan produces exact row operations, with source-cell provenance, for independent verification and human review. | Approved recruitment/revision can execute through the journaled writer. This retained example was not re-extracted: its source paths are historical, and assay/column correspondence still needs checking. |
 
 The committed historical screening input for this paper is
-[agents/action/tests/fixtures/screening_outputs/000.json](agents/action/tests/fixtures/screening_outputs/000.json),
+[agents/action/tests/fixtures/screening_outputs/10_1038_s41564_022_01105_z.json](agents/action/tests/fixtures/screening_outputs/10_1038_s41564_022_01105_z.json),
 a historical screening-record `1.4` snapshot. A locally retained
 `desk/runs/opkc_v3/10_1038_s41564_022_01105_z.json` contains the `1.6` result described above;
 run outputs are ignored by Git and may be absent in another checkout. Historical

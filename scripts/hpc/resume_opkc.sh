@@ -38,7 +38,7 @@ RUN_DIR="$REPO/desk/runs/$RUN_NAME"
 
 : "${PROVIDED_BY:?set PROVIDED_BY='Your Name'}"
 [[ -d "$PDF_DIR" ]] || { echo "PDF folder not found: $PDF_DIR" >&2; exit 1; }
-[[ -f "$RUN_DIR/reports/run_configuration.json" || -f "$RUN_DIR/run_configuration.json" ]] || { echo "no existing run to resume: $RUN_DIR" >&2; exit 1; }
+[[ -f "$RUN_DIR/reports/run_configuration.json" ]] || { echo "no existing run to resume: $RUN_DIR" >&2; exit 1; }
 
 cd "$REPO"
 mkdir -p outputs

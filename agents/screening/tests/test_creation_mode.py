@@ -146,3 +146,15 @@ def test_runner_defaults_to_the_central_target_without_starting_models(tmp_path,
     expected = Path(__file__).resolve().parents[3] / 'KB/opkc/kb_index.csv'
     assert config['kb_mode'] == 'snapshot' and config['kb_index'] == str(expected)
     assert config['kb_snapshot_sha256']
+
+
+@pytest.mark.parametrize('stale', ['run_configuration.json', 'summary.json', '000.json'])
+def test_runner_refuses_old_layout_output(tmp_path, monkeypatch, stale):
+    import run_desk, sys
+    desk = tmp_path/'desk.json'; desk.write_text('[]')
+    out = tmp_path/'run'; out.mkdir(); (out/stale).write_text('{}')
+    monkeypatch.setattr(sys, 'argv', ['run_desk.py', '--desk', str(desk), '--inbox', str(tmp_path/'inbox'),
+                                      '--output', str(out), '--prepare-only', '--creation'])
+    with pytest.raises(SystemExit):
+        run_desk.main()
+    assert not (out/'reports').exists()

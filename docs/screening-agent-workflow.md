@@ -61,7 +61,7 @@ A paper that cannot be prepared becomes `awaiting_full_text` (with a request und
 
 ### Human-supplied PDFs
 
-`agents/retrieval/tool.py submit-pdf` imports one PDF for a pending request; `submit-dir` imports a folder. Filenames are only hints (preferably `<paper_id>.pdf`; a desk entry number `NNN.pdf` with `--run-dir` also works); a PDF is matched to the pending request whose identity it carries:
+`agents/retrieval/tool.py submit-pdf` imports one PDF for a pending request; `submit-dir` imports a folder. Filenames are only hints (preferably `<paper_id>.pdf`; name drops `<paper_id>.pdf` in `desk/uploads/`); a PDF is matched to the pending request whose identity it carries:
 
 - **Identity:** the requested title on the first two pages, plus the DOI anywhere in the PDF. When the PDF prints no DOI (older papers, scans), the first author's surname (from the request or OpenAlex) is required instead (`identity: title_and_first_author`, `IDENTITY_NO_DOI` warning). Title matching tolerates scan confusables (l/I/1, O/0).
 - **Book chapters:** a whole-book PDF named for a chapter request has the chapter cut out using its printed page range (OpenAlex) mapped through the printed page numbers, or `--chapter-pages KEY=START-END`. The chapter title must open the first extracted page.
