@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "screening_record.schema.json",
   "title": "Screening Record (screening agents -> recruit/revise/retire agent)",
-  "description": "One record per paper per run. Describes the paper; it does not recommend an action.",
+  "description": "One record per paper per run. Describes the paper; it does not recommend an action. New records use the shared OPKC release version; historical 1.x formats remain supported.",
   "type": "object",
   "required": [
     "schema_version",
@@ -35,7 +35,8 @@
         "1.4",
         "1.5",
         "1.6",
-        "1.7"
+        "1.7",
+        "2.4.0"
       ]
     },
     "record_id": {
@@ -2275,7 +2276,8 @@
               "1.4",
               "1.5",
               "1.6",
-              "1.7"
+              "1.7",
+              "2.4.0"
             ]
           }
         }
@@ -2324,7 +2326,8 @@
               "1.4",
               "1.5",
               "1.6",
-              "1.7"
+              "1.7",
+              "2.4.0"
             ]
           },
           "label": {
@@ -2358,7 +2361,8 @@
               "1.4",
               "1.5",
               "1.6",
-              "1.7"
+              "1.7",
+              "2.4.0"
             ]
           }
         }
@@ -2380,7 +2384,8 @@
               "1.4",
               "1.5",
               "1.6",
-              "1.7"
+              "1.7",
+              "2.4.0"
             ]
           }
         }
@@ -2480,7 +2485,8 @@
               "1.4",
               "1.5",
               "1.6",
-              "1.7"
+              "1.7",
+              "2.4.0"
             ]
           },
           "necessary_fields": {
@@ -2510,7 +2516,8 @@
               "1.4",
               "1.5",
               "1.6",
-              "1.7"
+              "1.7",
+              "2.4.0"
             ]
           }
         }
@@ -2550,7 +2557,8 @@
             "enum": [
               "1.5",
               "1.6",
-              "1.7"
+              "1.7",
+              "2.4.0"
             ]
           }
         }
@@ -2578,7 +2586,8 @@
             "enum": [
               "1.5",
               "1.6",
-              "1.7"
+              "1.7",
+              "2.4.0"
             ]
           },
           "label": {
@@ -2630,7 +2639,8 @@
           "schema_version": {
             "enum": [
               "1.6",
-              "1.7"
+              "1.7",
+              "2.4.0"
             ]
           }
         }
@@ -2657,7 +2667,8 @@
           "schema_version": {
             "enum": [
               "1.6",
-              "1.7"
+              "1.7",
+              "2.4.0"
             ]
           },
           "review_status": {
@@ -2679,7 +2690,8 @@
           "schema_version": {
             "enum": [
               "1.6",
-              "1.7"
+              "1.7",
+              "2.4.0"
             ]
           },
           "data_coverage": {
@@ -2763,7 +2775,8 @@
                 "not": {
                   "enum": [
                     "1.6",
-                    "1.7"
+                    "1.7",
+                    "2.4.0"
                   ]
                 }
               }
@@ -2793,6 +2806,35 @@
                   "evidence": {
                     "minItems": 1
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "2.4.0"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "schema_vocabulary": {
+            "properties": {
+              "version": {
+                "const": "2.4.0"
+              }
+            }
+          },
+          "field_mappings": {
+            "additionalProperties": {
+              "properties": {
+                "vocabulary_version": {
+                  "const": "2.4.0"
                 }
               }
             }

@@ -1,0 +1,70 @@
+{
+  "paper_id": "10_7554_elife_81849",
+  "doi": "10.7554/elife.81849",
+  "datasets": [
+    {
+      "downloaded": true,
+      "source_url": "https://cdn.elifesciences.org/articles/81849/elife-81849-mdarchecklist1-v2.pdf",
+      "download_url": "https://cdn.elifesciences.org/articles/81849/elife-81849-mdarchecklist1-v2.pdf",
+      "file": "10_7554_elife_81849/data/d454555d578a5ce3-elife-81849-mdarchecklist1-v2.pdf",
+      "filename": "elife-81849-mdarchecklist1-v2.pdf",
+      "media_type": "application/pdf",
+      "size_bytes": 209074,
+      "sha256": "0f12b1a96394dc79754d7d584a8fc8fccb1096545d8a83008c7cd4adc85d4dd3",
+      "retrieved_at": "2026-11-16T06:03:03Z",
+      "discovered_from": "https://cdn.elifesciences.org/articles/81849/elife-81849-mdarchecklist1-v2.pdf",
+      "repository_revision": null,
+      "data_candidate": true,
+      "contents_verified": false,
+      "warnings": []
+    },
+    {
+      "downloaded": true,
+      "source_url": "https://raw.githubusercontent.com/gradlab/SC2-kinetics-immune-history/54b0897f78f6168438daf7c755215862b4f47706/data/ct_data_cleaned.csv",
+      "download_url": "https://raw.githubusercontent.com/gradlab/SC2-kinetics-immune-history/54b0897f78f6168438daf7c755215862b4f47706/data/ct_data_cleaned.csv",
+      "file": "10_7554_elife_81849/data/e8561c2d800b8c51-ct_data_cleaned.csv",
+      "filename": "ct_data_cleaned.csv",
+      "media_type": "text/plain; charset=utf-8",
+      "size_bytes": 15441628,
+      "sha256": "9d1cf769aae506041d2ad3626be0e75107f81bebf55498000ab9da425d37b231",
+      "retrieved_at": "2026-11-16T06:03:03Z",
+      "discovered_from": "https://github.com/gradlab/SC2-kinetics-immune-history",
+      "repository_revision": "54b0897f78f6168438daf7c755215862b4f47706",
+      "data_candidate": true,
+      "contents_verified": false,
+      "warnings": []
+    },
+    {
+      "downloaded": true,
+      "source_url": "https://raw.githubusercontent.com/gradlab/SC2-kinetics-immune-history/54b0897f78f6168438daf7c755215862b4f47706/data/ct_data_cleaned_repeats.csv",
+      "download_url": "https://raw.githubusercontent.com/gradlab/SC2-kinetics-immune-history/54b0897f78f6168438daf7c755215862b4f47706/data/ct_data_cleaned_repeats.csv",
+      "file": "10_7554_elife_81849/data/84c858844110c7bd-ct_data_cleaned_repeats.csv",
+      "filename": "ct_data_cleaned_repeats.csv",
+      "media_type": "text/plain; charset=utf-8",
+      "size_bytes": 410625,
+      "sha256": "2c10157d07da7bc2c3b8d8d837ea59413ea283a371ea9add6aede43421e3ecf6",
+      "retrieved_at": "2026-11-16T06:03:03Z",
+      "discovered_from": "https://github.com/gradlab/SC2-kinetics-immune-history",
+      "repository_revision": "54b0897f78f6168438daf7c755215862b4f47706",
+      "data_candidate": true,
+      "contents_verified": false,
+      "warnings": []
+    },
+    {
+      "downloaded": true,
+      "source_url": "https://raw.githubusercontent.com/gradlab/SC2-kinetics-immune-history/54b0897f78f6168438daf7c755215862b4f47706/data/data_for_regressions.RData",
+      "download_url": "https://raw.githubusercontent.com/gradlab/SC2-kinetics-immune-history/54b0897f78f6168438daf7c755215862b4f47706/data/data_for_regressions.RData",
+      "file": "10_7554_elife_81849/data/115a5d0f391766fb-data_for_regressions.RData",
+      "filename": "data_for_regressions.RData",
+      "media_type": "application/octet-stream",
+      "size_bytes": 205505,
+      "sha256": "987f0511f9a9faed0575e677f66ffef9ce5b3a6c2e3bb508a008a10e9145ff83",
+      "retrieved_at": "2026-11-16T06:03:03Z",
+      "discovered_from": "https://github.com/gradlab/SC2-kinetics-immune-history",
+      "repository_revision": "54b0897f78f6168438daf7c755215862b4f47706",
+      "data_candidate": true,
+      "contents_verified": false,
+      "warnings": []
+    }
+  ]
+}

@@ -54,6 +54,23 @@ def test_context_lists_tool_ids(screening_dir):
 FIXTURES_OUTPUTS = Path(__file__).parent / "fixtures" / "screening_outputs"
 
 
+def test_nested_run_records_are_found_and_status_stays_at_run_level(tmp_path):
+    (tmp_path/'reports').mkdir()
+    source=FIXTURES_OUTPUTS/'10_1038_s41564_022_01105_z.json'
+    paper=tmp_path/'submission';paper.mkdir()
+    record_path=paper/'screening.json';record_path.write_bytes(source.read_bytes())
+    item=intake.load_intake(tmp_path,'10.1038/s41564-022-01105-z')
+    assert item.record_path==record_path
+    assert intake.load_intake(tmp_path,'submission').record_path==record_path
+    assert intake.load_intake(record_path).record['record_id']==item.record['record_id']
+    relative=f'{paper.name}/screening.json'
+    assert intake.load_intake(tmp_path,relative).record_path==record_path
+    intake.mark_status(tmp_path,item.key,item.record['record_id'],'kb_updated')
+    index=json.loads((tmp_path/'reports/paper_status_index.json').read_text())
+    assert index[item.key]['record_path']==relative
+    assert not intake.list_ready(record_path)[0]
+
+
 def test_load_screened_paper_envelope_direct_file():
     path = FIXTURES_OUTPUTS / "10_1038_s41564_022_01105_z.json"
     item = intake.load_intake(path)
@@ -204,3 +221,18 @@ def test_reports_index_wins_over_outputs(tmp_path):
     (run / "outputs" / "paper_status_index.json").write_text("{}")
     (run / "reports" / "paper_status_index.json").write_text("{}")
     assert intake._index_path(run) == run / "reports" / "paper_status_index.json"
+
+
+def test_nested_invalid_records_keep_distinct_paper_ids(tmp_path):
+    run=tmp_path/'run'
+    (run/'reports').mkdir(parents=True)
+    for pid in ['paper-a','paper-b']:
+        folder=run/pid
+        folder.mkdir()
+        (folder/'screening.json').write_text(json.dumps({'status':'screening_failed','record':None}))
+    index=intake.load_index(run)
+    assert set(index)=={'paper-a','paper-b'}
+    for pid,entry in index.items():
+        assert entry['paper_id']==pid
+        assert entry['processing_status']=='invalid'
+        assert 'unsupported schema_version' in entry['input_error']

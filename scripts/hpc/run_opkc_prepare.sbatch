@@ -1,5 +1,5 @@
 #!/bin/bash
-# Step 1 of 2: prepare full text for the OPKC desk (134 entries in scripts/hpc/opkc_desk.json).
+# Step 1 of 2: prepare full text for the OPKC desk (134 entries in desk/opkc_papers.json).
 # CPU only, no model calls. Needs outbound internet (PMC / Europe PMC / publishers).
 #
 #   sbatch scripts/hpc/run_opkc_prepare.sbatch
@@ -40,7 +40,7 @@ cd "$REPO"
 echo "[$(date)] job $SLURM_JOB_ID on $(hostname); prepare run=$RUN_NAME mode=$MODE"
 
 # Creation mode: deliberately no --kb-index.
-DESK=${DESK:-scripts/hpc/opkc_desk.json}   # opkc_all was created from this list and order
+DESK=${DESK:-desk/opkc_papers.json}   # opkc_all was created from this list and order
 ARGS=(agents/screening/run_desk.py --prepare-only --mode "$MODE" --output "$OUT" --desk "$DESK")
 [[ -f "$OUT/reports/run_configuration.json" ]] && ARGS+=(--resume)
 
@@ -50,12 +50,13 @@ STATUS=0
 echo "[$(date)] preparation exited with status $STATUS"
 
 # Readable per-run index (read-only; never a --kb-index input).
-"$PY" scripts/index_run.py "$OUT" || echo "index_run.py failed (run results are unaffected)"
+"$PY" scripts/index_run.py "$OUT" --desk "$DESK" || echo "index_run.py failed (run results are unaffected)"
 
 "$PY" - "$OUT" <<'EOF'
 import json, sys, collections, pathlib
 out = pathlib.Path(sys.argv[1])
-rows = [json.loads(p.read_text()) for p in sorted(out.glob('[!.]*.json'))]
+from KB.opkc import desk_layout
+rows = [json.loads(p.read_text()) for p in desk_layout.entry_files(out)]
 print(f"{len(rows)} entry files in {out}")
 print("statuses:", dict(collections.Counter(r.get('status') for r in rows)))
 EOF

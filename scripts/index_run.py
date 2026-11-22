@@ -46,6 +46,9 @@ def read_json(path):
 
 
 def load_desk(path):
+    if path.suffix.lower()=='.csv':
+        from agents.screening.desk import load_desk as load_csv_desk
+        return load_csv_desk(path)
     data = json.loads(path.read_text())
     rows = data['papers'] if isinstance(data, dict) else data
     return [{'doi': norm_doi(r.get('doi')), 'title': r.get('title', ''), 'url': r.get('url', ''),
@@ -87,18 +90,18 @@ def build_rows(run, desk, inbox, names):
     for path in desk_layout.entry_files(run):
         data, _ = read_json(path)
         if data is None or (isinstance(data, dict) and {'doi', 'status'} & data.keys()):
-            on_disk[path.stem] = path  # skips stray non-entry JSON in older run roots
+            on_disk[desk_layout.record_id(path)] = path  # skips stray non-entry JSON in older run roots
     ids = list(desk_by_id) + sorted(i for i in on_disk if i not in desk_by_id)
     rows = []
     for entry_key in ids:
-        path = run / f'{entry_key}.json'
+        path = on_disk.get(entry_key) or desk_layout.record_file(run,entry_key)
         entry, err = read_json(path)
         desk_row = desk_by_id.get(entry_key, {})
         doi = norm_doi((entry or {}).get('doi')) or desk_row.get('doi', '')
 
         prep = (entry or {}).get('preparation') or {}
         rec = (entry or {}).get('record') or {}
-        acq = (entry or {}).get('data_acquisition') or {}
+        acq = (entry or {}).get('data_acquisition') or read_json(path.parent/'acquisition.json')[0] or {}
         meta = by_doi.get(doi, {})
         retrieval = meta.get('retrieval') or {}
         label = rec.get('label') or {}
@@ -140,7 +143,7 @@ def write_csv(rows, fh, columns=COLUMNS):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('run', type=Path, help='desk run directory, e.g. desk/runs/opkc_all')
-    ap.add_argument('--desk', default=str(REPO / 'scripts/hpc/opkc_desk.json'),
+    ap.add_argument('--desk', default=str(REPO / 'desk' / desk_layout.PAPERS),
                     help="desk used for the run (gives order and not-yet-started entries); 'none' to skip")
     ap.add_argument('--inbox', type=Path, default=REPO / 'desk/inbox')
     ap.add_argument('--names', default='none',

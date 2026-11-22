@@ -4,7 +4,8 @@ As of November 16, 2026. This describes the implemented workflow in this reposit
 
 The system prepares each paper, gathers scientific and data-access evidence, checks individual longitudinal measurements and derives a screening decision with deterministic rules. Decisions that the evidence does not support stay pending. Screening produces an evidence-backed assessment and follow-up tasks; full data extraction and ingestion are later stages.
 
-November 21 integration: emitted records are version 1.7. Reader/Critic source
+November 22 update: new records use shared release 2.4.0 from the KB schema;
+historical formats 1.0–1.7 remain readable. Reader/Critic source
 reviews now retain shared cohort/measurement contracts and separate extraction
 readiness from eligibility. Missing semantic mappings and figure digitization
 become targeted tasks; action reuses verified interpretations and retained bytes.
@@ -198,12 +199,13 @@ Desk output directory:
 | Artifact | Contents |
 |---|---|
 | `reports/run_configuration.json` | Models, budgets, KB mode and optional snapshot identity. |
-| `<paper_id>.json`, … | Per entry: preparation outcome, screening record, acquisition outcome, error. |
+| `<paper_id>/screening.json` | Per entry: preparation outcome, screening record, acquisition outcome, error. |
 | `reports/summary.json` | All desk rows. |
 | `reports/human_tasks.md`, `reports/recovery_tasks.md` | Per-paper checklists (above). |
 | `reports/index.csv` | Readable per-entry index written by `scripts/index_run.py`; deliberately contains no reference labels. |
 | `reports/index_with_human.csv` | Optional review copy (`index_run.py --human-labels`) adding `human_label` and `derived_matches_human`. Never an input to a run. |
-| `data/` | Paper-scoped acquired source files and manifests. |
+| `<paper_id>/acquisition.json`, `<paper_id>/evidence/` | Run acquisition report and hash-verified selected evidence. |
+| `desk/inbox/<paper_id>/data/` | Shared downloaded source files; the adjacent `datasets.json` indexes the cache. |
 
 The prepared inbox holds `papers.json`, each `paper.md` with metadata and content identity, retained PDFs, human submissions and full-text requests. Screening records keep field evidence, source previews/reviews (including any visual inspection), provenance/coverage checks, source locations, extraction suggestions, tool logs, model usage, routing and debate traces.
 

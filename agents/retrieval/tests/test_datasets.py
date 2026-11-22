@@ -102,6 +102,23 @@ def test_total_file_budget_is_enforced(data_world):
         retrieve_dataset(data_world, "p1", RAW)
 
 
+def test_shared_inbox_does_not_spend_another_papers_budget(data_world):
+    other=data_world.inbox/'p2';other.mkdir()
+    (other/'datasets.json').write_text(json.dumps({'datasets':[{'size_bytes':99999999}]*10}))
+    discover(data_world)
+    assert retrieve_dataset(data_world,'p1',RAW)['downloaded']
+
+
+def test_corrupt_cached_dataset_is_retrieved_again(data_world):
+    discover(data_world)
+    first=retrieve_dataset(data_world,'p1',RAW)
+    path=data_world.inbox/first['file'];path.write_bytes(b'corrupted')
+    before=data_world.http.calls.count(RAW)
+    recovered=retrieve_dataset(data_world,'p1',RAW)
+    assert data_world.http.calls.count(RAW)==before+1
+    assert (data_world.inbox/recovered['file']).read_bytes()==BODY
+
+
 @pytest.mark.parametrize("url", ["http://raw.githubusercontent.com/a", "https://127.0.0.1/file.csv",
     "https://169.254.169.254/latest/meta-data", "https://user:secret@github.com/a", "file:///etc/passwd"])
 def test_public_fetch_rejects_unsafe_urls(tmp_path, url):

@@ -201,6 +201,22 @@ def test_current_resolved_screening_record_is_accepted(tmp_path, current_record)
                'record': current_record}
     write(tmp_path, payload)
     item = intake.load_intake(tmp_path / '10_1038_s41564_022_01105_z.json')
-    assert item.record['schema_version'] == '1.7'
+    release=json.loads(intake.settings.store.SCHEMA_PATH.read_text())['version']
+    assert item.record['schema_version'] == item.record['schema_vocabulary']['version'] == release
     assert item.record['final_label'] == 'DE'
     assert item.key in intake.list_ready(tmp_path)[0]
+
+
+def test_release_and_historical_screening_versions_are_supported():
+    release=json.loads(intake.settings.store.SCHEMA_PATH.read_text())['version']
+    assert intake.is_supported_schema(release)
+    assert all(intake.is_supported_schema(f'1.{minor}') for minor in range(8))
+    assert not intake.is_supported_schema('999.0.0')
+
+
+def test_current_release_rejects_mismatched_vocabulary(tmp_path,current_record):
+    record=copy.deepcopy(current_record)
+    record['schema_vocabulary']['version']='0.0.0'
+    write(tmp_path,{'doi':record['paper']['doi'],'status':'screened','record':record})
+    with pytest.raises(ValueError,match='schema_vocabulary'):
+        intake.load_intake(tmp_path/'10_1038_s41564_022_01105_z.json')

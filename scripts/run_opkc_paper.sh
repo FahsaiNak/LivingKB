@@ -2,7 +2,7 @@
 # Run the whole LivingKB workflow on ONE OPKC paper, locally:
 #
 #   1. retrieval  - prepare full text + metadata, acquire linked data   (inside run_desk.py)
-#   2. screening  - Reader/Locator/Librarian/Critic desk -> desk/runs/<run>/<paper_id>.json
+#   2. screening  - Reader/Locator/Librarian/Critic desk -> desk/runs/<run>/<paper_id>/screening.json
 #   3. action     - plan, extract, validate, verify, then ask YOU to approve the KB diff
 #
 # Default paper: Ke et al. 2022, Nat Microbiol, doi 10.1038/s41564-022-01105-z
@@ -26,7 +26,7 @@
 #                action model selection, read by agents/action (default: ollama qwen3:4b)
 #
 # Only this one paper is screened: a one-paper desk file is written into the run folder,
-# so desk/queue/ (the full OPKC queue) is not touched.
+# so desk/opkc_papers.json (the full OPKC paper list) is not touched.
 
 set -euo pipefail
 
@@ -125,7 +125,7 @@ else
     (cd agents/screening && "$PY" run_desk.py "${DESK_ARGS[@]}")
 fi
 
-"$PY" scripts/index_run.py "$RUN_DIR" >/dev/null 2>&1 || true
+"$PY" scripts/index_run.py "$RUN_DIR" --desk "$DESK_FILE" >/dev/null 2>&1 || true
 "$PY" - "$RUN_DIR/reports/summary.json" <<'EOF'
 import json, sys
 for row in json.load(open(sys.argv[1])):

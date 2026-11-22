@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Write desk/status.csv and desk/status.md: one row per queued paper with its retrieval stage.
+"""Write desk/status.csv and desk/status.md: one row per listed paper with its retrieval stage.
 
-Reads only queue/, inbox/papers.json, inbox/<id>/ (file existence) and uploads/. Never reads runs.
+Reads only opkc_papers.json, inbox/papers.json, inbox/<id>/ (file existence) and uploads/. Never reads runs.
 The outputs are generated and Git-ignored.
 
     .venv/bin/python scripts/desk_status.py [--desk desk]
@@ -45,9 +45,8 @@ def build_status(desk):
     inbox = desk / 'inbox'
     retrieved = _retrieved_rows(inbox)
     rows = []
-    for item in sorted(p for p in (desk / 'queue').glob('*.json') if not p.name.startswith('.')):
-        entry = _load(item) or {}
-        pid = desk_layout.entry_id(entry, item.name)
+    for entry in (_load(desk / desk_layout.PAPERS) or {}).get('papers',[]):
+        pid = desk_layout.entry_id(entry)
         doi = entry.get('doi', '')
         row = {c: '' for c in COLUMNS}
         row.update(paper_id=pid, doi=doi, title=entry.get('title', ''))
@@ -97,7 +96,7 @@ def write_status(desk):
         writer.writeheader()
         writer.writerows(rows)
     counts = {s: sum(r['stage'] == s for r in rows) for s in STAGES}
-    lines = ['# Desk status', '', f'{len(rows)} queued papers: ' + ', '.join(f'{n} {s}' for s, n in counts.items()),
+    lines = ['# Desk status', '', f'{len(rows)} listed papers: ' + ', '.join(f'{n} {s}' for s, n in counts.items()),
              '', '## Awaiting upload', '']
     owed = [r for r in rows if r['stage'] == 'awaiting_upload']
     if owed:

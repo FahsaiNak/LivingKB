@@ -52,8 +52,8 @@ desk/inbox/
   <paper_id>/
     paper.md                      full text as Markdown (not tracked in Git)
     <paper_id>.meta.json          DOI, title, version, source, retrieval provenance, content hash
-    acquisition.json, datasets.json
-    data/<original-file>          original bytes with source URL and SHA-256 (not tracked)
+    datasets.json                shared acquisition cache manifest
+    data/<sha256>-<original-file>          original bytes with source URL and SHA-256 (not tracked)
     human/<sha16>.pdf             accepted human PDF (chapter cut-outs: <sha16>_p<a>-<b>.pdf)
 desk/uploads/
   <paper_id>.pdf                  drop folder
@@ -89,3 +89,9 @@ cd agents/retrieval && python -m pytest -q
 ```
 
 All tests run offline against fake sources (`tests/fake_sources.py`, `tests/data/`).
+
+Screening uses this same inbox for acquisition, with per-paper download budgets
+and hash-verified cache reuse. It saves the acquisition report at
+`desk/runs/<run>/<paper_id>/acquisition.json` and selected evidence beside the
+screening result. Direct `acquire` calls retain standalone inbox report output;
+`--no-report-file` returns the report without saving that extra copy.

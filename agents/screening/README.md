@@ -11,7 +11,7 @@ Two LangGraph graphs. The desk graph (`desk_graph.py`) runs once per queued pape
 
 ```text
 load queue ─► prepare_paper ─► screen_paper ─► acquire_data ─► persist_result ─► next paper
-              (retrieval tool)  (graph below)   (record result)  (<paper_id>.json + evidence bundle)
+              (retrieval tool)  (graph below)   (record result)  (<paper_id>/screening.json + evidence bundle)
 ```
 
 The screening graph (`screener_graph.py`, steps in `core/steps.py`) runs inside
@@ -48,28 +48,41 @@ Action does that.
 From the repository root (Ollama must have the models in `config.py`):
 
 ```sh
-python agents/screening/run_desk.py --output desk/runs/my-run           # whole desk/queue
+python agents/screening/run_desk.py --desk desk/papers.csv --output desk/runs/my-run  # curator CSV list
+python agents/screening/run_desk.py                                  # UTC date-time run name
+python agents/screening/run_desk.py --run-name my-run                  # custom name
 python agents/screening/run_desk.py --output desk/runs/my-run --prepare-only
 python agents/screening/run_desk.py --output desk/runs/my-run --interactive   # answer curator questions
 ```
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `--desk` | `desk/queue` | Queue folder (one JSON per paper) or a desk JSON file |
+| `--desk` | `desk/opkc_papers.json` | JSON or CSV paper list |
 | `--inbox` | `desk/inbox` | Prepared papers |
-| `--output` | `desk/runs/<UTC timestamp>` | Run folder |
+| `--run-name` | UTC date-time, e.g. `2026-11-22_20-30-45_UTC` | Folder name under `desk/runs/`; also accepts `--resume` |
+| `--output` | — | Full run path instead of `--run-name` |
 | `--kb-index` / `--creation` | `KB/opkc/kb_index.csv` | Target-KB index, or skip coverage checks (no DAI) |
 | `--mode hybrid` | `ollama` | Send the Reader to NVIDIA (needs `NVIDIA_API_KEY` in `.env`) |
 | `--resume`, `--reuse-preparation RUN` | | Continue a run; reuse an earlier run's preparation |
 | `--offline` | | Retrieval uses cached HTTP only |
 
+The default [`desk/opkc_papers.json`](../../desk/opkc_papers.json) contains all
+134 OPKC papers. Edit its `papers` array or select another JSON/CSV file with
+`--desk`. CSV needs a `doi` header; `title` and `url` are optional. See the
+[curator instructions](../../desk/README.md#edit-the-default-paper-list).
+
 ## Outputs
+
+Reusable paper text and downloaded data live in `desk/inbox/<paper_id>/`, with
+supplements under `data/`. Screening writes only assessments and selected
+evidence into its run folder.
 
 ```text
 desk/runs/<run>/
-  <paper_id>.json          one per desk entry (requested DOI as an id, e.g. 10_1101_2020_03_09_20032896; queue
-                           folder: the queue file name): preparation, screening record, data acquisition,
-                           and a portable handoff (hashed paper text + selected data files in evidence/)
+  <paper_id>/              requested DOI as an ID, one folder per desk entry
+    screening.json         preparation, screening record, acquisition and handoff
+    acquisition.json       acquisition report snapshot (when acquisition ran)
+    evidence/              hashed paper text and selected data snapshots
   reports/
     summary.json           all entries, in desk order
     run_configuration.json models and KB snapshot hash (resume refuses a different configuration)
@@ -78,7 +91,11 @@ desk/runs/<run>/
 ```
 
 Screening reads papers against [`../schemas/paper_meta.schema.json`](../schemas/paper_meta.schema.json), and its record follows
-[`../schemas/screening_record.schema.json`](../schemas/screening_record.schema.json) (version 1.7), the contract action reads.
+[`../schemas/screening_record.schema.json`](../schemas/screening_record.schema.json) (shared release 2.4.0), the contract action reads.
+`core/steps.py:finalize()` builds the report from workflow state and reads the
+release from the shared KB vocabulary. New records have matching `schema_version`,
+`schema_vocabulary.version` and field-mapping vocabulary versions. The schema
+checks this agreement and retains historical `1.0`–`1.7` record compatibility.
 Action reads only entries whose status is `screened`; pending review or recovery blocks it.
 
 ## Code

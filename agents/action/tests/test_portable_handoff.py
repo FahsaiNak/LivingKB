@@ -80,6 +80,20 @@ def test_builder_records_unavailable_artifact_instead_of_trusting_preview(bundle
     assert not result['artifacts'] and result['unresolved']
 
 
+def test_builder_resolves_preserved_paper_and_data_versions_by_hash(bundle,tmp_path):
+    source,out,row=bundle
+    paper=(source/'paper.md').read_bytes();table=(source/'data.csv').read_bytes()
+    versions=source/'p1/versions'/digest(paper);versions.mkdir(parents=True)
+    (versions/'paper.md').write_bytes(paper)
+    data=source/'p1/data';data.mkdir()
+    (data/f'{digest(table)}-data.csv').write_bytes(table)
+    (source/'paper.md').write_text('Newer paper text')
+    (source/'data.csv').write_text('A different source snapshot')
+    result=handoff.build(row,source,tmp_path/'rebuilt')
+    assert result['paper']['sha256']==digest(paper)
+    assert result['artifacts'][0]['sha256']==digest(table)
+
+
 def test_malformed_handoff_is_rejected_as_an_input_error(bundle):
     _, out, row = bundle
     row['handoff'] = []

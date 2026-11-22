@@ -11,6 +11,98 @@ from desk_graph import run_desk
 from core.paper import load_paper
 
 
+def test_csv_desk_accepts_spreadsheet_headers_quotes_and_blank_rows(tmp_path):
+    path=tmp_path/'papers.csv'
+    path.write_text(' DOI , Title ,URL,gold_label\n'
+                    ' https://doi.org/10.1000/ONE ,"A paper, with a comma",,NA\n'
+                    ',,,\n'
+                    '\n'
+                    '10.1000/two,Another paper,https://example.org/article,DE\n',encoding='utf-8-sig')
+    assert load_desk(path)==[
+        {'doi':'10.1000/one','title':'A paper, with a comma','paper_id':'10_1000_one'},
+        {'doi':'10.1000/two','title':'Another paper','url':'https://example.org/article','paper_id':'10_1000_two'}]
+
+
+def test_csv_desk_needs_only_doi_column(tmp_path):
+    path=tmp_path/'papers.CSV'
+    path.write_text('doi\n10.1000/one\n10.1000/two\n')
+    assert load_desk(path)==[
+        {'doi':'10.1000/one','title':'','paper_id':'10_1000_one'},
+        {'doi':'10.1000/two','title':'','paper_id':'10_1000_two'}]
+
+
+@pytest.mark.parametrize('contents,error',[
+    ('title\nA paper\n',"requires a 'doi' column"),
+    ('',"requires a 'doi' column"),
+    ('doi,DOI\n10.1000/one,10.1000/two\n','duplicate CSV column'),
+    ('doi\n10.1000/one,extra\n','more cells than columns'),
+    ('doi,title\n10.1000/one,"unfinished\n','invalid desk CSV'),
+    ('doi\nnot-a-doi\n','invalid desk DOI'),
+    ('doi\n10.1000/one\nhttps://doi.org/10.1000/ONE\n','duplicate desk DOI'),
+    ('doi,title\n,A paper without DOI\n','requires a DOI'),
+    ('doi\n10.1000/a-b\n10.1000/a_b\n','duplicate desk paper_id'),
+])
+def test_csv_desk_rejects_invalid_lists(tmp_path,contents,error):
+    path=tmp_path/'papers.csv';path.write_text(contents)
+    with pytest.raises(ValueError,match=error):
+        load_desk(path)
+
+
+def test_csv_desk_header_only_is_an_empty_list(tmp_path):
+    path=tmp_path/'papers.csv';path.write_text('doi,title,url\n')
+    assert load_desk(path)==[]
+
+
+def test_csv_desk_runs_through_preparation_and_named_outputs(tmp_path):
+    path=tmp_path/'papers.csv';path.write_text('doi\n10.1000/one\n10.1000/two\n')
+    inbox=tmp_path/'inbox';calls=[]
+    def prepare(doi):
+        calls.append(doi)
+        return publish(inbox,f'p{len(calls)}',doi=doi)
+    output=tmp_path/'run'
+    rows=run_desk(path,inbox,output,prepare,None)
+    assert calls==['10.1000/one','10.1000/two']
+    assert [r['status'] for r in rows]==['prepared','prepared']
+    assert (output/'10_1000_one/screening.json').exists() and (output/'10_1000_two/screening.json').exists()
+    assert len(json.loads((output/'reports/summary.json').read_text()))==2
+
+
+def test_run_keeps_assessment_and_evidence_per_paper_and_raw_data_in_inbox(tmp_path):
+    desk=tmp_path/'papers.json';desk.write_text(json.dumps({'papers':[{'doi':'10.1000/one'}]}))
+    inbox=tmp_path/'inbox';output=tmp_path/'run'
+    raw=b'id,day,load\na,0,10\na,1,1\n';digest=hashlib.sha256(raw).hexdigest()
+    def prepare(doi):
+        result=publish(inbox,doi=doi)
+        data=inbox/'p1/data/raw.csv';data.parent.mkdir();data.write_bytes(raw)
+        return result
+    def screen(pid):
+        text=(inbox/'p1/paper.md').read_bytes()
+        return {'paper_id':pid,'record_id':'test-record','paper':{'content_hash':'sha256:'+hashlib.sha256(text).hexdigest()},
+                'label':{'status':'DE'},'review':{'required':False},
+                'data_access':{'sources':[{'status':'verified','location':{'file':'p1/data/raw.csv','sha256':digest}}]}}
+    report={'status':'acquired','artifacts':[{'file':'p1/data/raw.csv','sha256':digest}]}
+    rows=run_desk(desk,inbox,output,prepare,screen,acquire_fn=lambda pid:report)
+    paper=output/'10_1000_one'
+    assert json.loads((paper/'acquisition.json').read_text())==report
+    assert json.loads((paper/'screening.json').read_text())==rows[0]
+    bundle=rows[0]['handoff']
+    assert (paper/bundle['artifacts'][0]['path']).read_bytes()==raw
+    assert (paper/bundle['paper']['path']).read_bytes()==(inbox/'p1/paper.md').read_bytes()
+    assert not (output/'data').exists() and not (output/'evidence').exists()
+
+
+def test_run_retains_cached_acquisition_on_screening_backend_failure(tmp_path):
+    from core.llm import LLMBackendError
+    desk=tmp_path/'papers.json';desk.write_text(json.dumps({'papers':[{'doi':'10.1000/one'}]}))
+    def screen(pid):raise LLMBackendError('backend stopped after data acquisition')
+    report={'status':'acquired','artifacts':[]}
+    output=tmp_path/'run'
+    rows=run_desk(desk,tmp_path/'inbox',output,
+        lambda doi:publish(tmp_path/'inbox',doi=doi),screen,acquisition_report_fn=lambda pid:report)
+    assert rows[0]['status']=='screening_failed'
+    assert json.loads((output/'10_1000_one/acquisition.json').read_text())==report
+
+
 def publish(inbox, pid='p1', doi=None):
     fixtures=Path(__file__).resolve().parent/'fixtures'
     row=json.loads((fixtures/'papers.json').read_text())[pid]
@@ -184,14 +276,14 @@ def test_resume_retries_pending_paper_and_preserves_completed_screening(tmp_path
         return {'doi':doi,'delivered':False,'status':'awaiting_full_text','reason':'PDF needed'}
     def screen(pid):return {'label':{'status':'NA','derived':'NA'},'review':{'required':False,'curator':None}}
     initial=run_desk(desk,inbox,out,first,screen)
-    saved=(out/'10_1000_one.json').read_bytes();events=[]
+    saved=(out/'10_1000_one/screening.json').read_bytes();events=[]
     def ready(doi):
         events.append(doi)
         assert doi=='10.1000/two'
         return publish(inbox,pid='p2',doi=doi)
     rows=run_desk(desk,inbox,out,ready,screen,resume=True)
     assert events==['10.1000/two'] and rows[0]==initial[0]
-    assert rows[1]['status']=='screened' and (out/'10_1000_one.json').read_bytes()==saved
+    assert rows[1]['status']=='screened' and (out/'10_1000_one/screening.json').read_bytes()==saved
 
 
 def test_resume_cannot_silently_start_a_new_run(tmp_path):
@@ -307,7 +399,7 @@ def test_desk_emits_portable_hashed_paper_without_repeating_preparation(tmp_path
     row = run_desk(desk, inbox, output, prepare, screen)[0]
     assert calls == ['prepare']
     assert row['handoff']['record_id'] == 'screened-p1'
-    assert read_verified(output, row['handoff']['paper']).decode() == load_paper('p1', fixtures=inbox)['text']
+    assert read_verified(output/'10_1000_one', row['handoff']['paper']).decode() == load_paper('p1', fixtures=inbox)['text']
 
 
 def test_queue_folder_is_one_paper_per_file(tmp_path):
@@ -350,9 +442,9 @@ def test_entry_written_by_paper_id(tmp_path):
     desk = tmp_path/'desk.json'; desk.write_text(json.dumps([{'doi': '10.1000/a'}]))
     inbox, out = tmp_path/'inbox', tmp_path/'out'
     run_desk(desk, inbox, out, lambda doi: publish(inbox, doi=doi), None)
-    assert (out/'10_1000_a.json').exists() and not (out/'000.json').exists()
+    assert (out/'10_1000_a/screening.json').exists() and not (out/'000.json').exists()
     assert json.loads((out/'reports/summary.json').read_text())[0]['paper_id'] == '10_1000_a'
-    assert json.loads((out/'10_1000_a.json').read_text())['paper_id'] == '10_1000_a'
+    assert json.loads((out/'10_1000_a/screening.json').read_text())['paper_id'] == '10_1000_a'
     assert not (out/'summary.json').exists()
 
 
@@ -385,7 +477,7 @@ def test_preprint_and_published_entries_distinct(tmp_path):
     inbox, out = tmp_path/'inbox', tmp_path/'out'
     rows = run_desk(desk, inbox, out, lambda doi: publish(inbox, pid='p1', doi=doi), None)
     assert {r['preparation']['paper_id'] for r in rows} == {'p1'}
-    assert {p.name for p in entry_files(out)} == {f'{paper_id_for(pre)}.json', f'{paper_id_for(pub)}.json'}
+    assert {p.parent.name for p in entry_files(out)} == {paper_id_for(pre),paper_id_for(pub)}
 
 
 def test_task_ticks_preserved_by_paper_id(tmp_path):

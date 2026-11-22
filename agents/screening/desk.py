@@ -1,4 +1,5 @@
-"""Label-free screening inputs: the desk queue folder (one JSON per paper) or a desk file."""
+"""Label-free screening inputs: JSON/CSV lists, with legacy directory support."""
+import csv
 import json
 import re
 import sys
@@ -23,6 +24,25 @@ def load_desk(path):
             if not isinstance(row, dict):
                 raise ValueError(f'queue file {item.name} must hold one JSON object per paper')
             rows.append(row); names.append(item.name)
+    elif path.suffix.lower()=='.csv':
+        with path.open(encoding='utf-8-sig',newline='') as stream:
+            reader=csv.DictReader(stream,strict=True)
+            try:
+                headers=[name.strip().lower() for name in reader.fieldnames or []]
+                if 'doi' not in headers:
+                    raise ValueError("CSV desk requires a 'doi' column")
+                if len(headers)!=len(set(headers)):
+                    raise ValueError('duplicate CSV column names')
+                reader.fieldnames=headers
+                rows=[]
+                for row in reader:
+                    if None in row:
+                        raise ValueError(f'CSV row {reader.line_num} has more cells than columns')
+                    row={key:(value or '').strip() for key,value in row.items()}
+                    if any(row.values()):rows.append(row)
+            except csv.Error as exc:
+                raise ValueError(f'invalid desk CSV at line {reader.line_num}: {exc}') from exc
+        names=[None]*len(rows)
     else:
         data = json.loads(path.read_text())
         rows = data['papers'] if isinstance(data, dict) else data

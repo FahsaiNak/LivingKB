@@ -66,7 +66,7 @@ class DeskState(TypedDict, total=False):
 
 
 def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, resume=False,
-             reuse_preparation=None):
+             reuse_preparation=None,acquisition_report_fn=None):
     """reuse_preparation: an earlier run directory whose preparation results are taken as they are
     (prepared papers are re-verified against the inbox; unprepared ones are not retried)."""
     output, inbox = Path(output), Path(inbox)
@@ -158,14 +158,22 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
 
     def persist(state):
         entry = state['entries'][state['index']]
+        acquisition=state['data_acquisition']
+        if acquisition is None and acquisition_report_fn and state['preparation'].get('paper_id'):
+            acquisition=acquisition_report_fn(state['preparation']['paper_id'])
         row = {'paper_id':entry['paper_id'], 'doi':entry['doi'] or state['preparation'].get('doi'), **({'url':entry['url']} if entry.get('url') else {}), 'status':state['status'], 'preparation':state['preparation'],
-               'record':state['record'], 'data_acquisition':state['data_acquisition'], 'error':state['error']}
+               'record':state['record'], 'data_acquisition':acquisition, 'error':state['error']}
         if state.get('skip'):
             row = {**previous_for(entry), 'paper_id':entry['paper_id']}
         else:
+            path=desk_layout.record_file(output,entry['paper_id'])
+            path.parent.mkdir(parents=True,exist_ok=True)
             if row.get('record'):
-                row['handoff'] = handoff.build(row, inbox, output)
-            (output / f"{entry['paper_id']}.json").write_text(json.dumps(row, indent=2) + '\n')
+                row['handoff'] = handoff.build(row, inbox, path.parent)
+            if acquisition is not None:
+                paper_dir=output/entry['paper_id'];paper_dir.mkdir(parents=True,exist_ok=True)
+                (paper_dir/'acquisition.json').write_text(json.dumps(acquisition,indent=2)+'\n')
+            path.write_text(json.dumps(row, indent=2) + '\n')
         rows = state['rows'] + [row]
         later = [old for old in map(previous_for, state['entries'][len(rows):]) if old]
         summary_path.write_text(json.dumps(rows + later, indent=2) + '\n')

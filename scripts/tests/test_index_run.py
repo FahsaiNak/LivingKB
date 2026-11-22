@@ -52,3 +52,36 @@ def test_entry_missing_from_desk_still_listed(tmp_path):
     run, desk = make_run(tmp_path, {'10_1_z': {'doi': '10.1/z', 'status': 'screened'}}, ['10.1/a'])
     ids = [r['paper_id'] for r in index(run, desk, tmp_path)]
     assert ids == ['10_1_a', '10_1_z']
+
+
+def test_index_accepts_curator_csv_list(tmp_path):
+    run,_=make_run(tmp_path,{})
+    desk=tmp_path/'papers.csv'
+    desk.write_text(' DOI ,Title\nhttps://doi.org/10.1000/ONE,"A paper, with a comma"\n\n10.1000/two,Second paper\n',
+                    encoding='utf-8-sig')
+    rows=index(run,desk,tmp_path)
+    assert [r['paper_id'] for r in rows]==['10_1000_one','10_1000_two']
+    assert rows[0]['title']=='A paper, with a comma'
+    assert all(r['status']=='not_started' for r in rows)
+
+
+def test_index_defaults_to_shared_opkc_batch(tmp_path):
+    run,_=make_run(tmp_path,{})
+    repo=SCRIPT.parents[1]
+    subprocess.run([sys.executable,str(SCRIPT),str(run),'--inbox',str(tmp_path/'inbox')],
+                   check=True,capture_output=True)
+    batch=json.loads((repo/'desk/opkc_papers.json').read_text())['papers']
+    with (run/'reports/index.csv').open(newline='') as fh:
+        rows=list(csv.DictReader(fh))
+    assert [r['doi'] for r in rows]==[p['doi'] for p in batch]
+    assert all(r['status']=='not_started' for r in rows)
+
+
+def test_index_reads_paper_scoped_screening_result(tmp_path):
+    run,desk=make_run(tmp_path,{'10_1_a':{'doi':'10.1/a','status':'screened'}},['10.1/a'])
+    folder=run/'10_1_a';folder.mkdir()
+    (run/'10_1_a.json').replace(folder/'screening.json')
+    rows=index(run,desk,tmp_path)
+    assert len(rows)==1 and rows[0]['paper_id']=='10_1_a'
+    assert rows[0]['status']=='screened'
+    assert rows[0]['entry_file'].endswith('/10_1_a/screening.json')

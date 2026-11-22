@@ -4,6 +4,8 @@ import re
 from pathlib import Path
 
 REPORTS = 'reports'
+PAPERS = 'opkc_papers.json'
+SCREENING = 'screening.json'
 PREPRINT_PREFIXES = ('10.1101/', '10.64898/')
 
 
@@ -38,7 +40,30 @@ def reports_dir(run):
 
 
 def entry_files(run):
-    return sorted(p for p in Path(run).glob('*.json') if not p.name.startswith('.'))
+    run=Path(run)
+    files=[p for p in run.glob('*.json') if not p.name.startswith('.')]
+    files.extend(p for p in run.glob(f'*/{SCREENING}') if not p.parent.name.startswith('.'))
+    return sorted(files,key=lambda p:(record_id(p),p.as_posix()))
+
+
+def record_id(path):
+    path=Path(path)
+    return path.parent.name if path.name==SCREENING else path.stem
+
+
+def record_file(run,paper_id):
+    run=Path(run)
+    current=run/paper_id/SCREENING
+    legacy=run/f'{paper_id}.json'
+    return legacy if legacy.is_file() and not current.exists() else current
+
+
+def run_dir(path):
+    path=Path(path)
+    folder=path.parent if path.is_file() else path
+    if (path.name==SCREENING or (folder/SCREENING).is_file()) and (folder.parent/REPORTS).is_dir():
+        return folder.parent
+    return folder
 
 
 def uploads_dir(inbox):

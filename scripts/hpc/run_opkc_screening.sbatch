@@ -11,7 +11,7 @@
 #   MODE          ollama | hybrid; must match the prepare job (hybrid needs NVIDIA_API_KEY in .env)
 #                 (default: ollama)
 #   MAX_RESUBMITS times the job requeues itself when walltime runs out     (default: 4)
-#   DESK          desk JSON for a subset run (default: scripts/hpc/opkc_desk.json)
+#   DESK          desk JSON for a subset run (default: desk/opkc_papers.json)
 #   REUSE_PREPARATION  earlier run dir; a new RUN_NAME takes its preparation results instead
 #                 of needing run_opkc_prepare.sbatch (e.g. desk/runs/opkc_all)
 #
@@ -47,7 +47,7 @@ PY="$REPO/.venv/bin/python"
 
 cd "$REPO"
 REUSE_PREPARATION=${REUSE_PREPARATION:-}   # earlier run dir whose preparation is reused as is
-DESK=${DESK:-$REPO/scripts/hpc/opkc_desk.json}  # opkc_all was created from this list and order
+DESK=${DESK:-$REPO/desk/opkc_papers.json}  # opkc_all was created from this list and order
 DESK_ARGS=(); [[ -n "$DESK" ]] && DESK_ARGS=(--desk "$DESK")
 if [[ -n "$REUSE_PREPARATION" && ! -f "$REUSE_PREPARATION/reports/summary.json" ]]; then
     echo "REUSE_PREPARATION=$REUSE_PREPARATION has no reports/summary.json"; exit 1
@@ -86,7 +86,7 @@ ollama list >/dev/null 2>&1 || { echo "Ollama did not start; see $OLLAMA_LOG"; e
 
 # Fail early if any configured model is missing locally (no pulls on compute nodes).
 MODELS=$("$PY" -c "
-import sys; sys.path.insert(0, 'screening')
+import sys; sys.path.insert(0, 'agents/screening')
 from config import Config
 c = Config(backend='$MODE')
 print(' '.join(sorted({m for t in c.models.values() for m in t.values() if m and '/' not in m})))")
@@ -114,7 +114,7 @@ on_timeout() {
     else
         echo "Resubmit limit reached; resume manually: RUN_NAME=$RUN_NAME sbatch $SCRIPT"
     fi
-    "$PY" scripts/index_run.py "$OUT" || echo "index_run.py failed (run results are unaffected)"
+    "$PY" scripts/index_run.py "$OUT" --desk "$DESK" || echo "index_run.py failed (run results are unaffected)"
     exit 0
 }
 trap on_timeout USR1
@@ -129,12 +129,13 @@ wait "$RUN_PID" || STATUS=$?
 echo "[$(date)] screening exited with status $STATUS"
 
 # Readable per-run index (read-only; never a --kb-index input).
-"$PY" scripts/index_run.py "$OUT" || echo "index_run.py failed (run results are unaffected)"
+"$PY" scripts/index_run.py "$OUT" --desk "$DESK" || echo "index_run.py failed (run results are unaffected)"
 
 "$PY" - "$OUT" <<'EOF'
 import json, sys, collections, pathlib
 out = pathlib.Path(sys.argv[1])
-rows = [json.loads(p.read_text()) for p in sorted(out.glob('[!.]*.json'))]
+from KB.opkc import desk_layout
+rows = [json.loads(p.read_text()) for p in desk_layout.entry_files(out)]
 print(f"{len(rows)} entry files in {out}")
 print("statuses:", dict(collections.Counter(r.get('status') for r in rows)))
 EOF

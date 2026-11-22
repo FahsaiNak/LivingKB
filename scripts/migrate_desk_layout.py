@@ -5,7 +5,7 @@ Dry run by default; --apply makes the changes. Idempotent per file: a move whose
 the same bytes, or a value already in the new form, is skipped. That also covers the cluster after
 `git pull`, where the tracked JSONs are migrated but the untracked PDFs are still in the old folders.
 
-    .venv/bin/python scripts/migrate_desk_layout.py [--desk desk] [--desk-order scripts/hpc/opkc_desk.json] [--apply]
+    .venv/bin/python scripts/migrate_desk_layout.py [--desk desk] [--desk-order desk/opkc_papers.json] [--apply]
 
 Steps: 1 requests, 2 accepted/rejected/unused human PDFs (meta, papers.json and request rewrites),
 3 drops, 4 runs (except legacy), 5 remove the empty old folders and regenerate status.csv.
@@ -411,7 +411,7 @@ class Migration:
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--desk', type=Path, default=REPO / 'desk')
-    ap.add_argument('--desk-order', type=Path, default=REPO / 'scripts' / 'hpc' / 'opkc_desk.json')
+    ap.add_argument('--desk-order', type=Path, default=REPO / 'desk' / desk_layout.PAPERS)
     ap.add_argument('--apply', action='store_true', help='make the changes (default: dry run)')
     args = ap.parse_args(argv)
     running = run_desk_processes()

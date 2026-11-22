@@ -83,7 +83,8 @@ def test_new_records_have_separate_checks_and_strict_opkc_fields(tmp_path):
     from harness import run
     record = run('mock', ['p1'], quiet=True, out_dir=tmp_path)[0]
     schema = json.loads((Path(__file__).resolve().parents[2] / 'schemas/screening_record.schema.json').read_text())
-    assert record['schema_version'] == '1.7'
+    from core.vocabulary import VOCABULARY
+    assert record['schema_version'] == record['schema_vocabulary']['version'] == VOCABULARY['version']
     assert set(record['necessary_fields']) == ESSENTIAL
     assert set(record['check_results']) == {'opkc_compatibility', 'screening_eligibility', 'database_coverage', 'access_policy'}
     assert record['check_results']['opkc_compatibility']['status'] == 'ready'
@@ -93,6 +94,17 @@ def test_new_records_have_separate_checks_and_strict_opkc_fields(tmp_path):
     for field in ('Biomarker', 'DOI', 'IndivID', 'IndivSpecies'):
         bad = copy.deepcopy(record);del bad['necessary_fields'][field]
         with pytest.raises(jsonschema.ValidationError):jsonschema.validate(bad, schema)
+    for field in ('source_reviews','schema_vocabulary','review_status','inspection'):
+        bad=copy.deepcopy(record);del bad[field]
+        with pytest.raises(jsonschema.ValidationError):jsonschema.validate(bad,schema)
+    bad=copy.deepcopy(record);bad['schema_vocabulary']['version']='0.0.0'
+    with pytest.raises(jsonschema.ValidationError):jsonschema.validate(bad,schema)
+    bad=copy.deepcopy(record)
+    next(iter(bad['field_mappings'].values()))['vocabulary_version']='0.0.0'
+    with pytest.raises(jsonschema.ValidationError):jsonschema.validate(bad,schema)
+    for version in [f'1.{minor}' for minor in range(8)]:
+        historical=copy.deepcopy(record);historical['schema_version']=version
+        jsonschema.validate(historical,schema)
     bad = copy.deepcopy(record);bad['necessary_fields']['individual_id_and_species'] = 'present'
     with pytest.raises(jsonschema.ValidationError):jsonschema.validate(bad, schema)
     bad = copy.deepcopy(record);bad['necessary_fields']['IndivID'] = 'assignable'

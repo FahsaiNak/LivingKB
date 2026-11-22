@@ -86,3 +86,16 @@ normalization does not authorize invented quotations or conflicting observations
 Historical `Detected`/`Unspecified` values are not silently migrated. Cell provenance
 and transformation details belong to the extraction/application artifacts, rather
 than new ad hoc measurement columns. See [action](../../agents/action/README.md).
+
+## Shared release version
+
+The `version` in `schema.json` is the shared release authority (currently
+`2.4.0`). Screening derives new records' `schema_version` from it, and records
+that same value in `schema_vocabulary.version` and accepted field mappings.
+The published screening-record schema validates agreement, and action derives
+its accepted versions from that schema. Historical `1.0`–`1.7` records remain
+readable without rewriting their versions.
+
+When releasing a new contract, update the KB version and the published
+screening-record schema together, retaining the supported historical rules.
+The producer/validator compatibility tests enforce that they agree.

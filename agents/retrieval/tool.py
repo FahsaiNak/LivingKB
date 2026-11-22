@@ -22,6 +22,7 @@ def main():
     ap.add_argument('--inbox', default=str(DESK / 'inbox'), help='prepared papers (default: %(default)s)')
     ap.add_argument('--cache-dir', default=str(ROOT / '.cache/http'))
     ap.add_argument('--offline', action='store_true')
+    ap.add_argument('--no-report-file',action='store_true',help='acquire: return the report for the caller to save in its run')
     ap.add_argument('--pdf', help='local full-text PDF supplied by a human')
     ap.add_argument('--provided-by', help='name of the person supplying the PDF')
     ap.add_argument('--version', help='published, author_manuscript, or preprint revision vN')
@@ -72,7 +73,7 @@ def main():
                                       if (r := json.loads(p.read_text()))['status'] == 'awaiting_full_text']}
             else:
                 from data_graph import run_acquisition
-                result = run_acquisition(deps, doi=args.doi, paper_id=args.paper_id)
+                result = run_acquisition(deps, doi=args.doi, paper_id=args.paper_id,write_report=not args.no_report_file)
         print(json.dumps(result))
         if args.action == 'submit-dir':
             try:

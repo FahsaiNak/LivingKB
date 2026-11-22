@@ -57,6 +57,11 @@ def test_graph_keeps_original_downloads_and_reports_hashes(data_world):
     assert report["screening_handoff_ready"] is True
 
 
+def test_desk_can_own_the_run_specific_acquisition_report(data_world):
+    report=run_acquisition(data_world,paper_id='p1',write_report=False)
+    assert report['artifacts'] and not (data_world.inbox/'p1/acquisition.json').exists()
+
+
 def test_low_fidelity_text_can_supply_links_without_becoming_screening_handoff(world, monkeypatch):
     from core.acquisition import prepare_paper
     from core import retrieve

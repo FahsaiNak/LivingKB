@@ -16,8 +16,8 @@ MAX_PREVIEW_COLUMNS = 200
 
 
 class RetrievalTools:
-    def __init__(self, inbox, data_dir, cache_dir, offline=False, kb_index=None):
-        self.inbox, self.data_dir, self.cache_dir = map(Path, (inbox, data_dir, cache_dir))
+    def __init__(self, inbox, cache_dir, offline=False, kb_index=None):
+        self.inbox, self.cache_dir = map(Path, (inbox, cache_dir))
         self.offline, self.kb_index = offline, kb_index
 
     def _call(self, action, **identifiers):
@@ -25,6 +25,8 @@ class RetrievalTools:
                    '--cache-dir', str(self.cache_dir.resolve())]
         for name, value in identifiers.items():
             command += ['--' + name.replace('_', '-'), value]
+        if action=='acquire':
+            command.append('--no-report-file')  # the desk saves this run's snapshot
         if self.offline:
             command.append('--offline')
         try:
@@ -56,24 +58,14 @@ class PaperDataTools:
     def __init__(self, tools, paper_id):
         self.tools, self.paper_id = tools, paper_id
         self.paper = load_paper(paper_id, fixtures=tools.inbox, verify=True)
-        self.data_inbox = tools.data_dir / paper_id
+        self.data_inbox = tools.inbox
         self.result = None
 
     def _call(self, action, **kwargs):
-        scoped = RetrievalTools(self.data_inbox, self.tools.data_dir, self.tools.cache_dir,
-                               self.tools.offline, self.tools.kb_index)
-        return scoped._call(action, **kwargs)
+        return self.tools._call(action, **kwargs)
 
     def acquire(self):
         if self.result is None:
-            # File/byte caps apply per paper, not to all 134 papers sharing the preparation inbox.
-            folder = self.data_inbox / self.paper_id
-            folder.mkdir(parents=True, exist_ok=True)
-            meta = {k:v for k,v in self.paper['meta'].items() if k not in ('file', 'meta')}
-            (folder/'paper.md').write_bytes(self.paper['text'].encode('utf-8'))
-            (folder/f'{self.paper_id}.meta.json').write_text(json.dumps(meta))
-            row = {**meta, 'file':f'{self.paper_id}/paper.md', 'meta':f'{self.paper_id}/{self.paper_id}.meta.json'}
-            (self.data_inbox/'papers.json').write_text(json.dumps({self.paper_id:row}))
             self.result = self._call('acquire', paper_id=self.paper_id)
         return self.result
 

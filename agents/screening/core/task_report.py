@@ -107,7 +107,7 @@ def _header(doc, entry, row):
     doc.entry = entry
     doc.add('', '---', '', f"## {entry} · {_title(row)}", '')
     links = [f"[{doi}](https://doi.org/{doi})" if doi else None, f"paper `{pid}`" if pid else None,
-             f"entry `{entry}.json`"]
+             f"entry `{row.get('_entry_path',entry+'/screening.json')}`"]
     doc.add(' · '.join(l for l in links if l), '', _label_line(rec), '')
 
 
@@ -313,6 +313,8 @@ def write_task_files(output, rows):
     output = Path(output)
     reports = desk_layout.reports_dir(output)
     reports.mkdir(exist_ok=True)
+    rows=[{**row,'_entry_path':str(desk_layout.record_file(output,row.get('paper_id') or f'{i:03d}').relative_to(output))}
+          for i,row in enumerate(rows)]
     for name, render in (('human_tasks.md', human_tasks_md), ('recovery_tasks.md', recovery_tasks_md)):
         path = reports / name
         path.write_text(render(rows, read_checked(path), output.name))
@@ -320,7 +322,7 @@ def write_task_files(output, rows):
 
 def main(run_dir):
     run = Path(run_dir)
-    rows = [{'paper_id': p.stem, **json.loads(p.read_text())} for p in desk_layout.entry_files(run)]
+    rows = [{'paper_id': desk_layout.record_id(p), **json.loads(p.read_text())} for p in desk_layout.entry_files(run)]
     write_task_files(run, rows)
     reports = desk_layout.reports_dir(run)
     print(f"wrote {reports/'human_tasks.md'} and {reports/'recovery_tasks.md'} "

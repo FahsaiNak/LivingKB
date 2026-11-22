@@ -21,7 +21,7 @@ def help_text(script, *args):
 
 def test_screening_desk_defaults_to_shared_folders():
     text = help_text('agents/screening/run_desk.py')
-    assert str(DESK / 'queue') in text and str(DESK / 'inbox') in text and str(DESK / 'runs') in text
+    assert str(DESK / 'opkc_papers.json') in text and str(DESK / 'inbox') in text and str(DESK / 'runs') in text
 
 
 @pytest.mark.parametrize('script, args', [('agents/retrieval/tool.py', ['prepare'])])
@@ -36,9 +36,9 @@ def test_curator_uploads_default_to_shared_upload_folder():
 IGNORED = ['desk/inbox/p/paper.md', 'desk/inbox/p/source.pdf', 'desk/inbox/p/source.xml', 'desk/inbox/p/source.html',
            'desk/inbox/p/data/x.csv', 'desk/inbox/p/human/0123456789abcdef.pdf', 'desk/uploads/new.pdf',
            'desk/uploads/done/x.pdf', 'desk/uploads/rejected/x.pdf', 'desk/uploads/.staging/x.pdf',
-           'desk/runs/r/10_1000_a.json', 'desk/queue/stray.pdf', 'desk/status.csv', 'desk/status.md']
-SHARED = ['desk/README.md', 'desk/queue/p.json', 'desk/inbox/papers.json', 'desk/inbox/p/p.meta.json',
-          'desk/uploads/open/p.json', 'desk/uploads/done/p.json', 'desk/uploads/README.md', 'desk/queue/.gitkeep']
+           'desk/runs/r/10_1000_a.json', 'desk/status.csv', 'desk/status.md']
+SHARED = ['desk/README.md', 'desk/opkc_papers.json', 'desk/inbox/papers.json', 'desk/inbox/p/p.meta.json',
+          'desk/uploads/open/p.json', 'desk/uploads/done/p.json', 'desk/uploads/README.md']
 
 
 def ignored(path):
@@ -51,7 +51,7 @@ def test_git_ignores_paper_content_and_runs(path):
 
 
 @pytest.mark.parametrize('path', SHARED)
-def test_git_shares_queue_and_metadata(path):
+def test_git_shares_paper_list_and_metadata(path):
     assert not ignored(path)
 
 

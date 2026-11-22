@@ -13,8 +13,8 @@ HEADERS = [f'Covariate_{i:02d}' for i in range(1, 35)] + ['PersonID']
 
 def wide_tool(tmp_path, monkeypatch, headers=HEADERS, suffix='csv'):
     inbox = tmp_path / 'inbox'; publish(inbox)
-    data = RetrievalTools(inbox, tmp_path / 'data', tmp_path / 'cache').for_paper('p1')
-    data.data_inbox.mkdir(parents=True)
+    data = RetrievalTools(inbox, tmp_path / 'cache').for_paper('p1')
+    data.data_inbox.mkdir(parents=True,exist_ok=True)
     rows = [headers] + [[f'v{r}_{c}' for c in range(len(headers) - 1)] + [str(100 + r // 3)] for r in range(9)]
     # Covariate_01 is time, Covariate_02 the measurement: repeated per person.
     for r, row in enumerate(rows[1:]):

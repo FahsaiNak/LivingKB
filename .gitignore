@@ -14,7 +14,7 @@ doc/
 .env.*
 !.env.example
 
-# Shared desk: track the queue and paper metadata; never paper PDFs, full text, data or runs.
+# Shared desk: track the paper list and paper metadata; never paper PDFs, full text, data or runs.
 desk/runs/
 desk/status.csv
 desk/status.md
@@ -27,3 +27,4 @@ desk/**/*.pdf
 desk/**/*.PDF
 desk/inbox/**/paper.md
 desk/inbox/**/source.*
+desk/inbox/**/versions/

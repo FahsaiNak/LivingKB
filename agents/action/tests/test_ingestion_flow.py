@@ -40,6 +40,24 @@ def run(flow):
     return flow.rm.run_screened(flow.root, 'record.json')
 
 
+def test_nested_run_can_review_and_apply_exact_diff(ingestion_flow):
+    flow=ingestion_flow
+    (flow.root/'reports').mkdir()
+    paper=flow.root/'p1';paper.mkdir()
+    for name in ('paper.md','data.csv'):
+        (flow.root/name).replace(paper/name)
+    (flow.root/'record.json').replace(paper/'screening.json')
+    result=flow.rm.run_screened(flow.root,'10.1234/test')
+    assert result.get('__interrupt__') and database.load_kb().empty
+    index=json.loads((flow.root/'reports/paper_status_index.json').read_text())
+    thread=index['10.1234/test']['kb_thread_id']
+    flow.rm.resume(thread,'approve')
+    assert len(database.load_kb())==4
+    index=json.loads((flow.root/'reports/paper_status_index.json').read_text())
+    assert index['10.1234/test']['processing_status']=='kb_updated'
+    assert index['10.1234/test']['record_path']=='p1/screening.json'
+
+
 def test_empty_kb_recruit_requires_review_of_exact_diff(ingestion_flow):
     flow = ingestion_flow
     result = run(flow)

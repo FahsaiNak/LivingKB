@@ -1,7 +1,7 @@
 """Hand-off from the screening demo to the KB-maintenance agent.
 
 Coupling to the screener:
-  - Screening run with <paper_id>.json entries and reports/paper_status_index.json (older: outputs/)
+  - Screening run with <paper_id>/screening.json entries (or historical flat JSON) and reports/paper_status_index.json (older: outputs/)
   - OR standalone screened paper output files (schema versions declared by agents/schemas/screening_record.schema.json) containing
     {doi, status, preparation, record, data_acquisition, error}
   - fixtures/papers.json (paper text lookup, optional if text is embedded or reconstructed)
@@ -18,10 +18,10 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator, ValidationError
 from agent import settings
-from KB.opkc import handoff
+from KB.opkc import handoff, desk_layout
 
-SUPPORTED_SCHEMAS = frozenset(f"1.{minor}" for minor in range(8))
 SCREENING_SCHEMA = settings.store.ROOT.parents[1] / "agents/schemas/screening_record.schema.json"
+SUPPORTED_SCHEMAS = frozenset(json.loads(SCREENING_SCHEMA.read_text())['properties']['schema_version']['enum'])
 
 
 @lru_cache(maxsize=1)
@@ -217,13 +217,14 @@ def _index_entry_from_data(data: dict, file_path: Path, rel_base: Path) -> tuple
     paper_id = record.get("paper_id") if isinstance(record, dict) else None
     paper_id = paper_id if isinstance(paper_id, str) else None
     entry = {
-        "paper_id": paper_id or doi or file_path.stem,
+        'entry_id':desk_layout.record_id(file_path),
+        "paper_id": paper_id or doi or desk_layout.record_id(file_path),
         "record_id": record.get("record_id") if isinstance(record, dict) else None,
         "record_path": str(file_path.relative_to(rel_base)),
         "file_path": str(file_path.resolve()), "doi": doi,
         "screening_label": None, "review_status": "invalid", "processing_status": "invalid",
     }
-    key = doi or paper_id or file_path.stem
+    key = doi or paper_id or desk_layout.record_id(file_path)
     if problem:
         return key, {**entry, "input_error": problem}
     review = record["review"]
@@ -244,8 +245,7 @@ def _index_entry_from_data(data: dict, file_path: Path, rel_base: Path) -> tuple
 
 
 def _folder(screening_dir):
-    path = Path(screening_dir)
-    return path.parent if path.is_file() else path
+    return desk_layout.run_dir(screening_dir)
 
 
 def _index_path(screening_dir):
@@ -267,9 +267,13 @@ def _find_key(index, key):
     if key in index:
         return key
     normalized = _normalize_doi(str(key))
+    for candidate,entry in index.items():
+        if key==entry.get('entry_id'):return candidate
     for candidate, entry in index.items():
+        filename=Path(entry.get('record_path') or '').name
         aliases = (entry.get("paper_id"), entry.get("record_id"), entry.get("doi"),
-                   entry.get("file_path"), Path(entry.get("record_path") or "").name)
+                   entry.get("file_path"),entry.get('record_path'),
+                   filename if filename!=desk_layout.SCREENING else f"{entry.get('entry_id')}.json")
         if key in aliases or normalized == candidate:
             return candidate
     return None
@@ -286,7 +290,7 @@ def load_index(screening_dir) -> dict:
     for directory in (folder / "outputs", folder):
         if not directory.is_dir():
             continue
-        for path in sorted(directory.glob("*.json")):
+        for path in desk_layout.entry_files(directory):
             if path.name == "paper_status_index.json":
                 continue
             try:
@@ -314,7 +318,7 @@ def load_index(screening_dir) -> dict:
                 index[key]["input_error"] = "conflicting action statuses for this screening record"
                 continue
             overlay_statuses[key] = status
-            index[key] = {**fresh, **old, "file_path": fresh["file_path"]}
+            index[key] = {**fresh, **old, "file_path": fresh["file_path"], 'record_path':fresh['record_path']}
             # Existing metadata cannot override an ineligible or invalid source.
             if fresh.get("input_error"):
                 index[key]["input_error"] = fresh["input_error"]
@@ -501,10 +505,11 @@ def export_handoff(screening_dir, key, inbox, output, *, artifact_root=None, all
     row = dict(envelope) if envelope else {'record': record, 'status': 'screened'}
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
-    destination = output / source.name
+    destination = output / source.parent.name / desk_layout.SCREENING if source.name==desk_layout.SCREENING else output/source.name
+    destination.parent.mkdir(parents=True,exist_ok=True)
     if destination.exists():
         raise ValueError('Export destination already exists; use a fresh output folder')
-    row['handoff'] = handoff.build(row, inbox, output, artifact_root=artifact_root)
+    row['handoff'] = handoff.build(row, inbox, destination.parent, artifact_root=artifact_root)
     if not row['handoff']['paper']:
         raise ValueError('Cannot export without verified full-text bytes: ' + str(row['handoff']['unresolved']))
     with destination.open('x') as stream:

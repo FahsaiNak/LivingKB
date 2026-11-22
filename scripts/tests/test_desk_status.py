@@ -15,9 +15,8 @@ def put(path, data):
 
 def make_desk(tmp_path):
     desk = tmp_path / 'desk'
-    for doi, title in [('10.1/a', 'A'), ('10.1/b', 'B'), ('10.1/c', 'C')]:
-        pid = doi.replace('.', '_').replace('/', '_')
-        put(desk / 'queue' / f'{pid}.json', {'doi': doi, 'title': title})
+    put(desk / 'opkc_papers.json', {'schema_version':'1.0','papers':[
+        {'doi':doi,'title':title} for doi,title in [('10.1/a','A'),('10.1/b','B'),('10.1/c','C')]]})
     put(desk / 'inbox' / '10_1_a' / 'paper.md', 'text')
     put(desk / 'inbox' / 'papers.json', {'10_1_a': {
         'paper_id': '10_1_a', 'doi': '10.1/a', 'title': 'A', 'file': '10_1_a/paper.md',
@@ -41,7 +40,9 @@ def test_three_stages(tmp_path):
 
 def test_resolved_preprint_counts_as_retrieved(tmp_path):
     desk = make_desk(tmp_path)
-    put(desk / 'queue' / '10_1_p.json', {'doi': '10.1/p', 'title': 'P'})
+    path=desk/'opkc_papers.json'
+    batch=json.loads(path.read_text());batch['papers'].append({'doi':'10.1/p','title':'P'})
+    put(path,batch)
     put(desk / 'inbox' / '10_1_pub' / 'paper.md', 'text')
     papers = json.loads((desk / 'inbox' / 'papers.json').read_text())
     papers['10_1_pub'] = {'paper_id': '10_1_pub', 'doi': '10.1/pub', 'requested_doi': '10.1/p',

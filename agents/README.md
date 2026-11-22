@@ -5,14 +5,14 @@ the shared [`desk/`](../desk/README.md) through retrieval, screening and action.
 person approves every change before it reaches [`KB/opkc/`](../KB/opkc/README.md).
 
 ```text
-desk/queue/<paper>.json
+desk/opkc_papers.json
         │
         ▼
  retrieval/   prepare the paper (full text, metadata, hashes) and download its public data
         │      → desk/inbox/<paper>/
         ▼
  screening/   decide eligibility and whether extraction is possible; map the OPKC fields
-        │      → desk/runs/<run>/<paper_id>.json  (record + portable, hashed evidence bundle)
+        │      → desk/runs/<run>/<paper_id>/screening.json  (record + portable, hashed evidence bundle)
         ▼
  action/      turn a screened source table into exact KB row changes, check them, ask a person
         │      → approved, journalled write to KB/opkc/opkc.csv
@@ -30,18 +30,20 @@ desk/queue/<paper>.json
 
 The messages between agents follow two shared contracts in [`schemas/`](schemas/):
 `paper_meta.schema.json` (retrieval → screening) and `screening_record.schema.json`
-(screening → action). Each exists once and is read by both sides.
+(screening → action). Each exists once and is read by both sides. New screening
+records and the KB schema share release **2.4.0**, sourced from
+`KB/opkc/schema.json`; action also accepts historical screening formats `1.0`–`1.7`.
 
 - **Retrieval → screening:** screening calls `retrieval/tool.py` as a command for
   `prepare` and `acquire`. The two stages never import each other's code. Prepared
   papers live in `desk/inbox/`.
-- **Screening → action:** each desk entry `desk/runs/<run>/<paper_id>.json` holds the
+- **Screening → action:** each desk entry `desk/runs/<run>/<paper_id>/screening.json` holds the
   screening record and a hashed evidence bundle (paper text and selected data files).
   Action starts manually and refuses records whose review or recovery is pending.
 - **Shared contract:** all three read `KB/opkc/schema.json` (41 columns and the field
   vocabulary) and the shared helpers in `KB/opkc/` (`handoff.py`, `interpretation.py`,
   `store.py`).
-- **People:** curators add papers to `desk/queue/`, supply PDFs in `desk/uploads/`,
+- **People:** curators edit `desk/opkc_papers.json` or provide a custom JSON/CSV list, supply PDFs in `desk/uploads/`,
   answer screening questions, and approve or reject each KB change.
 
 ## Run one OPKC paper
@@ -52,8 +54,8 @@ From the repository root:
 python -m pip install -r agents/retrieval/requirements.lock -r agents/screening/requirements.txt \
                       -r agents/action/requirements-dev.txt
 
-# 1. Queue the paper: one JSON file per paper (see desk/README.md).
-# 2. Prepare, acquire data and screen everything in the queue (local Ollama models):
+# 1. Edit the papers array in desk/opkc_papers.json (134 OPKC papers included).
+# 2. Prepare, acquire data and screen the list (local Ollama models):
 python agents/screening/run_desk.py --output desk/runs/my-run
 
 # 3. Recommend and apply KB changes for a screened paper:

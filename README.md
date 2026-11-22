@@ -46,7 +46,7 @@ flowchart TB
         Check["Deterministic verification and label derivation;<br/>Critic challenge and owner defense when needed"]
         Gate{"Supported decision?"}
         Pending["Pending recovery or curator review;<br/>DE-NEA also queues a data-request task"]
-        Record[("Desk &lt;paper_id&gt;.json envelope + reports/summary.json<br/>screening record, field mappings, acquisition report,<br/>portable hashed paper + selected artifact bundle")]
+        Record[("Desk &lt;paper_id&gt;/screening.json envelope + reports/summary.json<br/>screening record, field mappings, acquisition report,<br/>portable hashed paper + selected artifact bundle")]
         Plan --> Owners --> Inspect --> Sources --> Check --> Gate
         Check -->|targeted recovery; bounded retries| Plan
         Gate -->|resolved| Record
@@ -104,7 +104,7 @@ flowchart TB
 ```
 
 Screening eligibility and extraction readiness are separate. A DE paper can still
-need cohort, identity or measurement mapping work. Record version 1.7 carries a
+need cohort, identity or measurement mapping work. Records use shared release `2.4.0` and carry a
 source-scoped interpretation contract defined in `KB/opkc/interpretation.py`:
 current cohort and publication lineage, evidence ownership, specimen, assay, raw
 units/scale, and time unit/reference event. Reader/Critic agreement is retained;
@@ -145,7 +145,7 @@ extracted by `agents/action/`.
 | Input and preparation | The desk receives the DOI. Retrieval resolves supported version relationships, reuses a validated cached paper or retrieves/converts a full-text source. Missing full text becomes a human PDF request. | The paper ID is `10_1038_s41564_022_01105_z`; prepared text and metadata live in the chosen inbox. |
 | Data acquisition | Locator tools discover and download paper-linked data. A retained snapshot reports 78 data-candidate artifacts and 79 total source artifacts. Counts describe acquisition, not verified OPKC rows. | Hashed artifacts and the acquisition report. A selected worksheet is `data_samples`, with `Ind`, `Time`, and `Saliva_Ct` mapped as individual, time, and measurement columns. |
 | Screening | Reader, Locator and Librarian establish facts; source inspection, provenance, reconciliation and source review feed deterministic rules and Critic review. | The retained local desk result is screening-record version `1.6`, label `DE`, with all nine essential fields present. Its KB coverage is **creation mode: not assessed**, because no target index was supplied. |
-| Handoff | The desk writes the record, preparation and acquisition report to `<paper_id>.json`; action is started separately. | New desk runs emit portable hashed evidence. Historical JSON needs an export using the original inbox/artifacts; JSON alone is insufficient. |
+| Handoff | The desk writes the record, preparation and acquisition report to `<paper_id>/screening.json`; action is started separately. | New desk runs emit portable hashed evidence. Historical JSON needs an export using the original inbox/artifacts; JSON alone is insufficient. |
 | Recommendation | Action must inspect the actual configured CSV rather than treating creation-mode `DE` as proof of novelty. | The original populated snapshot contained **2,802 `Ke2022` rows** for this DOI; the active target is now empty. Coverage is determined from the actual target, not that backup or the old creation-mode label. |
 | Decision | Check whether the selected measurements are already represented and whether the paper establishes a correction or additional data. | `no_action` is appropriate if coverage and values are already correct; `revise` requires a supported old/new difference. Source-backed table extraction is supported; ambiguous mappings, unsupported joins and figure digitization remain explicit unresolved work. |
 | KB update | A supported extraction plan produces exact row operations, with source-cell provenance, for independent verification and human review. | Approved recruitment/revision can execute through the journaled writer. This retained example was not re-extracted: its source paths are historical, and assay/column correspondence still needs checking. |
@@ -153,17 +153,21 @@ extracted by `agents/action/`.
 The committed historical screening input for this paper is
 [agents/action/tests/fixtures/screening_outputs/10_1038_s41564_022_01105_z.json](agents/action/tests/fixtures/screening_outputs/10_1038_s41564_022_01105_z.json),
 a historical screening-record `1.4` snapshot. A locally retained
-`desk/runs/opkc_v3/10_1038_s41564_022_01105_z.json` contains the `1.6` result described above;
+`desk/runs/opkc_v3/10_1038_s41564_022_01105_z/screening.json` contains the `1.6` result described above;
 run outputs are ignored by Git and may be absent in another checkout. Historical
 records retain their original vocabulary version; sharing a schema does not
 retroactively re-screen them.
 
 ## Shared desk
 
-Papers move through [`desk/`](desk/README.md) at the repository root: `queue/` holds one
-JSON per paper to screen, `inbox/` the prepared papers, `uploads/` curator PDFs and
-`runs/` screening results. Every stage defaults to these folders. Git tracks the
-queue and paper metadata only; PDFs, full text, data and runs stay on disk.
+Papers move through [`desk/`](desk/README.md) at the repository root:
+`opkc_papers.json` is the default list of 134 papers to process, `inbox/` holds
+prepared papers and shared `data/` under each paper, `uploads/` curator PDFs and
+`runs/<run>/<paper_id>/` with `screening.json`, `acquisition.json` and `evidence/`.
+Run-wide summaries and task lists stay in `reports/`. All stages
+use these shared locations. Git tracks the paper list and metadata; PDFs, full
+text, data and runs stay on disk. A custom JSON or CSV list can be supplied with
+`--desk /path/to/my_papers.json` or `--desk /path/to/my_papers.csv`.
 
 ## Shared KB location
 
@@ -214,16 +218,27 @@ canonical names are emitted. Vocabulary aliases are search hints, not observed
 data. Explicit `OPKC_SCHEMA_PATH` / demo `--schema` overrides can select a custom
 contract for action and should be recorded as a deliberate configuration change.
 
-Paper metadata, screening records and change proposals still have separate
-message contracts: they describe different stage outputs. They do **not** all
-use one generic envelope or share one schema-version number.
+Paper metadata, screening records and change proposals keep their stage-specific
+structures. The KB contract and newly generated screening records now use one
+shared release version, **2.4.0**, taken from `KB/opkc/schema.json`.
+
+Screening reports are generated by `core/steps.py:finalize()` after the
+Reader/Locator/Librarian work, source review and deterministic checks. Code
+assembles the label, evidence, mappings, review state and source provenance into
+one record; models do not generate the whole report or select its version.
+New records set both `schema_version` and `schema_vocabulary.version` to the
+shared release, and each accepted field mapping records that same vocabulary
+version. `agents/schemas/screening_record.schema.json` validates the structure
+and version agreement. Action reads its supported versions from that contract.
+Historical `1.0`–`1.7` screening records remain readable with their original
+version numbers. Existing outputs are never relabelled just to match a release.
 
 ## Inputs, outputs and ownership
 
 | Component | Reads | Writes | Implementation |
 | --- | --- | --- | --- |
 | Retrieval preparation/acquisition | DOI/URL, inbox, public sources and HTTP cache | Validated paper text/metadata/source files, data artifacts and acquisition reports | [agents/retrieval/tool.py](agents/retrieval/tool.py), [preparation.py](agents/retrieval/core/preparation.py), [data_graph.py](agents/retrieval/data_graph.py) |
-| Screening desk and graph | Prepared inbox, acquired previews, shared contract, optional declared KB index | `<paper_id>.json` entries; `reports/` with `summary.json`, `run_configuration.json`, task/report files; embedded screening record | [run_desk.py](agents/screening/run_desk.py), [desk_graph.py](agents/screening/desk_graph.py), [screener_graph.py](agents/screening/screener_graph.py) |
+| Screening desk and graph | Prepared inbox, acquired previews, shared contract, optional declared KB index | `<paper_id>/screening.json` entries; `reports/` with `summary.json`, `run_configuration.json`, task/report files; embedded screening record | [run_desk.py](agents/screening/run_desk.py), [desk_graph.py](agents/screening/desk_graph.py), [screener_graph.py](agents/screening/screener_graph.py) |
 | Action, full mode | Screening envelope, available paper text or reconstructed evidence, shared target CSV, shared contract and derived target-KB index | Extraction reports, candidate row diffs, checkpoints, approved source-backed insertions/revisions and receipts | [run_maintenance.py](agents/action/run_maintenance.py), [maintain_graph.py](agents/action/maintain_graph.py), [database.py](agents/action/agent/database.py) |
 | Human | Full-text requests, screening questions and proposed KB diffs | Supplied PDFs, curator decisions and action approvals/rejections | Retrieval submission tools; screening `--interactive`; action approval/resume commands |
 | Monitor/release | Future source watches and approved changes | Future refreshed indexes, release artifacts, changelog and provenance bundle | Not implemented |
@@ -242,12 +257,15 @@ its own Python interpreter, so that environment needs both stages' dependencies.
 Full action requires [agents/action/requirements-dev.txt](agents/action/requirements-dev.txt).
 Configure the required model backends as described in the stage READMEs.
 
-From the repository root, queue the paper (one JSON file per paper) and screen it:
+From the repository root, edit `desk/opkc_papers.json` and screen the listed papers:
 
 ```sh
-echo '{"doi": "10.1038/s41564-022-01105-z"}' > desk/queue/10_1038_s41564_022_01105_z.json
-python agents/screening/run_desk.py --output desk/runs/one-opkc
+python agents/screening/run_desk.py --output desk/runs/opkc
 ```
+
+The default JSON includes all papers from the original OPKC desk. Other JSON
+batch files and CSV lists remain supported through `--desk`. See the
+[curator instructions](desk/README.md#edit-the-default-paper-list).
 
 By default, screening uses `KB/opkc/kb_index.csv`. Use `--creation` for
 deliberate creation mode: screening then skips KB coverage checks and cannot
@@ -257,7 +275,7 @@ without it unresolved decisions remain pending. `--resume` preserves pending
 results too; it is not currently a durable curator-resume command.
 
 Inspect screening results and resolve pending tasks before invoking action.
-Action validates supported screening-record versions `1.0`–`1.7` against the
+Action validates shared-release `2.4.0` and historical screening-record versions `1.0`–`1.7` against the
 published message schema. DOI, paper/record ID, filename, absolute path and
 standalone JSON inputs share the same readiness checks. Pending review/recovery,
 unresolved final labels and explicit negative handoff readiness are rejected.

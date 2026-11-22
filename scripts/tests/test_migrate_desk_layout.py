@@ -86,8 +86,8 @@ def build(root):
         put(inbox / 'human_submissions' / SHA[key] / 'source.pdf', PDF[key])
     put(inbox / 'human_submissions' / 'chapters' / f'{BOOK_SHA[:16]}_p3-4.pdf', PDF['chapter'])
     put(desk / 'upload' / '.gitkeep', '')
-    for doi in (DONE_DOI, OPEN_DOI, CHAP_DOI):
-        put(desk / 'queue' / f'{desk_layout.paper_id_for(doi)}.json', {'doi': doi, 'title': doi})
+    put(desk / 'opkc_papers.json', {'schema_version':'1.0','papers':[
+        {'doi':doi,'title':doi} for doi in (DONE_DOI,OPEN_DOI,CHAP_DOI)]})
     order = root / 'opkc_desk.json'
     put(order, {'schema_version': '1.0', 'papers': [{'doi': DONE_DOI, 'title': 'Done paper'},
                                                      {'doi': OPEN_DOI, 'title': 'Open paper'}]})

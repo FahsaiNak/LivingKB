@@ -27,7 +27,7 @@ class AcquisitionState(TypedDict):
     report: dict
 
 
-def build_acquisition_graph(deps):
+def build_acquisition_graph(deps,write_report=True):
     def prepare(state):
         pid, ready = prepare_paper(deps, state.get("doi"), state.get("paper_id"))
         prioritize_paper_links(deps, pid)
@@ -132,9 +132,10 @@ def build_acquisition_graph(deps):
             "remaining_sources": remaining, "source_errors": state["source_errors"],
             "data_files_downloaded": len(data_files), "source_artifacts_downloaded": len(state["artifacts"]),
             "artifacts": state["artifacts"], "empirical_eligibility_verified": False}
-        path = deps.inbox / state["paper_id"] / "acquisition.json"
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(report, indent=2) + "\n")
+        if write_report:
+            path = deps.inbox / state["paper_id"] / "acquisition.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(report, indent=2) + "\n")
         return {"report": report}
 
     graph = StateGraph(AcquisitionState)
@@ -155,7 +156,7 @@ def build_acquisition_graph(deps):
     return graph.compile()
 
 
-def run_acquisition(deps, doi=None, paper_id=None):
-    graph = build_acquisition_graph(deps)
+def run_acquisition(deps, doi=None, paper_id=None,write_report=True):
+    graph = build_acquisition_graph(deps,write_report=write_report)
     return graph.invoke({"doi": doi, "paper_id": paper_id},
         config={"recursion_limit": getattr(deps.domain, "max_data_sources", 64) * 2 + 10})["report"]

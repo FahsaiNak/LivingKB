@@ -54,3 +54,14 @@ def test_reports_and_uploads_dirs(tmp_path):
     assert layout.REPORTS == 'reports'
     assert layout.reports_dir(tmp_path) == tmp_path / 'reports'
     assert layout.uploads_dir(tmp_path / 'desk' / 'inbox') == tmp_path / 'desk' / 'uploads'
+
+
+def test_paper_scoped_records_and_legacy_paths(tmp_path):
+    run=tmp_path/'run';run.mkdir()
+    path=layout.record_file(run,'p1')
+    assert path==run/'p1/screening.json'
+    path.parent.mkdir();path.write_text('{}')
+    legacy=run/'p2.json';legacy.write_text('{}')
+    assert layout.record_file(run,'p2')==legacy
+    assert layout.entry_files(run)==[path,legacy]
+    assert layout.record_id(path)=='p1' and layout.record_id(legacy)=='p2'

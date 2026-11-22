@@ -173,8 +173,12 @@ def retrieve_dataset(deps, paper_id, url):
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {"paper_id": paper_id, "doi": meta["doi"], "datasets": []}
     for item in manifest["datasets"]:
         if item["source_url"] == url:
-            return {"downloaded": True, "already_downloaded": True, **item}
-    all_items = [d for f in deps.inbox.glob("*/datasets.json") for d in json.loads(f.read_text())["datasets"]]
+            path=(deps.inbox/item['file']).resolve()
+            if (path.is_relative_to(folder.resolve()) and path.is_file() and
+                    hashlib.sha256(path.read_bytes()).hexdigest()==item['sha256']):
+                return {"downloaded": True, "already_downloaded": True, **item}
+    manifest['datasets']=[item for item in manifest['datasets'] if item['source_url']!=url]
+    all_items = manifest['datasets']
     if len(all_items) >= deps.domain.max_datasets:
         raise ValueError("dataset file budget reached")
     remaining = getattr(deps.domain, "max_total_dataset_bytes", 100_000_000) - sum(d["size_bytes"] for d in all_items)
@@ -189,7 +193,7 @@ def retrieve_dataset(deps, paper_id, url):
                 (DATA_SUFFIXES - {".zip", ".txt"}) for i in archive.infolist() if not i.is_dir())
         if not data_candidate:
             warnings.append("Archive has no recognized raw-data files. Acquisition of empirical data is unverified; inspect related/latest sources.")
-    name = hashlib.sha256(url.encode()).hexdigest()[:16] + "-" + re.sub(r"[^a-zA-Z0-9._-]", "_", candidate["filename"])[-160:]
+    name = hashlib.sha256(body).hexdigest() + "-" + re.sub(r"[^a-zA-Z0-9._-]", "_", candidate["filename"])[-160:]
     target = folder / "data" / name
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(body)

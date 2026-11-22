@@ -550,7 +550,7 @@ def parse_curator_answer(answer, proposed):
     return {"decision": "accept", "label": proposed, "note": text}
 
 
-RECORD_SCHEMA_VERSION = "1.7"
+RECORD_SCHEMA_VERSION = VOCABULARY["version"]
 _CORE = Path(__file__).resolve().parent
 
 

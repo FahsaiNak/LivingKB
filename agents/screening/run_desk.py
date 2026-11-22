@@ -24,9 +24,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--mode', choices=['ollama', 'hybrid'], default='ollama',
                     help='hybrid: NVIDIA Reader, local Ollama for other roles')
-    ap.add_argument('--desk', type=Path, default=DESK/'queue', help='queue folder (one JSON per paper) or a desk JSON file (default: %(default)s)')
+    ap.add_argument('--desk', type=Path, default=DESK/desk_layout.PAPERS, help='JSON or CSV paper list (default: %(default)s)')
     ap.add_argument('--inbox', type=Path, default=DESK/'inbox', help='prepared papers (default: %(default)s)')
-    ap.add_argument('--output', type=Path, help=f"run folder (default: {DESK/'runs'}/<UTC timestamp>)")
+    output = ap.add_mutually_exclusive_group()
+    output.add_argument('--output', type=Path, help='custom run folder path')
+    output.add_argument('--run-name', help=f"folder name under {DESK/'runs'} (default: UTC date-time)")
     ap.add_argument('--cache-dir', type=Path, default=ROOT.parent/'retrieval/.cache/http')
     target = ap.add_mutually_exclusive_group()
     target.add_argument('--kb-index', type=Path, help='target KB index (default: KB/opkc/kb_index.csv)')
@@ -38,6 +40,12 @@ def main():
                     help='take preparation results from an earlier run instead of preparing again')
     ap.add_argument('--interactive', action='store_true', help='answer new curator questions; otherwise keep them pending')
     args = ap.parse_args()
+    if args.run_name is not None and (not args.run_name.strip() or args.run_name in {'.','..'}
+                                     or '/' in args.run_name or '\\' in args.run_name):
+        ap.error('--run-name must be a single nonempty folder name; use --output for a path')
+    if args.resume and args.output is None and args.run_name is None:
+        ap.error('--resume requires --run-name or --output pointing to an existing run')
+    args.output = args.output or DESK/'runs'/(args.run_name or datetime.now(timezone.utc).strftime('%Y-%m-%d_%H-%M-%S_UTC'))
     if args.creation:
         args.kb_index = None
     elif args.kb_index is None:
@@ -49,9 +57,6 @@ def main():
         from core.kb import lookup
         result = lookup(args.kb_index, '')
         if result['status'] != 'available':ap.error(result['reason'])
-    if args.resume and args.output is None:
-        ap.error('--resume requires --output pointing to an existing run')
-    args.output = args.output or DESK/'runs'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     configuration = {'screening':asdict(cfg),'kb_mode':'snapshot' if args.kb_index is not None else 'creation',
                      'kb_index':str(args.kb_index.resolve()) if args.kb_index is not None else None,
                      'kb_snapshot_sha256':result['snapshot_sha256'] if args.kb_index is not None else None}
@@ -65,7 +70,7 @@ def main():
     if args.resume and config_path.exists() and json.loads(config_path.read_text())!=configuration:
         ap.error('resume configuration or KB snapshot differs from the saved run')
     config_path.write_text(json.dumps(configuration,indent=2)+'\n')
-    tools = RetrievalTools(args.inbox, args.output/'data', args.cache_dir, args.offline, args.kb_index)
+    tools = RetrievalTools(args.inbox, args.cache_dir, args.offline, args.kb_index)
 
     backends = {}
     def data_for(pid):
@@ -86,7 +91,8 @@ def main():
         screen_fn = screen
     rows = run_desk(args.desk, args.inbox, args.output, tools.prepare, screen_fn,
                     acquire_fn=None if args.prepare_only else lambda pid:data_for(pid).acquire(), resume=args.resume,
-                    reuse_preparation=args.reuse_preparation)
+                    reuse_preparation=args.reuse_preparation,
+                    acquisition_report_fn=lambda pid:backends[pid].result if pid in backends else None)
     print(f"{len(rows)} desk entries processed. Results: {args.output}")
     pending = sum(row['status'] == 'awaiting_full_text' for row in rows)
     if pending:

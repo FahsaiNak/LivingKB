@@ -51,9 +51,12 @@ def build(row, inbox, output, *, artifact_root=None):
         path = (inbox / (meta.get('file') or meta['paper_md'])).resolve()
         if not path.is_relative_to(inbox):
             raise ValueError('Prepared paper is outside inbox')
-        raw = path.read_bytes()
-        if 'sha256:' + sha256(raw) != record['paper']['content_hash']:
+        expected=record['paper']['content_hash'].removeprefix('sha256:')
+        archived=inbox/record['paper_id']/'versions'/expected/'paper.md'
+        path=next((p for p in (path,archived) if p.resolve().is_relative_to(inbox) and p.is_file() and sha256(p.read_bytes())==expected),None)
+        if path is None:
             raise ValueError('Prepared paper hash mismatch')
+        raw = path.read_bytes()
         result['paper'] = _retain(raw, output, '.md')
     except (OSError, KeyError, ValueError) as exc:
         result['unresolved'].append({'type': 'full_text', 'reason': str(exc)})
@@ -71,14 +74,21 @@ def build(row, inbox, output, *, artifact_root=None):
             if (artifact and loc.get('sha256') and artifact.get('sha256')
                     and artifact['sha256'].removeprefix('sha256:') != loc['sha256'].removeprefix('sha256:')):
                 raise ValueError('Screening/acquisition artifact hashes disagree')
-            paths = [output / 'data' / record['paper_id'] / loc.get('file', '')]
+            canonical=(inbox/loc.get('file','')).resolve()
+            paths = [canonical] if canonical.is_relative_to(inbox) else []
+            paths.extend([output / 'data' / record['paper_id'] / loc.get('file', ''),
+                          output.parent / 'data' / record['paper_id'] / loc.get('file', '')])
             if artifact_root is not None:
                 paths.insert(0, Path(artifact_root) / loc.get('file', ''))
             if loc.get('local_path'):
                 paths.append(Path(loc['local_path']))
-            path = next((p for p in paths if p.is_file()), None)
+            digest=expected.removeprefix('sha256:')
+            data=(inbox/record['paper_id']/'data').resolve()
+            if re.fullmatch('[0-9a-f]{64}',digest) and data.is_relative_to(inbox):
+                paths.extend(data.rglob(f'{digest}-*'))
+            path = next((p for p in paths if p.is_file() and sha256(p.read_bytes())==digest), None)
             if path is None:
-                raise ValueError('Selected artifact is unavailable; re-acquire or supply hashed bytes')
+                raise ValueError('Selected artifact is unavailable or hash mismatch; re-acquire or supply hashed bytes')
             raw = path.read_bytes()
             if sha256(raw) != expected.removeprefix('sha256:'):
                 raise ValueError('Selected artifact hash mismatch')

@@ -70,7 +70,9 @@ recovery task.
 Applied changes keep `before.csv`, `after.csv`, the approved plan and a receipt under
 `KB/opkc/.opkc.csv.applications/<id>/`. Status is written back to the run's
 `reports/paper_status_index.json` (older runs: `outputs/` or the run root). Run entries are
-`<paper_id>.json` in the run folder; run-level files live in `reports/`.
+`<paper_id>/screening.json`, with adjacent `acquisition.json` and `evidence/`;
+run-level files live in `reports/`. Historical flat `<paper_id>.json` entries
+remain readable. Reusable source files live in `desk/inbox/<paper_id>/data/`.
 
 ## Code
 
@@ -96,3 +98,9 @@ run screening's real graph on its synthetic papers and feed the output into
 action, in a scratch copy of the repository layout. Tests that need a populated KB
 are skipped while `KB/opkc/opkc.csv` is empty; point `OPKC_KB_PATH` at a populated
 copy to run them.
+
+Screening intake accepts shared-release `2.4.0` records and historical formats
+`1.0`–`1.7`. The supported set comes from
+`../schemas/screening_record.schema.json`. For new records that contract also
+requires the report version, KB vocabulary version and field-mapping versions to
+agree; it preserves the existing eligibility, review and recovery checks.
