@@ -1,7 +1,7 @@
 """Hand-off from the screening demo to the KB-maintenance agent.
 
 Coupling to the screener:
-  - Screening directory with outputs/paper_status_index.json and outputs/<paper_id>.json
+  - Screening run with <paper_id>.json entries and reports/paper_status_index.json (older: outputs/)
   - OR standalone screened paper output files (schema versions declared by agents/schemas/screening_record.schema.json) containing
     {doi, status, preparation, record, data_acquisition, error}
   - fixtures/papers.json (paper text lookup, optional if text is embedded or reconstructed)
@@ -250,12 +250,14 @@ def _folder(screening_dir):
 
 def _index_path(screening_dir):
     folder = _folder(screening_dir)
+    reports = folder / "reports/paper_status_index.json"
     nested = folder / "outputs/paper_status_index.json"
     direct = folder / "paper_status_index.json"
-    if nested.exists():
-        return nested
-    if direct.exists():
-        return direct
+    for existing in (reports, nested, direct):
+        if existing.exists():
+            return existing
+    if (folder / "reports").is_dir():
+        return reports
     return nested if (folder / "outputs").is_dir() else direct
 
 

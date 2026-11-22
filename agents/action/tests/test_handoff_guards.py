@@ -17,26 +17,26 @@ DOI = '10.1038/s41564-022-01105-z'
 
 @pytest.fixture
 def desk(tmp_path):
-    for name in ('000.json', '001.json'):
+    for name in ('10_1038_s41564_022_01105_z.json', '10_1038_s41467_023_41941_z.json'):
         shutil.copy(FIXTURES / name, tmp_path / name)
     return tmp_path
 
 
-def read(root, name='000.json'):
+def read(root, name='10_1038_s41564_022_01105_z.json'):
     return json.loads((root / name).read_text())
 
 
-def write(root, payload, name='000.json'):
+def write(root, payload, name='10_1038_s41564_022_01105_z.json'):
     (root / name).write_text(json.dumps(payload))
 
 
 def load(root, form):
     payload = read(root)
     if form == 'single_file':
-        return intake.load_intake(root / '000.json')
+        return intake.load_intake(root / '10_1038_s41564_022_01105_z.json')
     keys = {'doi': payload['doi'], 'paper_id': payload['record']['paper_id'],
-            'record_id': payload['record']['record_id'], 'filename': '000.json',
-            'absolute_file': str(root / '000.json')}
+            'record_id': payload['record']['record_id'], 'filename': '10_1038_s41564_022_01105_z.json',
+            'absolute_file': str(root / '10_1038_s41564_022_01105_z.json')}
     return intake.load_intake(root, keys[form])
 
 
@@ -79,7 +79,7 @@ def test_current_review_and_recovery_fields_block_intake(tmp_path, current_recor
     payload = {'doi': record['paper']['doi'], 'status': 'screened', 'record': record}
     write(tmp_path, payload)
     with pytest.raises(ValueError, match='not ready'):
-        intake.load_intake(tmp_path / '000.json')
+        intake.load_intake(tmp_path / '10_1038_s41564_022_01105_z.json')
     assert intake.list_ready(tmp_path)[0] == []
 
 
@@ -92,7 +92,7 @@ def test_malformed_or_unknown_screening_contract_is_rejected(desk, mutation):
         payload['record']['schema_version'] = '1.999'
     write(desk, payload)
     with pytest.raises(ValueError, match='schema|record_id'):
-        intake.load_intake(desk / '000.json')
+        intake.load_intake(desk / '10_1038_s41564_022_01105_z.json')
 
 
 def test_first_status_write_preserves_other_papers_and_metadata(desk):
@@ -106,15 +106,15 @@ def test_first_status_write_preserves_other_papers_and_metadata(desk):
     other = next(k for k in before if k != DOI)
     assert other in intake.list_ready(desk)[0]
     with pytest.raises(ValueError, match='not ready'):
-        intake.load_intake(desk / '000.json')
+        intake.load_intake(desk / '10_1038_s41564_022_01105_z.json')
 
 
 def test_aliases_resolve_to_one_canonical_status_key(desk):
     payload = read(desk)
     for form in ('doi', 'paper_id', 'record_id', 'filename', 'absolute_file', 'single_file'):
         assert load(desk, form).key == DOI
-    intake.mark_status(desk, '000.json', payload['record']['record_id'], 'kb_no_change')
-    assert set(intake.load_index(desk)) == {DOI, read(desk, '001.json')['doi']}
+    intake.mark_status(desk, '10_1038_s41564_022_01105_z.json', payload['record']['record_id'], 'kb_no_change')
+    assert set(intake.load_index(desk)) == {DOI, read(desk, '10_1038_s41467_023_41941_z.json')['doi']}
     assert intake.load_index(desk)[DOI]['processing_status'] == 'kb_no_change'
 
 
@@ -124,8 +124,8 @@ def test_partial_index_is_repaired_without_losing_status_and_new_files(desk):
         'record_id': record['record_id'], 'processing_status': 'kb_no_change', 'kb_thread_id': 'old'}}))
     index = intake.load_index(desk)
     assert len(index) == 2 and index[DOI]['kb_thread_id'] == 'old'
-    assert index[DOI]['record_path'] == '000.json'
-    shutil.copy(FIXTURES / '006.json', desk / '006.json')
+    assert index[DOI]['record_path'] == '10_1038_s41564_022_01105_z.json'
+    shutil.copy(FIXTURES / '10_1128_jcm_01785_21.json', desk / '10_1128_jcm_01785_21.json')
     assert len(intake.load_index(desk)) == 3
 
 
@@ -155,15 +155,15 @@ def test_standalone_json_does_not_downgrade_rejected_screening_to_paper_text(des
 
     monkeypatch.setattr(run_maintenance, 'graph', NoModel())
     with pytest.raises(ValueError, match='not ready'):
-        run_maintenance.run_standalone(desk / '000.json')
+        run_maintenance.run_standalone(desk / '10_1038_s41564_022_01105_z.json')
 
 
 @pytest.mark.parametrize('bad', [{'record': []}, {'schema_version': '1.6', 'paper': 'bad'}])
 def test_malformed_messages_are_reported_not_executed(desk, bad):
     write(desk, bad)
     with pytest.raises(ValueError, match='schema'):
-        intake.load_intake(desk / '000.json')
-    assert intake.list_ready(desk)[0] == [read(desk, '001.json')['doi']]
+        intake.load_intake(desk / '10_1038_s41564_022_01105_z.json')
+    assert intake.list_ready(desk)[0] == [read(desk, '10_1038_s41467_023_41941_z.json')['doi']]
 
 
 def test_existing_index_cannot_override_a_new_pending_source(desk):
@@ -173,7 +173,7 @@ def test_existing_index_cannot_override_a_new_pending_source(desk):
     payload['status'] = 'pending_review'
     write(desk, payload)
     with pytest.raises(ValueError, match='not ready'):
-        intake.load_intake(desk / '000.json')
+        intake.load_intake(desk / '10_1038_s41564_022_01105_z.json')
 
 
 def test_filename_still_requires_explicit_demo_opt_in(desk):
@@ -181,26 +181,26 @@ def test_filename_still_requires_explicit_demo_opt_in(desk):
     index[DOI]['review_status'] = 'demo_auto_curator'
     (desk / 'paper_status_index.json').write_text(json.dumps(index))
     with pytest.raises(ValueError, match='demo_auto_curator'):
-        intake.load_intake(desk / '000.json')
-    assert intake.load_intake(desk / '000.json', allow_demo=True).key == DOI
+        intake.load_intake(desk / '10_1038_s41564_022_01105_z.json')
+    assert intake.load_intake(desk / '10_1038_s41564_022_01105_z.json', allow_demo=True).key == DOI
 
 
 def test_conflicting_legacy_alias_statuses_do_not_reopen_a_processed_record(desk):
     entry = intake.load_index(desk)[DOI]
     (desk / 'paper_status_index.json').write_text(json.dumps({
         DOI: {**entry, 'processing_status': 'kb_updated'},
-        '000.json': {**entry, 'processing_status': 'screened'},
+        '10_1038_s41564_022_01105_z.json': {**entry, 'processing_status': 'screened'},
     }))
     assert DOI not in intake.list_ready(desk)[0]
     with pytest.raises(ValueError, match='conflicting'):
-        intake.load_intake(desk / '000.json')
+        intake.load_intake(desk / '10_1038_s41564_022_01105_z.json')
 
 
 def test_current_resolved_screening_record_is_accepted(tmp_path, current_record):
     payload = {'doi': current_record['paper']['doi'], 'status': 'screened',
                'record': current_record}
     write(tmp_path, payload)
-    item = intake.load_intake(tmp_path / '000.json')
+    item = intake.load_intake(tmp_path / '10_1038_s41564_022_01105_z.json')
     assert item.record['schema_version'] == '1.7'
     assert item.record['final_label'] == 'DE'
     assert item.key in intake.list_ready(tmp_path)[0]

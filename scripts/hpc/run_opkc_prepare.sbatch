@@ -42,7 +42,7 @@ echo "[$(date)] job $SLURM_JOB_ID on $(hostname); prepare run=$RUN_NAME mode=$MO
 # Creation mode: deliberately no --kb-index.
 DESK=${DESK:-scripts/hpc/opkc_desk.json}   # opkc_all was created from this list and order
 ARGS=(agents/screening/run_desk.py --prepare-only --mode "$MODE" --output "$OUT" --desk "$DESK")
-[[ -f "$OUT/run_configuration.json" ]] && ARGS+=(--resume)
+[[ -f "$OUT/reports/run_configuration.json" ]] && ARGS+=(--resume)
 
 echo "[$(date)] ${PY} ${ARGS[*]}"
 STATUS=0
@@ -55,7 +55,7 @@ echo "[$(date)] preparation exited with status $STATUS"
 "$PY" - "$OUT" <<'EOF'
 import json, sys, collections, pathlib
 out = pathlib.Path(sys.argv[1])
-rows = [json.loads(p.read_text()) for p in sorted(out.glob('[0-9][0-9][0-9].json'))]
+rows = [json.loads(p.read_text()) for p in sorted(out.glob('[!.]*.json'))]
 print(f"{len(rows)} entry files in {out}")
 print("statuses:", dict(collections.Counter(r.get('status') for r in rows)))
 EOF

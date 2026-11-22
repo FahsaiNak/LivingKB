@@ -240,7 +240,7 @@ def test_p4_revise_of_an_existing_row_validates_against_the_live_kb(screener_out
 
 # ------------------------------------------------------------ Screened paper output envelope handoff
 def test_handoff_with_screened_paper_envelope_fixture(opkc_kb):
-    fixture_path = Path(__file__).parent / "fixtures" / "screening_outputs" / "000.json"
+    fixture_path = Path(__file__).parent / "fixtures" / "screening_outputs" / "10_1038_s41564_022_01105_z.json"
     item = intake.load_intake(fixture_path)
 
     # 1. Proposal links populated from screening envelope

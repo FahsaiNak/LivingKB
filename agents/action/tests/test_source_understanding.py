@@ -197,7 +197,7 @@ def test_visual_verification_claim_requires_retained_verification_metadata():
     import json
     from pathlib import Path
     from agent.intake import _record_schema_problem
-    record=json.loads((Path(__file__).parent/'fixtures/screening_outputs/000.json').read_text())['record']
+    record=json.loads((Path(__file__).parent/'fixtures/screening_outputs/10_1038_s41564_022_01105_z.json').read_text())['record']
     source=record['data_access']['sources'][0]
     source.update(extraction_method='digitize_figure',method_status='visually_verified',verification_scope='figure_image')
     source.pop('visual_inspection',None)

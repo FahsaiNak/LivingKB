@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write a human-readable index.csv for a screening desk run.
 
-Read-only over the run and the inbox: it only creates <run>/index.csv (or prints to stdout).
+Read-only over the run and the inbox: it only creates <run>/reports/index.csv (or prints to stdout).
 Safe to run while a run is in progress; entries not yet written appear as `not_started`.
 
 The index is for people. It is NOT a KB index: never pass it to `run_desk.py --kb-index`.
@@ -20,7 +20,10 @@ import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-COLUMNS = ['entry', 'name', 'doi', 'paper_id', 'title', 'status', 'proposed_label', 'final_label',
+sys.path.insert(0, str(REPO))
+from KB.opkc import desk_layout  # noqa: E402
+
+COLUMNS = ['paper_id', 'resolved_paper_id', 'name', 'doi', 'title', 'status', 'proposed_label', 'final_label',
            'derived_label', 'review_status', 'resolution_route', 'full_text_route', 'fidelity',
            'acquisition_status', 'error', 'entry_file', 'paper_md']
 
@@ -45,7 +48,8 @@ def read_json(path):
 def load_desk(path):
     data = json.loads(path.read_text())
     rows = data['papers'] if isinstance(data, dict) else data
-    return [{'doi': norm_doi(r.get('doi')), 'title': r.get('title', ''), 'url': r.get('url', '')} for r in rows]
+    return [{'doi': norm_doi(r.get('doi')), 'title': r.get('title', ''), 'url': r.get('url', ''),
+             'paper_id': desk_layout.entry_id(r)} for r in rows]
 
 
 def optional_file(value, flag, ap):
@@ -74,16 +78,23 @@ def build_rows(run, desk, inbox, names):
     papers = papers or {}
     by_doi = {norm_doi(p.get('doi')): p for p in papers.values() if isinstance(p, dict)}
 
-    entry_files = sorted(run.glob('[0-9][0-9][0-9].json'))
-    count = max(len(desk), len(entry_files))
+    # Desk order first (gives not_started papers), then entries the desk does not list.
+    # Rows align to entries by paper_id, never by position.
+    desk_by_id = {}
+    for row in desk:
+        desk_by_id.setdefault(row['paper_id'], row)
+    on_disk = {}
+    for path in desk_layout.entry_files(run):
+        data, _ = read_json(path)
+        if data is None or (isinstance(data, dict) and {'doi', 'status'} & data.keys()):
+            on_disk[path.stem] = path  # skips stray non-entry JSON in older run roots
+    ids = list(desk_by_id) + sorted(i for i in on_disk if i not in desk_by_id)
     rows = []
-    for i in range(count):
-        path = run / f'{i:03d}.json'
+    for entry_key in ids:
+        path = run / f'{entry_key}.json'
         entry, err = read_json(path)
-        desk_row = desk[i] if i < len(desk) else {}
+        desk_row = desk_by_id.get(entry_key, {})
         doi = norm_doi((entry or {}).get('doi')) or desk_row.get('doi', '')
-        if entry and desk_row and desk_row.get('doi') and norm_doi(entry.get('doi')) != desk_row['doi']:
-            err = (err + '; ' if err else '') + f"desk mismatch: desk has {desk_row['doi']}"
 
         prep = (entry or {}).get('preparation') or {}
         rec = (entry or {}).get('record') or {}
@@ -92,17 +103,17 @@ def build_rows(run, desk, inbox, names):
         retrieval = meta.get('retrieval') or {}
         label = rec.get('label') or {}
         resolution = rec.get('verification_resolution') or {}
-        paper_id = prep.get('paper_id') or meta.get('paper_id') or ''
+        resolved_paper_id = prep.get('paper_id') or meta.get('paper_id') or ''
         paper_md = inbox / meta['file'] if meta.get('file') else None
 
         status = 'unreadable' if err and err.startswith('unreadable') else (
             (entry or {}).get('status') or ('not_started' if not path.exists() else 'unknown'))
         error = (entry or {}).get('error') or err or ''
         rows.append({
-            'entry': f'{i:03d}',
+            'paper_id': entry_key,
+            'resolved_paper_id': resolved_paper_id,
             'name': names.get(doi, ''),
             'doi': doi,
-            'paper_id': paper_id,
             'title': short(meta.get('title') or prep.get('title') or desk_row.get('title', '')),
             'status': status,
             'proposed_label': rec.get('proposed_label') or '',
@@ -134,7 +145,7 @@ def main():
     ap.add_argument('--inbox', type=Path, default=REPO / 'desk/inbox')
     ap.add_argument('--names', default='none',
                     help="CSV with doi,name columns for readable short names (default: none)")
-    ap.add_argument('--output', type=Path, help='default: <run>/index.csv')
+    ap.add_argument('--output', type=Path, help='default: <run>/reports/index.csv')
     ap.add_argument('--stdout', action='store_true', help='print CSV instead of writing a file')
     args = ap.parse_args()
 
@@ -149,7 +160,8 @@ def main():
     if args.stdout:
         write_csv(rows, sys.stdout, columns)
     else:
-        out = (args.output or run / 'index.csv').resolve()
+        out = (args.output or desk_layout.reports_dir(run) / 'index.csv').resolve()
+        out.parent.mkdir(parents=True, exist_ok=True)
         fd, tmp = tempfile.mkstemp(dir=out.parent, prefix='.index-', suffix='.csv')
         with os.fdopen(fd, 'w', newline='') as fh:
             write_csv(rows, fh, columns)

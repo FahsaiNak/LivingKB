@@ -55,7 +55,7 @@ FIXTURES_OUTPUTS = Path(__file__).parent / "fixtures" / "screening_outputs"
 
 
 def test_load_screened_paper_envelope_direct_file():
-    path = FIXTURES_OUTPUTS / "000.json"
+    path = FIXTURES_OUTPUTS / "10_1038_s41564_022_01105_z.json"
     item = intake.load_intake(path)
     assert item.doi == "10.1038/s41564-022-01105-z"
     assert item.record["schema_version"] == "1.4"
@@ -75,9 +75,9 @@ def test_load_screened_paper_envelope_direct_file():
 
 def test_load_all_three_attached_screened_papers():
     expected = [
-        ("000.json", "10.1038/s41564-022-01105-z", "scr-10_1038_s41564_022_01105_z-d7aca998", "Saliva_Ct"),
-        ("001.json", "10.1038/s41467-023-41941-z", "scr-10_1038_s41467_023_41941_z-2eb662ad", "CtT1"),
-        ("006.json", "10.1128/jcm.01785-21", "scr-10_1128_jcm_01785_21-bd099d7c", "Adjusted Viral Load N1 (copies/mL)"),
+        ("10_1038_s41564_022_01105_z.json", "10.1038/s41564-022-01105-z", "scr-10_1038_s41564_022_01105_z-d7aca998", "Saliva_Ct"),
+        ("10_1038_s41467_023_41941_z.json", "10.1038/s41467-023-41941-z", "scr-10_1038_s41467_023_41941_z-2eb662ad", "CtT1"),
+        ("10_1128_jcm_01785_21.json", "10.1128/jcm.01785-21", "scr-10_1128_jcm_01785_21-bd099d7c", "Adjusted Viral Load N1 (copies/mL)"),
     ]
     for fname, doi, rid, meas in expected:
         path = FIXTURES_OUTPUTS / fname
@@ -94,7 +94,7 @@ def test_auto_indexing_folder_of_screened_outputs(tmp_path):
     import shutil
     outputs_dir = tmp_path / "screening_run"
     outputs_dir.mkdir()
-    for fname in ("000.json", "001.json", "006.json"):
+    for fname in ("10_1038_s41564_022_01105_z.json", "10_1038_s41467_023_41941_z.json", "10_1128_jcm_01785_21.json"):
         shutil.copyfile(FIXTURES_OUTPUTS / fname, outputs_dir / fname)
 
     ready, skipped = intake.list_ready(outputs_dir)
@@ -113,12 +113,12 @@ def test_auto_indexing_folder_of_screened_outputs(tmp_path):
     assert item2.doi == "10.1038/s41467-023-41941-z"
 
     # Load by filename
-    item3 = intake.load_intake(outputs_dir, "006.json")
+    item3 = intake.load_intake(outputs_dir, "10_1128_jcm_01785_21.json")
     assert item3.doi == "10.1128/jcm.01785-21"
 
 
 def test_screening_context_includes_verified_sources_and_evidence():
-    item = intake.load_intake(FIXTURES_OUTPUTS / "000.json")
+    item = intake.load_intake(FIXTURES_OUTPUTS / "10_1038_s41564_022_01105_z.json")
     ctx = intake.screening_context(item.envelope)
 
     assert "SCREENING RESULT" in ctx
@@ -132,7 +132,7 @@ def test_screening_context_includes_verified_sources_and_evidence():
 
 
 def test_proposal_links_with_envelope():
-    item = intake.load_intake(FIXTURES_OUTPUTS / "000.json")
+    item = intake.load_intake(FIXTURES_OUTPUTS / "10_1038_s41564_022_01105_z.json")
     links = intake.proposal_links(item.envelope)
     assert links == {
         "screening_record_id": "scr-10_1038_s41564_022_01105_z-d7aca998",
@@ -144,7 +144,7 @@ def test_mark_status_on_auto_indexed_dir(tmp_path):
     import shutil
     outputs_dir = tmp_path / "screening_run"
     outputs_dir.mkdir()
-    shutil.copyfile(FIXTURES_OUTPUTS / "000.json", outputs_dir / "000.json")
+    shutil.copyfile(FIXTURES_OUTPUTS / "10_1038_s41564_022_01105_z.json", outputs_dir / "10_1038_s41564_022_01105_z.json")
 
     doi = "10.1038/s41564-022-01105-z"
     rid = "scr-10_1038_s41564_022_01105_z-d7aca998"
@@ -154,3 +154,53 @@ def test_mark_status_on_auto_indexed_dir(tmp_path):
     assert idx[doi]["processing_status"] == "kb_updated"
     assert idx[doi]["kb_thread_id"] == "t-abc"
 
+
+
+# ------------------------------------------------------------ run layout: <paper_id>.json + reports/
+PAPER_ID = "10_1038_s41564_022_01105_z"
+DOI = "10.1038/s41564-022-01105-z"
+RID = "scr-10_1038_s41564_022_01105_z-d7aca998"
+
+
+def _run_with_entry(tmp_path):
+    import shutil
+    run = tmp_path / "run"
+    run.mkdir()
+    shutil.copyfile(FIXTURES_OUTPUTS / f"{PAPER_ID}.json", run / f"{PAPER_ID}.json")
+    return run
+
+
+def test_paper_named_entries_load(tmp_path):
+    run = _run_with_entry(tmp_path)
+    (run / "reports").mkdir()
+    (run / "reports" / "summary.json").write_text("[]")     # reports/ is not an entry source
+    index = intake.load_index(run)
+    assert list(index) == [DOI]
+    assert index[DOI]["record_path"] == f"{PAPER_ID}.json"
+
+
+def test_status_index_found_in_reports(tmp_path):
+    run = _run_with_entry(tmp_path)
+    (run / "reports").mkdir()
+    intake.mark_status(run, DOI, RID, "kb_updated", thread_id="t1")
+    written = run / "reports" / "paper_status_index.json"
+    assert written.exists() and not (run / "paper_status_index.json").exists()
+    assert intake.load_index(run)[DOI]["processing_status"] == "kb_updated"
+    assert len(intake.load_index(run)) == 1                 # status index is never read as an entry
+
+
+def test_old_outputs_index_still_found(tmp_path):
+    run = _run_with_entry(tmp_path)
+    (run / "outputs").mkdir()
+    intake.mark_status(run, DOI, RID, "kb_updated")
+    assert (run / "outputs" / "paper_status_index.json").exists()
+    assert intake.load_index(run)[DOI]["processing_status"] == "kb_updated"
+
+
+def test_reports_index_wins_over_outputs(tmp_path):
+    run = _run_with_entry(tmp_path)
+    (run / "outputs").mkdir()
+    (run / "reports").mkdir()
+    (run / "outputs" / "paper_status_index.json").write_text("{}")
+    (run / "reports" / "paper_status_index.json").write_text("{}")
+    assert intake._index_path(run) == run / "reports" / "paper_status_index.json"

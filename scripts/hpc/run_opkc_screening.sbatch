@@ -49,10 +49,10 @@ cd "$REPO"
 REUSE_PREPARATION=${REUSE_PREPARATION:-}   # earlier run dir whose preparation is reused as is
 DESK=${DESK:-$REPO/scripts/hpc/opkc_desk.json}  # opkc_all was created from this list and order
 DESK_ARGS=(); [[ -n "$DESK" ]] && DESK_ARGS=(--desk "$DESK")
-if [[ -n "$REUSE_PREPARATION" && ! -f "$REUSE_PREPARATION/summary.json" ]]; then
-    echo "REUSE_PREPARATION=$REUSE_PREPARATION has no summary.json"; exit 1
+if [[ -n "$REUSE_PREPARATION" && ! -f "$REUSE_PREPARATION/reports/summary.json" ]]; then
+    echo "REUSE_PREPARATION=$REUSE_PREPARATION has no reports/summary.json"; exit 1
 fi
-if [[ ! -f "$OUT/run_configuration.json" && -z "$REUSE_PREPARATION" ]]; then
+if [[ ! -f "$OUT/reports/run_configuration.json" && -z "$REUSE_PREPARATION" ]]; then
     echo "No prepared run at $OUT; submit scripts/hpc/run_opkc_prepare.sbatch first."
     exit 1
 fi
@@ -100,7 +100,7 @@ echo "Local models OK: $MODELS"
 # run_opkc_prepare.sbatch with the same RUN_NAME and MODE); --resume requires the saved run
 # config to match (same MODE and config.py).
 ARGS=(agents/screening/run_desk.py --mode "$MODE" --output "$OUT" "${DESK_ARGS[@]}")
-[[ -f "$OUT/run_configuration.json" ]] && ARGS+=(--resume)
+[[ -f "$OUT/reports/run_configuration.json" ]] && ARGS+=(--resume)
 [[ -n "$REUSE_PREPARATION" ]] && ARGS+=(--reuse-preparation "$REUSE_PREPARATION")
 export PYTHONUNBUFFERED=1
 
@@ -134,7 +134,7 @@ echo "[$(date)] screening exited with status $STATUS"
 "$PY" - "$OUT" <<'EOF'
 import json, sys, collections, pathlib
 out = pathlib.Path(sys.argv[1])
-rows = [json.loads(p.read_text()) for p in sorted(out.glob('[0-9][0-9][0-9].json'))]
+rows = [json.loads(p.read_text()) for p in sorted(out.glob('[!.]*.json'))]
 print(f"{len(rows)} entry files in {out}")
 print("statuses:", dict(collections.Counter(r.get('status') for r in rows)))
 EOF

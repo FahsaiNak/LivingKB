@@ -69,7 +69,8 @@ recovery task.
 
 Applied changes keep `before.csv`, `after.csv`, the approved plan and a receipt under
 `KB/opkc/.opkc.csv.applications/<id>/`. Status is written back to the run's
-`paper_status_index.json`.
+`reports/paper_status_index.json` (older runs: `outputs/` or the run root). Run entries are
+`<paper_id>.json` in the run folder; run-level files live in `reports/`.
 
 ## Code
 

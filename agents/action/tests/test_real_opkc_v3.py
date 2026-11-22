@@ -33,8 +33,9 @@ def v3flow(monkeypatch, tmp_path, opkc_v3_output, kb_copy):
     f.kb = kb_copy
 
     def index_of():
-        """The status index, wherever mark_status wrote it (opkc_v3 has no outputs/ subdir)."""
-        for path in (opkc_v3_output / "outputs" / "paper_status_index.json",
+        """The status index, wherever mark_status wrote it (reports/ after migration; the old opkc_v3 layout has the root)."""
+        for path in (opkc_v3_output / "reports" / "paper_status_index.json",
+                     opkc_v3_output / "outputs" / "paper_status_index.json",
                      opkc_v3_output / "paper_status_index.json"):
             if path.exists():
                 return json.loads(path.read_text())

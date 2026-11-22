@@ -169,7 +169,8 @@ def opkc_v3_output(tmp_path):
     dst = tmp_path / "opkc_v3"
     shutil.copytree(src, dst)
     index = intake.load_index(str(dst))
-    (dst / "paper_status_index.json").write_text(json.dumps(index, indent=2))
+    index_dir = dst / "reports" if (dst / "reports").is_dir() else dst
+    (index_dir / "paper_status_index.json").write_text(json.dumps(index, indent=2))
     return dst
 
 

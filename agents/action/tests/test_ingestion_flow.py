@@ -14,7 +14,7 @@ from test_extraction import extraction_case, PAPER
 @pytest.fixture
 def ingestion_flow(extraction_case, monkeypatch, tmp_path):
     root, bundle, plan, _ = extraction_case
-    template = Path(__file__).parent / 'fixtures/screening_outputs/000.json'
+    template = Path(__file__).parent / 'fixtures/screening_outputs/10_1038_s41564_022_01105_z.json'
     envelope = json.loads(template.read_text())
     record = envelope['record']
     record['paper_id'] = 'p1'

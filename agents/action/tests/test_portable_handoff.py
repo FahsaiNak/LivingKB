@@ -22,7 +22,7 @@ def bundle(tmp_path):
     (source / 'paper.md').write_bytes(paper)
     (source / 'data.csv').write_bytes(table)
     (source / 'papers.json').write_text(json.dumps({'p1': {'file': 'paper.md'}}))
-    record = json.loads((Path(__file__).parent / 'fixtures/screening_outputs/000.json').read_text())['record']
+    record = json.loads((Path(__file__).parent / 'fixtures/screening_outputs/10_1038_s41564_022_01105_z.json').read_text())['record']
     record['paper_id'] = 'p1'
     record['paper']['content_hash'] = 'sha256:' + digest(paper)
     location = {'file': 'data.csv', 'local_path': str(source / 'data.csv'), 'sha256': digest(table)}
