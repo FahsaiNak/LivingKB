@@ -11,7 +11,7 @@ Two LangGraph graphs. The desk graph (`desk_graph.py`) runs once per queued pape
 
 ```text
 load queue ─► prepare_paper ─► screen_paper ─► acquire_data ─► persist_result ─► next paper
-              (retrieval tool)  (graph below)   (record result)  (NNN.json + evidence bundle)
+              (retrieval tool)  (graph below)   (record result)  (<paper_id>.json + evidence bundle)
 ```
 
 The screening graph (`screener_graph.py`, steps in `core/steps.py`) runs inside
@@ -67,12 +67,14 @@ python agents/screening/run_desk.py --output desk/runs/my-run --interactive   # 
 
 ```text
 desk/runs/<run>/
-  NNN.json                 one per desk entry: preparation, screening record, data acquisition,
+  <paper_id>.json          one per desk entry (requested DOI as an id, e.g. 10_1101_2020_03_09_20032896; queue
+                           folder: the queue file name): preparation, screening record, data acquisition,
                            and a portable handoff (hashed paper text + selected data files in evidence/)
-  summary.json             all entries
-  run_configuration.json   models and KB snapshot hash (resume refuses a different configuration)
-  human_tasks.md           curator questions, as checklists
-  recovery_tasks.md        technical gaps queued for recovery
+  reports/
+    summary.json           all entries, in desk order
+    run_configuration.json models and KB snapshot hash (resume refuses a different configuration)
+    human_tasks.md         curator questions, as checklists
+    recovery_tasks.md      technical gaps queued for recovery
 ```
 
 Screening reads papers against [`../schemas/paper_meta.schema.json`](../schemas/paper_meta.schema.json), and its record follows

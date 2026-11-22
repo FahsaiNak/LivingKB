@@ -3,7 +3,7 @@
 human_tasks.md    — decisions only a person can make (curator review, contacting authors).
 recovery_tasks.md — queued verification work: evidence the agent could not confirm itself.
 
-Ticked boxes ('- [x]') survive regeneration: they are matched by desk entry and checkbox text.
+Ticked boxes ('- [x]') survive regeneration: they are matched by paper ID and checkbox text.
 Regenerate an existing run without screening again:
 
     python screening/core/task_report.py desk/runs/<run>
@@ -13,6 +13,9 @@ import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from KB.opkc import desk_layout
 
 LABELS = {
     'DE': 'data extractable: eligible data publicly accessible',
@@ -27,7 +30,7 @@ FACT_NAMES = {
     'in_domain': 'in domain', 'empirical': 'empirical data', 'granularity': 'individual longitudinal data',
     'data_exists': 'data exist', 'access': 'access', 'kb_relation': 'relation to knowledge base',
 }
-SECTION_RE = re.compile(r'^## (\d{3}) ')
+SECTION_RE = re.compile(r'^## (\S+) · ')
 CHECK_RE = re.compile(r'^\s*- \[([ xX])\] (.*)$')
 
 
@@ -205,7 +208,7 @@ def human_tasks_md(rows, checked=frozenset(), run_name=''):
         if tasks:
             kinds = sorted({'curator review' if t['type'] == 'curator_review' else
                             'contact authors' if t['type'] == 'request_data' else t['type'] for t in tasks})
-            sections.append((f'{i:03d}', row, ', '.join(kinds)))
+            sections.append((row.get('paper_id') or f'{i:03d}', row, ', '.join(kinds)))
     doc = _Doc(checked)
     counts = {}
     for _, _, kinds in sections:
@@ -277,7 +280,7 @@ def recovery_tasks_md(rows, checked=frozenset(), run_name=''):
         tasks = ((row.get('record') or {}).get('verification_resolution') or {}).get('tasks') or []
         if tasks:
             kinds = sorted({t['type'].replace('_', ' ') for t in tasks})
-            sections.append((f'{i:03d}', row, ', '.join(kinds)))
+            sections.append((row.get('paper_id') or f'{i:03d}', row, ', '.join(kinds)))
     doc = _Doc(checked)
     doc.add(f"# Verification recovery{f': {run_name}' if run_name else ''}", '',
             f"{len(sections)} papers have evidence the agent could not confirm by itself.", '',
@@ -308,19 +311,19 @@ def recovery_tasks_md(rows, checked=frozenset(), run_name=''):
 
 def write_task_files(output, rows):
     output = Path(output)
+    reports = desk_layout.reports_dir(output)
+    reports.mkdir(exist_ok=True)
     for name, render in (('human_tasks.md', human_tasks_md), ('recovery_tasks.md', recovery_tasks_md)):
-        path = output / name
+        path = reports / name
         path.write_text(render(rows, read_checked(path), output.name))
 
 
 def main(run_dir):
     run = Path(run_dir)
-    files = sorted(run.glob('[0-9][0-9][0-9].json'))
-    rows = [json.loads(p.read_text()) for p in files]
-    if [p.stem for p in files] != [f'{i:03d}' for i in range(len(files))]:
-        sys.exit('entry files are not contiguous; refusing to renumber tasks')
+    rows = [{'paper_id': p.stem, **json.loads(p.read_text())} for p in desk_layout.entry_files(run)]
     write_task_files(run, rows)
-    print(f"wrote {run/'human_tasks.md'} and {run/'recovery_tasks.md'} "
+    reports = desk_layout.reports_dir(run)
+    print(f"wrote {reports/'human_tasks.md'} and {reports/'recovery_tasks.md'} "
           f"({datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC)")
 
 

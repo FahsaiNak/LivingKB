@@ -30,12 +30,12 @@ def test_retrieval_inbox_defaults_to_shared_inbox(script, args):
 
 
 def test_curator_uploads_default_to_shared_upload_folder():
-    assert str(DESK / 'upload') in help_text('agents/retrieval/tool.py', 'submit-dir')
+    assert str(DESK / 'uploads') in help_text('agents/retrieval/tool.py', 'submit-dir')
 
 
 IGNORED = ['desk/inbox/p/paper.md', 'desk/inbox/p/source.pdf', 'desk/inbox/p/source.xml', 'desk/inbox/p/source.html',
            'desk/inbox/p/data/x.csv', 'desk/inbox/human_submissions/h/source.pdf', 'desk/upload/new.pdf',
-           'desk/runs/r/000.json', 'desk/queue/stray.pdf']
+           'desk/runs/r/10_1000_a.json', 'desk/queue/stray.pdf']
 SHARED = ['desk/README.md', 'desk/queue/p.json', 'desk/inbox/papers.json', 'desk/inbox/p/p.meta.json',
           'desk/inbox/full_text_requests/p.json', 'desk/upload/.gitkeep', 'desk/queue/.gitkeep']
 

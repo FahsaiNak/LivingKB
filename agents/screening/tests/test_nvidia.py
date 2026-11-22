@@ -263,7 +263,7 @@ def test_desk_prepare_only_saves_hybrid_config_without_loading_clients(tmp_path,
     monkeypatch.setattr(sys, 'argv', ['run_desk.py', '--mode', 'hybrid', '--prepare-only',
         '--desk', str(desk), '--inbox', str(tmp_path/'inbox'), '--output', str(tmp_path/'run')])
     run_desk.main()
-    saved = json.loads((tmp_path/'run/run_configuration.json').read_text())
+    saved = json.loads((tmp_path/'run/reports/run_configuration.json').read_text())
     assert saved['screening']['backend'] == 'hybrid'
     assert saved['screening']['models']['small']['critic'] == 'gpt-oss:20b'
     assert 'NVIDIA_API_KEY' not in json.dumps(saved)

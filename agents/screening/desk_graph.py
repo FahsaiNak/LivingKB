@@ -13,7 +13,7 @@ from core.task_report import write_task_files
 from desk import load_desk
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from KB.opkc import handoff
+from KB.opkc import desk_layout, handoff
 
 
 def _verified_version_change(requested, meta, report):
@@ -70,32 +70,37 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
     """reuse_preparation: an earlier run directory whose preparation results are taken as they are
     (prepared papers are re-verified against the inbox; unprepared ones are not retried)."""
     output, inbox = Path(output), Path(inbox)
-    output.mkdir(parents=True, exist_ok=True)
+    reports = desk_layout.reports_dir(output)
+    reports.mkdir(parents=True, exist_ok=True)
     entries = load_desk(desk_path)
     reused = {}
     if reuse_preparation is not None:
         # Matched by DOI (or URL), so a subset desk can reuse a full run's preparation.
-        rows = json.loads((Path(reuse_preparation)/'summary.json').read_text())
+        old_summary = desk_layout.reports_dir(reuse_preparation)/'summary.json'
+        if not old_summary.exists():
+            old_summary = Path(reuse_preparation)/'summary.json'   # run created before reports/
+        rows = json.loads(old_summary.read_text())
         reused = {(row.get('doi') or row.get('url')): row for row in rows}
         absent = [entry['doi'] or entry.get('url') for entry in entries if (entry['doi'] or entry.get('url')) not in reused]
         if absent:
             raise ValueError(f'reused preparation run has no entry for: {absent[:3]}')
-    if resume and not (output/'summary.json').exists():
-        raise ValueError('resume requires an existing run summary')
-    previous = json.loads((output/'summary.json').read_text()) if resume and (output/'summary.json').exists() else []
-    if len(previous) > len(entries) or any(
-            (entry['doi'] and row.get('doi') != entry['doi']) or row.get('url') != entry.get('url')
-            for row, entry in zip(previous, entries)):
-        raise ValueError('resume desk entries do not match the saved run')
+    summary_path = reports/'summary.json'
+    if resume and not summary_path.exists():
+        raise ValueError('resume requires an existing run summary (reports/summary.json)')
+    previous = json.loads(summary_path.read_text()) if resume else []
+    by_id = {row['paper_id']: row for row in previous if row.get('paper_id')}
+    by_key = {key: row for row in previous if not row.get('paper_id') for key in (row.get('url'), row.get('doi')) if key}
 
+    def previous_for(entry):
+        return by_id.get(entry['paper_id']) or by_key.get(entry.get('url') or entry['doi'])
 
     def load(state):
         return {'entries':entries, 'index':0, 'rows':[]}
 
     def prepare(state):
         entry = state['entries'][state['index']]
-        if state['index'] < len(previous):
-            old = previous[state['index']]
+        old = previous_for(entry)
+        if old:
             if old['status'] in {'screened', 'pending_review', 'pending_recovery'} or (old['status'] == 'prepared' and screen_fn is None):
                 return {k:old[k] for k in ('preparation','record','data_acquisition','status','error')} | {'skip':True}
         report = {}
@@ -153,16 +158,17 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
 
     def persist(state):
         entry = state['entries'][state['index']]
-        row = {'doi':entry['doi'] or state['preparation'].get('doi'), **({'url':entry['url']} if entry.get('url') else {}), 'status':state['status'], 'preparation':state['preparation'],
+        row = {'paper_id':entry['paper_id'], 'doi':entry['doi'] or state['preparation'].get('doi'), **({'url':entry['url']} if entry.get('url') else {}), 'status':state['status'], 'preparation':state['preparation'],
                'record':state['record'], 'data_acquisition':state['data_acquisition'], 'error':state['error']}
         if state.get('skip'):
-            row = previous[state['index']]
+            row = {**previous_for(entry), 'paper_id':entry['paper_id']}
         else:
             if row.get('record'):
                 row['handoff'] = handoff.build(row, inbox, output)
-            (output / f"{state['index']:03d}.json").write_text(json.dumps(row, indent=2) + '\n')
+            (output / f"{entry['paper_id']}.json").write_text(json.dumps(row, indent=2) + '\n')
         rows = state['rows'] + [row]
-        (output / 'summary.json').write_text(json.dumps(rows + previous[len(rows):], indent=2) + '\n')
+        later = [old for old in map(previous_for, state['entries'][len(rows):]) if old]
+        summary_path.write_text(json.dumps(rows + later, indent=2) + '\n')
         write_task_files(output, rows)
         return {'rows':rows, 'index':state['index'] + 1}
 
@@ -184,5 +190,5 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
     count = len(load_desk(desk_path))
     result = graph.compile().invoke({}, {'recursion_limit':max(10, count * 4 + 5)})
     if not count:
-        (output / 'summary.json').write_text('[]\n')
+        summary_path.write_text('[]\n')
     return result['rows']

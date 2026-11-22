@@ -109,7 +109,7 @@ def test_runner_persists_creation_mode_without_starting_models(tmp_path,monkeypa
     monkeypatch.setattr(sys,'argv',['run_desk.py','--desk',str(desk),'--inbox',str(tmp_path/'inbox'),
                                   '--output',str(tmp_path/'run'),'--prepare-only','--creation'])
     run_desk.main()
-    config=json.loads((tmp_path/'run/run_configuration.json').read_text())
+    config=json.loads((tmp_path/'run/reports/run_configuration.json').read_text())
     assert config['kb_mode']=='creation' and config['kb_index'] is None
 
 
@@ -142,7 +142,7 @@ def test_runner_defaults_to_the_central_target_without_starting_models(tmp_path,
                                     str(tmp_path / 'inbox'), '--output', str(tmp_path / 'run'),
                                     '--prepare-only'])
     run_desk.main()
-    config = json.loads((tmp_path / 'run/run_configuration.json').read_text())
+    config = json.loads((tmp_path / 'run/reports/run_configuration.json').read_text())
     expected = Path(__file__).resolve().parents[3] / 'KB/opkc/kb_index.csv'
     assert config['kb_mode'] == 'snapshot' and config['kb_index'] == str(expected)
     assert config['kb_snapshot_sha256']

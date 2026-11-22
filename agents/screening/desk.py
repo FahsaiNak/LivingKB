@@ -1,8 +1,12 @@
 """Label-free screening inputs: the desk queue folder (one JSON per paper) or a desk file."""
 import json
 import re
+import sys
 from pathlib import Path
 from urllib.parse import urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from KB.opkc import desk_layout
 
 def load_desk(path):
     path = Path(path)
@@ -40,7 +44,8 @@ def load_desk(path):
             where = f' (queue files {seen[key]} and {name})' if name else ''
             raise ValueError(f'duplicate desk DOI: {doi}{where}')
         seen[key] = name
-        entries.append({'doi':doi or None, 'title':row.get('title', ''), **({'url':url} if url else {})})
+        entry = {'doi':doi or None, 'title':row.get('title', ''), **({'url':url} if url else {})}
+        entries.append({**entry, 'paper_id':desk_layout.entry_id(entry, name)})
     return entries
 
 

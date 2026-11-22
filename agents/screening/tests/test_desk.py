@@ -30,7 +30,7 @@ def publish(inbox, pid='p1', doi=None):
 def test_desk_only_exposes_identifiers_and_titles(tmp_path):
     desk=tmp_path/'desk.json';desk.write_text(json.dumps({'papers':[{'doi':'https://doi.org/10.1000/ONE',
       'title':'A paper','gold_label':'NA','human_label':'MO','availability':'Expected source URLs'}]}))
-    assert load_desk(desk)==[{'doi':'10.1000/one','title':'A paper'}]
+    assert load_desk(desk)==[{'doi':'10.1000/one','title':'A paper','paper_id':'10_1000_one'}]
 
 
 def test_required_preparation_precedes_model_and_failure_does_not_reject(tmp_path):
@@ -46,7 +46,7 @@ def test_required_preparation_precedes_model_and_failure_does_not_reject(tmp_pat
     rows=run_desk(desk,inbox,tmp_path/'out',prepare,screen)
     assert events==[('prepare','10.1000/one'),('screen','p1'),('prepare','10.1000/two')]
     assert rows[1]['status']=='preparation_failed' and rows[1]['record'] is None
-    assert (tmp_path/'out/summary.json').exists()
+    assert (tmp_path/'out/reports/summary.json').exists()
 
 
 def test_preparation_cannot_claim_ready_without_valid_files(tmp_path):
@@ -119,7 +119,8 @@ def test_data_acquisition_is_a_required_step_for_eligible_predictions(tmp_path):
 def test_desk_accepts_url_only_and_passes_url_to_preparation(tmp_path):
     url = 'https://www.nature.com/articles/example'
     desk = tmp_path/'desk.json'; desk.write_text(json.dumps([{'url':url}]))
-    assert load_desk(desk) == [{'doi':None, 'title':'', 'url':url}]
+    from KB.opkc.desk_layout import url_slug
+    assert load_desk(desk) == [{'doi':None, 'title':'', 'url':url, 'paper_id':url_slug(url)}]
     inbox = tmp_path/'inbox'
     def prepare(doi, url=None):
         assert doi is None and url == 'https://www.nature.com/articles/example'
@@ -183,14 +184,14 @@ def test_resume_retries_pending_paper_and_preserves_completed_screening(tmp_path
         return {'doi':doi,'delivered':False,'status':'awaiting_full_text','reason':'PDF needed'}
     def screen(pid):return {'label':{'status':'NA','derived':'NA'},'review':{'required':False,'curator':None}}
     initial=run_desk(desk,inbox,out,first,screen)
-    saved=(out/'000.json').read_bytes();events=[]
+    saved=(out/'10_1000_one.json').read_bytes();events=[]
     def ready(doi):
         events.append(doi)
         assert doi=='10.1000/two'
         return publish(inbox,pid='p2',doi=doi)
     rows=run_desk(desk,inbox,out,ready,screen,resume=True)
     assert events==['10.1000/two'] and rows[0]==initial[0]
-    assert rows[1]['status']=='screened' and (out/'000.json').read_bytes()==saved
+    assert rows[1]['status']=='screened' and (out/'10_1000_one.json').read_bytes()==saved
 
 
 def test_resume_cannot_silently_start_a_new_run(tmp_path):
@@ -217,9 +218,9 @@ def test_desk_writes_checkable_contact_tasks_without_resetting_checks(tmp_path):
                 'review': {'required': False, 'curator': None},
                 'human_tasks': [{'type': 'request_data', 'question': 'Contact the authors.'}]}
     run_desk(desk, inbox, out, prepare, screen)
-    tasks = out/'human_tasks.md'
+    tasks = out/'reports/human_tasks.md'
     text = tasks.read_text()
-    assert '## 000 · ' in text and '10.1000/one' in text
+    assert '## 10_1000_one · ' in text and '10.1000/one' in text
     assert '- [ ] Send the data request' in text
     tasks.write_text(text.replace('- [ ] Send the data request', '- [x] Send the data request'))
     run_desk(desk, inbox, out, prepare, screen, resume=True)
@@ -243,7 +244,7 @@ def test_backend_failure_preserves_partial_and_stops_remaining_desk(tmp_path):
     assert prepared==['10.1000/one','10.1000/two']
     assert len(rows)==2 and rows[0]['status']=='screened'
     assert rows[1]['status']=='screening_failed' and 'LLMBackendError' in rows[1]['error']
-    assert json.loads((tmp_path/'out/summary.json').read_text())==rows
+    assert json.loads((tmp_path/'out/reports/summary.json').read_text())==rows
 
 
 def test_explicit_pending_decision_is_not_finalized_by_a_legacy_curator_note(tmp_path):
@@ -265,8 +266,8 @@ def test_technical_recovery_has_own_desk_status_and_queue(tmp_path):
     output=tmp_path/'run'
     rows=run_desk(desk,tmp_path/'inbox',output,prepare,screen)
     assert rows[0]['status']=='pending_recovery'
-    assert 'recover_field_evidence' in (output/'recovery_tasks.md').read_text()
-    assert '10.1000/one' not in (output/'human_tasks.md').read_text()
+    assert 'recover_field_evidence' in (output/'reports/recovery_tasks.md').read_text()
+    assert '10.1000/one' not in (output/'reports/human_tasks.md').read_text()
     resumed=run_desk(desk,tmp_path/'inbox',output,lambda doi:pytest.fail('Do not silently rerun queued recovery.'),
                      lambda pid:pytest.fail('Do not silently rerun queued recovery.'),resume=True)
     assert resumed==rows
@@ -314,7 +315,8 @@ def test_queue_folder_is_one_paper_per_file(tmp_path):
     (q/'10_1000_b.json').write_text(json.dumps({'doi': 'https://doi.org/10.1000/B', 'title': 'B'}))
     (q/'10_1000_a.json').write_text(json.dumps({'doi': '10.1000/a'}))
     (q/'.DS_Store').write_text('x'); (q/'README.md').write_text('notes')
-    assert load_desk(q) == [{'doi': '10.1000/a', 'title': ''}, {'doi': '10.1000/b', 'title': 'B'}]
+    assert load_desk(q) == [{'doi': '10.1000/a', 'title': '', 'paper_id': '10_1000_a'},
+                            {'doi': '10.1000/b', 'title': 'B', 'paper_id': '10_1000_b'}]
 
 
 def test_queue_folder_rejects_duplicate_doi(tmp_path):
@@ -342,3 +344,83 @@ def test_duplicate_queue_doi_names_both_files(tmp_path):
     (q/'a.json').write_text(json.dumps({'doi': '10.1000/a'})); (q/'b.json').write_text(json.dumps({'doi': '10.1000/A'}))
     with pytest.raises(ValueError, match=r'a\.json.*b\.json'):
         load_desk(q)
+
+
+def test_entry_written_by_paper_id(tmp_path):
+    desk = tmp_path/'desk.json'; desk.write_text(json.dumps([{'doi': '10.1000/a'}]))
+    inbox, out = tmp_path/'inbox', tmp_path/'out'
+    run_desk(desk, inbox, out, lambda doi: publish(inbox, doi=doi), None)
+    assert (out/'10_1000_a.json').exists() and not (out/'000.json').exists()
+    assert json.loads((out/'reports/summary.json').read_text())[0]['paper_id'] == '10_1000_a'
+    assert json.loads((out/'10_1000_a.json').read_text())['paper_id'] == '10_1000_a'
+    assert not (out/'summary.json').exists()
+
+
+def test_resume_after_inserting_queue_file(tmp_path):
+    q = tmp_path/'queue'; q.mkdir()
+    (q/'10_1000_b.json').write_text(json.dumps({'doi': '10.1000/b'}))
+    inbox, out = tmp_path/'inbox', tmp_path/'out'
+    screened = []
+    def screen(pid):
+        screened.append(pid)
+        return {'label': {'status': 'NA', 'derived': 'NA'}, 'review': {'required': False, 'curator': None}}
+    run_desk(q, inbox, out, lambda doi: publish(inbox, pid='p2', doi=doi), screen)
+    assert screened == ['p2']
+    (q/'10_1000_a.json').write_text(json.dumps({'doi': '10.1000/a'}))   # sorts before b
+    prepared = []
+    def prepare(doi):
+        prepared.append(doi)
+        return publish(inbox, pid='p1', doi=doi)
+    rows = run_desk(q, inbox, out, prepare, screen, resume=True)
+    assert prepared == ['10.1000/a'] and screened == ['p2', 'p1']
+    assert [r['paper_id'] for r in rows] == ['10_1000_a', '10_1000_b']
+    summary = json.loads((out/'reports/summary.json').read_text())
+    assert [r['paper_id'] for r in summary] == ['10_1000_a', '10_1000_b']
+
+
+def test_preprint_and_published_entries_distinct(tmp_path):
+    from KB.opkc.desk_layout import entry_files, paper_id_for
+    pre, pub = '10.1101/2020.03.09.20032896', '10.1000/published'
+    desk = tmp_path/'desk.json'; desk.write_text(json.dumps([{'doi': pre}, {'doi': pub}]))
+    inbox, out = tmp_path/'inbox', tmp_path/'out'
+    rows = run_desk(desk, inbox, out, lambda doi: publish(inbox, pid='p1', doi=doi), None)
+    assert {r['preparation']['paper_id'] for r in rows} == {'p1'}
+    assert {p.name for p in entry_files(out)} == {f'{paper_id_for(pre)}.json', f'{paper_id_for(pub)}.json'}
+
+
+def test_task_ticks_preserved_by_paper_id(tmp_path):
+    from core.task_report import SECTION_RE, read_checked
+    assert SECTION_RE.match('## 10_1000_one · Title').group(1) == '10_1000_one'
+    path = tmp_path/'t.md'
+    path.write_text('## 10_1000_one · T\n- [x] Do it\n## 10_1000_two · U\n- [ ] Other\n')
+    assert read_checked(path) == {('10_1000_one', 'Do it')}
+
+
+def test_old_positional_summary_still_resumes(tmp_path):
+    desk = tmp_path/'desk.json'; desk.write_text(json.dumps([{'doi': '10.1000/one'}]))
+    inbox, out = tmp_path/'inbox', tmp_path/'out'
+    prep = publish(inbox, doi='10.1000/one')
+    old = {'doi': '10.1000/one', 'status': 'screened', 'preparation': {**prep, 'doi': '10.1000/one'},
+           'record': {'label': {'status': 'NA'}}, 'data_acquisition': None, 'error': None}
+    (out/'reports').mkdir(parents=True)
+    (out/'reports/summary.json').write_text(json.dumps([old]))
+    rows = run_desk(desk, inbox, out, lambda *a, **k: pytest.fail('must not prepare'), lambda pid: pytest.fail('must not screen'), resume=True)
+    assert rows[0]['status'] == 'screened' and rows[0]['paper_id'] == '10_1000_one'
+
+
+def test_reuse_preparation_reads_old_layout_summary(tmp_path):
+    desk = tmp_path/'desk.json'; desk.write_text(json.dumps([{'doi': '10.1000/one'}]))
+    inbox = tmp_path/'inbox'
+    first = run_desk(desk, inbox, tmp_path/'new0', lambda doi: publish(inbox, doi=doi), None)
+    (tmp_path/'old').mkdir()
+    (tmp_path/'old/summary.json').write_text(json.dumps(first))
+    rows = run_desk(desk, inbox, tmp_path/'new', lambda *a, **k: pytest.fail('no prepare'), None,
+                    reuse_preparation=tmp_path/'old')
+    assert rows[0]['status'] == 'prepared'
+
+
+def test_resume_refuses_old_layout_run(tmp_path):
+    desk = tmp_path/'desk.json'; desk.write_text(json.dumps([{'doi': '10.1000/one'}]))
+    out = tmp_path/'out'; out.mkdir(); (out/'summary.json').write_text('[]')
+    with pytest.raises(ValueError, match='reports/summary.json'):
+        run_desk(desk, tmp_path/'inbox', out, lambda *a, **k: pytest.fail('no'), None, resume=True)

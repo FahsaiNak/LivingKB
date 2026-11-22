@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 DESK = REPO / 'desk'
 sys.path.insert(0, str(REPO))
-from KB.opkc import store
+from KB.opkc import desk_layout, store
 
 
 def main():
@@ -56,7 +56,8 @@ def main():
                      'kb_index':str(args.kb_index.resolve()) if args.kb_index is not None else None,
                      'kb_snapshot_sha256':result['snapshot_sha256'] if args.kb_index is not None else None}
     args.output.mkdir(parents=True,exist_ok=True)
-    config_path = args.output/'run_configuration.json'
+    (args.output/desk_layout.REPORTS).mkdir(exist_ok=True)
+    config_path = args.output/desk_layout.REPORTS/'run_configuration.json'
     if args.resume and not config_path.exists():
         ap.error('historical run has no saved configuration; use a new output directory')
     if args.resume and config_path.exists() and json.loads(config_path.read_text())!=configuration:
