@@ -247,13 +247,21 @@ class Migration:
         summary = json.loads(summary_src.read_text()) if summary_src else []
         ids = {f'{i:03d}': row.get('paper_id') or entry_pid(row)
                for i, row in enumerate(summary if isinstance(summary, list) else [])}
+        for i, row in enumerate(summary if isinstance(summary, list) else []):
+            position = entries.get(f'{i:03d}')
+            if not row.get('paper_id') and position and entry_pid(row) != position:
+                self.refuse(f'{self.rel(run)}: summary.json row {i} is {entry_pid(row)} but entry {i:03d}.json '
+                            f'is {position}; rows are not in entry order')
         ids.update(entries)
         index_src = next((p for p in (run / 'paper_status_index.json', reports / 'paper_status_index.json')
                           if p.exists()), None)
         index = json.loads(index_src.read_text()) if index_src else {}
-        old_paths = any(NNN.fullmatch(Path(str(row.get(k) or '')).stem) for row in index.values()
+        # Action intake also reads the older outputs/ location; its rows count for the pending check.
+        nested = run / 'outputs' / 'paper_status_index.json'
+        rows = list(index.values()) + (list(json.loads(nested.read_text()).values()) if nested.exists() else [])
+        old_paths = any(NNN.fullmatch(Path(str(row.get(k) or '')).stem) for row in rows
                         for k in ('record_path', 'file_path'))
-        if (numbered or old_paths) and any('kb_review_pending' in row.values() for row in index.values()):
+        if (numbered or old_paths) and any('kb_review_pending' in row.values() for row in rows):
             self.refuse(f'{self.rel(run)}: paper_status_index.json has kb_review_pending rows '
                         '(approval plans embed entry paths); finish or clear those reviews first')
         if len(self.refusals) > before:
@@ -415,8 +423,11 @@ def main(argv=None):
     if migration.refusals:
         print(f'Refused ({len(migration.refusals)} reasons above). Nothing changed.')
         return 1
+    failed = migration.check_planned()
+    if args.apply and failed:
+        print(f'REFUSE {failed} human-PDF papers fail the planned check (CHECK FAIL above). Nothing changed.')
+        return 1
     if not args.apply:
-        failed = migration.check_planned()
         print('Dry run: nothing changed. status.csv is regenerated and the full cache check (_cached) '
               'runs with --apply.')
         return 1 if failed else 0

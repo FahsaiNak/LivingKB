@@ -193,9 +193,42 @@ def test_human_pdf_cache_check_passes_after_migration(fixture_desk, capsys):
 
 def test_verification_failure_exits_nonzero(fixture_desk, capsys):
     desk, order = fixture_desk
-    (desk / 'inbox' / 'human_submissions' / SHA['accepted'] / 'source.pdf').write_bytes(b'%PDF-tampered')
+    (desk / 'inbox' / DONE / 'paper.md').write_text('tampered')   # passes the planned check, fails _cached
     assert run(desk, order, '--apply') != 0
-    assert 'FAIL' in capsys.readouterr().out
+    assert f'VERIFY FAIL {DONE}' in capsys.readouterr().out
+
+
+def test_apply_refuses_when_planned_check_fails(fixture_desk, capsys):
+    desk, order = fixture_desk
+    inbox = desk / 'inbox'
+    papers = json.loads((inbox / 'papers.json').read_text())
+    human_paper(inbox, papers, '10_1000_twin', '10.1000/twin', 'Twin paper', SHA['accepted'])   # shares a sha
+    put(inbox / 'papers.json', papers)
+    before = snapshot(desk)
+    assert run(desk, order, '--apply') != 0
+    assert snapshot(desk) == before
+    out = capsys.readouterr().out
+    assert 'CHECK FAIL 10_1000_twin' in out and 'REFUSE' in out
+
+
+def test_refuses_summary_out_of_entry_order(fixture_desk, capsys):
+    desk, order = fixture_desk
+    summary = desk / 'runs' / 'r1' / 'summary.json'
+    put(summary, list(reversed(json.loads(summary.read_text()))))
+    before = snapshot(desk)
+    assert run(desk, order, '--apply') != 0
+    assert snapshot(desk) == before
+    assert 'REFUSE runs/r1: summary.json row 0' in capsys.readouterr().out
+
+
+def test_refuses_pending_approval_in_nested_outputs_index(fixture_desk, capsys):
+    desk, order = fixture_desk
+    put(desk / 'runs' / 'r1' / 'outputs' / 'paper_status_index.json', {DONE_DOI: {
+        'record_path': '000.json', 'processing_status': 'kb_review_pending'}})
+    before = snapshot(desk)
+    assert run(desk, order, '--apply') != 0
+    assert snapshot(desk) == before
+    assert 'kb_review_pending' in capsys.readouterr().out
 
 
 def test_migration_idempotent_and_half_migrated(fixture_desk, tmp_path, capsys):
