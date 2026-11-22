@@ -16,7 +16,7 @@
 #   PROVIDED_BY  name recorded as the PDF provider                        (required)
 #   VERSION      default declared version for every PDF                   (default: published)
 #   PDF_DIR      folder of PDFs (NNN.pdf = desk entry NNN)  (default: <inbox>/full_text_requests/pdfs)
-#   RUN_NAME     run dir under screening/outputs/desk                     (default: opkc_all)
+#   RUN_NAME     run dir under desk/runs                     (default: opkc_all)
 #   MODE         ollama | hybrid; must match the original run             (default: ollama)
 #   SCREEN       1 = also queue screening after preparation               (default: 1)
 #   SUBMIT_ONLY  1 = only run submit-dir, do not queue any Slurm jobs     (default: 0)
@@ -26,14 +26,14 @@ set -euo pipefail
 
 REPO=/scratch/alpine/fana6609/ai-agents/LivingKB
 PY="$REPO/.venv/bin/python"
-INBOX="$REPO/screening/outputs/inbox"
+INBOX="$REPO/desk/inbox"
 export RUN_NAME=${RUN_NAME:-opkc_all}
 export MODE=${MODE:-ollama}
 VERSION=${VERSION:-published}
 PDF_DIR=${PDF_DIR:-$INBOX/full_text_requests/pdfs}
 SCREEN=${SCREEN:-1}
 SUBMIT_ONLY=${SUBMIT_ONLY:-0}
-RUN_DIR="$REPO/screening/outputs/desk/$RUN_NAME"
+RUN_DIR="$REPO/desk/runs/$RUN_NAME"
 
 : "${PROVIDED_BY:?set PROVIDED_BY='Your Name'}"
 [[ -d "$PDF_DIR" ]] || { echo "PDF folder not found: $PDF_DIR" >&2; exit 1; }

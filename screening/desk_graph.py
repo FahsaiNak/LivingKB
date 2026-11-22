@@ -1,5 +1,6 @@
 """Mandatory paper preparation before the existing screening graph is invoked."""
 import json
+import sys
 from pathlib import Path
 from typing import TypedDict
 from urllib.parse import urlsplit
@@ -10,6 +11,9 @@ from core.paper import load_paper
 from core.llm import LLMBackendError
 from core.task_report import write_task_files
 from desk import load_desk
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from KB.opkc import handoff
 
 
 def _verified_version_change(requested, meta, report):
@@ -154,6 +158,8 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
         if state.get('skip'):
             row = previous[state['index']]
         else:
+            if row.get('record'):
+                row['handoff'] = handoff.build(row, inbox, output)
             (output / f"{state['index']:03d}.json").write_text(json.dumps(row, indent=2) + '\n')
         rows = state['rows'] + [row]
         (output / 'summary.json').write_text(json.dumps(rows + previous[len(rows):], indent=2) + '\n')

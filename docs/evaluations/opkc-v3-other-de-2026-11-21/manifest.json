@@ -1,0 +1,35 @@
+{
+  "reference_files": {
+    "vuong2024.py": "be0b5a1d0d2622b4483655630a64cbf29fa30abab78baafaf184b4505791cc2b",
+    "wagstaffe2024.py": "0ddb12e9f293ced4f9665e3f078104b45113e2f24b8464dcf04c8b8444cdd9a7",
+    "russell2024.py": "fb4414d62bd830a8f16bfb132206e7233e7d4efd6559583171dde3e1325d5200",
+    "jones2021.py": "41d6fbd7821367b6d572aad1469b31f65b43d0065e26a193d1f0c74ea484d4f2",
+    "waickman2022.py": "45ff12ba5a239cb295a162cd8eed7d2481f3907c26da2ae9129111f2a52dab05",
+    "hakki2022.py": "8ec4732d536b964ee1c7fe5ce1adefa4890660692f5036f6cbd75f900743da3d",
+    "eales2025.py": "ef1ed0523b8663ce5490ab19676e062a60bb08e1a73b76e6de2ddd233d9f0907",
+    "kissler2023.py": "bdd094a2b7b4ae9fc473929d72497a34977c27d79154176f6674873119c3063d",
+    "schema.py": "63bd30bc793c3db1618f5d383a3f690781e42a2ede5fa66604c17642e541bcf6"
+  },
+  "reference_inputs": {
+    "Eales_Baker_Fig.csv": "10d12d3106999f7a4889ee933bdda07979fd4d575e14f971017e7e9d9a13a71f",
+    "Eales_Caserta_Fig1a.csv": "a21b13b1c0aba68a9de2ea5932172033876ef36ba19d4ac50d028125b3d4499c",
+    "jones2021.csv": "2232f9375c0ba6c238a86334540b3c861a226c1593f57b55bfd457c2dd4f9b78",
+    "Eales_Halwe_Fig.csv": "4d4fce0cff80f44d685520998449cc5edf83362fef85ac012749ef48e84d6244",
+    "waickman2022_s1.xlsx": "62f70e27bcb34174889307c5427efa91ac76a3d7dcc04cad15d39c1c59bf0435",
+    "wagstaffe2024.csv": "b27684359ab22884bdf8d5499a4cf50826a9847bfba9dbf5b4c21fd173eeaa0d",
+    "Baker_Fig_SampleSourceKey.xlsx": "15cb9e1d2fda474f906418184282a702a6edc83417a90dcb782138337e6f12b4",
+    "vuong2024.csv": "f25c88ab603c0e16d9d724d4524f6a631f726ac4155b28612e583565f4d13494",
+    "hakki2022.csv": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1",
+    "kissler2023.csv": "3a3d0858059bc5e0d4e8309cb5f8e306757dd009f8dee3d08ce06565e9fbd318",
+    "russell2024.csv": "ff9baf14718fe06a098e0c3dfac232a9258cadbef48f409f4c388befa99b1d50"
+  },
+  "workflow_files": {
+    "action/maintain_graph.py": "6fc3053bdf524fbc4267c0a5f0445d12b2adf5ba1546f8d2896d626894dffec0",
+    "action/agent/planning.py": "57ee667428fc2050e1dd46bb7867a014d783c9c7e00db1f3e9d072df243dd5cd",
+    "action/agent/evidence.py": "2529767a781728830cb1129f22d27d9b82ecbdca406d7ae3d9ac4beca27e05e4",
+    "action/agent/extraction.py": "7aa1c543c40d66daa48ad8ed8522b30a45bca4826952fafb86c4c53854afb142",
+    "action/agent/verifier.py": "4c22b80cb9096e31e503659c7649ba75ffc99f5e4e3490d913981743b1b9a4c9",
+    "screening/schemas/screening_record.schema.json": "53c556483e17d19796d90f34ae758e8164f28240e3cf82873cebbced36e51b68"
+  },
+  "private_artifacts": "/private/tmp/livingkb-de-benchmark"
+}

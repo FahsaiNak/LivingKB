@@ -139,7 +139,7 @@ from deterministic tool results.
 ## Screening handoff
 
 ```text
-outputs/inbox/
+desk/inbox/                 # repository root; shared with screening
   papers.json
   <paper_id>/
     paper.md
@@ -209,7 +209,7 @@ On the screening branch, its existing loader can consume the inbox:
 ```python
 from pathlib import Path
 from core.paper import list_paper_ids, load_paper
-inbox = Path('/absolute/path/to/retrieval/outputs/inbox')
+inbox = Path('/absolute/path/to/LivingKB/desk/inbox')
 for paper_id in list_paper_ids(inbox):
     paper = load_paper(paper_id, fixtures=inbox)
 ```
@@ -279,3 +279,12 @@ budgets, cache and frozen corpus when comparing against the original Pydantic AI
 Previous experimental reports and generated acquisition audits are excluded from this integration.
 Run a fresh workflow after merge at a fixed commit, and publish its reports separately.
 Offline regression tests do not establish full-corpus screening accuracy.
+
+
+### Central target KB
+
+The default OPKC domain reads `../KB/opkc/kb_index.csv`, derived from the authoritative
+`../KB/opkc/opkc.csv`. Default dependency setup checks derived-file hashes before
+using the index. `--kb-index PATH` still selects a different explicit target.
+Files under `fixtures/opkc/` are frozen evaluation inputs, not the live KB authority.
+The shared schema and inspection report are in `../KB/opkc/` for all stages.

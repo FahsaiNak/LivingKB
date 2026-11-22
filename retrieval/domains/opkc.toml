@@ -27,8 +27,8 @@ seed_queries = [
   '"human challenge" AND "viral shedding"',
 ]
 
-# Papers already in the KB (read-only for retrieval). Columns: study_id, doi, title, cohort, status
-kb_index = "fixtures/opkc/kb_index.csv"
+# Current target-KB index, derived from KB/opkc/opkc.csv (evaluation fixtures are separate).
+kb_index = "../KB/opkc/kb_index.csv"
 
 # Optional: the screening stage's paper_status_index.json, so papers already screened are skipped.
 status_index = ""

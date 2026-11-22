@@ -300,3 +300,57 @@ def test_reused_preparation_screens_without_preparing_again(tmp_path):
                   reuse_preparation=tmp_path/'old')
     assert [r['status'] for r in rows]==['screened','awaiting_full_text'] and len(screened)==1
     assert rows[0]['preparation']['reused_from']==str(tmp_path/'old')
+
+
+def test_desk_emits_portable_hashed_paper_without_repeating_preparation(tmp_path):
+    from KB.opkc.handoff import read_verified
+    desk = tmp_path / 'desk.json'
+    desk.write_text(json.dumps({'papers': [{'doi': '10.1000/one'}]}))
+    inbox, output = tmp_path / 'inbox', tmp_path / 'run'
+    calls = []
+    def prepare(doi):
+        calls.append('prepare')
+        return publish(inbox, doi=doi)
+    def screen(pid):
+        paper = load_paper(pid, fixtures=inbox, verify=True)
+        return {'record_id': 'screened-p1', 'paper_id': pid, 'paper': paper['meta'],
+                'label': {'status':'DE'}, 'review': {'required':False,'curator':None}}
+    row = run_desk(desk, inbox, output, prepare, screen)[0]
+    assert calls == ['prepare']
+    assert row['handoff']['record_id'] == 'screened-p1'
+    assert read_verified(output, row['handoff']['paper']).decode() == load_paper('p1', fixtures=inbox)['text']
+
+
+def test_queue_folder_is_one_paper_per_file(tmp_path):
+    q = tmp_path/'queue'; q.mkdir()
+    (q/'10_1000_b.json').write_text(json.dumps({'doi': 'https://doi.org/10.1000/B', 'title': 'B'}))
+    (q/'10_1000_a.json').write_text(json.dumps({'doi': '10.1000/a'}))
+    (q/'.DS_Store').write_text('x'); (q/'README.md').write_text('notes')
+    assert load_desk(q) == [{'doi': '10.1000/a', 'title': ''}, {'doi': '10.1000/b', 'title': 'B'}]
+
+
+def test_queue_folder_rejects_duplicate_doi(tmp_path):
+    q = tmp_path/'queue'; q.mkdir()
+    (q/'a.json').write_text(json.dumps({'doi': '10.1000/a'})); (q/'b.json').write_text(json.dumps({'doi': '10.1000/A'}))
+    with pytest.raises(ValueError, match='duplicate'):
+        load_desk(q)
+
+
+def test_empty_queue_folder_is_an_empty_desk(tmp_path):
+    (tmp_path/'queue').mkdir()
+    assert load_desk(tmp_path/'queue') == []
+
+
+@pytest.mark.parametrize('content, problem', [('{"doi": ', 'not valid JSON'), ('[{"doi": "10.1000/a"}]', 'one JSON object')])
+def test_bad_queue_file_is_named(tmp_path, content, problem):
+    q = tmp_path/'queue'; q.mkdir()
+    (q/'10_1000_ok.json').write_text(json.dumps({'doi': '10.1000/ok'})); (q/'10_1000_bad.json').write_text(content)
+    with pytest.raises(ValueError, match=rf'10_1000_bad\.json.*{problem}'):
+        load_desk(q)
+
+
+def test_duplicate_queue_doi_names_both_files(tmp_path):
+    q = tmp_path/'queue'; q.mkdir()
+    (q/'a.json').write_text(json.dumps({'doi': '10.1000/a'})); (q/'b.json').write_text(json.dumps({'doi': '10.1000/A'}))
+    with pytest.raises(ValueError, match=r'a\.json.*b\.json'):
+        load_desk(q)

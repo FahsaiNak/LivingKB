@@ -1,0 +1,581 @@
+{
+  "000": {
+    "kind": "deterministic_replay_of_prior_plan",
+    "operator_edits": [
+      "Operator-selected saliva RT-qPCR evidence replaces the prior wrong nasal-assay label; not an autonomous model result."
+    ],
+    "rows": 898,
+    "counts": {
+      "unique_candidate_core": 898,
+      "reference_overlap": 898
+    },
+    "report": {
+      "source_rows": 934,
+      "blank_rows": 0,
+      "missing_measurements": 30,
+      "duplicate_observations": 6,
+      "output_rows": 898,
+      "unresolved": [],
+      "artifact_sha256": "a1a19d906f4f65b9a6fa8a1bed4a4e4ce93029008cad59abdd51607fe59a17b3",
+      "source": {
+        "status": "verified",
+        "location": {
+          "url": "https://doi.org/10.1038/s41564-022-01105-z",
+          "file": "10_1038_s41564_022_01105_z/data/005f53297cb9d71d-41564_2022_1105_MOESM4_ESM.xlsx",
+          "sheet": "data_samples",
+          "sha256": "a1a19d906f4f65b9a6fa8a1bed4a4e4ce93029008cad59abdd51607fe59a17b3"
+        },
+        "preview": [
+          [
+            "Ind",
+            "Time",
+            "Lineage",
+            "Nasal_CN",
+            "Saliva_Ct",
+            "Antigen",
+            "Virus_pos_days",
+            "Age",
+            "Index"
+          ],
+          [
+            "443108",
+            "-8",
+            "B.1.2",
+            "NA",
+            "47",
+            "NA",
+            "NA",
+            "37",
+            "0"
+          ],
+          [
+            "443108",
+            "-4",
+            "B.1.2",
+            "NA",
+            "30.72",
+            "NA",
+            "NA",
+            "37",
+            "1"
+          ],
+          [
+            "443108",
+            "-2",
+            "B.1.2",
+            "23.32",
+            "19.12",
+            "Pos",
+            "3",
+            "37",
+            "1"
+          ],
+          [
+            "443108",
+            "-1",
+            "B.1.2",
+            "16.79",
+            "20.52",
+            "Pos",
+            "2",
+            "37",
+            "1"
+          ],
+          [
+            "443108",
+            "0",
+            "B.1.2",
+            "14.08",
+            "22.8",
+            "Pos",
+            "2",
+            "37",
+            "1"
+          ],
+          [
+            "443108",
+            "1",
+            "B.1.2",
+            "17.83",
+            "47",
+            "Pos",
+            "3",
+            "37",
+            "1"
+          ],
+          [
+            "443108",
+            "2",
+            "B.1.2",
+            "18.35",
+            "24.9",
+            "Pos",
+            "3",
+            "37",
+            "1"
+          ],
+          [
+            "443108",
+            "3",
+            "B.1.2",
+            "21.44",
+            "25.69",
+            "Pos",
+            "3",
+            "37",
+            "1"
+          ],
+          [
+            "443108",
+            "4",
+            "B.1.2",
+            "21.34",
+            "28.34",
+            "Pos",
+            "3",
+            "37",
+            "1"
+          ],
+          [
+            "443108",
+            "5",
+            "B.1.2",
+            "25.12",
+            "24.84",
+            "Pos",
+            "4",
+            "37",
+            "1"
+          ],
+          [
+            "443108",
+            "6",
+            "B.1.2",
+            "30.6",
+            "31.51",
+            "Neg",
+            "5.9",
+            "37",
+            "1"
+          ]
+        ],
+        "extraction_method": "read_spreadsheet",
+        "method_status": "preview_verified",
+        "columns": {
+          "individual_id": "Ind",
+          "time": "Time",
+          "measurement": "Saliva_Ct"
+        },
+        "verification_scope": "structure_only",
+        "access": "public",
+        "evidence_tool_call_id": "locator-0-6",
+        "scientific_relevance": "relevant",
+        "source_review_id": "locator-0-6"
+      },
+      "paper_sha256": "02ec089ff45fa96756e297817e23a0f60cba753d4ccae032d8b52f708f5502da",
+      "screening_record_id": "scr-10_1038_s41564_022_01105_z-7355b5df",
+      "extraction_version": "2",
+      "schema_version": "2.3.0",
+      "source_context": {
+        "cohort": "60 individuals with SARS-CoV-2 infection",
+        "cohort_quote": "We captured the dynamics of infectious virus and viral RNA shedding during acute infection through daily longitudinal sampling of 60 individuals for up to 14 days.",
+        "origin": "primary",
+        "source_doi": "10.1038/s41564-022-01105-z",
+        "raw_scale": "linear",
+        "raw_units": "Ct value",
+        "issues": [],
+        "time_unit": "days",
+        "time_anchor": "lowest nasal CN",
+        "time_quote": "Days since lowest nasal CN valueNasal PCR Saliva PCR Viral culture Negative antigen test Positive antigen testb",
+        "time_quote_source": "paper",
+        "bindings": {
+          "Pathogen": {
+            "value": "SARS-CoV-2",
+            "quote": "# Daily longitudinal sampling of SARS-CoV-2 infection reveals substantial heterogeneity in infectiousness\n\nArticles\n\n**https://doi.org/10.1038/s41564-022-01105-z**\n\n### Daily longitudinal sampling of SARS-CoV-2 infection re",
+            "scope": "selected_source"
+          },
+          "IndivSpecies": {
+            "value": "Human",
+            "quote": "r B. Brooke****2,4**\u2709\n\n**The dynamics of SARS-CoV-2 replication and shedding in humans remain poorly understood. We captured the dynamics of infectious virus and viral RNA shedding during acute infection through daily longitudinal sampling of 60 individuals for up t",
+            "scope": "selected_source"
+          },
+          "AssayType": {
+            "value": "RT-qPCR",
+            "quote": "Generally, earlier positivity results in the viral culture assay (which suggests higher infectious viral loads) were associated with lower CN values in nasal samples (Fig. 1b). This is unsurprising, as both nasal viral genome load and viral infectivity were assayed using the same sample. Saliva Ct values tended to be higher than matched nasal samples, probably due in part to the lower molecular sensitivity of the specific saliva RT\u2013qPCR assay used, which does not include an RNA extraction step24 . For both sample types the relationship between viral culture results and Ct/CN values was not absolute, because several nasal swab samples with CN values >30 also tested positive for infectious virus. These data indicate that caution must be exercised when using a simple Ct/CN value cutoff as a surrogate for infectious status.",
+            "scope": "selected_source"
+          },
+          "Biomarker": {
+            "value": "pathogen load",
+            "quote": "mans remain poorly understood. We captured the dynamics of infectious virus and viral RNA shedding during acute infection through daily longitudinal sampling of 60 individuals for up to 14 days. By fitting mechanistic models, we directly estimated viral expansion and clearance ",
+            "scope": "selected_source"
+          },
+          "Units": {
+            "value": "Ct value",
+            "quote": "where _V_ and Ct denote viral genome load and Ct value, respectively.",
+            "scope": "selected_source"
+          },
+          "SampleSource": {
+            "value": "saliva",
+            "quote": "ontributes to \u2018superspreading\u2019. Viral genome loads often peaked days earlier in saliva than in nasal swabs, indicating strong tissue compartmentalization and suggesting that saliva may serve as a superior sampling site for early detection of infection. Viral loads a",
+            "scope": "selected_source"
+          }
+        }
+      },
+      "source_readiness": {
+        "status": "ready",
+        "issues": []
+      },
+      "time_anchor": "lowest nasal CN",
+      "scope": "selected source and measurement only",
+      "selected_mapping_id": "77297580d5e2ab7fb5367c790813bed6105f83093d57c069edfb6e9387b7834f",
+      "source_references": [
+        {
+          "url": "https://doi.org/10.1038/s41564-022-01105-z",
+          "file": "10_1038_s41564_022_01105_z/data/005f53297cb9d71d-41564_2022_1105_MOESM4_ESM.xlsx",
+          "sheet": "data_samples",
+          "sha256": "a1a19d906f4f65b9a6fa8a1bed4a4e4ce93029008cad59abdd51607fe59a17b3"
+        },
+        {
+          "url": "https://doi.org/10.1038/s41564-022-01105-z",
+          "file": "10_1038_s41564_022_01105_z/data/005f53297cb9d71d-41564_2022_1105_MOESM4_ESM.xlsx",
+          "sheet": "data_samples",
+          "sha256": "a1a19d906f4f65b9a6fa8a1bed4a4e4ce93029008cad59abdd51607fe59a17b3"
+        },
+        {
+          "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-022-01105-z/MediaObjects/41564_2022_1105_MOESM4_ESM.xlsx",
+          "file": "10_1038_s41564_022_01105_z/data/005f53297cb9d71d-41564_2022_1105_MOESM4_ESM.xlsx",
+          "sheet": "data_samples",
+          "sha256": "a1a19d906f4f65b9a6fa8a1bed4a4e4ce93029008cad59abdd51607fe59a17b3"
+        }
+      ],
+      "unselected_mapping_ids": [
+        "45d4bda30a8792f1daf8e3a7570f85d7e194409a4648c18c532abcdf2cef7136"
+      ],
+      "unmapped_columns": [
+        "Lineage",
+        "Nasal_CN",
+        "Antigen",
+        "Virus_pos_days",
+        "Age",
+        "Index"
+      ],
+      "whole_study_complete": false,
+      "missing_policy": "skip and count missing quantities",
+      "coverage_tasks": [
+        {
+          "action": "review_unselected_mapping",
+          "source_mapping_id": "45d4bda30a8792f1daf8e3a7570f85d7e194409a4648c18c532abcdf2cef7136"
+        },
+        {
+          "action": "review_unmapped_columns",
+          "columns": [
+            "Lineage",
+            "Nasal_CN",
+            "Antigen",
+            "Virus_pos_days",
+            "Age",
+            "Index"
+          ],
+          "requirement": "verify additional measurement mappings upstream before extracting another stream"
+        }
+      ],
+      "censoring_policy": "unknown unless explicitly supported by a BelowLOD mapping"
+    }
+  },
+  "005": {
+    "kind": "deterministic_replay_of_prior_plan",
+    "operator_edits": [],
+    "rows": 752,
+    "counts": {
+      "raw_quantity": 752,
+      "reference_log_quantity": 752,
+      "source_peak_time": 752,
+      "reference_specimen": 752
+    },
+    "report": {
+      "source_rows": 1050,
+      "blank_rows": 0,
+      "missing_measurements": 298,
+      "duplicate_observations": 0,
+      "output_rows": 752,
+      "unresolved": [],
+      "artifact_sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1",
+      "source": {
+        "status": "verified",
+        "location": {
+          "url": "https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics",
+          "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+          "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1"
+        },
+        "preview": [
+          [
+            "participant",
+            "days_since_peak",
+            "day",
+            "copy",
+            "pfu",
+            "LFD",
+            "copy_exist",
+            "pfu_exist",
+            "LFD_exist",
+            "vaccinated",
+            "WGS"
+          ],
+          [
+            "1",
+            "-5",
+            "0",
+            "1",
+            "1",
+            "0",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "FALSE",
+            "Pre-Alpha"
+          ],
+          [
+            "1",
+            "-4",
+            "1",
+            "990.082763138518",
+            "20",
+            "0",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "FALSE",
+            "Pre-Alpha"
+          ],
+          [
+            "1",
+            "-3",
+            "2",
+            "1",
+            "1",
+            "0",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "FALSE",
+            "Pre-Alpha"
+          ],
+          [
+            "1",
+            "-2",
+            "3",
+            "1",
+            "1",
+            "NA",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "FALSE",
+            "Pre-Alpha"
+          ],
+          [
+            "1",
+            "-1",
+            "4",
+            "585380.31704999",
+            "2000",
+            "0",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "FALSE",
+            "Pre-Alpha"
+          ],
+          [
+            "1",
+            "0",
+            "5",
+            "131707750.42642",
+            "40000",
+            "3",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "FALSE",
+            "Pre-Alpha"
+          ],
+          [
+            "1",
+            "1",
+            "6",
+            "1",
+            "1",
+            "1",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "FALSE",
+            "Pre-Alpha"
+          ],
+          [
+            "1",
+            "2",
+            "7",
+            "91920489.7063312",
+            "6000",
+            "1",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "FALSE",
+            "Pre-Alpha"
+          ],
+          [
+            "1",
+            "3",
+            "8",
+            "12317868.113607",
+            "2500",
+            "1",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "FALSE",
+            "Pre-Alpha"
+          ],
+          [
+            "1",
+            "4",
+            "9",
+            "28614.8572312831",
+            "20",
+            "2",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "FALSE",
+            "Pre-Alpha"
+          ],
+          [
+            "1",
+            "5",
+            "10",
+            "2068549.83184871",
+            "1",
+            "1",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "FALSE",
+            "Pre-Alpha"
+          ]
+        ],
+        "extraction_method": "read_csv",
+        "method_status": "preview_verified",
+        "columns": {
+          "individual_id": "participant",
+          "time": "days_since_peak",
+          "measurement": "copy"
+        },
+        "verification_scope": "structure_only",
+        "access": "public",
+        "evidence_tool_call_id": "locator-0-6",
+        "scientific_relevance": "relevant",
+        "source_review_id": "locator-0-6"
+      },
+      "paper_sha256": "ba1ca3989e6c0374396b4f4de51f52e4e38f1cb1344ccbfdabc6f8e5113c243d",
+      "screening_record_id": "scr-10_1016_s2213_2600_22_00226_0-d1b2486c",
+      "extraction_version": "2",
+      "schema_version": "2.3.0",
+      "source_context": {
+        "cohort": "ATACCC study contacts of newly diagnosed, PCR-confirmed SARS-CoV-2 index cases",
+        "cohort_quote": "The Assessment of Transmission and Contagiousness of COVID-19 in Contacts (ATACCC) study was a UK prospective, longitudinal, community cohort of contacts of newly diagnosed, PCR-confirmed SARS-CoV-2 index cases.",
+        "origin": "primary",
+        "source_doi": "10.1016/s2213-2600(22)00226-0",
+        "raw_scale": "linear",
+        "raw_units": "copies/mL",
+        "issues": [],
+        "time_unit": "days",
+        "time_anchor": "peak",
+        "time_quote": "days_since_peak",
+        "time_quote_source": "table_header",
+        "bindings": {
+          "Pathogen": {
+            "value": "SARS-CoV-2",
+            "quote": "# Onset and window of SARS-CoV-2 infectiousness and temporal correlation with symptom onset: a prospective, longitudinal, community cohort study\n\n## Abstract\n\n**Background.** Knowledge of the window of SARS-CoV-2",
+            "scope": "selected_source"
+          },
+          "IndivSpecies": {
+            "value": "Human",
+            "quote": "luated, with ten deemed to be relevant on the basis that they were longitudinal human studies of COVID-19. Of these, six studies analysed the viral RNA trajectories in participants who were PCR positive from study onset (ie, prevalent cases), thereby missing the cr",
+            "scope": "selected_source"
+          },
+          "AssayType": {
+            "value": "RT-PCR",
+            "quote": "Each graph shows the temporal trends for combined nose and throat swab RNA viral load as measured by RT-PCR (orange dots) and infectious virus as measured by plaque assays (purple dots).",
+            "scope": "selected_source"
+          },
+          "Biomarker": {
+            "value": "pathogen load",
+            "quote": "tom onset was a median of 3 days before both peak viral RNA and peak infectious viral load (viral RNA IQR 3\u20135 days, n=38; plaque-forming units IQR 3\u20136 days, n=35). Notably, 22 (65%) of 34 cases and eight (24%) of 34 cases continued to shed infectious virus 5 days and 7 ",
+            "scope": "selected_source"
+          },
+          "Units": {
+            "value": "copies/mL",
+            "quote": "There was substantial heterogeneity in the dynamics of infectious viral shedding; however, the median peak RNA viral load (log10 8\u00b74 [IQR 7\u00b79\u20138\u00b78] RNA copies per mL) and peak infectious viral load (log10 4\u00b75 PFU per mL [3\u00b76\u20135\u00b71]) attained w",
+            "scope": "selected_source"
+          },
+          "SampleSource": {
+            "value": "nose+throat",
+            "quote": ") values were converted to viral genome copies, as previously described.9 Daily nose and throat swabs were placed in 3 mL viral transport medium (VTM) of two brands (Copan Diagnostics, Murrieta, CA, USA; or MANTACC, Guangdong, China). SARS-CoV-2 RT-PCR was done on VTM samples on t",
+            "scope": "selected_source"
+          }
+        }
+      },
+      "source_readiness": {
+        "status": "ready",
+        "issues": []
+      },
+      "time_anchor": "peak",
+      "scope": "selected source and measurement only",
+      "selected_mapping_id": "a315f329ba305c9f2fe2f3ec31c597a07afc8ae3079e9fd343ed4b43e6220e3f",
+      "source_references": [
+        {
+          "url": "https://github.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics",
+          "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+          "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/HPRURespMed/SARS-CoV-2-viral-shedding-dynamics/0d35c387a0c23377ed5fea3d6ad922ff4b13aa8c/Data/trajectories.csv",
+          "file": "10_1016_s2213_2600_22_00226_0/data/32ad3bc11370af6f-trajectories.csv",
+          "sha256": "696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1"
+        }
+      ],
+      "unselected_mapping_ids": [],
+      "unmapped_columns": [
+        "day",
+        "pfu",
+        "LFD",
+        "copy_exist",
+        "pfu_exist",
+        "LFD_exist",
+        "vaccinated",
+        "WGS"
+      ],
+      "whole_study_complete": false,
+      "missing_policy": "skip and count missing quantities",
+      "coverage_tasks": [
+        {
+          "action": "review_unmapped_columns",
+          "columns": [
+            "day",
+            "pfu",
+            "LFD",
+            "copy_exist",
+            "pfu_exist",
+            "LFD_exist",
+            "vaccinated",
+            "WGS"
+          ],
+          "requirement": "verify additional measurement mappings upstream before extracting another stream"
+        }
+      ],
+      "censoring_policy": "unknown unless explicitly supported by a BelowLOD mapping"
+    }
+  }
+}

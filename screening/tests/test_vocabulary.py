@@ -49,3 +49,17 @@ def test_publication_doi_accepts_equivalent_typographic_hyphen():
     quote='Publication DOI: 10.1000/source\u2011paper'
     paper={'text':quote,'meta':{'doi':'10.1000/source-paper'}}
     assert field_mapping_ok('DOI',[{'quote':quote}],paper,[])
+
+
+def test_screening_uses_the_shared_schema_and_keeps_only_essential_fields():
+    import json
+    from pathlib import Path
+    from core.vocabulary import SCHEMA_PATH, VOCABULARY
+    from core.schema import NECESSARY_FIELDS
+    shared = Path(__file__).resolve().parents[2] / 'KB/opkc/schema.json'
+    assert SCHEMA_PATH == shared
+    schema = json.loads(shared.read_text())
+    essential = {k: v for k, v in schema['fields'].items() if v['tier'] == 'essential'}
+    assert VOCABULARY['fields'] == essential
+    assert set(NECESSARY_FIELDS) == set(essential)
+    assert 'IndivID' in essential and 'GlobalIndivID' not in essential

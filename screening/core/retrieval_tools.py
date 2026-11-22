@@ -12,6 +12,7 @@ from pathlib import Path
 from .paper import load_paper
 
 TOOL = Path(__file__).resolve().parents[2] / 'retrieval/tool.py'
+MAX_PREVIEW_COLUMNS = 200
 
 
 class RetrievalTools:
@@ -136,14 +137,18 @@ class PaperDataTools:
                     selected = workbook[sheet] if sheet else workbook.worksheets[0]
                     selected_sheet = selected.title
                     sheet_names = workbook.sheetnames
-                    head = list(selected.iter_rows(max_row=1, max_col=min(20, selected.max_column or 20), values_only=True))
+                    width = min(MAX_PREVIEW_COLUMNS, selected.max_column or MAX_PREVIEW_COLUMNS)
+                    head = list(selected.iter_rows(max_row=1, values_only=True))
                     head += list(selected.iter_rows(min_row=2+row_offset, max_row=min(12+row_offset, selected.max_row or 12),
-                        max_col=min(20, selected.max_column or 20), values_only=True)) if (selected.max_row or 0) >= 2+row_offset else []
+                        max_col=width, values_only=True)) if (selected.max_row or 0) >= 2+row_offset else []
                 finally:
                     workbook.close()
             else:
                 return {'error':'preview supports CSV, TSV and XLSX; file remains available for review'}
-            return {'head':[[None if v is None else str(v)[:300] for v in row[:20]] for row in head],
+            # Keep every column up to a generous cap: identifiers are often far right (e.g. PersonID at column 35).
+            count = len(head[0]) if head else 0
+            return {'head':[[None if v is None else str(v)[:300] for v in row[:MAX_PREVIEW_COLUMNS]] for row in head],
+                    'column_count':count, **({'columns_truncated':True} if count > MAX_PREVIEW_COLUMNS else {}),
                     'file':file, 'preview_only':True, 'sheet':selected_sheet, 'sheets':sheet_names, 'row_offset':row_offset,
                     'local_path':str(path), 'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
         except (OSError, ValueError, csv.Error, zipfile.BadZipFile) as exc:

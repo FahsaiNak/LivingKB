@@ -10,9 +10,9 @@ With --human-labels it writes a separate <run>/index_with_human.csv for review i
 `human_label` and `derived_matches_human` (DIGESTED counts as DE, as in the run evaluation);
 index.csv itself always stays label-free.
 
-    .venv/bin/python scripts/index_run.py screening/outputs/desk/opkc_all
-    .venv/bin/python scripts/index_run.py screening/outputs/desk/opkc_all --stdout | column -s, -t
-    .venv/bin/python scripts/index_run.py screening/outputs/desk/opkc_all --human-labels
+    .venv/bin/python scripts/index_run.py desk/runs/opkc_all
+    .venv/bin/python scripts/index_run.py desk/runs/opkc_all --stdout | column -s, -t
+    .venv/bin/python scripts/index_run.py desk/runs/opkc_all --human-labels
 """
 import argparse
 import collections
@@ -132,10 +132,10 @@ def write_csv(rows, fh, columns=COLUMNS):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('run', type=Path, help='desk run directory, e.g. screening/outputs/desk/opkc_all')
+    ap.add_argument('run', type=Path, help='desk run directory, e.g. desk/runs/opkc_all')
     ap.add_argument('--desk', default=str(REPO / 'screening/fixtures/opkc/desk.json'),
                     help="desk used for the run (gives order and not-yet-started entries); 'none' to skip")
-    ap.add_argument('--inbox', type=Path, default=REPO / 'screening/outputs/inbox')
+    ap.add_argument('--inbox', type=Path, default=REPO / 'desk/inbox')
     ap.add_argument('--names', default=str(REPO / 'retrieval/fixtures/opkc/opkc_papers.csv'),
                     help="CSV with doi,name columns for readable short names; 'none' to skip")
     ap.add_argument('--output', type=Path, help='default: <run>/index.csv')

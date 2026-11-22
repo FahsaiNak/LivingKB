@@ -1,0 +1,242 @@
+import copy
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+
+from agent.extraction import extract
+from agent.ingestion_models import ExtractionPlan
+
+PAPER = ('Study Test2026 measured Influenza in Ferret nasal swabs using RT-PCR. '
+         'Viral load in copies/mL was sampled in hours since infection. '
+         'Conversion: days = hours / 24. DOI 10.1234/test.')
+
+
+@pytest.fixture
+def extraction_case(tmp_path):
+    raw = b'id,hours,load\na,0,12\na,24,15\nb,0,22\nb,24,25\n'
+    path = tmp_path / 'data.csv'
+    path.write_bytes(raw)
+    artifact = {'path': path.name, 'sha256': hashlib.sha256(raw).hexdigest(), 'source': {
+        'status': 'verified', 'scientific_relevance': 'relevant',
+        'location': {'file': 'original.csv'},
+        'columns': {'individual_id': 'id', 'time': 'hours', 'measurement': 'load'}}}
+    constants = {'Pathogen': 'Influenza', 'IndivSpecies': 'Ferret', 'SampleSource': 'nasal',
+                 'AssayType': 'RT-PCR', 'Biomarker': 'Viral load', 'Units': 'copies/mL'}
+    fields = {k: {'value': v, 'quote': PAPER} for k, v in constants.items()}
+    fields.update(IndivID={'column': 'id'}, TimeDays={'column': 'hours'},
+                  BiomarkerQuantity={'column': 'load'})
+    plan = {'artifact_sha256': artifact['sha256'], 'study_id': 'Test2026',
+            'fields': fields, 'time_unit': 'hours', 'time_anchor': 'infection', 'time_quote': PAPER}
+    record = {'record_id': 'scr-test', 'paper': {'doi': '10.1234/test'},
+              'data_access': {'sources': [copy.deepcopy(artifact['source'])]}}
+    return tmp_path, {'paper': {'sha256': hashlib.sha256(PAPER.encode()).hexdigest()},
+                      'artifacts': [artifact]}, plan, record
+
+
+def run(case, existing=None):
+    root, bundle, plan, record = case
+    return extract(ExtractionPlan.model_validate(plan), bundle, root, PAPER, record, existing or [])
+
+
+def test_complete_long_table_and_cell_provenance(extraction_case):
+    result = run(extraction_case)
+    assert len(result['rows']) == 4
+    assert [r['TimeDays'] for r in result['rows']] == ['0', '1', '0', '1']
+    assert result['rows'][3]['GlobalIndivID'] == 'Test2026_b'
+    assert result['rows'][3]['BiomarkerQuantity'] == '25'
+    cell = result['provenance'][3]['BiomarkerQuantity']
+    assert cell['source_row'] == 5 and cell['column'] == 'load' and cell['raw_value'] == '25'
+    assert cell['artifact_sha256'] == extraction_case[2]['artifact_sha256']
+    assert result['report']['source_rows'] == 4 and not result['report']['unresolved']
+
+
+@pytest.mark.parametrize('change', ['missing_essential', 'invented_constant', 'bad_time', 'bad_number',
+                                     'unverified', 'mapping_mismatch', 'duplicate', 'malformed', 'namespace', 'missing_doi'])
+def test_extraction_blocks_unsupported_or_ambiguous_data(extraction_case, change):
+    root, bundle, plan, record = extraction_case
+    existing = []
+    if change == 'missing_essential': del plan['fields']['Units']
+    elif change == 'invented_constant': plan['fields']['Pathogen']['value'] = 'Ebola'
+    elif change == 'bad_time': plan['time_anchor'] = 'hospital discharge'
+    elif change == 'bad_number': plan['fields']['BiomarkerQuantity'] = {'value': 'made up', 'quote': PAPER}
+    elif change == 'missing_doi': record['paper']['doi'] = None
+    elif change == 'unverified': bundle['artifacts'][0]['source']['status'] = 'unverified'
+    elif change == 'mapping_mismatch': plan['fields']['BiomarkerQuantity']['column'] = 'hours'
+    elif change in ('duplicate', 'malformed'):
+        path = root / 'data.csv'
+        path.write_bytes(path.read_bytes() + (b'a,0,99\n' if change == 'duplicate' else b'c,24\n'))
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = digest
+    else: existing = [{'StudyID': 'Test2026', 'DOI': '10.1234/other'}]
+    with pytest.raises(ValueError): run(extraction_case, existing)
+
+
+def test_duplicate_existing_observation_is_blocked(extraction_case):
+    rows = run(extraction_case)['rows']
+    with pytest.raises(ValueError, match='Duplicate'):
+        run(extraction_case, rows)
+
+
+def test_wide_table_extracts_all_individual_cells(extraction_case):
+    root, bundle, plan, record = extraction_case
+    raw = b'hours,a,b\n0,12,22\n24,15,25\n'
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    bundle['artifacts'][0]['source']['columns'].update(individual_id='(each column is an individual)', measurement='(numeric cells)')
+    record['data_access']['sources'][0] = copy.deepcopy(bundle['artifacts'][0]['source'])
+    del plan['fields']['IndivID']
+    del plan['fields']['BiomarkerQuantity']
+    plan['individual_columns'] = {'a': 'a', 'b': 'b'}
+    result = run(extraction_case)
+    assert len(result['rows']) == 4
+    assert {r['GlobalIndivID'] for r in result['rows']} == {'Test2026_a', 'Test2026_b'}
+    assert result['provenance'][1]['IndivID']['column_header'] == 'b'
+
+
+def test_missing_measurements_are_counted_not_invented(extraction_case):
+    root, bundle, plan, record = extraction_case
+    raw = b'id,hours,load\na,0,12\na,24,NA\n'
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    result = run(extraction_case)
+    assert len(result['rows']) == 1 and result['report']['missing_measurements'] == 1
+
+
+def test_censoring_requires_explicit_source_mapping(extraction_case):
+    root, bundle, plan, record = extraction_case
+    raw = b'id,hours,load,censor\na,0,12,Detected\na,24,15,Unspecified\n'
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    plan['fields']['BelowLOD'] = {'column': 'censor'}
+    with pytest.raises(ValueError, match='boolean|BelowLOD'): run(extraction_case)
+    plan['fields']['BelowLOD']['value_map'] = {'Detected': 'false', 'Unspecified': ''}
+    plan['fields']['BelowLOD']['quote'] = PAPER + ' Detected means false; Unspecified is unknown.'
+    with pytest.raises(ValueError, match='quote|evidence'): run(extraction_case)
+
+
+def test_named_xlsx_sheet_and_physical_row_provenance(extraction_case):
+    import openpyxl
+    root, bundle, plan, record = extraction_case
+    book = openpyxl.Workbook()
+    sheet = book.active
+    sheet.title = 'observations'
+    for row in [('id','hours','load'),('a',0,12),('a',24,15)]: sheet.append(row)
+    book.save(root / 'data.xlsx')
+    bundle['artifacts'][0]['path'] = 'data.xlsx'
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256((root/'data.xlsx').read_bytes()).hexdigest()
+    plan['sheet'] = 'observations'
+    result = run(extraction_case)
+    assert len(result['rows']) == 2
+    assert result['provenance'][1]['BiomarkerQuantity']['sheet'] == 'observations'
+
+
+def test_global_identity_cannot_alias_another_study(extraction_case):
+    existing = [{'StudyID': 'Test', 'DOI': '10.1234/other', 'IndivID': '2026_a',
+                 'GlobalIndivID': 'Test2026_a', 'TimeDays': '10'}]
+    with pytest.raises(ValueError, match='identity|identifier'):
+        run(extraction_case, existing)
+
+
+def test_formula_values_are_not_silently_treated_as_source_ids(extraction_case):
+    root, bundle, plan, record = extraction_case
+    raw = b'id,hours,load\n=RAND(),0,12\n'
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    with pytest.raises(ValueError, match='Formula'):
+        run(extraction_case)
+
+
+def test_bundle_cannot_invent_a_verified_source_absent_from_screening(extraction_case):
+    extraction_case[3]['data_access']['sources'] = []
+    with pytest.raises(ValueError, match='screening'):
+        run(extraction_case)
+
+
+def test_wide_mapping_cannot_silently_omit_an_individual(extraction_case):
+    root, bundle, plan, record = extraction_case
+    raw = b'hours,a,b\n0,12,22\n24,15,25\n'
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    bundle['artifacts'][0]['source']['columns'].update(individual_id='(each column is an individual): a, b', measurement='cell values')
+    record['data_access']['sources'][0] = copy.deepcopy(bundle['artifacts'][0]['source'])
+    del plan['fields']['IndivID']
+    del plan['fields']['BiomarkerQuantity']
+    plan['individual_columns'] = {'a': 'a'}
+    with pytest.raises(ValueError, match='every individual'):
+        run(extraction_case)
+    plan['individual_columns']['b'] = 'b'
+    assert len(run(extraction_case)['rows']) == 4
+
+
+@pytest.mark.parametrize('field,source_key,value', [('IndivID','individual_id','Ferret'), ('TimeDays','time','24')])
+def test_missing_verified_column_cannot_be_replaced_by_a_constant(extraction_case, field, source_key, value):
+    root, bundle, plan, record = extraction_case
+    del bundle['artifacts'][0]['source']['columns'][source_key]
+    record['data_access']['sources'][0] = copy.deepcopy(bundle['artifacts'][0]['source'])
+    plan['fields'][field] = {'value': value, 'quote': PAPER}
+    with pytest.raises(ValueError, match='mapping'):
+        run(extraction_case)
+
+
+def test_repeated_inspections_do_not_make_the_same_mapping_ambiguous(extraction_case):
+    duplicate = copy.deepcopy(extraction_case[1]['artifacts'][0])
+    duplicate['source']['evidence_tool_call_id'] = 'another-inspection'
+    extraction_case[1]['artifacts'].append(duplicate)
+    assert len(run(extraction_case)['rows']) == 4
+
+
+def test_sample_and_infection_ids_follow_source_and_existing_counters(extraction_case):
+    root, bundle, plan, record = extraction_case
+    raw = b'id,hours,load,infection,sample\na,0,12,new,s1\na,24,15,new,s2\n'
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    plan['fields'].update(InfectionID={'column':'infection'}, SampleID={'column':'sample'})
+    existing = [{'StudyID':'Test2026', 'DOI':'10.1234/test', 'IndivID':'a', 'GlobalIndivID':'Test2026_a',
+                 'TimeDays':'-10', 'InfectionID':'old', 'GlobalInfectionID':'5'}]
+    result = run(extraction_case, existing)
+    assert [r['GlobalInfectionID'] for r in result['rows']] == ['6', '6']
+    assert [r['GlobalSampleID'] for r in result['rows']] == ['Test2026_s1', 'Test2026_s2']
+
+
+def test_sample_id_cannot_alias_two_individuals(extraction_case):
+    root, bundle, plan, record = extraction_case
+    raw = b'id,hours,load,sample\na,0,12,s1\nb,0,22,s1\n'
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    plan['fields']['SampleID'] = {'column':'sample'}
+    with pytest.raises(ValueError, match='Sample identifier'):
+        run(extraction_case)
+
+
+@pytest.mark.parametrize('suffix,raw', [('.csv', b'id,hours,load\na,0,"12\n'), ('.xlsx', b'not a workbook')])
+def test_malformed_source_files_become_actionable_extraction_errors(extraction_case, suffix, raw):
+    root, bundle, plan, record = extraction_case
+    path = root / ('broken' + suffix)
+    path.write_bytes(raw)
+    bundle['artifacts'][0]['path'] = path.name
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    with pytest.raises(ValueError, match='Malformed'):
+        run(extraction_case)
+
+
+def test_changing_study_namespace_cannot_recruit_the_same_paper_again(extraction_case):
+    existing = run(extraction_case)['rows']
+    for row in existing:
+        row['StudyID'] = 'OtherNamespace'
+        row['GlobalIndivID'] = 'OtherNamespace_' + row['IndivID']
+    with pytest.raises(ValueError, match='lineage|namespace'):
+        run(extraction_case, existing)
+
+
+def test_sample_time_identity_compares_numeric_days(extraction_case):
+    root, bundle, plan, record = extraction_case
+    raw = b'id,hours,load,sample\na,0,12,s1\na,24,15,s2\n'
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    plan['fields']['SampleID'] = {'column':'sample'}
+    existing = run(extraction_case)['rows']
+    existing[0]['TimeDays'] = '0.0'
+    result = extract(ExtractionPlan.model_validate(plan), bundle, root, PAPER, record, existing, allow_existing=True)
+    assert len(result['rows']) == 2

@@ -107,7 +107,7 @@ def test_runner_persists_creation_mode_without_starting_models(tmp_path,monkeypa
     import run_desk,sys,json
     desk=tmp_path/'desk.json';desk.write_text('[]')
     monkeypatch.setattr(sys,'argv',['run_desk.py','--desk',str(desk),'--inbox',str(tmp_path/'inbox'),
-                                  '--output',str(tmp_path/'run'),'--prepare-only'])
+                                  '--output',str(tmp_path/'run'),'--prepare-only','--creation'])
     run_desk.main()
     config=json.loads((tmp_path/'run/run_configuration.json').read_text())
     assert config['kb_mode']=='creation' and config['kb_index'] is None
@@ -131,3 +131,18 @@ def test_unresolved_review_does_not_ask_human_to_accept_dme():
     assert result['proposed_label'] is None
     assert 'Accept DME' not in result['question']
     assert 'No supported label yet' in result['question']
+
+
+def test_runner_defaults_to_the_central_target_without_starting_models(tmp_path, monkeypatch):
+    import run_desk, sys, json
+    from pathlib import Path
+    desk = tmp_path / 'desk.json'
+    desk.write_text('[]')
+    monkeypatch.setattr(sys, 'argv', ['run_desk.py', '--desk', str(desk), '--inbox',
+                                    str(tmp_path / 'inbox'), '--output', str(tmp_path / 'run'),
+                                    '--prepare-only'])
+    run_desk.main()
+    config = json.loads((tmp_path / 'run/run_configuration.json').read_text())
+    expected = Path(__file__).resolve().parents[2] / 'KB/opkc/kb_index.csv'
+    assert config['kb_mode'] == 'snapshot' and config['kb_index'] == str(expected)
+    assert config['kb_snapshot_sha256']

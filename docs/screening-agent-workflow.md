@@ -4,6 +4,13 @@ As of November 16, 2026. This describes the implemented workflow in this reposit
 
 The system prepares each paper, gathers scientific and data-access evidence, checks individual longitudinal measurements and derives a screening decision with deterministic rules. Decisions that the evidence does not support stay pending. Screening produces an evidence-backed assessment and follow-up tasks; full data extraction and ingestion are later stages.
 
+November 21 integration: emitted records are version 1.7. Reader/Critic source
+reviews now retain shared cohort/measurement contracts and separate extraction
+readiness from eligibility. Missing semantic mappings and figure digitization
+become targeted tasks; action reuses verified interpretations and retained bytes.
+The [unified workflow](../README.md#current-unified-workflow) describes the complete
+screening-to-action boundary and current limitations.
+
 ## Workflow
 
 ```mermaid
@@ -67,10 +74,10 @@ Rejected submissions keep their validation issues and stay pending.
 
 | Mode | Selection | KB behavior |
 |---|---|---|
-| Creation | Omit `--kb-index` | Skip Librarian inference and KB lookup. Coverage is explicitly `not_assessed`; DAI is unavailable. |
-| Snapshot | Provide `--kb-index` | Validate the supplied snapshot before acquisition/model work, then assess relevant-data coverage. An unreadable index is an error. |
+| Creation | Pass `--creation` | Skip Librarian inference and KB lookup. Coverage is explicitly `not_assessed`; DAI is unavailable. |
+| Snapshot | Default `KB/opkc/kb_index.csv`, or provide `--kb-index` | Validate the supplied snapshot before acquisition/model work, then assess relevant-data coverage. An unreadable index is an error. |
 
-Creation mode deliberately defers duplicate checking; it does not assert that observations are globally new. Snapshot mode requires evidence about actual coverage and additions; matching a paper DOI alone is not enough for DAI. No production LivingKB snapshot has been generated yet.
+Creation mode deliberately defers duplicate checking; it does not assert that observations are globally new. Snapshot mode requires evidence about actual coverage and additions; matching a paper DOI alone is not enough for DAI. The central index is derived from `KB/opkc/opkc.csv`; DOI presence establishes representation, not complete source coverage.
 
 ## Agents and models
 
@@ -176,7 +183,7 @@ Each run writes two Markdown checklists, regenerated after every paper:
 - `human_tasks.md`: papers needing a person (curator review, author contact). Per paper: heading `## NNN · title`, DOI and entry links, the agent's label, rule and confidence, **Why it needs you**, **What the agent found** (deciding facts with owner and quote, missing fields, data sources), and **Actions** as checkboxes, including a one-of label decision.
 - `recovery_tasks.md`: papers with queued verification work. Per paper: the same header and findings, then per task a checklist (for figures: axes/units, measured points, individuals over time, digitizable) and an **Outcome** checklist.
 
-Ticked boxes survive regeneration (matched by entry number and checkbox text). Ticking a label does not record a decision in the run; decisions are recorded with `--interactive`. Regenerate for an existing run with `python screening/core/task_report.py screening/outputs/desk/<run>`.
+Ticked boxes survive regeneration (matched by entry number and checkbox text). Ticking a label does not record a decision in the run; decisions are recorded with `--interactive`. Regenerate for an existing run with `python screening/core/task_report.py desk/runs/<run>`.
 
 ## Bounds, failures and persistence
 
@@ -256,6 +263,6 @@ Repository root: `/scratch/alpine/fana6609/ai-agents/LivingKB`.
 - Source-data provenance and coverage: `screening/core/provenance.py`.
 - Deterministic label rules: `screening/core/rules.py`.
 - Models and budgets: `screening/config.py`; LLM backends: `screening/core/llm.py`.
-- Vocabulary and record schema: `screening/vocabulary/opkc_fields.json`, `screening/schemas/screening_record.schema.json`.
+- Vocabulary and record schema: `KB/opkc/schema.json`, `screening/schemas/screening_record.schema.json`.
 - Full-text preparation, human PDFs and validation: `retrieval/core/preparation.py`, `retrieval/core/human_fulltext.py`, `retrieval/core/validate.py`, `retrieval/core/convert.py`; CLI `retrieval/tool.py`.
 - Run index and review files: `scripts/index_run.py` (`--human-labels`), `scripts/label_disagreements.py`.

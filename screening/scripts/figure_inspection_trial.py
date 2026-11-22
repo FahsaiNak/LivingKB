@@ -16,8 +16,8 @@ from core.llm import OllamaLLM  # noqa: E402
 from core.paper import load_paper  # noqa: E402
 
 host, out = sys.argv[1], Path(sys.argv[2])
-run = Path(sys.argv[3]) if len(sys.argv) > 3 else REPO / 'outputs/desk/opkc_all'
-inbox = REPO / 'outputs/inbox'
+run = Path(sys.argv[3]) if len(sys.argv) > 3 else REPO.parent / 'desk/runs/opkc_all'
+inbox = REPO.parent / 'desk/inbox'
 cfg = Config()
 ctx = SimpleNamespace(cfg=cfg, llm=OllamaLLM(cfg, host=host), papers_dir=inbox)
 results = []

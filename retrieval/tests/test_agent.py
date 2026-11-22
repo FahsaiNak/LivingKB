@@ -236,3 +236,26 @@ def test_with_data_can_finish_when_linked_repository_is_unavailable(world):
     result = run_agent("retrieve paper and data", world, model)
     assert len(result.output.delivered) == 1
     assert result.output.questions_for_curator
+
+
+def test_default_known_papers_use_the_central_target_from_any_directory(tmp_path, monkeypatch):
+    import csv
+    from KB.opkc import store
+    monkeypatch.chdir(tmp_path)
+    deps = make_deps(ROOT / 'domains/opkc.toml', tmp_path / 'inbox', verbose=False)
+    with store.INDEX_PATH.open() as stream:
+        expected = {sources.normalize_doi(row['doi']): row for row in csv.DictReader(stream)}
+    actual = {doi: row for doi, row in deps.known.rows.items() if row['where'] == 'kb_index'}
+    assert set(actual) == set(expected)
+    for doi, row in expected.items():
+        assert actual[doi]['study_id'] == row['study_id']
+        assert actual[doi]['status'] == 'IN_KB'
+    if '10.1038/s41564-022-01105-z' not in expected:
+        assert deps.known.lookup('10.1038/s41564-022-01105-z') is None
+
+
+def test_explicit_empty_target_does_not_inherit_central_coverage(tmp_path):
+    kb = tmp_path / 'empty.csv'
+    kb.write_text('study_id,doi,title,cohort,status\n')
+    deps = make_deps(ROOT / 'domains/opkc.toml', tmp_path / 'inbox', kb_index=kb, verbose=False)
+    assert deps.known.lookup('10.1038/s41564-022-01105-z') is None

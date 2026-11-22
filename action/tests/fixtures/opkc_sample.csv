@@ -1,0 +1,5 @@
+StudyID,IndivID,GlobalIndivID,Pathogen,IndivSpecies,InfectionID,GlobalInfectionID,SampleID,GlobalSampleID,TimeDays,Symptoms1,Symptoms2,Symptoms3,Symptoms4,Comorbidity1,Comorbidity2,Comorbidity3,Comorbidity4,Treatment1,Treatment2,Treatment3,Treatment4,Hospitalized,SampleSource,SampleMethod,AgeRng1,AgeRng2,PathogenSubtype,AssayType,DOI,Biomarker,BiomarkerQuantity,BelowLOD,Units,GEml_conversion_intercept,GEml_conversion_slope,LOD_min,LOD_max,AssayTargets,ReagentSystem,ReadoutPlatform
+Doe2025,FC001,Doe2025_FC001,SARS-CoV-2,Human,,,,,0,,,,,,,,,,,,,,,,,,,RT-qPCR,10.0000/synthetic.doe2025-journal,pathogen load,6.4,Unspecified,log10(copies/mL),,,,,,,
+Doe2025,FC001,Doe2025_FC001,SARS-CoV-2,Human,,,,,1,,,,,,,,,,,,,,,,,,,RT-qPCR,10.0000/synthetic.doe2025-journal,pathogen load,7.0,Unspecified,log10(copies/mL),,,,,,,
+Doe2025,FC002,Doe2025_FC002,SARS-CoV-2,Human,,,,,0,,,,,,,,,,,,,,,,,,,RT-qPCR,10.0000/synthetic.doe2025-journal,pathogen load,5.1,Unspecified,log10(copies/mL),,,,,,,
+Roe2024,RC001,Roe2024_RC001,SARS-CoV-2,Human,,,,,0,,,,,,,,,,,,,,,,,,,RT-qPCR,10.0000/synthetic.roe2024,pathogen load,4.2,Unspecified,log10(copies/mL),,,,,,,

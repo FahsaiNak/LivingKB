@@ -1,0 +1,259 @@
+import copy
+import json
+
+import pytest
+from langchain_core.messages import AIMessage, HumanMessage
+
+from agent import planning
+from agent.ingestion_models import ExtractionPlan
+from agent.models import KBChangeProposal
+from test_extraction import extraction_case, PAPER
+from test_ingestion_flow import ingestion_flow
+
+
+def state(case):
+    root, bundle, plan, record = case
+    return {'handoff': bundle, 'screening': record, 'paper_text': PAPER,
+            'source_verified': True, 'paper_path': str(root / 'record.json')}
+
+
+def test_context_preserves_known_columns_and_separates_metadata(extraction_case):
+    context = planning.build_context(state(extraction_case))
+    source = context['sources'][0]
+    assert source['fixed_fields']['IndivID'] == {'column': 'id'}
+    assert source['fixed_fields']['TimeDays'] == {'column': 'hours'}
+    assert source['fixed_fields']['BiomarkerQuantity'] == {'column': 'load'}
+    assert source['individual_columns'] == {}
+    assert context['metadata']['DOI'] == '10.1234/test'
+    assert 'DOI' not in source['fixed_fields']
+    assert context['schema']['field_definitions']['Units']
+
+
+def test_prefill_supplies_missing_known_fields_without_replacing_model_claims(extraction_case):
+    context = planning.build_context(state(extraction_case))
+    values = copy.deepcopy(extraction_case[2])
+    for name in ['IndivID', 'TimeDays', 'BiomarkerQuantity']:
+        del values['fields'][name]
+    values['artifact_sha256'] = ''
+    proposal = KBChangeProposal(action='recruit', extraction_plan=values, confidence=.9, reasoning_summary='New data')
+    fixed, errors = planning.prefill(proposal, context)
+    assert not errors
+    assert fixed.extraction_plan.artifact_sha256 == extraction_case[2]['artifact_sha256']
+    assert fixed.extraction_plan.fields['TimeDays'].column == 'hours'
+    proposal.extraction_plan.fields['Units'].value = 'unsupported units'
+    fixed, _ = planning.prefill(proposal, context)
+    assert fixed.extraction_plan.fields['Units'].value == 'unsupported units'
+
+
+def test_prefill_does_not_pick_an_ambiguous_source(extraction_case):
+    context = planning.build_context(state(extraction_case))
+    source = copy.deepcopy(context['sources'][0])
+    source['artifact_sha256'] = 'b' * 64
+    context['sources'].append(source)
+    proposal = KBChangeProposal(action='recruit', extraction_plan={**extraction_case[2], 'artifact_sha256':''},
+                               confidence=.9, reasoning_summary='Choose source')
+    _, errors = planning.prefill(proposal, context)
+    assert errors and 'artifact_sha256' in errors[0]
+
+
+def test_planning_prompt_includes_prior_plan_and_explorer_as_unverified_notes(ingestion_flow):
+    flow = ingestion_flow
+    proposer = flow.install([KBChangeProposal(action='recruit', extraction_plan=flow.plan,
+                                             reasoning_summary='New data', confidence=.9)])[1]
+    previous = KBChangeProposal(action='no_action', reasoning_summary='previous unique draft', confidence=.2)
+    flow.mg.proposal_node({'paper_text': PAPER, 'screening': json.loads((flow.root/'record.json').read_text())['record'],
+        'handoff': flow.bundle, 'source_verified':True, 'proposal': previous, 'attempt':1,
+        'agent_feedback':['fields.Units: use the observed scale'],
+        'messages':[AIMessage(content='explorer unique working note')]})
+    prompt = proposer.prompts[0]
+    assert 'previous unique draft' in prompt and 'explorer unique working note' in prompt
+    assert 'unverified' in prompt.lower()
+    assert 'OUTPUT JSON SCHEMA' in prompt and 'fixed_fields' in prompt
+    assert 'fields.Units' in prompt
+
+
+def test_complete_empty_target_context_skips_unnecessary_exploration(ingestion_flow):
+    flow = ingestion_flow
+    agent, _ = flow.install([KBChangeProposal(action='recruit', extraction_plan=flow.plan,
+                                            reasoning_summary='New data', confidence=.9)])
+    result = flow.rm.run_screened(flow.root, 'record.json')
+    assert result.get('__interrupt__')
+    assert not agent.seen
+    assert len(result['application_plan']['operations']) == 4
+
+
+def test_repeated_invalid_plan_stops_and_repairs_without_reexploration(ingestion_flow):
+    flow = ingestion_flow
+    flow.plan['fields']['Pathogen']['value'] = 'Invented'
+    agent, proposer = flow.install([KBChangeProposal(action='recruit', extraction_plan=flow.plan,
+                                                   reasoning_summary='Wrong', confidence=.9)])
+    result = flow.rm.run_screened(flow.root, 'record.json')
+    assert result['status'] == 'failed'
+    assert len(proposer.prompts) == 2 and not agent.seen
+    assert 'fields.Pathogen' in proposer.prompts[1]
+    assert 'PREVIOUS PROPOSAL' in proposer.prompts[1]
+    assert any('repeated' in e.lower() for e in result['failure'])
+
+
+def test_verifier_receives_action_specific_obligations_and_schema(ingestion_flow, monkeypatch):
+    from agent import verifier
+    from agent.models import VerificationResult
+    class Capture:
+        prompt = None
+        def invoke(self, prompt):
+            self.prompt = prompt
+            return VerificationResult(approved=True)
+    capture = Capture()
+    monkeypatch.setattr(verifier, 'verifier_structured', capture)
+    proposal = KBChangeProposal(action='recruit', extraction_plan=ingestion_flow.plan,
+                               reasoning_summary='New rows', confidence=.9)
+    verifier.verify_proposal(PAPER, proposal, '{"row_count":0}', 'four candidate insert operations')
+    assert 'RECRUIT' in capture.prompt and 'no existing target or old value is required' in capture.prompt
+    assert 'Units' in capture.prompt and 'canonical' in capture.prompt.lower()
+    assert 'four candidate insert operations' in capture.prompt
+    assert "IndivID <- raw table column 'id'" in capture.prompt
+    assert "BiomarkerQuantity <- raw table column 'load'" in capture.prompt
+    assert 'Assess four scientific questions' in capture.prompt
+    assert 'Units <- paper constant' in capture.prompt
+
+
+def test_all_independent_mapping_failures_are_reported_at_once(extraction_case):
+    from agent.extraction import extract
+    root, bundle, values, record = extraction_case
+    values = copy.deepcopy(values)
+    values['fields']['DOI'] = {'column':'doi'}
+    values['fields']['Pathogen'] = {'column':'pathogen'}
+    values['fields']['IndivID']['value_map'] = {'a':'a'}
+    values['individual_columns'] = {'id':'id'}
+    values['time_unit'] = 'days'
+    values['time_quote'] = 'Viral load in copies/mL was sampled in hours since infection.'
+    with pytest.raises(ValueError) as caught:
+        extract(ExtractionPlan.model_validate(values), bundle, root, PAPER, record, [])
+    message = str(caught.value)
+    for path in ['fields.DOI', 'fields.Pathogen.column', 'fields.IndivID.value_map', 'individual_columns', 'time_unit']:
+        assert path in message
+    assert "['id', 'hours', 'load']" in message
+
+
+def test_one_model_round_with_parallel_tools_is_counted_once(ingestion_flow):
+    flow = ingestion_flow
+    tool_calls = [{'name':'search_paper', 'args':{'query':'units'}, 'id':str(i), 'type':'tool_call'} for i in range(3)]
+    assert flow.mg._tool_steps([HumanMessage(content='inspect'), AIMessage(content='',tool_calls=tool_calls)]) == 1
+
+
+def test_prefill_preserves_conflicting_raw_mapping_for_rejection(extraction_case):
+    from agent.extraction import extract
+    root, bundle, values, record = extraction_case
+    values = copy.deepcopy(values)
+    values['fields']['TimeDays'] = {'column':'load'}
+    proposal = KBChangeProposal(action='recruit', extraction_plan=values, confidence=.9, reasoning_summary='Wrong mapping')
+    fixed, errors = planning.prefill(proposal, planning.build_context(state(extraction_case)))
+    assert not errors and fixed.extraction_plan.fields['TimeDays'].column == 'load'
+    with pytest.raises(ValueError, match='fields.TimeDays'):
+        extract(fixed.extraction_plan, bundle, root, PAPER, record, [])
+
+
+def test_narrow_table_decision_builds_the_existing_validated_plan(extraction_case):
+    from agent.ingestion_models import TableDecision
+    from agent.extraction import extract
+    root, bundle, values, record = extraction_case
+    semantics = {name: {'kind':'constant', **binding} for name, binding in values['fields'].items()
+                 if name in {'Pathogen','IndivSpecies','AssayType','Biomarker','Units'}}
+    decision = TableDecision.model_validate({'decision': {
+        'action':'recruit','source_index':0,'study_id':'Test2026','semantic_fields':semantics,
+        'time_unit':'hours','time_anchor':'infection','time_quote':PAPER,
+        'reasoning_summary':'New source observations','confidence':.9}})
+    context = planning.build_context(state(extraction_case))
+    proposal = planning.assemble(decision, context)
+    proposal, errors = planning.prefill(proposal, context)
+    assert not errors and not proposal.changes and not proposal.target_rows
+    assert 'DOI' not in proposal.extraction_plan.fields
+    result = extract(proposal.extraction_plan,bundle,root,PAPER,record,[])
+    assert len(result['rows']) == 4 and result['rows'][1]['TimeDays'] == '1'
+
+
+def test_narrow_recruitment_cannot_omit_its_semantic_plan():
+    from agent.ingestion_models import TableDecision
+    from pydantic import ValidationError
+    with pytest.raises(ValidationError):
+        TableDecision.model_validate({'decision': {'action':'recruit', 'reasoning_summary':'New rows',
+                                                   'confidence':1,'extraction_plan':None}})
+
+
+def test_semantic_contract_tracks_the_shared_essential_fields():
+    from agent.ingestion_models import SemanticFields
+    from agent.columns import load_schema
+    essential = {k for k,v in load_schema()['fields'].items() if v['tier'] == 'essential'}
+    assert set(SemanticFields.model_fields) == essential - {'IndivID','TimeDays','BiomarkerQuantity','DOI'}
+
+
+def test_narrow_manual_retirement_preserves_required_evidence_and_targets():
+    from agent.ingestion_models import TableDecision
+    decision = TableDecision.model_validate({'decision': {'action':'retire',
+        'reasoning_summary':'Manual retirement review', 'confidence':.8,
+        'source_quotes':['The source observations were withdrawn by their authors.'],
+        'target_rows':[{'StudyID':'Example2026','GlobalIndivID':'Example2026_a','TimeDays':'0'}]}})
+    proposal = planning.assemble(decision, {'sources':[]})
+    assert proposal.action == 'retire' and len(proposal.evidence) == 1
+    assert proposal.target_rows[0].match['GlobalIndivID'] == 'Example2026_a'
+
+
+def test_identical_verifier_rejection_stops_without_reexploration(ingestion_flow, monkeypatch):
+    from agent.models import VerificationResult
+    flow = ingestion_flow
+    agent, proposer = flow.install([KBChangeProposal(action='recruit', extraction_plan=flow.plan,
+                                                   reasoning_summary='New data', confidence=.9)])
+    calls = []
+    def reject(**kwargs):
+        calls.append(kwargs)
+        return VerificationResult(approved=False, errors=['Selected assay meaning is unsupported'])
+    monkeypatch.setattr(flow.mg,'verify_proposal',reject)
+    result = flow.rm.run_screened(flow.root,'record.json')
+    assert result['status'] == 'failed' and not agent.seen
+    assert len(proposer.prompts) == 2 and len(calls) == 1
+    assert any('assay' in error for error in result['failure'])
+
+
+def test_no_action_verifier_gets_actual_target_coverage(ingestion_flow, monkeypatch):
+    import pandas as pd
+    from agent.ingestion_models import ExtractionPlan
+    from agent.extraction import extract
+    from agent.models import VerificationResult
+    flow = ingestion_flow
+    record = json.loads((flow.root/'record.json').read_text())['record']
+    rows = extract(ExtractionPlan.model_validate(flow.plan),flow.bundle,flow.root,PAPER,record,[])['rows']
+    pd.DataFrame(rows).to_csv(flow.target,index=False)
+    captured = {}
+    def verify(**kwargs):
+        captured.update(kwargs)
+        return VerificationResult(approved=True)
+    monkeypatch.setattr(flow.mg,'verify_proposal',verify)
+    flow.install([KBChangeProposal(action='no_action',reasoning_summary='Observations already present',confidence=.9)])
+    flow.rm.run_screened(flow.root,'record.json')
+    supplied = json.loads(captured['current_records'])
+    assert supplied['target_row_count'] == 4
+    assert supplied['matching_row_count'] == 4
+    assert supplied['matching_rows_sample'][0]['BiomarkerQuantity'] == '12'
+
+
+def test_graph_uses_narrow_decision_and_code_supplies_the_complete_plan(ingestion_flow, monkeypatch):
+    from agent.ingestion_models import TableDecision
+    flow = ingestion_flow
+    semantic_names = {'Pathogen','IndivSpecies','AssayType','Biomarker','Units'}
+    semantics = {name: {'kind':'constant',**binding} for name,binding in flow.plan['fields'].items()
+                 if name in semantic_names}
+    decision = TableDecision.model_validate({'decision': {'action':'recruit','source_index':0,
+        'study_id':'Test2026','semantic_fields':semantics,'time_unit':'hours','time_anchor':'infection',
+        'time_quote':PAPER,'reasoning_summary':'New observations','confidence':.9}})
+    class Narrow:
+        def invoke(self, prompt): return decision
+    class WrongRoute:
+        def invoke(self, prompt): pytest.fail('Verified source sent to broad legacy proposal model')
+    monkeypatch.setattr(flow.mg,'table_llm',Narrow())
+    monkeypatch.setattr(flow.mg,'proposal_llm',WrongRoute())
+    result = flow.rm.run_screened(flow.root,'record.json')
+    assert result.get('__interrupt__') and len(result['application_plan']['operations']) == 4
+    assert result['proposal'].study_id == result['planning_context']['metadata']['study_id']
+    assert result['proposal'].study_id.startswith('opkc_')
+    assert result['proposal'].source_doi == '10.1234/test'
+    assert result['proposal'].extraction_plan.fields['TimeDays'].column == 'hours'

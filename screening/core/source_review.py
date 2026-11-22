@@ -5,10 +5,15 @@ import re
 from .inspection import field_evidence_ok
 from .rules import assess_eligibility
 from .tools import ToolBox
+from KB.opkc.interpretation import CONTEXT_SCHEMA, assess
+from KB.opkc.mappings import mapping_id
 
 
 def source_signature(call):
     result = call['result']
+    digest=(result.get('location') or {}).get('sha256')
+    if digest:
+        return mapping_id({'sha256':digest,'source':result})
     return json.dumps({'location': result.get('location'), 'columns': result.get('columns')}, sort_keys=True)
 
 
@@ -71,6 +76,7 @@ def review_sources(state, ctx):
         'biomarker': {'type': 'string', 'maxLength': 100},
         'units': {'type': 'string', 'maxLength': 100}, 'assay': {'type': 'string', 'maxLength': 100},
         'reason': {'type': 'string', 'maxLength': 240},
+        'extraction_context': CONTEXT_SCHEMA,
         'evidence': {'type': 'object', 'properties': {
             key: {'type': 'array', 'maxItems': 2, 'items': {'type': 'string'}}
             for key in ('measurement', 'units', 'assay', 'individual_time')},
@@ -108,15 +114,25 @@ def review_sources(state, ctx):
             'linked to its trap/site and date over time. '
             'Milk colour/consistency, weight, clinical scores, calibration, pooled host samples and model simulations '
             'cannot substitute for pathogen-load observations. Other biomarkers are not automatically in scope. '
+            'RT-qPCR cycle threshold (Ct/Cq) values ARE pathogen-load observations (an inverse log scale); '
+            'they are in scope with units Ct/Cq and need no conversion to copies. '
             'For relevant sources select supplied evidence IDs for measurement identity, units, assay and individual/time linkage. '
             'Return the evidence IDs, not quotes or tool references; the harness attaches their exact text and origins. '
             'Use evidence choices belonging to this source and dimension only. '
             'Select the measurement choice for this exact column or caption. '
             'Paper evidence may establish assay/units, but must actually describe this selected measurement. '
             'When unresolved use uncertain, with empty evidence arrays if necessary. No external facts or guessed units.')
-        # Small batches keep four evidence dimensions within the structured-output budget.
-        for start in range(0, len(active), 3):
-            batch_ids = {c['id'] for c in active[start:start+3]}
+        system += (' Also provide extraction_context when source semantics can be established: identify the actual cohort, '
+            'primary/reused/model-derived origin, raw quantity scale, time basis and canonical field bindings. '
+            'Each binding needs an exact quote and explicit selected_source/current_cohort scope, or unknown. '
+            'Distinguish current observations from literature comparisons, generic examples and fitted curves. '
+            'Read copy columns as converted genome copies, not upstream Ct; do not apply first-positive timing '
+            'to days_since_peak. A source may remain eligible while extraction context needs mapping or digitization. '
+            'Use unknown fields and issues rather than guessing. An external cohort needs its source publication.')
+        # A full scoped context fits one source per bounded response. Equivalent
+        # artifact/mapping aliases were coalesced above rather than reread.
+        for start in range(0, len(active)):
+            batch_ids = {active[start]['id']}
             item['properties']['source_id']['enum'] = sorted(batch_ids)
             schema['properties']['sources']['maxItems'] = len(batch_ids)
             for dimension, prop in item['properties']['evidence']['properties'].items():
@@ -161,6 +177,18 @@ def review_sources(state, ctx):
                             'Reader and Critic evidence supports this selected source' if status == 'relevant' else
                             'source review budget exhausted' if call not in active else
                             'Reader: ' + '; '.join(reader_errors) + ' | Critic: ' + '; '.join(critic_errors)}
+        proposed = r.get('extraction_context') or {}
+        readiness = assess(proposed,result,paper['text'])
+        challenged = c.get('extraction_context') or {}
+        def meaning(context):
+            keys=('cohort','origin','source_doi','raw_scale','raw_units','time_unit','time_anchor')
+            return {**{k:str(context.get(k,'')).casefold().replace('–','-') for k in keys},
+                    'bindings':{k:{key:str(value).casefold().replace('–','-') for key,value in v.items() if key in {'column','value'}}
+                                for k,v in context.get('bindings',{}).items()}}
+        if readiness['status']=='ready' and (assess(challenged,result,paper['text'])['status']!='ready' or meaning(proposed)!=meaning(challenged)):
+            readiness={'status':'needs_review','issues':['Reader and Critic source interpretations differ']}
+        review['extraction_context'] = proposed
+        review['extraction_readiness'] = readiness
         for alias in groups[source_signature(call)]:reviews[alias['id']] = review
     relevant = [c for c in candidates if reviews.get(c['id'], {}).get('status') == 'relevant']
     facts = {}

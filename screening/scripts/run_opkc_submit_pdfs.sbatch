@@ -22,13 +22,13 @@
 set -euo pipefail
 REPO=/scratch/alpine/fana6609/ai-agents/LivingKB
 RUN_NAME=${RUN_NAME:-opkc_all}
-INBOX="$REPO/screening/outputs/inbox"
+INBOX="$REPO/desk/inbox"
 LOG="$REPO/outputs/submit-dir-$(date +%Y%m%dT%H%M%S).json"
 cd "$REPO"
 echo "[$(date)] job ${SLURM_JOB_ID:-local}: submit-dir -> $LOG"
 # shellcheck disable=SC2086
 .venv/bin/python retrieval/tool.py submit-dir --dir "$INBOX/full_text_requests/pdfs" \
-    --run-dir "$REPO/screening/outputs/desk/$RUN_NAME" --provided-by "${PROVIDED_BY:-FN}" \
+    --run-dir "$REPO/desk/runs/$RUN_NAME" --provided-by "${PROVIDED_BY:-FN}" \
     --version "${VERSION:-published}" --inbox "$INBOX" ${EXTRA_ARGS:-} > "$LOG"
 .venv/bin/python - "$LOG" <<'EOF'
 import json, sys

@@ -7,14 +7,14 @@
 # Papers still missing full text are retried for preparation, then screened if that succeeds.
 #
 # Overrides (export before sbatch, or pass with --export=ALL,VAR=value):
-#   RUN_NAME      output dir name under screening/outputs/desk   (default: opkc_all)
+#   RUN_NAME      output dir name under desk/runs   (default: opkc_all)
 #   MODE          ollama | hybrid; must match the prepare job (hybrid needs NVIDIA_API_KEY in .env)
 #                 (default: ollama)
 #   MAX_RESUBMITS times the job requeues itself when walltime runs out     (default: 4)
 #   EVALUATE      1 = score against human labels after the run finishes    (default: 1)
 #   DESK          desk JSON for a subset run (default: screening/fixtures/opkc/desk.json)
 #   REUSE_PREPARATION  earlier run dir; a new RUN_NAME takes its preparation results instead
-#                 of needing run_opkc_prepare.sbatch (e.g. screening/outputs/desk/opkc_all)
+#                 of needing run_opkc_prepare.sbatch (e.g. desk/runs/opkc_all)
 #
 # KB mode: CREATION (no --kb-index). KB lookup and the Librarian are skipped, DAI is disabled,
 # coverage is saved as not_assessed. Never pass retrieval/fixtures/opkc/kb_index.csv here: it
@@ -45,12 +45,12 @@ MODE=${MODE:-ollama}
 MAX_RESUBMITS=${MAX_RESUBMITS:-4}
 RESUBMIT_COUNT=${RESUBMIT_COUNT:-0}
 EVALUATE=${EVALUATE:-1}
-OUT="$REPO/screening/outputs/desk/$RUN_NAME"
+OUT="$REPO/desk/runs/$RUN_NAME"
 PY="$REPO/.venv/bin/python"
 
 cd "$REPO"
 REUSE_PREPARATION=${REUSE_PREPARATION:-}   # earlier run dir whose preparation is reused as is
-DESK=${DESK:-}                             # desk JSON (default: the OPKC desk in run_desk.py)
+DESK=${DESK:-$REPO/screening/fixtures/opkc/desk.json}  # opkc_all was created from this list and order
 DESK_ARGS=(); [[ -n "$DESK" ]] && DESK_ARGS=(--desk "$DESK")
 if [[ -n "$REUSE_PREPARATION" && ! -f "$REUSE_PREPARATION/summary.json" ]]; then
     echo "REUSE_PREPARATION=$REUSE_PREPARATION has no summary.json"; exit 1
@@ -74,7 +74,7 @@ set -u
 export OLLAMA_FLASH_ATTENTION=1        # smaller KV cache for the 65k-context Critic
 export OLLAMA_HOST=127.0.0.1:$((20000 + SLURM_JOB_ID % 20000))
 mkdir -p "$OLLAMA_TMPDIR" "$OUT"
-OLLAMA_LOG="$REPO/screening/outputs/ollama-$SLURM_JOB_ID.log"
+OLLAMA_LOG="$REPO/desk/runs/ollama-$SLURM_JOB_ID.log"
 
 ollama serve >"$OLLAMA_LOG" 2>&1 &
 OLLAMA_PID=$!

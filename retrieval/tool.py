@@ -6,6 +6,8 @@ import json
 import re
 
 from agent import ROOT, make_deps
+
+DESK = ROOT.parent / 'desk'
 from core.preparation import prepare_for_screening
 
 
@@ -15,13 +17,13 @@ def main():
     ap.add_argument('--doi')
     ap.add_argument('--url', help='publisher HTML URL for preparation and data discovery')
     ap.add_argument('--paper-id')
-    ap.add_argument('--inbox', required=True)
+    ap.add_argument('--inbox', default=str(DESK / 'inbox'), help='prepared papers (default: %(default)s)')
     ap.add_argument('--cache-dir', default=str(ROOT / '.cache/http'))
     ap.add_argument('--offline', action='store_true')
     ap.add_argument('--pdf', help='local full-text PDF supplied by a human')
     ap.add_argument('--provided-by', help='name of the person supplying the PDF')
     ap.add_argument('--version', help='published, author_manuscript, or preprint revision vN')
-    ap.add_argument('--dir', help='submit-dir: folder of PDFs to match to pending requests')
+    ap.add_argument('--dir', default=str(DESK / 'upload'), help='submit-dir: folder of PDFs to match to pending requests (default: %(default)s)')
     ap.add_argument('--run-dir', help='submit-dir: desk run folder, so NNN.pdf maps to entry NNN.json')
     ap.add_argument('--version-override', action='append', default=[], metavar='KEY=VERSION',
                     help='submit-dir: per-PDF version; KEY is a filename, filename stem or DOI (repeatable)')
@@ -36,8 +38,8 @@ def main():
         ap.error('acquire requires --doi or --paper-id')
     if args.action == 'submit-pdf' and not (args.doi and args.pdf and args.provided_by and args.version):
         ap.error('submit-pdf requires --doi, --pdf, --provided-by and --version')
-    if args.action == 'submit-dir' and not (args.dir and args.provided_by and args.version):
-        ap.error('submit-dir requires --dir, --provided-by and --version')
+    if args.action == 'submit-dir' and not (args.provided_by and args.version):
+        ap.error('submit-dir requires --provided-by and --version')
     overrides = {}
     for item in args.version_override:
         key, sep, value = item.rpartition('=')

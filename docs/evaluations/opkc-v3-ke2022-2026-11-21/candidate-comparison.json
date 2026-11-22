@@ -1,0 +1,36 @@
+{
+  "scope": "saliva only; not full-study extraction",
+  "comparison_fields": [
+    "IndivID",
+    "TimeDays",
+    "BiomarkerQuantity",
+    "Pathogen",
+    "IndivSpecies",
+    "AssayType",
+    "Biomarker",
+    "Units",
+    "SampleSource",
+    "DOI"
+  ],
+  "reference_nonmissing_saliva_rows": 904,
+  "reference_unique_saliva_observations": 898,
+  "validated_candidate_rows": 898,
+  "missing_expected": 0,
+  "unexpected_candidates": 0,
+  "matched_unique_observations": 898,
+  "missing_quantities_skipped": 30,
+  "identical_observations_collapsed": 6,
+  "source_rows": 934,
+  "namespace_difference": "Code-owned DOI-derived namespace instead of reference Ke2022; verified global IDs are namespace + cleaned individual ID.",
+  "reference_metadata_not_extracted": [
+    "AgeRng1",
+    "AgeRng2",
+    "AssayTargets",
+    "GEml_conversion_intercept",
+    "GEml_conversion_slope",
+    "PathogenSubtype",
+    "ReadoutPlatform",
+    "SampleMethod"
+  ],
+  "shared_kb_rows": 0
+}

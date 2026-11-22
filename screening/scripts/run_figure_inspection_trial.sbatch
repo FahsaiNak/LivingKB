@@ -19,7 +19,7 @@
 
 set -euo pipefail
 REPO=/scratch/alpine/fana6609/ai-agents/LivingKB
-RUN="$REPO/screening/outputs/desk/${RUN_NAME:-opkc_all}"
+RUN="$REPO/desk/runs/${RUN_NAME:-opkc_all}"
 export OLLAMA_MODELS=/scratch/alpine/fana6609/ollama/models
 set +u; module purge; module load ollama; set -u
 export OLLAMA_FLASH_ATTENTION=1

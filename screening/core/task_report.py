@@ -6,7 +6,7 @@ recovery_tasks.md — queued verification work: evidence the agent could not con
 Ticked boxes ('- [x]') survive regeneration: they are matched by desk entry and checkbox text.
 Regenerate an existing run without screening again:
 
-    python screening/core/task_report.py screening/outputs/desk/<run>
+    python screening/core/task_report.py desk/runs/<run>
 """
 import json
 import re

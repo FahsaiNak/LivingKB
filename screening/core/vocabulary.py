@@ -3,7 +3,12 @@ import json
 import re
 from pathlib import Path
 
-VOCABULARY = json.loads((Path(__file__).resolve().parents[1]/'vocabulary/opkc_fields.json').read_text())
+SCHEMA_PATH = Path(__file__).resolve().parents[2] / 'KB/opkc/schema.json'
+OPKC_SCHEMA = json.loads(SCHEMA_PATH.read_text())
+# Admission checks use only essential fields; all agents share their meanings.
+VOCABULARY = {**OPKC_SCHEMA, 'fields': {
+    k: v for k, v in OPKC_SCHEMA['fields'].items() if v['tier'] == 'essential'
+}}
 
 
 def guidance(fields=None):

@@ -34,7 +34,8 @@
         "1.3",
         "1.4",
         "1.5",
-        "1.6"
+        "1.6",
+        "1.7"
       ]
     },
     "record_id": {
@@ -856,7 +857,8 @@
               "method_status": {
                 "enum": [
                   "suggested",
-                  "preview_verified"
+                  "preview_verified",
+                  "visually_verified"
                 ]
               },
               "evidence_tool_call_id": {
@@ -866,10 +868,76 @@
                 "enum": [
                   "preview_only",
                   "caption_only",
-                  "structure_only"
+                  "structure_only",
+                  "figure_image"
                 ]
+              },
+              "extraction_context": {
+                "$ref": "#/$defs/source_extraction_context"
+              },
+              "extraction_readiness": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "ready",
+                      "needs_mapping",
+                      "needs_digitization",
+                      "needs_review"
+                    ]
+                  },
+                  "issues": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "status",
+                  "issues"
+                ],
+                "additionalProperties": false
               }
-            }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "method_status": {
+                      "const": "visually_verified"
+                    }
+                  },
+                  "required": [
+                    "method_status"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "extraction_method": {
+                      "const": "digitize_figure"
+                    },
+                    "verification_scope": {
+                      "const": "figure_image"
+                    },
+                    "visual_inspection": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "const": "verified"
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "visual_inspection"
+                  ]
+                }
+              }
+            ]
           }
         },
         "contact_basis": {
@@ -900,7 +968,9 @@
           "type": {
             "enum": [
               "request_data",
-              "curator_review"
+              "curator_review",
+              "resolve_source_mapping",
+              "digitize_source"
             ]
           },
           "status": {
@@ -1481,6 +1551,33 @@
           "last_replan": {
             "type": "integer",
             "minimum": 0
+          },
+          "extraction_context": {
+            "$ref": "#/$defs/source_extraction_context"
+          },
+          "extraction_readiness": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "ready",
+                  "needs_mapping",
+                  "needs_digitization",
+                  "needs_review"
+                ]
+              },
+              "issues": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "status",
+              "issues"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -2177,7 +2274,8 @@
               "1.3",
               "1.4",
               "1.5",
-              "1.6"
+              "1.6",
+              "1.7"
             ]
           }
         }
@@ -2225,7 +2323,8 @@
               "1.3",
               "1.4",
               "1.5",
-              "1.6"
+              "1.6",
+              "1.7"
             ]
           },
           "label": {
@@ -2258,7 +2357,8 @@
               "1.3",
               "1.4",
               "1.5",
-              "1.6"
+              "1.6",
+              "1.7"
             ]
           }
         }
@@ -2279,7 +2379,8 @@
               "1.3",
               "1.4",
               "1.5",
-              "1.6"
+              "1.6",
+              "1.7"
             ]
           }
         }
@@ -2378,7 +2479,8 @@
               "1.3",
               "1.4",
               "1.5",
-              "1.6"
+              "1.6",
+              "1.7"
             ]
           },
           "necessary_fields": {
@@ -2407,7 +2509,8 @@
             "enum": [
               "1.4",
               "1.5",
-              "1.6"
+              "1.6",
+              "1.7"
             ]
           }
         }
@@ -2446,7 +2549,8 @@
           "schema_version": {
             "enum": [
               "1.5",
-              "1.6"
+              "1.6",
+              "1.7"
             ]
           }
         }
@@ -2473,7 +2577,8 @@
           "schema_version": {
             "enum": [
               "1.5",
-              "1.6"
+              "1.6",
+              "1.7"
             ]
           },
           "label": {
@@ -2523,7 +2628,10 @@
       "if": {
         "properties": {
           "schema_version": {
-            "const": "1.6"
+            "enum": [
+              "1.6",
+              "1.7"
+            ]
           }
         }
       },
@@ -2547,7 +2655,10 @@
       "if": {
         "properties": {
           "schema_version": {
-            "const": "1.6"
+            "enum": [
+              "1.6",
+              "1.7"
+            ]
           },
           "review_status": {
             "const": "pending"
@@ -2566,7 +2677,10 @@
       "if": {
         "properties": {
           "schema_version": {
-            "const": "1.6"
+            "enum": [
+              "1.6",
+              "1.7"
+            ]
           },
           "data_coverage": {
             "properties": {
@@ -2647,7 +2761,10 @@
             "properties": {
               "schema_version": {
                 "not": {
-                  "const": "1.6"
+                  "enum": [
+                    "1.6",
+                    "1.7"
+                  ]
                 }
               }
             }
@@ -2746,6 +2863,134 @@
         "vocabulary_version"
       ],
       "additionalProperties": false
+    },
+    "source_extraction_context": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cohort": {
+              "type": "string"
+            },
+            "cohort_quote": {
+              "type": "string"
+            },
+            "origin": {
+              "enum": [
+                "primary",
+                "reused",
+                "mixed",
+                "model_derived",
+                "unknown"
+              ]
+            },
+            "source_doi": {
+              "type": "string"
+            },
+            "bindings": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "column": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "type": "string"
+                  },
+                  "scope": {
+                    "enum": [
+                      "selected_source",
+                      "current_cohort",
+                      "external_cohort",
+                      "background",
+                      "unknown"
+                    ]
+                  }
+                },
+                "required": [
+                  "quote",
+                  "scope"
+                ],
+                "oneOf": [
+                  {
+                    "required": [
+                      "value"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "column"
+                    ]
+                  }
+                ]
+              }
+            },
+            "time_unit": {
+              "enum": [
+                "days",
+                "hours",
+                "minutes",
+                "seconds",
+                "weeks",
+                "unknown"
+              ]
+            },
+            "time_anchor": {
+              "type": "string"
+            },
+            "time_quote": {
+              "type": "string"
+            },
+            "time_quote_source": {
+              "enum": [
+                "paper",
+                "table_header"
+              ]
+            },
+            "raw_scale": {
+              "enum": [
+                "linear",
+                "log10",
+                "cycle_threshold",
+                "categorical",
+                "unknown"
+              ]
+            },
+            "raw_units": {
+              "type": "string"
+            },
+            "issues": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "cohort",
+            "cohort_quote",
+            "origin",
+            "source_doi",
+            "bindings",
+            "time_unit",
+            "time_anchor",
+            "time_quote",
+            "raw_scale",
+            "raw_units",
+            "issues"
+          ]
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
     }
   }
 }

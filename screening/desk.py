@@ -8,10 +8,26 @@ LABELS = {'DE', 'DE-NEA', 'DME', 'NA', 'MO', 'DAI'}
 
 
 def load_desk(path):
-    data = json.loads(Path(path).read_text())
-    rows = data['papers'] if isinstance(data, dict) else data
-    entries, seen = [], set()
-    for row in rows:
+    path = Path(path)
+    if path.is_dir():
+        # Shared queue: one JSON object per paper; other and hidden files are not entries.
+        rows, names = [], []
+        for item in sorted(path.glob('*.json')):
+            if item.name.startswith('.') or not item.is_file():
+                continue
+            try:
+                row = json.loads(item.read_text())
+            except json.JSONDecodeError as exc:
+                raise ValueError(f'queue file {item.name} is not valid JSON: {exc}') from exc
+            if not isinstance(row, dict):
+                raise ValueError(f'queue file {item.name} must hold one JSON object per paper')
+            rows.append(row); names.append(item.name)
+    else:
+        data = json.loads(path.read_text())
+        rows = data['papers'] if isinstance(data, dict) else data
+        names = [None] * len(rows)
+    entries, seen = [], {}
+    for row, name in zip(rows, names):
         doi = re.sub(r'^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)', '', row.get('doi', '').strip(), flags=re.I).lower()
         if doi and not re.fullmatch(r'10\.\d{4,9}/\S+', doi):
             raise ValueError(f'invalid desk DOI: {doi}')
@@ -24,8 +40,9 @@ def load_desk(path):
             raise ValueError('desk entry requires a DOI or publisher URL')
         key = doi or url
         if key in seen:
-            raise ValueError(f'duplicate desk DOI: {doi}')
-        seen.add(key)
+            where = f' (queue files {seen[key]} and {name})' if name else ''
+            raise ValueError(f'duplicate desk DOI: {doi}{where}')
+        seen[key] = name
         entries.append({'doi':doi or None, 'title':row.get('title', ''), **({'url':url} if url else {})})
     return entries
 

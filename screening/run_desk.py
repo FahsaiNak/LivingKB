@@ -1,6 +1,7 @@
 """Screen a label-free desk after required paper preparation. Human review stays pending by default."""
 import argparse
 import json
+import sys
 from datetime import datetime, timezone
 from dataclasses import asdict
 from pathlib import Path
@@ -14,17 +15,22 @@ from desk_graph import run_desk
 from screener_graph import screen_paper
 
 ROOT = Path(__file__).resolve().parent
+DESK = ROOT.parent / 'desk'
+sys.path.insert(0, str(ROOT.parent))
+from KB.opkc import store
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--mode', choices=['ollama', 'hybrid'], default='ollama',
                     help='hybrid: NVIDIA Reader, local Ollama for other roles')
-    ap.add_argument('--desk', type=Path, default=ROOT/'fixtures/opkc/desk.json')
-    ap.add_argument('--inbox', type=Path, default=ROOT/'outputs/inbox')
-    ap.add_argument('--output', type=Path)
+    ap.add_argument('--desk', type=Path, default=DESK/'queue', help='queue folder (one JSON per paper) or a desk JSON file (default: %(default)s)')
+    ap.add_argument('--inbox', type=Path, default=DESK/'inbox', help='prepared papers (default: %(default)s)')
+    ap.add_argument('--output', type=Path, help=f"run folder (default: {DESK/'runs'}/<UTC timestamp>)")
     ap.add_argument('--cache-dir', type=Path, default=ROOT.parent/'retrieval/.cache/http')
-    ap.add_argument('--kb-index', type=Path, help='existing KB snapshot; omit to create a KB without duplicate checks or DAI')
+    target = ap.add_mutually_exclusive_group()
+    target.add_argument('--kb-index', type=Path, help='target KB index (default: KB/opkc/kb_index.csv)')
+    target.add_argument('--creation', action='store_true', help='skip KB coverage checks and DAI explicitly')
     ap.add_argument('--offline', action='store_true', help='acquisition uses cached responses; hybrid model inference still requires internet')
     ap.add_argument('--prepare-only', action='store_true', help='build the validated inbox without making model calls')
     ap.add_argument('--resume', action='store_true', help='resume the specified output run; preserve completed screening results')
@@ -33,6 +39,12 @@ def main():
     ap.add_argument('--reference-labels', type=Path, help='post-hoc evaluation only; never given to screening or curator')
     ap.add_argument('--interactive', action='store_true', help='answer new curator questions; otherwise keep them pending')
     args = ap.parse_args()
+    if args.creation:
+        args.kb_index = None
+    elif args.kb_index is None:
+        args.kb_index = store.INDEX_PATH
+    if args.kb_index is not None and args.kb_index.resolve() == store.INDEX_PATH:
+        store.ensure_fresh()
     cfg = Config(backend=args.mode)
     if args.kb_index is not None:
         from core.kb import lookup
@@ -40,7 +52,7 @@ def main():
         if result['status'] != 'available':ap.error(result['reason'])
     if args.resume and args.output is None:
         ap.error('--resume requires --output pointing to an existing run')
-    args.output = args.output or ROOT/'outputs/desk'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    args.output = args.output or DESK/'runs'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     configuration = {'screening':asdict(cfg),'kb_mode':'snapshot' if args.kb_index is not None else 'creation',
                      'kb_index':str(args.kb_index.resolve()) if args.kb_index is not None else None,
                      'kb_snapshot_sha256':result['snapshot_sha256'] if args.kb_index is not None else None}

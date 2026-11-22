@@ -178,9 +178,14 @@ def assess_access(facts, tool_log, source_reviews=None):
                and e.get('result', {}).get('status') == 'verified'
                and source_reviews.get(e['id'], {}).get('status') == 'relevant']
     sources = [{**e['result'], 'evidence_tool_call_id': e['id'], 'scientific_relevance': 'relevant',
-                'source_review_id': source_reviews[e['id']]['representative_call_id']} for e in checked]
+                'source_review_id': source_reviews[e['id']]['representative_call_id'],
+                'extraction_context': source_reviews[e['id']].get('extraction_context', {}),
+                'extraction_readiness': source_reviews[e['id']].get('extraction_readiness',
+                    {'status':'needs_mapping','issues':['Resolve source/cohort interpretation']})} for e in checked]
     figure_sources = [{**e['result'], 'evidence_tool_call_id': e['id'], 'scientific_relevance': 'relevant',
-                       'source_review_id': source_reviews[e['id']]['representative_call_id']} for e in tool_log
+                       'source_review_id': source_reviews[e['id']]['representative_call_id'],
+                       'extraction_context': source_reviews[e['id']].get('extraction_context', {}),
+                       'extraction_readiness': {'status':'needs_digitization','issues':['Retain complete source-backed digitized observations']}} for e in tool_log
                       if e.get('tool') == 'verify_data_access'
                       and e.get('result', {}).get('status') == 'source_verified'
                       and source_reviews.get(e['id'], {}).get('status') == 'relevant']

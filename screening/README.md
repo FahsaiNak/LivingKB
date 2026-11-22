@@ -100,8 +100,9 @@ The legacy `list_repo_files` tool returns acquired files across the paper's link
 that scope and per-file provenance stated explicitly.
 
 Human review stays **pending** unless `--interactive` supplies a new human answer. Real desk
-runs never use the synthetic demo's gold-answer curator. Optional `--kb-index` provides prior
-studies through a versioned target-KB CSV. Omitting the index means **creation mode**:
+runs never use the synthetic demo's gold-answer curator. The default target is
+`../KB/opkc/kb_index.csv`; `--kb-index` selects another versioned snapshot.
+Explicit `--creation` enables **creation mode**:
 KB lookup and the Librarian are skipped, DAI is disabled, and coverage is saved as
 `not_assessed`, `kb_check=skipped`, `reason=no_kb_index_provided`. This does not assert
 that observations are globally unique. Scientific eligibility, patient linkage,
@@ -115,7 +116,7 @@ Run configuration and the snapshot hash are saved in `run_configuration.json`;
 resume requires that configuration to match. Historical runs without saved
 configuration require a new output directory. KB results omit human screening statuses.
 
-Each run saves `outputs/desk/<run>/000.json`, subsequent per-entry files, and `summary.json`.
+Each run saves `desk/runs/<run>/000.json` (repository root), subsequent per-entry files, and `summary.json`.
 Each entry contains the preparation outcome, screening record, separate acquisition report and
 errors. `pending_review` is distinct from `screened`; acquisition errors do not erase predictions.
 The legacy demo's shared status index is not published by this new runner. Post-hoc evaluation
@@ -194,7 +195,7 @@ flowchart TD
 `finalize` builds the record. After the graph ends, `run_demo.py` saves it and updates the shared status index.
 
 Labels are `DE`, `DE-NEA`, `DME`, `DAI`, `NA`, and `MO`. New records use
-schema version 1.6; historical 1.0–1.5 records remain readable without relabeling.
+schema version 1.7; historical 1.0–1.6 records remain readable without relabeling.
 `DME*` is retired. The rules live in [core/rules.py](core/rules.py).
 
 | Label | Policy |
@@ -211,7 +212,7 @@ Empirical reused observations can proceed to DE/DE-NEA when scientific eligibili
 fields, target-KB coverage and access are established. `kb_relation` describes a
 candidate relationship; it never establishes DAI by itself.
 
-The shared [OPKC vocabulary](vocabulary/opkc_fields.json) defines each field,
+The shared [OPKC field contract](../KB/opkc/schema.json) defines each field,
 alias candidates, allowed derivations, evidence requirements and counterexamples.
 Reader, Locator and Critic use this guidance. Vocabulary tool results cannot be
 cited as observational evidence. `Code`/`Ind` can identify individuals when linked
@@ -527,3 +528,38 @@ new call IDs and failed calls do not count as progress. Outstanding disputes
 remain pending until a fresh Critic review resolves them. Records include
 `recovery.attempts` and `recovery.stop_reason`. The post-screening queue remains
 a handoff; there is no separate recovery worker or automated figure viewer.
+
+
+### Central target KB
+
+The desk runner now defaults to `../KB/opkc/kb_index.csv`, derived from the central
+working CSV and refreshed when its content hash changes. Use `--creation` to
+explicitly skip KB coverage checks; use `--kb-index PATH` for another declared
+snapshot. These options are mutually exclusive. When resuming a historical
+creation-mode run, include `--creation` to retain its saved configuration.
+The field contract is `../KB/opkc/schema.json`. Regression demos continue to use
+their own synthetic fixture indexes.
+
+
+### Portable action handoff
+
+Desk outputs now include a `handoff` manifest and an `evidence/` directory with the
+hashed full paper and selected verified artifacts. Copy both together. Export
+preserves screening identity and uses relative paths; unavailable source bytes
+are recorded as unresolved tasks. This retains source material without asking
+screening to extract every observation. Action performs complete table extraction,
+row validation and human-reviewed application separately. Existing ready records
+can be exported using [action's export command](../action/README.md#source-backed-table-ingestion)
+with their original prepared inbox and acquired files; no new model run is required.
+
+Record version 1.7 separates literature eligibility from extraction readiness.
+Existing Reader/Critic source reviews retain a shared source/cohort interpretation
+contract, using `KB/opkc/interpretation.py`: publication lineage, evidence ownership,
+specimen, assay, raw units/scale and time basis. Agreement compares meaning rather
+than quote wording; disagreements and unknowns become targeted mapping tasks.
+Duplicate artifact mappings share a review. Reviews run one source per model
+response to keep the expanded interpretation within the output budget.
+
+`visually_verified` describes a retained verified figure inspection only; it does
+not mean numerical rows were extracted. Such sources have `needs_digitization`
+readiness and queue work for action. Existing DE labels remain eligibility decisions.

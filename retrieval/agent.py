@@ -18,6 +18,7 @@ and never edits the KB.
              RetrievalReport (delivered, skipped with reasons, version links, curator questions)
 """
 import time
+import sys
 from types import SimpleNamespace
 from threading import RLock
 from functools import wraps
@@ -35,6 +36,8 @@ from core.http import Http
 from core.kb import KnownPapers, title_similarity
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent))
+from KB.opkc import store
 
 
 # ------------------------------------------------------------------ configuration
@@ -426,6 +429,8 @@ def make_deps(domain_path, inbox, cache_dir=None, offline=False, gold_labels=Non
     domain = Domain.load(domain_path)
     base = Path(domain_path).resolve().parent.parent  # paths in the TOML are relative to retrieval/
     kb = kb_index or (base / domain.kb_index if domain.kb_index else None)
+    if kb is not None and Path(kb).resolve() == store.INDEX_PATH:
+        store.ensure_fresh()
     status = base / domain.status_index if domain.status_index else None
     inbox = Path(inbox)
     inbox.mkdir(parents=True, exist_ok=True)

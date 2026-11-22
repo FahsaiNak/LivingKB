@@ -6,7 +6,7 @@ the data sources it found, and a curator section (decision checklist + comment) 
 Human DIGESTED counts as DE, as in the run evaluation. Labels the agent cannot produce in the
 run's mode (IDED, MA; DAI without a KB index) are flagged as structural.
 
-    .venv/bin/python scripts/label_disagreements.py screening/outputs/desk/opkc_v3
+    .venv/bin/python scripts/label_disagreements.py desk/runs/opkc_v3
 """
 import argparse
 import collections

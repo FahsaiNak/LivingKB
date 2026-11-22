@@ -93,7 +93,7 @@ def main():
     trigger.add_argument("--paper-id", help="acquire data from an existing inbox paper")
     parser.add_argument("--model", default="ollama:qwen3:8b")
     parser.add_argument("--domain", default=str(ROOT / "domains/opkc.toml"))
-    parser.add_argument("--inbox", default=str(ROOT / "outputs/inbox"))
+    parser.add_argument("--inbox", default=str(ROOT.parent / "desk" / "inbox"), help="prepared papers (default: %(default)s)")
     parser.add_argument("--runs-dir", default=str(ROOT / "outputs/runs"))
     parser.add_argument("--cache-dir", default=str(ROOT / ".cache/http"))
     parser.add_argument("--kb-index")

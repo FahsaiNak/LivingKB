@@ -16,7 +16,7 @@ from . import prompts
 from . import recovery
 from .kb import enabled as kb_enabled, creation_coverage
 from .data_access import assess_access
-from .vocabulary import VOCABULARY, accepted_mappings
+from .vocabulary import SCHEMA_PATH, VOCABULARY, accepted_mappings
 from .paper import load_paper, normalize, quote_in_paper
 from .rules import derive_label, assess_compatibility, assess_eligibility
 from .schema import (DEFEND_SCHEMA, FACT_OWNER, FACT_VALUES, OWNERS, PLAN_SCHEMA,
@@ -70,6 +70,13 @@ def _fmt_tool(entry, limit=600):
             result['sample'] = [{k: row[i] for k, i in indices.items() if i < len(row)} for row in raw[1:4]]
         elif isinstance(raw, str):
             result['preview'] = raw[:300]
+    if entry["tool"] == "peek_table" and isinstance(result, dict) and isinstance(result.get('head'), list) and result['head']:
+        # Show every header first (identifiers may be far right), then a few sample rows within the budget.
+        head = result['head']
+        result = {'column_count': result.get('column_count', len(head[0])), 'columns': head[0],
+                  **({'columns_truncated': True} if result.get('columns_truncated') else {}),
+                  **({'sheet': result['sheet']} if result.get('sheet') else {}), 'rows': head[1:4]}
+        limit = max(limit, len(json.dumps({k: v for k, v in result.items() if k != 'rows'})) + 600)
     res = json.dumps(result)
     return f"[{entry['id']}] {entry['tool']}({json.dumps(entry['args'])}) -> {res[:limit]}"
 
@@ -543,7 +550,7 @@ def parse_curator_answer(answer, proposed):
     return {"decision": "accept", "label": proposed, "note": text}
 
 
-RECORD_SCHEMA_VERSION = "1.6"
+RECORD_SCHEMA_VERSION = "1.7"
 _CORE = Path(__file__).resolve().parent
 
 
@@ -680,7 +687,7 @@ def finalize(state, ctx):
             "framework": "langgraph",
             "prompts": _short_hash((_CORE / "prompts.py").read_text()),
             "rules": _short_hash((_CORE / "rules.py").read_text()),
-            "vocabulary": _short_hash((_CORE.parent / "vocabulary/opkc_fields.json").read_text()),
+            "vocabulary": _short_hash(SCHEMA_PATH.read_text()),
             "models": dict(ctx.cfg.models.get(state["tier"], {})),
         },
         "usage": json.loads(json.dumps(getattr(ctx.llm, "usage", {}))),
@@ -690,6 +697,15 @@ def finalize(state, ctx):
         "tool_log": state["tool_log"],
         "trace": state["trace"],
     }
+    seen=set()
+    for source in record['data_access'].get('sources',[]):
+        readiness=source.get('extraction_readiness') or {}
+        key=source.get('source_review_id') or source.get('evidence_tool_call_id')
+        if readiness.get('status') not in {None,'ready'} and key not in seen:
+            seen.add(key)
+            record['human_tasks'].append({'type':'digitize_source' if readiness['status']=='needs_digitization' else 'resolve_source_mapping',
+                'status':'pending','source_review_id':key,
+                'question':'Resolve this selected source only: '+'; '.join(readiness.get('issues',[]))})
     return {"record": record, **_done("finalize", f"final label {final_label}"
                                       + (f" (curator {ans['decision']})" if ans else ""))}
 

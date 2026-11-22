@@ -1,0 +1,344 @@
+{
+  "code_head": [
+    "e76f2fb6d290e40547251453308e25c87454a9f2",
+    "c12b52bc6ef1f1a438cc7ee4f6619448978abba6b9bdffe5e180ca54301baeaa",
+    "-"
+  ],
+  "model": "qwen3:8b (Ollama, reasoning off, 16384 ctx)",
+  "acquisition": [
+    {
+      "key": "012",
+      "file": "10_1038_s41586_024_08166_6/data/07ce1abfc6f55e68-dairy-cattle-hpai-experiment-v1.0.3.zip_members/flu-crew-dairy-cattle-hpai-experiment-96891c6/clinical-challenge-study-data.xlsx",
+      "url": "https://zenodo.org/api/records/14368006/files/flu-crew/dairy-cattle-hpai-experiment-v1.0.3.zip/content",
+      "bytes": 69607,
+      "sha256": "a055ac00dffc2bd235a7a815a804bfde7f4d103b53ed22a93c9f7590e39c9f81",
+      "status": "verified"
+    },
+    {
+      "key": "020",
+      "file": "10_1371_journal_ppat_1012171/data/f9151820b27f1c8d-clean-data.csv",
+      "url": "https://raw.githubusercontent.com/celinesnedden/sars2-assay-comp/047fa86871ed3c202bd824dbe859f4f14530b4c9/data/clean-data.csv",
+      "bytes": 944187,
+      "sha256": "4ea2cfbb00cdb8f138065555c308ce328aff90b121ddf7eceb723951991471d4",
+      "status": "verified"
+    },
+    {
+      "key": "020",
+      "file": "10_1371_journal_ppat_1012171/data/6a612334ee496a90-pred-culture-data.csv",
+      "url": "https://raw.githubusercontent.com/celinesnedden/sars2-assay-comp/047fa86871ed3c202bd824dbe859f4f14530b4c9/data/pred-culture-data.csv",
+      "bytes": 1038989,
+      "sha256": "43f4296b3c056d63c094c6455eaf37420447c1b8e2ce14e2ed74c9a9723bf9cb",
+      "status": "verified"
+    },
+    {
+      "key": "130",
+      "file": "10_7554_elife_81849/data/e8561c2d800b8c51-ct_data_cleaned.csv",
+      "url": "https://raw.githubusercontent.com/gradlab/SC2-kinetics-immune-history/HEAD/data/ct_data_cleaned.csv",
+      "bytes": 15441628,
+      "sha256": "9d1cf769aae506041d2ad3626be0e75107f81bebf55498000ab9da425d37b231",
+      "status": "verified"
+    }
+  ],
+  "runs": {
+    "unmodified": {
+      "012": {
+        "doi": "10.1038/s41586-024-08166-6",
+        "status": "failed",
+        "operations": 0,
+        "failure": [
+          "Table headers must be nonempty and unique",
+          "Repeated identical invalid proposal; stopped instead of spending another model attempt."
+        ],
+        "seconds": 83.57,
+        "model_calls": [
+          {
+            "stage": "proposal",
+            "seconds": 42.69,
+            "input_tokens": 10035
+          },
+          {
+            "stage": "proposal",
+            "seconds": 35.02,
+            "input_tokens": 11676
+          }
+        ],
+        "verifier_reached": false,
+        "confidence": 1.0,
+        "plan_bindings": {
+          "IndivID": "column:Animal ID",
+          "TimeDays": "column:Day post inoculation",
+          "BiomarkerQuantity": "column:IAV RT-qPCR Ct",
+          "Pathogen": "Influenza",
+          "IndivSpecies": "Dairy cattle",
+          "AssayType": "RT-qPCR",
+          "Biomarker": "pathogen load",
+          "Units": "Ct",
+          "SampleSource": "milk"
+        },
+        "shared_kb_unchanged": true,
+        "original_record_unchanged": true
+      },
+      "020": {
+        "doi": "10.1371/journal.ppat.1012171",
+        "status": "failed",
+        "operations": 0,
+        "failure": [
+          "Table headers must be nonempty and unique",
+          "Repeated identical invalid proposal; stopped instead of spending another model attempt."
+        ],
+        "seconds": 68.39,
+        "model_calls": [
+          {
+            "stage": "proposal",
+            "seconds": 35.23,
+            "input_tokens": 10353
+          },
+          {
+            "stage": "proposal",
+            "seconds": 31.15,
+            "input_tokens": 11816
+          }
+        ],
+        "verifier_reached": false,
+        "confidence": 1.0,
+        "plan_bindings": {
+          "IndivID": "column:indiv",
+          "TimeDays": "column:dpi",
+          "BiomarkerQuantity": "column:val_total",
+          "Pathogen": "SARS-CoV-2",
+          "IndivSpecies": "Human",
+          "AssayType": "totRNA RT-qPCR",
+          "Biomarker": "pathogen load",
+          "Units": "Ct",
+          "SampleSource": "nasal"
+        },
+        "shared_kb_unchanged": true,
+        "original_record_unchanged": true
+      },
+      "130": {
+        "doi": "10.7554/elife.81849",
+        "status": "failed",
+        "operations": 0,
+        "failure": [
+          "Duplicate or conflicting measurement identity; supply evidenced sample/assay distinctions",
+          "Repeated identical invalid proposal; stopped instead of spending another model attempt."
+        ],
+        "seconds": 51.23,
+        "model_calls": [
+          {
+            "stage": "proposal",
+            "seconds": 27.8,
+            "input_tokens": 11271
+          },
+          {
+            "stage": "proposal",
+            "seconds": 21.3,
+            "input_tokens": 12459
+          }
+        ],
+        "verifier_reached": false,
+        "confidence": 1.0,
+        "plan_bindings": {
+          "IndivID": "column:Lineage",
+          "TimeDays": "column:TestDate",
+          "BiomarkerQuantity": "column:CtT1",
+          "Pathogen": "SARS-CoV-2",
+          "IndivSpecies": "Human",
+          "AssayType": "RT-qPCR",
+          "Biomarker": "pathogen load",
+          "Units": "Ct",
+          "SampleSource": "nasal"
+        },
+        "shared_kb_unchanged": true,
+        "original_record_unchanged": true
+      }
+    },
+    "eval_only_blank_header_patch": {
+      "012": {
+        "doi": "10.1038/s41586-024-08166-6",
+        "status": "failed",
+        "operations": 0,
+        "failure": [
+          "Duplicate or conflicting measurement identity; supply evidenced sample/assay distinctions",
+          "Repeated identical invalid proposal; stopped instead of spending another model attempt."
+        ],
+        "seconds": 35.44,
+        "model_calls": [
+          {
+            "stage": "proposal",
+            "seconds": 16.66,
+            "input_tokens": 10190
+          },
+          {
+            "stage": "proposal",
+            "seconds": 17.16,
+            "input_tokens": 11211
+          }
+        ],
+        "verifier_reached": false,
+        "confidence": 1.0,
+        "plan_bindings": {
+          "IndivID": "column:Animal ID",
+          "TimeDays": "column:Day post inoculation",
+          "BiomarkerQuantity": "column:IAV RT-qPCR Ct",
+          "Pathogen": "Influenza",
+          "IndivSpecies": "Dairy cattle",
+          "AssayType": "RT-qPCR",
+          "Biomarker": "pathogen load",
+          "Units": "Ct",
+          "SampleSource": "milk"
+        },
+        "shared_kb_unchanged": true,
+        "original_record_unchanged": true
+      },
+      "020": {
+        "doi": "10.1371/journal.ppat.1012171",
+        "status": "failed",
+        "operations": 0,
+        "failure": [
+          "Duplicate or conflicting measurement identity; supply evidenced sample/assay distinctions",
+          "Repeated identical invalid proposal; stopped instead of spending another model attempt."
+        ],
+        "seconds": 59.2,
+        "model_calls": [
+          {
+            "stage": "proposal",
+            "seconds": 28.12,
+            "input_tokens": 11024
+          },
+          {
+            "stage": "proposal",
+            "seconds": 29.29,
+            "input_tokens": 12358
+          }
+        ],
+        "verifier_reached": false,
+        "confidence": 1.0,
+        "plan_bindings": {
+          "IndivID": "column:indiv",
+          "TimeDays": "column:dpi",
+          "BiomarkerQuantity": "column:val_total",
+          "Pathogen": "SARS-CoV-2",
+          "IndivSpecies": "Human",
+          "AssayType": "totRNA RT-qPCR",
+          "Biomarker": "pathogen load",
+          "Units": "Ct",
+          "SampleSource": "column:sample_type"
+        },
+        "shared_kb_unchanged": true,
+        "original_record_unchanged": true
+      }
+    },
+    "after_fixes_schema_2.4.0": {
+      "012": {
+        "doi": "10.1038/s41586-024-08166-6",
+        "status": "failed",
+        "operations": 0,
+        "failure": [
+          "Duplicate or conflicting measurement identity; supply evidenced sample/assay distinctions",
+          "Repeated identical invalid proposal; stopped instead of spending another model attempt."
+        ],
+        "verifier_approved": null,
+        "model_calls": 2,
+        "plan_bindings": {
+          "IndivID": "column:Animal ID",
+          "TimeDays": "column:Day post inoculation",
+          "BiomarkerQuantity": "column:IAV RT-qPCR Ct",
+          "Pathogen": "Influenza",
+          "IndivSpecies": "Dairy cattle",
+          "AssayType": "RT-qPCR",
+          "Biomarker": "pathogen load",
+          "Units": "Ct",
+          "SampleSource": "column:Sample"
+        },
+        "shared_kb_unchanged": true
+      },
+      "020": {
+        "doi": "10.1371/journal.ppat.1012171",
+        "status": "failed",
+        "operations": 0,
+        "failure": [
+          "source_context: Cohort identity lacks current-source evidence",
+          "Repeated identical invalid proposal; stopped instead of spending another model attempt."
+        ],
+        "verifier_approved": null,
+        "model_calls": 2,
+        "plan_bindings": {
+          "IndivID": "column:indiv",
+          "TimeDays": "column:dpi",
+          "BiomarkerQuantity": "column:val_total",
+          "Pathogen": "SARS-CoV-2",
+          "IndivSpecies": "column:animal_species",
+          "AssayType": "totRNA RT-qPCR",
+          "Biomarker": "pathogen load",
+          "Units": "column:units_total",
+          "SampleSource": "column:sample_type"
+        },
+        "shared_kb_unchanged": true
+      },
+      "130": {
+        "doi": "10.7554/elife.81849",
+        "status": "failed",
+        "operations": 0,
+        "failure": [
+          "fields.IndivID: screening selected 'Lineage', which names a pathogen classification, not an individual; candidate identifier columns: ['PersonID']. Resolve the source mapping upstream (re-screen) before extraction.",
+          "Repeated identical invalid proposal; stopped instead of spending another model attempt."
+        ],
+        "verifier_approved": null,
+        "model_calls": 2,
+        "plan_bindings": {
+          "IndivID": "column:Lineage",
+          "TimeDays": "column:TestDate",
+          "BiomarkerQuantity": "column:CtT1",
+          "Pathogen": "SARS-CoV-2",
+          "IndivSpecies": "Human",
+          "AssayType": "RT-qPCR",
+          "Biomarker": "pathogen load",
+          "Units": "Ct",
+          "SampleSource": "nasal"
+        },
+        "shared_kb_unchanged": true
+      },
+      "000": {
+        "doi": "10.1038/s41564-022-01105-z",
+        "status": "review_pending",
+        "operations": 898,
+        "failure": null,
+        "verifier_approved": true,
+        "model_calls": 2,
+        "plan_bindings": {
+          "IndivID": "column:Ind",
+          "TimeDays": "column:Time",
+          "BiomarkerQuantity": "column:Saliva_Ct",
+          "Pathogen": "SARS-CoV-2",
+          "IndivSpecies": "Human",
+          "AssayType": "RT-qPCR",
+          "Biomarker": "pathogen load",
+          "Units": "Ct",
+          "SampleSource": "saliva"
+        },
+        "shared_kb_unchanged": true
+      },
+      "005": {
+        "doi": "10.1016/s2213-2600(22)00226-0",
+        "status": "review_pending",
+        "operations": 752,
+        "failure": null,
+        "verifier_approved": true,
+        "model_calls": 2,
+        "plan_bindings": {
+          "IndivID": "column:participant",
+          "TimeDays": "column:days_since_peak",
+          "BiomarkerQuantity": "column:copy",
+          "Pathogen": "SARS-CoV-2",
+          "IndivSpecies": "Human",
+          "AssayType": "RT-PCR",
+          "Biomarker": "pathogen load",
+          "Units": "copies/mL",
+          "SampleSource": "nose+throat"
+        },
+        "shared_kb_unchanged": true
+      }
+    }
+  }
+}
