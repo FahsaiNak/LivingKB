@@ -15,7 +15,7 @@ import re
 
 from agent import corpus, settings
 from agent.columns import (NUMERIC_COLUMNS, _clone, essential_columns, is_number, load_schema,
-                           normalize_proposal, values_equal)
+                           normalize_proposal, resolve_column, values_equal)
 from agent.database import count_duplicates, kb_columns, select
 from agent.models import Evidence
 
@@ -149,16 +149,453 @@ def prune_unverifiable_evidence(proposal, paper_text, record):
     return _clone(proposal, changes=kept_changes, evidence=kept_evidence), warnings
 
 
+# ------------------------------------------------------------ categorical normalization
+# The KB's categorical vocabulary columns: a value the model proposes for one of these must
+# match the KB's existing spelling (e.g. IndivSpecies "Human", AssayType "RT-qPCR"). The model
+# often proposes a case variant or a well-known synonym ("human", "Homo sapiens"); when that
+# resolves UNAMBIGUOUSLY to one existing KB value we rewrite it to the canonical spelling so the
+# recruit is not failed over a spelling/synonym mismatch. Numeric columns (TimeDays,
+# BiomarkerQuantity, LOD_*) and free identifiers (GlobalIndivID, DOI, StudyID) are never touched.
+CATEGORICAL_VOCAB_COLUMNS = ("IndivSpecies", "AssayType", "Units", "Biomarker", "Pathogen",
+                             "SampleSource")
+
+# A deliberately TINY, explicit map of well-known synonyms -> the canonical KB value they stand
+# for. Keyed by the normalized (casefolded, whitespace-collapsed) proposed value. Only safe,
+# unambiguous cases belong here; the canonical value must itself be an observed KB value for the
+# rewrite to happen (so an entry does nothing on a KB that doesn't use that value).
+CATEGORICAL_SYNONYMS = {
+    "IndivSpecies": {
+        "homo sapiens": "Human",   # Linnaean name the model tends to emit for people
+        "h. sapiens": "Human",
+    },
+}
+
+
+def _vocab_norm(value):
+    """Casefold + collapse whitespace, for case-insensitive / synonym matching of a cell value."""
+    return re.sub(r"\s+", " ", str(value).translate(_QUOTES)).strip().casefold()
+
+
+def kb_vocabulary(columns=None):
+    """{csv_column: set(observed values)} for the KB's categorical vocabulary columns.
+
+    Read directly from the KB CSV (cheap: only the categorical columns are loaded), mirroring
+    recruit.vocabulary's pattern but covering SampleSource too. Returns {} when the KB cannot be
+    read, so normalization simply no-ops rather than crashing on a missing/unreadable KB."""
+    import pandas as pd
+    want = set(CATEGORICAL_VOCAB_COLUMNS)
+    try:
+        df = pd.read_csv(settings.kb_path(), dtype=str, keep_default_na=False,
+                         usecols=lambda c: c in want)
+    except (OSError, ValueError):
+        return {}
+    return {c: set(df[c].unique()) - {""} for c in df.columns}
+
+
+def kb_vocabulary_counts(columns=None):
+    """{csv_column: {observed value: row count}} for the categorical vocabulary columns.
+
+    Used only to pick the canonical spelling among case-variant duplicates (e.g. choose 'Human'
+    over 'human' when 'Human' is the more frequent spelling). Reads the same cheap column subset
+    as kb_vocabulary via one value_counts pass. Returns {} when the KB cannot be read, so the
+    caller falls back to a Titlecase/first heuristic rather than crashing. Deterministic and
+    side-effect-free."""
+    import pandas as pd
+    want = set(CATEGORICAL_VOCAB_COLUMNS)
+    try:
+        df = pd.read_csv(settings.kb_path(), dtype=str, keep_default_na=False,
+                         usecols=lambda c: c in want)
+    except (OSError, ValueError):
+        return {}
+    counts = {}
+    for c in df.columns:
+        vc = df[c].value_counts()
+        counts[c] = {v: int(n) for v, n in vc.items() if v != ""}
+    return counts
+
+
+def _canonical_spelling(candidates, counts=None):
+    """Pick one canonical spelling among observed values that differ ONLY by case.
+
+    `candidates` are observed KB values already known to be casefold-equal. Prefer the most
+    frequent spelling in the KB (when `counts` are available); on a tie or missing counts prefer
+    a Titlecase form (e.g. 'Human' over 'human'/'HUMAN'); otherwise the first candidate. Order of
+    `candidates` is preserved for determinism."""
+    if len(candidates) == 1:
+        return candidates[0]
+    if counts:
+        best = max(candidates, key=lambda v: counts.get(v, 0))
+        if counts.get(best, 0) > max((counts.get(v, 0) for v in candidates if v != best),
+                                     default=-1):
+            return best
+    titlecased = [v for v in candidates if v == v.title()]
+    if titlecased:
+        return titlecased[0]
+    return candidates[0]
+
+
+def _normalized_match(proposed, observed_values, synonyms, counts=None):
+    """The single KB value `proposed` safely normalizes to, or None when it is ambiguous/unknown.
+
+    An exact match (handled by the caller) keeps the value. Otherwise a value matches when it
+    equals an observed value case-insensitively, or when a synonym maps it to a value that
+    equals an observed value case-insensitively.
+
+    Candidate observed values that differ ONLY by case (casefold-equal, e.g. 'Human' and 'human')
+    are folded into ONE candidate for the ambiguity check and resolved to a single canonical
+    spelling (the most frequent in the KB per `counts`, else Titlecase, else the first). So a KB
+    that stores both 'Human' and 'human' still normalizes a synonym/case variant to the canonical
+    'Human' instead of rejecting it as ambiguous. Genuinely DISTINCT candidates (not casefold-
+    equal) remain ambiguous. Returns the canonical observed string only when the folded candidates
+    resolve to EXACTLY ONE value; zero or several distinct candidates -> None (leave + warn)."""
+    key = _vocab_norm(proposed)
+    targets = {key}
+    syn = synonyms.get(key)
+    if syn is not None:
+        targets.add(_vocab_norm(syn))
+    candidates = list(dict.fromkeys(v for v in observed_values if _vocab_norm(v) in targets))
+    if not candidates:
+        return None
+    # Fold candidates that differ only by case into one group, preserving first-seen order.
+    groups = {}
+    for v in candidates:
+        groups.setdefault(_vocab_norm(v), []).append(v)
+    if len(groups) != 1:
+        return None                       # genuinely distinct candidates -> still ambiguous
+    spellings = next(iter(groups.values()))
+    return _canonical_spelling(spellings, counts)
+
+
+def normalize_categorical(proposal, columns, vocab=None):
+    """Deterministically fold a proposed CATEGORICAL value onto the KB's existing vocabulary when
+    the match is safe and unambiguous. Returns (proposal, warnings). Pure: reads the KB vocab via
+    kb_vocabulary(), never writes. Never changes a value to a wrong one -- an ambiguous or unknown
+    value is left exactly as-is and a warning names the expected vocabulary.
+
+    Only CATEGORICAL_VOCAB_COLUMNS are considered; numeric columns and free identifiers are never
+    touched. Columns with no observed KB values (empty KB / a brand-new column) are skipped, so a
+    recruit against an empty KB is never second-guessed.
+    """
+    if proposal.action not in ("recruit", "revise"):
+        return proposal, []
+    if vocab is None:
+        vocab = kb_vocabulary(columns)
+    if not vocab:
+        return proposal, []
+
+    # Per-column spelling counts, read once and only to break case-variant ties (e.g. prefer the
+    # more frequent 'Human' over 'human'). Guarded: an unreadable KB yields {} and the canonical
+    # choice falls back to a Titlecase/first heuristic.
+    counts = kb_vocabulary_counts(columns)
+
+    warnings = []
+    new_changes = []
+    changed = False
+    for c in proposal.changes:
+        col, _ = resolve_column(c.field, columns)
+        observed = vocab.get(col) if col else None
+        value = c.new_value
+        if not observed or value in (None, ""):
+            new_changes.append(c)
+            continue
+        synonyms = CATEGORICAL_SYNONYMS.get(col, {})
+        canonical = _normalized_match(value, observed, synonyms, counts.get(col) if counts else None)
+        # An exact observed match is kept ONLY when it is already the canonical spelling. When the
+        # KB stores case-variant duplicates (e.g. 'Human' and 'human'), a non-canonical exact
+        # match ('human') still folds to the canonical spelling ('Human') -- _normalized_match
+        # returns the canonical value here, so we fall through to the rewrite below instead of
+        # short-circuiting on the raw exact match (task 14.7).
+        if any(str(value) == v for v in observed) and (canonical is None or canonical == str(value)):
+            new_changes.append(c)          # already the canonical KB value
+            continue
+        if canonical is not None and canonical != str(value):
+            new_changes.append(_clone(c, new_value=canonical))   # preserves evidence_ids etc.
+            changed = True
+        else:
+            new_changes.append(c)
+            vocab_list = ", ".join(sorted(observed)[:10])
+            warnings.append(f"{col} {str(value)!r} is not a KB value; KB uses: {vocab_list}.")
+    if not changed and not warnings:
+        return proposal, []
+    return _clone(proposal, changes=new_changes), warnings
+
+
+# ------------------------------------------------------------ data-source-derived essentials
+# When the screener verified an individual-level data table, its column mapping fixes the
+# measurement column (e.g. "CtT1") and, with the KB vocabulary, determines the per-study
+# essentials a recruit needs: Biomarker, AssayType and Units. The model sometimes omits these
+# or supplies a wrong value (a column name like "CtT1" or a definition label like "Rebounds"),
+# which blocks the recruit even though the code already holds the honest answer.
+# derive_from_data_source fills the MISSING ones deterministically and conservatively, citing
+# the data-source tool_call_id (which always verifies via valid_tool_ids).
+#
+# BIOMARKER -- derived from the KB VOCABULARY, never from the raw measurement column name.
+#   The measurement column name ("CtT1") is a COLUMN NAME, not a KB Biomarker value: the real KB
+#   stores Biomarker='pathogen load' for every row. So when the KB has a single dominant
+#   Biomarker value we fill that exact observed spelling; when the KB vocabulary has several
+#   Biomarker values we do NOT guess (leave + warn). The measurement column name is kept only as
+#   evidence/context text, never as the cell value.
+#
+# ASSAYTYPE / UNITS -- filled via a TINY, DOCUMENTED measurement-type map grounded in KB observed
+#   values. The map is deliberately small and only covers measurement types we can justify from
+#   the KB's own dominant combinations, so it is a documented domain mapping, not a free guess:
+#
+#     Ct-type measurement  =>  AssayType='RT-qPCR', Units='Ct'
+#
+#   This mirrors the KB's dominant Ct combination: of the KB's 89,721 rows the combination
+#   Biomarker='pathogen load' + AssayType='RT-qPCR' + Units='Ct' is by far the largest Ct group
+#   (27,017 rows). A measurement is treated as Ct-type when the mapped measurement column NAME
+#   contains "Ct" (case-insensitive, e.g. "CtT1") OR the preview measurement values are Ct-scale
+#   numbers (roughly 10..45). AssayType/Units are filled ONLY when: (a) the field is missing/empty
+#   in the proposal, (b) a verified source and a valid data-source tool_call_id exist, and (c) the
+#   target value is actually an observed KB value for that column (checked via the KB vocabulary).
+#   If the measurement type is NOT in the map (not Ct-type), AssayType/Units are LEFT UNSET and a
+#   warning names them -- they are NEVER fabricated. recruit.build_plan remains the authoritative
+#   apply gate for all essentials.
+
+# The tiny, documented MEASUREMENT-TYPE -> (AssayType, Units) map. Keyed by a measurement-type
+# tag this module determines from the verified source (currently only "Ct"). Each entry is tied
+# to values already dominant in the KB; do NOT add speculative entries -- an unmapped measurement
+# type leaves AssayType/Units unset (+ warn), never guessed.
+CT_MEASUREMENT = {"AssayType": "RT-qPCR", "Units": "Ct"}
+MEASUREMENT_TYPE_MAP = {"Ct": CT_MEASUREMENT}
+
+# Ct values live on a cycle-threshold scale (lower = more template). Treat preview measurement
+# values in this range as Ct-scale when the column name does not already say "Ct".
+_CT_SCALE_MIN, _CT_SCALE_MAX = 5.0, 50.0
+
+
+def _usable_change_value(proposal, field):
+    """The non-empty new_value the proposal already supplies for `field`, else None.
+    A field is 'usable' when some change targets it with a non-blank new_value; such a value is
+    never overwritten by the data-source derivation."""
+    for c in proposal.changes:
+        if c.field == field and c.new_value not in (None, ""):
+            return str(c.new_value)
+    return None
+
+
+def _data_source_tool_id(series, record):
+    """A citable data-source tool_call_id for `series`, or None.
+
+    Prefer an id the verified source itself records (evidence_tool_call_id / source_review_id);
+    fall back to an upstream reader-*/locator-* id from the tool_log. The id MUST be in
+    valid_tool_ids(record) so the synthesized Evidence verifies exactly like any other tool
+    evidence. If no valid upstream id exists we return None and the derivation is skipped --
+    a tool_call_id is NEVER fabricated."""
+    valid = valid_tool_ids(record)
+    if not valid:
+        return None
+    # ids the verified source associates with itself
+    for key in ("evidence_tool_call_id", "source_review_id"):
+        cid = (series or {}).get(key)
+        if cid in valid:
+            return cid
+    # otherwise the first valid upstream data-source call (reader/locator), preserving log order
+    for e in (record or {}).get("tool_log", []):
+        if e.get("id") in valid and re.match(r"(reader|locator)-", str(e.get("id"))):
+            return e["id"]
+    return None
+
+
+def _dominant_biomarker(vocab, counts):
+    """The KB's single dominant Biomarker spelling, or None when the vocabulary is empty or has
+    several distinct (not case-variant) values.
+
+    'Dominant' means there is effectively ONE Biomarker value in the KB (the real KB stores
+    'pathogen load' for all 89,721 rows). Case-variant duplicates of the same value are folded
+    via _canonical_spelling; genuinely distinct values make the biomarker ambiguous, so we do
+    NOT guess and return None (leave + warn). Pure: reads only the passed vocab/counts."""
+    observed = (vocab or {}).get("Biomarker")
+    if not observed:
+        return None
+    groups = {}
+    for v in observed:
+        groups.setdefault(_vocab_norm(v), []).append(v)
+    if len(groups) != 1:
+        return None                                   # several distinct Biomarker values -> ambiguous
+    spellings = next(iter(groups.values()))
+    return _canonical_spelling(spellings, (counts or {}).get("Biomarker"))
+
+
+def _is_ct_scale(values):
+    """True when a non-trivial share of the preview measurement `values` are Ct-scale numbers
+    (roughly 5..50). Tolerant of blanks/NA; returns False when nothing numeric is present."""
+    nums = []
+    for v in values or []:
+        text = str(v).strip()
+        if text == "" or text.upper() in ("NA", "N/A", "NAN", "NULL", "NONE"):
+            continue
+        if is_number(text):
+            nums.append(float(text))
+    if not nums:
+        return False
+    in_range = sum(1 for n in nums if _CT_SCALE_MIN <= n <= _CT_SCALE_MAX)
+    return in_range >= max(1, len(nums) // 2)
+
+
+def _measurement_type(series):
+    """The measurement-type tag for `series` (a key of MEASUREMENT_TYPE_MAP), or None.
+
+    Ct-type when the mapped measurement COLUMN NAME contains 'ct' (case-insensitive, e.g.
+    'CtT1') OR the source's preview measurement values are Ct-scale numbers. Only returns a tag
+    that is actually in MEASUREMENT_TYPE_MAP, so an unknown measurement maps to None (no fill)."""
+    cols = series.get("columns") or {}
+    measurement = (cols.get("measurement") or "").strip()
+    if re.search(r"ct", measurement, re.I):
+        return "Ct"
+    # fall back to the preview: find the measurement column and test its sampled values
+    preview = series.get("preview")
+    if isinstance(preview, list) and len(preview) > 1 and isinstance(preview[0], list):
+        header = preview[0]
+        if measurement in header:
+            idx = header.index(measurement)
+            vals = [row[idx] for row in preview[1:] if isinstance(row, list) and len(row) > idx]
+            if _is_ct_scale(vals):
+                return "Ct"
+    return None
+
+
+def derive_from_data_source(proposal, record, vocab=None, counts=None):
+    """Fill MISSING per-study essentials (Biomarker, AssayType, Units) for a recruit from the
+    verified tabular source + the KB vocabulary, when a valid data-source tool_call_id exists.
+    Returns (proposal, warnings). Pure/deterministic: reads recruit.tabular_series(record) and
+    the KB vocabulary, writes nothing to disk.
+
+    Honest, KB-grounded derivation only; never invents a value and never overwrites a value the
+    model already supplied:
+
+      Biomarker -- the KB's single dominant Biomarker spelling (e.g. 'pathogen load'), NOT the
+        raw measurement column name. If the KB vocabulary has several distinct Biomarker values
+        the biomarker is ambiguous, so we leave it unset and warn. The measurement column name is
+        kept only as evidence/context text.
+      AssayType / Units -- from the tiny documented MEASUREMENT_TYPE_MAP (currently only a
+        Ct-type measurement => AssayType='RT-qPCR', Units='Ct'), filled ONLY when the mapped
+        value is itself an observed KB value for that column. An unmapped measurement type leaves
+        both unset and warns.
+
+    No-ops when there is no verified source, no valid upstream tool id, or the record/tool_log is
+    missing. recruit.build_plan remains the authoritative apply gate for all essentials.
+    """
+    if proposal.action != "recruit" or not record:
+        return proposal, []
+    # recruit is imported lazily to avoid an import cycle (recruit does not import checks).
+    from agent import recruit
+    try:
+        series_list, _ = recruit.tabular_series(record)
+    except Exception:
+        return proposal, []
+    if not series_list:
+        return proposal, []
+    series = series_list[0]
+    measurement = ((series.get("columns") or {}).get("measurement") or "").strip()
+    if not measurement:
+        return proposal, []
+
+    # KB vocabulary + per-value counts, read once (guarded: an unreadable KB yields {}).
+    if vocab is None:
+        vocab = kb_vocabulary()
+    if counts is None:
+        counts = kb_vocabulary_counts()
+
+    tool_id = _data_source_tool_id(series, record)
+
+    from agent.models import FieldChange
+    warnings = []
+    new_changes = list(proposal.changes)
+    new_evidence = list(proposal.evidence)
+    changed = False
+
+    def _cite(eid, claim):
+        """Add (once) an Evidence citing the data-source tool id; reuse an existing one by id."""
+        if not any(e.evidence_id == eid for e in new_evidence):
+            new_evidence.append(Evidence(evidence_id=eid, claim=claim, tool_call_id=tool_id))
+
+    # ---- 1. Biomarker: the KB's dominant observed value, never the measurement column name.
+    if _usable_change_value(proposal, "Biomarker") is None:
+        biomarker = _dominant_biomarker(vocab, counts)
+        if biomarker is None:
+            # No single KB Biomarker value to derive from (empty vocab or several distinct
+            # values): do NOT guess the column name. Leave it unset; the essentials warning stands.
+            warnings.append(
+                "Biomarker is not set and the KB has no single dominant Biomarker value to derive "
+                f"from (measurement column {measurement!r} is a column name, not a KB Biomarker "
+                "value); leaving it unset.")
+        elif tool_id is None:
+            warnings.append("Biomarker is not set and the verified data source has no citable "
+                            "upstream tool_call_id to derive it from; leaving it unset.")
+        else:
+            eid = f"ds-biomarker-{tool_id}"
+            _cite(eid, f"Biomarker is the KB's dominant value {biomarker!r}; the verified data "
+                       f"source's measurement column is {measurement!r}")
+            new_changes.append(FieldChange(field="Biomarker", old_value=None,
+                                           new_value=biomarker, evidence_ids=[eid]))
+            changed = True
+
+    # ---- 2. AssayType / Units: from the tiny documented measurement-type map, KB-observed only.
+    mtype = _measurement_type(series)
+    mapped = MEASUREMENT_TYPE_MAP.get(mtype) if mtype else None
+    for field in ("AssayType", "Units"):
+        if _usable_change_value(proposal, field) is not None:
+            continue                                  # never overwrite a model-supplied value
+        if mapped is None:
+            # Unknown measurement type: do NOT fabricate AssayType/Units; leave + warn.
+            warnings.append(
+                f"{field} is not set and the measurement {measurement!r} is not a mapped "
+                f"measurement type, so it cannot be derived; leaving it unset.")
+            continue
+        if tool_id is None:
+            warnings.append(f"{field} is not set and the verified data source has no citable "
+                            f"upstream tool_call_id to derive it from; leaving it unset.")
+            continue
+        target = mapped[field]
+        observed = (vocab or {}).get(field)
+        if not observed or not any(_vocab_norm(v) == _vocab_norm(target) for v in observed):
+            # The mapped value is not (yet) an observed KB value for this column: stay honest and
+            # do not introduce a value the KB does not use. Leave it + warn.
+            warnings.append(
+                f"{field} is not set and the derived value {target!r} is not an observed KB value "
+                f"for {field}; leaving it unset.")
+            continue
+        # Use the KB's exact observed spelling for the mapped value.
+        value = next(v for v in observed if _vocab_norm(v) == _vocab_norm(target))
+        eid = f"ds-{field.lower()}-{tool_id}"
+        _cite(eid, f"{field} derived for a {mtype}-type measurement ({measurement!r}) from the "
+                   f"KB's observed values")
+        new_changes.append(FieldChange(field=field, old_value=None,
+                                        new_value=value, evidence_ids=[eid]))
+        changed = True
+
+    if not changed and not warnings:
+        return proposal, []
+    return _clone(proposal, changes=new_changes, evidence=new_evidence), warnings
+
+
 def repair_proposal(proposal, paper_text, record=None):
     """Deterministic clean-up applied to a fresh proposal before it is validated:
       1. link_tool_evidence: a tool-call id put straight in evidence_ids becomes an Evidence.
       2. prune_unverifiable_evidence: drop evidence not backed by the paper or a real tool
          call, and any change left unsupported.
-    Returns (proposal, warnings). Never invents or accepts evidence.
+      3. normalize_categorical: fold a proposed categorical value onto the KB's existing
+         vocabulary when the match is safe/unambiguous (e.g. "Homo sapiens" -> "Human");
+         ambiguous/unknown values are left as-is with a warning.
+      4. derive_from_data_source: for a recruit with a verified tabular source, fill MISSING
+         per-study essentials (Biomarker from the KB's dominant value; AssayType/Units from the
+         tiny documented Ct measurement map, KB-observed only), cited to the data-source
+         tool_call_id, so a well-formed recruit is not lost to the model omitting them. Runs
+         AFTER normalize_categorical so a derived value is already a canonical KB spelling.
+    Returns (proposal, warnings). Never invents or accepts evidence, never changes a value to a
+    wrong one, never fabricates a tool_call_id.
     """
     proposal = link_tool_evidence(proposal, record)
     proposal, warnings = prune_unverifiable_evidence(proposal, paper_text, record)
-    return proposal, warnings
+    try:
+        columns = kb_columns()
+    except (FileNotFoundError, ValueError):
+        columns = []
+    proposal, norm_warnings = normalize_categorical(proposal, columns)
+    proposal, derive_warnings = derive_from_data_source(proposal, record)
+    return proposal, warnings + norm_warnings + derive_warnings
 
 
 # Numeric columns the KB keeps STRICTLY numeric: a non-numeric value there is wrong.
@@ -247,6 +684,24 @@ def validate(proposal, paper_text, record=None):
         except (FileNotFoundError, ValueError, json.JSONDecodeError):
             needed = []
         missing = [c for c in needed if c not in {ch.field for ch in proposal.changes}]
+        change_fields = {ch.field for ch in proposal.changes}
+        # DOI/StudyID come deterministically from intake.proposal_links / recruit.build_plan
+        # (the screened paper's DOI), not from the LLM: proposal_links stamps source_doi from
+        # record['paper']['doi'] and study_id from kb_match, and build_plan defaults
+        # plan.doi = ... or paper.get("doi") and plan.study_id = ... or paper.get("doi").
+        # So a recruit must NOT be failed for the model omitting DOI/StudyID when the paper
+        # supplies them. Drop DOI when record['paper']['doi'] exists, OR proposal.source_doi is
+        # set, OR the proposal already carries a DOI change; drop StudyID when proposal.study_id
+        # is set, or either source is available (build_plan falls back to the paper DOI as the
+        # study id). Still warn when they are genuinely unknown (no record, no source_doi, no
+        # study_id, no paper DOI).
+        paper_doi = (record.get("paper") or {}).get("doi") if record else None
+        doi_available = bool(paper_doi) or bool(proposal.source_doi) or "DOI" in change_fields
+        study_available = bool(proposal.study_id) or bool(proposal.source_doi) or bool(paper_doi)
+        if doi_available:
+            missing = [c for c in missing if c != "DOI"]
+        if study_available:
+            missing = [c for c in missing if c != "StudyID"]
         # A verified tabular data source supplies the per-row essentials (recruit.PER_ROW)
         # via recruit.build_plan, so do not warn for those when such a source is present.
         # It also pins down the two per-study essentials in DATA_SOURCE_BACKED (AssayType,
@@ -254,7 +709,7 @@ def validate(proposal, paper_text, record=None):
         # verified measurement table's column mapping, not the paper prose, so the model has
         # no clean quotable value for them -- yet build_plan can still derive them. Drop those
         # too so the warning does not block a well-formed recruit on AssayType/Units alone.
-        # Pathogen/Biomarker/DOI/IndivSpecies are NOT relaxed: they must stay grounded in paper
+        # Pathogen/Biomarker/IndivSpecies are NOT relaxed here: they must stay grounded in paper
         # evidence and are still warned when missing.
         # recruit is imported lazily to avoid an import cycle (recruit does not import checks).
         # With no verified source (or no record), behaviour is exactly as before: all missing

@@ -420,6 +420,132 @@
         "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
         "timestamp": 1795384628752
       }
+    ],
+    "14.1 Inject deterministic DOI/StudyID so the LLM is never failed for omitting them": [
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795385179818
+      },
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795385184052
+      },
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795385343862
+      }
+    ],
+    "14.2 Normalize categorical values to the KB vocabulary (e.g. `'Homo sapiens'` -> `'Human'`, case variants)": [
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795385179933
+      },
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795385345050
+      },
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795385592630
+      }
+    ],
+    "14.3 Fall back to the verified data-source mapping for `Biomarker`/`AssayType`/`Units` when the model's value is missing or unverifiable": [
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795385179974
+      },
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795385593951
+      },
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795385781224
+      }
+    ],
+    "14.4 Post-verification convergence — deterministic repair THEN re-verify, instead of only re-prompting": [
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795385180023
+      },
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795386808884
+      },
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795386991751
+      }
+    ],
+    "14.5 (OPTIONAL — if cheap) Improve the evidence tool so the model can COPY rather than infer": [
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795385180072
+      }
+    ],
+    "14.6 Tests + re-verify": [
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795385180130
+      },
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795386992680
+      },
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795387802748
+      }
+    ],
+    "14.7 Fix case-duplicate ambiguity in `checks.normalize_categorical` / `_normalized_match`": [
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795386127155
+      },
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795386130599
+      },
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795386411955
+      }
+    ],
+    "14.8 Correct the data-source derivation to the KB's real `Biomarker` vocabulary and add a documented Ct->assay/units map": [
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795386127217
+      },
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795386413393
+      },
+      {
+        "executionId": "b5d60a01-8c48-47cf-975a-34177b3774aa",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795386803859
+      }
     ]
   }
 }

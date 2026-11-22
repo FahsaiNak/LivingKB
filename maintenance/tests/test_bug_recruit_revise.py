@@ -333,6 +333,7 @@ import json
 import pandas as pd
 
 from agent import corpus, recruit
+from agent.database import kb_columns
 from agent.models import Evidence, FieldChange, KBChangeProposal
 
 FIXTURES_SCREENING = Path(__file__).parent / "fixtures" / "screening_outputs"
@@ -864,8 +865,12 @@ def test_task5_build_plan_fills_per_row_values_from_verified_table(tmp_path):
 # with in-memory records and tmp_path files. Guards requirements 2.1, 2.2, 2.3, 3.1, 3.3.
 # ========================================================================================
 
-# The per-study constants other than AssayType/Units (the ones Task 10 must NOT relax).
-PER_STUDY_NON_DATASOURCE = ["Pathogen", "Biomarker", "DOI", "IndivSpecies"]
+# The per-study constants that must STILL be warned when omitted, even with a verified source.
+# AssayType/Units are relaxed by Task 10 (data-source-derivable). DOI is relaxed by Task 14.1:
+# it comes deterministically from intake.proposal_links / recruit.build_plan (the screened
+# paper's DOI, which this fixture carries), so omitting it no longer warns. Pathogen/Biomarker/
+# IndivSpecies remain grounded in paper evidence and are still warned.
+PER_STUDY_NON_DATASOURCE = ["Pathogen", "Biomarker", "IndivSpecies"]
 
 
 def _recruit_omitting(*omit):
@@ -1041,3 +1046,411 @@ def test_task12_verifier_prompt_teaches_recruit_contract():
     # Task 4.5 additions (no_action + single-differing-row REVISE) remain intact.
     assert "no_action" in text
     assert "revise" in text and "single" in text
+
+
+# ========================================================================================
+# TASK 14.6 — Deterministic unit tests for task group 14 (covers 14.1, 14.2, 14.3, 14.4,
+# 14.7, 14.8). Assert the FIXED behaviour; all PASS on the current code. No real model is
+# used and the real KB CSV (maintenance/data/kb/opkc.csv) is NEVER touched:
+#
+#   - 14.1 uses checks.validate directly against an in-memory record (no KB writes).
+#   - 14.2 / 14.7 / 14.8 build a small fixture KB in tmp_path wired through OPKC_KB_PATH so the
+#     deterministic normalization / data-source derivation reads a realistic KB vocabulary
+#     ('pathogen load', 'RT-qPCR', 'Ct', both 'Human' and 'human' with Human more frequent).
+#   - the build_plan end-to-end case reuses _verified_source_record (fixture 001 + an on-disk
+#     CSV in tmp_path).
+#   - 14.4 imports the LIVE top-level maintain_graph with KB_CHECKPOINT_DB / KB_PROPOSALS_DIR
+#     redirected to tmp, and exercises retry_verification_node / _derived_values_note with a
+#     fake VerificationResult (no model call).
+#
+# Guards requirements 2.1, 2.2, 2.3, 3.1, 3.3.
+# ========================================================================================
+
+
+# ----------------------------------------------------------------------------------------
+# A small fixture KB with realistic OPKC vocabulary, wired through OPKC_KB_PATH (NOT the real
+# CSV). Its IndivSpecies column deliberately stores BOTH 'Human' and 'human' (a case-variant
+# duplicate, Human more frequent) so the 14.7 case-fold path is exercised; Biomarker is the
+# single dominant 'pathogen load'; AssayType includes 'RT-qPCR' and Units includes 'Ct' so the
+# 14.3/14.8 Ct derivation lands on real KB-observed values.
+# ----------------------------------------------------------------------------------------
+VOCAB_KB_HEADER = ("StudyID,Pathogen,IndivSpecies,AssayType,Units,Biomarker,TimeDays,"
+                   "BiomarkerQuantity,GlobalIndivID,IndivID,DOI,InfectionID")
+
+
+def _vocab_row(species):
+    cells = {name: "" for name in VOCAB_KB_HEADER.split(",")}
+    cells.update(StudyID="S1", Pathogen="SARS-CoV-2", IndivSpecies=species, AssayType="RT-qPCR",
+                 Units="Ct", Biomarker="pathogen load", TimeDays="0", BiomarkerQuantity="30",
+                 GlobalIndivID="S1_P1", IndivID="P1", DOI="10.0000/s1")
+    return ",".join(cells[name] for name in VOCAB_KB_HEADER.split(","))
+
+
+@pytest.fixture
+def vocab_kb(tmp_path, monkeypatch):
+    """A temp-dir KB whose categorical columns carry realistic OPKC vocabulary, pointed at via
+    OPKC_KB_PATH. 'Human' appears more often than the case-duplicate 'human' (so the canonical
+    spelling is unambiguously 'Human'); Biomarker is the single dominant 'pathogen load';
+    AssayType/Units include 'RT-qPCR'/'Ct'. The real KB CSV is never used."""
+    kb = tmp_path / "vocab_kb" / "opkc.csv"
+    kb.parent.mkdir(parents=True)
+    rows = [_vocab_row("Human")] * 12 + [_vocab_row("human")] * 3   # Human is more frequent
+    kb.write_text(VOCAB_KB_HEADER + "\n" + "\n".join(rows) + "\n")
+    monkeypatch.setenv("OPKC_KB_PATH", str(kb))
+    monkeypatch.setenv("OPKC_SCHEMA_PATH", str(SCHEMA_SRC))
+    # cwd stays wherever the test runs; the code reads OPKC_KB_PATH, not a relative path.
+    return kb
+
+
+# ----------------------------------------------------------------------------------------
+# 14.1 — DOI/StudyID deterministic satisfaction. checks.validate must NOT warn that DOI is a
+# missing essential column when the record/paper deterministically supplies it (the paper's
+# DOI, proposal.source_doi, proposal.study_id, or an explicit DOI change) -- proposal_links /
+# build_plan fill it. It MUST still warn when DOI is genuinely unknown.
+# ----------------------------------------------------------------------------------------
+def _recruit_omit_doi(**extra):
+    """A recruit supplying every per-study constant EXCEPT DOI (no DOI change at all), each
+    backed by the findable study quote. extra lets a test set source_doi / study_id."""
+    fields = [c for c in ESSENTIAL_CONSTANTS if c != "DOI"]
+    return prop("recruit", evidence=[ev("ec", quote=STUDY_QUOTE)],
+                changes=[ch(f, None, f"v_{f}", ["ec"]) for f in fields], **extra)
+
+
+def test_task14_1_doi_not_warned_when_paper_doi_present(recruit_kb):
+    """FIXED (14.1): a recruit that OMITS DOI but whose record carries record['paper']['doi']
+    is NOT warned for a missing DOI -- proposal_links / build_plan supply it deterministically."""
+    record = record_with_tool_log()                 # record['paper']['doi'] is set
+    assert (record.get("paper") or {}).get("doi"), "fixture must carry a paper DOI"
+
+    proposal = _recruit_omit_doi()
+    _, warns = checks.validate(proposal, PAPER_A, record)
+    essentials = [w for w in warns if "RECRUIT does not set essential column(s)" in w]
+    for w in essentials:
+        assert "DOI" not in _essentials_listed(w), f"DOI should be deterministically satisfied: {w}"
+
+
+def test_task14_1_doi_not_warned_when_source_doi_set(recruit_kb):
+    """FIXED (14.1): proposal.source_doi present (and NO record) still satisfies DOI."""
+    proposal = _recruit_omit_doi(source_doi="10.7554/elife.81849")
+    _, warns = checks.validate(proposal, PAPER_A, None)   # no record at all
+    essentials = [w for w in warns if "RECRUIT does not set essential column(s)" in w]
+    for w in essentials:
+        assert "DOI" not in _essentials_listed(w), f"source_doi should satisfy DOI: {w}"
+
+
+def test_task14_1_doi_still_warned_when_truly_absent(recruit_kb):
+    """FIXED (14.1) preservation: with NO record, NO source_doi, NO study_id and NO DOI change,
+    DOI IS still warned as a missing essential -- it is genuinely unknown."""
+    proposal = _recruit_omit_doi()                   # no source_doi / study_id
+    _, warns = checks.validate(proposal, PAPER_A, None)   # no record -> no paper DOI
+    essentials = [w for w in warns if "RECRUIT does not set essential column(s)" in w]
+    assert essentials, f"expected an essentials warning when DOI is unknown; warns={warns}"
+    assert "DOI" in _essentials_listed(essentials[0]), (
+        f"DOI must be warned when truly absent: {essentials[0]}")
+
+
+# ----------------------------------------------------------------------------------------
+# 14.2 + 14.7 — categorical normalization against the fixture KB vocabulary. repair_proposal
+# (which reads kb_columns() + the KB vocabulary) rewrites an unambiguous IndivSpecies value to
+# the canonical KB spelling: 'Homo sapiens' (synonym) -> 'Human', and 'human' (case-variant
+# duplicate) -> 'Human' (14.7 case-dup folding, canonical = most frequent). An exact 'Human'
+# passes through. An unknown value ('Mouse') is LEFT unchanged with a vocabulary warning.
+# ----------------------------------------------------------------------------------------
+def _recruit_species(value):
+    return prop("recruit", evidence=[ev("ec", quote=STUDY_QUOTE)],
+                changes=[ch("IndivSpecies", None, value, ["ec"])])
+
+
+def _species_after_repair(value, record=None):
+    repaired, warns = checks.repair_proposal(_recruit_species(value), PAPER_A, record)
+    got = [c.new_value for c in repaired.changes if c.field == "IndivSpecies"]
+    return (got[0] if got else None), warns
+
+
+def test_task14_2_homo_sapiens_normalized_to_human(vocab_kb):
+    """FIXED (14.2): the synonym 'Homo sapiens' is rewritten to the canonical KB value 'Human'."""
+    value, warns = _species_after_repair("Homo sapiens")
+    assert value == "Human", f"'Homo sapiens' should normalize to 'Human'; got {value!r}"
+    assert not any("IndivSpecies" in w and "not a KB value" in w for w in warns), warns
+
+
+def test_task14_7_case_variant_human_folded_to_canonical_human(vocab_kb):
+    """FIXED (14.7): although the KB stores both 'Human' and 'human' (case-variant duplicates),
+    the lower-case 'human' is folded to the canonical, most-frequent spelling 'Human' instead of
+    being rejected as ambiguous or kept as the non-canonical exact match."""
+    value, warns = _species_after_repair("human")
+    assert value == "Human", f"case-variant 'human' should fold to canonical 'Human'; got {value!r}"
+    assert not any("IndivSpecies" in w and "not a KB value" in w for w in warns), warns
+
+
+def test_task14_2_exact_human_passes_through(vocab_kb):
+    """FIXED (14.2) preservation: the exact canonical value 'Human' is unchanged, no warning."""
+    value, warns = _species_after_repair("Human")
+    assert value == "Human"
+    assert not any("IndivSpecies" in w and "not a KB value" in w for w in warns), warns
+
+
+def test_task14_2_unknown_value_left_unchanged_and_warned(vocab_kb):
+    """FIXED (14.2) preservation: a genuinely unknown/ambiguous value ('Mouse') is LEFT exactly
+    as-is and a warning names the expected KB vocabulary -- never corrupted to a wrong value."""
+    value, warns = _species_after_repair("Mouse")
+    assert value == "Mouse", f"an unknown value must be left unchanged; got {value!r}"
+    vocab_warn = [w for w in warns if "IndivSpecies" in w and "not a KB value" in w]
+    assert vocab_warn, f"expected a vocabulary warning for the unknown value; warns={warns}"
+    assert "Human" in vocab_warn[0], f"the warning should name the expected vocabulary: {vocab_warn[0]}"
+
+
+# ----------------------------------------------------------------------------------------
+# 14.3 + 14.8 — data-source derivation of Biomarker / AssayType / Units. With a verified Ct
+# source (measurement column 'CtT1') + a valid upstream tool id, repair_proposal fills the
+# MISSING per-study essentials from the KB vocabulary + the documented Ct map:
+#   Biomarker = 'pathogen load'  (the KB's dominant value, NOT the column name 'CtT1' -- 14.8)
+#   AssayType = 'RT-qPCR', Units = 'Ct'  (the documented Ct measurement map, KB-observed)
+# each cited by a data-source tool_call_id Evidence. A model-supplied valid Biomarker is KEPT;
+# with no verified source or no valid tool id it no-ops; an unknown (non-Ct) measurement type
+# leaves AssayType/Units unset and warns (no fabrication).
+# ----------------------------------------------------------------------------------------
+def _ct_source_record():
+    """Fixture 001's record: a verified Ct tabular source (measurement 'CtT1') whose
+    source_review_id / evidence_tool_call_id 'locator-inspect-4' is a valid upstream tool id."""
+    rec = json.loads((FIXTURES_SCREENING / "001.json").read_text())["record"]
+    series, _ = recruit.tabular_series(rec)
+    assert series and (series[0].get("columns") or {}).get("measurement") == "CtT1", \
+        "fixture 001 must expose a verified Ct source mapped to the CtT1 column"
+    assert "locator-inspect-4" in checks.valid_tool_ids(rec), "the data-source tool id must verify"
+    return rec
+
+
+def _derived(proposal, record):
+    """repair_proposal(record) and return {field: new_value} plus the Evidence-by-id tool map."""
+    repaired, warns = checks.repair_proposal(proposal, PAPER_A, record)
+    values = {c.field: c.new_value for c in repaired.changes}
+    tool_ids = {e.evidence_id: e.tool_call_id for e in repaired.evidence}
+    change_evid = {c.field: c.evidence_ids for c in repaired.changes}
+    return repaired, values, warns, tool_ids, change_evid
+
+
+def test_task14_3_8_biomarker_assaytype_units_derived_from_ct_source(vocab_kb):
+    """FIXED (14.3/14.8): a recruit that OMITS Biomarker/AssayType/Units, on a verified Ct
+    source, has them filled deterministically -- Biomarker='pathogen load' (the KB's dominant
+    value, NOT 'CtT1'), AssayType='RT-qPCR', Units='Ct' -- each with a data-source tool_call_id
+    Evidence item."""
+    record = _ct_source_record()
+    proposal = prop("recruit", evidence=[ev("ec", quote=STUDY_QUOTE)],
+                    changes=[ch("Pathogen", None, "SARS-CoV-2", ["ec"])])   # omits the three
+
+    repaired, values, warns, tool_ids, change_evid = _derived(proposal, record)
+
+    assert values.get("Biomarker") == "pathogen load", \
+        f"Biomarker must be the KB's dominant value, not the column name; got {values.get('Biomarker')!r}"
+    assert values.get("Biomarker") != "CtT1", "the measurement column name must NOT become the Biomarker value"
+    assert values.get("AssayType") == "RT-qPCR", f"AssayType must derive to 'RT-qPCR'; got {values.get('AssayType')!r}"
+    assert values.get("Units") == "Ct", f"Units must derive to 'Ct'; got {values.get('Units')!r}"
+    # each derived field cites a data-source tool_call_id Evidence that verifies.
+    for field in ("Biomarker", "AssayType", "Units"):
+        eids = change_evid[field]
+        assert eids, f"{field} must carry evidence_ids"
+        assert any(tool_ids.get(eid) == "locator-inspect-4" for eid in eids), \
+            f"{field} must cite the data-source tool_call_id; evidence={tool_ids}"
+
+
+def test_task14_3_model_supplied_biomarker_not_overwritten(vocab_kb):
+    """FIXED (14.3) preservation: a model-supplied valid Biomarker is KEPT, never overwritten
+    by the data-source derivation."""
+    record = _ct_source_record()
+    proposal = prop("recruit", evidence=[ev("ec", quote=STUDY_QUOTE)],
+                    changes=[ch("Biomarker", None, "pathogen load", ["ec"])])
+    _, values, _, _, _ = _derived(proposal, record)
+    assert values.get("Biomarker") == "pathogen load"
+    # exactly one Biomarker change survives (the model's), not a duplicate derived one.
+    repaired, _ = checks.repair_proposal(proposal, PAPER_A, record)
+    assert sum(1 for c in repaired.changes if c.field == "Biomarker") == 1
+
+
+def test_task14_3_no_op_without_verified_source(recruit_kb):
+    """FIXED (14.3) preservation: with NO verified tabular source, nothing is derived."""
+    record = _no_source_record()
+    assert recruit.tabular_series(record)[0] == [], "this case must have no verified source"
+    proposal = prop("recruit", evidence=[ev("ec", quote=STUDY_QUOTE)],
+                    changes=[ch("Pathogen", None, "SARS-CoV-2", ["ec"])])
+    repaired, _ = checks.repair_proposal(proposal, PAPER_A, record)
+    derived = {c.field for c in repaired.changes}
+    assert "Biomarker" not in derived and "AssayType" not in derived and "Units" not in derived
+
+
+def test_task14_3_no_op_without_valid_tool_id(vocab_kb):
+    """FIXED (14.3) preservation: a verified source whose only upstream tool calls ERRORED (no
+    valid data-source tool_call_id) does NOT fabricate an id -- Biomarker/AssayType/Units are
+    not filled with cited evidence; a warning notes the missing citable id."""
+    record = _ct_source_record()
+    # Strip every valid tool id: mark all tool_log entries as errored so valid_tool_ids is empty.
+    record = json.loads(json.dumps(record))   # deep copy so the fixture file is untouched
+    for e in record.get("tool_log", []):
+        e["result"] = {"error": "unavailable"}
+    assert checks.valid_tool_ids(record) == set(), "no valid upstream tool id should remain"
+
+    proposal = prop("recruit", evidence=[ev("ec", quote=STUDY_QUOTE)],
+                    changes=[ch("Pathogen", None, "SARS-CoV-2", ["ec"])])
+    repaired, warns = checks.repair_proposal(proposal, PAPER_A, record)
+    # No derived change may cite a (fabricated) tool id; AssayType/Units must not be filled.
+    assert not any(c.field in ("AssayType", "Units") for c in repaired.changes), \
+        "AssayType/Units must not be filled without a valid data-source tool id"
+
+
+def test_task14_8_unknown_measurement_type_leaves_assay_units_unset_and_warns(vocab_kb):
+    """FIXED (14.8) preservation: a verified source whose measurement is NOT Ct-type (e.g. an
+    antibody titer column with no 'Ct' name and non-Ct-scale values) does NOT get AssayType/Units
+    fabricated -- they are left unset and a warning names them (no guessing for unknown types)."""
+    record = _ct_source_record()
+    record = json.loads(json.dumps(record))
+    src = record["data_access"]["sources"][0]
+    # Re-map to a non-Ct measurement column whose preview values are far outside the Ct scale.
+    src["columns"]["measurement"] = "Titer"
+    src["preview"] = [["PersonID", "TestDateIndex", "Titer"],
+                      ["1", "0", "1280"], ["1", "1", "2560"], ["2", "0", "640"]]
+
+    proposal = prop("recruit", evidence=[ev("ec", quote=STUDY_QUOTE)],
+                    changes=[ch("Pathogen", None, "SARS-CoV-2", ["ec"])])
+    repaired, warns = checks.repair_proposal(proposal, PAPER_A, record)
+    derived = {c.field for c in repaired.changes}
+    assert "AssayType" not in derived, "AssayType must not be fabricated for an unknown measurement type"
+    assert "Units" not in derived, "Units must not be fabricated for an unknown measurement type"
+    assert any("AssayType" in w for w in warns) and any("Units" in w for w in warns), \
+        f"expected warnings naming the unfilled AssayType/Units; warns={warns}"
+
+
+# ----------------------------------------------------------------------------------------
+# build_plan end-to-end — a recruit supplying only the fields the model must ground (Pathogen
+# + IndivSpecies), after repair_proposal, yields an applicable plan with every per-study +
+# per-row cell filled. Biomarker/AssayType/Units are data-source-derived; DOI defaults from the
+# paper; the per-row values come from the verified table. Uses fixture 001 + an on-disk CSV in
+# tmp_path; the real KB CSV is never touched (OPKC_KB_PATH -> the vocab fixture).
+# ----------------------------------------------------------------------------------------
+def test_task14_build_plan_end_to_end_after_repair_is_applicable(tmp_path, monkeypatch):
+    """FIXED (14.1-14.3/14.7/14.8 together): a recruit carrying only Pathogen + IndivSpecies,
+    repaired then built, is applicable (plan.ok) with rows whose DOI/Pathogen/Biomarker/
+    AssayType/Units are all non-empty (Biomarker='pathogen load', AssayType='RT-qPCR',
+    Units='Ct'). kb_df=None, so the duplicate block cannot apply."""
+    # Point the KB vocabulary at the realistic fixture so the data-source derivation lands on
+    # real KB-observed values. (Mirrors the vocab_kb fixture, inline so build_plan's on-disk
+    # CSV can live under the same tmp_path.)
+    vk = tmp_path / "vocab_kb" / "opkc.csv"
+    vk.parent.mkdir(parents=True)
+    vk.write_text(VOCAB_KB_HEADER + "\n"
+                  + "\n".join([_vocab_row("Human")] * 12 + [_vocab_row("human")] * 3) + "\n")
+    monkeypatch.setenv("OPKC_KB_PATH", str(vk))
+    monkeypatch.setenv("OPKC_SCHEMA_PATH", str(SCHEMA_SRC))
+
+    rec, root = _verified_source_record(tmp_path, CSV_BUILD)   # fixture 001 + on-disk Ct CSV
+    kb_cols = kb_columns()
+
+    # The model grounds only Pathogen + IndivSpecies (a synonym, to exercise normalization).
+    proposal = prop("recruit", evidence=[ev("ec", quote=STUDY_QUOTE)],
+                    changes=[ch("Pathogen", None, "SARS-CoV-2", ["ec"]),
+                             ch("IndivSpecies", None, "Homo sapiens", ["ec"])])
+
+    repaired, _ = checks.repair_proposal(proposal, PAPER_A, rec)
+    plan = recruit.build_plan(repaired, rec, root, kb_cols, kb_df=None)
+
+    assert plan.ok, f"expected an applicable plan after repair; issues={plan.issues}"
+    assert plan.rows, "expected rows built from the verified table"
+    for r in plan.rows:
+        assert r["DOI"], f"DOI should default from the paper: {r}"
+        assert r["Pathogen"] == "SARS-CoV-2", r
+        assert r["Biomarker"] == "pathogen load", f"Biomarker should be the derived KB value: {r}"
+        assert r["AssayType"] == "RT-qPCR", r
+        assert r["Units"] == "Ct", r
+        assert r["IndivSpecies"] == "Human", f"IndivSpecies should be normalized: {r}"
+
+
+# ----------------------------------------------------------------------------------------
+# 14.4 — post-verification converging feedback (unit-level, no real model). The LIVE top-level
+# maintain_graph.retry_verification_node leads its feedback with a deterministic note restating
+# the values the repaired proposal already carries (DOI, Biomarker='pathogen load',
+# AssayType='RT-qPCR', Units='Ct', IndivSpecies='Human'), then the verifier's errors, deduped
+# and capped. A None / non-recruit proposal produces no derived-values note and does not crash.
+# ----------------------------------------------------------------------------------------
+@pytest.fixture
+def live_mg(monkeypatch, tmp_path):
+    """The LIVE top-level maintain_graph module with its checkpointer / proposals dir redirected
+    to tmp (paths are read at import time, so set them before importing and reload). The real KB
+    CSV and the repo data/ dir are never written."""
+    import importlib
+    monkeypatch.setenv("KB_CHECKPOINT_DB", str(tmp_path / "checkpoints.sqlite"))
+    monkeypatch.setenv("KB_PROPOSALS_DIR", str(tmp_path / "proposals"))
+    import maintain_graph
+    importlib.reload(maintain_graph)
+    return maintain_graph
+
+
+def _recruit_with_derived_values():
+    """A recruit proposal carrying the deterministic values the repair pass settles: DOI/StudyID
+    plus Biomarker='pathogen load', AssayType='RT-qPCR', Units='Ct', IndivSpecies='Human'."""
+    from agent.models import KBChangeProposal, FieldChange, Evidence as Ev
+    return KBChangeProposal(
+        action="recruit", reasoning_summary="r", confidence=0.5,
+        source_doi="10.7554/elife.81849", study_id="81849",
+        evidence=[Ev(evidence_id="e1", quote="x" * 20)],
+        changes=[FieldChange(field="Biomarker", new_value="pathogen load", evidence_ids=["e1"]),
+                 FieldChange(field="AssayType", new_value="RT-qPCR", evidence_ids=["e1"]),
+                 FieldChange(field="Units", new_value="Ct", evidence_ids=["e1"]),
+                 FieldChange(field="IndivSpecies", new_value="Human", evidence_ids=["e1"])])
+
+
+def test_task14_4_retry_verification_restates_derived_values_and_errors(live_mg):
+    """FIXED (14.4): on a failed verification, retry_verification_node's feedback restates the
+    deterministic values the repaired recruit carries (DOI, 'pathogen load', 'RT-qPCR', 'Ct',
+    'Human') AND surfaces the verifier's concrete errors, deduped and capped."""
+    from agent.models import VerificationResult
+
+    proposal = _recruit_with_derived_values()
+    verification = VerificationResult(
+        approved=False,
+        # a deliberate duplicate error, to prove the feedback is de-duplicated.
+        errors=["no target rows specified for the recruit",
+                "no target rows specified for the recruit",
+                "evidence does not sufficiently support Biomarker"],
+        warnings=["screening label is DE but action is recruit"])
+    state = {"verification": verification, "proposal": proposal,
+             "messages": [], "attempt": 1, "max_attempts": 3}
+
+    update = live_mg.retry_verification_node(state)
+
+    feedback = update["agent_feedback"]
+    note = feedback[0]
+    # The derived values are restated, leading the feedback.
+    for token in ("DOI", "pathogen load", "RT-qPCR", "Ct", "Human"):
+        assert token in note, f"derived value {token!r} missing from the converging note: {note}"
+    assert "81849" in note, "StudyID should be restated too"
+    # The verifier's errors + warnings follow.
+    joined = "\n".join(feedback)
+    assert "no target rows specified for the recruit" in joined
+    assert "evidence does not sufficiently support Biomarker" in joined
+    assert "screening label is DE but action is recruit" in joined
+    # De-duplicated: the repeated verifier error appears exactly once.
+    assert feedback.count("no target rows specified for the recruit") == 1
+    # Capped at MAX_FEEDBACK_ITEMS in the rendered message.
+    rendered = update["messages"][-1].content
+    assert rendered.count("\n- ") <= live_mg.MAX_FEEDBACK_ITEMS + 1   # +1 tolerance for the lead-in
+
+
+def test_task14_4_no_derived_note_for_none_proposal(live_mg):
+    """FIXED (14.4) preservation: a None proposal yields NO derived-values note and does not
+    crash; the feedback is just the verifier's errors/warnings."""
+    from agent.models import VerificationResult
+
+    verification = VerificationResult(approved=False, errors=["some verifier error"], warnings=[])
+    state = {"verification": verification, "proposal": None,
+             "messages": [], "attempt": 1, "max_attempts": 3}
+
+    update = live_mg.retry_verification_node(state)   # must not raise
+
+    assert live_mg._derived_values_note(None) is None
+    assert update["agent_feedback"] == ["some verifier error"], update["agent_feedback"]
+
+
+def test_task14_4_no_derived_note_for_non_recruit_proposal(live_mg):
+    """FIXED (14.4) preservation: a non-recruit proposal (e.g. revise) produces no derived-values
+    note -- the restatement is specific to the recruit per-study constants."""
+    proposal = _recruit_with_derived_values().model_copy(update={"action": "revise"})
+    assert live_mg._derived_values_note(proposal) is None

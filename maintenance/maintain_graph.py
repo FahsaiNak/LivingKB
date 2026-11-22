@@ -264,6 +264,14 @@ def validation_node(state: AgentState):
     return {"validation": ValidationResult(valid=not errors, errors=errors, warnings=warnings)}
 
 
+# max_attempts is set by the caller (run_maintenance.run_screened / run, run_demo_empty,
+# run_empty_kb) and defaults to 3 here only as a fallback. Task 14.4 considered raising it to 4
+# to give the repair-then-reverify loop one more chance, but it is LEFT AT 3 deliberately: the
+# real convergence fix is deterministic (repair_proposal re-derives the known values every attempt
+# and retry_verification_node now restates them in the feedback), so a verification retry is
+# productive rather than a fresh LLM guess -- an extra attempt is not the bottleneck. Keeping 3 also
+# preserves the existing graph-flow contract (test_agent_gives_up_after_three_bad_proposals expects
+# exactly 3 proposals) and avoids longer live loops. Raising it would require changing every caller.
 def _out_of_attempts(state) -> bool:
     return state.get("attempt", 1) >= state.get("max_attempts", 3)
 
@@ -350,9 +358,59 @@ def route_after_verification(state: AgentState):
     return "failed" if _out_of_attempts(state) else "retry_verification"
 
 
+# Per-STUDY constant columns whose values the deterministic repair pass
+# (checks.repair_proposal -> normalize_categorical / derive_from_data_source) fixes up each
+# attempt: normalized categoricals (IndivSpecies "Homo sapiens" -> "Human") and data-source
+# -derived Biomarker/AssayType/Units for a Ct source. These are the values the model keeps
+# re-guessing wrong; on a verification retry we restate the ones the repaired proposal now
+# carries so the next attempt keeps them and only addresses the verifier's concern.
+_DERIVED_CONSTANT_FIELDS = ("Biomarker", "AssayType", "Units", "IndivSpecies", "Pathogen")
+
+
+def _derived_values_note(proposal):
+    """A single converging-feedback line restating the DETERMINISTIC values already on the
+    CURRENT repaired proposal, or None when there is nothing to restate.
+
+    Pulls only values that are actually present on `proposal` (post-repair state): the
+    per-study constant changes the pipeline normalized/derived, plus DOI/StudyID deterministically
+    stamped by proposal_links / defaulted by build_plan. Nothing is fabricated -- a field the
+    proposal does not carry is simply not mentioned. This stops the model re-proposing a wrong or
+    omitted value for something the code already settled."""
+    if proposal is None or getattr(proposal, "action", None) != "recruit":
+        return None
+    parts = []
+    # DOI / StudyID are stamped deterministically (proposal_links) and defaulted by build_plan,
+    # so the model must not drop or change them.
+    if getattr(proposal, "source_doi", None):
+        parts.append(f"DOI={proposal.source_doi!r}")
+    if getattr(proposal, "study_id", None):
+        parts.append(f"StudyID={proposal.study_id!r}")
+    # Per-study constants the repair pass normalized / derived from the verified data source.
+    seen = set()
+    for field in _DERIVED_CONSTANT_FIELDS:
+        for c in (proposal.changes or []):
+            if c.field == field and c.new_value not in (None, "") and field not in seen:
+                parts.append(f"{field}={str(c.new_value)!r}")
+                seen.add(field)
+                break
+    if not parts:
+        return None
+    return ("The pipeline has already set these values from the paper and the verified data "
+            "source: " + ", ".join(parts) + ". KEEP these exactly -- do not change, re-guess, or "
+            "omit them; address ONLY the verifier's specific concern below.")
+
+
 def retry_verification_node(state: AgentState):
     v = state["verification"]
-    return _feedback(state, v.errors + v.warnings)   # >>> CHANGED: passes state
+    # Converging feedback: lead with the deterministic values the repaired proposal already
+    # carries (so the model stops re-proposing wrong/omitted per-study constants and DOI/StudyID),
+    # then the verifier's concrete errors/warnings. _feedback still dedupes and caps the list.
+    # The deterministic values themselves persist independently: the retry loops back through
+    # proposal_node, whose repair_proposal re-applies normalize_categorical / derive_from_data_source
+    # every attempt, so the restated values are reproduced rather than relied on from this text.
+    note = _derived_values_note(state.get("proposal"))
+    items = ([note] if note else []) + v.errors + v.warnings
+    return _feedback(state, items)   # >>> CHANGED: passes state
 
 
 # ==========================================================
