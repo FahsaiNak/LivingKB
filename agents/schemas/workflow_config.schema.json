@@ -44,7 +44,10 @@
       ],
       "properties": {
         "backend": {
-          "const": "ollama"
+          "enum": [
+            "ollama",
+            "openai"
+          ]
         },
         "models": {
           "type": "object",

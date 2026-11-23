@@ -304,8 +304,11 @@ def test_local_critic_has_room_for_full_paper(monkeypatch, role):
     assert requests[0]['options']['num_ctx'] == (65536 if role.startswith('critic') else 16384)
 
 
-def test_screening_config_supports_only_ollama():
-    with pytest.raises(ValueError,match='backend must be ollama'):
+def test_screening_config_supports_ollama_and_openai():
+    # openai is now an accepted backend; an unknown backend is still rejected.
+    assert Config(backend='ollama').backend == 'ollama'
+    assert Config(backend='openai').backend == 'openai'
+    with pytest.raises(ValueError, match="'ollama' or 'openai'"):
         Config(backend='hybrid')
 
 
@@ -315,3 +318,11 @@ def test_screening_factory_uses_local_backend(monkeypatch):
     local=object()
     monkeypatch.setattr(llm,'OllamaLLM',lambda actual:local if actual is cfg else None)
     assert llm.create_llm(cfg) is local
+
+
+def test_screening_factory_builds_openai_backend(monkeypatch):
+    from core import llm
+    cfg=Config(backend='openai')
+    built=object()
+    monkeypatch.setattr(llm,'OpenAILLM',lambda actual:built if actual is cfg else None)
+    assert llm.create_llm(cfg) is built

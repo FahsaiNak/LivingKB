@@ -145,7 +145,83 @@ class OllamaLLM:
             u["seconds"] += seconds
 
 
+class OpenAILLM:
+    """OpenAI (or any OpenAI-compatible server) backend with JSON-schema-constrained
+    output. Same complete() contract as OllamaLLM. Key: OPENAI_API_KEY or KB_API_KEY
+    (config.py loads a repo-root .env). Token log-probs are not requested (want_probs
+    is unused across the screening workflow); images use vision content blocks."""
+
+    def __init__(self, cfg, api_key=None, base_url=None):
+        import os
+        from openai import OpenAI  # imported lazily so ollama/mock runs need no openai install
+
+        key = api_key or os.environ.get('OPENAI_API_KEY') or os.environ.get('KB_API_KEY')
+        url = base_url or os.environ.get('KB_BASE_URL')
+        if not key and not url:
+            raise LLMError("No OpenAI API key: set OPENAI_API_KEY (or KB_API_KEY), or KB_BASE_URL for a local server.")
+        self.client = OpenAI(api_key=key or 'not-needed', base_url=url)
+        self.cfg = cfg
+        self.usage = _new_usage()
+        self.lock = threading.Lock()
+
+    def complete(self, role, paper_id, system, user, schema, temperature=0.0,
+                 tier="small", want_probs=False, images=None):
+        with _inference_lock:
+            return self._complete(role, paper_id, system, user, schema, temperature, tier, images)
+
+    def _complete(self, role, paper_id, system, user, schema, temperature, tier, images=None):
+        model = self.cfg.model_for(role, tier)
+        # A text block plus any images, as OpenAI vision content parts.
+        content = [{"type": "text", "text": user}]
+        for img in (images or []):
+            data = img if isinstance(img, str) else __import__("base64").b64encode(img).decode()
+            content.append({"type": "image_url",
+                            "image_url": {"url": data if str(data).startswith("http") else f"data:image/png;base64,{data}"}})
+        messages = [{"role": "system", "content": system},
+                    {"role": "user", "content": content if images else user}]
+        kwargs = dict(model=model, messages=messages,
+                      response_format={"type": "json_schema",
+                                       "json_schema": {"name": "screening_output", "schema": schema, "strict": False}})
+        # Reasoning-style models reject an explicit temperature and use max_completion_tokens.
+        reasoning = model.lower().startswith(("o1", "o3", "o4", "gpt-5"))
+        if not reasoning:
+            kwargs["temperature"] = temperature
+        kwargs["max_completion_tokens" if reasoning else "max_tokens"] = self.cfg.num_predict
+        last = None
+        for attempt in range(2):  # one retry on malformed/truncated JSON, mirroring OllamaLLM
+            t0 = time.time()
+            try:
+                resp = self.client.chat.completions.create(**kwargs)
+            except Exception as exc:  # network / API error
+                if attempt:
+                    raise LLMBackendError(f"{role}: model {model} OpenAI call failed: {exc}") from exc
+                last = exc
+                continue
+            self._tally(model, resp, time.time() - t0)
+            text = resp.choices[0].message.content or ""
+            try:
+                return json.loads(text)
+            except json.JSONDecodeError as e:
+                last = e
+                if attempt == 0 and resp.choices[0].finish_reason == "length":
+                    kwargs["max_completion_tokens" if reasoning else "max_tokens"] = self.cfg.num_predict * 2
+                continue
+        raise LLMError(f"{role}: model {model} returned invalid JSON twice: {last}")
+
+    def _tally(self, model, resp, seconds):
+        with self.lock:
+            u = self.usage
+            u["calls"] += 1
+            u["by_model"][model] = u["by_model"].get(model, 0) + 1
+            usage = getattr(resp, "usage", None)
+            u["prompt_tokens"] += getattr(usage, "prompt_tokens", 0) or 0
+            u["output_tokens"] += getattr(usage, "completion_tokens", 0) or 0
+            u["seconds"] += seconds
+
+
 def create_llm(cfg):
+    if getattr(cfg, "backend", "ollama") == "openai":
+        return OpenAILLM(cfg)
     return OllamaLLM(cfg)
 
 
