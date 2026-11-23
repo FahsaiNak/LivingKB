@@ -110,7 +110,7 @@ def live_output(tmp_path_factory):
         pytest.skip(f"screener project not found at {project} (set SCREENING_PROJECT)")
     if importlib.util.find_spec("langgraph") is None:
         pytest.skip("langgraph is not installed, so the screener cannot run")
-    # Mirror the repository layout: <root>/agents/screening and <root>/KB/opkc.
+    # Mirror the repository layout: <root>/agents/screening, <root>/agents/common and <root>/KB/opkc.
     work = tmp_path_factory.mktemp("live") / "agents" / "screening"
     central = work.parents[1] / "KB/opkc"
     central.mkdir(parents=True)
@@ -119,6 +119,8 @@ def live_output(tmp_path_factory):
     for helper in (project.parents[1]/'KB/opkc').glob('*.py'):
         shutil.copy(helper,central/helper.name)
     shutil.copytree(project.parent / "schemas", work.parent / "schemas")  # shared handoff contracts
+    shutil.copytree(project.parent / "common", work.parent / "common",  # code shared by the agents
+                    ignore=shutil.ignore_patterns("tests", "__pycache__"))
     shutil.copytree(project, work, ignore=shutil.ignore_patterns(
         ".venv", "venv", "outputs", "docs", "__pycache__", ".pytest_cache"))
     code = ("import sys; sys.path[:0]=['tests','.']; import conftest; from harness import run; from core.paper import list_paper_ids; "

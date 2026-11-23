@@ -7,7 +7,7 @@ import shutil
 import unicodedata
 from pathlib import Path
 
-from KB.opkc import desk_layout
+from agents.common import desk_layout
 
 from . import convert, retrieve, sources, validate
 

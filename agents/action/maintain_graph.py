@@ -23,8 +23,8 @@ from agent.evidence import source_view
 from agent.checks import repair_proposal, validate
 from agent.columns import normalize_proposal
 from agent.database import apply_proposal, compact, kb_columns, select, load_kb
-from KB.opkc.handoff import sha256
-from KB.opkc import runtime
+from agents.common.handoff import sha256
+from agents.common import runtime
 from agent.intake import proposal_links, screening_context
 from agent.llm import make_chat_model, structured   # >>> NEW
 from agent.models import KBChangeProposal, ValidationResult

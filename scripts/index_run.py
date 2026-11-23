@@ -21,7 +21,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
-from KB.opkc import desk_layout  # noqa: E402
+from agents.common import desk_layout  # noqa: E402
 
 COLUMNS = ['paper_id', 'resolved_paper_id', 'name', 'doi', 'title', 'status', 'proposed_label', 'final_label',
            'derived_label', 'review_status', 'resolution_route', 'full_text_route', 'fidelity',

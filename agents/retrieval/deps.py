@@ -15,7 +15,8 @@ from core.kb import KnownPapers
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 sys.path.insert(0, str(REPO))
-from KB.opkc import store, runtime
+from agents.common import runtime
+from KB.opkc import store
 
 
 @dataclass

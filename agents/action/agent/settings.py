@@ -28,7 +28,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from KB.opkc import store, runtime
+from agents.common import runtime
+from KB.opkc import store
 
 # >>> NEW: pick up a .env file if python-dotenv is installed (keeps API keys out of the shell history)
 try:

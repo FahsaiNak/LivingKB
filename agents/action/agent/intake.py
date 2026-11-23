@@ -18,7 +18,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator, ValidationError
 from agent import settings
-from KB.opkc import handoff, desk_layout
+from agents.common import handoff, desk_layout
 
 SCREENING_SCHEMA = settings.store.ROOT.parents[1] / "agents/schemas/screening_record.schema.json"
 SUPPORTED_SCHEMAS = frozenset(json.loads(SCREENING_SCHEMA.read_text())['properties']['schema_version']['enum'])

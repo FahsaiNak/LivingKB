@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from agent import intake
-from KB.opkc import handoff
+from agents.common import handoff
 
 
 def digest(data):

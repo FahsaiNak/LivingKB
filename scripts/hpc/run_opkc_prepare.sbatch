@@ -56,7 +56,7 @@ echo "[$(date)] preparation exited with status $STATUS"
 "$PY" - "$OUT" <<'EOF'
 import json, sys, collections, pathlib
 out = pathlib.Path(sys.argv[1])
-from KB.opkc import desk_layout
+from agents.common import desk_layout
 rows = [json.loads(p.read_text()) for p in desk_layout.entry_files(out)]
 print(f"{len(rows)} entry files in {out}")
 print("statuses:", dict(collections.Counter(r.get('status') for r in rows)))

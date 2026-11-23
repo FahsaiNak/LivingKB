@@ -4,7 +4,7 @@ from functools import lru_cache
 
 from agent.columns import load_schema
 from agent import settings
-from KB.opkc.interpretation import contextual_only, contradictions, exact
+from agents.common.interpretation import contextual_only, contradictions, exact
 
 
 def _text(value):

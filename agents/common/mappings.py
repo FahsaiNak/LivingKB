@@ -1,7 +1,7 @@
 """Stable interpretation identity; URLs and machine paths are provenance only."""
 import json
 
-from KB.opkc.handoff import sha256
+from agents.common.handoff import sha256
 
 
 def mapping_id(artifact):

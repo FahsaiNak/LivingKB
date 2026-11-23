@@ -31,6 +31,7 @@ produce validated rows automatically.
 | Action | Interpret a selected source, extract rows, validate and review the diff, request approval and apply supported changes | [Action](agents/action/README.md) |
 | Curator workspace | Provide paper lists and PDFs, inspect screening results and tasks | [Desk](desk/README.md) |
 | Shared KB | Authoritative measurements, canonical schema, derived index and inspection | [OPKC KB](KB/opkc/README.md) |
+| Shared agent code | Configuration, desk layout, handoff, interpretation and table readers used by all stages | [Common](agents/common/README.md) |
 
 ## Setup
 

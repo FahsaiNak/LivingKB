@@ -164,7 +164,7 @@ class PaperDataTools:
                 finally:
                     workbook.close()
             elif path.suffix.lower() == '.rds':
-                from KB.opkc.tables import read_rds
+                from agents.common.tables import read_rds
                 rows = read_rds(path)
                 head = rows[:1] + rows[1 + row_offset:12 + row_offset]
             else:

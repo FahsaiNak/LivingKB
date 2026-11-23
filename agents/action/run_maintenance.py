@@ -27,7 +27,7 @@ from pathlib import Path
 from langgraph.types import Command
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from KB.opkc import runtime, desk_layout
+from agents.common import runtime, desk_layout
 
 
 # >>> NEW: model flags. They must be applied BEFORE maintain_graph is imported, because the

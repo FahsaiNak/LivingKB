@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from KB.opkc import desk_layout
+from agents.common import desk_layout
 
 def load_desk(path):
     path = Path(path)

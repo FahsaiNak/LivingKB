@@ -10,10 +10,10 @@ from zipfile import BadZipFile
 
 from agent.columns import load_schema
 from agent.ingestion_models import ExtractionPlan, FieldBinding
-from KB.opkc.handoff import read_verified, sha256
-from KB.opkc.mappings import mapping_id
+from agents.common.handoff import read_verified, sha256
+from agents.common.mappings import mapping_id
 from agent.evidence import supporting_term, canonical_value
-from KB.opkc.interpretation import contradictions, assess
+from agents.common.interpretation import contradictions, assess
 
 _POLICY = load_schema()['ingestion_policy']
 MISSING = set(_POLICY['missing_measurement_tokens'])
@@ -79,7 +79,7 @@ def _table(raw, suffix, plan):
             book.close()
     elif suffix == '.rds':
         import tempfile
-        from KB.opkc.tables import read_rds
+        from agents.common.tables import read_rds
         with tempfile.NamedTemporaryFile(suffix='.rds') as stream:   # pyreadr reads only from a path
             stream.write(raw)
             stream.flush()

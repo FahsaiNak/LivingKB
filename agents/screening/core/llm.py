@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 
 from .paper import offline_fixtures
-from KB.opkc import runtime
+from agents.common import runtime
 
 
 class LLMError(RuntimeError):

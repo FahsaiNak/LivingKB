@@ -5,8 +5,8 @@ import re
 from .inspection import field_evidence_ok
 from .rules import assess_eligibility
 from .tools import ToolBox
-from KB.opkc.interpretation import CONTEXT_SCHEMA, assess, normalize_bindings
-from KB.opkc.mappings import mapping_id
+from agents.common.interpretation import CONTEXT_SCHEMA, assess, normalize_bindings
+from agents.common.mappings import mapping_id
 
 
 def source_signature(call):

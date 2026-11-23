@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from KB.opkc import desk_layout
+from agents.common import desk_layout
 
 LABELS = {
     'DE': 'data extractable: eligible data publicly accessible',

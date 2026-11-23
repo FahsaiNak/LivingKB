@@ -1,7 +1,7 @@
 # Shared launcher settings. Source after setting REPO and PY; no model calls.
 # Existing environment overrides are applied by the calling launcher.
 _WORKFLOW_DEFAULTS="$(cd "$REPO" && "$PY" - <<'PY'
-from KB.opkc import runtime
+from agents.common import runtime
 config=runtime.load()
 execution=config['execution']
 print(runtime.config_path())

@@ -14,7 +14,7 @@ def copy_configuration(tmp_path):
     screening=repo/'agents/screening'
     screening.mkdir(parents=True)
     source=Path(__file__).resolve().parents[3]
-    for relative in ['config.json','KB/opkc/runtime.py','agents/schemas/workflow_config.schema.json','agents/screening/config.py']:
+    for relative in ['config.json','agents/common/runtime.py','agents/schemas/workflow_config.schema.json','agents/screening/config.py']:
         target=repo/relative
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy(source/relative,target)

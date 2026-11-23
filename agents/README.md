@@ -25,6 +25,10 @@ describes screening results. New screening records share release `2.4.0` with th
 [KB field vocabulary](../KB/opkc/schema.json); action also reads supported historical
 screening records.
 
+Code the stages share, such as configuration loading, desk layout, the
+screening→action handoff and source-interpretation checks, lives in
+[common](common/README.md).
+
 All stages refer to [the shared KB](../KB/opkc/README.md). Screening checks field
 evidence and feasibility; action materializes measurement rows. A person approves
 concrete changes before the authoritative CSV is updated.

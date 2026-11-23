@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 DESK = REPO / 'desk'
 sys.path.insert(0, str(REPO))
-from KB.opkc import desk_layout, store, runtime
+from agents.common import desk_layout, runtime
+from KB.opkc import store
 
 
 def main():

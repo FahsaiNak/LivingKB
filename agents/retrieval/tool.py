@@ -12,7 +12,7 @@ from deps import REPO, ROOT, make_deps
 
 DESK = REPO / 'desk'
 from core.preparation import prepare_for_screening
-from KB.opkc import runtime
+from agents.common import runtime
 
 
 def main():

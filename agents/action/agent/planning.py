@@ -6,11 +6,11 @@ from types import SimpleNamespace
 from agent.columns import load_schema
 from agent.database import load_kb
 from agent.ingestion_models import ExtractionPlan, FieldBinding
-from KB.opkc.handoff import sha256, read_verified
-from KB.opkc.mappings import mapping_id
+from agents.common.handoff import sha256, read_verified
+from agents.common.mappings import mapping_id
 from agent.evidence import semantic_options, time_options, identifier_options
 from agent import settings
-from KB.opkc.interpretation import assess
+from agents.common.interpretation import assess
 
 
 ROLES = {'IndivID': 'individual_id', 'TimeDays': 'time', 'BiomarkerQuantity': 'measurement'}

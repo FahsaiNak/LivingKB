@@ -1,4 +1,4 @@
-from KB.opkc.interpretation import assess
+from agents.common.interpretation import assess
 
 PAPER = ('This cohort measured Influenza in Ferret nasal samples with RT-PCR. '
          'Viral load in copies/mL was sampled in hours since infection.')
@@ -36,14 +36,14 @@ def test_reused_cohort_needs_underlying_publication():
 def test_emitted_record_schema_uses_the_shared_interpretation_contract():
     import json
     from pathlib import Path
-    from KB.opkc.interpretation import CONTEXT_SCHEMA
+    from agents.common.interpretation import CONTEXT_SCHEMA
     root=Path(__file__).resolve().parents[3]
     schema=json.loads((root/'agents/schemas/screening_record.schema.json').read_text())
     assert schema['$defs']['source_extraction_context']['anyOf'][0]==CONTEXT_SCHEMA
 
 
 def test_value_echoing_its_column_is_a_column_binding():
-    from KB.opkc.interpretation import normalize_bindings
+    from agents.common.interpretation import normalize_bindings
     c=context();c['bindings']['IndivID']={'value':'PersonID','column':'PersonID','quote':'PersonID','scope':'selected_source'}
     issues=assess(c,{},PAPER)['issues']
     assert not any('is valid under each of' in i for i in issues)

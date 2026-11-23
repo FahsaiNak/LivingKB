@@ -25,7 +25,7 @@ def root() -> Path:
 
 def dir_or_skip() -> Path:
     """The opkc_v3 output folder; skips the calling test when it is not there."""
-    from KB.opkc import desk_layout
+    from agents.common import desk_layout
     path = root()
     if not path.is_dir() or not desk_layout.entry_files(path):
         pytest.skip(f"opkc_v3 screener output not found at {path} (set OPKC_V3_DIR)")
