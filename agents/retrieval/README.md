@@ -51,13 +51,19 @@ desk/inbox/
   papers.json
   <paper_id>/
     paper.md                         validated full text
-    source.*                         retained source, when available
+    source.pdf                       downloaded PDF, when full text came from a PDF
     <paper_id>.meta.json              identity, provenance and content hash
     datasets.json                    acquired-file manifest
     data/<sha256>-<filename>          original downloaded bytes
     human/<sha16>.pdf                accepted curator PDF, when supplied
 ```
 
+`source.pdf` exists only when the full text came from a downloaded PDF; papers
+converted from JATS XML (PMC, Europe PMC, preprint servers) keep only `paper.md`.
+A folder holding just `source.pdf` is a download that failed validation (for
+example the wrong version); its paper stays on the missing-PDF list. Standalone
+`acquire` on a paper that was never prepared writes `source-text.md` (plus
+`source.xml` or `source.html`) instead of `paper.md`.
 Accepted chapter excerpts include their page range in the retained filename.
 PDF requests are generated under the desk upload area; see [uploads](../../desk/uploads/README.md).
 Metadata follows [the shared paper contract](../schemas/paper_meta.schema.json).
