@@ -1,0 +1,662 @@
+"""Complete deterministic table extraction; no model calls or preview-row ingestion."""
+import csv
+import io
+import json
+import re
+from decimal import Decimal, InvalidOperation
+from datetime import datetime
+from pathlib import Path
+from zipfile import BadZipFile
+
+from agent.columns import load_schema
+from agent.ingestion_models import ExtractionPlan, FieldBinding
+from KB.opkc.handoff import read_verified, sha256
+from KB.opkc.mappings import mapping_id
+from agent.evidence import supporting_term, canonical_value
+from KB.opkc.interpretation import contradictions, assess
+
+_POLICY = load_schema()['ingestion_policy']
+MISSING = set(_POLICY['missing_measurement_tokens'])
+IDENTITY = tuple(_POLICY['measurement_identity'])
+TIME_DIVISORS = {'days': Decimal(1), 'hours': Decimal(24), 'minutes': Decimal(1440),
+                 'seconds': Decimal(86400), 'weeks': Decimal(1) / 7}
+
+
+def number(value):
+    try:
+        result = Decimal(str(value))
+        if not result.is_finite():
+            raise InvalidOperation
+        return result
+    except InvalidOperation as exc:
+        raise ValueError(f'Expected finite numeric value, got {value!r}') from exc
+
+
+def numeric_text(value):
+    return format(number(value).normalize(), 'f')
+
+
+def identity(row):
+    return tuple(numeric_text(row.get(k, '')) if k == 'TimeDays' and row.get(k, '') != ''
+                 else row.get(k, '') for k in IDENTITY)
+
+
+def row_id(row):
+    return sha256(json.dumps(identity(row), ensure_ascii=False).encode())
+
+
+def _doi(value):
+    return re.sub(r'^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)', '', (value or '').strip(), flags=re.I).lower()
+
+
+def _quote(quote, paper):
+    # Whitespace normalization only; no fabricated suffix or fuzzy/prefix acceptance.
+    if len(quote.strip()) < 12 or ' '.join(quote.split()) not in ' '.join(paper.split()):
+        raise ValueError('Mapping quote is not exact source evidence')
+
+
+def _contains(value, quote):
+    return bool(re.search(r'(?<!\w)' + re.escape(value) + r'(?!\w)', quote, re.I))
+
+
+def _table(raw, suffix, plan):
+    if suffix in {'.csv', '.tsv'}:
+        try:
+            rows = list(csv.reader(io.StringIO(raw.decode('utf-8-sig')), delimiter='\t' if suffix == '.tsv' else ',', strict=True))
+        except (UnicodeError, csv.Error) as exc:
+            raise ValueError(f'Malformed delimited source table: {exc}') from exc
+    elif suffix == '.xlsx':
+        import openpyxl
+        try:
+            book = openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=False)
+        except (BadZipFile, KeyError, SyntaxError, ValueError) as exc:
+            raise ValueError(f'Malformed XLSX source: {exc}') from exc
+        try:
+            if not plan.sheet or plan.sheet not in book.sheetnames:
+                raise ValueError('XLSX extraction requires an exact named sheet')
+            rows = list(book[plan.sheet].values)
+        finally:
+            book.close()
+    else:
+        raise ValueError('Unsupported extraction method; supply a complete CSV/TSV/XLSX table')
+    if len(rows) < plan.header_row:
+        raise ValueError('Header row is outside source table')
+    # Unnamed index/spacer columns are common; name them by position so they stay unmappable.
+    header = [str(c or '').strip() or BLANK_HEADER.format(i) for i, c in enumerate(rows[plan.header_row - 1], start=1)]
+    if not header or len(set(header)) != len(header):
+        raise ValueError('Table headers must be unique')
+    return header, rows[plan.header_row:]
+
+
+BLANK_HEADER = '(blank header, column {})'
+# An individual ID column must not name a pathogen classification.
+NON_INDIVIDUAL_HEADERS = re.compile(r'(?i)lineage|variant|strain|clade|genotype|serotype|subtype')
+
+
+def _letters(text):
+    return re.sub(r'[^a-z]', '', text.lower())
+
+
+def metadata_columns(field, header, measurement=None):
+    """Columns that state `field` per row: shared schema header aliases, plus for Units a
+    units_<suffix> column paired with the selected measurement (val_total -> units_total)."""
+    names = {_letters(h) for h in [field, *_POLICY.get('metadata_column_aliases', {}).get(field, [])]}
+    paired = lambda h: (field == 'Units' and _letters(h).startswith('units') and len(_letters(h)) > 5
+                        and _letters(h)[5:] in _letters(measurement or ''))
+    return [h for h in header if _letters(h) in names or paired(h)]
+
+
+NON_DETECTION = re.compile(r'(?i)limit of detection|\bLOD\b|not detected|undetect|negative|no amplification')
+
+
+def ceiling_candidate(values):
+    """A round Ct maximum (35-50) repeated in 3+ rows is likely the assay's no-detection value."""
+    numbers = []
+    for value in values:
+        try:
+            numbers.append(number(value))
+        except ValueError:
+            continue
+    if not numbers:
+        return None
+    top = max(numbers)
+    rows = sum(n == top for n in numbers)
+    if top == top.to_integral_value() and 35 <= top <= 50 and rows >= 3:
+        return {'value': numeric_text(top), 'rows': rows, 'observed': len(numbers)}
+    return None
+
+
+def ceiling_evidence(paper_text, value):
+    """Exact paper sentences that state this Ct value means not detected."""
+    token = re.compile(r'(?<![\d.])' + re.escape(value) + r'(?:\.0+)?(?![\d.])')
+    sentences = re.split(r'(?<=[.!?])\s+', ' '.join(paper_text.split()))
+    found = [s for s in sentences if token.search(s) and NON_DETECTION.search(s) and len(s) < 400]
+    # Sentences naming the detection limit itself are the clearest evidence; list them first.
+    return sorted(found, key=lambda s: not re.search(r'(?i)limit of detection|\bLOD\b', s))
+
+
+def column_problems(plan, header, data, columns):
+    """Cross-check constants and the ID column against what the selected table itself states."""
+    problems = []
+    for field, binding in plan.fields.items():
+        if binding.column and binding.column.startswith('(blank header'):
+            problems.append(f'fields.{field}.column: a blank header column has no source meaning; it cannot be mapped.')
+    bound = {b.column for b in plan.fields.values() if b.column} | set(columns.values())
+    for field in ('IndivSpecies', 'SampleSource', 'Units'):
+        binding = plan.fields.get(field)
+        if not binding or binding.value is None:
+            continue
+        for column in metadata_columns(field, header, columns.get('measurement')):
+            if column in bound:
+                continue  # Already mapped to another field (e.g. a SampleID column named 'sample').
+            position = header.index(column)
+            values = sorted({str(row[position]).strip() for row in data if len(row) == len(header)
+                             and row[position] is not None} - MISSING)
+            # Identifier-like cells (s1, 101, A-03) are not species/specimen terms; units may contain digits.
+            identifier = (lambda v: re.search(r'\d', v)) if field != 'Units' else (
+                lambda v: re.fullmatch(r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)', v))
+            if not values or all(identifier(v) for v in values):
+                continue
+            if len({canonical_value(field, v).lower() for v in values}) > 1:
+                problems.append(f'fields.{field}: {column!r} varies by row ({len(values)} values, e.g. {values[:3]}); '
+                                f'bind fields.{field} to column {column!r} instead of one constant.')
+                continue
+            stated, constant = canonical_value(field, values[0]).lower(), canonical_value(field, binding.value).lower()
+            if stated not in constant and constant not in stated:
+                problems.append(f'fields.{field}: constant {binding.value!r} contradicts column {column!r}, '
+                                f'which states {values[0]!r}; bind the column or resolve the conflict.')
+    for column in [h for h in header if _letters(h) in {'article', 'study', 'publication', 'reference', 'citation'}]:
+        position = header.index(column)
+        sources = sorted({str(row[position]).strip() for row in data if len(row) == len(header)
+                          and row[position] is not None} - MISSING)
+        if len(sources) > 1:
+            problems.append(f'source_context: table pools {len(sources)} source publications in {column!r} '
+                            f'(e.g. {sources[:3]}); cross-publication lineage review is required before extraction.')
+    id_column = columns.get('individual_id', '')
+    if NON_INDIVIDUAL_HEADERS.search(id_column):
+        aliases = {_letters(a) for a in load_schema()['fields']['IndivID'].get('aliases', [])}
+        candidates = [h for h in header if h != id_column and _letters(h) in aliases | {'personid', 'participantid', 'patientid', 'subjectid', 'animalid'}]
+        problems.append(f'fields.IndivID: screening selected {id_column!r}, which names a pathogen classification, not an individual; '
+                        f'candidate identifier columns: {candidates}. Resolve the source mapping upstream (re-screen) before extraction.')
+    return problems
+
+
+def mapping_problems(plan, header, source, paper_text, fields):
+    """Collect independent contract errors before any observation is materialized."""
+    errors = []
+    semantic_fields = {'Pathogen','IndivSpecies','AssayType','Biomarker','Units'} | set(_POLICY.get('semantic_aliases', {}))
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,79}', plan.study_id):
+        errors.append('StudyID needs an explicit stable namespace')
+    reserved = {'StudyID', 'DOI', 'GlobalIndivID', 'GlobalSampleID', 'GlobalInfectionID'}
+    columns = source.get('columns') or {}
+    errors.extend(contradictions(columns,
+        {k:b.value or '' for k,b in plan.fields.items()},
+        {k:b.quote for k,b in plan.fields.items() if b.value is not None},
+        plan.time_anchor,plan.time_quote))
+    wide = columns.get('individual_id', '').startswith('(each column is an individual)')
+    required = {k for k, spec in fields.items() if spec['tier'] == 'essential'} - {'DOI'}
+    if wide:
+        required -= {'IndivID', 'BiomarkerQuantity'}
+    for field in sorted(required - plan.fields.keys()):
+        errors.append(f'fields.{field}: Missing essential field; supply a real column or source-supported value/quote.')
+    for field, binding in plan.fields.items():
+        path = 'fields.' + field
+        if field not in fields:
+            errors.append(f'{path}: unknown OPKC field; use canonical schema names.')
+            continue
+        if field in reserved:
+            errors.append(f'{path}: code-owned metadata/derived field; remove this mapping. DOI comes from screening; StudyID comes from study_id; global IDs are derived.')
+            continue
+        if binding.column is not None and binding.column not in header:
+            errors.append(f'{path}.column: {binding.column!r} not found; available headers are {header!r}. Use a constant value plus exact quote for paper metadata.')
+        if field in semantic_fields and binding.column in columns.values():
+            errors.append(f'{path}.column: ID/time/measurement columns cannot supply semantic metadata; select a categorical metadata column or source-supported constant.')
+        if field in semantic_fields and binding.value is not None and re.fullmatch(r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)', binding.value.strip()):
+            errors.append(f'{path}.value: numeric constants cannot represent semantic metadata')
+        if field in {'SampleID','InfectionID'} and binding.column:
+            normalized=re.sub(r'[^a-z]','',binding.column.lower())
+            allowed={'sampleid','specimenid','swabid','sample','specimen','samplecode'} if field=='SampleID' else {'infectionid','infectionevent','episodeid','infection','episode'}
+            if normalized not in allowed:
+                try:_quote(binding.quote,paper_text)
+                except ValueError:errors.append(f'{path}: a row identifier is not automatically a physical sample/episode ID; supply source identity evidence')
+                if not _contains(binding.column,binding.quote):
+                    errors.append(f'{path}: identity evidence must describe the selected identifier column')
+        if binding.value is not None or binding.value_map or (binding.scale, binding.offset) != ('1', '0'):
+            try:
+                _quote(binding.quote, paper_text)
+            except ValueError as exc:
+                errors.append(f'{path}.quote: {exc}')
+        if binding.transform!='identity':
+            try:
+                _quote(binding.quote,paper_text)
+            except ValueError as exc:
+                errors.append(f'{path}.transform: {exc}')
+            if field!='BiomarkerQuantity' or not _contains('log10',binding.quote) or (binding.scale,binding.offset)!=('1','0'):
+                errors.append(f'{path}.transform: log10 requires explicit quantity evidence and cannot be combined with affine coefficients')
+        if binding.value is not None and not supporting_term(field, canonical_value(field, binding.value), binding.quote):
+            errors.append(f'{path}.value: Constant {field} value {binding.value!r} is absent from its evidence quote; do not invent it.')
+        if binding.value_map and field not in {'BelowLOD', 'Hospitalized'}:
+            errors.append(f'{path}.value_map: only boolean category mappings are supported; remove value_map for identifiers, measurements and time.')
+        for value, mapped in binding.value_map.items():
+            if not _contains(value, binding.quote) or (mapped and not _contains(mapped, binding.quote)):
+                errors.append(f'{path}.value_map: category mapping {value!r} to {mapped!r} lacks source evidence.')
+        if (binding.scale, binding.offset) != ('1', '0'):
+            if fields[field]['type'] != 'number' or field == 'TimeDays':
+                errors.append(f'{path}: numeric transforms only; time uses the declared time_unit.')
+            if not all(_contains(v, binding.quote) for v in (binding.scale, binding.offset)):
+                errors.append(f'{path}: conversion coefficients are absent from evidence.')
+    time_evidence=plan.time_quote
+    if plan.time_quote_source=='table_header':
+        if plan.time_quote!=columns.get('time'):
+            errors.append('time_quote: header evidence must equal the verified raw time column')
+        time_evidence=plan.time_quote.replace('_',' ')
+    else:
+        try:
+            _quote(plan.time_quote, paper_text)
+        except ValueError as exc:
+            errors.append(f'time_quote: {exc}')
+    if not plan.time_anchor.strip() or not _contains(plan.time_anchor, time_evidence):
+        errors.append('time_anchor: reference event lacks exact source evidence in time_quote.')
+    if not (_contains(plan.time_unit, time_evidence) or _contains(plan.time_unit.rstrip('s'), time_evidence)):
+        errors.append(f'time_unit: RAW source unit {plan.time_unit!r} lacks source evidence in time_quote. Select the actual unit, not canonical output days; code converts time.')
+    if plan.identifier_cleanup != 'none':
+        try:
+            _quote(plan.identifier_quote, paper_text)
+        except ValueError as exc:
+            errors.append(f'identifier_quote: {exc}')
+        if not re.search(r'(?i)asterisks?', plan.identifier_quote):
+            errors.append('identifier_cleanup: source evidence must explain the asterisk annotation')
+        if not re.search(r'(?i)identifier|individual|participant|lineage|variant|infection', plan.identifier_quote):
+            errors.append('identifier_cleanup: evidence must link the annotation to individuals or their lineage, not an unrelated asterisk')
+    if plan.time_origin_column is not None and plan.time_origin_column not in header:
+        errors.append('time_origin_column: source date reference column is missing')
+    episode_headers=[h for h in header if re.sub(r'[^a-z]','',h.lower()) in {'infectionid','infectionevent','episodeid'}]
+    if episode_headers and 'InfectionID' not in plan.fields:
+        errors.append(f'fields.InfectionID: source distinguishes episodes in {episode_headers}; retain the episode mapping')
+    if plan.time_origin_column or plan.time_origin_fallback!='none':
+        if plan.time_unit!='days' or wide:
+            errors.append('Date alignment requires a long table and elapsed days')
+        if plan.time_origin_fallback=='first_sample' and not re.search(r'(?i)first sample|first (?:positive )?test|earliest sample',plan.time_quote):
+            errors.append('time_origin_fallback: first-sample alignment requires explicit reference-event evidence')
+    if wide:
+        if set(plan.individual_columns) != set(header) - {columns.get('time')}:
+            errors.append('individual_columns: Wide extraction must include every individual column, each mapped to that same ID.')
+        if any(binding.column and binding.column != columns.get('time') for binding in plan.fields.values()):
+            errors.append('fields: Wide tables map shared time and individual measurements; use source-supported constants for metadata.')
+        if any(k != v for k, v in plan.individual_columns.items()):
+            errors.append('individual_columns: Wide IDs must retain exact column headers.')
+        if {'IndivID', 'BiomarkerQuantity'} & plan.fields.keys():
+            errors.append('fields: Wide IDs/values come only from individual_columns, not separate IndivID/BiomarkerQuantity bindings.')
+    elif plan.individual_columns:
+        errors.append('individual_columns: verified source is LONG; set individual_columns to {}.')
+    raw_fields = {'TimeDays': 'time'} if wide else {'IndivID': 'individual_id', 'TimeDays': 'time', 'BiomarkerQuantity': 'measurement'}
+    for field, role in raw_fields.items():
+        binding = plan.fields.get(field)
+        if (not binding or not binding.column or not columns.get(role)
+                or binding.column != columns[role] or binding.value_map):
+            errors.append(f'fields.{field}: mapping must use verified raw column {columns.get(role)!r}, with no value_map or constant.')
+    # Unit-bearing headers are source evidence too: a duration is not a Ct/load.
+    quantity = columns.get('measurement', '')
+    unit = re.search(r'(?i)(?:_|\s)(days?|hours?|minutes?|seconds?|weeks?)$', quantity)
+    units = plan.fields.get('Units')
+    if unit and units and units.value is not None:
+        expected = unit.group(1).lower().rstrip('s')
+        if units.value.lower().rstrip('s') != expected:
+            errors.append(f'fields.Units: measurement column {quantity!r} declares raw unit {unit.group(1)!r}; do not interpret this duration as a Ct/load.')
+    biomarker = plan.fields.get('Biomarker')
+    if unit and biomarker and biomarker.value is not None and canonical_value('Biomarker', biomarker.value) == 'pathogen load':
+        errors.append('fields.Biomarker: a duration column cannot be interpreted as pathogen load; obtain endpoint-specific evidence or request manual review.')
+    return list(dict.fromkeys(errors))
+
+
+def validate_rows(rows, existing, schema=None, *, allow_existing=False):
+    """Admission policy for new canonical rows, shared with application rechecks."""
+    schema = schema or load_schema()
+    fields = schema['fields']
+    required = {k for k, spec in fields.items() if spec['tier'] == 'essential'} | {'StudyID', 'GlobalIndivID'}
+    identities = set() if allow_existing else {identity(r) for r in existing}
+    doi_namespaces = {}
+    for row in existing:
+        if row.get('DOI') and row.get('StudyID'):
+            doi_namespaces.setdefault(_doi(row['DOI']), set()).add(row['StudyID'])
+    namespaces, samples, individuals = {}, {}, {}
+    for row in [*existing, *rows]:
+        study, doi = row.get('StudyID'), _doi(row.get('DOI') or '')
+        if study and doi:
+            if study in namespaces and namespaces[study] != doi:
+                raise ValueError('Study namespace already belongs to a different DOI')
+            namespaces[study] = doi
+        sample = row.get('GlobalSampleID')
+        individual = row.get('GlobalIndivID')
+        if individual:
+            source_identity = (row.get('StudyID'), row.get('IndivID'))
+            if individual in individuals and individuals[individual] != source_identity:
+                raise ValueError('Global individual identifier aliases different source identities')
+            individuals[individual] = source_identity
+        if sample:
+            time = row.get('TimeDays')
+            sample_identity = (row.get('GlobalIndivID'), numeric_text(time) if time not in (None, '') else '',
+                               row.get('SampleSource'))
+            if sample in samples and samples[sample] != sample_identity:
+                raise ValueError('Sample identifier has conflicting individual/time/source')
+            samples[sample] = sample_identity
+    for row in rows:
+        if set(row) != set(fields):
+            raise ValueError('Candidate columns must match shared schema exactly')
+        missing = sorted(k for k in required if row[k].strip() in MISSING)
+        if missing:
+            raise ValueError('Missing essential fields: ' + ', '.join(missing))
+        if _doi(row['DOI']) in doi_namespaces and row['StudyID'] not in doi_namespaces[_doi(row['DOI'])]:
+            raise ValueError('DOI already uses another study namespace; explicit cohort/version lineage is required')
+        if row['GlobalIndivID'] != row['StudyID'] + '_' + row['IndivID']:
+            raise ValueError('GlobalIndivID disagrees with source identity')
+        for key, spec in fields.items():
+            value = row[key]
+            if not value:
+                continue
+            if spec['type'] == 'number':
+                number(value)
+            if spec['type'] == 'boolean' and value not in schema['ingestion_policy']['new_boolean_values']:
+                raise ValueError(f'{key} must be canonical boolean true/false or blank')
+        key = identity(row)
+        if key in identities:
+            raise ValueError('Duplicate or ambiguous measurement identity; supply sample/assay distinctions')
+        identities.add(key)
+
+
+def _date_references(plan, header, data, columns):
+    """Declared per-individual/episode ISO-date alignment, without date guessing."""
+    if not (plan.time_origin_column or plan.time_origin_fallback!='none'):
+        return {},None
+    id_column=columns.get('individual_id')
+    if id_column not in header:
+        raise ValueError('Date alignment requires an individual ID column')
+    infection=plan.fields.get('InfectionID')
+    infection_column=infection.column if infection else None
+    def group(row):return (row[header.index(id_column)],row[header.index(infection_column)] if infection_column in header else '')
+    refs={}
+    for cells in data:
+        if len(cells)!=len(header):raise ValueError('Malformed source row during date alignment')
+        row=['' if x is None else str(x).strip() for x in cells];key=group(row)
+        if not any(row):continue
+        try:
+            sampled=datetime.fromisoformat(row[header.index(columns['time'])].replace('Z','+00:00'))
+            onset=row[header.index(plan.time_origin_column)] if plan.time_origin_column else ''
+            origin=datetime.fromisoformat(onset.replace('Z','+00:00')) if onset not in MISSING else None
+        except ValueError as exc:
+            raise ValueError('Date alignment requires unambiguous ISO source dates') from exc
+        item=refs.setdefault(key,{'sample':sampled,'origin':None})
+        try:
+            item['sample']=min(item['sample'],sampled)
+            if origin is not None:item['origin']=min(item['origin'],origin) if item['origin'] else origin
+        except TypeError as exc:
+            raise ValueError('Date alignment mixes incompatible timezones') from exc
+    for item in refs.values():
+        if item['origin'] is None:
+            if plan.time_origin_fallback!='first_sample':raise ValueError('Missing onset date; an explicit fallback policy is required')
+            item['origin']=item['sample'];item['basis']='first_sample'
+        else:item['basis']='origin_column'
+    return refs,group
+
+
+def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *, allow_existing=False):
+    if not bundle or not bundle.get('paper'):
+        raise ValueError('Extraction requires a verified full-text handoff')
+    if sha256(paper_text.encode()) != bundle['paper']['sha256']:
+        raise ValueError('Paper hash changed since handoff')
+    artifacts = [a for a in bundle['artifacts'] if a['sha256'] == plan.artifact_sha256
+                 and (not plan.source_mapping_id or mapping_id(a) == plan.source_mapping_id)]
+    if not artifacts:
+        raise ValueError('Selected artifact hash is not in the handoff')
+    # A hash may appear at two locations with different interpretations. Never pick silently.
+    signatures = {(mapping_id(a), a['source'].get('status'), a['source'].get('scientific_relevance'))
+                  for a in artifacts}
+    if len(signatures) != 1:
+        raise ValueError('Ambiguous source interpretations for this artifact hash')
+    artifact = artifacts[0]
+    source = artifact['source']
+    if source.get('status') != 'verified' or source.get('scientific_relevance') != 'relevant':
+        raise ValueError('Selected source must have verified access and scientific relevance')
+    location = source.get('location') or {}
+    screened_sources = (record.get('data_access') or {}).get('sources', [])
+    if not any(s.get('status') == 'verified' and s.get('scientific_relevance') == 'relevant'
+               and s.get('columns') == source.get('columns')
+               and all((s.get('location') or {}).get(k) == location.get(k) for k in ('file', 'sheet', 'row_offset'))
+               and (not (s.get('location') or {}).get('sha256') or
+                    s['location']['sha256'].removeprefix('sha256:') == artifact['sha256'])
+               for s in screened_sources):
+        raise ValueError('Bundle source does not match a verified screening source')
+    raw = read_verified(root, artifact)
+    header, data = _table(raw, Path(artifact['path']).suffix.lower(), plan)
+    if location.get('sheet') and plan.sheet != location['sheet']:
+        raise ValueError('Sheet differs from selected screening source')
+    if location.get('row_offset', 0) + 1 != plan.header_row:
+        raise ValueError('Header differs from selected screening source')
+    schema = load_schema()
+    fields = schema['fields']
+    problems = mapping_problems(plan, header, source, paper_text, fields)
+    if plan.source_context is not None:
+        readiness=assess(plan.source_context,source,paper_text)
+        if readiness['status']!='ready':
+            problems.extend('source_context: '+issue for issue in readiness['issues'])
+        if plan.source_context.get('origin')=='primary' and _doi(plan.source_context.get('source_doi'))!=_doi(record['paper'].get('doi')):
+            problems.append('source_context: primary source publication disagrees with the screened paper; resolve lineage')
+        for field,binding in plan.source_context.get('bindings',{}).items():
+            actual=plan.fields.get(field)
+            if actual is None:continue
+            if 'column' in binding and binding['column']!=actual.column:
+                problems.append(f'fields.{field}: plan column contradicts its source contract')
+            if field!='Units' and binding.get('value') is not None and actual.value is not None and canonical_value(field,binding['value'])!=canonical_value(field,actual.value):
+                problems.append(f'fields.{field}: plan value contradicts its source contract')
+        raw_units=canonical_value('Units',plan.source_context.get('raw_units',''))
+        output_units=plan.fields.get('Units')
+        quantity_binding=plan.fields.get('BiomarkerQuantity')
+        if quantity_binding and quantity_binding.transform=='log10' and plan.source_context.get('raw_scale')!='linear':
+            problems.append('BiomarkerQuantity.transform: log10 requires linear raw quantities, not Ct/already-logarithmic values')
+        if quantity_binding and quantity_binding.transform=='log10' and raw_units in {'Ct','Cq','CN'}:
+            problems.append('BiomarkerQuantity.transform: cycle readings require a source calibration, not log10 of Ct/Cq/CN')
+        expected=f'log10({raw_units})' if quantity_binding and quantity_binding.transform=='log10' else raw_units
+        if quantity_binding and (quantity_binding.scale,quantity_binding.offset)!=('1','0') and output_units and output_units.value:
+            target=canonical_value('Units',output_units.value)
+            if supporting_term('Units',raw_units,quantity_binding.quote) and supporting_term('Units',target,quantity_binding.quote):
+                expected=target
+            elif target!=raw_units:
+                problems.append('BiomarkerQuantity: calibration evidence must name raw and output units')
+        if output_units and output_units.value and canonical_value('Units',output_units.value).lower()!=expected.lower():
+            problems.append('fields.Units: output representation disagrees with source raw units and the declared quantity transform')
+    units_binding=plan.fields.get('Units')
+    if units_binding and canonical_value('Units',units_binding.value or '')=='Ct':
+        quantity=plan.fields.get('BiomarkerQuantity')
+        if quantity and quantity.column in header:
+            col=header.index(quantity.column)
+            if any(len(row)==len(header) and row[col] is not None and str(row[col]).strip() not in MISSING and
+                   re.fullmatch(r'[+\-]?[\d.eE+\-]+',str(row[col]).strip()) and number(row[col])>100 for row in data):
+                problems.append('fields.Units: declared Ct contains values above 100; resolve assay units/scale before automatic extraction')
+    semantic_fields = {'Pathogen','IndivSpecies','AssayType','Biomarker','Units'} | set(_POLICY.get('semantic_aliases', {}))
+    problems.extend(column_problems(plan, header, data, source.get('columns') or {}))
+    warnings = []
+    units = canonical_value('Units', (plan.fields.get('Units') or FieldBinding(value='')).value or '')
+    quantity = plan.fields.get('BiomarkerQuantity')
+    if plan.detection_ceiling is not None:
+        if units not in {'Ct', 'Cq'}:
+            problems.append('detection_ceiling: only Ct/Cq measurements have a no-detection ceiling')
+        if {'BelowLOD', 'LOD_max'} & plan.fields.keys():
+            problems.append('detection_ceiling: BelowLOD/LOD_max are already mapped; choose one source of censoring')
+        try:
+            number(plan.detection_ceiling)
+            _quote(plan.detection_ceiling_quote, paper_text)
+            if plan.detection_ceiling_quote not in ceiling_evidence(paper_text, numeric_text(plan.detection_ceiling)):
+                raise ValueError('quote must state that this value means not detected / limit of detection')
+        except ValueError as exc:
+            problems.append(f'detection_ceiling: {exc}')
+    elif units in {'Ct', 'Cq'} and quantity and quantity.column in header and 'BelowLOD' not in plan.fields:
+        position = header.index(quantity.column)
+        found = ceiling_candidate(str(row[position]).strip() for row in data
+                                 if len(row) == len(header) and row[position] is not None)
+        if found:
+            warnings.append(f"{found['rows']} of {found['observed']} values are {units} {found['value']}, likely the assay's "
+                            f"no-detection value, but no source states it. They are extracted as measured values with "
+                            f"BelowLOD unknown; confirm before approving.")
+    for field in semantic_fields:
+        binding = plan.fields.get(field)
+        if binding and binding.column in header:
+            values = [str(row[header.index(binding.column)]).strip() for row in data
+                      if len(row) == len(header) and row[header.index(binding.column)] is not None]
+            if any(re.fullmatch(r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)', v) for v in values if v not in MISSING):
+                problems.append(f'fields.{field}.column: numeric cells cannot represent semantic metadata')
+    if problems:
+        raise ValueError('\n'.join(problems))
+    date_refs,date_group=_date_references(plan,header,data,source.get('columns') or {})
+    rows, provenance = [], []
+    skipped, blank, duplicates = 0, 0, 0
+    selected_identities = {}
+    conflicts = {}
+    cleaned_ids = {}
+    infections = {}
+    for row in existing:
+        if row.get('InfectionID') and row.get('GlobalInfectionID'):
+            infections.setdefault(row['GlobalIndivID'], {})[row['InfectionID']] = row['GlobalInfectionID']
+    for index, cells in enumerate(data, start=plan.header_row + 1):
+        if all(c is None or str(c).strip() == '' for c in cells):
+            blank += 1
+            continue
+        if len(cells) != len(header):
+            raise ValueError(f'Malformed source row {index}: wrong column count')
+        source_row = dict(zip(header, ['' if c is None else str(c) for c in cells]))
+        variants = list(plan.individual_columns.items()) if plan.individual_columns else [(None, None)]
+        for measurement_column, individual in variants:
+            output = {k: '' for k in fields}
+            evidence = {}
+            bindings = dict(plan.fields)
+            if measurement_column:
+                bindings.update(IndivID=FieldBinding(value=individual),
+                                BiomarkerQuantity=FieldBinding(column=measurement_column))
+            raw_value = source_row[bindings['BiomarkerQuantity'].column]
+            if raw_value.strip() in MISSING:
+                skipped += 1
+                continue
+            for field, binding in bindings.items():
+                value = source_row[binding.column] if binding.column else binding.value
+                if binding.column and value.startswith('='):
+                    raise ValueError(f'Formula cells are unsupported source observations at row {index}')
+                cell = {'artifact_sha256': artifact['sha256'], 'source_row': index,
+                        'sheet': plan.sheet, 'column': binding.column, 'raw_value': value,
+                        'quote': binding.quote, 'scale': binding.scale, 'offset': binding.offset}
+                if binding.transform=='log10':
+                    numeric=number(value)
+                    if numeric<=0:raise ValueError('log10 requires positive observed values; resolve censoring/nonpositive policy explicitly')
+                    value=numeric_text(numeric.log10());cell['transform']='log10'
+                if plan.individual_columns and field == 'IndivID':
+                    cell['column_header'] = individual
+                if binding.value_map:
+                    if value not in binding.value_map:
+                        raise ValueError(f'Unmapped {field} category at row {index}')
+                    value = binding.value_map[value]
+                    cell['value_map'] = binding.value_map
+                normalized = canonical_value(field, value)
+                if normalized != value or (binding.value is not None and supporting_term(field, normalized, binding.quote) != value):
+                    cell['normalization'] = {'source_term': supporting_term(field, normalized, binding.quote) if binding.value is not None else value,
+                                             'canonical_value': normalized, 'policy': 'schema.ingestion_policy.semantic_aliases'}
+                value = normalized
+                if field == 'IndivID' and plan.identifier_cleanup != 'none':
+                    cleaned = re.sub(r'\s*\*+\s*$', '', value).strip()
+                    if not cleaned or (cleaned in cleaned_ids and cleaned_ids[cleaned] != value):
+                        raise ValueError('Identifier annotation cleanup would create an empty ID or alias different raw IDs')
+                    cleaned_ids[cleaned] = value
+                    cell['normalization'] = {'rule': plan.identifier_cleanup, 'quote': plan.identifier_quote}
+                    value = cleaned
+                if field=='TimeDays' and date_group is not None:
+                    reference=date_refs[date_group([source_row[h] for h in header])]
+                    try:delta=datetime.fromisoformat(value.replace('Z','+00:00'))-reference['origin']
+                    except (ValueError,TypeError) as exc:raise ValueError('Invalid ISO dates/timezones in date alignment') from exc
+                    value=numeric_text(Decimal(delta.days)+Decimal(delta.seconds)/86400+Decimal(delta.microseconds)/86400000000)
+                    origin=reference['origin']
+                    reference_value=origin.date().isoformat() if origin.time().isoformat()=='00:00:00' and origin.tzinfo is None else origin.isoformat()
+                    cell.update(reference_date=reference_value,reference_basis=reference['basis'],reference_column=plan.time_origin_column)
+                elif value and fields[field]['type'] == 'number':
+                    value = numeric_text(number(value) * number(binding.scale) + number(binding.offset))
+                if field == 'TimeDays':
+                    value = numeric_text(number(value) * 7 if plan.time_unit == 'weeks'
+                                         else number(value) / TIME_DIVISORS[plan.time_unit])
+                    cell.update(time_unit=plan.time_unit, time_anchor=plan.time_anchor, time_quote=plan.time_quote,time_quote_source=plan.time_quote_source)
+                if value and fields[field]['type'] == 'boolean':
+                    value = value.strip().lower()
+                output[field], evidence[field] = value, cell
+            if plan.detection_ceiling is not None:
+                ceiling = number(plan.detection_ceiling)
+                rule = {'rule': 'detection_ceiling', 'ceiling': numeric_text(ceiling),
+                        'quote': plan.detection_ceiling_quote, 'source_row': index}
+                output['LOD_max'], evidence['LOD_max'] = numeric_text(ceiling), dict(rule)
+                if number(output['BiomarkerQuantity']) >= ceiling:
+                    output['BelowLOD'], evidence['BelowLOD'] = 'true', dict(rule)
+            output['StudyID'] = plan.study_id
+            output['DOI'] = _doi(record['paper']['doi'])
+            output['GlobalIndivID'] = plan.study_id + '_' + output['IndivID']
+            for field, inputs in [('StudyID', []), ('DOI', []), ('GlobalIndivID', ['StudyID', 'IndivID'])]:
+                evidence[field] = {'derivation': field, 'inputs': inputs, 'screening_record_id': record['record_id']}
+            if output['SampleID']:
+                output['GlobalSampleID'] = plan.study_id + '_' + output['SampleID']
+                evidence['GlobalSampleID'] = {'derivation': 'StudyID + _ + SampleID', 'inputs': ['StudyID', 'SampleID']}
+            if output['InfectionID']:
+                identifiers = infections.setdefault(output['GlobalIndivID'], {})
+                if output['InfectionID'] not in identifiers:
+                    identifiers[output['InfectionID']] = str(max([int(number(v)) for v in identifiers.values()] or [0]) + 1)
+                output['GlobalInfectionID'] = identifiers[output['InfectionID']]
+                evidence['GlobalInfectionID'] = {'derivation': 'per-individual infection counter', 'inputs': ['GlobalIndivID', 'InfectionID']}
+            key = identity(output)
+            if key in selected_identities:
+                previous = selected_identities[key]
+                if key in conflicts or rows[previous] != output:
+                    # Collect every conflict so the curator task names each source row.
+                    conflict = conflicts.setdefault(key, {'rows': [provenance[previous]['BiomarkerQuantity']['source_row']],
+                                                          'values': [rows[previous]['BiomarkerQuantity']]})
+                    conflict['rows'].append(index)
+                    conflict['values'].append(output['BiomarkerQuantity'])
+                    continue
+                if _POLICY.get('duplicate_observations') != 'collapse_identical_selected_rows':
+                    raise ValueError('Duplicate selected observation requires an explicit shared ingestion policy')
+                duplicates += 1
+                for field, cell in evidence.items():
+                    if cell.get('source_row') is not None:
+                        provenance[previous][field].setdefault('duplicate_source_rows', []).append(cell['source_row'])
+            else:
+                selected_identities[key] = len(rows)
+                rows.append(output)
+                provenance.append(evidence)
+    if conflicts:
+        names = [k for k in IDENTITY if k != 'StudyID']
+        shown = '; '.join(f"rows {c['rows']} share {dict((n, v) for n, v in zip(IDENTITY, key) if n in names and v)} "
+                          f"with quantities {c['values']}" for key, c in list(conflicts.items())[:5])
+        raise ValueError(f'Duplicate or conflicting measurement identity; {len(conflicts)} conflicting keys. '
+                         f'{shown}. Supply evidenced sample/assay/replicate distinctions or curator review.')
+    if not rows:
+        raise ValueError('Extraction produced no complete observations')
+    validate_rows(rows, existing, schema, allow_existing=allow_existing)
+    selected_mapping = mapping_id(artifact)
+    unselected = sorted({mapping_id(a) for a in bundle['artifacts']} - {selected_mapping})
+    mapped_columns = {b.column for b in plan.fields.values()} | set(plan.individual_columns)
+    unmapped = [c for c in header if c not in mapped_columns]
+    coverage_tasks = [{'action': 'review_unselected_mapping', 'source_mapping_id': mid} for mid in unselected]
+    if unmapped:
+        coverage_tasks.append({'action': 'review_unmapped_columns', 'columns': unmapped,
+                               'requirement': 'verify additional measurement mappings upstream before extracting another stream'})
+    return {'rows': rows, 'provenance': provenance,
+            'report': {'source_rows': len(data), 'blank_rows': blank, 'missing_measurements': skipped,
+                       'duplicate_observations': duplicates,
+                       'output_rows': len(rows), 'unresolved': [], 'artifact_sha256': artifact['sha256'],
+                       'source': source, 'paper_sha256': bundle['paper']['sha256'],
+                       'screening_record_id': record['record_id'], 'extraction_version': '2',
+                       'schema_version': schema['version'],
+                       'source_context':plan.source_context,
+                       'source_readiness':assess(plan.source_context,source,paper_text) if plan.source_context is not None else
+                                          {'status':'legacy_unscoped','issues':['Legacy plan has no formal cohort contract; scientific review remains required']},
+                       'time_anchor': plan.time_anchor, 'scope': 'selected source and measurement only',
+                       'selected_mapping_id': selected_mapping,
+                       'source_references': [a['source'].get('location') for a in artifacts],
+                       'unselected_mapping_ids': unselected,
+                       'unmapped_columns': unmapped,
+                       'whole_study_complete': False, 'missing_policy': 'skip and count missing quantities',
+                       'coverage_tasks': coverage_tasks, 'warnings': warnings,
+                       'censoring_policy': (f'BelowLOD=true at evidenced Ct ceiling {plan.detection_ceiling}; other values unknown'
+                                            if plan.detection_ceiling is not None else
+                                            'unknown unless explicitly supported by a BelowLOD mapping')}}

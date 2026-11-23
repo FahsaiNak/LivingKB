@@ -1,0 +1,110 @@
+"""Source-scoped interpretation shared by screening and action.
+
+Exact quotations establish provenance, not semantic truth. These checks reject
+known contradictions and keep missing cohort/measurement context explicit.
+"""
+import re
+
+
+CONTEXT_SCHEMA = {
+    'type': 'object', 'additionalProperties': False,
+    'properties': {
+        'cohort': {'type': 'string'}, 'cohort_quote': {'type': 'string'},
+        'origin': {'enum': ['primary','reused','mixed','model_derived','unknown']},
+        'source_doi': {'type': 'string'},
+        'bindings': {'type': 'object', 'additionalProperties': {
+            'type': 'object', 'additionalProperties': False,
+            'properties': {'value': {'type':'string'}, 'column': {'type':'string'},
+                           'quote': {'type':'string'},
+                           'scope': {'enum':['selected_source','current_cohort','external_cohort','background','unknown']}},
+            'required': ['quote','scope'],
+            'oneOf': [{'required':['value']},{'required':['column']}] }},
+        'time_unit': {'enum':['days','hours','minutes','seconds','weeks','unknown']},
+        'time_anchor': {'type':'string'}, 'time_quote': {'type':'string'},
+        'time_quote_source': {'enum':['paper','table_header']},
+        'raw_scale': {'enum':['linear','log10','cycle_threshold','categorical','unknown']},
+        'raw_units': {'type':'string'},
+        'issues': {'type':'array','items':{'type':'string'}}},
+    'required': ['cohort','cohort_quote','origin','source_doi','bindings',
+                 'time_unit','time_anchor','time_quote','raw_scale','raw_units','issues']}
+
+
+def exact(quote, paper):
+    return len(quote.strip()) >= 12 and ' '.join(quote.split()) in ' '.join(paper.split())
+
+
+def contextual_only(quote):
+    """Evidence explicitly about other cohorts, examples or hypothetical risks."""
+    return bool(re.search(r'(?i)\b(?:one|another|a previous|a separate|other) stud(?:y|ies)\b|'
+                          r'\bprevious stud(?:y|ies)\b|\be\.g\.|\bfor example\b|'
+                          r'human.to.human transmission|\bfuture pandemic\b', quote))
+
+
+def contradictions(columns, values, quotes, time_anchor, time_quote):
+    issues = []
+    for field, quote in quotes.items():
+        if field in {'Pathogen','IndivSpecies','AssayType','Biomarker','Units','SampleSource'} and contextual_only(quote):
+            issues.append(f'fields.{field}: background/example/other-cohort evidence cannot establish this selected source')
+    measurement = columns.get('measurement','')
+    specimen=re.search(r'(?i)(saliva|nasal|serum|plasma|milk)',measurement)
+    if specimen:
+        wanted=specimen[1].lower()
+        value=values.get('SampleSource','').lower()
+        if value and re.search(r'saliva|nasal|nose|serum|plasma|milk',value) and wanted not in value and not (wanted=='nasal' and 'nose' in value):
+            issues.append('fields.SampleSource: specimen contradicts the selected raw measurement column')
+        assay=values.get('AssayType','').lower();quote=quotes.get('AssayType','').lower()
+        named=re.findall(r'(saliva|nasal|serum|plasma|milk)(?: swab)?\s+rt',assay)
+        stated=re.findall(r'(saliva|nasal|serum|plasma|milk)(?: swab)?\s+rt',assay+' '+quote)
+        if (named and wanted not in named) or (stated and wanted not in stated and wanted not in quote):
+            issues.append('fields.AssayType: evidence describes another specimen/assay; resolve the selected stream')
+    units = values.get('Units','').lower()
+    if re.search(r'(?i)(?:^|_)(?:copy|copies|genome_copies)(?:$|_)', measurement) and re.search(r'\bct\b|cycle threshold',units):
+        issues.append('fields.Units: selected copies column contains converted quantities, not Ct; resolve its raw units')
+    if re.search(r'(?i)cow|cattle|bovine|ferret|mouse|mice|pig|swine', columns.get('individual_id','')) and values.get('IndivSpecies','').lower() in {'human','humans'}:
+        issues.append('fields.IndivSpecies: the raw host identifier contradicts a Human cohort; resolve source host evidence')
+    time_column = columns.get('time','').lower()
+    anchor = time_anchor.lower()
+    hints = [('peak','peak'),('symptom','symptom'),('inoculat','inoculat'),('infection','infect')]
+    for header, event in hints:
+        if anchor and header in time_column and event not in anchor:
+            issues.append(f'time_anchor: raw column {columns.get("time")!r} names {header}; the proposed reference event is inconsistent')
+    if re.search(r'(?i)predict|modelled|modeled|simulat',time_quote) and not re.search(r'(?i)predict|model|simulat',time_anchor):
+        issues.append('time_anchor: evidence describes a model-derived event; establish the observed-data time basis')
+    return issues
+
+
+def assess(context, source, paper):
+    """Readiness is computed independently of eligibility or model confidence."""
+    from jsonschema import Draft202012Validator
+    errors = [e.message for e in Draft202012Validator(CONTEXT_SCHEMA).iter_errors(context or {})]
+    if errors:
+        return {'status':'needs_mapping','issues':errors}
+    issues = list(context['issues'])
+    if context['origin'] in {'unknown','model_derived'}:
+        issues.append('Establish empirical source origin and cohort lineage')
+    if context['origin'] in {'reused','mixed'} and not context['source_doi']:
+        issues.append('Resolve the underlying source publication/cohort before assigning a namespace')
+    elif context['origin'] in {'reused','mixed'}:
+        issues.append('Review cross-publication cohort lineage before automatic application')
+    if not context['cohort'].strip() or not exact(context['cohort_quote'],paper) or contextual_only(context['cohort_quote']):
+        issues.append('Cohort identity lacks current-source evidence')
+    if context['origin']=='primary' and re.search(r'(?i)we (?:retrieved|pooled|combined|reanalysed|reanalyzed) [^.\n]{0,160}data[^.\n]{0,160}(?:studies|published)',paper):
+        issues.append('Paper explicitly reuses/pools study data; resolve the selected underlying cohort rather than assigning primary origin')
+    bindings=context['bindings'];required={'Pathogen','IndivSpecies','AssayType','Biomarker','Units','SampleSource'}
+    for field in sorted(required-bindings.keys()):issues.append(f'fields.{field}: source-specific interpretation missing')
+    for field,binding in bindings.items():
+        if binding['scope'] not in {'selected_source','current_cohort'}:
+            issues.append(f'fields.{field}: resolve evidence scope for this selected cohort')
+        if 'value' in binding and not exact(binding['quote'],paper):
+            issues.append(f'fields.{field}: exact paper evidence missing')
+    header_time = context.get('time_quote_source')=='table_header' and context['time_quote']==(source.get('columns') or {}).get('time')
+    if context['time_unit']=='unknown' or not context['time_anchor'].strip() or not (header_time or exact(context['time_quote'],paper)):
+        issues.append('Resolve source time unit and reference event')
+    if context['raw_scale']=='unknown':issues.append('Resolve raw quantity scale')
+    if not context['raw_units'].strip() or context['raw_units'].lower()=='unknown':issues.append('Resolve raw quantity units')
+    issues += contradictions(source.get('columns') or {},
+        {k:v.get('value','') for k,v in bindings.items()},
+        {k:v['quote'] for k,v in bindings.items()},context['time_anchor'],context['time_quote'])
+    figure=source.get('extraction_method')=='digitize_figure'
+    return {'status':'needs_digitization' if figure else 'needs_mapping' if issues else 'ready',
+            'issues':list(dict.fromkeys(issues))}

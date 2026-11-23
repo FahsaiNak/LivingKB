@@ -1,0 +1,64 @@
+"""Wide tables: the Locator must see (and be able to verify) every column, not just the first 20.
+
+Regression for 10.7554/elife.81849, where PersonID is column 35 and screening mapped Lineage instead.
+"""
+import json
+
+from core.retrieval_tools import RetrievalTools
+from core.steps import _fmt_tool
+from test_desk import publish
+
+HEADERS = [f'Covariate_{i:02d}' for i in range(1, 35)] + ['PersonID']
+
+
+def wide_tool(tmp_path, monkeypatch, headers=HEADERS, suffix='csv'):
+    inbox = tmp_path / 'inbox'; publish(inbox)
+    data = RetrievalTools(inbox, tmp_path / 'cache').for_paper('p1')
+    data.data_inbox.mkdir(parents=True,exist_ok=True)
+    rows = [headers] + [[f'v{r}_{c}' for c in range(len(headers) - 1)] + [str(100 + r // 3)] for r in range(9)]
+    # Covariate_01 is time, Covariate_02 the measurement: repeated per person.
+    for r, row in enumerate(rows[1:]):
+        row[0], row[1] = str(r % 3), str(20 + r)
+    if suffix == 'csv':
+        (data.data_inbox / 'wide.csv').write_text('\n'.join(','.join(row) for row in rows) + '\n')
+    else:
+        from openpyxl import Workbook
+        book = Workbook(); [book.active.append(row) for row in rows]
+        book.save(data.data_inbox / 'wide.xlsx'); book.close()
+    monkeypatch.setattr(data, 'list_repo_files', lambda url: {'files': [f'wide.{suffix}']})
+    return data
+
+
+def test_csv_preview_keeps_every_column(tmp_path, monkeypatch):
+    result = wide_tool(tmp_path, monkeypatch).peek_table('https://example.org/data', 'wide.csv')
+    assert result['head'][0][-1] == 'PersonID' and len(result['head'][0]) == 35
+    assert result['column_count'] == 35 and not result.get('columns_truncated')
+
+
+def test_xlsx_preview_keeps_every_column(tmp_path, monkeypatch):
+    result = wide_tool(tmp_path, monkeypatch, suffix='xlsx').peek_table('https://example.org/data', 'wide.xlsx')
+    assert result['head'][0][-1] == 'PersonID' and result['column_count'] == 35
+
+
+def test_very_wide_preview_is_capped_and_says_so(tmp_path, monkeypatch):
+    headers = [f'c{i}' for i in range(250)]
+    result = wide_tool(tmp_path, monkeypatch, headers=headers).peek_table('https://example.org/data', 'wide.csv')
+    assert len(result['head'][0]) == 200 and result['column_count'] == 250 and result['columns_truncated'] is True
+
+
+def test_identifier_beyond_column_20_can_be_verified(tmp_path, monkeypatch):
+    from core.data_access import inspect_source
+    data = wide_tool(tmp_path, monkeypatch)
+    box = type('Box', (), {'backend': data, 'paper': {'text': ''},
+                           '_t_peek_table': lambda self, url, file, **kw: data.peek_table(url, file, **kw)})()
+    result = inspect_source(box, url='https://example.org/data', file='wide.csv',
+                            id_column='PersonID', time_column='Covariate_01', value_column='Covariate_02')
+    assert result['status'] == 'verified', result.get('reason')
+
+
+def test_locator_transcript_lists_every_header(tmp_path, monkeypatch):
+    long_headers = [f'A_rather_long_descriptive_column_name_{i:02d}' for i in range(1, 35)] + ['PersonID']
+    result = wide_tool(tmp_path, monkeypatch, headers=long_headers).peek_table('https://example.org/data', 'wide.csv')
+    line = _fmt_tool({'id': 'locator-0-1', 'tool': 'peek_table', 'args': {'file': 'wide.csv'}, 'result': result})
+    assert 'PersonID' in line and '"column_count": 35' in line
+    assert json.dumps(long_headers[-2]) in line

@@ -1,0 +1,45 @@
+#!/bin/bash
+# Submit human-supplied PDFs (submit-dir) between the prepare and screening jobs, so no other job
+# writes the inbox at the same time. Chain it:
+#   jid=$(sbatch --parsable scripts/hpc/run_opkc_prepare.sbatch)
+#   pid=$(sbatch --parsable --dependency=afterok:$jid scripts/hpc/run_opkc_submit_pdfs.sbatch)
+#   sbatch --dependency=afterok:$pid scripts/hpc/run_opkc_screening.sbatch
+#
+# Overrides: PROVIDED_BY (default FN), VERSION (default published),
+# EXTRA_ARGS (extra submit-dir arguments, e.g. --version-override 10_1016_xxx=author_manuscript, key = paper_id stem or DOI).
+
+#SBATCH --job-name=opkc-submit-pdfs
+#SBATCH --account=ucb535_asc5
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=8G
+#SBATCH --time=02:00:00
+#SBATCH --output=/scratch/alpine/fana6609/ai-agents/LivingKB/outputs/slurm-%x-%j.out
+
+set -euo pipefail
+REPO=/scratch/alpine/fana6609/ai-agents/LivingKB
+PY="$REPO/.venv/bin/python"
+source "$REPO/scripts/workflow_defaults.sh"
+INBOX="$REPO/desk/inbox"
+LOG="$REPO/outputs/submit-dir-$(date +%Y%m%dT%H%M%S).json"
+cd "$REPO"
+echo "[$(date)] job ${SLURM_JOB_ID:-local}: submit-dir -> $LOG"
+# shellcheck disable=SC2086
+.venv/bin/python agents/retrieval/tool.py submit-dir --dir "$REPO/desk/uploads" \
+    --provided-by "${PROVIDED_BY:-FN}" \
+    --version "${VERSION:-published}" --inbox "$INBOX" ${EXTRA_ARGS:-} > "$LOG"
+.venv/bin/python - "$LOG" <<'EOF'
+import json, sys
+r = json.load(open(sys.argv[1]))
+if 'error' in r:
+    sys.exit(f"submit-dir failed: {r}")
+for x in r['results']:
+    print(f"  {x['outcome']:9} {x['pdf']:12} {x.get('requested_doi', ''):40} {x.get('paper_id') or x.get('reason') or ''}")
+    for i in x.get('validation_issues', []):
+        if i['severity'] == 'error':
+            print(f"            - {i['code']}: {i['message']}")
+print('summary:', r['summary'], '| still pending:', r['still_pending'])
+EOF

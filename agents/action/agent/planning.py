@@ -1,0 +1,342 @@
+"""Known planning inputs and deterministic completion of verified source bindings."""
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+from agent.columns import load_schema
+from agent.database import load_kb
+from agent.ingestion_models import ExtractionPlan, FieldBinding
+from KB.opkc.handoff import sha256, read_verified
+from KB.opkc.mappings import mapping_id
+from agent.evidence import semantic_options, time_options, identifier_options
+from agent import settings
+from KB.opkc.interpretation import assess
+
+
+ROLES = {'IndivID': 'individual_id', 'TimeDays': 'time', 'BiomarkerQuantity': 'measurement'}
+
+
+def decision_schema(context):
+    """Bind known choices into structured output instead of asking for quotations."""
+    from typing import Annotated, Literal, Union
+    from pydantic import Field, create_model
+    from agent.ingestion_models import (ColumnChoice, ConstantChoice, EvidenceChoice, ManualDecision,
+        SemanticFields, TableDecision, TableMutationDecision)
+    fields = {}
+    scoped_constant = create_model('SourceConstantChoice',__base__=ConstantChoice,
+        evidence_scope=(Literal['selected_source','current_cohort','external_cohort','background','unknown'],...))
+    policy = load_schema()['ingestion_policy']
+    normalize = lambda s: ''.join(c for c in s.lower() if c.isalnum())
+    active=context.get('active_source_index',0)
+    active_id=context['sources'][active]['source_mapping_id']
+    headers = set(context['sources'][active].get('table_profile', {}).get('headers', []))
+    for name in sorted(set(SemanticFields.model_fields)|{'SampleSource'}):
+        options=context.get('semantic_evidence_options',{}).get(name,[])
+        types=[scoped_constant]
+        indices=[i for i,o in enumerate(options) if o.get('source_mapping_id',active_id)==active_id]
+        if indices:
+            indexed = create_model(name+'EvidenceChoice', __base__=EvidenceChoice,
+                                   evidence_index=(Literal[tuple(indices)], ...))
+            types.append(indexed)
+        from agent.extraction import metadata_columns as stated_columns
+        measurement = (context['sources'][active].get('fixed_fields', {}).get('BiomarkerQuantity') or {}).get('column')
+        columns = sorted(stated_columns(name, headers, measurement))
+        if columns:
+            column = create_model(name+'ColumnChoice', __base__=ColumnChoice, column=(Literal[tuple(columns)], ...))
+            types.append(column)
+        fields[name]=(Annotated[Union[tuple(types)],Field(discriminator='kind')] if len(types)>1 else types[0],...)
+    semantics = create_model('BoundSemanticFields', __base__=SemanticFields, **fields)
+    source=context['sources'][active]
+    def metadata_columns(name):
+        names={normalize(h) for h in [name,*policy.get('metadata_column_aliases',{}).get(name,[])]}
+        candidates=source.get('table_profile',{}).get('identity_candidates',{}).get(name,[])
+        return tuple(sorted(h for h in headers if normalize(h) in names or h in candidates))
+    supported=(source.get('extraction_context') or {}).get('bindings',{}) if source.get('extraction_readiness',{}).get('status')=='ready' else {}
+    optional_names=tuple(name for name,spec in load_schema()['fields'].items()
+        if spec['tier']!='essential' and name not in fields and
+        name not in {'StudyID','GlobalIndivID','GlobalSampleID','GlobalInfectionID'} and
+        (metadata_columns(name) or name in supported))
+    def optional_choice(name):
+        columns=metadata_columns(name)
+        if not columns:return scoped_constant
+        column=create_model(name+'MetadataColumn',__base__=ColumnChoice,column=(Literal[columns],...))
+        return Annotated[Union[column,scoped_constant],Field(discriminator='kind')]
+    optional=create_model('OptionalMetadata',__config__={'extra':'forbid'},
+        **{name:(optional_choice(name)|None,None) for name in optional_names})
+    choices = {'semantic_fields': (semantics, ...),
+               'optional_fields':(optional,...),
+               'source_index': (Literal[active], ...),
+               'cohort': (str,...),'cohort_quote': (str,...),
+               'source_origin':(Literal['primary','reused','mixed','model_derived','unknown'],...),
+               'source_doi':(str,...),'raw_scale':(Literal['linear','log10','cycle_threshold','categorical','unknown'],...),
+               'raw_units':(str,...)}
+    times=[i for i,o in enumerate(context.get('time_evidence_options',[])) if o.get('source_mapping_id',active_id)==active_id]
+    if times:
+        choices['time_evidence_index'] = (Literal[tuple(times)], ...)
+    if context.get('identifier_evidence_options'):
+        if any(s.get('table_profile', {}).get('annotated_individual_rows') for s in context['sources']):
+            choices['identifier_evidence_index'] = (Literal[tuple(range(len(context['identifier_evidence_options'])))], ...)
+    mutation = create_model('BoundTableMutationDecision', __base__=TableMutationDecision, **choices)
+    mutation._requires_source_context = True
+    return create_model('BoundTableDecision', __base__=TableDecision,
+        decision=(Annotated[Union[mutation, ManualDecision], Field(discriminator='action')], ...))
+
+
+def ceiling_profile(data, header, measurement, paper_text):
+    """A likely Ct no-detection value in the selected column, with any exact paper sentences stating it."""
+    from agent.extraction import ceiling_candidate, ceiling_evidence
+    if measurement not in header:
+        return None
+    position = header.index(measurement)
+    found = ceiling_candidate(str(row[position]).strip() for row in data
+                              if len(row) == len(header) and row[position] is not None)
+    return {**found, 'evidence': ceiling_evidence(paper_text, found['value'])} if found else None
+
+
+def table_profile(artifact, state):
+    if not state.get('paper_path'):
+        return {}
+    from agent.extraction import _table, MISSING, number
+    location = artifact['source'].get('location') or {}
+    try:
+        raw = read_verified(Path(state['paper_path']).resolve().parent, artifact)
+        header, data = _table(raw, Path(artifact['path']).suffix.lower(),
+                              SimpleNamespace(sheet=location.get('sheet'), header_row=location.get('row_offset',0)+1))
+        columns = artifact['source'].get('columns') or {}
+        id_column = columns.get('individual_id')
+        identifiers = [str(row[header.index(id_column)]) for row in data if len(row)==len(header)] if id_column in header else []
+        keys=[columns.get(k) for k in ('individual_id','time')]
+        identity_candidates={field:[c for c in header if c.lower().replace('_','') in names]
+                             for field,names in {'InfectionID':{'infectionid','infectionevent','episodeid'},
+                                                 'SampleID':{'sampleid','specimenid'},
+                                                 'SampleSource':{'samplesource','sampletype','specimen','site'}}.items()}
+        groups={}
+        episode_groups={};numeric=[];nonnumeric=set();observed=0
+        if all(c in header for c in keys) and columns.get('measurement') in header:
+            positions=[header.index(c) for c in keys];quantity=header.index(columns['measurement'])
+            episode=identity_candidates['InfectionID'][0] if len(identity_candidates['InfectionID'])==1 else None
+            for row in data:
+                if len(row)!=len(header) or row[quantity] is None or str(row[quantity]).strip() in MISSING:continue
+                value=str(row[quantity]);observed+=1
+                key=tuple(str(row[i]) for i in positions);groups.setdefault(key,set()).add(value)
+                if episode:episode_groups.setdefault((*key,str(row[header.index(episode)])),set()).add(value)
+                try:numeric.append(number(value))
+                except ValueError:nonnumeric.add(value)
+        return {'source_rows': len(data), 'headers': header,
+                'identity_candidates':identity_candidates,
+                'conflicting_individual_time_keys':sum(len(v)>1 for v in groups.values()),
+                'conflicts_after_infection_id':sum(len(v)>1 for v in episode_groups.values()) if episode_groups else None,
+                'measurement_summary':{'nonmissing':observed,'numeric_count':len(numeric),
+                    'minimum':str(min(numeric)) if numeric else None,'maximum':str(max(numeric)) if numeric else None,
+                    'nonnumeric_examples':sorted(nonnumeric)[:5]},
+                'annotated_individual_rows': sum(v.rstrip().endswith('*') for v in identifiers),
+                'detection_ceiling': ceiling_profile(data, header, columns.get('measurement'), state.get('paper_text') or ''),
+                'unmapped_columns': [c for c in header if c not in columns.values()]}
+    except (OSError, ValueError, KeyError) as exc:
+        return {'error': str(exc)}
+
+
+def build_context(state):
+    schema = load_schema()
+    frame = load_kb()
+    sources, signatures = [], set()
+    for artifact in (state.get('handoff') or {}).get('artifacts', []):
+        source = artifact.get('source') or {}
+        if source.get('status') != 'verified' or source.get('scientific_relevance') != 'relevant':
+            continue
+        location, columns = source.get('location') or {}, source.get('columns') or {}
+        wide = columns.get('individual_id', '').startswith('(each column is an individual)')
+        fixed = {field: {'column': columns[role]} for field, role in ROLES.items()
+                 if columns.get(role) and (not wide or field == 'TimeDays')}
+        individuals = {}
+        if wide:
+            head = source.get('preview') or []
+            if isinstance(head, list):
+                for row in head[:4]:
+                    if isinstance(row, list) and columns.get('time') in row:
+                        individuals = {str(c).strip(): str(c).strip() for c in row
+                                       if c is not None and str(c).strip() and c != columns['time']}
+                        break
+        candidate = {'source_mapping_id': mapping_id(artifact),
+                     'artifact_sha256': artifact['sha256'], 'file': location.get('file'),
+                     'sheet': location.get('sheet'), 'header_row': location.get('row_offset', 0) + 1,
+                     'layout': 'wide' if wide else 'long', 'fixed_fields': fixed,
+                     'individual_columns': individuals,
+                     'preview': (source.get('preview') or [])[:4],
+                     'complete_mapping': bool(individuals and 'TimeDays' in fixed) if wide else set(fixed) == set(ROLES)}
+        signature = json.dumps({k: candidate[k] for k in ('artifact_sha256','sheet','header_row','fixed_fields','individual_columns')}, sort_keys=True)
+        if signature not in signatures:
+            signatures.add(signature)
+            candidate['source_index'] = len(sources)
+            candidate['table_profile'] = table_profile(artifact, state)
+            review=((state.get('screening') or {}).get('source_reviews') or {}).get(source.get('source_review_id'),{})
+            candidate['screening_interpretation']={who:{k:(review.get(who) or {}).get(k) for k in ('units','assay','reason')}
+                                                 for who in ('reader','critic')} if review else {}
+            candidate['extraction_context']=source.get('extraction_context') or review.get('extraction_context') or {}
+            candidate['extraction_readiness']=assess(candidate['extraction_context'],source,state.get('paper_text') or '')
+            screened_readiness=source.get('extraction_readiness') or review.get('extraction_readiness') or {}
+            if screened_readiness.get('status')=='needs_review':
+                candidate['extraction_readiness']={'status':'needs_review','issues':screened_readiness.get('issues',[])}
+            candidate['semantic_evidence_options']=semantic_options(state.get('paper_text') or '',source,review)
+            contract=candidate['extraction_context']
+            candidate['time_evidence_options']=([{**{k:contract[k] for k in ('time_unit','time_anchor','time_quote')},
+                                                 'time_quote_source':contract.get('time_quote_source','paper')}]
+                                                if candidate['extraction_readiness']['status']=='ready' else
+                                                time_options(state.get('paper_text') or '',columns))
+            sources.append(candidate)
+    doi = ((state.get('screening') or {}).get('paper') or {}).get('doi') or ''
+    from agent.extraction import _doi
+    records = frame.reindex(columns=['StudyID','DOI']).fillna('').to_dict('records')
+    namespaces = sorted({str(row['StudyID']) for row in records
+                         if _doi(str(row.get('DOI', ''))) == _doi(doi) and row.get('StudyID')}) if doi else []
+    study_id = namespaces[0] if len(namespaces) == 1 else 'opkc_' + sha256(_doi(doi).encode())[:16]
+    namespace_error = 'DOI has multiple namespaces; explicit lineage review required' if len(namespaces) > 1 else None
+    if any(str(row.get('StudyID', '')) == study_id and _doi(str(row.get('DOI', ''))) != _doi(doi)
+           for row in records):
+        namespace_error = 'Study namespace belongs to another DOI; explicit lineage review required'
+    semantics={};times=[]
+    for source in sources:
+        for field,options in source.pop('semantic_evidence_options').items():
+            semantics.setdefault(field,[]).extend({**o,'source_mapping_id':source['source_mapping_id']} for o in options)
+        offset=len(times)
+        times.extend({**o,'source_mapping_id':source['source_mapping_id'],'time_evidence_index':offset+i}
+                     for i,o in enumerate(source.pop('time_evidence_options')))
+    screened=((state.get('screening') or {}).get('data_access') or {}).get('sources',[])
+    readiness='needs_digitization' if not sources and any(s.get('extraction_method')=='digitize_figure' for s in screened) else 'needs_source_bytes' if not sources and state.get('handoff') else 'needs_mapping'
+    active=next((i for i,s in enumerate(sources) if s['extraction_readiness']['status']=='ready'),0)
+    if state.get('source_mapping_id'):
+        matches=[i for i,s in enumerate(sources) if s['source_mapping_id']==state['source_mapping_id']]
+        if not matches:raise ValueError('Requested source mapping is not in the verified handoff')
+        active=matches[0]
+    return {'kb': {'row_count': len(frame), 'sha256': sha256(settings.kb_path().read_bytes())},
+            'active_source_index':active,
+            'schema': {'version': schema['version'], 'sha256':sha256(settings.schema_path().read_bytes()), 'canonical_fields': list(schema['fields']),
+                       'field_definitions': {k: v['definition'] for k, v in schema['fields'].items()
+                                             if v['tier'] == 'essential'}},
+            'metadata': {'DOI': doi, 'study_id': study_id,
+                         'namespace_error': namespace_error,
+                         'code_owned_fields': ['DOI','StudyID','GlobalIndivID','GlobalSampleID','GlobalInfectionID']},
+            'coverage': {'scope': 'selected measurement only',
+                         'readiness':readiness,
+                         'verified_mapping_ids': [s['source_mapping_id'] for s in sources],
+                         'whole_study_complete': False},
+            'semantic_evidence_options': semantics,
+            'time_evidence_options': times,
+            'identifier_evidence_options': identifier_options(state.get('paper_text') or ''),
+            'normalization_policy': schema['ingestion_policy'].get('semantic_aliases', {}),
+            'sources': sources}
+
+
+def prefill(proposal, context):
+    """Fill omitted known inputs; never replace a conflicting model interpretation."""
+    plan = proposal.extraction_plan
+    if plan is None:
+        return proposal, []
+    candidates = [s for s in context['sources']
+                  if (not plan.artifact_sha256 or s['artifact_sha256'] == plan.artifact_sha256)
+                  and (plan.sheet is None or s['sheet'] == plan.sheet)
+                  and (not plan.source_mapping_id or s['source_mapping_id'] == plan.source_mapping_id)]
+    if len(candidates) != 1:
+        return proposal, ['extraction_plan.artifact_sha256/sheet: select exactly one verified source from the supplied sources; ambiguous choices are not filled']
+    source = candidates[0]
+    fields = {**{k: FieldBinding(**v) for k, v in source['fixed_fields'].items()}, **plan.fields}
+    values = {**plan.model_dump(), 'fields': {k: v.model_dump() for k, v in fields.items()},
+              'artifact_sha256': plan.artifact_sha256 or source['artifact_sha256'],
+              'source_mapping_id': source['source_mapping_id'],
+              'sheet': plan.sheet if plan.sheet is not None else source['sheet']}
+    if 'header_row' not in plan.model_fields_set:
+        values['header_row'] = source['header_row']
+    if 'individual_columns' not in plan.model_fields_set:
+        values['individual_columns'] = source['individual_columns']
+    return proposal.model_copy(update={'extraction_plan': ExtractionPlan.model_validate(values)}), []
+
+
+def assemble(decision, context):
+    """Translate a narrow model decision into the existing proposal contract."""
+    from agent.models import Evidence, KBChangeProposal, RowTarget
+    choice = decision.decision
+    common = {key: getattr(choice, key) for key in (
+        'action', 'reasoning_summary', 'confidence', 'unresolved_questions', 'risks')}
+    if choice.action not in {'recruit', 'revise'}:
+        return KBChangeProposal(**common,
+            evidence=[Evidence(evidence_id=f'manual-{i}', quote=quote) for i, quote in enumerate(choice.source_quotes)],
+            target_rows=[RowTarget(match=target) for target in choice.target_rows])
+    if choice.source_index >= len(context['sources']):
+        raise ValueError('source_index: choose one of the supplied source_index values')
+    source = context['sources'][choice.source_index]
+    metadata = context.get('metadata') or {}
+    if metadata.get('namespace_error'):
+        raise ValueError(metadata['namespace_error'])
+    study_id = metadata.get('study_id') or choice.study_id
+    identifiers = {'identifier_cleanup': choice.identifier_cleanup, 'identifier_quote': choice.identifier_quote}
+    if choice.identifier_evidence_index is not None:
+        options = context.get('identifier_evidence_options') or []
+        if choice.identifier_evidence_index >= len(options):
+            raise ValueError('identifier_evidence_index: select an existing supplied option')
+        identifiers = options[choice.identifier_evidence_index]
+    time = {'time_unit': choice.time_unit, 'time_anchor': choice.time_anchor, 'time_quote': choice.time_quote,
+            'time_quote_source':choice.time_quote_source}
+    if choice.time_evidence_index is not None:
+        options = context.get('time_evidence_options') or []
+        if choice.time_evidence_index >= len(options):
+            raise ValueError('time_evidence_index: select an existing supplied time option')
+        selected=options[choice.time_evidence_index]
+        if selected.get('source_mapping_id') not in (None,source['source_mapping_id']):
+            raise ValueError('time_evidence_index belongs to a different selected measurement')
+        time={key:selected.get(key,'paper' if key=='time_quote_source' else '') for key in time}
+    fields = {}
+    for name, binding in choice.semantic_fields:
+        if binding.kind == 'evidence':
+            options = (context.get('semantic_evidence_options') or {}).get(name, [])
+            if binding.evidence_index >= len(options):
+                raise ValueError(f'fields.{name}.evidence_index: choose an existing evidence option for this field')
+            selected=options[binding.evidence_index]
+            if selected.get('source_mapping_id') not in (None,source['source_mapping_id']):
+                raise ValueError(f'fields.{name}: evidence belongs to another source mapping')
+            values={k:v for k,v in selected.items() if k in {'value','column','quote'}}
+            values['evidence_scope']='selected_source'
+        else:
+            values = binding.model_dump(exclude={'kind'})
+        fields[name] = FieldBinding(**values)
+    optional_fields=choice.optional_fields
+    if hasattr(optional_fields,'model_dump'):
+        optional_fields=optional_fields.model_dump(exclude_none=True)
+    optional_fields={name:binding if isinstance(binding,FieldBinding) else
+                     FieldBinding(**{k:v for k,v in (binding if isinstance(binding,dict) else
+                         binding.model_dump()).items() if k!='kind'})
+                     for name,binding in optional_fields.items()}
+    duplicate = fields.keys() & optional_fields.keys()
+    if duplicate:
+        raise ValueError('optional_fields: must not override semantic_fields: ' + ', '.join(sorted(duplicate)))
+    fields.update(optional_fields)
+    if choice.quantity_transform!='identity' or (choice.quantity_scale,choice.quantity_offset)!=('1','0'):
+        raw=(source['fixed_fields'].get('BiomarkerQuantity') or {}).get('column')
+        if not raw:raise ValueError('Wide quantity transforms need a reviewed stream mapping; preserve raw values')
+        fields['BiomarkerQuantity']=FieldBinding(column=raw,transform=choice.quantity_transform,scale=choice.quantity_scale,
+            offset=choice.quantity_offset,quote=choice.quantity_quote,evidence_scope='selected_source')
+    source_context=None
+    if source.get('extraction_readiness',{}).get('status')=='ready':
+        source_context=dict(source['extraction_context'])
+        from agent.evidence import canonical_value
+        for name,binding in source_context['bindings'].items():
+            if name!='Units' and name in fields and binding.get('value') is not None and fields[name].value is not None and canonical_value(name,binding['value'])!=canonical_value(name,fields[name].value):
+                raise ValueError(f'fields.{name}: contradicts the screened source contract; request a targeted source-mapping amendment')
+            fields.setdefault(name,FieldBinding(**{k:v for k,v in binding.items() if k in {'value','column','quote'}},evidence_scope=binding['scope']))
+    elif getattr(type(choice),'_requires_source_context',False) or choice.cohort:
+        source_context={'cohort':choice.cohort,'cohort_quote':choice.cohort_quote,'origin':choice.source_origin,
+            'source_doi':choice.source_doi,'raw_scale':choice.raw_scale,'raw_units':choice.raw_units,'issues':[],**time,
+            'bindings':{k:{**({'column':b.column} if b.column is not None else {'value':b.value}),
+                           'quote':b.quote,'scope':b.evidence_scope if b.value is not None else 'selected_source'}
+                        for k,b in fields.items()}}
+    # Code-owned, like study_id: attach an evidenced no-detection ceiling; extraction re-validates it.
+    ceiling = (source.get('table_profile') or {}).get('detection_ceiling') or {}
+    if ceiling.get('evidence'):
+        identifiers = {**identifiers, 'detection_ceiling': ceiling['value'],
+                       'detection_ceiling_quote': ceiling['evidence'][0]}
+    plan = ExtractionPlan(artifact_sha256=source['artifact_sha256'], study_id=study_id,
+        source_mapping_id=source['source_mapping_id'],
+        fields=fields, sheet=source['sheet'], header_row=source['header_row'],
+        individual_columns=source['individual_columns'], **time,
+        **identifiers,source_context=source_context,time_origin_column=choice.time_origin_column,
+        time_origin_fallback=choice.time_origin_fallback)
+    return KBChangeProposal(**common, study_id=study_id, extraction_plan=plan)

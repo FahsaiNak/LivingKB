@@ -1,0 +1,333 @@
+"""Human-readable task lists for a desk run: one section per paper, actions as checklists.
+
+human_tasks.md    — decisions only a person can make (curator review, contacting authors).
+recovery_tasks.md — queued verification work: evidence the agent could not confirm itself.
+
+Ticked boxes ('- [x]') survive regeneration: they are matched by paper ID and checkbox text.
+Regenerate an existing run without screening again:
+
+    python screening/core/task_report.py desk/runs/<run>
+"""
+import json
+import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from KB.opkc import desk_layout
+
+LABELS = {
+    'DE': 'data extractable: eligible data publicly accessible',
+    'DE-NEA': 'data exist, not easily accessible: contact the authors',
+    'DME': 'data may exist: evidence unresolved',
+    'DAI': 'data already included in the knowledge base',
+    'NA': 'not applicable / no usable data',
+    'MO': 'modeling only',
+}
+DECIDABLE = ['DE', 'DE-NEA', 'DME', 'NA', 'MO']
+FACT_NAMES = {
+    'in_domain': 'in domain', 'empirical': 'empirical data', 'granularity': 'individual longitudinal data',
+    'data_exists': 'data exist', 'access': 'access', 'kb_relation': 'relation to knowledge base',
+}
+SECTION_RE = re.compile(r'^## (\S+) · ')
+CHECK_RE = re.compile(r'^\s*- \[([ xX])\] (.*)$')
+
+
+# ---- checkbox state -------------------------------------------------------------------------
+
+def read_checked(path):
+    """{(entry, checkbox text)} of ticked boxes in an existing task file (old or new format)."""
+    checked, entry = set(), None
+    if not Path(path).exists():
+        return checked
+    for line in Path(path).read_text().splitlines():
+        if m := SECTION_RE.match(line):
+            entry = m.group(1)
+        elif (m := CHECK_RE.match(line)) and m.group(1) in 'xX':
+            checked.add((entry, m.group(2).strip()))
+    return checked
+
+
+class _Doc:
+    def __init__(self, checked):
+        self.lines, self.checked, self.entry = [], checked, None
+
+    def add(self, *lines):
+        self.lines.extend(lines)
+
+    def box(self, text, indent=0):
+        mark = 'x' if (self.entry, text.strip()) in self.checked else ' '
+        self.lines.append(f"{'  ' * indent}- [{mark}] {text}")
+
+    def text(self):
+        return '\n'.join(self.lines).rstrip() + '\n'
+
+
+# ---- shared pieces --------------------------------------------------------------------------
+
+def _clean(s, limit=None):
+    s = ' '.join(str(s or '').split())
+    return s if not limit or len(s) <= limit else s[:limit - 1].rstrip() + '…'
+
+
+def _title(row):
+    rec = row.get('record') or {}
+    prep = row.get('preparation') or {}
+    return _clean((rec.get('paper') or {}).get('title') or prep.get('title') or row.get('doi') or 'Untitled', 110)
+
+
+def _anchor(entry, title):
+    """GitHub-style slug of the section heading '<entry> · <title>'."""
+    return re.sub(r'[^\w\- ]', '', f'{entry} · {title}'.lower()).replace(' ', '-')
+
+
+def _label_line(rec):
+    label = rec.get('label') or {}
+    derived = label.get('derived') or label.get('status')
+    proposed = rec.get('proposed_label')
+    if proposed:
+        text = f"**Proposed label:** `{proposed}` ({LABELS.get(proposed, proposed)}), not final yet"
+    elif derived:
+        text = f"**Agent's label:** `{derived}` ({LABELS.get(derived, derived)}), no supported label yet"
+    else:
+        text = "**Agent's label:** none"
+    if label.get('rule'):
+        text += f" · rule *{_clean(label['rule'])}*"
+    score = (rec.get('confidence') or {}).get('score')
+    if score is not None:
+        text += f" · confidence {score:.1f}"
+    return text
+
+
+def _header(doc, entry, row):
+    rec = row.get('record') or {}
+    pid = (row.get('preparation') or {}).get('paper_id') or rec.get('paper_id') or ''
+    doi = row.get('doi') or ''
+    doc.entry = entry
+    doc.add('', '---', '', f"## {entry} · {_title(row)}", '')
+    links = [f"[{doi}](https://doi.org/{doi})" if doi else None, f"paper `{pid}`" if pid else None,
+             f"entry `{row.get('_entry_path',entry+'/screening.json')}`"]
+    doc.add(' · '.join(l for l in links if l), '', _label_line(rec), '')
+
+
+def _source_text(src):
+    loc = src.get('location') or {}
+    if loc.get('file') or loc.get('url'):
+        name = Path(loc.get('file') or '').name or loc.get('url')
+        where = f"file `{name}`" + (f" ([source]({loc['url']}))" if loc.get('url') else '')
+    else:
+        where = ' · '.join(_clean(loc[k]) for k in ('figure', 'table', 'section') if loc.get(k)) or 'paper'
+    method = (src.get('extraction_method') or '').replace('_', ' ')
+    status = {'preview_verified': 'preview checked', 'suggested': 'not yet checked'}.get(
+        src.get('method_status'), src.get('method_status') or '')
+    bits = [b for b in (method, status, src.get('access')) if b]
+    return f"{where}" + (f" ({', '.join(bits)})" if bits else '')
+
+
+def _facts(doc, rec):
+    facts = rec.get('facts') or {}
+    shown, quoted = [], set()
+    for key, name in FACT_NAMES.items():
+        fact = facts.get(key)
+        if not fact or fact.get('value') in (None, 'unknown'):
+            continue
+        quote = next((e.get('quote') for e in fact.get('evidence') or [] if e.get('quote')), None)
+        quote = None if quote in quoted else quote
+        quoted.add(quote)
+        line = f"- {name}: **{fact['value']}**" + (f" ({fact['owner']})" if fact.get('owner') else '')
+        shown.append(line + (f" (\"{_clean(quote, 160)}\")" if quote else ''))
+    missing = [k for k, v in (rec.get('necessary_fields') or {}).items() if v == 'missing']
+    if missing:
+        shown.append('- missing required fields: ' + ', '.join(f'`{m}`' for m in missing))
+    sources = (rec.get('data_access') or {}).get('sources') or []
+    if sources:
+        shown.append('- data sources found:')
+        shown += [f"  - {_source_text(s)}" for s in sources[:6]]
+    if shown:
+        doc.add('**What the agent found**', '', *shown, '')
+
+
+def _contents(doc, sections):
+    doc.add('## Contents', '')
+    for entry, row, summary in sections:
+        doc.add(f"- [{entry} · {_title(row)}](#{_anchor(entry, _title(row))}): {summary}")
+
+
+# ---- human tasks ----------------------------------------------------------------------------
+
+REASON_ACTIONS = {
+    'required_fields': lambda r: f"Find the required field(s) {_fields(r)} in the paper or data files",
+    'unsupported_facts': lambda r: f"Confirm {_fields(r)} with a quote from the paper",
+    'critic_disagreement': lambda r: f"Resolve the Critic's disagreement ({_clean(r.get('detail'))})",
+    'visual_confirmation': lambda r: "Open the figure and confirm individual trajectories, axes and units",
+}
+
+
+def _fields(reason):
+    return ', '.join(f"`{FACT_NAMES.get(f, f)}`" for f in reason.get('facts') or []) or 'the listed facts'
+
+
+def _curator_review(doc, rec):
+    reasons = rec.get('review_reasons') or [{'detail': r} for r in (rec.get('review') or {}).get('reasons') or []]
+    if reasons:
+        doc.add('**Why it needs you**', '', *[f"- {_clean(r.get('detail'))}" for r in reasons], '')
+    _facts(doc, rec)
+    doc.add('**Actions**', '')
+    seen = set()
+    for reason in reasons:
+        make = REASON_ACTIONS.get(reason.get('code'))
+        if make and (text := make(reason)) not in seen:
+            seen.add(text)
+            doc.box(text)
+    doc.box('Decide the label (tick one):')
+    for label in DECIDABLE:
+        doc.box(f"`{label}`: {LABELS[label]}", indent=1)
+    doc.box('Or leave the review pending and note what is still missing')
+    doc.box('Record the decision (rerun the desk with `--interactive`, or note it in this file)')
+
+
+def _request_data(doc, rec, task):
+    doc.add('**Why it needs you**', '', f"- {_clean(task.get('question'))}")
+    if task.get('contact_basis'):
+        doc.add(f"- basis: {task['contact_basis'].replace('_', ' ')}")
+    doc.add('')
+    _facts(doc, rec)
+    doc.add('**Actions**', '')
+    for text in ('Find the corresponding author or data holder',
+                 'Send the data request (individual-level longitudinal data)',
+                 'Record the reply, and where the data can be obtained',
+                 'Update the label once access is known (`DE` if shared, otherwise keep `DE-NEA`)'):
+        doc.box(text)
+
+
+def human_tasks_md(rows, checked=frozenset(), run_name=''):
+    sections = []
+    for i, row in enumerate(rows):
+        tasks = (row.get('record') or {}).get('human_tasks') or []
+        if tasks:
+            kinds = sorted({'curator review' if t['type'] == 'curator_review' else
+                            'contact authors' if t['type'] == 'request_data' else t['type'] for t in tasks})
+            sections.append((row.get('paper_id') or f'{i:03d}', row, ', '.join(kinds)))
+    doc = _Doc(checked)
+    counts = {}
+    for _, _, kinds in sections:
+        for k in kinds.split(', '):
+            counts[k] = counts.get(k, 0) + 1
+    doc.add(f"# Human tasks{f': {run_name}' if run_name else ''}", '',
+            f"{len(sections)} papers need a decision from you"
+            + (' (' + ', '.join(f'{n} {k}' for k, n in sorted(counts.items())) + ')' if counts else '') + '.', '',
+            '> Tick a box (`[x]`) as you finish it; ticks are kept when the run regenerates this file.',
+            '> Missing full-text PDFs are listed separately: `python retrieval/tool.py requests --inbox <inbox>`.',
+            '> Verification work the agent queued for itself is in `recovery_tasks.md`.', '')
+    if not sections:
+        doc.add('Nothing to do.')
+        return doc.text()
+    _contents(doc, sections)
+    for entry, row, _ in sections:
+        rec = row.get('record') or {}
+        _header(doc, entry, row)
+        for task in rec.get('human_tasks') or []:
+            if task['type'] == 'curator_review':
+                _curator_review(doc, rec)
+            elif task['type'] == 'request_data':
+                _request_data(doc, rec, task)
+            else:
+                doc.add(f"**{task['type']}**", '')
+                doc.box(_clean(task.get('question')))
+            doc.add('')
+    return doc.text()
+
+
+# ---- recovery tasks -------------------------------------------------------------------------
+
+def _figure_sources(rec):
+    return [s for s in (rec.get('data_access') or {}).get('sources') or []
+            if (s.get('location') or {}).get('figure') and s.get('method_status') != 'preview_verified']
+
+
+def _recovery_task(doc, rec, task):
+    fields = ', '.join(f"`{FACT_NAMES.get(f, f)}`" for f in task.get('fields') or [])
+    kind = task['type']
+    if kind == 'inspect_figure':
+        figures = _figure_sources(rec) or [{}]
+        for src in figures:
+            loc = src.get('location') or {}
+            where = ' in '.join(_clean(loc[k]) for k in ('figure', 'section') if loc.get(k)) or 'the cited figure'
+            doc.add(f"- **Inspect {where}** (decides {fields}) · task `{kind}`")
+            for text in ('Axes and units are readable',
+                         'Points are measured observations (not only model curves)',
+                         'Individual participants can be followed over time',
+                         'Data can be digitized from this figure'):
+                doc.box(f"{where}: {text}", indent=1)
+    elif kind == 'recover_field_evidence':
+        doc.add(f"- **Find {fields}** in the data source headers, footnotes or methods · task `{kind}`")
+        doc.box(f"Located {fields} (note the table, column or sentence)", indent=1)
+        doc.box(f"Not reported: {fields} cannot be established", indent=1)
+    elif kind == 'recover_deciding_evidence':
+        doc.add(f"- **Find evidence for {fields}** (this decides the label) · task `{kind}`")
+        doc.box(f"Evidence found for {fields} (quote or file)", indent=1)
+        doc.box(f"No evidence: {fields} stays unresolved", indent=1)
+    else:
+        doc.add(f"- **{_clean(task.get('question'))}** · task `{kind}`")
+        doc.box('Done', indent=1)
+    doc.add(f"  <sub>{_clean(task.get('question'))}</sub>")
+
+
+def recovery_tasks_md(rows, checked=frozenset(), run_name=''):
+    sections = []
+    for i, row in enumerate(rows):
+        tasks = ((row.get('record') or {}).get('verification_resolution') or {}).get('tasks') or []
+        if tasks:
+            kinds = sorted({t['type'].replace('_', ' ') for t in tasks})
+            sections.append((row.get('paper_id') or f'{i:03d}', row, ', '.join(kinds)))
+    doc = _Doc(checked)
+    doc.add(f"# Verification recovery{f': {run_name}' if run_name else ''}", '',
+            f"{len(sections)} papers have evidence the agent could not confirm by itself.", '',
+            '> These tasks are queued: no recovery worker or human approval is implied.',
+            '> Tick a box (`[x]`) as you finish it; ticks are kept when the run regenerates this file.', '')
+    if not sections:
+        doc.add('Nothing queued.')
+        return doc.text()
+    _contents(doc, sections)
+    for entry, row, _ in sections:
+        rec = row.get('record') or {}
+        _header(doc, entry, row)
+        _facts(doc, rec)
+        doc.add('**Actions**', '')
+        for task in rec['verification_resolution']['tasks']:
+            _recovery_task(doc, rec, task)
+        proposed = rec.get('proposed_label')
+        doc.add('', '**Outcome**', '')
+        if proposed:
+            doc.box(f"All checks pass: confirm the proposed label `{proposed}`")
+        else:
+            doc.box('Evidence found: send to curator review to decide the label (none proposed yet)')
+        doc.box('A check fails: send to curator review with what was found')
+    return doc.text()
+
+
+# ---- files ----------------------------------------------------------------------------------
+
+def write_task_files(output, rows):
+    output = Path(output)
+    reports = desk_layout.reports_dir(output)
+    reports.mkdir(exist_ok=True)
+    rows=[{**row,'_entry_path':str(desk_layout.record_file(output,row.get('paper_id') or f'{i:03d}').relative_to(output))}
+          for i,row in enumerate(rows)]
+    for name, render in (('human_tasks.md', human_tasks_md), ('recovery_tasks.md', recovery_tasks_md)):
+        path = reports / name
+        path.write_text(render(rows, read_checked(path), output.name))
+
+
+def main(run_dir):
+    run = Path(run_dir)
+    rows = [{'paper_id': desk_layout.record_id(p), **json.loads(p.read_text())} for p in desk_layout.entry_files(run)]
+    write_task_files(run, rows)
+    reports = desk_layout.reports_dir(run)
+    print(f"wrote {reports/'human_tasks.md'} and {reports/'recovery_tasks.md'} "
+          f"({datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC)")
+
+
+if __name__ == '__main__':
+    main(sys.argv[1] if len(sys.argv) > 1 else sys.exit(__doc__))
