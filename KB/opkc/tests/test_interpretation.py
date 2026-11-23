@@ -40,3 +40,19 @@ def test_emitted_record_schema_uses_the_shared_interpretation_contract():
     root=Path(__file__).resolve().parents[3]
     schema=json.loads((root/'agents/schemas/screening_record.schema.json').read_text())
     assert schema['$defs']['source_extraction_context']['anyOf'][0]==CONTEXT_SCHEMA
+
+
+def test_value_echoing_its_column_is_a_column_binding():
+    from KB.opkc.interpretation import normalize_bindings
+    c=context();c['bindings']['IndivID']={'value':'PersonID','column':'PersonID','quote':'PersonID','scope':'selected_source'}
+    issues=assess(c,{},PAPER)['issues']
+    assert not any('is valid under each of' in i for i in issues)
+    assert normalize_bindings(c)['bindings']['IndivID']=={'column':'PersonID','quote':'PersonID','scope':'selected_source'}
+    assert 'value' in c['bindings']['IndivID']   # the caller's context is not mutated
+
+
+def test_value_differing_from_its_column_stays_ambiguous():
+    c=context();c['bindings']['IndivID']={'value':'P01','column':'PersonID','quote':'PersonID','scope':'selected_source'}
+    result=assess(c,{},PAPER)
+    assert result['status']=='needs_mapping'
+    assert any('is valid under each of' in i for i in result['issues'])

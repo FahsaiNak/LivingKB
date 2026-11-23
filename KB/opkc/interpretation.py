@@ -29,6 +29,25 @@ CONTEXT_SCHEMA = {
                  'time_unit','time_anchor','time_quote','raw_scale','raw_units','issues']}
 
 
+def normalize_bindings(context):
+    """Drop a binding's `value` when it only repeats its `column`.
+
+    Structured-output backends (Ollama) cannot enforce the oneOf, so models often echo a column
+    name into both keys. That is an unambiguous column binding; a value that differs from the
+    column stays ambiguous and is still rejected by the schema.
+    """
+    if not isinstance(context, dict) or not isinstance(context.get('bindings'), dict):
+        return context
+    def same(a, b):
+        return isinstance(a, str) and isinstance(b, str) and ' '.join(a.split()).casefold() == ' '.join(b.split()).casefold()
+    bindings = {}
+    for field, binding in context['bindings'].items():
+        if isinstance(binding, dict) and 'value' in binding and 'column' in binding and same(binding['value'], binding['column']):
+            binding = {k: v for k, v in binding.items() if k != 'value'}
+        bindings[field] = binding
+    return {**context, 'bindings': bindings}
+
+
 def exact(quote, paper):
     return len(quote.strip()) >= 12 and ' '.join(quote.split()) in ' '.join(paper.split())
 
@@ -76,6 +95,7 @@ def contradictions(columns, values, quotes, time_anchor, time_quote):
 def assess(context, source, paper):
     """Readiness is computed independently of eligibility or model confidence."""
     from jsonschema import Draft202012Validator
+    context = normalize_bindings(context)
     errors = [e.message for e in Draft202012Validator(CONTEXT_SCHEMA).iter_errors(context or {})]
     if errors:
         return {'status':'needs_mapping','issues':errors}

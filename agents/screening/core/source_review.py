@@ -5,7 +5,7 @@ import re
 from .inspection import field_evidence_ok
 from .rules import assess_eligibility
 from .tools import ToolBox
-from KB.opkc.interpretation import CONTEXT_SCHEMA, assess
+from KB.opkc.interpretation import CONTEXT_SCHEMA, assess, normalize_bindings
 from KB.opkc.mappings import mapping_id
 
 
@@ -125,6 +125,7 @@ def review_sources(state, ctx):
         system += (' Also provide extraction_context when source semantics can be established: identify the actual cohort, '
             'primary/reused/model-derived origin, raw quantity scale, time basis and canonical field bindings. '
             'Each binding needs an exact quote and explicit selected_source/current_cohort scope, or unknown. '
+            'Give a binding either column (a source column name) or value (a literal stated value), never both. '
             'Distinguish current observations from literature comparisons, generic examples and fitted curves. '
             'Read copy columns as converted genome copies, not upstream Ct; do not apply first-positive timing '
             'to days_since_peak. A source may remain eligible while extraction context needs mapping or digitization. '
@@ -177,9 +178,9 @@ def review_sources(state, ctx):
                             'Reader and Critic evidence supports this selected source' if status == 'relevant' else
                             'source review budget exhausted' if call not in active else
                             'Reader: ' + '; '.join(reader_errors) + ' | Critic: ' + '; '.join(critic_errors)}
-        proposed = r.get('extraction_context') or {}
+        proposed = normalize_bindings(r.get('extraction_context') or {})
         readiness = assess(proposed,result,paper['text'])
-        challenged = c.get('extraction_context') or {}
+        challenged = normalize_bindings(c.get('extraction_context') or {})
         def meaning(context):
             keys=('cohort','origin','source_doi','raw_scale','raw_units','time_unit','time_anchor')
             return {**{k:str(context.get(k,'')).casefold().replace('–','-') for k in keys},
