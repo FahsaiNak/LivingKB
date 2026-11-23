@@ -544,7 +544,7 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
     selected_identities = {}
     conflicts = {}
     repeat_counts = {}   # identity key -> number of same-time tests with different values (no source SampleID)
-    repeat_rows, repeat_sources = {}, {}
+    repeat_rows, repeat_sources, repeat_index = {}, {}, {}
     cleaned_ids = {}
     infections = {}
     for row in existing:
@@ -638,19 +638,29 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                 output['GlobalInfectionID'] = identifiers[output['InfectionID']]
                 evidence['GlobalInfectionID'] = {'derivation': 'per-individual infection counter', 'inputs': ['GlobalIndivID', 'InfectionID']}
             key = identity(output)
+            if key in repeat_counts and output in repeat_rows[key]:
+                # Exact copy of one numbered same-time test: collapse into it (shared policy), keep the source row.
+                target = repeat_index[key][repeat_rows[key].index(output)]
+                duplicates += 1
+                for field, cell in evidence.items():
+                    if cell.get('source_row') is not None:
+                        provenance[target][field].setdefault('duplicate_source_rows', []).append(cell['source_row'])
+                continue
             if (key in selected_identities and not output['SampleID'] and not rows[selected_identities[key]]['SampleID']
-                    and rows[selected_identities[key]] != output) or (key in repeat_counts and output not in repeat_rows[key]):
+                    and rows[selected_identities[key]] != output) or key in repeat_counts:
                 # Exact copies fall through to the shared collapse policy below.
                 # Same individual, infection and time with no source sample ID: repeated tests on one day
                 # (e.g. several swabs per day). Keep every test, numbered in source-row order.
                 if key not in repeat_counts:
                     first = selected_identities.pop(key)
                     repeat_rows[key] = [dict(rows[first])]
+                    repeat_index[key] = [first]
                     repeat_sources[key] = [provenance[first]['BiomarkerQuantity']['source_row']]
                     _number_repeat(rows[first], provenance[first], plan.study_id, 1)
                     selected_identities[identity(rows[first])] = first
                     repeat_counts[key] = 1
                 repeat_rows[key].append(dict(output))
+                repeat_index[key].append(len(rows))
                 repeat_sources[key].append(index)
                 repeat_counts[key] += 1
                 _number_repeat(output, evidence, plan.study_id, repeat_counts[key])

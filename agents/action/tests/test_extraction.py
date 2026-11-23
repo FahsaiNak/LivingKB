@@ -292,3 +292,13 @@ def test_days_from_a_date_index_header_is_accepted_with_review_warnings(extracti
     assert [r['TimeDays'] for r in result['rows']] == ['0', '1', '0', '2']
     warnings = ' '.join(result['report']['warnings'])
     assert "inferred from the time column header 'TestDateIndex'" in warnings and 'reference event not stated' in warnings
+
+
+
+def test_exact_copy_of_a_numbered_repeat_collapses_into_it(extraction_case):
+    case = _rewrite(extraction_case, b'id,hours,load\na,0,40\na,0,39\na,0,40\na,24,15\nb,0,22\nb,24,25\nb,48,26\n')
+    result = run(case)
+    a0 = [r for r in result['rows'] if r['IndivID'] == 'a' and r['TimeDays'] == '0']
+    assert [(r['SampleID'], r['BiomarkerQuantity']) for r in a0] == [('a_0_0_1', '40'), ('a_0_0_2', '39')]
+    first = result['rows'].index(a0[0])
+    assert result['provenance'][first]['BiomarkerQuantity'].get('duplicate_source_rows') == [4]
