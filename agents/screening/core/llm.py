@@ -194,9 +194,16 @@ class OpenAILLM:
         with _inference_lock:
             return self._complete(role, paper_id, system, user, schema, temperature, tier, images)
 
+    _TRIES = 3
+
     def _complete(self, role, paper_id, system, user, schema, temperature, tier, images=None):
         model = self.cfg.model_for(role, tier)
-        # A text block plus any images, as OpenAI vision content parts.
+        # OpenAI's non-strict json_schema is only a hint (strict mode would need
+        # additionalProperties:false and every field required on every object, which these
+        # screening schemas do not have). So also state the schema in the prompt -- as the
+        # Ollama backend does -- and validate required top-level fields, retrying with a
+        # corrective nudge. This stops the model from silently omitting required keys.
+        system = system + "\n\nReturn one complete JSON object matching this schema:\n" + json.dumps(schema)
         content = [{"type": "text", "text": user}]
         for img in (images or []):
             data = img if isinstance(img, str) else __import__("base64").b64encode(img).decode()
@@ -212,26 +219,38 @@ class OpenAILLM:
         if not reasoning:
             kwargs["temperature"] = temperature
         kwargs["max_completion_tokens" if reasoning else "max_tokens"] = self.cfg.num_predict
+        required = list(schema.get("required") or [])
         last = None
-        for attempt in range(2):  # one retry on malformed/truncated JSON, mirroring OllamaLLM
+        for attempt in range(self._TRIES):
             t0 = time.time()
             try:
                 resp = self.client.chat.completions.create(**kwargs)
             except Exception as exc:  # network / API error
-                if attempt:
+                if attempt == self._TRIES - 1:
                     raise LLMBackendError(f"{role}: model {model} OpenAI call failed: {exc}") from exc
                 last = exc
                 continue
             self._tally(model, resp, time.time() - t0)
             text = resp.choices[0].message.content or ""
             try:
-                return json.loads(text)
+                out = json.loads(text)
             except json.JSONDecodeError as e:
                 last = e
-                if attempt == 0 and resp.choices[0].finish_reason == "length":
-                    kwargs["max_completion_tokens" if reasoning else "max_tokens"] = self.cfg.num_predict * 2
+                if resp.choices[0].finish_reason == "length":
+                    kwargs["max_completion_tokens" if reasoning else "max_tokens"] *= 2
                 continue
-        raise LLMError(f"{role}: model {model} returned invalid JSON twice: {last}")
+            missing = [k for k in required if k not in out]
+            if missing:
+                last = KeyError(missing[0])
+                # Nudge the model to include the omitted required field(s) and retry.
+                messages.append({"role": "assistant", "content": text})
+                messages.append({"role": "user",
+                                 "content": f"Your JSON omitted required field(s): {missing}. "
+                                            f"Return the COMPLETE JSON object with every required field."})
+                continue
+            return out
+        raise LLMError(f"{role}: model {model} failed to return valid schema-complete JSON "
+                       f"after {self._TRIES} tries: {last!r}")
 
     def _tally(self, model, resp, seconds):
         with self.lock:
