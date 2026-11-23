@@ -331,6 +331,13 @@ def verifier(state, ctx):
     coverage = state.get("data_coverage") if kb_enabled(ctx) else creation_coverage()
     access_check = remaining_access(access_check, state.get("data_provenance", {}), coverage or {})
     label, rule, deciding = derive_label(_values(state["facts"]), necessary, coverage)
+    waived = []
+    if label in {"NA", "MO"}:
+        # An exclusion rests only on its deciding fact (e.g. in_domain for R1, empirical for R2).
+        # Gaps in other facts -- such as an unstated data absence -- cannot change the label,
+        # so they must not block the Critic or force re-plans.
+        waived = [u for u in unsupported if u["fact"] not in deciding]
+        unsupported = [u for u in unsupported if u["fact"] in deciding]
     if label not in {"NA", "MO", "DAI"} and not any(
             u['fact'] in {'in_domain', 'empirical', 'granularity'} for u in unsupported):
         unsupported.extend({"fact": "access", "reason": reason} for reason in access_check['issues'])
@@ -356,6 +363,8 @@ def verifier(state, ctx):
     msg = f"label {label} ({rule})"
     if unsupported:
         msg += "; UNSUPPORTED " + "; ".join(f"{u['fact']}: {u['reason']}" for u in unsupported)
+    if waived:
+        msg += "; not deciding this exclusion: " + ", ".join(sorted({u['fact'] for u in waived}))
     return {"necessary": necessary, "identifier_assignments": assignments,
             "check_results": checks, "data_coverage":coverage, "missing_fields": missing_fields, "data_access": access_check, "unsupported": unsupported, "label": label, "rule": rule, "deciding": deciding,
             **_done("verifier", msg)}

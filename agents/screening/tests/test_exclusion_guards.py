@@ -94,3 +94,51 @@ def test_study_design_sentences_describe_aggregate_data():
     paper = {'text': '## Results\nThe studies we included in the meta-analysis had a moderate risk of bias.\n'}
     quote = [{'quote': 'The studies we included in the meta-analysis had a moderate risk of bias.'}]
     assert exclusion_issue('granularity', 'aggregate', quote, paper, {}) is None
+
+
+def _excluding_state(facts):
+    from core.schema import FACT_OWNER
+    from core.steps import init_state
+    from core.tools import ToolBox
+    from core.paper import load_paper
+    box = ToolBox(load_paper('p3'), 'locator', 0)
+    call = box.call('read_section', {'name': 'Data availability'})
+    state = init_state('p3')
+    state.update(tool_log=box.calls, inspection={'status': 'complete', 'previews': []},
+                 necessary={}, unresolved=[])
+    state['facts'] = {k: {'value': v, 'owner': FACT_OWNER[k],
+                          'evidence': [{'tool_call_id': call['id']}] if q is None else [{'quote': q}]}
+                      for k, (v, q) in facts.items()}
+    return state
+
+
+def test_unstated_data_absence_does_not_block_an_exclusion_it_does_not_decide():
+    # Holmdahl 2021: in_domain=no decides R1; data_exists=no (no explicit statement) used to force
+    # re-plans until the gate turned the exclusion into DME without the Critic ever reviewing it.
+    from types import SimpleNamespace
+    from config import Config
+    from core.steps import after_verifier, verifier
+    state = _excluding_state({
+        'in_domain': ('no', 'We develop a target-cell-limited model of influenza infection and estimate the viral clearance rate.'),
+        'empirical': ('model_only', 'No new samples were collected for this work.'),
+        'granularity': ('unknown', 'Parameters were estimated with a hierarchical Bayesian approach.'),
+        'data_exists': ('no', None), 'access': ('unknown', None), 'kb_relation': ('new', None)})
+    update = verifier(state, SimpleNamespace(cfg=Config()))
+    assert update['label'] == 'NA' and update['rule'].startswith('R1')
+    assert update['unsupported'] == []
+    assert 'not deciding this exclusion: data_exists' in update['trace'][0]
+    assert after_verifier({**state, **update}, Config()) == 'critic'
+
+
+def test_an_unsupported_deciding_fact_still_blocks_the_exclusion():
+    from types import SimpleNamespace
+    from config import Config
+    from core.steps import verifier
+    state = _excluding_state({
+        'in_domain': ('no', 'A sentence that this paper never contains.'),
+        'empirical': ('model_only', 'No new samples were collected for this work.'),
+        'granularity': ('unknown', 'Parameters were estimated with a hierarchical Bayesian approach.'),
+        'data_exists': ('no', None), 'access': ('unknown', None), 'kb_relation': ('new', None)})
+    update = verifier(state, SimpleNamespace(cfg=Config()))
+    assert update['label'] == 'DME'
+    assert [u['fact'] for u in update['unsupported']] == ['in_domain']
