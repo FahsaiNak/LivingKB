@@ -259,12 +259,13 @@ class OpenAILLM:
         kwargs["max_completion_tokens" if reasoning else "max_tokens"] = self.cfg.num_predict
         required = list(schema.get("required") or [])
         last = None
+        parsed = None  # most recent well-formed JSON, even if a required field is missing
         for attempt in range(self._TRIES):
             t0 = time.time()
             try:
                 resp = self.client.chat.completions.create(**kwargs)
             except Exception as exc:  # network / API error
-                if attempt == self._TRIES - 1:
+                if attempt == self._TRIES - 1 and parsed is None:
                     raise LLMBackendError(f"{role}: model {model} OpenAI call failed: {exc}") from exc
                 last = exc
                 continue
@@ -277,18 +278,23 @@ class OpenAILLM:
                 if resp.choices[0].finish_reason == "length":
                     kwargs["max_completion_tokens" if reasoning else "max_tokens"] *= 2
                 continue
+            parsed = out
             missing = [k for k in required if k not in out]
-            if missing:
+            if missing and attempt < self._TRIES - 1:
                 last = KeyError(missing[0])
-                # Nudge the model to include the omitted required field(s) and retry.
+                # Best-effort nudge to include the omitted required field(s), then retry.
                 messages.append({"role": "assistant", "content": text})
                 messages.append({"role": "user",
                                  "content": f"Your JSON omitted required field(s): {missing}. "
                                             f"Return the COMPLETE JSON object with every required field."})
                 continue
             return out
-        raise LLMError(f"{role}: model {model} failed to return valid schema-complete JSON "
-                       f"after {self._TRIES} tries: {last!r}")
+        # JSON parsed at least once: return it even if a field is still missing. The callers
+        # read fields defensively (e.g. out.get("sources", [])), matching the Ollama backend,
+        # which never enforced required fields. Only a total parse failure is fatal.
+        if parsed is not None:
+            return parsed
+        raise LLMError(f"{role}: model {model} returned no valid JSON after {self._TRIES} tries: {last!r}")
 
     def _tally(self, model, resp, seconds):
         with self.lock:
