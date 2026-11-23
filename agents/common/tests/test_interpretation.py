@@ -104,3 +104,12 @@ def test_values_are_canonicalized_to_the_kb_vocabulary():
     c = context(); c['bindings']['Units']['value'] = 'Ct (cycle threshold)'
     assert canonicalize_values(c)['bindings']['Units']['value'] == 'Ct'
     assert c['bindings']['Units']['value'] == 'Ct (cycle threshold)'   # input not mutated
+
+
+def test_generic_people_words_state_human_unless_animals_are_described():
+    from agents.common.vocabulary import supporting_term
+    assert supporting_term('IndivSpecies', 'Human', 'Participants provided daily anterior nasal swabs.') == 'Participants'
+    assert supporting_term('IndivSpecies', 'Human', 'Patients were sampled every other day.') == 'Patients'
+    assert supporting_term('IndivSpecies', 'Human', 'Each cow (patient) was sampled daily.') is None
+    assert supporting_term('IndivSpecies', 'Human', 'Patients were sampled daily.', context_text='Dairy herd in Texas') is None
+    assert supporting_term('IndivSpecies', 'Human', 'Healthy human volunteers were inoculated.') == 'human'

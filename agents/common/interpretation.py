@@ -167,7 +167,8 @@ def assess(context, source, paper, aliases=None):
         if 'value' in binding and not exact(binding['quote'],paper):
             issues.append(f'fields.{field}: exact paper evidence missing')
         elif 'value' in binding and not supporting_term(field, canonical_value(field, binding['value'], aliases),
-                                                        binding['quote'], aliases):
+                                                        binding['quote'], aliases,
+                                                        context.get('cohort', '') + ' ' + context.get('cohort_quote', '')):
             issues.append(f'fields.{field}: quote does not state the value')
     header_time = context.get('time_quote_source')=='table_header' and context['time_quote']==(source.get('columns') or {}).get('time')
     if context['time_unit']=='unknown' or not context['time_anchor'].strip() or not (header_time or exact(context['time_quote'],paper)):

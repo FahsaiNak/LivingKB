@@ -40,11 +40,29 @@ def canonical_value(field, value, aliases=None):
     return value
 
 
-def supporting_term(field, value, quote, aliases=None):
-    """The text in `quote` that states `value` (or one of its aliases), or None."""
+# Generic words for people ('participants', 'patients') state Human only when the same text does
+# not describe animals: a veterinary study also has patients and participants.
+GENERIC_HUMAN = {'participants', 'participant', 'patients', 'patient', 'volunteers', 'volunteer',
+                 'persons', 'adults', 'children'}
+ANIMAL_TERMS = re.compile(
+    r'(?i)\b(?:animals?|cows?|cattle|calf|calves|bovine|heifers?|ferrets?|mice|mouse|murine|rats?|hamsters?|'
+    r'guinea pigs?|macaques?|monkeys?|primates?|pigs?|swine|piglets?|sheep|goats?|horses?|equine|dogs?|canine|'
+    r'cats?|feline|chickens?|poultry|ducks?|birds?|avian|bats?|mosquito(?:es)?|ticks?|deer|mink|camels?|'
+    r'veterinar\w*|livestock|herds?|flocks?)\b')
+
+
+def supporting_term(field, value, quote, aliases=None, context_text=''):
+    """The text in `quote` that states `value` (or one of its aliases), or None.
+
+    A generic people word supports IndivSpecies=Human only if neither the quote nor
+    `context_text` (e.g. the cohort description) mentions animals."""
     values = (semantic_aliases() if aliases is None else aliases).get(field, {})
     for term in [value, *values.get(value, [])]:
         match = re.search(_pattern(term), quote, re.I)
-        if match:
-            return quote[match.start():match.end()]
+        if not match:
+            continue
+        if field == 'IndivSpecies' and value == 'Human' and term.casefold() in GENERIC_HUMAN \
+                and ANIMAL_TERMS.search(quote + ' ' + (context_text or '')):
+            continue
+        return quote[match.start():match.end()]
     return None
