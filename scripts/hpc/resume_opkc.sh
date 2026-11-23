@@ -17,7 +17,7 @@
 #   PROVIDED_BY  name recorded as the PDF provider                        (required)
 #   VERSION      default declared version for every PDF                   (default: published)
 #   PDF_DIR      folder of PDFs named <paper_id>.pdf (default: desk/uploads)
-#   RUN_NAME     run dir under desk/runs                     (default: opkc_all)
+#   RUN_NAME     run dir under desk/runs                     (default: config.json; otherwise specify the prepared run)
 #   MODE         ollama; must match the original run             (default: ollama)
 #   SCREEN       1 = also queue screening after preparation               (default: 1)
 #   SUBMIT_ONLY  1 = only run submit-dir, do not queue any Slurm jobs     (default: 0)
@@ -27,9 +27,11 @@ set -euo pipefail
 
 REPO=/scratch/alpine/fana6609/ai-agents/LivingKB
 PY="$REPO/.venv/bin/python"
+source "$REPO/scripts/workflow_defaults.sh"
 INBOX="$REPO/desk/inbox"
-export RUN_NAME=${RUN_NAME:-opkc_all}
-export MODE=${MODE:-ollama}
+export RUN_NAME=${RUN_NAME:-$WORKFLOW_RUN_NAME}
+: "${RUN_NAME:?set RUN_NAME or execution.run_name to the prepared run name}"
+export MODE=${MODE:-$WORKFLOW_MODE}
 VERSION=${VERSION:-published}
 PDF_DIR=${PDF_DIR:-$REPO/desk/uploads}
 SCREEN=${SCREEN:-1}

@@ -1,6 +1,7 @@
 """Demo settings. Models are the small local set from the design spec."""
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
+import sys
 
 from dotenv import load_dotenv
 
@@ -9,38 +10,36 @@ from dotenv import load_dotenv
 load_dotenv(Path(__file__).resolve().parents[2] / '.env', override=False)
 
 
-@dataclass
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from KB.opkc import runtime
+
+
+@dataclass(init=False)
 class Config:
-    backend: str = 'ollama'
-    # tier -> role -> model tag. The Router picks the tier once per paper
-    # ("model router in the harness"). The Critic is always a different family
-    # from the Reader in the same tier.
-    models: dict = field(default_factory=lambda: {
-        "small": {
-            "router": "qwen3:8b", "planner": "qwen3:14b", "librarian": "qwen3:8b",
-            "reader": "qwen3:14b", "locator": "qwen3:8b",
-            "critic": "gpt-oss:20b", "figure_inspector": "qwen3.8:latest",
-        },
-        "large": {
-            "router": "qwen3:8b", "planner": "qwen3:14b", "librarian": "qwen3:8b",
-            "reader": "qwen3.6:27b", "locator": "qwen3:14b",
-            "critic": "gpt-oss:20b", "figure_inspector": "qwen3.8:latest",
-        },
-    })
-    # "tier" selects resources only; "off" uses default_tier. Both run the full loop.
-    router_mode: str = "tier"
-    tiering: bool = True             # let the Router pick small/large models
-    default_tier: str = "small"      # used when tiering is off
-    max_inspection_previews: int = 6
-    max_followup_previews: int = 4
-    max_source_reviews: int = 12
-    max_mapping_attempts: int = 2
-    max_replans: int = 2             # spec hard cap
-    max_react_steps: int = 8         # ReAct tool steps per evidence agent
-    defend_steps: int = 3            # tool steps an owner may take to answer the Critic
-    num_ctx: int = 16384             # section-aware search keeps prompts short
-    critic_num_ctx: int = 65536      # Critic receives the full paper plus evidence
-    num_predict: int = 2048          # bound each structured response
+    backend: str
+    models: dict
+    router_mode: str
+    tiering: bool
+    default_tier: str
+    max_inspection_previews: int
+    max_followup_previews: int
+    max_source_reviews: int
+    max_mapping_attempts: int
+    max_replans: int
+    max_react_steps: int
+    defend_steps: int
+    num_ctx: int
+    critic_num_ctx: int
+    num_predict: int
+
+    def __init__(self, **overrides):
+        values = runtime.load()['screening']
+        unknown = overrides.keys() - values.keys()
+        if unknown:
+            raise TypeError(f'Unknown screening settings: {sorted(unknown)}')
+        for name, value in (values | overrides).items():
+            setattr(self,name,value)
+        self.__post_init__()
 
     def __post_init__(self):
         if self.backend != 'ollama':

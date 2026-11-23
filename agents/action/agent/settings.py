@@ -28,7 +28,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from KB.opkc import store
+from KB.opkc import store, runtime
 
 # >>> NEW: pick up a .env file if python-dotenv is installed (keeps API keys out of the shell history)
 try:
@@ -68,8 +68,12 @@ def corpus_dir():
 
 # >>> NEW: provider / model / key / url, per role ("main" = agent + proposer, "verifier")
 def provider(role="main") -> str:
-    p = os.environ.get("KB_VERIFIER_PROVIDER") if role == "verifier" else None
-    p = (p or os.environ.get("KB_PROVIDER", "ollama")).strip().lower()
+    config = runtime.load()['action']
+    if role=='verifier':
+        p = os.environ.get('KB_VERIFIER_PROVIDER') or config['verifier_provider'] or provider('main')
+    else:
+        p = os.environ.get('KB_PROVIDER') or config['provider']
+    p = p.strip().lower()
     if p not in PROVIDERS:
         raise ValueError(f"Unknown provider {p!r}. Use one of: {', '.join(PROVIDERS)}.")
     return p
@@ -81,11 +85,17 @@ def _same_as_main(role) -> bool:
 
 # >>> CHANGED: was `os.environ.get("KB_MODEL", "qwen3:4b")`; default now depends on the provider
 def model_name(role="main") -> str:
-    if role == "verifier" and os.environ.get("KB_VERIFIER_MODEL"):
-        return os.environ["KB_VERIFIER_MODEL"]
-    if _same_as_main(role) and os.environ.get("KB_MODEL"):
-        return os.environ["KB_MODEL"]
-    return DEFAULT_MODELS[provider(role)]
+    config = runtime.load()['action']
+    if role=='verifier':
+        if os.environ.get('KB_VERIFIER_MODEL'):
+            return os.environ['KB_VERIFIER_MODEL']
+        if config['verifier_model'] and provider(role)==(config['verifier_provider'] or config['provider']):
+            return config['verifier_model']
+        if _same_as_main(role):
+            return model_name('main')
+    elif os.environ.get('KB_MODEL'):
+        return os.environ['KB_MODEL']
+    return config['model'] if provider(role)==config['provider'] else DEFAULT_MODELS[provider(role)]
 
 
 def _file_key(p):
@@ -111,24 +121,44 @@ def api_key(role="main"):
 
 
 def base_url(role="main"):
-    if role == "verifier" and os.environ.get("KB_VERIFIER_BASE_URL"):
-        return os.environ["KB_VERIFIER_BASE_URL"]
-    return os.environ.get("KB_BASE_URL") if _same_as_main(role) else None
+    config = runtime.load()['action']
+    if role=='verifier':
+        if os.environ.get('KB_VERIFIER_BASE_URL'):
+            return os.environ['KB_VERIFIER_BASE_URL']
+        if config['verifier_base_url']:
+            return config['verifier_base_url']
+        return base_url('main') if _same_as_main(role) else None
+    if os.environ.get('KB_BASE_URL'):
+        return os.environ['KB_BASE_URL']
+    if provider(role)=='ollama':
+        return os.environ.get('OLLAMA_HOST') or config['base_url'] or runtime.ollama_host()
+    return config['base_url']
 
 
 def num_ctx() -> int:
-    return int(os.environ.get("KB_NUM_CTX", "16384"))
+    return int(os.environ.get("KB_NUM_CTX", runtime.load()["action"]["num_ctx"]))
 
 
 def max_rows_per_target() -> int:
-    return int(os.environ.get("KB_MAX_ROWS_PER_TARGET", "1000"))
+    return int(os.environ.get("KB_MAX_ROWS_PER_TARGET", runtime.load()["action"]["max_rows_per_target"]))
 
 
 def num_predict() -> int:
-    return int(os.environ.get("KB_NUM_PREDICT", "2048"))
+    return int(os.environ.get("KB_NUM_PREDICT", runtime.load()["action"]["num_predict"]))
 
 
 def reasoning():
     """False switches a model's 'thinking' off (long hidden reasoning is slow and heavy);
     None leaves the model's own default. Ollama only."""
-    return None if os.environ.get("KB_REASONING", "off").lower() in ("default", "on", "auto") else False
+    return None if os.environ.get("KB_REASONING", runtime.load()["action"]["reasoning"]).lower() in ("default", "on", "auto") else False
+
+
+def effective_config():
+    """Serializable run settings; credential values are deliberately excluded."""
+    config = runtime.load()['action']
+    return {**config, 'provider':provider(), 'model':model_name(),
+            'verifier_provider':provider('verifier'), 'verifier_model':model_name('verifier'),
+            'base_url':base_url(), 'verifier_base_url':base_url('verifier'),
+            'num_ctx':num_ctx(), 'num_predict':num_predict(),
+            'max_rows_per_target':max_rows_per_target(),
+            'reasoning':os.environ.get('KB_REASONING',config['reasoning'])}

@@ -9,6 +9,7 @@ import run_desk as cli
 @pytest.fixture
 def invoke(monkeypatch,tmp_path):
     monkeypatch.setattr(cli,'DESK',tmp_path/'desk')
+    monkeypatch.setenv('LIVINGKB_CONFIG',str(cli.runtime.DEFAULT))
     monkeypatch.setattr(cli,'RetrievalTools',lambda *args:SimpleNamespace(prepare=None))
     monkeypatch.setattr(cli,'run_desk',lambda *args,**kwargs:[])
     monkeypatch.setattr('scripts.desk_status.write_status',lambda *args:None)
@@ -60,3 +61,27 @@ def test_screening_rejects_removed_hosted_mode(invoke,capsys):
         invoke('--mode','hybrid')
     assert error.value.code==2
     assert "choose from 'ollama'" in capsys.readouterr().err
+
+
+def test_custom_config_models_and_cli_execution_overrides(invoke,tmp_path):
+    import json
+    custom=tmp_path/'custom.json'
+    custom.write_text(json.dumps({'screening':{'models':{'small':{'reader':'my-reader'}},'num_ctx':8192},
+        'retrieval':{'max_datasets':7},'execution':{'run_name':'from-config','interactive':True}}))
+    runs=invoke('--config',str(custom),'--run-name','from-cli','--no-interactive')
+    saved=json.loads((runs/'from-cli/reports/run_configuration.json').read_text())
+    assert saved['screening']['models']['small']['reader']=='my-reader'
+    assert saved['screening']['num_ctx']==8192
+    assert saved['retrieval']['max_datasets']==7
+    assert saved['execution']['interactive'] is False
+    invoke('--config',str(custom),'--run-name','from-cli','--resume','--interactive')
+    custom.write_text(json.dumps({'screening':{'num_ctx':4096}}))
+    with pytest.raises(SystemExit):
+        invoke('--config',str(custom),'--run-name','from-cli','--resume')
+
+
+def test_invalid_config_fails_before_creating_run(invoke,tmp_path):
+    custom=tmp_path/'invalid.json';custom.write_text('{"action":{"num_ctx":0}}')
+    with pytest.raises(SystemExit):
+        invoke('--config',str(custom))
+    assert not (tmp_path/'desk').exists()

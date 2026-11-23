@@ -52,3 +52,18 @@ def test_explicit_empty_target_does_not_inherit_central_coverage(tmp_path):
     deps = make_deps(ROOT / 'domains/opkc.toml', tmp_path / 'inbox', kb_index=kb, verbose=False)
     assert deps.known.lookup('10.1038/s41564-022-01105-z') is None
 
+
+
+def test_user_config_applies_download_caps_before_creating_inbox(tmp_path,monkeypatch):
+    import json
+    import pytest
+    config=tmp_path/'config.json'
+    config.write_text(json.dumps({'retrieval':{'max_datasets':3,'max_dataset_bytes':12345}}))
+    monkeypatch.setenv('LIVINGKB_CONFIG',str(config))
+    kb=tmp_path/'kb.csv';kb.write_text('study_id,doi,title,cohort,status\n')
+    deps=make_deps(ROOT/'domains/opkc.toml',tmp_path/'inbox',kb_index=kb)
+    assert deps.domain.max_datasets==3 and deps.domain.max_dataset_bytes==12345
+    config.write_text('{"retrieval":{"max_datasets":0}}')
+    with pytest.raises(ValueError,match='Invalid workflow configuration'):
+        make_deps(ROOT/'domains/opkc.toml',tmp_path/'not-created',kb_index=kb)
+    assert not (tmp_path/'not-created').exists()

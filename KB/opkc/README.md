@@ -14,6 +14,7 @@ KB and field vocabulary.
 | [interpretation.py](interpretation.py) | Source/cohort interpretation and extraction-readiness checks |
 | [mappings.py](mappings.py) | Shared field-mapping validation |
 | [desk_layout.py](desk_layout.py) | Shared workspace path rules |
+| [runtime.py](runtime.py) | Validated settings from the root configuration, shared by all agents |
 
 ## Refresh derived files
 

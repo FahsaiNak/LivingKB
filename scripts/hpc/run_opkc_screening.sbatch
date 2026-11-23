@@ -7,7 +7,7 @@
 # Papers still missing full text are retried for preparation, then screened if that succeeds.
 #
 # Overrides (export before sbatch, or pass with --export=ALL,VAR=value):
-#   RUN_NAME      output dir name under desk/runs   (default: opkc_all)
+#   RUN_NAME      output dir name under desk/runs   (default: config.json; otherwise specify the prepared run)
 #   MODE          ollama; must match the prepare job
 #                 (default: ollama)
 #   MAX_RESUBMITS times the job requeues itself when walltime runs out     (default: 4)
@@ -15,8 +15,7 @@
 #   REUSE_PREPARATION  earlier run dir; a new RUN_NAME takes its preparation results instead
 #                 of needing run_opkc_prepare.sbatch (e.g. desk/runs/opkc_all)
 #
-# KB mode: CREATION (no --kb-index). KB lookup and the Librarian are skipped, DAI is disabled,
-# coverage is saved as not_assessed.
+# KB coverage and acquisition settings come from config.json.
 #
 # Re-submitting with the same RUN_NAME resumes: completed papers are kept, unresolved ones retried.
 # After any config change use a new RUN_NAME: prepare it first, then screen.
@@ -37,17 +36,19 @@
 set -euo pipefail
 
 REPO=/scratch/alpine/fana6609/ai-agents/LivingKB
+PY="$REPO/.venv/bin/python"
+source "$REPO/scripts/workflow_defaults.sh"
 SCRIPT="$REPO/scripts/hpc/run_opkc_screening.sbatch"
-RUN_NAME=${RUN_NAME:-opkc_all}
-MODE=${MODE:-ollama}
+RUN_NAME=${RUN_NAME:-$WORKFLOW_RUN_NAME}
+: "${RUN_NAME:?set RUN_NAME or execution.run_name to the prepared run name}"
+MODE=${MODE:-$WORKFLOW_MODE}
 MAX_RESUBMITS=${MAX_RESUBMITS:-4}
 RESUBMIT_COUNT=${RESUBMIT_COUNT:-0}
 OUT="$REPO/desk/runs/$RUN_NAME"
-PY="$REPO/.venv/bin/python"
 
 cd "$REPO"
 REUSE_PREPARATION=${REUSE_PREPARATION:-}   # earlier run dir whose preparation is reused as is
-DESK=${DESK:-$REPO/desk/opkc_papers.json}  # opkc_all was created from this list and order
+DESK=${DESK:-$WORKFLOW_PAPERS}
 DESK_ARGS=(); [[ -n "$DESK" ]] && DESK_ARGS=(--desk "$DESK")
 if [[ -n "$REUSE_PREPARATION" && ! -f "$REUSE_PREPARATION/reports/summary.json" ]]; then
     echo "REUSE_PREPARATION=$REUSE_PREPARATION has no reports/summary.json"; exit 1
@@ -89,17 +90,17 @@ MODELS=$("$PY" -c "
 import sys; sys.path.insert(0, 'agents/screening')
 from config import Config
 c = Config(backend='$MODE')
-print(' '.join(sorted({m for t in c.models.values() for m in t.values() if m and '/' not in m})))")
+print(' '.join(sorted({m for t in c.models.values() for m in t.values() if m})))")
 for m in $MODELS; do
     ollama show "$m" >/dev/null 2>&1 || { echo "Missing Ollama model: $m (run 'ollama pull $m')"; exit 1; }
 done
 echo "Local models OK: $MODELS"
 
 # ---- Screening ---------------------------------------------------------------------------
-# Creation mode: deliberately no --kb-index. The run must exist (prepared by
+# KB coverage mode comes from config.json. The run must exist (prepared by
 # run_opkc_prepare.sbatch with the same RUN_NAME and MODE); --resume requires the saved run
 # config to match (same MODE and config.py).
-ARGS=(agents/screening/run_desk.py --mode "$MODE" --output "$OUT" "${DESK_ARGS[@]}")
+ARGS=(agents/screening/run_desk.py --mode "$MODE" --output "$OUT" "${DESK_ARGS[@]}" --no-interactive)
 [[ -f "$OUT/reports/run_configuration.json" ]] && ARGS+=(--resume)
 [[ -n "$REUSE_PREPARATION" ]] && ARGS+=(--reuse-preparation "$REUSE_PREPARATION")
 export PYTHONUNBUFFERED=1

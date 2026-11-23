@@ -12,6 +12,7 @@ from agent.models import (
 class AgentState(TypedDict, total=False):
 
     # Input
+    workflow_configuration: dict
     paper_path: str
     source_mapping_id: str | None
     paper_text: str

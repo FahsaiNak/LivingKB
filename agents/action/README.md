@@ -64,6 +64,16 @@ To replay an interrupted KB application, use
 
 ## Models and storage
 
+[The shared configuration](../../config.json) defines the planner/verifier models,
+inference parameters, retry budget and tool limit. A null verifier selection
+inherits the main model/provider. Pass `--config PATH` before the subcommand for
+custom JSON overrides, or set `LIVINGKB_CONFIG` for scripts. Explicit model flags
+and existing environment settings override configuration defaults.
+
+`execution.interactive` supplies the default for action review. Use
+`--interactive` or `--no-interactive` to select the behavior explicitly.
+
+
 | Setting | Default or use |
 | --- | --- |
 | `KB_PROVIDER`, `KB_MODEL` | `ollama`, `qwen3:4b`; providers also include OpenAI and Anthropic |
@@ -82,11 +92,12 @@ python run_maintenance.py --provider ollama --model qwen3:8b \
 [settings.py](agent/settings.py) resolves model/environment settings and
 [the shared KB](../../KB/opkc/README.md) defines the schema and authoritative target.
 
-Proposal/checkpoint files, the run's action-status report, and KB application
+Effective configuration reports, proposal/checkpoint files, action status and KB application
 journals are **generated during execution** and are absent initially. Successful
 applications retain before/after snapshots, the approved plan and a receipt in
-an application-specific journal beside the target CSV. Status is written to the
-screening run's reports folder. [The writer](agent/database.py) locks the target
+an application-specific journal beside the target CSV. Status and per-attempt configuration reports are written to the
+screening run's reports folder. Older flat inputs retain their existing report
+location. API-key values are excluded from saved configuration. [The writer](agent/database.py) locks the target
 and checks the approved KB, schema and source hashes before replacing the CSV.
 
 ## Portable evidence

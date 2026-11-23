@@ -5,6 +5,12 @@ This is the shared curator workspace for retrieval, screening and action. The
 
 ## Paper list
 
+[config.json](../config.json) selects the default paper list and optional run
+name, terminal interaction, offline acquisition and creation mode. Command-line
+options override those execution defaults. Use `--no-interactive` to disable
+terminal prompts when the configuration enables them.
+
+
 [opkc_papers.json](opkc_papers.json) is the default input, with 134 paper entries.
 Edit its `papers` array to select what to process:
 

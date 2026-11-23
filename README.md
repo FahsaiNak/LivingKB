@@ -44,9 +44,45 @@ python -m pip install -r agents/retrieval/requirements.lock \
   -r agents/screening/requirements.txt -r agents/action/requirements-dev.txt
 ```
 
-Start Ollama and make the models listed in [screening configuration](agents/screening/config.py)
-available. The action default is `qwen3:4b`; its model can be selected independently.
+Start Ollama and make the models listed in [config.json](config.json) available.
+The action default is `qwen3:4b`; its model can be selected independently.
 Screening uses local Ollama models and requires no API key.
+
+## Configure models and workflow parameters
+
+Edit [config.json](config.json). All three agents and the launchers read this
+file by default, regardless of the agent's working directory.
+
+| Section | Settings |
+| --- | --- |
+| `ollama` | Shared inference host |
+| `screening` | Models for each role/tier, context and output sizes, inspection and recovery budgets |
+| `action` | Planner/provider, verifier model/provider, context/output sizes, retries and tool limits |
+| `retrieval` | Download size, file-count and source-discovery limits |
+| `execution` | Paper list, optional run name, interactive mode, offline acquisition and creation mode |
+
+For example, change `screening.models.small.reader` for the small-tier Reader,
+or `action.model` for action planning. A null action verifier model/provider
+inherits the main selection. Set `execution.interactive` to `true` to enable
+terminal interaction by default. Explicit `--interactive` or `--no-interactive`
+options override it; Slurm jobs always disable terminal questions.
+
+To use a separate curator-created file, pass `--config PATH` to any agent command
+(before the subcommand for action). It can contain just the settings to override;
+remaining values come from the root configuration. Scripts also accept the
+`LIVINGKB_CONFIG` environment variable pointing to an absolute configuration path.
+Relative paper-list paths in the JSON are resolved from the repository root.
+
+Precedence is explicit command-line options, then existing environment overrides
+such as `OLLAMA_HOST` and `KB_MODEL`, then the JSON configuration. Unknown settings,
+invalid limits and credential fields are rejected before execution. Keep any
+provider credentials in environment variables.
+
+Screening records its effective models, limits, host and execution options in the
+run configuration report. Resume requires compatible model, retrieval and KB
+settings; terminal interaction and offline acquisition may change. Each action
+attempt saves a separate effective-configuration report and retains it in its
+checkpoint/proposal, without API-key values.
 
 ## Run the workflow step by step
 
@@ -188,15 +224,16 @@ runs, caches and credentials stay outside Git.
 ## Local and cluster launchers
 
 [The one-paper launcher](scripts/run_opkc_paper.sh) runs preparation, screening
-and action locally. It defaults to one Ke et al. paper and a local model override;
-read its settings before use. Set `RUN_NAME` for a custom run folder and
-`LOCAL_MODELS=0` to use screening's normal model configuration.
+and action locally. It defaults to one Ke et al. paper and uses the shared model
+configuration. Set `RUN_NAME` for a custom run folder and `INTERACTIVE=1` for
+terminal screening questions and action approval.
 
 [Cluster launchers](scripts/hpc/) run preparation, screening and PDF submission
 with Slurm. They contain site-specific repository paths, accounts, partitions and
 Ollama locations; adapt those settings before submitting. Set the same `RUN_NAME`
-and `MODE` for preparation and screening. These wrappers default to `opkc_all`,
-whereas the Python screening command defaults to a date-time name.
+and `MODE` for preparation and screening. Preparation can generate a date-time
+name; screening and resume must be given that same name through `RUN_NAME` or
+`execution.run_name`. Set `RUN_NAME` before chaining jobs so both use one run.
 
 See [the agent overview](agents/README.md) for stage handoffs.
 

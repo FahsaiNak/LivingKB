@@ -31,6 +31,11 @@ concrete changes before the authoritative CSV is updated.
 
 ## Execute
 
+[config.json](../config.json) supplies the shared models, inference settings,
+execution defaults and retrieval limits. All launchers use it. Agent commands
+accept `--config PATH` for custom overrides; scripts accept `LIVINGKB_CONFIG`.
+
+
 After [installing dependencies and configuring models](../README.md#setup), run
 from the repository root:
 

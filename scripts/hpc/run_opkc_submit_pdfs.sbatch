@@ -21,6 +21,8 @@
 
 set -euo pipefail
 REPO=/scratch/alpine/fana6609/ai-agents/LivingKB
+PY="$REPO/.venv/bin/python"
+source "$REPO/scripts/workflow_defaults.sh"
 INBOX="$REPO/desk/inbox"
 LOG="$REPO/outputs/submit-dir-$(date +%Y%m%dT%H%M%S).json"
 cd "$REPO"

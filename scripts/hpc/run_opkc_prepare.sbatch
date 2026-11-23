@@ -8,11 +8,11 @@
 #   #           sbatch --dependency=afterok:$jid scripts/hpc/run_opkc_screening.sbatch
 #
 # Overrides (export before sbatch, or --export=ALL,VAR=value):
-#   RUN_NAME  output dir under desk/runs                       (default: opkc_all)
+#   RUN_NAME  output dir under desk/runs                       (default: config.json; otherwise specify the prepared run)
 #   MODE      ollama. MUST match the screening job: the run's saved
 #             configuration (models, backend, KB mode) is checked on resume (default: ollama)
 #
-# KB mode: CREATION (no --kb-index). Re-submitting retries failed preparations and keeps the rest.
+# Re-submitting retries failed preparations and keeps the rest.
 # Papers with no retrievable full text become awaiting_full_text; supply PDFs with
 #   .venv/bin/python agents/retrieval/tool.py requests --inbox desk/inbox
 
@@ -30,18 +30,19 @@
 set -euo pipefail
 
 REPO=/scratch/alpine/fana6609/ai-agents/LivingKB
-RUN_NAME=${RUN_NAME:-opkc_all}
-MODE=${MODE:-ollama}
-OUT="$REPO/desk/runs/$RUN_NAME"
 PY="$REPO/.venv/bin/python"
+source "$REPO/scripts/workflow_defaults.sh"
+RUN_NAME=${RUN_NAME:-${WORKFLOW_RUN_NAME:-$(date -u +%Y-%m-%d_%H-%M-%S_UTC)}}
+MODE=${MODE:-$WORKFLOW_MODE}
+OUT="$REPO/desk/runs/$RUN_NAME"
 export PYTHONUNBUFFERED=1
 
 cd "$REPO"
 echo "[$(date)] job $SLURM_JOB_ID on $(hostname); prepare run=$RUN_NAME mode=$MODE"
 
-# Creation mode: deliberately no --kb-index.
-DESK=${DESK:-desk/opkc_papers.json}   # opkc_all was created from this list and order
-ARGS=(agents/screening/run_desk.py --prepare-only --mode "$MODE" --output "$OUT" --desk "$DESK")
+# KB coverage mode comes from config.json.
+DESK=${DESK:-$WORKFLOW_PAPERS}
+ARGS=(agents/screening/run_desk.py --prepare-only --mode "$MODE" --output "$OUT" --desk "$DESK" --no-interactive)
 [[ -f "$OUT/reports/run_configuration.json" ]] && ARGS+=(--resume)
 
 echo "[$(date)] ${PY} ${ARGS[*]}"

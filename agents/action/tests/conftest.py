@@ -114,6 +114,7 @@ def live_output(tmp_path_factory):
     work = tmp_path_factory.mktemp("live") / "agents" / "screening"
     central = work.parents[1] / "KB/opkc"
     central.mkdir(parents=True)
+    shutil.copy(project.parents[1]/'config.json',work.parents[1]/'config.json')
     shutil.copy(project.parents[1] / "KB/opkc/schema.json", central / "schema.json")
     for helper in (project.parents[1]/'KB/opkc').glob('*.py'):
         shutil.copy(helper,central/helper.name)

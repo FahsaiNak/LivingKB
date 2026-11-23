@@ -15,7 +15,8 @@ links to. It uses deterministic Python, not a chat model. Screening invokes
 
 [preparation.py](core/preparation.py) handles preparation, while
 [data_graph.py](data_graph.py) runs acquisition. [The OPKC domain settings](domains/opkc.toml)
-configure scope, shared KB lookup and download budgets. Screening decides data
+configure scope and shared KB lookup. [config.json](../../config.json) supplies
+shared download budgets. Screening decides data
 relevance and extraction readiness; successful downloading alone does not establish either.
 
 ## Commands
@@ -31,7 +32,9 @@ python agents/retrieval/tool.py submit-dir --provided-by "Your Name" --version p
 
 Each call prints one JSON result. Defaults use the shared desk inbox and upload
 folders. Use `--inbox PATH` or `--cache-dir PATH` for custom locations.
-`--offline` uses cached HTTP responses only; it does not retrieve uncached content.
+`--config PATH` selects custom JSON settings. `--offline` uses cached HTTP
+responses only; `--no-offline` overrides an offline default from configuration.
+No uncached content is retrieved in offline mode.
 
 For one PDF, use `submit-pdf` with `--doi`, `--pdf`, `--provided-by` and
 `--version`. The PDF path must name a curator-supplied file. `submit-dir` matches
@@ -60,7 +63,7 @@ PDF requests are generated under the desk upload area; see [uploads](../../desk/
 Metadata follows [the shared paper contract](../schemas/paper_meta.schema.json).
 
 The data cache is shared across runs, with hash-verified reuse and per-paper
-budgets. Current domain caps include 200 MB per file and 1 GB total per paper;
+budgets. The shipped configuration caps include 200 MB per file and 1 GB total per paper;
 archive extraction has a separate expansion cap. Unsupported or inaccessible
 sources and exhausted budgets remain explicit in the report.
 

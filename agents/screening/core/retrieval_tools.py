@@ -27,8 +27,7 @@ class RetrievalTools:
             command += ['--' + name.replace('_', '-'), value]
         if action=='acquire':
             command.append('--no-report-file')  # the desk saves this run's snapshot
-        if self.offline:
-            command.append('--offline')
+        command.append('--offline' if self.offline else '--no-offline')
         try:
             completed = subprocess.run(command, capture_output=True, text=True, timeout=600)
             result = json.loads(completed.stdout)

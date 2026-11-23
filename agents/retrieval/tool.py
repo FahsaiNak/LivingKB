@@ -3,6 +3,7 @@ import argparse
 import contextlib
 import io
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -11,17 +12,19 @@ from deps import REPO, ROOT, make_deps
 
 DESK = REPO / 'desk'
 from core.preparation import prepare_for_screening
+from KB.opkc import runtime
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('action', choices=['prepare', 'acquire', 'submit-pdf', 'submit-dir', 'requests'])
+    ap.add_argument('--config', type=Path, help='user configuration JSON')
     ap.add_argument('--doi')
     ap.add_argument('--url', help='publisher HTML URL for preparation and data discovery')
     ap.add_argument('--paper-id')
     ap.add_argument('--inbox', default=str(DESK / 'inbox'), help='prepared papers (default: %(default)s)')
     ap.add_argument('--cache-dir', default=str(ROOT / '.cache/http'))
-    ap.add_argument('--offline', action='store_true')
+    ap.add_argument('--offline', action=argparse.BooleanOptionalAction, default=None)
     ap.add_argument('--no-report-file',action='store_true',help='acquire: return the report for the caller to save in its run')
     ap.add_argument('--pdf', help='local full-text PDF supplied by a human')
     ap.add_argument('--provided-by', help='name of the person supplying the PDF')
@@ -34,6 +37,14 @@ def main():
                          'KEY is a filename, filename stem or DOI (repeatable). Default: located '
                          'from the chapter\'s printed page range')
     args = ap.parse_args()
+    try:
+        if args.config:
+            os.environ['LIVINGKB_CONFIG'] = str(args.config.expanduser().resolve())
+        config = runtime.load()
+    except ValueError as exc:
+        ap.error(str(exc))
+    if args.offline is None:
+        args.offline = config['execution']['offline']
     if args.action == 'prepare' and not (args.doi or args.url):
         ap.error('prepare requires --doi or --url')
     if args.action == 'acquire' and not (args.doi or args.paper_id):

@@ -15,7 +15,7 @@ from core.kb import KnownPapers
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 sys.path.insert(0, str(REPO))
-from KB.opkc import store
+from KB.opkc import store, runtime
 
 
 @dataclass
@@ -29,11 +29,11 @@ class Domain:
     max_papers: int = 5
     max_model_requests: int = 40
     min_searches: int = 0
-    max_datasets: int = 256
-    max_dataset_bytes: int = 200_000_000
-    max_total_dataset_bytes: int = 1_000_000_000
-    max_data_sources: int = 128
-    max_data_candidates: int = 512
+    max_datasets: int = field(default_factory=lambda: runtime.load()['retrieval']['max_datasets'])
+    max_dataset_bytes: int = field(default_factory=lambda: runtime.load()['retrieval']['max_dataset_bytes'])
+    max_total_dataset_bytes: int = field(default_factory=lambda: runtime.load()['retrieval']['max_total_dataset_bytes'])
+    max_data_sources: int = field(default_factory=lambda: runtime.load()['retrieval']['max_data_sources'])
+    max_data_candidates: int = field(default_factory=lambda: runtime.load()['retrieval']['max_data_candidates'])
 
     @classmethod
     def load(cls, path):
@@ -67,7 +67,10 @@ class Deps:
 
 def make_deps(domain_path, inbox, cache_dir=None, offline=False, gold_labels=None,
               kb_index=None, verbose=False):
+    config = runtime.load()
     domain = Domain.load(domain_path)
+    for name,value in config['retrieval'].items():
+        setattr(domain,name,value)
     base = Path(domain_path).resolve().parent.parent  # paths in the TOML are relative to retrieval/
     kb = kb_index or (base / domain.kb_index if domain.kb_index else None)
     if kb is not None and Path(kb).resolve() == store.INDEX_PATH:

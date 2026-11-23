@@ -24,6 +24,7 @@ from agent.checks import repair_proposal, validate
 from agent.columns import normalize_proposal
 from agent.database import apply_proposal, compact, kb_columns, select, load_kb
 from KB.opkc.handoff import sha256
+from KB.opkc import runtime
 from agent.intake import proposal_links, screening_context
 from agent.llm import make_chat_model, structured   # >>> NEW
 from agent.models import KBChangeProposal, ValidationResult
@@ -34,7 +35,7 @@ from agent.tools import TOOLS
 from agent.verifier import verify_proposal
 
 MODEL_NAME = settings.model_name()
-MAX_TOOL_STEPS = 8   # tool rounds per attempt (stops endless tool loops)
+MAX_TOOL_STEPS = runtime.load()['action']['max_tool_steps']   # tool rounds per attempt
 PROPOSALS_DIR = Path(os.environ.get("KB_PROPOSALS_DIR", "data/proposals"))
 
 # >>> CHANGED: was a hard-wired ChatOllama(...). Provider, model, key and URL now come from
@@ -496,6 +497,7 @@ def _save_proposal(state, decision) -> str:
     path = PROPOSALS_DIR / f"{name}-{state.get('application_id', 'standalone')}-{decision}.json"
     path.write_text(json.dumps({
         "decision": decision,
+        "workflow_configuration": state.get("workflow_configuration") or settings.effective_config(),
         "screening_record_id": state.get("screening_record_id"),
         "proposal": state["proposal"].model_dump(),
         "verification": state["verification"].model_dump() if state.get("verification") else None,

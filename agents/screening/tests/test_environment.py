@@ -9,11 +9,21 @@ import sys
 import pytest
 
 
+def copy_configuration(tmp_path):
+    repo=tmp_path/'repo'
+    screening=repo/'agents/screening'
+    screening.mkdir(parents=True)
+    source=Path(__file__).resolve().parents[3]
+    for relative in ['config.json','KB/opkc/runtime.py','agents/schemas/workflow_config.schema.json','agents/screening/config.py']:
+        target=repo/relative
+        target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copy(source/relative,target)
+    return screening
+
+
 @pytest.mark.parametrize('exported', [False, True])
 def test_repository_env_is_loaded_from_another_working_directory(tmp_path, exported):
-    screening = tmp_path/'repo/agents/screening'
-    screening.mkdir(parents=True)
-    shutil.copy(Path(__file__).resolve().parents[1]/'config.py', screening/'config.py')
+    screening = copy_configuration(tmp_path)
     (screening.parents[1]/'.env').write_text('OLLAMA_HOST=http://localhost:11435\n')
     outside = tmp_path/'outside'
     outside.mkdir()
@@ -36,7 +46,7 @@ print(json.dumps([os.getenv('OLLAMA_HOST'), asdict(Config())]))
 
 
 def test_config_without_env_file_still_works(tmp_path):
-    shutil.copy(Path(__file__).resolve().parents[1]/'config.py', tmp_path/'config.py')
-    env = dict(os.environ, PYTHONPATH=str(tmp_path))
+    screening = copy_configuration(tmp_path)
+    env = dict(os.environ, PYTHONPATH=str(screening))
     subprocess.run([sys.executable, '-c', 'from config import Config; Config()'],
                    cwd=tmp_path, env=env, check=True)

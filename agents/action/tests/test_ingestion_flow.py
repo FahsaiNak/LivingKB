@@ -51,6 +51,9 @@ def test_nested_run_can_review_and_apply_exact_diff(ingestion_flow):
     assert result.get('__interrupt__') and database.load_kb().empty
     index=json.loads((flow.root/'reports/paper_status_index.json').read_text())
     thread=index['10.1234/test']['kb_thread_id']
+    saved=json.loads((flow.root/f'reports/action_configuration-{thread}.json').read_text())
+    assert saved['model']==settings.model_name()
+    assert result['workflow_configuration']==saved
     flow.rm.resume(thread,'approve')
     assert len(database.load_kb())==4
     index=json.loads((flow.root/'reports/paper_status_index.json').read_text())

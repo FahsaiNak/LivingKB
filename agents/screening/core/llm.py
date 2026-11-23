@@ -16,6 +16,7 @@ import time
 from pathlib import Path
 
 from .paper import offline_fixtures
+from KB.opkc import runtime
 
 
 class LLMError(RuntimeError):
@@ -61,7 +62,7 @@ class OllamaLLM:
     def __init__(self, cfg, host=None):
         import ollama  # imported lazily so mock runs need no Ollama install
 
-        self.client = ollama.Client(host=host) if host else ollama.Client()
+        self.client = ollama.Client(host=host or runtime.ollama_host())
         self.cfg = cfg
         self.ResponseError = ollama.ResponseError
         self.usage = _new_usage()

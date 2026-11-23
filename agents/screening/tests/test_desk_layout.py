@@ -21,7 +21,7 @@ def help_text(script, *args):
 
 def test_screening_desk_defaults_to_shared_folders():
     text = help_text('agents/screening/run_desk.py')
-    assert str(DESK / 'opkc_papers.json') in text and str(DESK / 'inbox') in text and str(DESK / 'runs') in text
+    assert 'execution.papers in config.json' in text and str(DESK / 'inbox') in text and str(DESK / 'runs') in text
 
 
 @pytest.mark.parametrize('script, args', [('agents/retrieval/tool.py', ['prepare'])])

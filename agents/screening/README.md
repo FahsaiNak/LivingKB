@@ -29,8 +29,8 @@ Router → Planner → Reader / Locator / Librarian
 | Critic | Challenge the evidence that determines the label |
 | Figure inspector | Inspect figures when visual tooling and a model are available |
 
-[config.py](config.py) defines the actual models for both tiers and workflow
-budgets. Small-tier defaults include Qwen for routing/evidence work and
+[The shared configuration](../../config.json) defines models for both tiers and
+workflow budgets; [config.py](config.py) loads them. Small-tier defaults include Qwen for routing/evidence work and
 `gpt-oss:20b` for Critic review. All screening roles use local Ollama models;
 no inference API key is required.
 
@@ -54,11 +54,15 @@ python agents/screening/run_desk.py --run-name my-study --interactive
 python agents/screening/run_desk.py --run-name my-study --resume
 ```
 
+The shared `execution.interactive` setting supplies the default. Use
+`--no-interactive` to override it for an unattended run.
+
 These are alternative invocations. A run directory is generated when started;
 `my-study` is an example, not an included run.
 
 | Option | Behavior |
 | --- | --- |
+| `--config PATH` | Custom JSON overrides; defaults to the root configuration |
 | `--desk PATH` | Custom JSON/CSV list; default is [opkc_papers.json](../../desk/opkc_papers.json) |
 | `--inbox PATH` | Custom prepared-paper inbox; default is the shared desk inbox |
 | `--run-name NAME` | Name under the desk runs folder; default resembles `2026-11-22_20-30-45_UTC` |
@@ -69,7 +73,8 @@ These are alternative invocations. A run directory is generated when started;
 | `--reuse-preparation RUN_DIR` | Reuse a previously generated run's preparation |
 | `--offline` | Retrieval uses cached HTTP only; inference uses local Ollama |
 
-Resume checks the saved configuration and KB snapshot. It preserves completed
+Resume checks the saved model/retrieval configuration and KB snapshot. Terminal
+interaction and offline acquisition can be changed on resume. It preserves completed
 and pending review/recovery results; it does not resolve their tasks. Inspect
 the generated curator/recovery task lists before sending a paper to action.
 

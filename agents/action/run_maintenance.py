@@ -20,9 +20,14 @@ are skipped unless --allow-demo is given.
 import argparse
 import os
 import uuid
+import json
+import sys
 from pathlib import Path
 
 from langgraph.types import Command
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from KB.opkc import runtime, desk_layout
 
 
 # >>> NEW: model flags. They must be applied BEFORE maintain_graph is imported, because the
@@ -31,6 +36,7 @@ from langgraph.types import Command
 # allow_abbrev=False matters: otherwise a "--mode" option would be read as "--model".
 def _model_args():
     p = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    p.add_argument("--config",type=Path,help="user configuration JSON")
     g = p.add_argument_group("model selection (put these BEFORE the command)")
     g.add_argument("--provider", choices=["ollama", "openai", "anthropic"], help="default: $KB_PROVIDER or ollama")
     g.add_argument("--model", help="model name, default: $KB_MODEL or the provider's default")
@@ -41,13 +47,20 @@ def _model_args():
 
 
 if __name__ == "__main__":   # when imported (e.g. by tests) the importer sets the environment itself
-    _pre, _ = _model_args().parse_known_args()
+    _parser = _model_args()
+    _pre, _ = _parser.parse_known_args()
+    try:
+        if _pre.config:
+            os.environ['LIVINGKB_CONFIG'] = str(_pre.config.expanduser().resolve())
+        runtime.load()
+    except ValueError as exc:
+        _parser.error(str(exc))
     for _value, _env in ((_pre.provider, "KB_PROVIDER"), (_pre.model, "KB_MODEL"), (_pre.base_url, "KB_BASE_URL"),
                          (_pre.verifier_provider, "KB_VERIFIER_PROVIDER"), (_pre.verifier_model, "KB_VERIFIER_MODEL")):
         if _value:
             os.environ[_env] = _value
 
-from agent import application, intake, llm
+from agent import application, intake, llm, settings
 from maintain_graph import graph   # noqa: E402
 
 # processing_status values this agent writes into the screener's index.
@@ -160,7 +173,8 @@ def run_screened(screening_dir, key, allow_demo=False, interactive=False, source
         "screening_dir": str(Path(screening_dir).resolve()),
         "screening_key": item.key,
         "screening_record_id": item.record["record_id"],
-        "attempt": 0, "max_attempts": 3, "agent_feedback": [], "status": "running",
+        'workflow_configuration':settings.effective_config(),
+        "attempt": 0, "max_attempts": runtime.load()['action']['max_attempts'], "agent_feedback": [], "status": "running",
     }
     if item.envelope:
         state["envelope"] = item.envelope
@@ -168,6 +182,11 @@ def run_screened(screening_dir, key, allow_demo=False, interactive=False, source
         state["data_acquisition"] = item.data_acquisition
     if item.preparation:
         state["preparation"] = item.preparation
+    run_folder = desk_layout.run_dir(item.record_path)
+    reports = desk_layout.reports_dir(run_folder)
+    if not reports.is_dir():
+        reports = run_folder  # preserve legacy status-index placement
+    (reports/f'action_configuration-{thread_id}.json').write_text(json.dumps(state['workflow_configuration'],indent=2)+'\n')
     result = graph.invoke(state, config)
     if interactive:
         result = _ask_human(result, config)
@@ -185,7 +204,8 @@ def run_standalone(paper_path, interactive=False):
     result = graph.invoke({
         "paper_path": str(paper_path), "paper_text": p.read_bytes().decode("utf-8"),
         "source_verified": True, "paper_source_path": str(p.resolve()),
-        "attempt": 0, "max_attempts": 3, "agent_feedback": [], "status": "running",
+        'workflow_configuration':settings.effective_config(),
+        "attempt": 0, "max_attempts": runtime.load()['action']['max_attempts'], "agent_feedback": [], "status": "running",
     }, config)
     if interactive:
         result = _ask_human(result, config)
@@ -225,12 +245,12 @@ def main():
     r.add_argument("key", nargs="?", help="DOI or paper_id from the status index")
     r.add_argument("--all", action="store_true")
     r.add_argument("--allow-demo", action="store_true")
-    r.add_argument("--interactive", action="store_true", help="prompt for approval in this process")
+    r.add_argument('--interactive',action=argparse.BooleanOptionalAction,default=runtime.load()['execution']['interactive'],help='prompt for approval in this process')
     r.add_argument('--source-mapping-id',help='resume a specific verified measurement task from a coverage report')
 
     s = sub.add_parser("run")
     s.add_argument("paper")
-    s.add_argument("--interactive", action="store_true")
+    s.add_argument('--interactive',action=argparse.BooleanOptionalAction,default=runtime.load()['execution']['interactive'])
 
     sub.add_parser("approve").add_argument("thread_id")
     sub.add_parser("reject").add_argument("thread_id")
