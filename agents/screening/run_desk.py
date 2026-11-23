@@ -121,7 +121,7 @@ def main():
     pending = sum(row['status'] == 'awaiting_full_text' for row in rows)
     if pending:
         print(f"{pending} papers need a human-supplied full-text PDF. "
-              f"List requests with: python retrieval/tool.py requests --inbox {args.inbox}")
+              f"List requests with: python agents/retrieval/tool.py requests --inbox {args.inbox}")
     try:
         from scripts.desk_status import write_status
         write_status(args.inbox.parent)

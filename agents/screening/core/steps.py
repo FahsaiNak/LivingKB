@@ -697,17 +697,38 @@ def finalize(state, ctx):
         "tool_log": state["tool_log"],
         "trace": state["trace"],
     }
-    seen=set()
-    for source in record['data_access'].get('sources',[]):
-        readiness=source.get('extraction_readiness') or {}
-        key=source.get('source_review_id') or source.get('evidence_tool_call_id')
-        if readiness.get('status') not in {None,'ready'} and key not in seen:
-            seen.add(key)
-            record['human_tasks'].append({'type':'digitize_source' if readiness['status']=='needs_digitization' else 'resolve_source_mapping',
-                'status':'pending','source_review_id':key,
-                'question':'Resolve this selected source only: '+'; '.join(readiness.get('issues',[]))})
+    record['human_tasks'] += source_tasks(record['data_access'].get('sources',[]))
     return {"record": record, **_done("finalize", f"final label {final_label}"
                                       + (f" (curator {ans['decision']})" if ans else ""))}
+
+
+def source_tasks(sources):
+    """One curator task per selected source that is not ready to extract.
+
+    A source is a file + sheet, or a paper table/figure. Several verification calls on the
+    same source share one task, with their issues merged in order.
+    """
+    tasks={}
+    for source in sources:
+        readiness=source.get('extraction_readiness') or {}
+        if readiness.get('status') in {None,'ready'}:
+            continue
+        review=source.get('source_review_id') or source.get('evidence_tool_call_id')
+        location=source.get('location') or {}
+        identity=tuple(location.get(k) for k in ('file','sheet','paper_id','section','table','figure')) if location else (review,)
+        kind='digitize_source' if readiness['status']=='needs_digitization' else 'resolve_source_mapping'
+        task=tasks.get((kind,identity))
+        if task is None:
+            task=tasks[(kind,identity)]={'type':kind,'status':'pending','source_review_id':review,'issues':[]}
+            if location.get('file'):
+                name=re.sub(r'^[0-9a-f]{64}-','',location['file'].rsplit('/',1)[-1])   # stored names carry a sha256 prefix
+                task['source']=name+(f" (sheet {location['sheet']})" if location.get('sheet') else '')
+        task['issues']+=[i for i in readiness.get('issues',[]) if i not in task['issues']]
+    out=[]
+    for task in tasks.values():
+        where=f" ({task['source']})" if task.get('source') else ''
+        out.append(task | {'question':f'Resolve this selected source only{where}: '+'; '.join(task['issues'])})
+    return out
 
 
 # ===================================================================== routing

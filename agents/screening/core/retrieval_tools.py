@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .paper import load_paper
 
-TOOL = Path(__file__).resolve().parents[2] / 'retrieval/tool.py'
+TOOL = Path(__file__).resolve().parents[3] / 'agents/retrieval/tool.py'
 MAX_PREVIEW_COLUMNS = 200
 _STORED_PREFIX = re.compile(r'^[0-9a-f]{64}-')
 

@@ -91,9 +91,15 @@ desk/runs/<run>/
   reports/
     summary.json                    all entries in list order
     run_configuration.json          models, mode and KB snapshot
-    human_tasks.md                  curator questions
-    recovery_tasks.md               evidence/recovery work
+    human_tasks.md                  decisions only a curator can make (label review, contacting authors)
+    recovery_tasks.md               evidence the agent could not confirm, and source mapping
 ```
+
+`recovery_tasks.md` also lists each verified data source that still needs its source
+mapping (assay, units, specimen, time basis and similar details quoted from the paper)
+before action can extract it. Mapping does not change a paper's label. To rebuild both
+task files for an existing run without screening again, run
+`python agents/screening/core/task_report.py desk/runs/<run>`.
 
 Reusable paper text and raw downloads live in the shared inbox, with supplements
 under each paper's data folder. See [the desk layout](../../desk/README.md#generated-workspace).
