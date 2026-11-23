@@ -3,6 +3,7 @@ import json
 import re
 
 from .inspection import field_evidence_ok
+from .data_access import header_index
 from .rules import assess_eligibility
 from .tools import ToolBox
 from agents.common.interpretation import (COLUMN_FIELDS, VALUE_FIELDS, assess, canonicalize_values,
@@ -26,7 +27,7 @@ def source_evidence(call, context):
     caption = result.get('preview') if isinstance(result.get('preview'), str) else None
     choices = {'measurement': [tool_quote(measurement or caption)] if measurement or caption else [],
                'units': [], 'assay': [], 'individual_time': []}
-    if re.search(r'(?i)copies|/m[lL]|log10|Ct|Cq|PFU|TCID', measurement or caption or ''):
+    if re.search(r'(?i)cop(?:y|ies)|/m[lL]|log10|Ct|Cq|PFU|TCID', measurement or caption or ''):
         choices['units'].append(tool_quote(measurement or caption))
     choices['individual_time'] = [tool_quote(columns[k]) for k in ('individual_id', 'time') if columns.get(k)]
     if caption:choices['individual_time'].append(tool_quote(caption))
@@ -37,6 +38,66 @@ def source_evidence(call, context):
                                    for hit in context['result']['snippets'].get(name, [])[:2]]
     return {dimension: {f'{rid}/{dimension}/{i}': proof for i, proof in enumerate(proofs)}
             for dimension, proofs in choices.items()}
+
+
+def _number(cell):
+    try:
+        value = float(str(cell).strip().replace(',', ''))
+    except (TypeError, ValueError):
+        return None
+    return value if value == value and abs(value) != float('inf') else None
+
+
+def measurement_summary(result):
+    """Distribution of the selected measurement over the WHOLE table, or None.
+
+    The preview shows only the first rows (often the earliest, lowest values), so reviewers compared
+    e.g. linear copies 1 and 990 with a paper's log10 median of 8.4 and rejected the real source
+    (Hakki 2022: median per-individual peak 2.2e8 = log10 8.34). Computed by code, never by a model."""
+    import math
+    import statistics
+    from agents.common.tables import read_table_rows
+    from .data_access import WIDE, _looks_like_individual
+    location, columns = result.get('location') or {}, result.get('columns') or {}
+    if not location.get('local_path'):
+        return None
+    try:
+        rows = read_table_rows(location['local_path'], location.get('sheet'))
+    except Exception:  # noqa: BLE001 -- a summary is optional context
+        return None
+    rows = rows[int(location.get('row_offset') or 0):]
+    if not rows or len(rows) < 3:
+        return None
+    i = header_index(rows)
+    header = [str(c or '').strip() for c in rows[i]]
+    time = str(columns.get('time') or '')
+    series = {}
+    if str(columns.get('individual_id', '')).startswith(WIDE):
+        cols = [(j, h) for j, h in enumerate(header) if h and h != time and _looks_like_individual(h)]
+        for row in rows[i + 1:]:
+            for j, name in cols:
+                if j < len(row) and (v := _number(row[j])) is not None:
+                    series.setdefault(name, []).append(v)
+    else:
+        ident, value = str(columns.get('individual_id') or ''), str(columns.get('measurement') or '')
+        if ident not in header or value not in header:
+            return None
+        a, b = header.index(ident), header.index(value)
+        for row in rows[i + 1:]:
+            if max(a, b) < len(row) and str(row[a] or '').strip() and (v := _number(row[b])) is not None:
+                series.setdefault(str(row[a]).strip(), []).append(v)
+    values = [v for vs in series.values() for v in vs]
+    if len(values) < 2:
+        return None
+    peaks = [max(vs) for vs in series.values()]
+    peak = statistics.median(peaks)
+    summary = {'rows_with_values': len(values), 'individuals': len(series),
+               'median_values_per_individual': statistics.median(len(vs) for vs in series.values()),
+               'min': min(values), 'median': statistics.median(values), 'max': max(values),
+               'median_individual_peak': peak}
+    if peak > 0:
+        summary['log10_of_median_individual_peak'] = round(math.log10(peak), 2)
+    return {k: round(v, 4) if isinstance(v, float) else v for k, v in summary.items()}
 
 
 def _expand_evidence(review, choices):
@@ -107,7 +168,9 @@ def review_sources(state, ctx):
                 'previous_reader': reviews.get(call['id'], {}).get('reader', {}),
                 'evidence_choices': choices[call['id']],
                 'location': {k: v for k, v in result.get('location', {}).items() if k in {'file', 'sheet', 'table', 'figure', 'section', 'row_offset'}},
-                'preview': head, 'verification_scope': result.get('verification_scope')})
+                'preview': head, 'preview_note': 'first rows only; usually the earliest time points',
+                'measurement_summary': measurement_summary(result),
+                'verification_scope': result.get('verification_scope')})
         system = ('Assess the scientific relevance of each exact source/worksheet/measurement, not merely the paper. '
             'A structurally valid ID/time/value table does not establish pathogen kinetics. '
             'Require repeated individual-host pathogen measurements, appropriate units, assay and time linkage. '
@@ -119,6 +182,12 @@ def review_sources(state, ctx):
             'other biomarkers are not automatically in scope. '
             'RT-qPCR cycle threshold (Ct/Cq) values ARE pathogen-load observations (an inverse log scale); '
             'they are in scope with units Ct/Cq and need no conversion to copies. '
+            'The preview shows only the first rows, usually the earliest time points; judge magnitudes with '
+            'measurement_summary, computed over the whole table. Table values may be linear while the paper '
+            'reports log10 summaries (or the reverse): compare log10_of_median_individual_peak with log10 '
+            'medians. A scale or magnitude mismatch alone never makes a source irrelevant; use uncertain. '
+            'Use irrelevant only when the quantity is a different kind (antibody, other biomarker, clinical '
+            'score, calibration, model output). '
             'For relevant sources select supplied evidence IDs for measurement identity, units, assay and individual/time linkage. '
             'Return the evidence IDs, not quotes or tool references; the harness attaches their exact text and origins. '
             'Use evidence choices belonging to this source and dimension only. '
@@ -176,8 +245,11 @@ def review_sources(state, ctx):
                 errors.append('measurement evidence must cite this exact source and selected column')
             return errors
         reader_errors, critic_errors = evidence_errors(r), evidence_errors(c)
+        # 'irrelevant' is cached and never reviewed again, so it needs a named wrong kind of quantity;
+        # an 'irrelevant' vote with measurement_kind unknown (e.g. a misread scale) stays uncertain.
         status = 'relevant' if not clinical and not reader_errors and not critic_errors else 'irrelevant' if clinical or any(
-            x.get('relevance') == 'irrelevant' or x.get('measurement_kind') in {'clinical_score', 'calibration'}
+            x.get('measurement_kind') in {'clinical_score', 'calibration'}
+            or (x.get('relevance') == 'irrelevant' and x.get('measurement_kind') != 'unknown')
             for x in (r, c)) else 'uncertain'
         review = {'status': status, 'representative_call_id': rid, 'reader': r, 'critic': c,
                   'last_replan': state['replans'], 'attempts': reviews.get(rid, {}).get('attempts', 0) + (1 if call in active else 0),
