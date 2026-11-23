@@ -36,6 +36,16 @@ def test_custom_run_name_and_resume(invoke):
     assert config.read_bytes()==before
 
 
+def test_resume_allows_a_different_ollama_host(invoke,monkeypatch):
+    import json
+    monkeypatch.delenv('OLLAMA_HOST',raising=False)
+    runs=invoke('--run-name','moved-host')
+    monkeypatch.setenv('OLLAMA_HOST','http://127.0.0.1:22205')
+    invoke('--run-name','moved-host','--resume')
+    saved=json.loads((runs/'moved-host/reports/run_configuration.json').read_text())
+    assert saved['ollama_host']=='http://127.0.0.1:22205'
+
+
 @pytest.mark.parametrize('name',['','..','.','../outside','a/b','a\\b','/outside'])
 def test_run_name_must_be_one_folder(invoke,name,capsys):
     with pytest.raises(SystemExit) as error:

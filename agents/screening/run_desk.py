@@ -87,7 +87,10 @@ def main():
         ap.error('historical run has no saved configuration; use a new output directory')
     if args.resume and config_path.exists():
         saved = json.loads(config_path.read_text())
-        if {k:v for k,v in saved.items() if k!='execution'} != {k:v for k,v in configuration.items() if k!='execution'}:
+        # Execution options and the inference host may change between jobs (each Slurm job runs
+        # its own Ollama server on a job-specific port); models, limits and the KB must not.
+        volatile = {'execution', 'ollama_host'}
+        if {k:v for k,v in saved.items() if k not in volatile} != {k:v for k,v in configuration.items() if k not in volatile}:
             ap.error('resume configuration or KB snapshot differs from the saved run')
     config_path.write_text(json.dumps(configuration,indent=2)+'\n')
     tools = RetrievalTools(args.inbox, args.cache_dir, args.offline, args.kb_index)
