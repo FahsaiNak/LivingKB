@@ -88,3 +88,27 @@ def test_repository_url_alone_explains_what_verification_needs():
     box = type('Box', (), {'backend': object(), 'paper': {'text': '', 'sections': {}}})()
     reason = inspect_source(box, url='https://github.com/example/repo')['reason']
     assert 'file=' in reason and 'repository URL alone' in reason
+
+
+def test_same_individual_header_as_id_and_value_is_verified_as_wide():
+    from core.data_access import verify_table, WIDE
+    head = [['DAY', 'Cow #4 HL', 'Cow #4 FL'], ['1 DPI', '2981301', '551'], ['2', '231564601', '48'], ['3', '423333429', '238']]
+    result = verify_table(head, {'file': 'f.xlsx'}, {'individual_id': 'Cow #4 HL', 'time': 'DAY', 'measurement': 'Cow #4 HL'}, 'read_spreadsheet')
+    assert result['status'] == 'verified' and result['layout'] == 'wide'
+    assert result['columns']['individual_id'].startswith(WIDE)
+    variables = [['DAY', 'Ct', 'load'], ['1', '20', '5'], ['2', '22', '4'], ['3', '25', '3']]
+    assert verify_table(variables, {}, {'individual_id': 'Ct', 'time': 'DAY', 'measurement': 'Ct'}, 'read_csv')['status'] != 'verified'
+
+
+def test_repeats_beyond_the_preview_are_found_in_the_full_file(tmp_path, monkeypatch):
+    from core.data_access import inspect_source
+    data = wide_tool(tmp_path, monkeypatch)
+    rows = ['id,sample_date,ct_pcr'] + [f'{i},2024-04-0{1 + k},{20 + k}' for k in range(2) for i in range(1, 15)]
+    (data.data_inbox / 'long.csv').write_text('\n'.join(rows) + '\n')   # first 11 data rows: 11 different ids
+    monkeypatch.setattr(data, 'list_repo_files', lambda url: {'files': ['long.csv']})
+    box = type('Box', (), {'backend': data, 'paper': {'text': ''},
+                           '_t_peek_table': lambda self, url, file, **kw: data.peek_table(url, file, **kw)})()
+    result = inspect_source(box, url='https://example.org/data', file='long.csv',
+                            id_column='id', time_column='sample_date', value_column='ct_pcr')
+    assert result['status'] == 'verified', result.get('reason')
+    assert result['repeats_found_in'] == 'full_table' and len(result['preview']) <= 12

@@ -82,6 +82,10 @@ def verify_table(head, location, columns, method):
     if set(columns) == {'individual_id', 'time', 'measurement'} and columns['individual_id'] == WIDE:
         return _verify_wide(head, i, result, columns)
     header = [str(x or '').strip() for x in head[i]]
+    ident, time, value = (str(columns.get(k) or '').strip() for k in ('individual_id', 'time', 'measurement'))
+    if ident and ident == value and ident in header and time in header and _looks_like_individual(ident):
+        # The same individual-named header mapped as id and value: a wide table (one column per individual).
+        return _verify_wide(head, i, result, {**columns, 'individual_id': WIDE, 'measurement': WIDE})
     if set(columns) != {'individual_id', 'time', 'measurement'} or any(
             not value or value not in header for value in columns.values()):
         return {**result, 'reason': 'map individual_id, time and measurement to exact preview headers '
@@ -123,7 +127,19 @@ def inspect_source(box, url='', file='', section='', table='', figure='',
         for key in ('sheet', 'local_path', 'sha256', 'row_offset'):
             if preview.get(key):
                 location[key] = preview[key]
-        return verify_table(preview.get('head'), location, columns, method)
+        result = verify_table(preview.get('head'), location, columns, method)
+        if (result['status'] != 'verified' and 'repeated measurements' in str(result.get('reason'))
+                and preview.get('local_path')):
+            # Rows are often sorted one per individual first: look for repeats in the whole file.
+            from agents.common.tables import read_table_rows
+            try:
+                rows = read_table_rows(preview['local_path'], preview.get('sheet'))
+            except (ValueError, OSError):
+                rows = None
+            full = verify_table(rows, location, columns, method) if rows else result
+            if full['status'] == 'verified':
+                result = {**full, 'preview': preview.get('head'), 'repeats_found_in': 'full_table'}
+        return result
     marker = table or figure
     if not marker:
         return {'status': 'unverified', 'reason': 'nothing to verify: pass file= (an acquired CSV/TSV/XLSX/RDS '

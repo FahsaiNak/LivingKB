@@ -42,3 +42,33 @@ def read_rds(path, max_rows=None):
     if max_rows is not None:
         frame = frame.head(max_rows)
     return [[str(c) for c in frame.columns]] + [[_cell(v) for v in row] for row in frame.itertuples(index=False, name=None)]
+
+
+MAX_TABLE_ROWS = 200_000
+
+
+def read_table_rows(path, sheet=None, max_rows=MAX_TABLE_ROWS):
+    """All rows of a CSV/TSV/XLSX/RDS table as lists (cells text or None), header included."""
+    import csv
+    import io
+    path = Path(path)
+    suffix = path.suffix.lower()
+    if suffix == '.rds':
+        return read_rds(path)[:max_rows]
+    if suffix in ('.csv', '.tsv'):
+        text = path.read_text(encoding='utf-8-sig', errors='replace')
+        try:
+            dialect = csv.Sniffer().sniff(text[:8192], delimiters=',;\t')
+        except csv.Error:
+            dialect = csv.excel_tab if suffix == '.tsv' else csv.excel
+        return [row for _, row in zip(range(max_rows), csv.reader(io.StringIO(text), dialect))]
+    if suffix == '.xlsx':
+        from openpyxl import load_workbook
+        book = load_workbook(path, read_only=True, data_only=True, keep_links=False)
+        try:
+            ws = book[sheet] if sheet and sheet in book.sheetnames else book.worksheets[0]
+            return [[None if v is None else str(v) for v in row]
+                    for _, row in zip(range(max_rows), ws.iter_rows(values_only=True))]
+        finally:
+            book.close()
+    raise ValueError(f'unsupported table format: {suffix}')
