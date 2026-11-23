@@ -24,8 +24,8 @@ from KB.opkc import desk_layout, store, runtime
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--config', type=Path, help='user configuration JSON (default: repository config.json)')
-    ap.add_argument('--mode', choices=['ollama'], default='ollama',
-                    help='local Ollama inference')
+    ap.add_argument('--mode', choices=['ollama', 'openai'], default='ollama',
+                    help='inference backend: local Ollama (default) or OpenAI (needs OPENAI_API_KEY / KB_API_KEY; model via $KB_MODEL)')
     ap.add_argument('--desk', type=Path, help='JSON or CSV paper list (default: execution.papers in config.json)')
     ap.add_argument('--inbox', type=Path, default=DESK/'inbox', help='prepared papers (default: %(default)s)')
     output = ap.add_mutually_exclusive_group()
