@@ -102,6 +102,28 @@ screening acceptance are not evidence. A human still approves any KB mutation.
 """
 
 
+# Decisions made by code or approved as curation policy. The verifier may restate them as
+# warnings for the human reviewer, but must not fail a plan because of them: they are not model
+# guesses, and the extraction report already flags each one for the approval.
+APPROVED_DECISIONS = """CODE-MADE AND CURATOR-APPROVED DECISIONS (report as warnings, never as errors)
+- Time unit 'days' inferred from a raw time header naming a date or day (e.g. TestDateIndex,
+  StudyDay) when the paper never states the unit; the extraction report warns about it.
+- Time reference event recorded as 'unstated' with the raw time column header as evidence when the
+  paper never says what the column counts from. TimeDays then keeps the raw column values; do not
+  demand a shift or conversion that the paper does not give for the data column.
+- Sentences describing how a FIGURE was aligned or drawn (e.g. points shifted so a peak sits at
+  day 0) describe the plot, not the data column; they are not a conversion for the table values.
+- Same-time repeat tests without a source sample column are kept as separate observations with a
+  derived sequence SampleID (<IndivID>_<InfectionID>_<TimeDays>_<n>); exact copies are collapsed
+  under the shared policy. Neither is a duplicate-identity error.
+- Values computed by code from the verified table (GlobalIndivID, GlobalSampleID, GlobalInfectionID,
+  StudyID, DOI, per-row TimeDays/BiomarkerQuantity) need no per-row quote.
+Still report real problems as errors: a wrong column binding, a contradicted constant, or a
+missing below-detection rule when the paper states a detection cutoff (e.g. Ct values of 40 meaning
+not detected should carry BelowLOD/LOD_max rather than be stored as observed quantities).
+"""
+
+
 def verify_proposal(paper: str, proposal: KBChangeProposal, current_records: str,
                     screening_context: str = ''):
     schema = load_schema()
@@ -131,6 +153,8 @@ def verify_proposal(paper: str, proposal: KBChangeProposal, current_records: str
 
 ACTION-SPECIFIC OBLIGATIONS
 {OBLIGATIONS[proposal.action]}
+
+{APPROVED_DECISIONS}
 
 CANONICAL OPKC SCHEMA
 {json.dumps(contract)}

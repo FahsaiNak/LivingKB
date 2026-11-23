@@ -114,6 +114,9 @@ def test_verifier_receives_action_specific_obligations_and_schema(ingestion_flow
     assert "IndivID <- raw table column 'id'" in capture.prompt
     assert "BiomarkerQuantity <- raw table column 'load'" in capture.prompt
     assert 'Assess four scientific questions' in capture.prompt
+    # Curator-approved and code-made decisions are warnings, not errors (Kissler2023 verifier rejection).
+    assert 'CURATOR-APPROVED DECISIONS (report as warnings, never as errors)' in capture.prompt
+    assert "'unstated'" in capture.prompt and 'describe the plot, not the data column' in capture.prompt
     assert 'Units <- paper constant' in capture.prompt
 
 
