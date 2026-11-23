@@ -5,7 +5,7 @@ import re
 from .inspection import field_evidence_ok
 from .rules import assess_eligibility
 from .tools import ToolBox
-from agents.common.interpretation import CONTEXT_SCHEMA, assess, normalize_bindings
+from agents.common.interpretation import COLUMN_FIELDS, VALUE_FIELDS, assess, model_context_schema, normalize_bindings
 from agents.common.mappings import mapping_id
 
 
@@ -76,12 +76,13 @@ def review_sources(state, ctx):
         'biomarker': {'type': 'string', 'maxLength': 100},
         'units': {'type': 'string', 'maxLength': 100}, 'assay': {'type': 'string', 'maxLength': 100},
         'reason': {'type': 'string', 'maxLength': 240},
-        'extraction_context': CONTEXT_SCHEMA,
+        'extraction_context': model_context_schema(),
         'evidence': {'type': 'object', 'properties': {
             key: {'type': 'array', 'maxItems': 2, 'items': {'type': 'string'}}
             for key in ('measurement', 'units', 'assay', 'individual_time')},
             'required': ['measurement', 'units', 'assay', 'individual_time']}},
-        'required': ['source_id', 'relevance', 'measurement_kind', 'biomarker', 'units', 'assay', 'reason', 'evidence'],
+        'required': ['source_id', 'relevance', 'measurement_kind', 'biomarker', 'units', 'assay', 'reason', 'evidence',
+                     'extraction_context'],
         'additionalProperties': False}
     schema = {'type': 'object', 'properties': {'sources': {'type': 'array', 'maxItems': len(active), 'items': item}}, 'required': ['sources']}
     reader = {}
@@ -93,8 +94,7 @@ def review_sources(state, ctx):
         context = {'paper': {k: paper['meta'][k] for k in ('doi', 'title')},
                    'field_evidence': state.get('necessary_evidence', {}),
                    'previous_review_issues': {k: v['reason'] for k, v in reviews.items() if v['status'] == 'uncertain' and k == v['representative_call_id']},
-                   'paper_sections': {k: v[:1500] for k, v in paper['sections'].items()
-                                      if re.search(r'(?i)method|measurement|assay|data|result', k)}}
+                   'paper_sections': paper_excerpts(paper, _column_names(active), ctx.cfg.source_context_chars)}
         source_payload = []
         for call in active:
             result = call['result'];head = result.get('preview') or []
@@ -125,7 +125,9 @@ def review_sources(state, ctx):
         system += (' Also provide extraction_context when source semantics can be established: identify the actual cohort, '
             'primary/reused/model-derived origin, raw quantity scale, time basis and canonical field bindings. '
             'Each binding needs an exact quote and explicit selected_source/current_cohort scope, or unknown. '
-            'Give a binding either column (a source column name) or value (a literal stated value), never both. '
+            f'Name bindings by KB field: {", ".join(COLUMN_FIELDS)} are column bindings (the exact table header; '
+            'omit them for a wide table); ' + ', '.join(VALUE_FIELDS) + ' are value bindings with an exact quote '
+            'copied from paper_sections, scope unknown when the paper does not state them. '
             'Distinguish current observations from literature comparisons, generic examples and fitted curves. '
             'Read copy columns as converted genome copies, not upstream Ct; do not apply first-positive timing '
             'to days_since_peak. A source may remain eligible while extraction context needs mapping or digitization. '
@@ -199,3 +201,63 @@ def review_sources(state, ctx):
                  'data_exists': {'value': 'yes', 'owner': 'locator', 'evidence': evidence}}
     return {'source_reviews': reviews, 'facts': facts, 'tool_log': box.calls,
             **_done('review_sources', f'{len(active)} source interpretations reviewed; {len(relevant)} relevant call references')}
+
+
+_FIELD_TERMS = re.compile(
+    r'(?i)\brt-?q?pcr\b|\bq?pcr\b|\bct\b|\bcq\b|cycle threshold|cop(?:y|ies)|genome equivalent|log10|tcid|pfu|ffu|'
+    r'viral load|titr?er?|antigen|swab|saliva|nasal|nasopharyn|oropharyn|sputum|serum|plasma|whole blood|stool|'
+    r'specimen|participants?|patients?|volunteers?|cohort|enrol|assay|\bunits?\b|symptom onset|'
+    r'days? (?:since|after|post)|hours? (?:since|after|post)')
+_METHOD_SECTION = re.compile(r'(?i)method|measurement|assay|data|result')
+# Back matter mentions assays in citation titles but never describes this study's data.
+_BACK_MATTER = re.compile(r'(?i)^\W*(?:references?|bibliography|acknowledge?ments?|author|competing|conflicts?|funding|'
+                         r'peer review|ethics|additional information|footnotes?|abbreviations)')
+SEPARATOR = '\n\n[…]\n\n'
+MAX_PARAGRAPH = 4000
+SECTION_OPENING = 1500
+
+
+def _column_names(calls):
+    """Headers of the selected sources: mapped columns plus the preview header row."""
+    names = set()
+    for call in calls:
+        result = call.get('result') or {}
+        names.update(str(v) for v in (result.get('columns') or {}).values())
+        head = result.get('preview')
+        if isinstance(head, list) and head and isinstance(head[0], list):
+            names.update(str(c) for c in head[0] if c not in (None, ''))
+    return sorted(n for n in names if len(n) >= 2 and not n.startswith('(each column'))
+
+
+def paper_excerpts(paper, column_names, budget):
+    """Verbatim paper text for source interpretation, at most `budget` characters.
+
+    Paragraphs that name a selected column or describe assay, units, specimen, cohort or
+    timing come first (best match first), then the openings of method/data/result sections
+    fill the remaining budget. Excerpts are returned per section in document order, so any
+    quote a model copies from them is an exact quote of the paper.
+    """
+    sections = {k: v for k, v in paper['sections'].items() if not _BACK_MATTER.search(k)}
+    paragraphs = [(section, i, text) for section, body in sections.items()
+                  for i, text in enumerate(t.strip() for t in re.split(r'\n\s*\n', body)) if text]
+    def score(text):
+        return 3 * sum(name in text for name in column_names) + len(_FIELD_TERMS.findall(text))
+    chosen, used = {}, 0
+    def take(key, text):
+        nonlocal used
+        if key in chosen or not text or used + len(text) + len(SEPARATOR) > budget:
+            return
+        chosen[key] = text; used += len(text) + len(SEPARATOR)
+    for section, i, text in sorted((p for p in paragraphs if score(p[2]) > 0), key=lambda p: -score(p[2])):
+        take((section, i), text[:MAX_PARAGRAPH])
+    for section, body in sections.items():
+        if _METHOD_SECTION.search(section) and (section, 0) not in chosen:
+            take((section, -1), body[:SECTION_OPENING])
+    order = {section: n for n, section in enumerate(paper['sections'])}
+    excerpts = {}
+    for (section, i), text in sorted(chosen.items(), key=lambda item: (order[item[0][0]], item[0][1])):
+        opening = chosen.get((section, -1), '')
+        if i >= 0 and text in opening:
+            continue
+        excerpts.setdefault(section, []).append(text)
+    return {section: SEPARATOR.join(parts) for section, parts in excerpts.items()}

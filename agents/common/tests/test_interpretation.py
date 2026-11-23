@@ -56,3 +56,29 @@ def test_value_differing_from_its_column_stays_ambiguous():
     result=assess(c,{},PAPER)
     assert result['status']=='needs_mapping'
     assert any('is valid under each of' in i for i in result['issues'])
+
+
+def test_model_schema_names_fields_and_requires_paper_interpretations():
+    from jsonschema import Draft202012Validator
+    from agents.common.interpretation import CONTEXT_SCHEMA, VALUE_FIELDS, model_context_schema
+    strict = Draft202012Validator(model_context_schema())
+    good = context()
+    good['bindings'].update(IndivID={'column': 'id', 'quote': 'id', 'scope': 'selected_source'},
+                            BiomarkerQuantity={'column': 'load', 'quote': 'load', 'scope': 'selected_source'})
+    assert not list(strict.iter_errors(good))
+    assert not list(Draft202012Validator(CONTEXT_SCHEMA).iter_errors(good))   # still a valid stored context
+    roles = context(); roles['bindings']['measurement'] = {'column': 'load', 'quote': 'load', 'scope': 'selected_source'}
+    assert list(strict.iter_errors(roles))                                     # column roles are not KB fields
+    missing = context(); del missing['bindings']['Units']
+    assert list(strict.iter_errors(missing))
+    header_as_value = context(); header_as_value['bindings']['BiomarkerQuantity'] = {'value': 'CtT1', 'quote': 'CtT1', 'scope': 'selected_source'}
+    assert list(strict.iter_errors(header_as_value))
+    both = context(); both['bindings']['Units'] = {'value': 'Ct', 'column': 'Ct', 'quote': PAPER, 'scope': 'current_cohort'}
+    assert list(strict.iter_errors(both))
+    assert set(model_context_schema()['properties']['bindings']['required']) == set(VALUE_FIELDS)
+
+
+def test_wide_tables_may_omit_column_bindings():
+    from jsonschema import Draft202012Validator
+    from agents.common.interpretation import model_context_schema
+    assert not list(Draft202012Validator(model_context_schema()).iter_errors(context()))

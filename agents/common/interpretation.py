@@ -3,6 +3,7 @@
 Exact quotations establish provenance, not semantic truth. These checks reject
 known contradictions and keep missing cohort/measurement context explicit.
 """
+import copy
 import re
 
 
@@ -27,6 +28,33 @@ CONTEXT_SCHEMA = {
         'issues': {'type':'array','items':{'type':'string'}}},
     'required': ['cohort','cohort_quote','origin','source_doi','bindings',
                  'time_unit','time_anchor','time_quote','raw_scale','raw_units','issues']}
+
+
+# Fields interpreted from paper text (exact quote) and fields read from the selected table.
+VALUE_FIELDS = ('Pathogen', 'IndivSpecies', 'AssayType', 'Biomarker', 'Units', 'SampleSource')
+COLUMN_FIELDS = ('IndivID', 'TimeDays', 'BiomarkerQuantity')
+
+
+def model_context_schema():
+    """CONTEXT_SCHEMA tightened for model output: named KB fields, each bound one way only.
+
+    The six VALUE_FIELDS are required as value + exact quote; the COLUMN_FIELDS are optional
+    column bindings (a wide table carries IDs and values in per-individual columns instead).
+    Ollama enforces named properties and required keys but not oneOf, so this is what keeps a
+    model from inventing field names, omitting fields or putting a header in `value`. Every
+    output valid here is also valid under CONTEXT_SCHEMA.
+    """
+    schema = copy.deepcopy(CONTEXT_SCHEMA)
+    scope = schema['properties']['bindings']['additionalProperties']['properties']['scope']
+    def binding(kind):
+        return {'type': 'object', 'additionalProperties': False,
+                'properties': {kind: {'type': 'string'}, 'quote': {'type': 'string'}, 'scope': scope},
+                'required': [kind, 'quote', 'scope']}
+    schema['properties']['bindings'] = {
+        'type': 'object', 'additionalProperties': False,
+        'properties': {**{f: binding('column') for f in COLUMN_FIELDS}, **{f: binding('value') for f in VALUE_FIELDS}},
+        'required': list(VALUE_FIELDS)}
+    return schema
 
 
 def normalize_bindings(context):
@@ -110,7 +138,7 @@ def assess(context, source, paper):
         issues.append('Cohort identity lacks current-source evidence')
     if context['origin']=='primary' and re.search(r'(?i)we (?:retrieved|pooled|combined|reanalysed|reanalyzed) [^.\n]{0,160}data[^.\n]{0,160}(?:studies|published)',paper):
         issues.append('Paper explicitly reuses/pools study data; resolve the selected underlying cohort rather than assigning primary origin')
-    bindings=context['bindings'];required={'Pathogen','IndivSpecies','AssayType','Biomarker','Units','SampleSource'}
+    bindings=context['bindings'];required=set(VALUE_FIELDS)
     for field in sorted(required-bindings.keys()):issues.append(f'fields.{field}: source-specific interpretation missing')
     for field,binding in bindings.items():
         if binding['scope'] not in {'selected_source','current_cohort'}:

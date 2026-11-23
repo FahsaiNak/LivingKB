@@ -40,7 +40,8 @@
         "defend_steps",
         "num_ctx",
         "critic_num_ctx",
-        "num_predict"
+        "num_predict",
+        "source_context_chars"
       ],
       "properties": {
         "backend": {
@@ -202,6 +203,11 @@
         "num_predict": {
           "type": "integer",
           "minimum": 1
+        },
+        "source_context_chars": {
+          "type": "integer",
+          "minimum": 1000,
+          "description": "Characters of verbatim paper text given to source interpretation (Reader and Critic)"
         }
       }
     },

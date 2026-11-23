@@ -31,6 +31,7 @@ class Config:
     num_ctx: int
     critic_num_ctx: int
     num_predict: int
+    source_context_chars: int
 
     def __init__(self, **overrides):
         values = runtime.load()['screening']

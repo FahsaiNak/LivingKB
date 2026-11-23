@@ -36,7 +36,8 @@
     "defend_steps": 3,
     "num_ctx": 16384,
     "critic_num_ctx": 65536,
-    "num_predict": 2048
+    "num_predict": 2048,
+    "source_context_chars": 24000
   },
   "action": {
     "provider": "ollama",

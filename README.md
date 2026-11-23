@@ -57,7 +57,7 @@ file by default, regardless of the agent's working directory.
 | Section | Settings |
 | --- | --- |
 | `ollama` | Shared inference host |
-| `screening` | Models for each role/tier, context and output sizes, inspection and recovery budgets |
+| `screening` | Models for each role/tier, context and output sizes, paper-text budget for source interpretation (`source_context_chars`), inspection and recovery budgets |
 | `action` | Planner/provider, verifier model/provider, context/output sizes, retries and tool limits |
 | `retrieval` | Download size, file-count and source-discovery limits |
 | `execution` | Paper list, optional run name, interactive mode, offline acquisition and creation mode |
