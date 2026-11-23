@@ -257,9 +257,21 @@ class OpenAILLM:
         if not reasoning:
             kwargs["temperature"] = temperature
         kwargs["max_completion_tokens" if reasoning else "max_tokens"] = self.cfg.num_predict
-        required = list(schema.get("required") or [])
+        # Validate the parsed output against the FULL call schema (enums, types and missing
+        # fields), not just top-level required keys: non-strict mode does not enforce enums,
+        # so the model can emit e.g. a tool id where an enum value belongs, which the
+        # downstream screening-record schema then rejects. On a violation, nudge with the
+        # exact error and retry; if it never validates, return the last parse (best-effort,
+        # like the Ollama backend -- callers read fields defensively).
+        try:
+            from jsonschema import Draft202012Validator
+            errors_for = lambda obj: [
+                (".".join(map(str, e.path)) or "root", e.message)
+                for e in sorted(Draft202012Validator(schema).iter_errors(obj), key=lambda e: list(e.path))][:6]
+        except Exception:
+            errors_for = lambda obj: []   # jsonschema unavailable: skip validation, return parse
         last = None
-        parsed = None  # most recent well-formed JSON, even if a required field is missing
+        parsed = None  # most recent well-formed JSON, even if schema-invalid
         for attempt in range(self._TRIES):
             t0 = time.time()
             try:
@@ -279,19 +291,18 @@ class OpenAILLM:
                     kwargs["max_completion_tokens" if reasoning else "max_tokens"] *= 2
                 continue
             parsed = out
-            missing = [k for k in required if k not in out]
-            if missing and attempt < self._TRIES - 1:
-                last = KeyError(missing[0])
-                # Best-effort nudge to include the omitted required field(s), then retry.
+            violations = errors_for(out)
+            if violations and attempt < self._TRIES - 1:
+                last = violations
+                detail = "; ".join(f"{path}: {msg}" for path, msg in violations)
                 messages.append({"role": "assistant", "content": text})
                 messages.append({"role": "user",
-                                 "content": f"Your JSON omitted required field(s): {missing}. "
-                                            f"Return the COMPLETE JSON object with every required field."})
+                                 "content": "Your JSON does not match the schema. Fix exactly these and "
+                                            f"return the COMPLETE corrected JSON object: {detail}"})
                 continue
             return out
-        # JSON parsed at least once: return it even if a field is still missing. The callers
-        # read fields defensively (e.g. out.get("sources", [])), matching the Ollama backend,
-        # which never enforced required fields. Only a total parse failure is fatal.
+        # Parsed at least once: return it even if schema-invalid (callers read defensively,
+        # matching the Ollama backend). Only a total parse failure is fatal.
         if parsed is not None:
             return parsed
         raise LLMError(f"{role}: model {model} returned no valid JSON after {self._TRIES} tries: {last!r}")
