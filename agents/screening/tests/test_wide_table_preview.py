@@ -112,3 +112,33 @@ def test_repeats_beyond_the_preview_are_found_in_the_full_file(tmp_path, monkeyp
                             id_column='id', time_column='sample_date', value_column='ct_pcr')
     assert result['status'] == 'verified', result.get('reason')
     assert result['repeats_found_in'] == 'full_table' and len(result['preview']) <= 12
+
+
+WONGNAK_HEADER = ['ID', 'Time', 'Trt', 'Site', 'Timepoint_ID', 'Swab_ID', 'Rand_date', 'Any_dose', 'N_dose',
+                  'Time_since_last_dose', 'Any_dose_mRNA', 'N_dose_mRNA', 'Weight', 'BMI', 'Plate', 'Fever_Baseline',
+                  'BARCODE', 'Age', 'Sex', 'Symptom_onset', 'Variant', 'CT_NS', 'CT_RNaseP', 'Per_protocol_sample',
+                  'Lab', 'Lot no.', 'censor', 'log10_viral_load', 'log10_cens_vl', 'Variant2', 'Country']
+
+
+def test_wide_header_preview_keeps_measurement_columns_visible():
+    # Wongnak 2024: log10_viral_load is column 28 of 31; a plain 20-column cut hid it from the mapper.
+    from core.inspection import _preview_prompt, preview_columns
+    keep = [WONGNAK_HEADER[j] for j in preview_columns(WONGNAK_HEADER)]
+    assert len(keep) == 20 and keep[:2] == ['ID', 'Time']
+    assert {'CT_NS', 'log10_viral_load'} <= set(keep)
+    row = [f'v{j}' for j in range(len(WONGNAK_HEADER))]
+    shown = _preview_prompt({'source_id': 'file-1', 'format': 'csv', 'head': [WONGNAK_HEADER, row]})
+    assert shown['head'][0] == keep and shown['head'][1][keep.index('log10_viral_load')] == 'v27'
+    assert shown['all_columns'] == WONGNAK_HEADER
+
+
+def test_narrow_preview_is_unchanged():
+    from core.inspection import _preview_prompt
+    head = [['id', 'day', 'copies'], ['A', '0', '10']]
+    shown = _preview_prompt({'source_id': 'file-1', 'format': 'csv', 'head': head})
+    assert shown['head'] == head and 'all_columns' not in shown
+
+
+def test_wide_header_preview_keeps_a_late_individual_column_visible():
+    from core.inspection import preview_columns
+    assert HEADERS[preview_columns(HEADERS)[-1]] == 'PersonID'

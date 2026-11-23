@@ -44,9 +44,45 @@ def _priority(source):
             -len(_DATA_NAME.findall(name)), name)
 
 
+PREVIEW_COLUMNS = 20
+# Headers that name a pathogen measurement; on wide-header tables these must stay visible.
+_MEASUREMENT_HEADER = re.compile(
+    r'(?i)\bct\b|_ct\b|\bct_|\bcq\b|cycle.?threshold|viral.?load|\bvl\b|log10|cop(?:y|ies)|titr?e|titer|'
+    r'\bpfu\b|\bffu\b|tcid|\brna\b|q?pcr|genome|shedding|antigen')
+# Individual and time headers past the cut must stay visible too (eLife 81849: PersonID was column 35).
+_ID_HEADER = re.compile(r'(?i)(?:^|_|\b)(?:person|participant|patient|subject|animal|individual|case)?_?id\b'
+                        r'|(?:^|_|\b)(?:person|participant|patient|subject|animal|individual)(?:$|_|\b)')
+_TIME_HEADER = re.compile(r'(?i)(?:^|_|\b)(?:day|days|time|dpi|hpi|dpos|visit|timepoint)(?:$|_|\b)')
+
+
+def preview_columns(header, limit=PREVIEW_COLUMNS):
+    """Indices of the columns whose values a model sees: all of them up to `limit`, otherwise the
+    measurement-like headers plus the leading (usually ID/time) columns, in table order.
+
+    Wongnak 2024's 31-column table had log10_viral_load at column 28; cutting at 20 hid it, the
+    mapping left the value column empty and the paper's own public data never verified."""
+    if len(header) <= limit:
+        return list(range(len(header)))
+    def matching(pattern, n):
+        return [j for j, h in enumerate(header) if pattern.search(str(h or ''))][:n]
+    chosen = []
+    for j in matching(_MEASUREMENT_HEADER, limit // 2) + matching(_ID_HEADER, 3) + matching(_TIME_HEADER, 3):
+        if j not in chosen:
+            chosen.append(j)
+    chosen += [j for j in range(len(header)) if j not in chosen][:limit - len(chosen)]
+    return sorted(chosen)
+
+
 def _preview_prompt(source):
     result = {k: v for k, v in source.items() if k != 'head'}
-    result['head'] = [[str('' if cell is None else cell)[:80] for cell in row[:20]] for row in source.get('head', [])[:4]]
+    head = source.get('head') or []
+    _, header = table_header(head)
+    keep = preview_columns(header)
+    result['head'] = [[str('' if row[j] is None else row[j])[:80] for j in keep if j < len(row)] for row in head[:4]]
+    if len(keep) < len(header):
+        result['all_columns'] = header
+        result['note'] = (f'values shown for {len(keep)} of {len(header)} columns (measurement-like headers first); '
+                          'all_columns lists every header you may map')
     return result
 
 
