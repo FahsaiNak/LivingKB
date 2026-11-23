@@ -19,8 +19,14 @@ These demo papers are synthetic. Screen the study described in the text as given
 the synthetic-test disclaimer is not evidence that the described study has no data."""
 
 FACT_GUIDE = """Fact definitions:
-- in_domain: yes if the paper measures a pathogen in hosts or vectors over time;
-  no only with exclusion evidence; unknown when not established.
+- in_domain: the paper's TOPIC, not whether it measured anything. yes if it studies an
+  infectious pathogen of humans, animals or vectors -- its kinetics, shedding, infection
+  course or transmission -- whether with measurements, models or simulations;
+  no only with exclusion evidence (e.g. plant pathogens, non-infectious topics, or host
+  antibodies only, see below); unknown when not established.
+  A modeling or simulation study of such a pathogen is in_domain=yes with
+  empirical=model_only: do not use in_domain=no to say that nothing was measured.
+  Whether pathogen values were measured over time is judged by empirical and granularity.
   Only pathogen-load measurements are in scope (RNA/Ct, copies, culture titre, antigen),
   in any specimen, including serum, plasma or blood (e.g. viremia, viral RNA in serum).
   Host antibody responses (IgG/IgM/IgA, neutralizing titres) are NOT pathogen kinetics:
