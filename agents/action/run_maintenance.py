@@ -83,9 +83,26 @@ def _new_thread(label):
     return f"{label}-{uuid.uuid4().hex}"
 
 
+def _paper_identity(result):
+    """(title, doi) for this run, from the screening record when present, else the
+    proposal's source_doi / paper path. Either value may be None for a standalone run."""
+    paper = ((result.get("screening") or {}).get("paper")) or {}
+    title = paper.get("title")
+    proposal = result.get("proposal")
+    doi = (paper.get("doi")
+           or getattr(proposal, "source_doi", None)
+           or result.get("screening_key"))
+    return title, doi
+
+
 def print_result(result):
     print("\n" + "=" * 70 + "\nWORKFLOW RESULT\n" + "=" * 70)
     print("Status:", "awaiting review" if result.get("__interrupt__") else result.get("status"))
+    title, doi = _paper_identity(result)
+    if title:
+        print("PAPER:", title)
+    if doi:
+        print("DOI:", doi)
     p = result.get("proposal")
     if p:
         print(f"\nACTION: {p.action}\n\nREASONING:\n{p.reasoning_summary}\n\nCONFIDENCE: {p.confidence}\n\nCHANGES:")
