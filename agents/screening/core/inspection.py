@@ -234,7 +234,17 @@ def _evidence_text(value):
             yield from _evidence_text(item)
 
 
+SHORT_QUOTE = 12   # same threshold as a paper quote (quote_in_paper)
+
+
 def field_evidence_ok(items, paper, log):
+    """Every item is an exact quote: of the paper, or of the tool result it cites.
+
+    A quote from a tool result shorter than SHORT_QUOTE must equal one complete text value
+    there (a header cell, mapped column or axis label): a single-letter column such as `t`
+    is precise evidence, while the same letter inside a path or sentence proves nothing.
+    Longer quotes may be any part of the result's text.
+    """
     from .paper import normalize, quote_in_paper
     from .tools import valid_tool_ref
     if not items:
@@ -243,10 +253,14 @@ def field_evidence_ok(items, paper, log):
         quote = item.get('quote', '')
         ref = item.get('tool_call_id')
         if ref:
-            if not valid_tool_ref(ref, log) or len(quote.strip()) < 2:
+            if not valid_tool_ref(ref, log) or not quote.strip():
                 return False
             result = next(c['result'] for c in log if c['id'] == ref)
-            if not any(normalize(quote) in normalize(text) for text in _evidence_text(result)):
+            wanted = normalize(quote)
+            if len(quote.strip()) < SHORT_QUOTE:
+                if not any(wanted == normalize(text) for text in _evidence_text(result)):
+                    return False
+            elif not any(wanted in normalize(text) for text in _evidence_text(result)):
                 return False
         elif not quote_in_paper(quote, paper):
             return False
