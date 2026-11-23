@@ -303,6 +303,51 @@ def exclusion_issue(fact, value, evidence, paper, state):
     return None
 
 
+ON_REQUEST_STATEMENT = re.compile(
+    r'(?i)\b(?:data|datasets?|data ?set)\b[^.;]{0,200}?\b(?:available|provided|shared|obtained|accessible|released)\b'
+    r'[^.;]{0,100}?\b(?:up)?on\s+(?:a\s+)?(?:reasonable\s+)?request\b'
+    r'|\bdata(?: sharing| access)?\b[^.;]{0,150}?\b(?:may|can|should)\s+(?:contact|write to|e-?mail)\b')
+
+
+def on_request_statement(tool_log):
+    """The first tool call whose result states that this study's data are available on request."""
+    for entry in tool_log:
+        if entry.get('tool') not in {'read_section', 'find_data_links', 'search_paper'}:
+            continue
+        result = entry.get('result')
+        if isinstance(result, dict):
+            if result.get('error'):
+                continue
+            result = result.get('data_availability_statement') or result.get('text') or json.dumps(result)
+        for sentence in re.split(r'(?<=[.;])\s+', str(result or '')):
+            if ON_REQUEST_STATEMENT.search(sentence) and not NO_DATA_STATEMENT.search(sentence):
+                return entry
+    return None
+
+
+def promote_on_request(facts, tool_log, unsupported):
+    """An explicit on-request statement establishes that eligible data exist (DE-NEA, rule R5).
+
+    The Locator often keeps data_exists=maybe after a failed preview even though the paper says the
+    individual-level data are available on request. Only applies once scientific eligibility is
+    supported and no public source was verified; returns the changed facts or None."""
+    values = _values(facts)
+    if values.get('data_exists') != 'maybe' or values.get('access') not in {'on_request', 'unknown'}:
+        return None
+    if assess_eligibility(values)['status'] != 'eligible' or any(
+            u['fact'] in {'in_domain', 'empirical', 'granularity'} for u in unsupported):
+        return None
+    if any(e.get('tool') == 'verify_data_access' and (e.get('result') or {}).get('status')
+           in {'verified', 'source_verified'} for e in tool_log):
+        return None
+    entry = on_request_statement(tool_log)
+    if not entry:
+        return None
+    evidence = [{'tool_call_id': entry['id']}]
+    return {f: {**facts[f], 'value': v, 'evidence': evidence}
+            for f, v in (('data_exists', 'yes'), ('access', 'on_request'))}
+
+
 def verifier(state, ctx):
     """No LLM: check every piece of evidence, then derive the label by rules."""
     p = _paper(state["paper_id"], ctx)
@@ -326,11 +371,16 @@ def verifier(state, ctx):
             unsupported.append({"fact": f, "reason": why})
         elif (issue := exclusion_issue(f, d.get("value"), d.get("evidence", []), p, state)):
             unsupported.append({"fact": f, "reason": issue})
-    access_check = assess_access(state["facts"], state["tool_log"], state.get("source_reviews", {}))
+    facts = state["facts"]
+    promoted = promote_on_request(facts, state["tool_log"], unsupported)
+    if promoted:
+        facts = {**facts, **promoted}
+        unsupported = [u for u in unsupported if u["fact"] not in promoted]
+    access_check = assess_access(facts, state["tool_log"], state.get("source_reviews", {}))
     from .provenance import remaining_access
     coverage = state.get("data_coverage") if kb_enabled(ctx) else creation_coverage()
     access_check = remaining_access(access_check, state.get("data_provenance", {}), coverage or {})
-    label, rule, deciding = derive_label(_values(state["facts"]), necessary, coverage)
+    label, rule, deciding = derive_label(_values(facts), necessary, coverage)
     waived = []
     if label in {"NA", "MO"}:
         # An exclusion rests only on its deciding fact (e.g. in_domain for R1, empirical for R2).
@@ -348,7 +398,7 @@ def verifier(state, ctx):
         deciding = sorted({u['fact'] for u in unsupported})
     compatibility = assess_compatibility(necessary)
     missing_fields = compatibility["missing_fields"]
-    eligibility = assess_eligibility(_values(state["facts"]))
+    eligibility = assess_eligibility(_values(facts))
     scientific_gaps = sorted({u["fact"] for u in unsupported
                               if u["fact"] in {"in_domain", "empirical", "granularity"}})
     if scientific_gaps:
@@ -365,7 +415,10 @@ def verifier(state, ctx):
         msg += "; UNSUPPORTED " + "; ".join(f"{u['fact']}: {u['reason']}" for u in unsupported)
     if waived:
         msg += "; not deciding this exclusion: " + ", ".join(sorted({u['fact'] for u in waived}))
-    return {"necessary": necessary, "identifier_assignments": assignments,
+    if promoted:
+        msg += (f"; data_exists=yes, access=on_request from the on-request statement in "
+                f"{promoted['data_exists']['evidence'][0]['tool_call_id']}")
+    return {**({"facts": promoted} if promoted else {}),"necessary": necessary, "identifier_assignments": assignments,
             "check_results": checks, "data_coverage":coverage, "missing_fields": missing_fields, "data_access": access_check, "unsupported": unsupported, "label": label, "rule": rule, "deciding": deciding,
             **_done("verifier", msg)}
 
