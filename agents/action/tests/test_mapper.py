@@ -50,3 +50,26 @@ def test_model_amendment_is_kept_only_when_the_shared_check_improves():
     assert out['changes'][0]['before']['bindings']['Units']['quote'] == 'Nasal washes were collected daily.'
     worse = map_source(bad, SOURCE, PAPER, complete=lambda *a: {'bindings': {}})
     assert worse['status'] == 'needs_mapping' and worse['method'] == 'unchanged'
+
+
+def test_planning_amends_a_needs_mapping_source_and_keeps_the_change_for_review():
+    from agent.planning import _amend_mapping
+    bad = context(); bad['bindings']['Units']['quote'] = 'Nasal washes were collected daily.'
+    candidate = {'extraction_context': bad, 'extraction_readiness': {'status': 'needs_mapping', 'issues': ['x']}}
+    state = {'paper_text': PAPER, 'mapper_complete': lambda *a: copy.deepcopy(context())}
+    _amend_mapping(candidate, SOURCE, state)
+    assert candidate['extraction_readiness'] == {'status': 'ready', 'issues': [], 'amended_by': 'mapper'}
+    assert candidate['mapping_amendment']['status'] == 'ready' and candidate['mapping_amendment']['changes']
+    assert candidate['extraction_context']['bindings']['Units']['quote'].startswith('Viral RNA')
+
+
+def test_failed_or_disabled_mapper_leaves_the_source_needs_mapping():
+    from agent.planning import _amend_mapping
+    bad = context(); bad['bindings']['Units']['quote'] = 'Nasal washes were collected daily.'
+    candidate = {'extraction_context': bad, 'extraction_readiness': {'status': 'needs_mapping', 'issues': ['x']}}
+    _amend_mapping(candidate, SOURCE, {'paper_text': PAPER})            # KB_MAPPER=off in tests
+    assert 'mapping_amendment' not in candidate and candidate['extraction_readiness']['status'] == 'needs_mapping'
+    def boom(*a):
+        raise RuntimeError('model down')
+    _amend_mapping(candidate, SOURCE, {'paper_text': PAPER, 'mapper_complete': boom})
+    assert candidate['mapping_amendment']['status'] == 'failed' and candidate['extraction_readiness']['status'] == 'needs_mapping'

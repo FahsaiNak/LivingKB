@@ -1,5 +1,9 @@
 """Shared fixtures: a fake screener output tree and a tiny OPKC CSV."""
 import hashlib
+import os
+
+# Tests never reach a model server: the Mapper is injected via state['mapper_complete'] where tested.
+os.environ.setdefault('KB_MAPPER', 'off')
 import json
 
 import pytest

@@ -136,6 +136,42 @@ def table_profile(artifact, state):
         return {'error': str(exc)}
 
 
+def _mapper_complete():
+    """Structured model call for the Mapper (main action model); None when disabled (KB_MAPPER=off)."""
+    import os
+    if os.environ.get('KB_MAPPER', 'on').lower() in ('off', '0', 'false'):
+        return None
+    from langchain_core.messages import HumanMessage, SystemMessage
+    from agent import llm as llm_module
+    from agents.common.interpretation import model_context_schema
+    model = llm_module.structured(llm_module.make_chat_model('main'), model_context_schema(), 'main')
+    def complete(system, user, schema):
+        out = model.invoke([SystemMessage(system), HumanMessage(user)])
+        return out if isinstance(out, dict) else out.model_dump()
+    return complete
+
+
+def _amend_mapping(candidate, source, state):
+    """Let the Mapper repair a needs_mapping source. A ready amendment replaces the screened
+    interpretation for this plan only and is kept on the candidate (before/after) so it is shown
+    and approved together with the final diff; the screening record is not changed."""
+    from agent.mapper import map_source
+    try:
+        complete = state.get('mapper_complete') or _mapper_complete()
+        if complete is None:
+            return
+        result = map_source(candidate['extraction_context'], source, state.get('paper_text') or '', complete=complete)
+    except Exception as exc:   # a failed repair leaves the source needs_mapping, as before
+        candidate['mapping_amendment'] = {'status': 'failed', 'error': f'{type(exc).__name__}: {exc}'}
+        return
+    candidate['mapping_amendment'] = {'status': result['status'], 'method': result['method'],
+                                      'issues_before': candidate['extraction_readiness'].get('issues', []),
+                                      'issues_after': result['issues'], 'changes': result['changes']}
+    if result['status'] == 'ready':
+        candidate['extraction_context'] = result['context']
+        candidate['extraction_readiness'] = {'status': 'ready', 'issues': [], 'amended_by': 'mapper'}
+
+
 def build_context(state):
     schema = load_schema()
     frame = load_kb()
@@ -177,6 +213,8 @@ def build_context(state):
             screened_readiness=source.get('extraction_readiness') or review.get('extraction_readiness') or {}
             if screened_readiness.get('status')=='needs_review':
                 candidate['extraction_readiness']={'status':'needs_review','issues':screened_readiness.get('issues',[])}
+            if candidate['extraction_readiness'].get('status')=='needs_mapping':
+                _amend_mapping(candidate, source, state)
             candidate['semantic_evidence_options']=semantic_options(state.get('paper_text') or '',source,review)
             contract=candidate['extraction_context']
             candidate['time_evidence_options']=([{**{k:contract[k] for k in ('time_unit','time_anchor','time_quote')},
