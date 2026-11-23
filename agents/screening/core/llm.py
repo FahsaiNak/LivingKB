@@ -165,6 +165,39 @@ def _action_keys_file_value(name):
     return None
 
 
+def _strict_ready(schema):
+    """True if every object in the schema already marks all its properties required.
+    OpenAI strict json_schema needs that (plus additionalProperties:false, which
+    _as_strict adds); schemas with genuinely optional fields are not strict-ready."""
+    if not isinstance(schema, dict):
+        return True
+    if schema.get("type") == "object":
+        props = schema.get("properties") or {}
+        if set(props) != set(schema.get("required") or []):
+            return False
+        return all(_strict_ready(v) for v in props.values())
+    if schema.get("type") == "array":
+        return _strict_ready(schema.get("items") or {})
+    return True
+
+
+def _as_strict(schema):
+    """A deep copy with additionalProperties:false on every object, for strict mode.
+    Only call when _strict_ready(schema) is True."""
+    import copy
+    def walk(s):
+        if not isinstance(s, dict):
+            return s
+        s = dict(s)
+        if s.get("type") == "object":
+            s["additionalProperties"] = False
+            s["properties"] = {k: walk(v) for k, v in (s.get("properties") or {}).items()}
+        elif s.get("type") == "array" and "items" in s:
+            s["items"] = walk(s["items"])
+        return s
+    return walk(copy.deepcopy(schema))
+
+
 class OpenAILLM:
     """OpenAI (or any OpenAI-compatible server) backend with JSON-schema-constrained
     output. Same complete() contract as OllamaLLM. Key resolution: OPENAI_API_KEY or
@@ -211,9 +244,14 @@ class OpenAILLM:
                             "image_url": {"url": data if str(data).startswith("http") else f"data:image/png;base64,{data}"}})
         messages = [{"role": "system", "content": system},
                     {"role": "user", "content": content if images else user}]
+        # Strict mode GUARANTEES the required fields when the schema qualifies (all
+        # properties required, no optional fields); otherwise fall back to a non-strict
+        # hint plus the prompt-stated schema and the required-field retry below.
+        strict = _strict_ready(schema)
+        json_schema = {"name": "screening_output",
+                       "schema": _as_strict(schema) if strict else schema, "strict": strict}
         kwargs = dict(model=model, messages=messages,
-                      response_format={"type": "json_schema",
-                                       "json_schema": {"name": "screening_output", "schema": schema, "strict": False}})
+                      response_format={"type": "json_schema", "json_schema": json_schema})
         # Reasoning-style models reject an explicit temperature and use max_completion_tokens.
         reasoning = model.lower().startswith(("o1", "o3", "o4", "gpt-5"))
         if not reasoning:
