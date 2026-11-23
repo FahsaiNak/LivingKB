@@ -30,6 +30,9 @@ CONTEXT_SCHEMA = {
                  'time_unit','time_anchor','time_quote','raw_scale','raw_units','issues']}
 
 
+# The paper never says what a time column counts from (e.g. TestDateIndex): kept as stated, not guessed.
+UNSTATED_ANCHOR = 'unstated'
+
 # Fields interpreted from paper text (exact quote) and fields read from the selected table.
 VALUE_FIELDS = ('Pathogen', 'IndivSpecies', 'AssayType', 'Biomarker', 'Units', 'SampleSource')
 COLUMN_FIELDS = ('IndivID', 'TimeDays', 'BiomarkerQuantity')
@@ -171,9 +174,12 @@ def assess(context, source, paper, aliases=None):
                                                         context.get('cohort', '') + ' ' + context.get('cohort_quote', '')):
             issues.append(f'fields.{field}: quote does not state the value')
     header_time = context.get('time_quote_source')=='table_header' and context['time_quote']==(source.get('columns') or {}).get('time')
+    unstated = context['time_anchor'].strip().casefold() == UNSTATED_ANCHOR
     if context['time_unit']=='unknown' or not context['time_anchor'].strip() or not (header_time or exact(context['time_quote'],paper)):
         issues.append('Resolve source time unit and reference event')
-    elif not _states(context['time_anchor'], context['time_quote'].replace('_', ' ') if header_time else context['time_quote']):
+    elif unstated and not header_time:
+        issues.append('time_anchor: an unstated reference event must cite the raw time column header')
+    elif not unstated and not _states(context['time_anchor'], context['time_quote'].replace('_', ' ') if header_time else context['time_quote']):
         issues.append('time_anchor: reference event is not stated in the time quote')
     if context['raw_scale']=='unknown':issues.append('Resolve raw quantity scale')
     if not context['raw_units'].strip() or context['raw_units'].lower()=='unknown':issues.append('Resolve raw quantity units')

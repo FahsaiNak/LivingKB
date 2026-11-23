@@ -53,7 +53,7 @@ def test_complete_long_table_and_cell_provenance(extraction_case):
 
 
 @pytest.mark.parametrize('change', ['missing_essential', 'invented_constant', 'bad_time', 'bad_number',
-                                     'unverified', 'mapping_mismatch', 'duplicate', 'malformed', 'namespace', 'missing_doi'])
+                                     'unverified', 'mapping_mismatch', 'malformed', 'namespace', 'missing_doi'])
 def test_extraction_blocks_unsupported_or_ambiguous_data(extraction_case, change):
     root, bundle, plan, record = extraction_case
     existing = []
@@ -255,3 +255,27 @@ def test_rds_data_frame_extracts_like_a_csv(extraction_case, tmp_path):
     result = run((root, bundle, plan, record))
     assert [r['BiomarkerQuantity'] for r in result['rows']] == ['12', '15', '22', '25']
     assert [r['TimeDays'] for r in result['rows']] == ['0', '1', '0', '1']
+
+
+
+def _rewrite(case, raw):
+    root, bundle, plan, record = case
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    return case
+
+
+def test_same_time_repeat_tests_are_kept_with_sequence_sample_ids(extraction_case):
+    case = _rewrite(extraction_case, b'id,hours,load\na,0,12\na,0,13\na,24,15\nb,0,22\nb,24,25\nb,48,26\n')
+    result = run(case)
+    a0 = [r for r in result['rows'] if r['IndivID'] == 'a' and r['TimeDays'] == '0']
+    assert [r['BiomarkerQuantity'] for r in a0] == ['12', '13'] and [r['SampleID'] for r in a0] == ['a_0_0_1', 'a_0_0_2']
+    assert a0[1]['GlobalSampleID'] == 'Test2026_a_0_0_2'
+    assert all(r['SampleID'] == '' for r in result['rows'] if r not in a0)
+    assert any('repeated same-time tests' in w for w in result['report'].get('warnings', []))
+
+
+def test_mostly_repeated_keys_still_block_as_a_likely_mapping_error(extraction_case):
+    case = _rewrite(extraction_case, b'id,hours,load\na,0,12\na,0,13\na,0,14\nb,0,22\nb,0,25\n')
+    with pytest.raises(ValueError, match='too many same-time repeats'):
+        run(case)

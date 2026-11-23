@@ -73,3 +73,22 @@ def test_failed_or_disabled_mapper_leaves_the_source_needs_mapping():
         raise RuntimeError('model down')
     _amend_mapping(candidate, SOURCE, {'paper_text': PAPER, 'mapper_complete': boom})
     assert candidate['mapping_amendment']['status'] == 'failed' and candidate['extraction_readiness']['status'] == 'needs_mapping'
+
+
+def test_time_candidates_drop_dosing_sentences_and_offer_the_unstated_fallback():
+    from agent.mapper import time_candidates
+    paper = ('Participants were tested 7 days after an additional Pfizer dose. '
+             'Swabs were collected 3 days after symptom onset and daily thereafter.')
+    found = time_candidates(paper, {'time': 'TestDateIndex'})
+    anchors = [c['time_anchor'] for c in found]
+    assert not any('Pfizer' in a for a in anchors)
+    assert any('symptom onset' in a for a in anchors)
+    assert found[-1]['time_anchor'] == 'unstated' and found[-1]['time_quote'] == 'TestDateIndex'
+
+
+def test_unstated_anchor_is_ready_only_when_it_cites_the_raw_time_header():
+    from agents.common.interpretation import assess
+    ok = context(time_anchor='unstated', time_quote='hours', time_quote_source='table_header')
+    assert assess(ok, SOURCE, PAPER)['status'] == 'ready'
+    bad = context(time_anchor='unstated')        # cites a paper sentence, not the header
+    assert 'time_anchor: an unstated reference event must cite the raw time column header' in assess(bad, SOURCE, PAPER)['issues']

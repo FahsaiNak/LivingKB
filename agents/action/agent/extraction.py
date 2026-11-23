@@ -36,6 +36,19 @@ def numeric_text(value):
     return format(number(value).normalize(), 'f')
 
 
+# Same-time repeats are kept (numbered) unless they are most of the rows, which suggests a mapping error.
+MAX_REPEAT_SHARE = 0.5
+
+
+def _number_repeat(row, evidence, study_id, n):
+    """Give one of several same-time tests a derived SampleID: <IndivID>_<InfectionID>_<TimeDays>_<n>."""
+    row['SampleID'] = '_'.join(str(row.get(k) or '0') for k in ('IndivID', 'InfectionID', 'TimeDays')) + f'_{n}'
+    row['GlobalSampleID'] = study_id + '_' + row['SampleID']
+    evidence['SampleID'] = {'derivation': 'repeated same-time test sequence in source-row order',
+                            'inputs': ['IndivID', 'InfectionID', 'TimeDays'], 'sequence': n}
+    evidence['GlobalSampleID'] = {'derivation': 'StudyID + _ + SampleID', 'inputs': ['StudyID', 'SampleID']}
+
+
 def identity(row):
     return tuple(numeric_text(row.get(k, '')) if k == 'TimeDays' and row.get(k, '') != ''
                  else row.get(k, '') for k in IDENTITY)
@@ -262,7 +275,11 @@ def mapping_problems(plan, header, source, paper_text, fields):
             _quote(plan.time_quote, paper_text)
         except ValueError as exc:
             errors.append(f'time_quote: {exc}')
-    if not plan.time_anchor.strip() or not _contains(plan.time_anchor, time_evidence):
+    from agents.common.interpretation import UNSTATED_ANCHOR
+    if plan.time_anchor.strip().casefold() == UNSTATED_ANCHOR:
+        if plan.time_quote_source != 'table_header':
+            errors.append('time_anchor: an unstated reference event must cite the raw time column header.')
+    elif not plan.time_anchor.strip() or not _contains(plan.time_anchor, time_evidence):
         errors.append('time_anchor: reference event lacks exact source evidence in time_quote.')
     if not (_contains(plan.time_unit, time_evidence) or _contains(plan.time_unit.rstrip('s'), time_evidence)):
         errors.append(f'time_unit: RAW source unit {plan.time_unit!r} lacks source evidence in time_quote. Select the actual unit, not canonical output days; code converts time.')
@@ -518,6 +535,8 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
     skipped, blank, duplicates = 0, 0, 0
     selected_identities = {}
     conflicts = {}
+    repeat_counts = {}   # identity key -> number of same-time tests with different values (no source SampleID)
+    repeat_rows, repeat_sources = {}, {}
     cleaned_ids = {}
     infections = {}
     for row in existing:
@@ -611,6 +630,23 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                 output['GlobalInfectionID'] = identifiers[output['InfectionID']]
                 evidence['GlobalInfectionID'] = {'derivation': 'per-individual infection counter', 'inputs': ['GlobalIndivID', 'InfectionID']}
             key = identity(output)
+            if (key in selected_identities and not output['SampleID'] and not rows[selected_identities[key]]['SampleID']
+                    and rows[selected_identities[key]] != output) or (key in repeat_counts and output not in repeat_rows[key]):
+                # Exact copies fall through to the shared collapse policy below.
+                # Same individual, infection and time with no source sample ID: repeated tests on one day
+                # (e.g. several swabs per day). Keep every test, numbered in source-row order.
+                if key not in repeat_counts:
+                    first = selected_identities.pop(key)
+                    repeat_rows[key] = [dict(rows[first])]
+                    repeat_sources[key] = [provenance[first]['BiomarkerQuantity']['source_row']]
+                    _number_repeat(rows[first], provenance[first], plan.study_id, 1)
+                    selected_identities[identity(rows[first])] = first
+                    repeat_counts[key] = 1
+                repeat_rows[key].append(dict(output))
+                repeat_sources[key].append(index)
+                repeat_counts[key] += 1
+                _number_repeat(output, evidence, plan.study_id, repeat_counts[key])
+                key = identity(output)
             if key in selected_identities:
                 previous = selected_identities[key]
                 if key in conflicts or rows[previous] != output:
@@ -630,6 +666,17 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                 selected_identities[key] = len(rows)
                 rows.append(output)
                 provenance.append(evidence)
+    repeated_rows = sum(repeat_counts.values())
+    if repeat_counts and repeated_rows > MAX_REPEAT_SHARE * max(len(rows), 1):
+        shown = '; '.join(f'rows {repeat_sources[k]} share {dict((n, v) for n, v in zip(IDENTITY, k) if n != "StudyID" and v)} '
+                          f"with quantities {[r['BiomarkerQuantity'] for r in repeat_rows[k]]}" for k in list(repeat_counts)[:5])
+        raise ValueError(f'Duplicate or conflicting measurement identity; {len(repeat_counts)} conflicting keys '
+                         f'({repeated_rows} of {len(rows)} rows): too many same-time repeats to be repeated tests, which '
+                         f'suggests a wrong time or identifier column. {shown}. Supply evidenced sample/assay/replicate '
+                         f'distinctions or curator review.')
+    if repeat_counts:
+        warnings.append(f'{len(repeat_counts)} individual/infection/time keys have repeated same-time tests '
+                        f'({sum(repeat_counts.values())} rows); each test kept with a sequence SampleID')
     if conflicts:
         names = [k for k in IDENTITY if k != 'StudyID']
         shown = '; '.join(f"rows {c['rows']} share {dict((n, v) for n, v in zip(IDENTITY, key) if n in names and v)} "

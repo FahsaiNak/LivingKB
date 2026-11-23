@@ -77,7 +77,23 @@ def time_options(paper, columns=None):
     observed_axes = [o for o in options if re.search(r'(?i)\bsince\b', o['time_quote'])
                      and not re.search(r'(?i)predict|model|estimate', o['time_quote'])]
     selected = observed_axes or options
+    # Only phrases about sampling or infection can anchor a time column; vaccine-dose timing cannot,
+    # unless the column itself is about doses.
+    dosing_column = bool(_DOSING_TIME.search(column.replace('_', ' ')))
+    selected = [o for o in selected if _SAMPLING_TIME.search(o['time_quote'])
+                and (dosing_column or not _DOSING_TIME.search(o['time_quote']))]
+    if column:
+        # Fallback: the paper never says what this column counts from; record that instead of guessing.
+        from agents.common.interpretation import UNSTATED_ANCHOR
+        selected.append({'time_unit': 'days', 'time_anchor': UNSTATED_ANCHOR, 'time_quote': column,
+                         'time_quote_source': 'table_header'})
     return [{**o, 'time_evidence_index': i} for i, o in enumerate(selected)]
+
+
+_SAMPLING_TIME = re.compile(r'(?i)\b(?:test\w*|swab\w*|sampl\w*|specimen\w*|positive|symptom\w*|onset|infect\w*|'
+                            r'inoculat\w*|challeng\w*|exposure|enrol\w*|admission|diagnos\w*|detect\w*|peak|'
+                            r'lowest|highest|minimum|maximum|nadir|viral|load|ct|cn|titr?e)\b')
+_DOSING_TIME = re.compile(r'(?i)\b(?:dose|doses|vaccin\w*|boost\w*|immuni[sz]\w*)\b')
 
 
 def identifier_options(paper):

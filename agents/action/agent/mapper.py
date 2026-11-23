@@ -71,11 +71,19 @@ def assess_context(context, source, paper):
     return ctx, assess(ctx, source, paper, aliases())
 
 
+def time_candidates(paper, columns):
+    """The planner's time options (agent.evidence.time_options): sampling-related phrases only, plus the
+    'unstated' fallback on the raw time column header when the paper never says what it counts from."""
+    return time_options(paper, columns)
+
+
 MODEL_SYSTEM = (
     'Repair the source interpretation so every listed issue is resolved. Use only the given exact paper '
     'excerpts: each value binding quote must itself state the value (a standard synonym counts), and '
-    'time_quote must contain the time_anchor words. Keep correct bindings unchanged. Use scope unknown '
-    'when the paper does not state a value; never invent values or quotes.')
+    'time_quote must contain the time_anchor words. Choose the time anchor only from candidate_time_quotes; '
+    'if none says what the time column counts from, use the unstated fallback (time_anchor "unstated", '
+    'time_quote = the column header, time_quote_source "table_header") rather than guessing. Keep correct '
+    'bindings unchanged. Use scope unknown when the paper does not state a value; never invent values or quotes.')
 
 
 def map_source(context, source, paper, complete=None, attempts=2):
@@ -89,7 +97,7 @@ def map_source(context, source, paper, complete=None, attempts=2):
         user = json.dumps({'issues': result['issues'], 'current_interpretation': ctx,
                            'columns': (source or {}).get('columns') or {},
                            'candidate_value_quotes': candidate_quotes(paper, source),
-                           'candidate_time_quotes': time_options(paper, (source or {}).get('columns') or {})},
+                           'candidate_time_quotes': time_candidates(paper, (source or {}).get('columns') or {})},
                           ensure_ascii=False, default=str)
         proposal = _prepare(complete(MODEL_SYSTEM, user, model_context_schema()))
         verdict = assess(proposal, source, paper, aliases())
