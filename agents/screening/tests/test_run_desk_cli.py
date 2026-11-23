@@ -70,7 +70,8 @@ def test_screening_rejects_removed_hosted_mode(invoke,capsys):
     with pytest.raises(SystemExit) as error:
         invoke('--mode','hybrid')
     assert error.value.code==2
-    assert "choose from 'ollama'" in capsys.readouterr().err
+    # Python 3.12.8+ argparse prints choices without quotes: accept either form.
+    assert re.search(r"choose from '?ollama'?\)", capsys.readouterr().err)
 
 
 def test_custom_config_models_and_cli_execution_overrides(invoke,tmp_path):
