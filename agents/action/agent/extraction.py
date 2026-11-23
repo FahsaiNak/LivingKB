@@ -201,6 +201,13 @@ def column_problems(plan, header, data, columns):
     return problems
 
 
+def unit_from_date_header(plan):
+    """Days accepted from a raw time header that names a date or day (TestDateIndex, StudyDay) when the
+    paper never states the unit; extraction reports it as a warning for the reviewer to confirm."""
+    return (plan.time_quote_source == 'table_header' and plan.time_unit == 'days'
+            and bool(re.search(r'(?i)date|day', plan.time_quote or '')))
+
+
 def mapping_problems(plan, header, source, paper_text, fields):
     """Collect independent contract errors before any observation is materialized."""
     errors = []
@@ -281,7 +288,8 @@ def mapping_problems(plan, header, source, paper_text, fields):
             errors.append('time_anchor: an unstated reference event must cite the raw time column header.')
     elif not plan.time_anchor.strip() or not _contains(plan.time_anchor, time_evidence):
         errors.append('time_anchor: reference event lacks exact source evidence in time_quote.')
-    if not (_contains(plan.time_unit, time_evidence) or _contains(plan.time_unit.rstrip('s'), time_evidence)):
+    if not (_contains(plan.time_unit, time_evidence) or _contains(plan.time_unit.rstrip('s'), time_evidence)
+            or unit_from_date_header(plan)):
         errors.append(f'time_unit: RAW source unit {plan.time_unit!r} lacks source evidence in time_quote. Select the actual unit, not canonical output days; code converts time.')
     if plan.identifier_cleanup != 'none':
         try:
@@ -667,6 +675,11 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                 rows.append(output)
                 provenance.append(evidence)
     repeated_rows = sum(repeat_counts.values())
+    if unit_from_date_header(plan) and not (_contains('days', plan.time_quote) or _contains('day', plan.time_quote)):
+        warnings.append(f"time unit 'days' inferred from the time column header {plan.time_quote!r}; the paper does "
+                        'not state it -- confirm before approving')
+    if plan.time_anchor.strip().casefold() == 'unstated':
+        warnings.append(f'time reference event not stated in the paper; TimeDays keeps the raw {plan.time_quote!r} values')
     if repeat_counts and repeated_rows > MAX_REPEAT_SHARE * max(len(rows), 1):
         shown = '; '.join(f'rows {repeat_sources[k]} share {dict((n, v) for n, v in zip(IDENTITY, k) if n != "StudyID" and v)} '
                           f"with quantities {[r['BiomarkerQuantity'] for r in repeat_rows[k]]}" for k in list(repeat_counts)[:5])

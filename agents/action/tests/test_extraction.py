@@ -279,3 +279,16 @@ def test_mostly_repeated_keys_still_block_as_a_likely_mapping_error(extraction_c
     case = _rewrite(extraction_case, b'id,hours,load\na,0,12\na,0,13\na,0,14\nb,0,22\nb,0,25\n')
     with pytest.raises(ValueError, match='too many same-time repeats'):
         run(case)
+
+
+
+def test_days_from_a_date_index_header_is_accepted_with_review_warnings(extraction_case):
+    root, bundle, plan, record = _rewrite(extraction_case, b'id,TestDateIndex,load\na,0,12\na,1,15\nb,0,22\nb,2,25\n')
+    record['data_access']['sources'][0]['columns'] = bundle['artifacts'][0]['source']['columns'] = \
+        {'individual_id': 'id', 'time': 'TestDateIndex', 'measurement': 'load'}
+    plan['fields']['TimeDays'] = {'column': 'TestDateIndex'}
+    plan.update(time_unit='days', time_anchor='unstated', time_quote='TestDateIndex', time_quote_source='table_header')
+    result = run((root, bundle, plan, record))
+    assert [r['TimeDays'] for r in result['rows']] == ['0', '1', '0', '2']
+    warnings = ' '.join(result['report']['warnings'])
+    assert "inferred from the time column header 'TestDateIndex'" in warnings and 'reference event not stated' in warnings
