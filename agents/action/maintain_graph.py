@@ -38,6 +38,16 @@ MODEL_NAME = settings.model_name()
 MAX_TOOL_STEPS = runtime.load()['action']['max_tool_steps']   # tool rounds per attempt
 PROPOSALS_DIR = Path(os.environ.get("KB_PROPOSALS_DIR", "data/proposals"))
 
+# Bounded in-node retry when the model returns a malformed structured response
+# (missing required fields / invalid JSON). A transient bad response recovers within
+# the same attempt; a persistent failure still falls through to the clean-failure path.
+PROPOSAL_TRIES = 3
+RETRY_NUDGE = (
+    "\n\nYour previous response was missing required fields or was not valid JSON. "
+    "Return the COMPLETE response as ONE object with ALL required fields for the "
+    "OUTPUT JSON SCHEMA above. Do not omit any required field.")
+
+
 # >>> CHANGED: was a hard-wired ChatOllama(...). Provider, model, key and URL now come from
 # settings (KB_PROVIDER / KB_MODEL / agent/keys.py). The Ollama-only knobs (num_ctx, reasoning)
 # are applied inside agent/llm.py. Names llm_with_tools / proposal_llm are kept: scripted.install() swaps them.
@@ -205,7 +215,22 @@ Preserve supplied source mappings and raw units. Do not add legacy edits to a ta
     try:
         # Preserve the scripted model injection used by deterministic graph tests.
         model = structured(llm, output_schema) if table_mode and table_llm is _default_table_llm else (table_llm if table_mode else proposal_llm)
-        output = model.invoke(prompt)
+        # Retry a malformed structured response in-node with a nudge before giving up,
+        # so a transient bad parse recovers within this attempt. The final failure is
+        # re-raised and handled by the existing except block below (unchanged behavior).
+        output = None
+        for _try in range(PROPOSAL_TRIES):
+            try:
+                output = model.invoke(prompt + (RETRY_NUDGE if _try else ""))
+            except (ValidationError, OutputParserException):
+                if _try == PROPOSAL_TRIES - 1:
+                    raise
+                continue
+            if output is None:
+                if _try == PROPOSAL_TRIES - 1:
+                    raise OutputParserException("Structured model returned no output")
+                continue
+            break
         if isinstance(output, TableDecision):
             table_decision = output.model_dump()
             try:
