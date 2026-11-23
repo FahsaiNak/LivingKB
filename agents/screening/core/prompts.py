@@ -21,6 +21,9 @@ the synthetic-test disclaimer is not evidence that the described study has no da
 FACT_GUIDE = """Fact definitions:
 - in_domain: yes if the paper measures a pathogen in hosts or vectors over time;
   no only with exclusion evidence; unknown when not established.
+  Only pathogen-load measurements are in scope (RNA/Ct, copies, culture titre, antigen).
+  Antibody or serology kinetics (IgG/IgM/IgA, neutralizing titres) are NOT in scope: a
+  study whose only longitudinal measurements are antibodies is not eligible.
 - empirical: new_data | reuses_others | model_only | unknown.
   model_only means the contribution is exclusively modeling/simulation, including
   fitting models to published empirical data; this is the only empirical status

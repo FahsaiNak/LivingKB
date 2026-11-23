@@ -252,7 +252,9 @@ def _unseen_sheets(inspection):
 
 SAMPLING_TERMS = re.compile(
     r'(?i)\bsingle\b|\bonce\b|\bone (?:sample|specimen|time ?point|measurement|visit|swab)|cross.?sectional|'
-    r'\bbaseline\b|\bpool(?:ed|s|ing)?\b|\bmean\b|\bmedian\b|\baverage|aggregat|summar|per (?:group|cohort|week|day)|'
+    r'\bbaseline\b|\bpool(?:ed|s|ing)?\b|aggregat|summar|per (?:group|cohort|week|day)|'
+    # a summary statistic only describes the data level when it summarizes a measurement, not age or sex
+    r'(?:\bmean\b|\bmedian\b|\baverage)\s+(?:\w+\s+){0,2}(?:viral|virus|rna|load|ct\b|cq\b|titr?e|copies|shedding|concentration)|'
     r'\bweekly\b|\bincidence\b|\bprevalence\b|\bproportion|\bcounts?\b|at (?:admission|enrol?lment|diagnosis|presentation)|'
     r'first (?:positive )?(?:sample|specimen|test)|\bindividual|\bper (?:patient|participant|animal)|\brepeated\b|\bserial\b|'
     r'\blongitudinal\b|\bdaily\b|time ?points?|follow.?up|\bsampling\b|each (?:day|week|visit)|every (?:day|week|\d+)|'

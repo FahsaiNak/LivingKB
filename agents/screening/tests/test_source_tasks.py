@@ -68,3 +68,10 @@ def test_paper_with_label_evidence_and_mapping_shows_both_in_recovery():
     text = recovery_tasks_md([{'paper_id': 'p1', 'record': record, '_entry_path': 'p1/screening.json'}])
     assert '1 with label evidence to confirm, 1 with data sources to map before extraction' in text
     assert text.index('**Outcome**') < text.index('**Complete the source mapping**')
+
+
+def test_demographic_medians_do_not_count_as_sampling_evidence():
+    from core.steps import SAMPLING_TERMS
+    assert not SAMPLING_TERMS.search('The median age of the study patients was 48 years (IQR, 35-61 years) and 51.4% were female.')
+    assert SAMPLING_TERMS.search('Only the median viral load per group was reported.')
+    assert SAMPLING_TERMS.search('A single nasopharyngeal swab was collected at admission.')
