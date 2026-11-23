@@ -35,7 +35,7 @@ def test_explicit_environment_overrides_and_snapshot_excludes_credentials(config
 
 
 def test_unspecified_verifier_inherits_main_model(configured):
-    configured.write_text('{"action":{"model":"shared-model"}}')
+    configured.write_text('{"action":{"model":"shared-model","verifier_provider":null,"verifier_model":null}}')
     assert settings.model_name('verifier')=='shared-model'
 
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Step 2 of 2: screen the OPKC desk prepared by run_opkc_prepare.sbatch, on one A100 with a
+# Step 2 of 2: screen the OPKC desk prepared by run_opkc_prepare.sbatch, on one H200 MIG slice (3g.71gb) with a
 # private Ollama server. Requires the prepared run (same RUN_NAME and MODE). Submit from anywhere:
 #
 #   sbatch scripts/hpc/run_opkc_screening.sbatch
@@ -22,9 +22,9 @@
 
 #SBATCH --job-name=opkc-screen
 #SBATCH --account=ucb535_asc4
-#SBATCH --partition=aa100
+#SBATCH --partition=ah200
 #SBATCH --qos=gpu-normal
-#SBATCH --gres=gpu:1
+#SBATCH --gres=gpu:h200_3g.71gb:1
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
@@ -72,7 +72,7 @@ set -u
 export OLLAMA_FLASH_ATTENTION=1        # smaller KV cache for the 65k-context Critic
 export OLLAMA_HOST=127.0.0.1:$((20000 + SLURM_JOB_ID % 20000))
 mkdir -p "$OLLAMA_TMPDIR" "$OUT"
-OLLAMA_LOG="$REPO/desk/runs/ollama-$SLURM_JOB_ID.log"
+OLLAMA_LOG="$REPO/outputs/ollama-$SLURM_JOB_ID.log"
 
 ollama serve >"$OLLAMA_LOG" 2>&1 &
 OLLAMA_PID=$!
