@@ -206,9 +206,41 @@ def _entry_problem(entry, allow_demo=False):
     return None
 
 
+# Screening envelope statuses that mean "no usable record was produced" (so the action
+# agent cannot act), mapped to a clear reason for the skip list.
+_SCREENING_NOT_DONE = {
+    "screening_failed": "screening failed",
+    "preparation_failed": "paper preparation failed",
+    "awaiting_full_text": "awaiting full text (the paper could not be retrieved)",
+    "pending_recovery": "screening left recovery tasks unresolved",
+    "pending_review": "screening left review unresolved",
+}
+
+
+def _screening_not_done(record, envelope):
+    """When screening did not produce a usable record, return a clear reason, else None.
+    A failed screening writes {status, error, record: null}; parse_screening_payload then
+    hands `record` = the whole envelope (no schema_version). Report the envelope status/
+    error rather than the misleading 'unsupported schema_version'."""
+    env = envelope or (record if isinstance(record, dict) and "record" in record else None)
+    if not isinstance(env, dict):
+        return None
+    # A genuine screening record carries schema_version; a failure envelope does not but
+    # does carry a screening status / error.
+    inner = env.get("record")
+    if isinstance(inner, dict) and inner.get("schema_version"):
+        return None
+    status = env.get("status")
+    reason = _SCREENING_NOT_DONE.get(status)
+    if reason:
+        detail = (env.get("error") or "").split(":")[0].strip()
+        return f"{reason}" + (f" ({detail})" if detail and detail != reason else "")
+    return None
+
+
 def _index_entry_from_data(data: dict, file_path: Path, rel_base: Path) -> tuple[str, dict]:
     record, env, acq, prep = parse_screening_payload(data)
-    problem = _record_schema_problem(record)
+    problem = _screening_not_done(record, env) or _record_schema_problem(record)
     if any(value is not None and not isinstance(value, dict) for value in (acq, prep)):
         problem = "record schema error: acquisition/preparation must be objects"
     paper = record.get("paper") if isinstance(record, dict) else None

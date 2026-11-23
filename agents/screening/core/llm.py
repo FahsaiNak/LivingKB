@@ -145,20 +145,45 @@ class OllamaLLM:
             u["seconds"] += seconds
 
 
+def _action_keys_file_value(name):
+    """Last-resort key lookup: the action agent's agents/action/agent/keys.py, so a key
+    set up once there also works for screening. Resolved by path (no cross-package import
+    coupling); a PASTE/placeholder value is ignored."""
+    import importlib.util
+    keys_path = Path(__file__).resolve().parents[2] / "action" / "agent" / "keys.py"
+    if not keys_path.is_file():
+        return None
+    try:
+        spec = importlib.util.spec_from_file_location("_action_keys", keys_path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+    except Exception:
+        return None
+    value = getattr(module, name, None)
+    if value and not str(value).startswith(("PASTE", "sk-PASTE")):
+        return value
+    return None
+
+
 class OpenAILLM:
     """OpenAI (or any OpenAI-compatible server) backend with JSON-schema-constrained
-    output. Same complete() contract as OllamaLLM. Key: OPENAI_API_KEY or KB_API_KEY
-    (config.py loads a repo-root .env). Token log-probs are not requested (want_probs
-    is unused across the screening workflow); images use vision content blocks."""
+    output. Same complete() contract as OllamaLLM. Key resolution: OPENAI_API_KEY or
+    KB_API_KEY (config.py loads a repo-root .env), then the action agent's
+    agents/action/agent/keys.py as a fallback so one key serves both agents. Token
+    log-probs are not requested (want_probs is unused across the screening workflow);
+    images use vision content blocks."""
 
     def __init__(self, cfg, api_key=None, base_url=None):
         import os
         from openai import OpenAI  # imported lazily so ollama/mock runs need no openai install
 
-        key = api_key or os.environ.get('OPENAI_API_KEY') or os.environ.get('KB_API_KEY')
+        key = (api_key or os.environ.get('OPENAI_API_KEY') or os.environ.get('KB_API_KEY')
+               or _action_keys_file_value('OPENAI_API_KEY'))
         url = base_url or os.environ.get('KB_BASE_URL')
         if not key and not url:
-            raise LLMError("No OpenAI API key: set OPENAI_API_KEY (or KB_API_KEY), or KB_BASE_URL for a local server.")
+            raise LLMError("No OpenAI API key: set OPENAI_API_KEY (or KB_API_KEY) in the "
+                           "environment or a repo-root .env, put it in agents/action/agent/keys.py, "
+                           "or set KB_BASE_URL for a local OpenAI-compatible server.")
         self.client = OpenAI(api_key=key or 'not-needed', base_url=url)
         self.cfg = cfg
         self.usage = _new_usage()

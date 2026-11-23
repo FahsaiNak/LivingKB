@@ -235,4 +235,6 @@ def test_nested_invalid_records_keep_distinct_paper_ids(tmp_path):
     for pid,entry in index.items():
         assert entry['paper_id']==pid
         assert entry['processing_status']=='invalid'
-        assert 'unsupported schema_version' in entry['input_error']
+        # Fix #2: a failed-screening envelope now reports the real reason, not the
+        # misleading 'unsupported schema_version'.
+        assert 'screening failed' in entry['input_error']
