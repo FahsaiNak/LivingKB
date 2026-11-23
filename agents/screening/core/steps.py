@@ -17,7 +17,7 @@ from . import recovery
 from .kb import enabled as kb_enabled, creation_coverage
 from .data_access import assess_access
 from .vocabulary import SCHEMA_PATH, VOCABULARY, accepted_mappings
-from .paper import load_paper, normalize, quote_in_paper
+from .paper import load_paper, normalize, quote_in_paper, snap_quote
 from .rules import derive_label, assess_compatibility, assess_eligibility
 from .schema import (DEFEND_SCHEMA, FACT_OWNER, FACT_VALUES, OWNERS, PLAN_SCHEMA,
                      ROUTER_SCHEMA, VERDICTS_SCHEMA, facts_of, owner_schema, step_schema)
@@ -171,6 +171,21 @@ def _react(ctx, p, owner, role, system, task, box, max_steps, tier):
     return transcript
 
 
+def snap_evidence(facts, paper):
+    """Replace quotes that are not in the paper by the paper sentence they paraphrase; returns snapped facts."""
+    snapped = []
+    for fact, value in facts.items():
+        items = []
+        for item in value.get("evidence", []):
+            quote = item.get("quote")
+            if quote and not quote_in_paper(quote, paper) and (real := snap_quote(quote, paper)):
+                item = {**item, "quote": real}
+                snapped.append(fact)
+            items.append(item)
+        value["evidence"] = items
+    return sorted(set(snapped))
+
+
 def owner_step(state, ctx, owner):
     """Reader-Extractor / Data Locator / KB Librarian. In debate, answers the Critic."""
     if owner == 'librarian' and not kb_enabled(ctx):
@@ -202,9 +217,11 @@ def owner_step(state, ctx, owner):
                              task + "\n\nTranscript:\n" + "\n".join(transcript) + "\n\n"
                              + prompts.OWNER_FINAL, schema, tier=state["tier"])
     facts = {f: {**final["facts"][f], "owner": owner} for f in facts_of(owner) if f in final["facts"]}
+    snapped = snap_evidence(facts, p)
     upd = {"facts": facts, "tool_log": box.calls,
            **_done(owner, f"{len(box.calls)} tool calls -> "
-                   + ", ".join(f"{f}={v['value']}" for f, v in facts.items()))}
+                   + ", ".join(f"{f}={v['value']}" for f, v in facts.items())
+                   + (f"; quotes replaced by the paper's sentence: {', '.join(snapped)}" if snapped else ""))}
     if owner == "reader":
         upd["necessary"] = final.get("necessary", {})
         upd["identifier_assignments"] = final.get("identifier_assignments", {})

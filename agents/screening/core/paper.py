@@ -1,6 +1,7 @@
 """Load a processed paper (markdown) and split it into sections."""
 import json
 import hashlib
+import os
 import re
 from pathlib import Path
 
@@ -73,3 +74,40 @@ def quote_in_paper(quote, paper):
     """Verbatim check after whitespace/quote normalization (case-insensitive)."""
     q = normalize(quote).rstrip(".")
     return len(q) >= 12 and q in normalize(paper["text"])
+
+
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[\"'(\[]?[A-Z0-9])")
+
+
+def _sentences(text):
+    for line in text.splitlines():
+        line = re.sub(r"^\s*(?:#{1,6}\s+|[-*>]\s+|\d+\.\s+)", "", line).strip()
+        if line:
+            yield from (x.strip() for x in _SENTENCE_END.split(line) if x.strip())
+
+
+def snap_quote(quote, paper, min_prefix=40, min_ratio=0.8):
+    """The paper's own sentence that a paraphrased or spliced quote was taken from, or None.
+
+    Models often copy the start of a sentence and then reword or join the rest (e.g. Ferguson 2006
+    "...simulation6 to evaluate the potential impact" for "...simulation6 to examine intervention
+    options"). Returning the real sentence means the verifier and Critic judge the paper's words,
+    never the paraphrase. Requires a long shared opening or a near-identical sentence."""
+    import difflib
+    def key(text):  # PDF text breaks and drops hyphens ("single- center", "singlecenter")
+        return re.sub(r"\s*-\s*", "", normalize(text)).rstrip(".")
+    q = key(quote)
+    if len(q) < 20:
+        return None
+    best, best_score = None, 0.0
+    for raw in _sentences(paper["text"]):
+        s = key(raw)
+        prefix = len(os.path.commonprefix([q, s]))
+        score = prefix / len(q) + 1.0 if prefix >= min(min_prefix, len(q)) and prefix >= 0.25 * len(q) else 0.0
+        if not score:
+            matcher = difflib.SequenceMatcher(None, q, s, autojunk=False)
+            if matcher.real_quick_ratio() >= min_ratio and matcher.quick_ratio() >= min_ratio:
+                score = matcher.ratio() if matcher.ratio() >= min_ratio else 0.0
+        if score > best_score and quote_in_paper(raw, paper):
+            best, best_score = raw.replace("**", ""), score
+    return best
