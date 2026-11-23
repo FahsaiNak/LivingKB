@@ -240,3 +240,18 @@ def test_sample_time_identity_compares_numeric_days(extraction_case):
     existing[0]['TimeDays'] = '0.0'
     result = extract(ExtractionPlan.model_validate(plan), bundle, root, PAPER, record, existing, allow_existing=True)
     assert len(result['rows']) == 2
+
+
+def test_rds_data_frame_extracts_like_a_csv(extraction_case, tmp_path):
+    import pandas as pd
+    pyreadr = pytest.importorskip('pyreadr')
+    root, bundle, plan, record = extraction_case
+    path = root / 'data.rds'
+    pyreadr.write_rds(str(path), pd.DataFrame({'id': ['a', 'a', 'b', 'b'], 'hours': [0, 24, 0, 24],
+                                               'load': [12, 15, 22, 25]}))
+    raw = path.read_bytes()
+    bundle['artifacts'][0].update(path=path.name, sha256=hashlib.sha256(raw).hexdigest())
+    plan['artifact_sha256'] = bundle['artifacts'][0]['sha256']
+    result = run((root, bundle, plan, record))
+    assert [r['BiomarkerQuantity'] for r in result['rows']] == ['12', '15', '22', '25']
+    assert [r['TimeDays'] for r in result['rows']] == ['0', '1', '0', '1']

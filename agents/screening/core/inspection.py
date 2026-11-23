@@ -19,10 +19,29 @@ def paper_sources(paper):
     return sources
 
 
+TABULAR = {'.csv', '.tsv', '.xlsx', '.rds'}
+PREVIEWABLE = TABULAR | {'table', 'figure'}
+_STORED_PREFIX = re.compile(r'^[0-9a-f]{64}-')
+# Files from a cited tool's test/example folders or docs are not the study's observations.
+_ANCILLARY_PATH = re.compile(r'(?i)(?:^|[/_.-])(?:tests?|test-data|examples?|fixtures?|docs?|vignettes?)(?:[/_.-]|$)')
+_ANCILLARY_NAME = re.compile(r'(?i)calibrat|readme|_lod|code|param|simulat|predict|residual|posterior|prior|'
+                             r'mcmc|trace|summary|figure|\bfig[_ s-]?\d')
+_DATA_NAME = re.compile(r'(?i)raw|data|individual|patient|participant|subject|viral|load|\bct\b|ct_|pcr|'
+                        r'shedding|kinetic|longitudinal|swab|sample')
+_SUPPLEMENT = re.compile(r'(?i)/bin/|suppl|supplementary|\bmoesm|\.s\d{3}\b')
+
+
 def _priority(source):
-    name = source.get('file', '').lower()
-    return (source['format'] not in {'.csv', '.tsv', '.xlsx', 'table'},
-            any(word in name for word in ('calibrat', 'readme', '_lod', 'code')), name)
+    """Preview order: tables first, then the paper's own data files ahead of ancillary files.
+
+    Stored names start with a sha256, so alphabetical order alone is effectively random."""
+    file = source.get('file', '')
+    name = _STORED_PREFIX.sub('', file.rsplit('/', 1)[-1]).lower()
+    url = (source.get('url') or '').lower()
+    ancillary = bool(_ANCILLARY_PATH.search(url) or _ANCILLARY_NAME.search(name))
+    supplement = bool(_SUPPLEMENT.search(url) or _SUPPLEMENT.search(name))
+    return (source['format'] not in TABULAR | {'table'}, ancillary, not supplement,
+            -len(_DATA_NAME.findall(name)), name)
 
 
 def _preview_prompt(source):
@@ -107,7 +126,7 @@ def inspect_data(state, ctx):
     queue.sort(key=_recovery_priority if recovering else _priority)
     while queue:
         source = queue.pop(0)
-        if source['format'] not in {'.csv', '.tsv', '.xlsx', 'table', 'figure'}:
+        if source['format'] not in PREVIEWABLE:
             if not recovering:inventory.append({**source, 'status': 'unsupported_format'})
             continue
         key = (_source_identity(source), source.get('sheet'), source.get('row_offset', 0))

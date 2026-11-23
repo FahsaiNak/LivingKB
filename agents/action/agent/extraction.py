@@ -77,8 +77,15 @@ def _table(raw, suffix, plan):
             rows = list(book[plan.sheet].values)
         finally:
             book.close()
+    elif suffix == '.rds':
+        import tempfile
+        from KB.opkc.tables import read_rds
+        with tempfile.NamedTemporaryFile(suffix='.rds') as stream:   # pyreadr reads only from a path
+            stream.write(raw)
+            stream.flush()
+            rows = read_rds(stream.name)
     else:
-        raise ValueError('Unsupported extraction method; supply a complete CSV/TSV/XLSX table')
+        raise ValueError('Unsupported extraction method; supply a complete CSV/TSV/XLSX/RDS table')
     if len(rows) < plan.header_row:
         raise ValueError('Header row is outside source table')
     # Unnamed index/spacer columns are common; name them by position so they stay unmappable.

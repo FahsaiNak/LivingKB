@@ -62,3 +62,29 @@ def test_locator_transcript_lists_every_header(tmp_path, monkeypatch):
     line = _fmt_tool({'id': 'locator-0-1', 'tool': 'peek_table', 'args': {'file': 'wide.csv'}, 'result': result})
     assert 'PersonID' in line and '"column_count": 35' in line
     assert json.dumps(long_headers[-2]) in line
+
+
+def test_verification_records_the_exact_acquired_file_and_rds_method(tmp_path, monkeypatch):
+    import pandas as pd
+    import pytest
+    from core.data_access import inspect_source
+    pyreadr = pytest.importorskip('pyreadr')
+    data = wide_tool(tmp_path, monkeypatch)
+    stored = 'p1/data/' + 'c3' * 32 + '-processed-data.rds'
+    (data.data_inbox / stored).parent.mkdir(parents=True, exist_ok=True)
+    pyreadr.write_rds(str(data.data_inbox / stored), pd.DataFrame({'id': ['a', 'a', 'b', 'b'], 't': [0.0, 1.0, 0.0, 1.0],
+                                                                   'ct_value': [30.0, 25.0, 31.0, 27.0]}))
+    monkeypatch.setattr(data, 'list_repo_files', lambda url: {'files': [stored]})
+    box = type('Box', (), {'backend': data, 'paper': {'text': ''},
+                           '_t_peek_table': lambda self, url, file, **kw: data.peek_table(url, file, **kw)})()
+    result = inspect_source(box, url='https://example.org/data', file='processed-data.rds',
+                            id_column='id', time_column='t', value_column='ct_value')
+    assert result['status'] == 'verified', result.get('reason')
+    assert result['location']['file'] == stored and result['extraction_method'] == 'read_rds'
+
+
+def test_repository_url_alone_explains_what_verification_needs():
+    from core.data_access import inspect_source
+    box = type('Box', (), {'backend': object(), 'paper': {'text': '', 'sections': {}}})()
+    reason = inspect_source(box, url='https://github.com/example/repo')['reason']
+    assert 'file=' in reason and 'repository URL alone' in reason

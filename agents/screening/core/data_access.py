@@ -116,15 +116,20 @@ def inspect_source(box, url='', file='', section='', table='', figure='',
         if preview.get('error'):
             return {'status': 'unverified', 'location': {'url': url, 'file': file},
                     'reason': preview['error'], 'method_status': 'suggested'}
+        file = preview.get('file') or file   # the exact acquired path, when a shorter name was given
         suffix = PurePosixPath(file).suffix.lower()
-        method = 'read_spreadsheet' if suffix == '.xlsx' else 'read_csv'
+        method = {'.xlsx': 'read_spreadsheet', '.rds': 'read_rds'}.get(suffix, 'read_csv')
         location = {'url': url, 'file': file}
         for key in ('sheet', 'local_path', 'sha256', 'row_offset'):
             if preview.get(key):
                 location[key] = preview[key]
         return verify_table(preview.get('head'), location, columns, method)
     marker = table or figure
-    body = figure_caption(box, section, marker) if marker else None
+    if not marker:
+        return {'status': 'unverified', 'reason': 'nothing to verify: pass file= (an acquired CSV/TSV/XLSX/RDS '
+                'table from list_data_sources) with id_column, time_column and value_column, or section with '
+                'table= or figure= naming a caption in the paper; a repository URL alone cannot be verified'}
+    body = figure_caption(box, section, marker)
     if body is None:
         return {'status': 'unverified', 'reason': 'named table/figure caption not found in the validated paper'}
     if not relevance_quote or len(relevance_quote) < 30 or normalize(relevance_quote) not in normalize(body):
@@ -214,7 +219,7 @@ def assess_access(facts, tool_log, source_reviews=None):
             json.dumps(e.get('result', '')).lower()) for e in entries)
         public_lead = public_lead or any(
             e.get('tool') == 'list_repo_files' and isinstance(e.get('result'), dict)
-            and any(str(file).lower().endswith(('.csv', '.tsv', '.xlsx', '.pdf'))
+            and any(str(file).lower().endswith(('.csv', '.tsv', '.xlsx', '.rds', '.pdf'))
                     for file in e['result'].get('files', [])) for e in entries)
         public_lead = public_lead or any(
             isinstance(e.get('result'), dict) and any(

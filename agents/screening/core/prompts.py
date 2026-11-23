@@ -98,9 +98,11 @@ exact sentence for each of your facts.""",
 
 You are the Data Locator. You own: data_exists, access. Find the data-availability
 statement, supplements, in-paper tables, figures and repository links.
-Use list_repo_files and peek_table to inspect candidates. Then call verify_data_access
-for the relevant source, mapping individual_id, time and measurement to its exact
-column headers using id_column, time_column and value_column. For a wide table with one
+Use list_repo_files and peek_table to inspect candidates (CSV, TSV, XLSX and RDS tables
+preview; pass file exactly as list_data_sources lists it). Then call verify_data_access
+with that url and file for the relevant source (a repository URL alone verifies nothing),
+mapping individual_id, time and measurement to its exact column headers using
+id_column, time_column and value_column. For a wide table with one
 column per individual, set id_column and value_column to "(each column is an individual)"
 and time_column to the time header. Missing headers or unpreviewable formats remain
 unverified; do not invent a mapping. Choose sheets by their content: a workbook's first

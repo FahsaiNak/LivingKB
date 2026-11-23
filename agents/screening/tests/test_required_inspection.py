@@ -149,3 +149,25 @@ def test_preview_budget_bounds_calls_and_reports_uninspected_sources():
     assert sum(c['tool'] == 'peek_table' for c in result['tool_log']) == 2
     assert sum(s['status'] == 'budget_limited' and bool(s.get('file'))
                for s in result['inspection']['inventory']) == 8
+
+
+def test_preview_order_puts_the_papers_own_data_before_tool_test_files():
+    from core.inspection import _priority
+    sha = 'd4' * 32
+    sources = [
+        {'format': '.csv', 'file': f'p/data/{sha}-ACE-2_binding.csv',
+         'url': 'https://raw.githubusercontent.com/cov-lineages/pangolin/x/tests/test-data/ACE-2_binding.csv'},
+        {'format': '.csv', 'file': f'p/data/{sha}-params_saliva_VL.csv',
+         'url': 'https://raw.githubusercontent.com/lab/model/x/Data/params_saliva_VL.csv'},
+        {'format': '.pdf', 'file': f'p/data/{sha}-supplement-Peer_Review_File.pdf',
+         'url': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC1/bin/Peer_Review_File.pdf'},
+        {'format': '.rds', 'file': f'p/data/{sha}-figure_S3.rds', 'url': 'https://zenodo.org/x/figure_S3.rds'},
+        {'format': '.xlsx', 'file': f'p/data/{"0e"*32}-NIHMS1-supplement-raw_data.xlsx',
+         'url': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC1/bin/NIHMS1-supplement-raw_data.xlsx'},
+        {'format': '.rds', 'file': f'p/data/{sha}-processed-data.rds',
+         'url': 'https://raw.githubusercontent.com/a/legacy/x/data_inference/processed-data.rds'},
+    ]
+    order = [s['file'].split('/')[-1][65:] for s in sorted(sources, key=_priority)]
+    assert order[:2] == ['NIHMS1-supplement-raw_data.xlsx', 'processed-data.rds']
+    assert order.index('ACE-2_binding.csv') > order.index('processed-data.rds')
+    assert order[-1] == 'supplement-Peer_Review_File.pdf'

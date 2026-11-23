@@ -23,7 +23,7 @@ Screened intake and verified evidence
 labels and evidence hash mismatches. Figure-only inputs or missing source bytes
 become recovery work rather than fabricated rows.
 
-[Extraction](agent/extraction.py) reads the selected CSV/TSV/XLSX table and
+[Extraction](agent/extraction.py) reads the selected CSV/TSV/XLSX table or R data frame (`.rds`) and
 retains source-cell provenance. Deterministic checks cover mappings, identity,
 units, specimen, species and time. Specific feedback can trigger a corrected
 proposal; repeated plans and exhausted retry budgets stop the attempt.

@@ -851,6 +851,7 @@
                 "enum": [
                   "read_csv",
                   "read_spreadsheet",
+                  "read_rds",
                   "parse_paper_table",
                   "digitize_figure"
                 ]

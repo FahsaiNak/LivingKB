@@ -158,7 +158,7 @@ class ToolBox:
             sources = []
             for url in dict.fromkeys(u.rstrip('.,/') for u in URL_RE.findall(self.paper['text'])):
                 for file in repos.get(url, {}).get('files', []):
-                    if file.lower().endswith(('.csv', '.tsv', '.xlsx', '.pdf', '.docx')):
+                    if file.lower().endswith(('.csv', '.tsv', '.xlsx', '.rds', '.pdf', '.docx')):
                         sources.append({'url': url, 'file': file, 'format': '.' + file.rsplit('.', 1)[-1].lower()})
             result = {'status': 'complete', 'sources': sources, 'source_errors': []}
         result = {**result, 'sources': [{**source, 'source_id': f'file-{i}'}
