@@ -76,6 +76,21 @@ def normalize_bindings(context):
     return {**context, 'bindings': bindings}
 
 
+def canonicalize_values(context, aliases=None):
+    """Copy of `context` with value bindings in the KB's canonical vocabulary ('cycle threshold' -> 'Ct')."""
+    from agents.common.vocabulary import canonical_value
+    if not isinstance(context, dict) or not isinstance(context.get('bindings'), dict):
+        return context
+    bindings = {field: ({**b, 'value': canonical_value(field, b['value'], aliases)}
+                        if isinstance(b, dict) and isinstance(b.get('value'), str) else b)
+                for field, b in context['bindings'].items()}
+    return {**context, 'bindings': bindings}
+
+
+def _states(term, text):
+    return bool(term.strip()) and re.search(r'(?<!\w)' + re.escape(term.strip()) + r'(?!\w)', text, re.I) is not None
+
+
 def exact(quote, paper):
     return len(quote.strip()) >= 12 and ' '.join(quote.split()) in ' '.join(paper.split())
 
@@ -120,9 +135,15 @@ def contradictions(columns, values, quotes, time_anchor, time_quote):
     return issues
 
 
-def assess(context, source, paper):
-    """Readiness is computed independently of eligibility or model confidence."""
+def assess(context, source, paper, aliases=None):
+    """Readiness is computed independently of eligibility or model confidence.
+
+    'ready' uses the same evidence rules action validates a plan against: each value is stated
+    in its own quote (directly or by a KB alias) and the time reference event appears in the
+    time evidence. Otherwise action would inherit a contract it must reject.
+    """
     from jsonschema import Draft202012Validator
+    from agents.common.vocabulary import canonical_value, supporting_term
     context = normalize_bindings(context)
     errors = [e.message for e in Draft202012Validator(CONTEXT_SCHEMA).iter_errors(context or {})]
     if errors:
@@ -145,9 +166,14 @@ def assess(context, source, paper):
             issues.append(f'fields.{field}: resolve evidence scope for this selected cohort')
         if 'value' in binding and not exact(binding['quote'],paper):
             issues.append(f'fields.{field}: exact paper evidence missing')
+        elif 'value' in binding and not supporting_term(field, canonical_value(field, binding['value'], aliases),
+                                                        binding['quote'], aliases):
+            issues.append(f'fields.{field}: quote does not state the value')
     header_time = context.get('time_quote_source')=='table_header' and context['time_quote']==(source.get('columns') or {}).get('time')
     if context['time_unit']=='unknown' or not context['time_anchor'].strip() or not (header_time or exact(context['time_quote'],paper)):
         issues.append('Resolve source time unit and reference event')
+    elif not _states(context['time_anchor'], context['time_quote'].replace('_', ' ') if header_time else context['time_quote']):
+        issues.append('time_anchor: reference event is not stated in the time quote')
     if context['raw_scale']=='unknown':issues.append('Resolve raw quantity scale')
     if not context['raw_units'].strip() or context['raw_units'].lower()=='unknown':issues.append('Resolve raw quantity units')
     issues += contradictions(source.get('columns') or {},

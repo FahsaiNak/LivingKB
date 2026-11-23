@@ -1,45 +1,24 @@
 """Bounded exact excerpts and schema-governed vocabulary; never fabricated quotes."""
 import re
-from functools import lru_cache
-
-from agent.columns import load_schema
 from agent import settings
 from agents.common.interpretation import contextual_only, contradictions, exact
 
 
-def _text(value):
-    return value.casefold().translate(str.maketrans({'–': '-', '−': '-', '‑': '-'}))
-
-
-def _pattern(term):
-    return r'(?<!\w)' + ''.join('[-–−‑]' if c in '-–−‑' else re.escape(c) for c in term) + r'(?!\w)'
-
-
-@lru_cache(maxsize=8)
-def _aliases(path,mtime,size):
-    return load_schema()['ingestion_policy'].get('semantic_aliases',{})
+from agents.common import vocabulary
+from agents.common.vocabulary import _pattern  # noqa: F401  (used by semantic_options)
 
 
 def aliases():
-    path=settings.schema_path();stat=path.stat()
-    return _aliases(str(path.resolve()),stat.st_mtime_ns,stat.st_size)
+    """Aliases of the configured target schema (OPKC_SCHEMA_PATH may select a custom one)."""
+    return vocabulary.semantic_aliases(settings.schema_path())
 
 
 def supporting_term(field, value, quote):
-    values = aliases().get(field,{})
-    for term in [value, *values.get(value, [])]:
-        match = re.search(_pattern(term), quote, re.I)
-        if match:
-            return quote[match.start():match.end()]
-    return None
+    return vocabulary.supporting_term(field, value, quote, aliases())
 
 
 def canonical_value(field, value):
-    values = aliases().get(field,{})
-    for canonical, terms in values.items():
-        if _text(value) in {_text(t) for t in [canonical, *terms]}:
-            return canonical
-    return value
+    return vocabulary.canonical_value(field, value, aliases())
 
 
 def semantic_options(paper, source=None, review=None):

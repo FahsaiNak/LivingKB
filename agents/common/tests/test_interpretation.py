@@ -82,3 +82,25 @@ def test_wide_tables_may_omit_column_bindings():
     from jsonschema import Draft202012Validator
     from agents.common.interpretation import model_context_schema
     assert not list(Draft202012Validator(model_context_schema()).iter_errors(context()))
+
+
+def test_ready_requires_each_value_stated_in_its_own_quote_and_anchor_in_time_quote():
+    c = context()
+    c['bindings']['IndivSpecies']['quote'] = 'This cohort measured Influenza in nasal samples with RT-PCR.'   # no species
+    c['time_anchor'] = 'symptom onset'                                                                     # not in time_quote
+    issues = assess(c, {}, PAPER + ' This cohort measured Influenza in nasal samples with RT-PCR.')['issues']
+    assert 'fields.IndivSpecies: quote does not state the value' in issues
+    assert 'time_anchor: reference event is not stated in the time quote' in issues
+
+
+def test_values_are_canonicalized_to_the_kb_vocabulary():
+    from agents.common.interpretation import canonicalize_values
+    from agents.common.vocabulary import canonical_value, supporting_term
+    assert canonical_value('Units', 'Ct (cycle threshold)') == 'Ct'
+    assert canonical_value('Units', 'cycle threshold') == 'Ct'
+    assert canonical_value('Biomarker', 'Viral load') == 'pathogen load'
+    assert canonical_value('Pathogen', 'Something new') == 'Something new'
+    assert supporting_term('Units', 'Ct', 'Cycle threshold values were recorded') == 'Cycle threshold'
+    c = context(); c['bindings']['Units']['value'] = 'Ct (cycle threshold)'
+    assert canonicalize_values(c)['bindings']['Units']['value'] == 'Ct'
+    assert c['bindings']['Units']['value'] == 'Ct (cycle threshold)'   # input not mutated

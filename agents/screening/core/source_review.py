@@ -5,7 +5,8 @@ import re
 from .inspection import field_evidence_ok
 from .rules import assess_eligibility
 from .tools import ToolBox
-from agents.common.interpretation import COLUMN_FIELDS, VALUE_FIELDS, assess, model_context_schema, normalize_bindings
+from agents.common.interpretation import (COLUMN_FIELDS, VALUE_FIELDS, assess, canonicalize_values,
+                                          model_context_schema, normalize_bindings)
 from agents.common.mappings import mapping_id
 
 
@@ -129,7 +130,9 @@ def review_sources(state, ctx):
             'Each binding needs an exact quote and explicit selected_source/current_cohort scope, or unknown. '
             f'Name bindings by KB field: {", ".join(COLUMN_FIELDS)} are column bindings (the exact table header; '
             'omit them for a wide table); ' + ', '.join(VALUE_FIELDS) + ' are value bindings with an exact quote '
-            'copied from paper_sections, scope unknown when the paper does not state them. '
+            'copied from paper_sections; the quote must itself contain the value (or a standard synonym, '
+            'e.g. "cycle threshold" for Ct, "humans"/"people" for Human); scope unknown when the paper does not state them. '
+            'time_quote must contain the time_anchor words. '
             'Distinguish current observations from literature comparisons, generic examples and fitted curves. '
             'Read copy columns as converted genome copies, not upstream Ct; do not apply first-positive timing '
             'to days_since_peak. A source may remain eligible while extraction context needs mapping or digitization. '
@@ -182,9 +185,9 @@ def review_sources(state, ctx):
                             'Reader and Critic evidence supports this selected source' if status == 'relevant' else
                             'source review budget exhausted' if call not in active else
                             'Reader: ' + '; '.join(reader_errors) + ' | Critic: ' + '; '.join(critic_errors)}
-        proposed = normalize_bindings(r.get('extraction_context') or {})
+        proposed = canonicalize_values(normalize_bindings(r.get('extraction_context') or {}))
         readiness = assess(proposed,result,paper['text'])
-        challenged = normalize_bindings(c.get('extraction_context') or {})
+        challenged = canonicalize_values(normalize_bindings(c.get('extraction_context') or {}))
         def meaning(context):
             keys=('cohort','origin','source_doi','raw_scale','raw_units','time_unit','time_anchor')
             return {**{k:str(context.get(k,'')).casefold().replace('–','-') for k in keys},

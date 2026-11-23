@@ -176,6 +176,7 @@ ISSUE_WORDS = [
     (re.compile(r'Establish empirical source origin and cohort lineage'), 'Origin: confirm the values are this study\'s own measurements'),
     (re.compile(r'Resolve the underlying source publication/cohort.*'), 'Origin: name the publication the reused data come from'),
     (re.compile(r'Review cross-publication cohort lineage.*'), 'Origin: confirm how the reused cohort relates to this study'),
+    (re.compile(r'time_anchor: reference event is not stated in the time quote'), 'Time: quote the sentence that names what time is counted from'),
     (re.compile(r'Reader and Critic source interpretations differ'), 'The two model reviews disagree about this source; check its meaning'),
 ]
 
@@ -194,6 +195,8 @@ def _source_issues(task):
             lines.append(f"{FIELD_WORDS[m.group(1)].capitalize()}: name the table column that holds it")
         elif m := re.fullmatch(r'fields\.(\w+): exact paper evidence missing', issue):
             lines.append(f"{FIELD_WORDS.get(m.group(1), m.group(1)).capitalize()}: needs an exact quote from the paper")
+        elif m := re.fullmatch(r'fields\.(\w+): quote does not state the value', issue):
+            lines.append(f"{FIELD_WORDS.get(m.group(1), m.group(1)).capitalize()}: the quoted sentence does not state the value")
         elif m := re.fullmatch(r'fields\.(\w+): resolve evidence scope for this selected cohort', issue):
             lines.append(f"{FIELD_WORDS.get(m.group(1), m.group(1)).capitalize()}: confirm the quote is about this study's cohort")
         else:
