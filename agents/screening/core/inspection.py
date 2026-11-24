@@ -38,10 +38,30 @@ def _priority(source):
     file = source.get('file', '')
     name = _STORED_PREFIX.sub('', file.rsplit('/', 1)[-1]).lower()
     url = (source.get('url') or '').lower()
-    ancillary = bool(_ANCILLARY_PATH.search(url) or _ANCILLARY_NAME.search(name))
+    ancillary = bool(_ANCILLARY_PATH.search(url) or _ANCILLARY_NAME.search(name) or _OUTPUT_PATH.search(url))
     supplement = bool(_SUPPLEMENT.search(url) or _SUPPLEMENT.search(name))
-    return (source['format'] not in TABULAR | {'table'}, ancillary, not supplement,
-            -len(_DATA_NAME.findall(name)), name)
+    data_folder = bool(_DATA_PATH.search(url))
+    # Fix 2: files the paper names itself (data statement, captions, README) come first among tables.
+    return (source['format'] not in TABULAR | {'table'}, not source.get('paper_named'), ancillary,
+            not (supplement or data_folder), -len(_DATA_NAME.findall(name)), name)
+
+
+# Fix 3: inside repositories, data folders hold observations; code, results and figure folders do not.
+_DATA_PATH = re.compile(r'(?i)/(?:data|raw|raw[_-]?data|input|inputs|data[_-]?inference|source[_-]?data)/')
+_OUTPUT_PATH = re.compile(r'(?i)/(?:results?|outputs?|figures?|figs?|plots?|code|scripts?|src|models?|fits?|'
+                          r'simulations?|posteriors?)/')
+
+
+def mark_paper_named(sources, paper_text):
+    """Flag sources whose original filename appears in the paper text (e.g. 'trajectories.csv' in the data
+    availability statement); they are previewed first."""
+    text = (paper_text or '').casefold()
+    for source in sources:
+        name = _STORED_PREFIX.sub('', str(source.get('file') or '').rsplit('/', 1)[-1]).casefold()
+        stem = name.rsplit('.', 1)[0]
+        if name and (name in text or (len(stem) >= 8 and stem in text)):
+            source['paper_named'] = True
+    return sources
 
 
 PREVIEW_COLUMNS = 20
@@ -180,6 +200,7 @@ def inspect_data(state, ctx):
                         queue.append({**source, 'sheet': sample.get('sheet'), 'row_offset': sample.get('row_offset', 0)+11})
         elif not recovering or not old:
             queue.append(source)
+    mark_paper_named(queue, paper.get('text', ''))
     queue.sort(key=_recovery_priority if recovering else _priority)
     while queue:
         source = queue.pop(0)

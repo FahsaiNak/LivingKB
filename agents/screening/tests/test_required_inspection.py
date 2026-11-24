@@ -188,3 +188,18 @@ def test_gene_expression_sheets_are_not_queued_and_large_repositories_get_extra_
     assert _OTHER.search('Differentially expressed genes day 6 post infection') and _OTHER.search('Day 8 DEG')
     assert not _OTHER.search('Viral load by day')
     assert min(MAX_EXTRA_PREVIEWS, 455 // EXTRA_PREVIEWS_PER) == 4 and min(MAX_EXTRA_PREVIEWS, 12 // EXTRA_PREVIEWS_PER) == 0
+
+
+def test_paper_named_files_and_repo_data_folders_are_previewed_first():
+    from core.inspection import _priority, mark_paper_named
+    sha = 'ef' * 32
+    sources = [
+        {'format': '.csv', 'file': f'p/data/{sha}-fit_summary.csv', 'url': 'https://raw.githubusercontent.com/a/r/x/results/fit_summary.csv'},
+        {'format': '.csv', 'file': f'p/data/{sha}-cohort.csv', 'url': 'https://raw.githubusercontent.com/a/r/x/data/cohort.csv'},
+        {'format': '.csv', 'file': f'p/data/{sha}-trajectories.csv', 'url': 'https://raw.githubusercontent.com/a/r/x/Data/trajectories.csv'},
+        {'format': '.csv', 'file': f'p/data/{sha}-plot_values.csv', 'url': 'https://raw.githubusercontent.com/a/r/x/figures/plot_values.csv'},
+    ]
+    mark_paper_named(sources, 'Data availability: the raw trajectories are in trajectories.csv on GitHub.')
+    names = [s['file'].split('/')[-1][65:] for s in sorted(sources, key=_priority)]
+    assert names[0] == 'trajectories.csv' and names[1] == 'cohort.csv'
+    assert set(names[2:]) == {'fit_summary.csv', 'plot_values.csv'}
