@@ -79,11 +79,11 @@ REPLICATE_COLUMNS = {'replicate', 'replicateid', 'rep', 'duplicate'}
 REPLICATE_SHARE = 0.95
 
 
-def _replicate_column(header, data, first_index, repeat_sources):
+def _replicate_column(header, data, first_index, repeat_sources, chosen=None):
     """A replicate-label column that tells apart the rows of (nearly) every same-time repeat group, or
     None. Such repeats are real replicate samples, so they are kept even when they are most rows."""
     for column in header:
-        if re.sub(r'[^a-z]', '', column.lower()) not in REPLICATE_COLUMNS:
+        if column not in (chosen or []) and re.sub(r'[^a-z]', '', column.lower()) not in REPLICATE_COLUMNS:
             continue
         c = header.index(column)
         groups = [[data[i - first_index][c] for i in rows if 0 <= i - first_index < len(data)]
@@ -883,7 +883,8 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
     if change:
         warnings.append(f"time column changed from {change['from']!r} (calendar dates) to {change['to']!r}, the table's own "
                         f"day offsets since {change['anchor']} declared by its header -- confirm before approving")
-    replicate = _replicate_column(header, data, plan.header_row + 1, repeat_sources) if repeat_counts else None
+    replicate = (_replicate_column(header, data, plan.header_row + 1, repeat_sources,
+                                   [plan.replicate_column] if plan.replicate_column else None) if repeat_counts else None)
     if repeat_counts and repeated_rows > MAX_REPEAT_SHARE * max(len(rows), 1) and not replicate:
         shown = '; '.join(f'rows {repeat_sources[k]} share {dict((n, v) for n, v in zip(IDENTITY, k) if n != "StudyID" and v)} '
                           f"with quantities {[r['BiomarkerQuantity'] for r in repeat_rows[k]]}" for k in list(repeat_counts)[:5])

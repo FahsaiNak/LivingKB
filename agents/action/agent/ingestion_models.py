@@ -48,6 +48,7 @@ class ExtractionPlan(BaseModel):
     identifier_cleanup: Literal['none', 'strip_asterisk_annotation'] = 'none'
     identifier_quote: str = ''
     detection_ceiling: str | None = Field(default=None, description='Code-owned: Ct/Cq value that the source states means not detected.')
+    replicate_column: str | None = Field(default=None, description='Code-owned: a column labelling replicate samples at the same individual and time.')
     detection_ceiling_quote: str = ''
 
 

@@ -121,6 +121,81 @@ def same_series(sources):
     return sorted(kept, key=lambda s: order[id(s)])
 
 
+MAX_CATEGORIES = 20      # a column with more distinct values is a measurement or an ID, not a category
+SEPARATES = 0.95         # share of same-time repeat groups a column (or pair) must tell apart
+
+
+def distinguishing_columns(header, data, columns):
+    """Category columns that tell apart rows repeated at the same individual and time (gene target,
+    swab type, replicate label, platform): one column separating >= SEPARATES of the repeat groups, else
+    the best pair. Returns [{'column', 'values'}] (empty when rows do not repeat or nothing separates)."""
+    from agent.extraction import MISSING
+    keys = [columns.get(k) for k in ('individual_id', 'time')]
+    if not all(k in header for k in keys) or columns.get('measurement') not in header:
+        return []
+    positions, quantity = [header.index(k) for k in keys], header.index(columns['measurement'])
+    groups = {}
+    for row in data:
+        if len(row) == len(header) and row[quantity] is not None and str(row[quantity]).strip() not in MISSING:
+            groups.setdefault(tuple(str(row[i]) for i in positions), []).append(row)
+    repeats = [rows for rows in groups.values() if len(rows) > 1]
+    if not repeats:
+        return []
+    skip = set(columns.values())
+    candidates = []
+    for i, name in enumerate(header):
+        if name in skip or not str(name).strip():
+            continue
+        cells = [str(r[i]) for r in data if len(r) == len(header) and r[i] not in (None, '')]
+        values = set(cells)
+        # A category repeats across rows; a value unique to every row is a row ID, not a distinction.
+        if 1 < len(values) <= MAX_CATEGORIES and len(values) < len(cells):
+            candidates.append(i)
+    def share(cols):
+        return sum(len({tuple(str(r[c]) for c in cols) for r in rows}) == len(rows) for rows in repeats) / len(repeats)
+    def textual(c):   # between equivalent columns prefer words ('Dry', 'VTM') over numeric codes ('0.0', '1.0')
+        values = {str(r[c]) for r in data if len(r) == len(header) and r[c] not in (None, '')}
+        return sum(not re.fullmatch(r'[-+]?\d+(?:\.\d+)?', v) for v in values) / max(1, len(values))
+    candidates = sorted(candidates, key=textual, reverse=True)
+    singles = sorted(((share([c]), textual(c), c) for c in candidates), reverse=True)
+    singles = [(sh, c) for sh, _, c in singles]
+    chosen = []
+    if singles and singles[0][0] >= SEPARATES:
+        chosen = [singles[0][1]]
+    else:
+        top = [c for _, c in singles[:6]]
+        pairs = sorted(((share([a, b]), textual(a) + textual(b), (a, b)) for n, a in enumerate(top) for b in top[n + 1:]),
+                       reverse=True)
+        pairs = [(sh, ab) for sh, _, ab in pairs]
+        if pairs and pairs[0][0] >= SEPARATES:
+            chosen = list(pairs[0][1])
+    return [{'column': header[c], 'values': sorted({str(r[c]) for r in data if len(r) == len(header)
+                                                     and r[c] not in (None, '')})[:MAX_CATEGORIES]} for c in chosen]
+
+
+ROW_DISTINCTION_FIELDS = ['AssayTargets', 'SampleMethod', 'SampleSource', 'ReadoutPlatform', 'replicate']
+DISTINCTION_SYSTEM = (
+    'Rows of a data table repeat at the same individual and time; the listed columns tell them apart. '
+    'For each column choose what it records: AssayTargets (gene or assay target), SampleMethod (how the '
+    'sample was collected or stored, e.g. dry swab vs transport medium), SampleSource (specimen or body '
+    'site), ReadoutPlatform (instrument or test platform), or replicate (repeated samples of the same kind, '
+    'e.g. duplicate swabs). Answer only with the choice per column.')
+
+
+def choose_row_distinctions(columns, measurement, pathogen, complete):
+    """Ask the Mapper's model which KB field each distinguishing column records. Returns {column: field}."""
+    from agents.common import pathogens
+    if not columns or complete is None:
+        return {}
+    names = [c['column'] for c in columns]
+    schema = {'title': 'RowDistinctions', 'type': 'object', 'additionalProperties': False, 'required': names,
+              'properties': {n: {'type': 'string', 'enum': ROW_DISTINCTION_FIELDS} for n in names}}
+    user = json.dumps({'measurement_column': measurement, 'columns': columns,
+                       'pathogen_background': pathogens.context([pathogen] if pathogen else None)}, ensure_ascii=False)
+    answer = complete(DISTINCTION_SYSTEM, user, schema) or {}
+    return {n: answer[n] for n in names if answer.get(n) in ROW_DISTINCTION_FIELDS}
+
+
 def table_profile(artifact, state):
     if not state.get('paper_path'):
         return {}
@@ -152,6 +227,7 @@ def table_profile(artifact, state):
                 try:numeric.append(number(value))
                 except ValueError:nonnumeric.add(value)
         return {'source_rows': len(data), 'headers': header,
+                'distinguishing_columns': distinguishing_columns(header, data, columns),
                 'series_sha256': sha256(json.dumps(sorted(series)).encode()) if series else None,
                 'identity_candidates':identity_candidates,
                 'conflicting_individual_time_keys':sum(len(v)>1 for v in groups.values()),
@@ -318,6 +394,15 @@ def build_context(state):
                 candidate['extraction_readiness']={'status':'needs_review','issues':screened_readiness.get('issues',[])}
             if candidate['extraction_readiness'].get('status')=='needs_mapping':
                 _amend_mapping(candidate, source, state)
+            distinct = (candidate['table_profile'] or {}).get('distinguishing_columns') or []
+            if distinct:
+                try:
+                    complete = state.get('mapper_complete') or _mapper_complete()
+                    pathogen = ((candidate['extraction_context'].get('bindings') or {}).get('Pathogen') or {}).get('value')
+                    candidate['row_distinctions'] = choose_row_distinctions(distinct, columns.get('measurement'), pathogen, complete)
+                except Exception as exc:   # no choice: extraction reports the repeats as before
+                    candidate['row_distinctions'] = {}
+                    candidate['row_distinctions_error'] = f'{type(exc).__name__}: {exc}'
             # Offer the planner the (possibly Mapper-amended) interpretation, not screening's original quotes.
             candidate['semantic_evidence_options']=semantic_options(state.get('paper_text') or '',
                                                                     {**source,'extraction_context':candidate['extraction_context']},review)
@@ -399,6 +484,12 @@ def prefill(proposal, context):
         found = stated_columns(name, headers) if name not in fields else []
         if len(found) == 1:
             fields[name] = FieldBinding(column=found[0])
+    replicate = None
+    for column, field in (source.get('row_distinctions') or {}).items():
+        if field == 'replicate':
+            replicate = column
+        elif field not in fields:   # the column states this KB field per row
+            fields[field] = FieldBinding(column=column)
     if source.get('layout') == 'wide':
         # A wide table's IDs and values come only from its individual columns: drop IndivID/quantity
         # bindings a model copied from screening's '(each column is an individual): ...' marker.
@@ -410,6 +501,8 @@ def prefill(proposal, context):
               'sheet': plan.sheet if plan.sheet is not None else source['sheet']}
     if 'header_row' not in plan.model_fields_set:
         values['header_row'] = source['header_row']
+    if replicate:
+        values['replicate_column'] = replicate
     if 'individual_columns' not in plan.model_fields_set or (source.get('layout') == 'wide' and not plan.individual_columns):
         values['individual_columns'] = source['individual_columns']
     return proposal.model_copy(update={'extraction_plan': ExtractionPlan.model_validate(values)}), []

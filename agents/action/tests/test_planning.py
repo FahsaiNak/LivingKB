@@ -371,3 +371,37 @@ def test_identical_series_in_two_files_is_one_stream():
 def test_series_fingerprint_ignores_number_formatting():
     from agent.planning import _canonical_cell
     assert _canonical_cell('25.0') == _canonical_cell('25') and _canonical_cell(' a ') == 'a'
+
+
+def test_distinguishing_columns_single_and_pair():
+    from agent.planning import distinguishing_columns
+    cols = {'individual_id': 'id', 'time': 't', 'measurement': 'ct'}
+    header = ['id', 't', 'ct', 'gene', 'swab', 'row']
+    rows = [['1', '0', '30', 'N', 'Dry', '1'], ['1', '0', '31', 'S', 'Dry', '2'],
+            ['1', '0', '29', 'N', 'VTM', '3'], ['1', '0', '28', 'S', 'VTM', '4'],
+            ['2', '1', '25', 'N', 'Dry', '5'], ['2', '1', '26', 'S', 'Dry', '6']]
+    found = [c['column'] for c in distinguishing_columns(header, rows, cols)]
+    assert sorted(found) == ['gene', 'swab']        # neither alone separates person 1 day 0; the pair does
+    single = [r[:4] for r in rows[4:]] + [['3', '0', '20', 'N'], ['3', '0', '21', 'S']]
+    assert [c['column'] for c in distinguishing_columns(header[:4], single, cols)] == ['gene']
+    assert distinguishing_columns(header[:3], [['1', '0', '30'], ['1', '1', '31']], cols) == []   # no repeats
+
+
+def test_model_choice_binds_fields_and_replicates():
+    from agent.planning import choose_row_distinctions
+    seen = {}
+    def complete(system, user, schema):
+        seen['schema'] = schema
+        return {'gene': 'AssayTargets', 'swab': 'replicate', 'bogus': 'x'}
+    out = choose_row_distinctions([{'column': 'gene', 'values': ['N', 'S']}, {'column': 'swab', 'values': ['L', 'R']}],
+                                  'ct', 'SARS-CoV-2', complete)
+    assert out == {'gene': 'AssayTargets', 'swab': 'replicate'}
+    assert seen['schema']['properties']['gene']['enum'][-1] == 'replicate'
+
+
+def test_text_column_preferred_over_its_numeric_code():
+    from agent.planning import distinguishing_columns
+    cols = {'individual_id': 'id', 'time': 't', 'measurement': 'ct'}
+    header = ['id', 't', 'ct', 'swab_num', 'swab']
+    rows = [['1', '0', '30', '0', 'Dry'], ['1', '0', '31', '1', 'VTM'], ['2', '0', '25', '0', 'Dry'], ['2', '0', '26', '1', 'VTM']]
+    assert [c['column'] for c in distinguishing_columns(header, rows, cols)] == ['swab']
