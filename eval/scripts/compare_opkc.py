@@ -94,16 +94,20 @@ def main():
     for doi, row in sorted(index.items()):
         theirs_frame = opkc[opkc['_doi'] == _norm_doi(doi)]
         item = {'status': row.get('processing_status'), 'opkc_studies': sorted(theirs_frame['StudyID'].unique().tolist())}
-        ours = []
-        path = row.get('kb_proposal_path')
-        if path:
+        ours, decisions = [], []
+        # Every measurement stream of the paper (one proposal each), or the paper's single proposal.
+        paths = {st.get('kb_proposal_path') for st in (row.get('streams') or {}).values()} | {row.get('kb_proposal_path')}
+        for path in sorted(p for p in paths if p):
             path = Path(path) if Path(path).is_absolute() else ROOT / 'agents/action' / path
             attempt = path.name.rsplit('-', 1)[0]
             later = sorted(path.parent.glob(f'{attempt}-*.json'), key=lambda f: f.stat().st_mtime)
             if later:
                 proposal = json.loads(later[-1].read_text())
-                item['decision'] = proposal.get('decision')
-                ours = [op.get('after') or {} for op in (proposal.get('application_plan') or {}).get('operations') or []]
+                decisions.append(proposal.get('decision'))
+                ours += [op.get('after') or {} for op in (proposal.get('application_plan') or {}).get('operations') or []]
+        if decisions:
+            item['decision'] = ', '.join(sorted(set(d for d in decisions if d)))
+            item['streams'] = len(decisions)
         if ours and len(theirs_frame):
             item.update(compare(ours, theirs_frame.to_dict('records')))
         else:
