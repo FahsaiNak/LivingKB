@@ -179,3 +179,28 @@ def test_review_goes_to_the_screening_runs_reports(tmp_path):
     target = run_maintenance.write_review(path, screening_dir=tmp_path / 'run', paper_key='10.1038/s41564-022-01105-z')
     assert target == tmp_path / 'run/reports/action_reviews/10_1038_s41564_022_01105_z.md'
     assert 'Full proposal and exact diff' in target.read_text()
+
+
+def test_action_tasks_lists_open_papers_and_keeps_ticks(tmp_path, monkeypatch):
+    import json
+    import review_report
+    run = tmp_path / 'myrun'
+    (run / 'reports').mkdir(parents=True)
+    (run / 'p1').mkdir()
+    (run / 'p1/screening.json').write_text(json.dumps({'record': {'paper': {'title': 'A study'}, 'data_access': {
+        'sources': [{'location': {'sha256': 'a' * 64, 'file': 'p1/data/' + 'a' * 64 + '-raw.csv'}}]}}}))
+    proposal = tmp_path / 'scr-p1-1-failed.json'
+    proposal.write_text(json.dumps({'decision': 'failed', 'verification': None,
+        'proposal': {'extraction_plan': {'artifact_sha256': 'a' * 64, 'fields': {'BiomarkerQuantity': {'column': 'ct'}}}},
+        'failure': ['source_context: fields.AssayType: quote does not state the value',
+                    '(restated by the verifier) unstated anchor'],
+        'warnings': ['time reference event not stated in the paper']}))
+    (run / 'reports/paper_status_index.json').write_text(json.dumps({'10.1/x': {
+        'paper_id': 'p1', 'doi': '10.1/x', 'kb_thread_id': 't1', 'kb_proposal_path': str(proposal)}}))
+    path = review_report.write_action_tasks(run)
+    text = path.read_text()
+    assert '1 papers need a decision from you (1 fix and re-run)' in text
+    assert 'Assay: the quoted sentence does not state the value' in text and 'restated' not in text
+    assert 'Source: `raw.csv`, measurement column `ct`' in text
+    path.write_text(text.replace('- [ ] time reference event', '- [x] time reference event'))
+    assert '- [x] time reference event not stated in the paper' in review_report.write_action_tasks(run).read_text()

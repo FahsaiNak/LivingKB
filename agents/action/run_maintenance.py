@@ -233,7 +233,7 @@ def review_markdown(proposal, thread_id=None, other_sources=None):
                   f"or `python run_maintenance.py reject {thread_id}`"]
     confirm = _unique(list(proposal.get('warnings') or []) + list(verification.get('warnings') or []))
     if confirm:
-        lines += ['', '## Decisions to confirm', ''] + [f'- [ ] {_md(w, 400)}' for w in confirm]
+        lines += ['', '## Decisions to confirm (tick them in ../action_tasks.md)', ''] + [f'- {_md(w, 400)}' for w in confirm]
     fields = plan.get('fields') or {}
     if fields:
         lines += ['', '## How each KB field is sourced', '', '| Field | From | Evidence quote |', '| --- | --- | --- |']
@@ -278,6 +278,7 @@ def write_review(proposal_path, thread_id=None, other_sources=None, screening_di
     text = review_markdown(json.loads(path.read_text()), thread_id, other_sources)
     text += f'\nFull proposal and exact diff: `{path.resolve()}`\n'
     if screening_dir:
+        text = text.replace('\n', '\n\nBack to the checklist: [action_tasks.md](../action_tasks.md)\n', 1)
         key = paper_key or (path.name.split('-')[1] if path.name.count('-') >= 2 else path.stem)
         name = re.sub(r'[^A-Za-z0-9]+', '_', str(key)).strip('_')
         target = Path(screening_dir) / 'reports' / 'action_reviews' / f'{name}.md'
@@ -348,6 +349,12 @@ def _finish(result, thread_id):
             print('Review summary:', review)
         except (OSError, ValueError, KeyError) as exc:
             print('review summary not written:', exc)
+    if result.get('screening_dir'):
+        try:
+            from review_report import write_action_tasks
+            print('Action tasks:', write_action_tasks(result['screening_dir']))
+        except (OSError, ValueError, KeyError) as exc:
+            print('action task list not written:', exc)
     if result.get("__interrupt__"):
         print(f"\nPaused for review. Resume with:\n  python run_maintenance.py approve {thread_id}"
               f"\n  python run_maintenance.py reject {thread_id}")
