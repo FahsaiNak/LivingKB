@@ -356,3 +356,40 @@ def test_gene_target_and_swab_method_columns_separate_rows(extraction_case):
     rows = run(extraction_case)['rows']
     assert len(rows) == 4 and not any(r.get('SampleID') for r in rows)
     assert {r['AssayTargets'] for r in rows} == {'ct_value', 'ct_n_gene'} and {r['SampleMethod'] for r in rows} == {'Dry', 'VTM'}
+
+
+def _with_paper(case, extra):
+    root, bundle, plan, record = case
+    paper = PAPER + ' ' + extra
+    bundle['paper']['sha256'] = hashlib.sha256(paper.encode()).hexdigest()
+    for binding in plan['fields'].values():
+        if binding.get('quote') == PAPER:
+            binding['quote'] = paper
+    plan['time_quote'] = paper
+    return paper
+
+
+def _table(case, raw):
+    root, bundle, plan, record = case
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+
+
+def test_not_detected_is_below_lod_at_the_papers_stated_lod(extraction_case):
+    root, bundle, plan, record = extraction_case
+    paper = _with_paper(extraction_case, 'High-sensitivity tests have LOD values of ~100 to 1000 copies/mL. '
+                                         'The assay workflow LOD of 1,000 copies/mL was established.')
+    _table(extraction_case, b'id,hours,load\na,0,Not Detected\na,24,15000\nb,0,Indeterminate\nb,24,25000\n')
+    result = extract(ExtractionPlan.model_validate(plan), bundle, root, paper, record, [])
+    rows = {(r['IndivID'], r['TimeDays']): r for r in result['rows']}
+    nd = next(r for r in result['rows'] if r['BelowLOD'] == 'true')
+    assert (nd['BiomarkerQuantity'], nd['LOD_max']) == ('1000', '1000')
+    assert len(result['rows']) == 3   # the indeterminate cell is skipped
+    assert any('not detected' in w for w in result['report']['warnings'])
+    assert any("'Indeterminate'" in w and 'skipped' in w for w in result['report']['warnings'])
+
+
+def test_not_detected_without_a_stated_lod_is_an_error(extraction_case):
+    _table(extraction_case, b'id,hours,load\na,0,Not Detected\na,24,15000\nb,0,22\nb,24,25\n')
+    with pytest.raises(ValueError, match='states no single detection limit'):
+        run(extraction_case)

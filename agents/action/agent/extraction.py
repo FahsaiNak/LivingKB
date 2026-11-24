@@ -172,6 +172,38 @@ def ceiling_candidate(values):
     return None
 
 
+# Measurement cells that say the assay detected nothing, or gave no usable result (curator policy
+# 2026-11-24: a non-detect is BelowLOD=true reported at the paper's stated LOD; an indeterminate result
+# has no quantity, which the KB requires, so the row is skipped and listed in the report).
+NON_DETECT_TEXT = re.compile(r'(?i)^\s*(?:not detected|undetected|non[- ]?detect(?:ed)?|ND|<\s*LOD|below (?:the )?(?:LOD|limit of detection))\s*$')
+INDETERMINATE_TEXT = re.compile(r'(?i)^\s*(?:indeterminate|inconclusive|equivocal|invalid)\s*$')
+_LOD_SENTENCE = re.compile(r'(?i)\bLOD\b|limit of detection|detection limit')
+_UNIT_WORDS = {'copies/mL': r'(?:genome |RNA )?cop(?:y|ies)\s*(?:/|per)\s*m[lL]', 'log10(copies/mL)': r'log10'}
+
+
+def stated_detection_limit(paper_text, units):
+    """(value, quote) of the one detection limit the paper states in `units` ('... workflow LOD of 1,000
+    copies/mL'), or (None, candidate quotes). Ranges ('LOD values ... ~10^2 to 10^3 copies/mL') describe
+    other tests and are not used; differing values leave the choice to the curator."""
+    unit = _UNIT_WORDS.get(units)
+    if not unit:
+        return None, []
+    number_unit = re.compile(r'(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*' + unit, re.I)
+    found = {}
+    for sentence in re.split(r'(?<=[.!?])\s+', ' '.join(paper_text.split())):
+        if not _LOD_SENTENCE.search(sentence) or len(sentence) > 500:
+            continue
+        for match in number_unit.finditer(sentence):
+            before = sentence[max(0, match.start() - 12):match.start()]
+            if re.search(r'(?i)\bto\s*$|[∼~≈]\s*$|×\s*$|-\s*$', before):
+                continue   # a range, an approximation or 1 × 10^3 with a lost superscript
+            found.setdefault(numeric_text(number(match.group(1).replace(',', ''))), []).append(sentence)
+    if len(found) == 1:
+        value, quotes = next(iter(found.items()))
+        return value, quotes[0]
+    return None, [q for qs in found.values() for q in qs]
+
+
 def ceiling_evidence(paper_text, value):
     """Exact paper sentences that state this Ct value means not detected."""
     token = re.compile(r'(?<![\d.])' + re.escape(value) + r'(?:\.0+)?(?![\d.])')
@@ -612,6 +644,11 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
     for row in existing:
         if row.get('InfectionID') and row.get('GlobalInfectionID'):
             infections.setdefault(row['GlobalIndivID'], {})[row['InfectionID']] = row['GlobalInfectionID']
+    skipped_results = []   # indeterminate/inconclusive cells: listed for the curator
+    units_binding_value = (plan.fields.get('Units').value if plan.fields.get('Units') else None) or ''
+    units_value = canonical_value('Units', units_binding_value)
+    lod, lod_quote = (stated_detection_limit(paper_text, units_value)
+                      if any(NON_DETECT_TEXT.match(str(c or '')) for row in data for c in row) else (None, []))
     for index, cells in enumerate(data, start=plan.header_row + 1):
         if all(c is None or str(c).strip() == '' for c in cells):
             blank += 1
@@ -630,6 +667,19 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
             raw_value = source_row[bindings['BiomarkerQuantity'].column]
             if raw_value.strip() in MISSING:
                 skipped += 1
+                continue
+            censor = None
+            if NON_DETECT_TEXT.match(raw_value):
+                if lod is None:
+                    raise ValueError(f'{raw_value.strip()!r} cells at row {index}: a non-detect is reported at the '
+                                     f'paper\'s stated LOD, but the paper states no single detection limit in '
+                                     f'{units_value!r}' + (f' (candidates: {lod_quote[:3]})' if lod_quote else ''))
+                censor = {'rule': 'non_detect_text', 'raw_value': raw_value.strip(), 'lod': lod, 'quote': lod_quote,
+                          'source_row': index}
+                source_row = {**source_row, bindings['BiomarkerQuantity'].column: lod}
+            elif INDETERMINATE_TEXT.match(raw_value):
+                skipped_results.append(f"row {index} ({source_row.get(bindings['IndivID'].column, individual) if bindings['IndivID'].column else individual}, "
+                                       f"time {source_row.get(bindings['TimeDays'].column, '')}): {raw_value.strip()!r}")
                 continue
             for field, binding in bindings.items():
                 value = source_row[binding.column] if binding.column else binding.value
@@ -678,7 +728,12 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                 if value and fields[field]['type'] == 'boolean':
                     value = value.strip().lower()
                 output[field], evidence[field] = value, cell
-            if plan.detection_ceiling is not None:
+            if censor and censor['rule'] == 'non_detect_text':
+                output['BelowLOD'], evidence['BelowLOD'] = 'true', dict(censor)
+                output['LOD_max'], evidence['LOD_max'] = lod, dict(censor)
+                evidence['BiomarkerQuantity'] = {**evidence['BiomarkerQuantity'], 'raw_value': censor['raw_value'],
+                                                 'reported_at_lod': lod}
+            if plan.detection_ceiling is not None and output.get('BiomarkerQuantity', '') not in ('', None):
                 ceiling = number(plan.detection_ceiling)
                 rule = {'rule': 'detection_ceiling', 'ceiling': numeric_text(ceiling),
                         'quote': plan.detection_ceiling_quote, 'source_row': index}
@@ -746,6 +801,13 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                 selected_identities[key] = len(rows)
                 rows.append(output)
                 provenance.append(evidence)
+    nondetects = sum((e.get('BelowLOD') or {}).get('rule') == 'non_detect_text' for e in provenance)
+    if nondetects:
+        warnings.append(f"{nondetects} 'not detected' cells reported as BelowLOD=true at the paper's stated LOD {lod} "
+                        f"{units_value} ({lod_quote[:160]!r}) -- confirm before approving")
+    if skipped_results:
+        warnings.append(f'{len(skipped_results)} cells with no usable result were skipped (not in the KB): '
+                        + '; '.join(skipped_results[:10]) + (' ...' if len(skipped_results) > 10 else ''))
     repeated_rows = sum(repeat_counts.values())
     if unit_from_date_header(plan, day_offsets) and not (_contains('days', plan.time_quote) or _contains('day', plan.time_quote)):
         basis = 'the time column header' if re.search(r'(?i)date|day', plan.time_quote or '') else 'day-offset values in'
