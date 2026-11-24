@@ -43,7 +43,7 @@
     "provider": "ollama",
     "model": "qwen3:14b",
     "verifier_provider": "ollama",
-    "verifier_model": "glm-4.7-flash:latest",
+    "verifier_model": "gpt-oss:20b",
     "base_url": null,
     "verifier_base_url": null,
     "num_ctx": 16384,

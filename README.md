@@ -46,7 +46,7 @@ python -m pip install -r agents/retrieval/requirements.lock \
 ```
 
 Start Ollama and make the models listed in [config.json](config.json) available.
-The action model is `qwen3:14b` with `glm-4.7-flash:latest` as the independent verifier; each can be selected independently.
+The action model is `qwen3:14b` with `gpt-oss:20b` as the independent verifier; each can be selected independently.
 Screening uses local Ollama models and requires no API key.
 
 ## Configure models and workflow parameters

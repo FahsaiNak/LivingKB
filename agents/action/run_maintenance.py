@@ -83,6 +83,44 @@ def _new_thread(label):
     return f"{label}-{uuid.uuid4().hex}"
 
 
+def _short(value, limit=160):
+    text = ' '.join(str(value).split())
+    return text if len(text) <= limit else text[:limit - 1] + '…'
+
+
+def _change_lines(change):
+    """Readable before -> after lines for one Mapper change (a field, the time basis, or a whole context)."""
+    field, before, after = change.get('field'), change.get('before') or {}, change.get('after') or {}
+    if field != '*':
+        return [f"  {field}: {_short(before)} -> {_short(after)}"]
+    lines = []
+    for key in ('time_unit', 'time_anchor', 'time_quote', 'time_quote_source', 'raw_scale', 'raw_units', 'cohort'):
+        if before.get(key) != after.get(key):
+            lines.append(f"  {key}: {_short(before.get(key))!s} -> {_short(after.get(key))!s}")
+    old, new = before.get('bindings') or {}, after.get('bindings') or {}
+    for name in sorted(set(old) | set(new)):
+        if old.get(name) != new.get(name):
+            lines.append(f"  {name}: {_short(old.get(name))} -> {_short(new.get(name))}")
+    return lines or ['  (no field-level differences)']
+
+
+def print_mapping_amendment(amendment):
+    """Show the Mapper's amendment so it is approved together with the final diff."""
+    if not amendment:
+        return
+    print(f"\nMAPPER AMENDMENT (screened source interpretation changed before extraction): "
+          f"{amendment.get('status')} via {amendment.get('method', '?')}")
+    if amendment.get('error'):
+        print('  error:', amendment['error'])
+    for issue in amendment.get('issues_before') or []:
+        print('  resolved/open issue before:', issue)
+    for issue in amendment.get('issues_after') or []:
+        print('  still open:', issue)
+    for change in amendment.get('changes') or []:
+        for line in _change_lines(change):
+            print(line)
+
+
 def print_result(result):
     print("\n" + "=" * 70 + "\nWORKFLOW RESULT\n" + "=" * 70)
     print("Status:", "awaiting review" if result.get("__interrupt__") else result.get("status"))
@@ -106,6 +144,7 @@ def print_result(result):
     for x in result.get("failure") or []:
         print("  FAILURE:", x)
     pending = result.get('__interrupt__')
+    print_mapping_amendment(pending[0].value.get('mapping_amendment') if pending else result.get('mapping_amendment'))
     review_path = pending[0].value.get('proposal_path') if pending else None
     if review_path or result.get("proposal_path"):
         print("\nProposal saved:", review_path or result["proposal_path"])

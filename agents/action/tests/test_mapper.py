@@ -92,3 +92,17 @@ def test_unstated_anchor_is_ready_only_when_it_cites_the_raw_time_header():
     assert assess(ok, SOURCE, PAPER)['status'] == 'ready'
     bad = context(time_anchor='unstated')        # cites a paper sentence, not the header
     assert 'time_anchor: an unstated reference event must cite the raw time column header' in assess(bad, SOURCE, PAPER)['issues']
+
+
+def test_mapping_amendment_is_part_of_review_and_printout(capsys):
+    import maintain_graph
+    import run_maintenance
+    amendment = {'status': 'ready', 'method': 'model', 'issues_before': ['time_anchor: reference event is not stated in the time quote'],
+                 'issues_after': [], 'changes': [{'field': '*', 'before': {'time_anchor': 'Day of infection peak', 'bindings': {}},
+                                                    'after': {'time_anchor': 'unstated', 'bindings': {}}}]}
+    state = {'planning_context': {'active_source_index': 0, 'sources': [{'mapping_amendment': amendment}]}}
+    assert maintain_graph.mapping_amendment(state) == amendment
+    assert maintain_graph.mapping_amendment({}) is None
+    run_maintenance.print_mapping_amendment(amendment)
+    out = capsys.readouterr().out
+    assert 'MAPPER AMENDMENT' in out and "time_anchor: Day of infection peak -> unstated" in out

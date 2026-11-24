@@ -476,6 +476,7 @@ def human_review_node(state: AgentState):
         "verification": state['verification'].model_dump() if state.get('verification') else None,
         "warnings": state["validation"].warnings,
         'application_plan': plan, 'approval_sha256': approval_hash, 'proposal_path': path,
+        'mapping_amendment': mapping_amendment(state),
     })
     status = 'approved' if decision == 'approve' else 'rejected'
     if status == 'rejected':
@@ -490,6 +491,14 @@ def route_after_human(state: AgentState):
 # ==========================================================
 # APPLY / TERMINAL NODES
 # ==========================================================
+
+def mapping_amendment(state):
+    """The Mapper's amendment of the selected source (issues before/after and changes), or None."""
+    known = state.get('planning_context') or {}
+    sources = known.get('sources') or []
+    index = known.get('active_source_index', 0)
+    return sources[index].get('mapping_amendment') if 0 <= index < len(sources) else None
+
 
 def _save_proposal(state, decision) -> str:
     PROPOSALS_DIR.mkdir(parents=True, exist_ok=True)
@@ -506,6 +515,9 @@ def _save_proposal(state, decision) -> str:
         'application_id': state.get('application_id'),
         'failure': state.get('failure'),
         'recovery_tasks':state.get('recovery_tasks',[]),
+        # Reviewed together with the final diff (curator decision): what the Mapper changed in the
+        # screened source interpretation before extraction.
+        'mapping_amendment': mapping_amendment(state),
     }, indent=2, default=str))
     return str(path)
 
