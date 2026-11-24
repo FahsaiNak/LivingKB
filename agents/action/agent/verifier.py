@@ -106,6 +106,10 @@ screening acceptance are not evidence. A human still approves any KB mutation.
 # warnings for the human reviewer, but must not fail a plan because of them: they are not model
 # guesses, and the extraction report already flags each one for the approval.
 APPROVED_DECISIONS = """CODE-MADE AND CURATOR-APPROVED DECISIONS (report as warnings, never as errors)
+- A constant written in the KB's canonical spelling when its quote uses a schema alias of it
+  (ingestion_policy.semantic_aliases / conditional_semantic_aliases): e.g. 'log10 genomes per mL'
+  is log10(copies/mL); 'qPCR' / 'quantitative PCR' is RT-qPCR for an RNA virus. The curator
+  approved these aliases; the canonical value is required, so it never matches the quote verbatim.
 - Time unit 'days' inferred from a raw time header naming a date or day (e.g. TestDateIndex,
   StudyDay), or from a plain time column whose values are whole-number day offsets (e.g. 't' from
   -15 to 32), when the paper never states the unit; the extraction report warns about it.
@@ -139,7 +143,7 @@ def verify_proposal(paper: str, proposal: KBChangeProposal, current_records: str
                 'field_definitions': {k: {name: schema['fields'][k][name] for name in ('definition','type','tier')}
                                       for k in sorted(selected) if k in schema['fields']},
                 'ingestion_policy': {k: schema['ingestion_policy'][k] for k in (
-                    'measurement_identity','semantic_aliases','below_lod','duplicate_observations',
+                    'measurement_identity','semantic_aliases','conditional_semantic_aliases','below_lod','duplicate_observations',
                     'missing_observations','study_namespace') if k in schema['ingestion_policy']}}
     proposed = proposal.model_dump(exclude_none=True, exclude_defaults=True)
     bindings = []
