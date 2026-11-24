@@ -281,3 +281,13 @@ def test_exact_quote_ignores_letter_case_only():
     paper = 'Viral loads in samples of seven participants who became SARS-CoV-2 positive during study participation.'
     assert exact('Seven participants who became SARS-CoV-2 positive during study participation', paper)
     assert not exact('Eight participants who became SARS-CoV-2 positive during study participation', paper)
+
+
+def test_value_the_paper_never_states_takes_the_papers_only_value():
+    from agents.common.interpretation import correct_contradicted_values
+    paper = 'Viral RNA was extracted from nasopharyngeal swabs and analysed by RT-PCR. The model generated Ct values.'
+    ctx = {'bindings': {'AssayType': {'value': 'RT-qPCR', 'quote': 'The model generated Ct values.'}}}
+    out, fixed = correct_contradicted_values(ctx, paper)
+    assert fixed == ['AssayType'] and out['bindings']['AssayType']['value'] == 'RT-PCR'
+    two = paper + ' Antigen testing was also done.'
+    assert not correct_contradicted_values(ctx, two)[1]   # two other values: leave it for review

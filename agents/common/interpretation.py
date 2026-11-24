@@ -277,7 +277,7 @@ def correct_contradicted_values(context, paper, aliases=None):
         return context, []
     vocab = semantic_aliases() if aliases is None else aliases
     bound = _bound_values(context['bindings'], aliases)
-    bindings, corrected = dict(context['bindings']), []
+    bindings, corrected, sentences = dict(context['bindings']), [], None
     for field, binding in context['bindings'].items():
         if not (isinstance(binding, dict) and isinstance(binding.get('value'), str) and binding.get('quote')):
             continue
@@ -287,6 +287,12 @@ def correct_contradicted_values(context, paper, aliases=None):
                 or supporting_term(field, value, paper or '', aliases, bound=bound):
             continue
         stated = [v for v in values if v != value and supporting_term(field, v, binding['quote'], aliases, bound=bound)]
+        if not stated:
+            # The quote names no value of this field: use the one value the paper's own (non-negated,
+            # non-background) sentences state, if exactly one (Russell2024 says only 'RT-PCR').
+            if sentences is None:
+                sentences = [x for x in paper_sentences(paper or '') if not _NEGATED.search(x) and not contextual_only(x)]
+            stated = [v for v in values if v != value and any(supporting_term(field, v, x, aliases, bound=bound) for x in sentences)]
         if len(stated) == 1:
             bindings[field] = {**binding, 'value': stated[0]}
             corrected.append(field)
