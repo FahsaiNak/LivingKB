@@ -61,6 +61,11 @@ def time_options(paper, columns=None):
     if declared:
         return [{'time_unit':declared[1].lower().rstrip('s')+'s','time_anchor':declared[2].replace('_',' '),
                  'time_quote':column,'time_quote_source':'table_header','time_evidence_index':0}]
+    from agents.common.interpretation import header_time_basis
+    if header_time_basis(column):   # 't_since_first_pos' -> days since first positive test
+        unit, anchor = header_time_basis(column)
+        return [{'time_unit':unit,'time_anchor':anchor,'time_quote':column,'time_quote_source':'table_header',
+                 'time_evidence_index':0}]
     pattern = r'(?i)(?<![a-z])(days?|hours?|weeks?|minutes?|seconds?)\s+(since|after|from|relative to)\s+([^\n.]{4,100})'
     options = []
     for match in re.finditer(pattern, paper):

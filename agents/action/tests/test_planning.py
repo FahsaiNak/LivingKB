@@ -324,3 +324,9 @@ def test_planner_options_use_the_mapper_amended_quotes():
                                          'quote': 'Informed consent was obtained from all human participants in the study.'}}}
     options = semantic_options(paper, {'extraction_context': new}, {'extraction_context': old})
     assert options['IndivSpecies'] == [{'value': 'Human', 'quote': new['bindings']['IndivSpecies']['quote']}]
+
+
+def test_time_options_read_a_t_since_header():
+    from agent.evidence import time_options
+    [option] = time_options('No time phrase.', {'time': 't_since_first_pos'})
+    assert (option['time_unit'], option['time_anchor'], option['time_quote_source']) == ('days', 'first positive test', 'table_header')

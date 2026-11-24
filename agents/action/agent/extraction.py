@@ -475,8 +475,12 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
         raise ValueError('Selected source must have verified access and scientific relevance')
     location = source.get('location') or {}
     screened_sources = (record.get('data_access') or {}).get('sources', [])
+    # A code-made time column swap (planning.prefer_offset_time) keeps the screened columns otherwise.
+    change = source.get('time_column_change') or {}
+    screened_columns = ({**source.get('columns', {}), 'time': change['from']} if change.get('from')
+                        else source.get('columns'))
     if not any(s.get('status') == 'verified' and s.get('scientific_relevance') == 'relevant'
-               and s.get('columns') == source.get('columns')
+               and s.get('columns') == screened_columns
                and all((s.get('location') or {}).get(k) == location.get(k) for k in ('file', 'sheet', 'row_offset'))
                and (not (s.get('location') or {}).get('sha256') or
                     s['location']['sha256'].removeprefix('sha256:') == artifact['sha256'])
