@@ -343,6 +343,12 @@ def prefill(proposal, context):
         return proposal, ['extraction_plan.artifact_sha256/sheet: select exactly one verified source from the supplied sources; ambiguous choices are not filled']
     source = candidates[0]
     fields = {**{k: FieldBinding(**v) for k, v in source['fixed_fields'].items()}, **plan.fields}
+    from agent.extraction import IDENTITY_COLUMN_FIELDS, metadata_columns as stated_columns
+    headers = (source.get('table_profile') or {}).get('headers') or []
+    for name in IDENTITY_COLUMN_FIELDS:
+        found = stated_columns(name, headers) if name not in fields else []
+        if len(found) == 1:   # Russell2024: ct_type (gene target), swab_type (Dry/VTM)
+            fields[name] = FieldBinding(column=found[0])
     values = {**plan.model_dump(), 'fields': {k: v.model_dump() for k, v in fields.items()},
               'artifact_sha256': plan.artifact_sha256 or source['artifact_sha256'],
               'source_mapping_id': source['source_mapping_id'],

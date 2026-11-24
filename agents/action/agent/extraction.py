@@ -38,6 +38,11 @@ def numeric_text(value):
 
 # Same-time repeats are kept (numbered) unless they are most of the rows, which suggests a mapping error.
 MAX_REPEAT_SHARE = 0.5
+# Fields whose table codes may be mapped to the names the paper states (Russell2024: ct_n_gene -> N).
+CATEGORY_MAP_FIELDS = {'AssayTargets'}
+# Measurement-identity fields a table can state per row: code binds such a column when the plan omits
+# it, so rows that differ only by gene target or swab method are not taken for duplicates.
+IDENTITY_COLUMN_FIELDS = ('AssayTargets', 'SampleMethod')
 
 
 def _number_repeat(row, evidence, study_id, n):
@@ -308,10 +313,12 @@ def mapping_problems(plan, header, source, paper_text, fields, day_offsets=False
         if binding.value is not None and not supporting_term(field, canonical_value(field, binding.value), binding.quote,
                                                              bound=bound):
             errors.append(f'{path}.value: Constant {field} value {binding.value!r} is absent from its evidence quote; do not invent it.')
-        if binding.value_map and field not in {'BelowLOD', 'Hospitalized'}:
-            errors.append(f'{path}.value_map: only boolean category mappings are supported; remove value_map for identifiers, measurements and time.')
+        if binding.value_map and field not in {'BelowLOD', 'Hospitalized'} | CATEGORY_MAP_FIELDS:
+            errors.append(f'{path}.value_map: only boolean or assay-target category mappings are supported; remove value_map for identifiers, measurements and time.')
         for value, mapped in binding.value_map.items():
-            if not _contains(value, binding.quote) or (mapped and not _contains(mapped, binding.quote)):
+            # Assay-target codes ('ct_n_gene') are table codes: only the paper's target name must be quoted.
+            raw_ok = field in CATEGORY_MAP_FIELDS or _contains(value, binding.quote)
+            if not raw_ok or (mapped and not _contains(mapped, binding.quote)):
                 errors.append(f'{path}.value_map: category mapping {value!r} to {mapped!r} lacks source evidence.')
         if (binding.scale, binding.offset) != ('1', '0'):
             if fields[field]['type'] != 'number' or field == 'TimeDays':

@@ -343,3 +343,16 @@ def test_labelled_replicates_may_be_most_rows(extraction_case):
     result = run(extraction_case)
     assert len(result['rows']) == 6
     assert any("'Swab_ID'" in w for w in result['report'].get('warnings', []))
+
+
+def test_gene_target_and_swab_method_columns_separate_rows(extraction_case):
+    root, bundle, plan, record = extraction_case
+    raw = (b'id,hours,load,ct_type,swab_type\n'
+           b'a,0,30,ct_value,Dry\na,0,31,ct_n_gene,Dry\na,0,29,ct_value,VTM\na,24,25,ct_value,Dry\n')
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    plan['fields']['AssayTargets'] = {'column': 'ct_type'}
+    plan['fields']['SampleMethod'] = {'column': 'swab_type'}
+    rows = run(extraction_case)['rows']
+    assert len(rows) == 4 and not any(r.get('SampleID') for r in rows)
+    assert {r['AssayTargets'] for r in rows} == {'ct_value', 'ct_n_gene'} and {r['SampleMethod'] for r in rows} == {'Dry', 'VTM'}
