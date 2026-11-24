@@ -171,6 +171,12 @@ def _amend_mapping(candidate, source, state):
     if result['status'] == 'ready':
         candidate['extraction_context'] = result['context']
         candidate['extraction_readiness'] = {'status': 'ready', 'issues': [], 'amended_by': 'mapper'}
+    elif result['changes']:
+        # A partial repair still resolved issues: keep it so extraction and the verifier see the
+        # repaired quotes and only the issues that remain.
+        candidate['extraction_context'] = result['context']
+        candidate['extraction_readiness'] = {'status': result['status'], 'issues': result['issues'],
+                                             'amended_by': 'mapper'}
 
 
 # Fix 1: when several verified tables exist, extract the most useful one first.

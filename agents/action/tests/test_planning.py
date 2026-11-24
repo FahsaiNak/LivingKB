@@ -299,3 +299,16 @@ def test_verifier_errors_restating_approved_decisions_become_warnings():
     assert downgrade_restated_errors(wrong_anchor, warnings).errors == wrong_anchor.errors
     only = downgrade_restated_errors(VerificationResult(approved=False, errors=["anchor 'unstated'"]), [])
     assert only.approved is True and not only.errors
+
+
+def test_partial_mapper_repair_is_kept(monkeypatch):
+    import agent.mapper as mapper
+    from agent.planning import _amend_mapping
+    repaired = {'bindings': {'AssayType': {'value': 'RT-PCR', 'quote': 'Samples were tested by RT-PCR.'}}}
+    monkeypatch.setattr(mapper, 'map_source', lambda *a, **k: {
+        'status': 'needs_mapping', 'context': repaired, 'issues': ['fields.Units: quote does not state the value'],
+        'changes': [{'field': '*'}], 'method': 'deterministic'})
+    candidate = {'extraction_context': {'bindings': {}}, 'extraction_readiness': {'status': 'needs_mapping', 'issues': ['a', 'b']}}
+    _amend_mapping(candidate, {}, {'mapper_complete': lambda *a: {}})
+    assert candidate['extraction_context'] == repaired
+    assert candidate['extraction_readiness']['issues'] == ['fields.Units: quote does not state the value']
