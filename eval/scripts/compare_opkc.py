@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 from agents.common.vocabulary import canonical_value  # noqa: E402
 
 DEFAULT_OPKC = Path('/scratch/alpine/fana6609/OPKC/output/combined_cleaned_data_published.csv')
+CLOSE = 0.02
 CONSTANTS = ('Pathogen', 'IndivSpecies', 'AssayType', 'Biomarker', 'Units', 'SampleSource')
 
 
@@ -62,7 +63,7 @@ def compare(ours, theirs):
     index = {}
     for r in theirs:
         index.setdefault(key(r), []).append(_num(r.get('BiomarkerQuantity')))
-    matched = agree = 0
+    matched = agree = close = 0
     for r in ours:
         values = index.get(key(r))
         if not values:
@@ -71,8 +72,12 @@ def compare(ours, theirs):
         q = _num(r.get('BiomarkerQuantity'))
         if q is not None and any(v is not None and abs(v - q) <= 1e-6 * max(1, abs(v)) for v in values):
             agree += 1
+        # Within 2%: the same measurement from a different data release or rounding (Wongnak2024).
+        if q is not None and any(v is not None and abs(v - q) <= CLOSE * max(1, abs(v)) for v in values):
+            close += 1
     out['matched_rows'] = matched
     out['value_agreement'] = round(agree / matched, 3) if matched else None
+    out['close_agreement'] = round(close / matched, 3) if matched else None
     out['key_coverage'] = round(matched / len(ours), 3) if ours else None
     return out
 
@@ -117,7 +122,7 @@ def main():
     lines = [f'# OPKC comparison: {args.run.name}', '',
              f'Answer key: `{args.opkc}`. Constant fields are compared after normalizing both sides through the '
              'KB vocabulary; values are matched on (IndivID, TimeDays).', '',
-             '| Paper | OPKC study | Our outcome | Rows ours / OPKC | Indiv ours / OPKC | Fields agreeing | Key coverage | Value agreement |',
+             '| Paper | OPKC study | Our outcome | Rows ours / OPKC | Indiv ours / OPKC | Fields agreeing | Key coverage | Value agreement (exact / within 2%) |',
              '| --- | --- | --- | --- | --- | --- | --- | --- |']
     for doi, item in results.items():
         f = item.get('fields') or {}
@@ -126,7 +131,8 @@ def main():
                      f"{item['rows'][0]} / {item['rows'][1]} | "
                      f"{'/'.join(map(str, item['individuals'])) if item.get('individuals') else '—'} | {agree} | "
                      f"{item.get('key_coverage') if item.get('key_coverage') is not None else '—'} | "
-                     f"{item.get('value_agreement') if item.get('value_agreement') is not None else '—'} |")
+                     + (f"{item['value_agreement']} / {item['close_agreement']}" if item.get('value_agreement') is not None else '—')
+                     + ' |')
     lines += ['', '## Field disagreements', '']
     for doi, item in results.items():
         for field, v in (item.get('fields') or {}).items():
