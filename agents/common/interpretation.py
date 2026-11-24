@@ -288,10 +288,13 @@ def correct_contradicted_values(context, paper, aliases=None):
             continue
         stated = [v for v in values if v != value and supporting_term(field, v, binding['quote'], aliases, bound=bound)]
         if not stated:
-            # The quote names no value of this field: use the one value the paper's own (non-negated,
-            # non-background) sentences state, if exactly one (Russell2024 says only 'RT-PCR').
+            # The quote names no value of this field: use the one value the paper's own sentences about
+            # the measurement state, if exactly one (Russell2024: 'RT-PCR ... returns a cycle threshold
+            # (Ct) value'; a sentence on 'antigen exposures to vaccination' is not about the assay).
             if sentences is None:
-                sentences = [x for x in paper_sentences(paper or '') if not _NEGATED.search(x) and not contextual_only(x)]
+                measured = [(f, v) for f in ('Units', 'Biomarker') for v in vocab.get(f) or {}]
+                sentences = [x for x in paper_sentences(paper or '') if not _NEGATED.search(x) and not contextual_only(x)
+                             and any(supporting_term(f, v, x, aliases) for f, v in measured)]
             stated = [v for v in values if v != value and any(supporting_term(field, v, x, aliases, bound=bound) for x in sentences)]
         if len(stated) == 1:
             bindings[field] = {**binding, 'value': stated[0]}
