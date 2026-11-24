@@ -352,3 +352,22 @@ def test_unapproved_with_only_restated_warnings_is_approved():
     assert downgrade_restated_errors(real, report).approved is False
     # a topic the report does not flag is a real objection
     assert downgrade_restated_errors(said, report[1:]).approved is False
+
+
+def test_identical_series_in_two_files_is_one_stream():
+    from agent.planning import same_series
+    def src(sid, fingerprint, numeric, measurement='Saliva_Ct'):
+        return {'source_mapping_id': sid, 'file': sid + '.csv', 'sheet': None,
+                'extraction_readiness': {'status': 'ready'},
+                'fixed_fields': {'BiomarkerQuantity': {'column': measurement}},
+                'table_profile': {'series_sha256': fingerprint, 'measurement_summary': {'numeric_count': numeric}}}
+    xlsx, csv, nasal = src('xlsx', 'A', 900), src('csv', 'A', 900), src('nasal', 'B', 800, 'Nasal_CN')
+    kept = same_series([csv, xlsx, nasal])
+    assert [s['source_mapping_id'] for s in kept] in (['csv', 'nasal'], ['xlsx', 'nasal'])
+    dropped = [d['source_mapping_id'] for s in kept for d in s.get('duplicate_sources', [])]
+    assert len(dropped) == 1 and dropped[0] in ('csv', 'xlsx')
+
+
+def test_series_fingerprint_ignores_number_formatting():
+    from agent.planning import _canonical_cell
+    assert _canonical_cell('25.0') == _canonical_cell('25') and _canonical_cell(' a ') == 'a'

@@ -94,6 +94,33 @@ def ceiling_profile(data, header, measurement, paper_text):
     return {**found, 'evidence': ceiling_evidence(paper_text, found['value'])} if found else None
 
 
+def _canonical_cell(value):
+    """A cell as compared across files: numbers by value ('25.0' == '25'), text stripped."""
+    text = str(value).strip()
+    try:
+        return repr(float(text))
+    except ValueError:
+        return text
+
+
+def same_series(sources):
+    """Drop sources whose measured series (individual, time, value) repeats a better-ranked source's:
+    the same data shipped twice (Ke2022: data_samples.csv and the xlsx sheet data_samples). Each kept
+    source lists the duplicates it stands for. Returns the kept sources in their original order."""
+    kept, by_series = [], {}
+    for source in sorted(sources, key=source_rank, reverse=True):
+        fingerprint = (source.get('table_profile') or {}).get('series_sha256')
+        if fingerprint and fingerprint in by_series:
+            by_series[fingerprint].setdefault('duplicate_sources', []).append(
+                {k: source.get(k) for k in ('source_mapping_id', 'file', 'sheet')})
+            continue
+        if fingerprint:
+            by_series[fingerprint] = source
+        kept.append(source)
+    order = {id(s): i for i, s in enumerate(sources)}
+    return sorted(kept, key=lambda s: order[id(s)])
+
+
 def table_profile(artifact, state):
     if not state.get('paper_path'):
         return {}
@@ -112,7 +139,7 @@ def table_profile(artifact, state):
                                                  'SampleID':{'sampleid','specimenid'},
                                                  'SampleSource':{'samplesource','sampletype','specimen','site'}}.items()}
         groups={}
-        episode_groups={};numeric=[];nonnumeric=set();observed=0
+        episode_groups={};numeric=[];nonnumeric=set();observed=0;series=[]
         if all(c in header for c in keys) and columns.get('measurement') in header:
             positions=[header.index(c) for c in keys];quantity=header.index(columns['measurement'])
             episode=identity_candidates['InfectionID'][0] if len(identity_candidates['InfectionID'])==1 else None
@@ -120,10 +147,12 @@ def table_profile(artifact, state):
                 if len(row)!=len(header) or row[quantity] is None or str(row[quantity]).strip() in MISSING:continue
                 value=str(row[quantity]);observed+=1
                 key=tuple(str(row[i]) for i in positions);groups.setdefault(key,set()).add(value)
+                series.append(tuple(_canonical_cell(x) for x in (*key, value)))
                 if episode:episode_groups.setdefault((*key,str(row[header.index(episode)])),set()).add(value)
                 try:numeric.append(number(value))
                 except ValueError:nonnumeric.add(value)
         return {'source_rows': len(data), 'headers': header,
+                'series_sha256': sha256(json.dumps(sorted(series)).encode()) if series else None,
                 'identity_candidates':identity_candidates,
                 'conflicting_individual_time_keys':sum(len(v)>1 for v in groups.values()),
                 'conflicts_after_infection_id':sum(len(v)>1 for v in episode_groups.values()) if episode_groups else None,
@@ -298,6 +327,9 @@ def build_context(state):
                                                 if candidate['extraction_readiness']['status']=='ready' else
                                                 time_options(state.get('paper_text') or '',columns))
             sources.append(candidate)
+    sources = same_series(sources)
+    for i, source in enumerate(sources):
+        source['source_index'] = i
     doi = ((state.get('screening') or {}).get('paper') or {}).get('doi') or ''
     from agent.extraction import _doi
     records = frame.reindex(columns=['StudyID','DOI']).fillna('').to_dict('records')
@@ -319,7 +351,8 @@ def build_context(state):
     readiness='needs_digitization' if not sources and any(s.get('extraction_method')=='digitize_figure' for s in screened) else 'needs_source_bytes' if not sources and state.get('handoff') else 'needs_mapping'
     active=max(range(len(sources)),key=lambda i:source_rank(sources[i])) if sources else 0
     if state.get('source_mapping_id'):
-        matches=[i for i,s in enumerate(sources) if s['source_mapping_id']==state['source_mapping_id']]
+        matches=[i for i,s in enumerate(sources) if s['source_mapping_id']==state['source_mapping_id']
+                 or state['source_mapping_id'] in {d.get('source_mapping_id') for d in s.get('duplicate_sources') or []}]
         if not matches:raise ValueError('Requested source mapping is not in the verified handoff')
         active=matches[0]
     return {'kb': {'row_count': len(frame), 'sha256': sha256(settings.kb_path().read_bytes())},
