@@ -20,6 +20,30 @@ def semantic_aliases(schema_path=None):
     return _load(str(path.resolve()), stat.st_mtime_ns, stat.st_size)
 
 
+@lru_cache(maxsize=8)
+def _load_conditional(path, mtime, size):
+    policy = json.loads(Path(path).read_text())['ingestion_policy'].get('conditional_semantic_aliases', {})
+    return {k: v for k, v in policy.items() if not k.startswith('_')}
+
+
+def conditional_aliases(schema_path=None):
+    """{field: {canonical: {'terms': [...], 'requires': {other field: [allowed values]}}}}: aliases that
+    state a value only when the other bound fields allow it ('qPCR' states RT-qPCR for an RNA virus)."""
+    path = Path(schema_path or DEFAULT_SCHEMA)
+    stat = path.stat()
+    return _load_conditional(str(path.resolve()), stat.st_mtime_ns, stat.st_size)
+
+
+def _conditional_terms(field, value, bound):
+    rule = conditional_aliases().get(field, {}).get(value)
+    if not rule or not bound:
+        return []
+    for other, allowed in (rule.get('requires') or {}).items():
+        if _text(str(bound.get(other) or '')) not in {_text(a) for a in allowed}:
+            return []
+    return list(rule.get('terms') or [])
+
+
 def _text(value):
     return value.casefold().translate(str.maketrans({'–': '-', '−': '-', '‑': '-'}))
 
@@ -73,13 +97,14 @@ ANIMAL_TERMS = re.compile(
     r'veterinar\w*|livestock|herds?|flocks?)\b')
 
 
-def supporting_term(field, value, quote, aliases=None, context_text=''):
+def supporting_term(field, value, quote, aliases=None, context_text='', bound=None):
     """The text in `quote` that states `value` (or one of its aliases), or None.
 
     A generic people word supports IndivSpecies=Human only if neither the quote nor
-    `context_text` (e.g. the cohort description) mentions animals."""
+    `context_text` (e.g. the cohort description) mentions animals. `bound` ({field: value} of the
+    other bindings) enables conditional aliases such as 'qPCR' for RT-qPCR on an RNA virus."""
     values = (semantic_aliases() if aliases is None else aliases).get(field, {})
-    for term in [value, *values.get(value, [])]:
+    for term in [value, *values.get(value, []), *_conditional_terms(field, value, bound)]:
         # The first mention that is not denied ('not involving human subjects' does not state Human).
         match = next((m for m in re.finditer(_pattern(term), quote, re.I) if not negated(quote, m.start())), None)
         if not match:

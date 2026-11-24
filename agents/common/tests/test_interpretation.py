@@ -233,3 +233,17 @@ def test_header_declared_time_basis_is_ready():
     kept, changed = snap_time_quote({'time_unit': 'days', 'time_anchor': 'first positive test',
                                      'time_quote': 't_since_first_pos', 'time_quote_source': 'table_header'}, '', 't_since_first_pos')
     assert not changed
+
+
+def test_qpcr_states_rt_qpcr_only_for_an_rna_virus():
+    from agents.common.vocabulary import supporting_term
+    quote = 'Viral densities were measured by quantitative PCR [qPCR] in daily duplicate oropharyngeal swab eluates.'
+    assert supporting_term('AssayType', 'RT-qPCR', quote) is None                      # no pathogen known
+    assert supporting_term('AssayType', 'RT-qPCR', quote, bound={'Pathogen': 'SARS-CoV-2'})
+    assert supporting_term('AssayType', 'RT-qPCR', quote, bound={'Pathogen': 'Mpox'}) is None   # DNA virus
+
+
+def test_log10_genomes_per_ml_is_log10_copies():
+    from agents.common.vocabulary import canonical_value, supporting_term
+    assert canonical_value('Units', 'log10 genomes/mL') == 'log10(copies/mL)'
+    assert supporting_term('Units', 'log10(copies/mL)', 'transform the observed Ct values into log10 genomes per mL')

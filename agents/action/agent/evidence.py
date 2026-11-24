@@ -13,8 +13,8 @@ def aliases():
     return vocabulary.semantic_aliases(settings.schema_path())
 
 
-def supporting_term(field, value, quote):
-    return vocabulary.supporting_term(field, value, quote, aliases())
+def supporting_term(field, value, quote, bound=None):
+    return vocabulary.supporting_term(field, value, quote, aliases(), bound=bound)
 
 
 def canonical_value(field, value):

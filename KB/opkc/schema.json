@@ -573,7 +573,9 @@
         ],
         "log10(copies/mL)": [
           "log10 copies per mL",
-          "log10(RNA copies per mL)"
+          "log10(RNA copies per mL)",
+          "log10 genomes per mL",
+          "log10 genomes/mL"
         ]
       },
       "Pathogen": {
@@ -654,6 +656,37 @@
         "matrix"
       ]
     },
-    "source_interpretation": "Bind cohort/origin, raw units and scale, time basis and metadata to the selected source. Background, other-cohort, examples and modelling passages are not evidence of this selected observation. Keep unresolved interpretation separate from scientific eligibility."
+    "source_interpretation": "Bind cohort/origin, raw units and scale, time basis and metadata to the selected source. Background, other-cohort, examples and modelling passages are not evidence of this selected observation. Keep unresolved interpretation separate from scientific eligibility.",
+    "conditional_semantic_aliases": {
+      "_comment": "Aliases that state a value only when another bound field allows it. 'qPCR' on an RNA virus includes reverse transcription, so it states RT-qPCR there; for a DNA virus it does not.",
+      "AssayType": {
+        "RT-qPCR": {
+          "terms": [
+            "qPCR",
+            "quantitative PCR"
+          ],
+          "requires": {
+            "Pathogen": [
+              "SARS-CoV-2",
+              "SARS-CoV",
+              "MERS-CoV",
+              "Influenza",
+              "Influenza A",
+              "Influenza B",
+              "RSV",
+              "HIV",
+              "HIV-1",
+              "Ebola",
+              "Zika",
+              "Dengue",
+              "Measles",
+              "Norovirus",
+              "Rhinovirus",
+              "Hepatitis C"
+            ]
+          }
+        }
+      }
+    }
   }
 }

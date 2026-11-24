@@ -284,7 +284,9 @@ def mapping_problems(plan, header, source, paper_text, fields, day_offsets=False
                 errors.append(f'{path}.transform: {exc}')
             if field!='BiomarkerQuantity' or not _contains('log10',binding.quote) or (binding.scale,binding.offset)!=('1','0'):
                 errors.append(f'{path}.transform: log10 requires explicit quantity evidence and cannot be combined with affine coefficients')
-        if binding.value is not None and not supporting_term(field, canonical_value(field, binding.value), binding.quote):
+        bound = {f: canonical_value(f, b.value) for f, b in plan.fields.items() if b.value is not None}
+        if binding.value is not None and not supporting_term(field, canonical_value(field, binding.value), binding.quote,
+                                                             bound=bound):
             errors.append(f'{path}.value: Constant {field} value {binding.value!r} is absent from its evidence quote; do not invent it.')
         if binding.value_map and field not in {'BelowLOD', 'Hospitalized'}:
             errors.append(f'{path}.value_map: only boolean category mappings are supported; remove value_map for identifiers, measurements and time.')

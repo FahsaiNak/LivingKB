@@ -141,6 +141,13 @@ def contradictions(columns, values, quotes, time_anchor, time_quote):
     return issues
 
 
+def _bound_values(bindings, aliases=None):
+    """{field: canonical value} of a context's value bindings, for conditional aliases."""
+    from agents.common.vocabulary import canonical_value
+    return {f: canonical_value(f, b['value'], aliases) for f, b in (bindings or {}).items()
+            if isinstance(b, dict) and isinstance(b.get('value'), str)}
+
+
 def assess(context, source, paper, aliases=None):
     """Readiness is computed independently of eligibility or model confidence.
 
@@ -174,7 +181,8 @@ def assess(context, source, paper, aliases=None):
             issues.append(f'fields.{field}: exact paper evidence missing')
         elif 'value' in binding and not supporting_term(field, canonical_value(field, binding['value'], aliases),
                                                         binding['quote'], aliases,
-                                                        context.get('cohort', '') + ' ' + context.get('cohort_quote', '')):
+                                                        context.get('cohort', '') + ' ' + context.get('cohort_quote', ''),
+                                                        _bound_values(bindings, aliases)):
             issues.append(f'fields.{field}: quote does not state the value')
     header_time = context.get('time_quote_source')=='table_header' and context['time_quote']==(source.get('columns') or {}).get('time')
     unstated = context['time_anchor'].strip().casefold() == UNSTATED_ANCHOR
@@ -276,8 +284,9 @@ def snap_binding_quotes(context, paper, aliases=None):
             continue
         value = canonical_value(field, binding['value'], aliases)
         quote = binding.get('quote') or ''
+        bound = _bound_values(context['bindings'], aliases)
         if exact(quote, paper) and supporting_term(field, value, quote, aliases,
-                                                   context.get('cohort', '') + ' ' + context.get('cohort_quote', '')):
+                                                   context.get('cohort', '') + ' ' + context.get('cohort_quote', ''), bound):
             bindings[field] = binding
             continue
         if sentences is None:
@@ -285,7 +294,7 @@ def snap_binding_quotes(context, paper, aliases=None):
                          and not contextual_only(x) and exact(x, paper)]
         target = _words(quote)
         candidates = [x for x in sentences if supporting_term(field, value, x, aliases,
-                                                              context.get('cohort', '') + ' ' + context.get('cohort_quote', ''))]
+                                                              context.get('cohort', '') + ' ' + context.get('cohort_quote', ''), bound)]
         if not candidates:
             bindings[field] = binding
             continue
