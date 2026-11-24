@@ -1,11 +1,11 @@
 """Compare a run's action proposals with OPKC's curated rows (the answer key).
 
-    python scripts/compare_opkc.py desk/runs/<run> [--opkc /path/to/OPKC/output/combined_cleaned_data_published.csv]
+    python eval/scripts/compare_opkc.py desk/runs/<run> [--opkc /path/to/OPKC/output/combined_cleaned_data_published.csv]
 
 For every paper in the run's status index it reports: our action outcome; OPKC's study (matched by
 DOI); row and individual counts; agreement of the constant fields (after normalizing both sides through
 the KB vocabulary); and, for rows matched on (IndivID, TimeDays), the share whose BiomarkerQuantity
-agrees. Writes <run>/reports/opkc_comparison.md and .json. Read-only: nothing is changed.
+agrees. Writes eval/runs/<run name>/opkc_comparison.md and .json; the run itself is only read.
 """
 import argparse
 import json
@@ -14,7 +14,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
+EVAL_RUNS = ROOT / 'eval' / 'runs'
 sys.path.insert(0, str(ROOT))
 from agents.common.vocabulary import canonical_value  # noqa: E402
 
@@ -80,7 +81,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('run', type=Path)
     ap.add_argument('--opkc', type=Path, default=DEFAULT_OPKC)
+    ap.add_argument('--out', type=Path, default=None, help='output folder (default eval/runs/<run name>)')
     args = ap.parse_args()
+    out = args.out or EVAL_RUNS / args.run.name
+    out.mkdir(parents=True, exist_ok=True)
     import pandas as pd
     opkc = pd.read_csv(args.opkc, low_memory=False)
     opkc['_doi'] = opkc['DOI'].map(_norm_doi)
@@ -105,7 +109,7 @@ def main():
         else:
             item['rows'] = (len(ours), len(theirs_frame))
         results[doi] = item
-    (reports / 'opkc_comparison.json').write_text(json.dumps(results, indent=2, default=str) + '\n')
+    (out / 'opkc_comparison.json').write_text(json.dumps(results, indent=2, default=str) + '\n')
     lines = [f'# OPKC comparison: {args.run.name}', '',
              f'Answer key: `{args.opkc}`. Constant fields are compared after normalizing both sides through the '
              'KB vocabulary; values are matched on (IndivID, TimeDays).', '',
@@ -124,8 +128,8 @@ def main():
         for field, v in (item.get('fields') or {}).items():
             if not v['agree']:
                 lines.append(f"- {doi} · {field}: ours `{v['ours'] or '—'}` vs OPKC `{v['opkc'] or '—'}`")
-    (reports / 'opkc_comparison.md').write_text('\n'.join(lines) + '\n')
-    print('wrote', reports / 'opkc_comparison.md')
+    (out / 'opkc_comparison.md').write_text('\n'.join(lines) + '\n')
+    print('wrote', out / 'opkc_comparison.md')
 
 
 if __name__ == '__main__':
