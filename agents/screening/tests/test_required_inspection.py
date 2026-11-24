@@ -171,3 +171,20 @@ def test_preview_order_puts_the_papers_own_data_before_tool_test_files():
     assert order[:2] == ['NIHMS1-supplement-raw_data.xlsx', 'processed-data.rds']
     assert order.index('ACE-2_binding.csv') > order.index('processed-data.rds')
     assert order[-1] == 'supplement-Peer_Review_File.pdf'
+
+
+def test_figure_named_sheets_get_the_papers_caption():
+    from core.inspection import figure_caption
+    paper = {'text': 'Methods.\n\n**Figure 1.** | Viral kinetics after challenge. **b**, DENV-3 RNA in serum by RT-qPCR.\n'
+                     'Figure 2. Antibody titres over time.'}
+    assert figure_caption(paper, 'Figure 1B').startswith('Figure 1. | Viral kinetics after challenge.')
+    assert 'DENV-3 RNA' in figure_caption(paper, 'Fig_1b')
+    assert figure_caption(paper, 'Figure 2C').startswith('Figure 2. Antibody')
+    assert figure_caption(paper, 'Day 6 DEG') == '' and figure_caption(paper, 'Figure 9') == ''
+
+
+def test_gene_expression_sheets_are_not_queued_and_large_repositories_get_extra_previews():
+    from core.inspection import _OTHER, EXTRA_PREVIEWS_PER, MAX_EXTRA_PREVIEWS
+    assert _OTHER.search('Differentially expressed genes day 6 post infection') and _OTHER.search('Day 8 DEG')
+    assert not _OTHER.search('Viral load by day')
+    assert min(MAX_EXTRA_PREVIEWS, 455 // EXTRA_PREVIEWS_PER) == 4 and min(MAX_EXTRA_PREVIEWS, 12 // EXTRA_PREVIEWS_PER) == 0

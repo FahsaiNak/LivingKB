@@ -99,7 +99,25 @@ def _recovery_priority(source):
 _PATHOGEN = re.compile(r'(?i)vir(al|us)|\brna\b|q?pcr|\bct\b|\bcq\b|titer|titre|tcid|pfu|ffu|copies|genome|'
                        r'load|shedding|antigen|parasit|cfu|bacter')
 _OTHER = re.compile(r'(?i)antibod|serolog|\big[gam]\b|\bhai\b|neutrali|s/p ratio|temperature|weight|yield|'
-                    r'score|symptom|cytokine|cell count')
+                    r'score|symptom|cytokine|cell count|differentially expressed|\bdegs?\b|gene expression|'
+                    r'transcript|rna-?seq')
+_FIGURE_NAME = re.compile(r'(?i)\b(?:extended\s*data\s*)?fig(?:ure)?[\s._-]*(s?\d+)\s*([a-z])?\b')
+EXTRA_PREVIEWS_PER = 100   # one extra preview per this many downloaded tables
+MAX_EXTRA_PREVIEWS = 4
+
+
+def figure_caption(paper, name):
+    """The paper's caption for the figure a sheet or file is named after ('Figure 1B', 'Fig_4b'), or ''.
+
+    Source-data sheets often hold only a time column and participant IDs; the caption says what
+    the values are (e.g. viremia by RT-PCR), which the sheet itself does not."""
+    match = _FIGURE_NAME.search(name or '')
+    if not match:
+        return ''
+    number = match.group(1)
+    found = re.search(r'(?im)^[#*\s]*(?:extended\s+data\s+)?fig(?:ure)?\.?\s*' + re.escape(number) + r'\b[^\n]*',
+                      paper.get('text', ''))
+    return ' '.join(found.group(0).replace('**', '').strip('#* ').split())[:400] if found else ''
 MAX_SHEET_SCAN = 40
 
 
@@ -134,6 +152,9 @@ def inspect_data(state, ctx):
     inventory, previews = deepcopy(prior.get('inventory', [])), deepcopy(prior.get('previews', []))
     start = len(previews)
     budget = min(2, max(0, ctx.cfg.max_followup_previews - prior.get('followup_previews', 0))) if recovering else ctx.cfg.max_inspection_previews
+    if not recovering:
+        tables = sum(1 for x in catalog.get('sources', []) if x.get('format') in TABULAR)
+        budget += min(MAX_EXTRA_PREVIEWS, tables // EXTRA_PREVIEWS_PER)   # very large repositories
     representatives, seen = [], set()
     for source in catalog.get('sources', []):
         identity = _source_identity(source)
@@ -185,7 +206,8 @@ def inspect_data(state, ctx):
             if not recovering and source.get('sheet') is None and len(sheets) > 1:
                 ranked, scores = rank_sheets(box, source, sheets, sheet)
                 preview['sheet_scores'] = scores
-                queue[:0] = [{**source, 'sheet': x, 'sheet_score': scores[x]} for x in ranked][:2]
+                # Sheets that look like other measurements (antibodies, gene expression) are not queued.
+                queue[:0] = [{**source, 'sheet': x, 'sheet_score': scores[x]} for x in ranked if scores[x] >= 0][:2]
             status = 'inaccessible' if preview['error'] else 'previewed'
         elif source['format'] == 'table':
             result = inspect_source(box, section=source['section'], table=source['table'], relevance_quote=source['relevance_quote'])
@@ -208,10 +230,16 @@ def inspect_data(state, ctx):
                 'reason': {'type': 'string', 'maxLength': 240}},
                 'required': ['source_id', 'relevance', 'id_column', 'time_column', 'value_column', 'reason'],
                 'additionalProperties': False}}}, 'required': ['mappings']}
+        for s in usable.values():
+            caption = figure_caption(paper, (s.get('sheet') or '') + ' ' + (s.get('file') or '').rsplit('/', 1)[-1])
+            if caption:
+                s['figure_caption'] = caption
         user = f"Paper: {paper['meta']['title']}\nSOURCES:\n" + json.dumps([_preview_prompt(s) for s in usable.values()])
         for attempt in range(ctx.cfg.max_mapping_attempts):
             out = ctx.llm.complete('locator.map_sources', paper['id'],
                 'Select relevant individual-level pathogen kinetics sources from the actual previews. '
+                'A figure_caption, when present, is the paper\'s caption for the figure the sheet holds data for: use '
+                'it to tell what the values measure (a sheet of participant columns may hold viremia by RT-PCR). '
                 'Use only supplied source IDs and exact headers. Map the individual identifier, time and pathogen '
                 'measurement columns. Calibration/assay-storage experiments, model code, aggregate data and pooled host samples '
                 'are not individual-host kinetics. Do not infer clinical day 0 from storage time. '
