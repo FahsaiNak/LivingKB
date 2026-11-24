@@ -30,8 +30,12 @@ def read_rds(path, max_rows=None):
     if path.stat().st_size > MAX_RDS_BYTES:
         raise ValueError('RDS file exceeds the table budget')
     try:
+        import warnings
         import pyreadr
-        objects = pyreadr.read_r(str(path))
+        with warnings.catch_warnings():
+            # Non-table objects (model fits, lists) are reported below as an unreadable data frame.
+            warnings.simplefilter('ignore', UserWarning)
+            objects = pyreadr.read_r(str(path))
     except ImportError as exc:
         raise ValueError('reading .rds tables needs the pyreadr package') from exc
     except Exception as exc:   # pyreadr raises its own error types for unsupported R objects

@@ -96,7 +96,7 @@ class OllamaLLM:
             kwargs["logprobs"] = True
         last = None
         thinking = "low" if model.split(":")[0] == "gpt-oss" else False
-        for attempt in range(2):  # one retry on malformed or truncated JSON
+        for attempt in range(3):  # retries on malformed, truncated or empty JSON
             t0 = time.time()
             try:
                 try:
@@ -112,7 +112,7 @@ class OllamaLLM:
                 if not resp.message.content and not getattr(resp, 'done_reason', None) and resp.eval_count is None:
                     raise LLMBackendError('empty backend response (no completion metadata)')
             except (self.ResponseError, ConnectionError, LLMBackendError) as exc:
-                if attempt:
+                if attempt >= 1:
                     raise LLMBackendError(f'{role}: model {model} backend failed after recovery: {exc}') from exc
                 try:
                     self.client.generate(model=model, keep_alive=0)
@@ -123,13 +123,18 @@ class OllamaLLM:
                 out = json.loads(resp.message.content)
             except json.JSONDecodeError as e:
                 last = e
-                if attempt == 0 and getattr(resp, "done_reason", None) == "length":
+                if getattr(resp, "done_reason", None) == "length":
+                    kwargs["options"]["num_predict"] = self.cfg.num_predict * 2
+                elif not (resp.message.content or '').strip():
+                    # A reasoning model can stop after its hidden reasoning with no answer; an identical
+                    # retry repeats it, so vary the sampling and give the answer more room.
+                    kwargs["options"]["temperature"] = max(temperature, 0.2) + 0.2 * (attempt + 1)
                     kwargs["options"]["num_predict"] = self.cfg.num_predict * 2
                 continue
             if want_probs and resp.logprobs:
                 out["_value_probs"] = value_probs(resp.logprobs, out)
             return out
-        raise LLMError(f"{role}: model {model} returned invalid JSON twice: {last}; "
+        raise LLMError(f"{role}: model {model} returned invalid JSON after 3 attempts: {last}; "
                        f"done_reason={getattr(resp, 'done_reason', None)}, "
                        f"output_tokens={resp.eval_count}, "
                        f"content_chars={len(resp.message.content or '')}, "
