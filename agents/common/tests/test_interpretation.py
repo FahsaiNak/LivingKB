@@ -274,3 +274,10 @@ def test_screening_records_the_header_row_below_a_title():
     result = verify_table(head, {'file': 'x.xlsx'}, {'individual_id': '(each column is an individual)',
                                                       'time': 'DAY', 'measurement': '(each column is an individual)'}, 'read_spreadsheet')
     assert result['location']['row_offset'] == 1
+
+
+def test_exact_quote_ignores_letter_case_only():
+    from agents.common.interpretation import exact
+    paper = 'Viral loads in samples of seven participants who became SARS-CoV-2 positive during study participation.'
+    assert exact('Seven participants who became SARS-CoV-2 positive during study participation', paper)
+    assert not exact('Eight participants who became SARS-CoV-2 positive during study participation', paper)

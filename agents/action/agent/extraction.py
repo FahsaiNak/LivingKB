@@ -68,8 +68,9 @@ def _doi(value):
 
 
 def _quote(quote, paper):
-    # Whitespace normalization only; no fabricated suffix or fuzzy/prefix acceptance.
-    if len(quote.strip()) < 12 or ' '.join(quote.split()) not in ' '.join(paper.split()):
+    # Whitespace and letter-case normalization only; no fabricated suffix or fuzzy/prefix acceptance.
+    from agents.common.interpretation import exact
+    if not exact(quote, paper):
         raise ValueError('Mapping quote is not exact source evidence')
 
 

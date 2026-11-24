@@ -98,7 +98,9 @@ def _states(term, text):
 
 
 def exact(quote, paper):
-    return len(quote.strip()) >= 12 and ' '.join(quote.split()) in ' '.join(paper.split())
+    """The quote occurs in the paper word for word; whitespace and letter case are ignored (an excerpt
+    that starts mid-sentence is often capitalized: 'Seven participants' for '... of seven participants')."""
+    return len(quote.strip()) >= 12 and ' '.join(quote.split()).casefold() in ' '.join(paper.split()).casefold()
 
 
 def contextual_only(quote):
