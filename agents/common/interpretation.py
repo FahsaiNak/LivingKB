@@ -237,7 +237,25 @@ def biomarker_from_column(context, columns):
     measurement = (columns or {}).get('measurement')
     if isinstance(binding, dict) and measurement and str(binding.get('value', '')).strip().casefold() == str(measurement).strip().casefold():
         return {**context, 'bindings': {**context['bindings'], 'Biomarker': {**binding, 'value': 'pathogen load'}}}
-    return context
+    return biomarker_from_quote(context)
+
+
+def biomarker_from_quote(context, aliases=None):
+    """A Biomarker value outside the KB vocabulary (a model wrote the pathogen, 'SARS-CoV-2', or the
+    unit, 'cycle threshold (Ct)') becomes the vocabulary value its own quote states, when the quote
+    states exactly one ('...a lower peak viral load' -> 'pathogen load'). Only the binding's own
+    quote is used; otherwise the value is left for the readiness check to reject."""
+    from agents.common.vocabulary import canonical_value, semantic_aliases, supporting_term
+    binding = ((context or {}).get('bindings') or {}).get('Biomarker')
+    if not (isinstance(binding, dict) and isinstance(binding.get('value'), str) and binding.get('quote')):
+        return context
+    vocabulary = (semantic_aliases() if aliases is None else aliases).get('Biomarker', {})
+    if canonical_value('Biomarker', binding['value'], aliases) in vocabulary:
+        return context
+    stated = [v for v in vocabulary if supporting_term('Biomarker', v, binding['quote'], aliases)]
+    if len(stated) != 1:
+        return context
+    return {**context, 'bindings': {**context['bindings'], 'Biomarker': {**binding, 'value': stated[0]}}}
 
 
 def snap_binding_quotes(context, paper, aliases=None):
@@ -297,7 +315,9 @@ def snap_time_quote(context, paper, time_column=None):
     for match in _TIME_PHRASE.finditer(paper or ''):
         if FIGURE_ALIGNMENT.search(paper[max(0, match.start() - 200):match.end()]):
             continue
-        event = re.split(r'\d|(?<=[a-z])(?=[A-Z])', match.group(3))[0].strip(' ,')
+        # The event ends at the first list separator: 'days since symptom onset, study site, age, sex'
+        # names symptom onset; the rest are covariates, not part of the time basis.
+        event = re.split(r'\d|(?<=[a-z])(?=[A-Z])|,|\band\b|\bor\b|\bwith\b|\bin\b|\bat\b', match.group(3))[0].strip(' ,')
         overlap = len((_words(event) - _STOP) & wanted)
         if overlap > best_overlap and len(event) >= 4:
             best, best_overlap = (match, event), overlap
@@ -309,7 +329,8 @@ def snap_time_quote(context, paper, time_column=None):
         return context, False
     match, event = best
     unit = match.group(1).lower().rstrip('s') + 's'
-    return {**context, 'time_unit': unit, 'time_anchor': event, 'time_quote': match.group(0).strip(),
+    phrase = match.group(0)[:match.start(3) - match.start(0)] + event
+    return {**context, 'time_unit': unit, 'time_anchor': event, 'time_quote': phrase.strip(),
             'time_quote_source': 'paper'}, True
 
 

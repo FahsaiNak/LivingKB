@@ -178,3 +178,22 @@ def test_figure_alignment_is_not_a_time_anchor():
     assert any('figure was aligned' in i for i in assess(c, {}, paper)['issues'])
     fixed, items = repair_quotes(c, paper, {'time': 'TestDateIndex'})
     assert fixed['time_anchor'] == 'unstated' and fixed['time_quote'] == 'TestDateIndex' and 'time basis' in items
+
+
+def test_biomarker_outside_vocabulary_takes_the_value_its_quote_states():
+    from agents.common.interpretation import biomarker_from_quote
+    quote = 'a peak Ct value 0.75 higher than baseline individuals, corresponding to a lower peak viral load.'
+    for wrong in ('SARS-CoV-2', 'cycle threshold (Ct)'):
+        ctx = {'bindings': {'Biomarker': {'value': wrong, 'quote': quote}}}
+        assert biomarker_from_quote(ctx)['bindings']['Biomarker']['value'] == 'pathogen load'
+    unrelated = {'bindings': {'Biomarker': {'value': 'SARS-CoV-2', 'quote': 'Swabs were tested by RT-PCR.'}}}
+    assert biomarker_from_quote(unrelated) == unrelated
+
+
+def test_time_anchor_stops_at_a_covariate_list():
+    from agents.common.interpretation import snap_time_quote
+    paper = 'Models adjusted for days since symptom onset, study site, age, sex, and number of vaccine doses received.'
+    ctx = {'time_unit': 'days', 'time_anchor': 'days since symptom onset', 'time_quote': 'reported interval since symptom onset'}
+    out, snapped = snap_time_quote(ctx, paper)
+    assert snapped and out['time_anchor'] == 'symptom onset'
+    assert out['time_quote'] == 'days since symptom onset' and out['time_quote'] in paper
