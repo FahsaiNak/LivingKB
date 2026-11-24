@@ -195,6 +195,41 @@ def source_rank(candidate):
             int(profile.get('numeric_count') or 0))
 
 
+def prefer_offset_time(handoff, paper_dir):
+    """Before planning: when a verified long table's time column holds calendar dates and the same table
+    has a numeric 'since' offset column (Russell2024: swab_date vs t_since_first_pos), use the offset
+    column with the reference event its header declares. The change is recorded on the source
+    (time_column_change) and reported as a decision to confirm. Returns the (copied) handoff."""
+    from copy import deepcopy
+    from agent.extraction import _table
+    from agents.common.interpretation import offset_time_column
+    handoff = deepcopy(handoff or {})
+    for artifact in handoff.get('artifacts', []):
+        source = artifact.get('source') or {}
+        columns = source.get('columns') or {}
+        if source.get('status') != 'verified' or str(columns.get('individual_id', '')).startswith('(each column'):
+            continue
+        location = source.get('location') or {}
+        try:
+            raw = read_verified(Path(paper_dir), artifact)
+            header, data = _table(raw, Path(artifact['path']).suffix.lower(),
+                                  SimpleNamespace(sheet=location.get('sheet'), header_row=location.get('row_offset', 0) + 1))
+        except Exception:   # unreadable here: extraction reports it as before
+            continue
+        better = offset_time_column(columns, header, data, columns.get('individual_id'))
+        if not better:
+            continue
+        column, unit, anchor = better
+        source['time_column_change'] = {'from': columns['time'], 'to': column, 'anchor': anchor}
+        source['columns'] = {**columns, 'time': column}
+        context = source.get('extraction_context')
+        if isinstance(context, dict):
+            source['extraction_context'] = {**context, 'time_unit': unit, 'time_anchor': anchor,
+                                            'time_quote': column, 'time_quote_source': 'table_header'}
+        source.pop('extraction_readiness', None)   # reassessed with the new column
+    return handoff
+
+
 def build_context(state):
     schema = load_schema()
     frame = load_kb()

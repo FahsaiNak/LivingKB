@@ -362,6 +362,9 @@ def _finish(result, thread_id):
 
 def run_screened(screening_dir, key, allow_demo=False, interactive=False, source_mapping_id=None, retry_failed=False):
     item = intake.load_intake(screening_dir, key, allow_demo, retry_failed)
+    if item.handoff:
+        from agent.planning import prefer_offset_time
+        item.handoff = prefer_offset_time(item.handoff, Path(item.record_path).resolve().parent)
     thread_id = _new_thread(f"kb-{item.record['record_id']}")
     config = _config(thread_id)
     state = {

@@ -184,7 +184,7 @@ def assess(context, source, paper, aliases=None):
         issues.append('Resolve source time unit and reference event')
     elif unstated and not header_time:
         issues.append('time_anchor: an unstated reference event must cite the raw time column header')
-    elif not unstated and not _states(context['time_anchor'], context['time_quote'].replace('_', ' ') if header_time else context['time_quote']):
+    elif not unstated and not _states(context['time_anchor'], header_text(context['time_quote']) if header_time else context['time_quote']):
         issues.append('time_anchor: reference event is not stated in the time quote')
     if context['raw_scale']=='unknown':issues.append('Resolve raw quantity scale')
     if not context['raw_units'].strip() or context['raw_units'].lower()=='unknown':issues.append('Resolve raw quantity units')
@@ -307,6 +307,8 @@ def snap_time_quote(context, paper, time_column=None):
     with none, fall back to the 'unstated' anchor on the raw time column header. Returns (context, snapped)."""
     anchor = (context or {}).get('time_anchor') or ''
     quote = (context or {}).get('time_quote') or ''
+    if (context or {}).get('time_quote_source') == 'table_header':
+        quote = header_text(quote)
     if not anchor.strip() or anchor.strip().casefold() == UNSTATED_ANCHOR or (_states(anchor, quote)
                                                                              and not FIGURE_ALIGNMENT.search(quote)):
         return context, False
@@ -321,6 +323,11 @@ def snap_time_quote(context, paper, time_column=None):
         overlap = len((_words(event) - _STOP) & wanted)
         if overlap > best_overlap and len(event) >= 4:
             best, best_overlap = (match, event), overlap
+    if not best and header_time_basis(time_column):
+        # The time column declares its own basis ('t_since_first_pos'): use it, quoted from the header.
+        unit, event = header_time_basis(time_column)
+        return {**context, 'time_unit': unit, 'time_anchor': event, 'time_quote': time_column,
+                'time_quote_source': 'table_header'}, True
     if not best:
         if time_column:
             # The paper never says what the column counts from: record that instead of the model's guess.
@@ -349,3 +356,63 @@ def repair_quotes(context, paper, columns=None, aliases=None):
     if timed:
         repaired.append('time basis')
     return context, repaired
+
+
+# ---- time column choice: a numeric 'since' offset column beats a calendar-date column --------------
+
+SINCE_HEADER = re.compile(r'(?i)^(?:(days?|hours?|weeks?)|t|time)[_ .](?:since|post|after|from|relative_to)[_ .](.+)$')
+HEADER_ABBREVIATIONS = {'pos': 'positive test', 'neg': 'negative test', 'sx': 'symptom', 'dx': 'diagnosis',
+                        'inf': 'infection', 'exp': 'exposure', 'vacc': 'vaccination'}
+_DATE_VALUE = re.compile(r'^\d{4}-\d{2}-\d{2}(?:[ T].*)?$|^\d{1,2}/\d{1,2}/\d{2,4}$')
+# Offsets from a dose or vaccination describe exposure history, not when a sample was taken.
+_NOT_SAMPLING = re.compile(r'(?i)dose|vacc|booster|exposure')
+
+
+def header_time_basis(header):
+    """(unit, anchor) declared by a 'since' header: 't_since_first_pos' -> ('days', 'first positive test')."""
+    match = SINCE_HEADER.match(str(header or '').strip())
+    if not match:
+        return None
+    unit = (match.group(1) or 'days').lower().rstrip('s') + 's'
+    words = [w for w in re.split(r'[_ .]+', match.group(2)) if w]
+    return unit, ' '.join(HEADER_ABBREVIATIONS.get(w.lower(), w.lower()) for w in words)
+
+
+def header_text(header):
+    """A raw header as words, with its abbreviations expanded, for matching a stated anchor."""
+    words = [w for w in re.split(r'[_ .]+', str(header or '')) if w]
+    expanded = ' '.join(HEADER_ABBREVIATIONS.get(w.lower(), w) for w in words)
+    return ' '.join(words) + ' | ' + expanded
+
+
+def offset_time_column(columns, header, rows, id_column=None):
+    """A better time column when the selected one holds calendar dates and the table also has a numeric
+    'since' offset column that varies within individuals (sampling time, not a per-person constant such
+    as time since the last dose). Returns (column, unit, anchor) or None."""
+    time = (columns or {}).get('time')
+    if time not in header:
+        return None
+    t = header.index(time)
+    values = [str(r[t]).strip() for r in rows if len(r) == len(header) and r[t] not in (None, '')]
+    if not values or sum(bool(_DATE_VALUE.match(v)) for v in values) < 0.8 * len(values):
+        return None
+    ident = header.index(id_column) if id_column in header else None
+    for column in header:
+        basis = header_time_basis(column)
+        if not basis or _NOT_SAMPLING.search(column):
+            continue
+        c = header.index(column)
+        numeric, per_person = 0, {}
+        for row in rows:
+            if len(row) != len(header) or row[c] in (None, ''):
+                continue
+            try:
+                value = float(row[c])
+            except (TypeError, ValueError):
+                continue
+            numeric += 1
+            per_person.setdefault(row[ident] if ident is not None else None, set()).add(value)
+        varies = any(len(v) > 1 for v in per_person.values())
+        if numeric >= 0.8 * len(values) and varies:
+            return column, *basis
+    return None

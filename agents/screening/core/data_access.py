@@ -109,6 +109,22 @@ def verify_table(head, location, columns, method):
             'method_status': 'preview_verified'}
 
 
+def _prefer_offset_time(head, columns):
+    """A calendar-date time column is replaced by the table's own numeric 'since' offset column
+    (agents.common.interpretation.offset_time_column); returns (columns, change or None)."""
+    from agents.common.interpretation import offset_time_column
+    if isinstance(head, str):
+        head = list(csv.reader(io.StringIO(head)))
+    if not isinstance(head, list) or len(head) < 3 or columns.get('individual_id') == WIDE:
+        return columns, None
+    i = header_index(head)
+    header = [str(c) if c is not None else '' for c in head[i]]
+    better = offset_time_column(columns, header, head[i + 1:], columns.get('individual_id'))
+    if not better:
+        return columns, None
+    return {**columns, 'time': better[0]}, {'from': columns['time'], 'to': better[0], 'anchor': better[2]}
+
+
 def inspect_source(box, url='', file='', section='', table='', figure='',
                    id_column='', time_column='', value_column='', relevance_quote='', sheet='', row_offset=0):
     columns = dict(individual_id=id_column, time=time_column, measurement=value_column)
@@ -127,7 +143,10 @@ def inspect_source(box, url='', file='', section='', table='', figure='',
         for key in ('sheet', 'local_path', 'sha256', 'row_offset'):
             if preview.get(key):
                 location[key] = preview[key]
+        columns, change = _prefer_offset_time(preview.get('head'), columns)
         result = verify_table(preview.get('head'), location, columns, method)
+        if change:
+            result['time_column_change'] = change
         if (result['status'] != 'verified' and 'repeated measurements' in str(result.get('reason'))
                 and preview.get('local_path')):
             # Rows are often sorted one per individual first: look for repeats in the whole file.

@@ -74,7 +74,7 @@ _MEASUREMENT_HEADER = re.compile(
 # Individual and time headers past the cut must stay visible too (eLife 81849: PersonID was column 35).
 _ID_HEADER = re.compile(r'(?i)(?:^|_|\b)(?:person|participant|patient|subject|animal|individual|case)?_?id\b'
                         r'|(?:^|_|\b)(?:person|participant|patient|subject|animal|individual)(?:$|_|\b)')
-_TIME_HEADER = re.compile(r'(?i)(?:^|_|\b)(?:day|days|time|dpi|hpi|dpos|visit|timepoint)(?:$|_|\b)')
+_TIME_HEADER = re.compile(r'(?i)(?:^|_|\b)(?:day|days|time|dpi|hpi|dpos|visit|timepoint|since)(?:$|_|\b)')
 
 
 def preview_columns(header, limit=PREVIEW_COLUMNS):

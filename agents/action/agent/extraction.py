@@ -716,6 +716,10 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                         'not state it -- confirm before approving')
     if plan.time_anchor.strip().casefold() == 'unstated':
         warnings.append(f'time reference event not stated in the paper; TimeDays keeps the raw {plan.time_quote!r} values')
+    change = source.get('time_column_change')
+    if change:
+        warnings.append(f"time column changed from {change['from']!r} (calendar dates) to {change['to']!r}, the table's own "
+                        f"day offsets since {change['anchor']} declared by its header -- confirm before approving")
     if repeat_counts and repeated_rows > MAX_REPEAT_SHARE * max(len(rows), 1):
         shown = '; '.join(f'rows {repeat_sources[k]} share {dict((n, v) for n, v in zip(IDENTITY, k) if n != "StudyID" and v)} '
                           f"with quantities {[r['BiomarkerQuantity'] for r in repeat_rows[k]]}" for k in list(repeat_counts)[:5])
