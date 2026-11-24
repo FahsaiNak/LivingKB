@@ -509,23 +509,48 @@ _APPROVED_DECISION = re.compile(
     r"(?i)\bunstated\b|(?:days?|unit)[^.]{0,60}\binferred\b|\binferred\b[^.]{0,60}\b(?:days?|unit)|"
     r"day-offset|same-time|sequence sampleid")
 _SIGNIFICANT = re.compile(r"[a-z0-9]{4,}")
+# Topics of decisions the extraction report itself flags for the reviewer. A verifier item that only
+# touches topics the report already warns about restates them, whatever its wording.
+_TOPICS = {
+    'detection': re.compile(r"(?i)no.?detection|below.?(?:the.)?(?:limit|lod)|belowlod|detection (?:limit|threshold)"),
+    'time_unit': re.compile(r"(?i)time unit|\bunit\b[^.]{0,40}\bdays?\b|\bdays?\b[^.]{0,40}\binferred|inferred[^.]{0,40}\bdays?\b"),
+    'time_anchor': re.compile(r"(?i)\bunstated\b|reference event (?:is )?not stated|(?:does not|doesn't) (?:specify|state) what[^.]{0,40}relative"),
+    'repeats': re.compile(r"(?i)same.time|repeated (?:same.time )?tests|sequence sampleid"),
+    'time_column': re.compile(r"(?i)time column changed"),
+    'replicates': re.compile(r"(?i)\breplicates?\b"),
+}
+
+
+def _topics(text):
+    return {name for name, pattern in _TOPICS.items() if pattern.search(text)}
+
+
+def _restates(item, warned_words, warned_topics):
+    words = set(_SIGNIFICANT.findall(item.casefold()))
+    if any(len(words & w) >= max(4, 0.5 * len(w)) for w in warned_words if w):
+        return True
+    topics = _topics(item)
+    return bool(topics) and topics <= warned_topics
 
 
 def downgrade_restated_errors(result, report_warnings):
     """Move verifier errors that only restate a report warning or an approved decision to warnings.
 
-    An error is a restatement when it matches an approved-decision pattern or shares most of its
-    significant words with a warning the extraction report already gives the reviewer. If nothing
-    else remains, the plan is treated as approved; real objections still block."""
-    if not result.errors:
-        return result
-    warned = [set(_SIGNIFICANT.findall(w.casefold())) for w in report_warnings]
+    An item is a restatement when it matches an approved-decision pattern, shares most of its
+    significant words with a report warning, or touches only decision topics (detection limit,
+    inferred time unit, unstated anchor, same-time repeats ...) that the report already flags.
+    A verifier that says 'not approved' with no errors and only restated warnings has no
+    objection left, so the plan is approved; real objections still block."""
+    warned_words = [set(_SIGNIFICANT.findall(w.casefold())) for w in report_warnings]
+    warned_topics = set().union(*(_topics(w) for w in report_warnings)) if report_warnings else set()
     keep, moved = [], []
     for error in result.errors:
-        words = set(_SIGNIFICANT.findall(error.casefold()))
-        restates = any(len(words & w) >= max(4, 0.5 * len(w)) for w in warned if w)
-        (moved if restates or _APPROVED_DECISION.search(error) else keep).append(error)
+        (moved if _restates(error, warned_words, warned_topics) or _APPROVED_DECISION.search(error) else keep).append(error)
     if not moved:
+        if (not result.approved and not result.errors and result.warnings
+                and all(_restates(w, warned_words, warned_topics) or _APPROVED_DECISION.search(w) for w in result.warnings)):
+            return result.model_copy(update={'approved': True, 'warnings': result.warnings +
+                                             ['(verifier withheld approval citing only decisions the report already flags)']})
         return result
     return result.model_copy(update={'errors': keep, 'approved': result.approved or not keep,
                                      'warnings': result.warnings + [f'(restated by the verifier) {m}' for m in moved]})

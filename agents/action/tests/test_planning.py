@@ -330,3 +330,25 @@ def test_time_options_read_a_t_since_header():
     from agent.evidence import time_options
     [option] = time_options('No time phrase.', {'time': 't_since_first_pos'})
     assert (option['time_unit'], option['time_anchor'], option['time_quote_source']) == ('days', 'first pos', 'table_header')
+
+
+def test_unapproved_with_only_restated_warnings_is_approved():
+    """Ke2022 in opkc_digested_2026-11-23: the verifier said 'not approved' with no errors, citing only
+    the Ct-47, inferred-days and unstated-anchor decisions the report already flags."""
+    from agent.models import VerificationResult
+    from maintain_graph import downgrade_restated_errors
+    report = ["237 of 904 values are Ct 47, likely the assay's no-detection value, but no source states it. "
+              "They are extracted as measured values with BelowLOD unknown; confirm before approving.",
+              "time unit 'days' inferred from day-offset values in 'Time'; the paper does not state it -- confirm before approving",
+              "time reference event not stated in the paper; TimeDays keeps the raw 'Time' values"]
+    said = VerificationResult(approved=False, errors=[], warnings=[
+        'The extraction report indicates that 237 of the 904 Ct values are 47, which is likely the assay no-detection '
+        'threshold. The source paper does not explicitly state that a Ct of 47 corresponds to below-limit-of-detection.',
+        'The time unit for the Time column is inferred as days because the values are whole-number offsets.',
+        'The time reference event for the TimeDays column is marked as unstated because the paper does not specify '
+        'what the day-offsets are relative to.'])
+    assert downgrade_restated_errors(said, report).approved is True
+    real = said.model_copy(update={'warnings': said.warnings + ['The Biomarker quote is a reference-list citation.']})
+    assert downgrade_restated_errors(real, report).approved is False
+    # a topic the report does not flag is a real objection
+    assert downgrade_restated_errors(said, report[1:]).approved is False
