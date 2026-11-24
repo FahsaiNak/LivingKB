@@ -113,3 +113,9 @@ def test_generic_people_words_state_human_unless_animals_are_described():
     assert supporting_term('IndivSpecies', 'Human', 'Each cow (patient) was sampled daily.') is None
     assert supporting_term('IndivSpecies', 'Human', 'Patients were sampled daily.', context_text='Dairy herd in Texas') is None
     assert supporting_term('IndivSpecies', 'Human', 'Healthy human volunteers were inoculated.') == 'human'
+
+
+def test_slash_alternatives_canonicalize_but_unit_ratios_do_not():
+    from agents.common.vocabulary import canonical_value
+    assert canonical_value('Units', 'Ct/Cq') == 'Ct'
+    assert canonical_value('Units', 'copies/mL') == 'copies/mL'          # a ratio unit is already canonical

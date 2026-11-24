@@ -151,7 +151,8 @@ def print_result(result):
             where = (o.get('file') or '?').rsplit('/', 1)[-1] + (f" [{o['sheet']}]" if o.get('sheet') else '')
             print(f"  {o.get('source_mapping_id')}  {where}  measurement={o.get('measurement')}  ({o.get('readiness')})")
     pending = result.get('__interrupt__')
-    print_mapping_amendment(pending[0].value.get('mapping_amendment') if pending else result.get('mapping_amendment'))
+    from maintain_graph import mapping_amendment as _amendment
+    print_mapping_amendment(pending[0].value.get('mapping_amendment') if pending else _amendment(result))
     review_path = pending[0].value.get('proposal_path') if pending else None
     if review_path or result.get("proposal_path"):
         print("\nProposal saved:", review_path or result["proposal_path"])

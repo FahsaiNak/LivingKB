@@ -33,7 +33,9 @@ def canonical_value(field, value, aliases=None):
     values = (semantic_aliases() if aliases is None else aliases).get(field, {})
     # 'Ct (cycle threshold)': also try the text before and inside the parentheses.
     parts = re.fullmatch(r'\s*(.+?)\s*\((.+)\)\s*', value or '')
-    for candidate in [value, *(parts.groups() if parts else ())]:
+    # 'Ct/Cq': also try each side of a slash between short alternatives.
+    slashed = [x.strip() for x in (value or '').split('/')] if re.fullmatch(r'\s*\w{1,12}\s*/\s*\w{1,12}\s*', value or '') else []
+    for candidate in [value, *(parts.groups() if parts else ()), *slashed]:
         for canonical, terms in values.items():
             if _text(candidate) in {_text(t) for t in [canonical, *terms]}:
                 return canonical
