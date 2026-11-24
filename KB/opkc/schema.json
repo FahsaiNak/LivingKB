@@ -570,13 +570,23 @@
           "copies/ml",
           "RNA copies/mL",
           "viral genome copies/mL",
-          "genome copies/mL"
+          "genome copies/mL",
+          "GE/mL",
+          "GE per mL",
+          "genome equivalents per mL",
+          "genome equivalents/mL",
+          "genome equivalents (GE) per ml"
         ],
         "log10(copies/mL)": [
           "log10 copies per mL",
           "log10(RNA copies per mL)",
           "log10 genomes per mL",
-          "log10 genomes/mL"
+          "log10 genomes/mL",
+          "log10 GE/mL",
+          "log10(GE/mL)",
+          "log10 GE per mL",
+          "log10(GE per mL)",
+          "log10 genome equivalents per mL"
         ]
       },
       "Pathogen": {

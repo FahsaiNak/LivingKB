@@ -310,3 +310,9 @@ def test_a_sentence_listing_several_values_is_not_evidence_for_one():
     from agents.common.interpretation import states_several
     assert states_several('SampleSource', 'Milk, nasal swab, blood, urine, and fecal samples were collected.')
     assert not states_several('SampleSource', 'Daily nasal swabs were collected.')
+
+
+def test_genome_equivalents_are_genome_copies():
+    from agents.common.vocabulary import canonical_value
+    assert canonical_value('Units', 'genome equivalents (GE) per ml') == 'copies/mL'
+    assert canonical_value('Units', 'log10(GE per ml)') == 'log10(copies/mL)'
