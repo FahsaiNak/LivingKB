@@ -197,11 +197,25 @@ def _normalize_doi(value):
 RETRYABLE_STATUSES = {"kb_agent_failed"}
 
 
+def _legacy_streams(entry):
+    """Entries written before per-stream tracking: the stream of the paper's one proposal, from its plan."""
+    path = entry.get("kb_proposal_path")
+    if not path or entry.get("processing_status") == "screened":
+        return {}
+    path = Path(path) if Path(path).is_absolute() else Path(__file__).resolve().parents[1] / path
+    try:
+        plan = (json.loads(path.read_text()).get("proposal") or {}).get("extraction_plan") or {}
+    except (OSError, ValueError):
+        return {}
+    sid = plan.get("source_mapping_id")
+    return {sid: {"processing_status": entry.get("processing_status")}} if sid else {}
+
+
 def _entry_problem(entry, allow_demo=False, retry_failed=False, stream=None):
     if entry.get("input_error"):
         return entry["input_error"]
     allowed = {"screened"} | (RETRYABLE_STATUSES if retry_failed else set())
-    streams = entry.get("streams") or {}
+    streams = entry.get("streams") or _legacy_streams(entry)
     if stream and streams:
         # One proposal per measurement stream: a stream is gated by its own status, so a pending or
         # failed stream of the same paper does not block another.
