@@ -45,7 +45,7 @@ def candidate_quotes(paper, source=None):
     Candidates only: a sentence that merely contains a term ('research not involving human
     subjects') is not evidence, so the choice is left to the model, then to assess(), the
     verifier and the human review of the final diff. Negated sentences are dropped."""
-    from agents.common.interpretation import contextual_only, paper_sentences
+    from agents.common.interpretation import contextual_only, paper_sentences, states_several
     from agents.common.vocabulary import supporting_term
     # Whole sentences of the paper body only (paper_sentences stops at the reference list / back matter).
     sentences = [x for x in paper_sentences(paper) if len(x) >= 12 and not contextual_only(x) and not _NEGATED.search(x)]
@@ -53,7 +53,7 @@ def candidate_quotes(paper, source=None):
     for field, values in aliases().items():
         for canonical in values:
             for sentence in sentences:
-                if not supporting_term(field, canonical, sentence, aliases()):
+                if not supporting_term(field, canonical, sentence, aliases()) or states_several(field, sentence, aliases()):
                     continue
                 bucket = found.setdefault(field, [])
                 if sentence not in [c['quote'] for c in bucket] and len(bucket) < MAX_CANDIDATES * 3:

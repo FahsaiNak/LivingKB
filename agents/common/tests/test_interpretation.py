@@ -304,3 +304,9 @@ def test_structural_evidence_header_units_and_load_convention():
     assert not evidence_by_structure('Biomarker', {'value': 'pathogen load', 'quote': 'x'}, {'Units': {'value': 'PFU/mL'}}, columns)
     ctx, changed = biomarker_from_units({'bindings': {'Biomarker': {'value': 'viral RNA', 'quote': 'q'}, 'Units': units}})
     assert changed and ctx['bindings']['Biomarker']['value'] == 'pathogen load'
+
+
+def test_a_sentence_listing_several_values_is_not_evidence_for_one():
+    from agents.common.interpretation import states_several
+    assert states_several('SampleSource', 'Milk, nasal swab, blood, urine, and fecal samples were collected.')
+    assert not states_several('SampleSource', 'Daily nasal swabs were collected.')

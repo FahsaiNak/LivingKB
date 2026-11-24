@@ -290,6 +290,14 @@ def biomarker_from_quote(context, aliases=None):
     return {**context, 'bindings': {**context['bindings'], 'Biomarker': {**binding, 'value': stated[0]}}}
 
 
+def states_several(field, sentence, aliases=None):
+    """True when a sentence names two or more different vocabulary values of one field ('Milk, nasal swab,
+    blood, urine, and fecal samples ...'): it is not evidence for any single one of them."""
+    from agents.common.vocabulary import semantic_aliases, supporting_term
+    values = (semantic_aliases() if aliases is None else aliases).get(field, {})
+    return sum(bool(supporting_term(field, v, sentence, aliases)) for v in values) >= 2
+
+
 def biomarker_from_units(context, aliases=None):
     """A Biomarker outside the vocabulary ('viral RNA') with Units on a pathogen-load scale becomes
     'pathogen load' (KB convention). Returns (context, changed)."""
@@ -366,7 +374,8 @@ def snap_binding_quotes(context, paper, aliases=None):
                          and not contextual_only(x) and exact(x, paper)]
         target = _words(quote)
         candidates = [x for x in sentences if supporting_term(field, value, x, aliases,
-                                                              context.get('cohort', '') + ' ' + context.get('cohort_quote', ''), bound)]
+                                                              context.get('cohort', '') + ' ' + context.get('cohort_quote', ''), bound)
+                      and not states_several(field, x, aliases)]
         if not candidates:
             bindings[field] = binding
             continue
