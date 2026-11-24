@@ -12,6 +12,7 @@ modules calls a model. The KB data and its own maintenance script stay in
 | [handoff.py](handoff.py) | Hash-verified paper text and selected source evidence passed from screening to action | Screening, action |
 | [interpretation.py](interpretation.py) | Source/cohort interpretation contract and extraction-readiness checks; screening's `ready` applies the same evidence rules action validates against | Screening, action |
 | [mappings.py](mappings.py) | Stable identity of a source interpretation; URLs and machine paths are provenance only | Screening, action |
+| [pathogens.py](pathogens.py) | Pathogen reference ([KB/opkc/pathogens.json](../../KB/opkc/pathogens.json)): genome, reservoir, vectors, hosts, specimens, subtypes. Context for model prompts and code rules (RNA → qPCR is RT-qPCR; unexpected host → warning); never evidence for a paper's values | Screening, action |
 | [vocabulary.py](vocabulary.py) | KB field vocabulary from the schema's `semantic_aliases`: canonical values and the quote term that states a value | Screening, action |
 | [tables.py](tables.py) | Source-table readers shared by screening previews and action extraction (R `.rds` data frames) | Screening, action |
 

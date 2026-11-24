@@ -239,6 +239,13 @@ def prefer_offset_time(handoff, paper_dir):
     return handoff
 
 
+def _pathogen_background(semantics):
+    """Background for the pathogens this paper's evidence names (context only, never evidence)."""
+    from agents.common import pathogens
+    names = sorted({o.get('value') for o in semantics.get('Pathogen') or [] if o.get('value')})
+    return pathogens.context(names) if names else pathogens.context()
+
+
 def build_context(state):
     schema = load_schema()
     frame = load_kb()
@@ -336,6 +343,7 @@ def build_context(state):
             'time_evidence_options': times,
             'identifier_evidence_options': identifier_options(state.get('paper_text') or ''),
             'normalization_policy': schema['ingestion_policy'].get('semantic_aliases', {}),
+            'pathogen_background': _pathogen_background(semantics),
             'sources': sources}
 
 

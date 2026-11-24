@@ -828,6 +828,10 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
         basis = 'the time column header' if re.search(r'(?i)date|day', plan.time_quote or '') else 'day-offset values in'
         warnings.append(f"time unit 'days' inferred from {basis} {plan.time_quote!r}; the paper does "
                         'not state it -- confirm before approving')
+    from agents.common import pathogens
+    host = pathogens.host_warning(*(getattr(plan.fields.get(f), 'value', None) for f in ('Pathogen', 'IndivSpecies')))
+    if host:
+        warnings.append(host)
     time_header = (source.get('columns') or {}).get('time')
     if (not unit_from_date_header(plan, day_offsets) and header_names_unit(time_header, plan.time_unit)
             and not (_contains(plan.time_unit, plan.time_quote) or _contains(plan.time_unit.rstrip('s'), plan.time_quote))):

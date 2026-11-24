@@ -104,7 +104,10 @@ def pick_candidates(ctx, issues, paper, complete):
     options = {f: [f"{i}: {c['value']} -- {c['quote'][:300]}" for i, c in enumerate(candidates[f])] for f in fields}
     schema = {'title': 'CandidateChoice', 'type': 'object', 'additionalProperties': False, 'required': fields,
               'properties': {f: {'type': 'integer', 'minimum': -1, 'maximum': len(candidates[f]) - 1} for f in fields}}
-    user = json.dumps({'fields': options, 'current': {f: (ctx.get('bindings') or {}).get(f) for f in fields}},
+    from agents.common import pathogens
+    pathogen = ((ctx.get('bindings') or {}).get('Pathogen') or {}).get('value')
+    user = json.dumps({'fields': options, 'current': {f: (ctx.get('bindings') or {}).get(f) for f in fields},
+                       'pathogen_background': pathogens.context([pathogen] if pathogen else None)},
                       ensure_ascii=False)
     answer = complete(PICK_SYSTEM, user, schema) or {}
     bindings, picked = dict(ctx.get('bindings') or {}), {}

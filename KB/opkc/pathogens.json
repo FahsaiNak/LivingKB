@@ -1,0 +1,111 @@
+{
+  "version": "0.1-draft",
+  "_comment": "Pathogen reference: background biology used as CONTEXT for models and for code rules (RNA genome, vectors, expected hosts). It is never evidence for a paper's values: a paper's Pathogen, IndivSpecies, SampleSource etc. still need the paper's own quotes. Status 'draft' entries await curator confirmation. Names and aliases here are added to the Pathogen vocabulary.",
+  "pathogens": {
+    "SARS-CoV-2": {
+      "status": "draft",
+      "aliases": ["SARS–CoV–2", "SARS-CoV2", "severe acute respiratory syndrome coronavirus 2", "COVID-19 virus"],
+      "family": "Coronaviridae",
+      "genome": "RNA",
+      "reservoir": ["bats (presumed zoonotic origin)"],
+      "hosts": ["Human", "Hamster", "Ferret", "Macaque", "Mouse", "Deer", "Mink", "Cat"],
+      "vectors": [],
+      "transmission": ["respiratory droplets", "aerosol", "contact"],
+      "specimens": ["nasal swab", "nasopharyngeal swab", "oropharyngeal swab", "nose+throat", "saliva", "sputum", "blood", "plasma"],
+      "subtype_label": "variant / lineage",
+      "subtypes": ["Wild-type", "Alpha", "Beta", "Gamma", "Delta", "Omicron", "BA.1", "BA.2", "BA.4", "BA.5", "XBB"]
+    },
+    "Influenza": {
+      "status": "draft",
+      "aliases": ["influenza", "influenza virus", "influenza A virus", "influenza B virus", "IAV", "IBV", "avian influenza", "H5N1", "HPAI H5N1"],
+      "family": "Orthomyxoviridae",
+      "genome": "RNA",
+      "reservoir": ["wild aquatic birds"],
+      "hosts": ["Human", "Ferret", "Pig", "Mouse", "Cattle", "Chicken", "Duck", "Cat"],
+      "vectors": [],
+      "transmission": ["respiratory droplets", "aerosol", "contact", "raw milk (H5N1 in cattle)"],
+      "specimens": ["nasal swab", "nasal wash", "nasopharyngeal swab", "throat swab", "milk", "blood", "tissue"],
+      "subtype_label": "type / subtype / clade",
+      "subtypes": ["A(H1N1)", "A(H3N2)", "A(H5N1)", "clade 2.3.4.4b", "B/Victoria", "B/Yamagata"]
+    },
+    "Measles": {
+      "status": "draft",
+      "aliases": ["measles", "measles virus", "MeV", "rubeola"],
+      "family": "Paramyxoviridae",
+      "genome": "RNA",
+      "reservoir": ["humans (no animal reservoir)"],
+      "hosts": ["Human", "Macaque"],
+      "vectors": [],
+      "transmission": ["aerosol", "respiratory droplets"],
+      "specimens": ["throat swab", "nasopharyngeal swab", "urine", "blood", "PBMC"],
+      "subtype_label": "genotype",
+      "subtypes": ["B3", "D8", "H1"]
+    },
+    "Dengue": {
+      "status": "draft",
+      "aliases": ["dengue virus", "dengue", "DENV"],
+      "family": "Flaviviridae",
+      "genome": "RNA",
+      "reservoir": ["humans (urban cycle)", "non-human primates (sylvatic cycle)"],
+      "hosts": ["Human", "Macaque"],
+      "vectors": ["Aedes aegypti", "Aedes albopictus"],
+      "transmission": ["mosquito bite"],
+      "specimens": ["plasma", "serum", "blood"],
+      "subtype_label": "serotype",
+      "subtypes": ["DENV-1", "DENV-2", "DENV-3", "DENV-4"]
+    },
+    "West Nile virus": {
+      "status": "draft",
+      "aliases": ["West Nile virus", "WNV", "West Nile"],
+      "family": "Flaviviridae",
+      "genome": "RNA",
+      "reservoir": ["birds"],
+      "hosts": ["Bird", "Mosquitoes", "Human", "Horse"],
+      "incidental_hosts": ["Human", "Horse"],
+      "vectors": ["Culex mosquitoes"],
+      "transmission": ["mosquito bite"],
+      "specimens": ["mosquito pool", "blood", "serum", "CSF", "tissue"],
+      "subtype_label": "lineage",
+      "subtypes": ["lineage 1", "lineage 2"]
+    },
+    "Zika": {
+      "status": "draft",
+      "aliases": ["Zika virus", "ZIKV"],
+      "family": "Flaviviridae",
+      "genome": "RNA",
+      "reservoir": ["non-human primates (sylvatic cycle)", "humans (urban cycle)"],
+      "hosts": ["Human", "Macaque"],
+      "vectors": ["Aedes aegypti", "Aedes albopictus"],
+      "transmission": ["mosquito bite", "sexual", "vertical"],
+      "specimens": ["serum", "plasma", "urine", "semen", "saliva"],
+      "subtype_label": "lineage",
+      "subtypes": ["African", "Asian"]
+    },
+    "RSV": {
+      "status": "draft",
+      "aliases": ["respiratory syncytial virus", "RSV", "RSV-A", "RSV-B"],
+      "family": "Pneumoviridae",
+      "genome": "RNA",
+      "reservoir": ["humans"],
+      "hosts": ["Human", "Cotton rat", "Mouse"],
+      "vectors": [],
+      "transmission": ["respiratory droplets", "contact"],
+      "specimens": ["nasal swab", "nasal wash", "nasopharyngeal swab"],
+      "subtype_label": "subgroup",
+      "subtypes": ["A", "B"]
+    },
+    "Mpox": {
+      "status": "draft",
+      "aliases": ["mpox", "monkeypox", "monkeypox virus", "MPXV"],
+      "family": "Poxviridae",
+      "genome": "DNA",
+      "reservoir": ["rodents (presumed)"],
+      "hosts": ["Human", "Macaque", "Prairie dog"],
+      "vectors": [],
+      "transmission": ["close contact", "sexual", "respiratory droplets"],
+      "specimens": ["lesion swab", "blood", "saliva", "semen", "rectal swab"],
+      "subtype_label": "clade",
+      "subtypes": ["Ia", "Ib", "IIa", "IIb"]
+    }
+  }
+}

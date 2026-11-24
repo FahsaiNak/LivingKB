@@ -598,11 +598,6 @@
         ],
         "Measles": [
           "measles"
-        ],
-        "Dengue": [
-          "dengue virus",
-          "dengue",
-          "DENV"
         ]
       },
       "SampleSource": {
@@ -695,7 +690,7 @@
     },
     "source_interpretation": "Bind cohort/origin, raw units and scale, time basis and metadata to the selected source. Background, other-cohort, examples and modelling passages are not evidence of this selected observation. Keep unresolved interpretation separate from scientific eligibility.",
     "conditional_semantic_aliases": {
-      "_comment": "Aliases that state a value only when another bound field allows it. 'qPCR' on an RNA virus includes reverse transcription, so it states RT-qPCR there; for a DNA virus it does not.",
+      "_comment": "Aliases that state a value only when another bound field allows it. 'qPCR' on an RNA virus (genome from KB/opkc/pathogens.json) includes reverse transcription, so it states RT-qPCR there; for a DNA virus it does not.",
       "AssayType": {
         "RT-qPCR": {
           "terms": [
@@ -703,23 +698,8 @@
             "quantitative PCR"
           ],
           "requires": {
-            "Pathogen": [
-              "SARS-CoV-2",
-              "SARS-CoV",
-              "MERS-CoV",
-              "Influenza",
-              "Influenza A",
-              "Influenza B",
-              "RSV",
-              "HIV",
-              "HIV-1",
-              "Ebola",
-              "Zika",
-              "Dengue",
-              "Measles",
-              "Norovirus",
-              "Rhinovirus",
-              "Hepatitis C"
+            "genome": [
+              "RNA"
             ]
           }
         }

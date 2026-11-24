@@ -322,3 +322,16 @@ def test_a_list_of_serotypes_is_the_pathogen():
     from agents.common.vocabulary import canonical_value
     assert canonical_value('Pathogen', 'DENV-1, DENV-2, DENV-3, DENV-4') == 'Dengue'
     assert canonical_value('Pathogen', 'SARS-CoV-2 and influenza') == 'SARS-CoV-2 and influenza'   # two pathogens: unchanged
+
+
+def test_pathogen_reference_drives_vocabulary_and_rules():
+    from agents.common import pathogens
+    from agents.common.vocabulary import canonical_value, supporting_term
+    assert canonical_value('Pathogen', 'WNV') == 'West Nile virus'
+    q = 'Viral loads were measured by quantitative PCR [qPCR].'
+    assert supporting_term('AssayType', 'RT-qPCR', q, bound={'Pathogen': 'SARS-CoV-2'})        # RNA virus
+    assert supporting_term('AssayType', 'RT-qPCR', q, bound={'Pathogen': 'Mpox'}) is None      # DNA virus
+    assert pathogens.has_vectors('West Nile virus') and not pathogens.has_vectors('SARS-CoV-2')
+    assert pathogens.host_warning('Influenza', 'Cattle') is None
+    assert 'not among the reference hosts' in pathogens.host_warning('SARS-CoV-2', 'Cattle')
+    assert 'Culex' in pathogens.context(['WNV'])

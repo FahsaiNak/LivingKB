@@ -215,6 +215,10 @@ def review_sources(state, ctx):
             'Read copy columns as converted genome copies, not upstream Ct; do not apply first-positive timing '
             'to days_since_peak. A source may remain eligible while extraction context needs mapping or digitization. '
             'Use unknown fields and issues rather than guessing. An external cohort needs its source publication.')
+        from agents.common import pathogens
+        background = pathogens.context()
+        if background:   # reservoir/vector/host background helps judge relevance (e.g. mosquito pools for WNV)
+            system += '\n\n' + background
         # A full scoped context fits one source per bounded response. Equivalent
         # artifact/mapping aliases were coalesced above rather than reread.
         for start in range(0, len(active)):

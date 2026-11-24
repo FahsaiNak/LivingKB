@@ -14,10 +14,24 @@ def _load(path, mtime, size):
 
 
 def semantic_aliases(schema_path=None):
-    """{field: {canonical value: [alias terms]}} from the KB schema (default: KB/opkc/schema.json)."""
+    """{field: {canonical value: [alias terms]}} from the KB schema (default: KB/opkc/schema.json), with the
+    Pathogen vocabulary extended by the pathogen reference (KB/opkc/pathogens.json)."""
     path = Path(schema_path or DEFAULT_SCHEMA)
     stat = path.stat()
-    return _load(str(path.resolve()), stat.st_mtime_ns, stat.st_size)
+    return _with_reference(_load(str(path.resolve()), stat.st_mtime_ns, stat.st_size))
+
+
+def _with_reference(aliases):
+    from agents.common import pathogens
+    extra = pathogens.vocabulary_aliases()
+    if not extra:
+        return aliases
+    merged = dict(aliases)
+    field = dict(merged.get('Pathogen') or {})
+    for canonical, terms in extra.items():
+        field[canonical] = list(dict.fromkeys([*(field.get(canonical) or []), *terms]))
+    merged['Pathogen'] = field
+    return merged
 
 
 @lru_cache(maxsize=8)
@@ -39,7 +53,12 @@ def _conditional_terms(field, value, bound):
     if not rule or not bound:
         return []
     for other, allowed in (rule.get('requires') or {}).items():
-        if _text(str(bound.get(other) or '')) not in {_text(a) for a in allowed}:
+        if other == 'genome':   # the bound Pathogen's genome type, from the pathogen reference
+            from agents.common import pathogens
+            actual = pathogens.genome(bound.get('Pathogen'))
+        else:
+            actual = bound.get(other)
+        if _text(str(actual or '')) not in {_text(a) for a in allowed}:
             return []
     return list(rule.get('terms') or [])
 

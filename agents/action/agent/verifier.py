@@ -132,6 +132,13 @@ not detected should carry BelowLOD/LOD_max rather than be stored as observed qua
 """
 
 
+def _background(proposal):
+    from agents.common import pathogens
+    plan = proposal.extraction_plan
+    binding = plan.fields.get('Pathogen') if plan else None
+    return pathogens.context([binding.value]) if binding is not None and binding.value else ''
+
+
 def verify_proposal(paper: str, proposal: KBChangeProposal, current_records: str,
                     screening_context: str = ''):
     schema = load_schema()
@@ -163,6 +170,8 @@ ACTION-SPECIFIC OBLIGATIONS
 {OBLIGATIONS[proposal.action]}
 
 {APPROVED_DECISIONS}
+
+{_background(proposal)}
 
 CANONICAL OPKC SCHEMA
 {json.dumps(contract)}
