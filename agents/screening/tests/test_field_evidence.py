@@ -43,4 +43,4 @@ def test_screening_prefers_the_offset_column_over_dates():
     head = [['id', 'swab_date', 'ct_value', 't_since_first_pos'], ['1', '2022-02-10', '40', '-7'],
             ['1', '2022-02-17', '25', '0'], ['2', '2022-03-01', '30', '0'], ['2', '2022-03-04', '20', '3']]
     columns, change = _prefer_offset_time(head, {'individual_id': 'id', 'time': 'swab_date', 'measurement': 'ct_value'})
-    assert columns['time'] == 't_since_first_pos' and change['anchor'] == 'first positive test'
+    assert columns['time'] == 't_since_first_pos' and change['anchor'] == 'first pos'

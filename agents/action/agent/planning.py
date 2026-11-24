@@ -347,7 +347,7 @@ def prefill(proposal, context):
     headers = (source.get('table_profile') or {}).get('headers') or []
     for name in IDENTITY_COLUMN_FIELDS:
         found = stated_columns(name, headers) if name not in fields else []
-        if len(found) == 1:   # Russell2024: ct_type (gene target), swab_type (Dry/VTM)
+        if len(found) == 1:
             fields[name] = FieldBinding(column=found[0])
     values = {**plan.model_dump(), 'fields': {k: v.model_dump() for k, v in fields.items()},
               'artifact_sha256': plan.artifact_sha256 or source['artifact_sha256'],

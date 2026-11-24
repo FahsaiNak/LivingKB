@@ -370,15 +370,15 @@ def repair_quotes(context, paper, columns=None, aliases=None):
 # ---- time column choice: a numeric 'since' offset column beats a calendar-date column --------------
 
 SINCE_HEADER = re.compile(r'(?i)^(?:(days?|hours?|weeks?)|t|time)[_ .](?:since|post|after|from|relative_to)[_ .](.+)$')
-HEADER_ABBREVIATIONS = {'pos': 'positive test', 'neg': 'negative test', 'sx': 'symptom', 'dx': 'diagnosis',
-                        'inf': 'infection', 'exp': 'exposure', 'vacc': 'vaccination'}
+# Abbreviations are not expanded: the anchor keeps the header's own words ('first pos').
+HEADER_ABBREVIATIONS = {}
 _DATE_VALUE = re.compile(r'^\d{4}-\d{2}-\d{2}(?:[ T].*)?$|^\d{1,2}/\d{1,2}/\d{2,4}$')
 # Offsets from a dose or vaccination describe exposure history, not when a sample was taken.
 _NOT_SAMPLING = re.compile(r'(?i)dose|vacc|booster|exposure')
 
 
 def header_time_basis(header):
-    """(unit, anchor) declared by a 'since' header: 't_since_first_pos' -> ('days', 'first positive test')."""
+    """(unit, anchor) declared by a 'since' header: 't_since_first_pos' -> ('days', 'first pos')."""
     match = SINCE_HEADER.match(str(header or '').strip())
     if not match:
         return None

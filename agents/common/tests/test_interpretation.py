@@ -217,11 +217,11 @@ def test_a_quote_that_denies_the_value_is_not_evidence():
 
 def test_date_time_column_gives_way_to_a_since_offset_column():
     from agents.common.interpretation import header_time_basis, offset_time_column
-    assert header_time_basis('t_since_first_pos') == ('days', 'first positive test')
+    assert header_time_basis('t_since_first_pos') == ('days', 'first pos')
     header = ['id', 'swab_date', 'ct_value', 't_since_first_pos', 't_since_last_dose']
     rows = [['1', '2022-02-10', '40', '-7', '46'], ['1', '2022-02-17', '25', '0', '46'],
             ['2', '2022-03-01', '30', '0', '10'], ['2', '2022-03-04', '20', '3', '10']]
-    assert offset_time_column({'time': 'swab_date'}, header, rows, 'id') == ('t_since_first_pos', 'days', 'first positive test')
+    assert offset_time_column({'time': 'swab_date'}, header, rows, 'id') == ('t_since_first_pos', 'days', 'first pos')
     assert offset_time_column({'time': 't_since_first_pos'}, header, rows, 'id') is None   # already numeric
 
 
@@ -229,8 +229,8 @@ def test_header_declared_time_basis_is_ready():
     from agents.common.interpretation import snap_time_quote
     ctx = {'time_unit': 'days', 'time_anchor': 'unstated', 'time_quote': 'swab', 'time_quote_source': 'paper'}
     out, _ = snap_time_quote({**ctx, 'time_anchor': 'exposure', 'time_quote': 'tested'}, 'No time phrase here.', 't_since_first_pos')
-    assert (out['time_anchor'], out['time_quote'], out['time_quote_source']) == ('first positive test', 't_since_first_pos', 'table_header')
-    kept, changed = snap_time_quote({'time_unit': 'days', 'time_anchor': 'first positive test',
+    assert (out['time_anchor'], out['time_quote'], out['time_quote_source']) == ('first pos', 't_since_first_pos', 'table_header')
+    kept, changed = snap_time_quote({'time_unit': 'days', 'time_anchor': 'first pos',
                                      'time_quote': 't_since_first_pos', 'time_quote_source': 'table_header'}, '', 't_since_first_pos')
     assert not changed
 

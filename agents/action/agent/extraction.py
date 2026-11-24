@@ -38,10 +38,10 @@ def numeric_text(value):
 
 # Same-time repeats are kept (numbered) unless they are most of the rows, which suggests a mapping error.
 MAX_REPEAT_SHARE = 0.5
-# Fields whose table codes may be mapped to the names the paper states (Russell2024: ct_n_gene -> N).
+# Fields whose table codes may be mapped to the names the paper states (e.g. a gene-target code -> 'N').
 CATEGORY_MAP_FIELDS = {'AssayTargets'}
 # Measurement-identity fields a table can state per row: code binds such a column when the plan omits
-# it, so rows that differ only by gene target or swab method are not taken for duplicates.
+# it, so rows that differ only by gene target or sample method are not taken for duplicates.
 IDENTITY_COLUMN_FIELDS = ('AssayTargets', 'SampleMethod')
 
 
@@ -73,8 +73,8 @@ def _quote(quote, paper):
         raise ValueError('Mapping quote is not exact source evidence')
 
 
-# Columns that label replicate samples within one time point (Wongnak2024: Swab_ID 'Right_tonsil_1').
-REPLICATE_COLUMNS = {'swabid', 'swab', 'replicate', 'replicateid', 'rep', 'duplicate', 'well', 'swabsite'}
+# Columns that label replicate samples within one time point.
+REPLICATE_COLUMNS = {'replicate', 'replicateid', 'rep', 'duplicate'}
 REPLICATE_SHARE = 0.95
 
 

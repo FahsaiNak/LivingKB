@@ -329,4 +329,4 @@ def test_planner_options_use_the_mapper_amended_quotes():
 def test_time_options_read_a_t_since_header():
     from agent.evidence import time_options
     [option] = time_options('No time phrase.', {'time': 't_since_first_pos'})
-    assert (option['time_unit'], option['time_anchor'], option['time_quote_source']) == ('days', 'first positive test', 'table_header')
+    assert (option['time_unit'], option['time_anchor'], option['time_quote_source']) == ('days', 'first pos', 'table_header')

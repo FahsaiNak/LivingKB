@@ -659,16 +659,13 @@
       "AssayTargets": [
         "assay_targets",
         "assay_target",
-        "ct_type",
         "gene_target",
         "target_gene",
         "target"
       ],
       "SampleMethod": [
         "sample_method",
-        "swab_type",
-        "collection_method",
-        "swab_method"
+        "collection_method"
       ]
     },
     "source_interpretation": "Bind cohort/origin, raw units and scale, time basis and metadata to the selected source. Background, other-cohort, examples and modelling passages are not evidence of this selected observation. Keep unresolved interpretation separate from scientific eligibility.",
