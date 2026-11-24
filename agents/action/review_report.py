@@ -189,6 +189,10 @@ def _entries(run):
             continue
         path = Path(proposal_path)
         path = path if path.is_absolute() else ACTION_DIR / path
+        # The index can name the attempt's draft ('-candidate.json'); use the attempt's latest saved file.
+        attempt = path.name.rsplit('-', 1)[0]
+        later = sorted(path.parent.glob(f'{attempt}-*.json'), key=lambda f: f.stat().st_mtime)
+        path = later[-1] if later else path
         try:
             proposal = json.loads(path.read_text())
         except (OSError, ValueError):

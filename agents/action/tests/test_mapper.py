@@ -204,3 +204,19 @@ def test_action_tasks_lists_open_papers_and_keeps_ticks(tmp_path, monkeypatch):
     assert 'Source: `raw.csv`, measurement column `ct`' in text
     path.write_text(text.replace('- [ ] time reference event', '- [x] time reference event'))
     assert '- [x] time reference event not stated in the paper' in review_report.write_action_tasks(run).read_text()
+
+
+def test_action_tasks_uses_the_attempts_latest_proposal(tmp_path):
+    import json, os
+    import review_report
+    run = tmp_path / 'run'
+    (run / 'reports').mkdir(parents=True)
+    draft = tmp_path / 'scr-p1-ab-app1-candidate.json'
+    draft.write_text(json.dumps({'decision': 'candidate'}))
+    final = tmp_path / 'scr-p1-ab-app1-review_pending.json'
+    final.write_text(json.dumps({'decision': 'review_pending', 'verification': {'approved': True}}))
+    os.utime(draft, (1, 1))
+    (run / 'reports/paper_status_index.json').write_text(json.dumps({'10.1/x': {
+        'paper_id': 'p1', 'doi': '10.1/x', 'kb_thread_id': 't1', 'kb_proposal_path': str(draft)}}))
+    text = review_report.write_action_tasks(run).read_text()
+    assert '1 approve or reject' in text and 'approve t1' in text
