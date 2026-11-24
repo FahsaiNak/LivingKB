@@ -32,6 +32,10 @@ def make_chat_model(role="main"):
             raise _need("langchain-ollama", provider)
         kwargs = dict(model=model, temperature=0, num_ctx=settings.num_ctx(),
                       num_predict=settings.num_predict(), reasoning=settings.reasoning())
+        if model.split(':')[0] == 'gpt-oss':
+            # gpt-oss cannot switch reasoning off; 'off' left its hidden reasoning unbounded and it could
+            # return an empty answer. Use low effort (as screening does) and more room for the answer.
+            kwargs.update(reasoning='low', num_predict=max(settings.num_predict() * 2, 4096))
         if url:
             kwargs["base_url"] = url
         return ChatOllama(**kwargs)

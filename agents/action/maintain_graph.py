@@ -427,12 +427,20 @@ def verification_node(state: AgentState):
                'matching_rows_sample': [compact(row) for row in hits.head(20).to_dict(orient='records')],
                'target_records': records,
                'coverage_note': 'DOI/study presence does not prove complete source/measurement coverage.'}
-    result = verify_proposal(
-        paper=state["paper_text"],
-        proposal=proposal,
-        current_records=json.dumps(current, indent=1),
-        screening_context=context,
-    )
+    try:
+        result = verify_proposal(
+            paper=state["paper_text"],
+            proposal=proposal,
+            current_records=json.dumps(current, indent=1),
+            screening_context=context,
+        )
+    except Exception as exc:  # an empty or unparsable verifier answer must not crash the run
+        from langchain_core.exceptions import OutputParserException
+        if not isinstance(exc, (OutputParserException, ValueError)):
+            raise
+        from agent.models import VerificationResult
+        result = VerificationResult(approved=False, errors=[f'Verifier returned no usable output ({type(exc).__name__}); '
+                                                            'the proposal is not verified'])
     if result.approved and result.errors:
         result=result.model_copy(update={'approved':False,'warnings':result.warnings+
             ['Verifier returned approval with errors; treated as unapproved']})

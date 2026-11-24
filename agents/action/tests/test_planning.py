@@ -260,3 +260,23 @@ def test_graph_uses_narrow_decision_and_code_supplies_the_complete_plan(ingestio
     assert result['proposal'].study_id.startswith('opkc_')
     assert result['proposal'].source_doi == '10.1234/test'
     assert result['proposal'].extraction_plan.fields['TimeDays'].column == 'hours'
+
+
+def test_unparsable_verifier_output_fails_cleanly_instead_of_crashing(ingestion_flow, monkeypatch):
+    from langchain_core.exceptions import OutputParserException
+    flow = ingestion_flow
+    flow.install([KBChangeProposal(action='recruit', extraction_plan=flow.plan, reasoning_summary='New data', confidence=.9)])
+    def empty(**kwargs):
+        raise OutputParserException('Invalid json output: ')
+    monkeypatch.setattr(flow.mg, 'verify_proposal', empty)
+    result = flow.rm.run_screened(flow.root, 'record.json')
+    assert result['status'] == 'failed'
+    assert any('Verifier returned no usable output' in e for e in result['failure'])
+
+
+def test_gpt_oss_gets_low_reasoning_and_more_output_room(monkeypatch):
+    from agent import llm, settings
+    monkeypatch.setattr(settings, 'model_name', lambda role='main': 'gpt-oss:20b')
+    monkeypatch.setattr(settings, 'provider', lambda role='main': 'ollama')
+    model = llm.make_chat_model('verifier')
+    assert model.reasoning == 'low' and model.num_predict >= 4096
