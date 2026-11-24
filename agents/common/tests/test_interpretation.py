@@ -197,3 +197,19 @@ def test_time_anchor_stops_at_a_covariate_list():
     out, snapped = snap_time_quote(ctx, paper)
     assert snapped and out['time_anchor'] == 'symptom onset'
     assert out['time_quote'] == 'days since symptom onset' and out['time_quote'] in paper
+
+
+def test_biomarker_value_containing_one_kb_term_is_canonical():
+    from agents.common.vocabulary import canonical_value
+    assert canonical_value('Biomarker', 'SARS-CoV-2 viral load') == 'pathogen load'
+    assert canonical_value('Biomarker', 'IgG titer') == 'IgG titer'
+    assert canonical_value('AssayType', 'RT-PCR and culture') == 'RT-PCR and culture'   # only Biomarker
+
+
+def test_a_quote_that_denies_the_value_is_not_evidence():
+    from agents.common.vocabulary import supporting_term
+    denied = 'This work was approved as "research not involving human subjects" by the Institutional Review Board'
+    assert supporting_term('IndivSpecies', 'Human', denied) is None
+    assert supporting_term('IndivSpecies', 'Human', 'Samples from non-human primates were tested.') is None
+    assert supporting_term('IndivSpecies', 'Human', 'No symptoms were reported in human participants.') == 'human'
+    assert supporting_term('IndivSpecies', 'Human', 'Human participants were enrolled.') == 'Human'

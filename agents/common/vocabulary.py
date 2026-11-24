@@ -40,7 +40,26 @@ def canonical_value(field, value, aliases=None):
         for canonical, terms in values.items():
             if _text(candidate) in {_text(t) for t in [canonical, *terms]}:
                 return canonical
+    if field in CONTAINED_FIELDS and isinstance(value, str):
+        # 'SARS-CoV-2 viral load' names one KB biomarker plus the pathogen: use that biomarker.
+        contained = {canonical for canonical, terms in values.items()
+                     if any(re.search(_pattern(t), value, re.I) for t in [canonical, *terms])}
+        if len(contained) == 1:
+            return contained.pop()
     return value
+
+
+# Fields whose value may wrap one KB term in extra words (the pathogen, a specimen).
+CONTAINED_FIELDS = {'Biomarker'}
+# A negation in the few words before a term denies it: 'research not involving human subjects'.
+_NEGATION = re.compile(r'(?i)(?:\b(?:not|no|non|without|never|neither|nor|except|excluding)\b|\bnon-)\W*(?:\w+\W+){0,2}$')
+NEGATION_WINDOW = 3
+
+
+def negated(text, start):
+    """True when a negation word is among the NEGATION_WINDOW words before position `start`."""
+    before = ' '.join(re.findall(r'[\w-]+|\S', text[:start])[-NEGATION_WINDOW - 1:])
+    return bool(_NEGATION.search(before + ' '))
 
 
 # Generic words for people ('participants', 'patients') state Human only when the same text does
@@ -61,7 +80,8 @@ def supporting_term(field, value, quote, aliases=None, context_text=''):
     `context_text` (e.g. the cohort description) mentions animals."""
     values = (semantic_aliases() if aliases is None else aliases).get(field, {})
     for term in [value, *values.get(value, [])]:
-        match = re.search(_pattern(term), quote, re.I)
+        # The first mention that is not denied ('not involving human subjects' does not state Human).
+        match = next((m for m in re.finditer(_pattern(term), quote, re.I) if not negated(quote, m.start())), None)
         if not match:
             continue
         if field == 'IndivSpecies' and value == 'Human' and term.casefold() in GENERIC_HUMAN \
