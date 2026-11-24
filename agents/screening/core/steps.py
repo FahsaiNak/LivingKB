@@ -572,7 +572,11 @@ def gate(state, ctx):
             label in {"NA", "MO"} and not state["critic_agreed"]):
         label, rule = "DME", "R0: unresolved evidence or exclusion; curator must decide"
     if state.get('data_access', {}).get('status') == 'source_verified':
-        reasons.append("figure location verified; extraction method needs visual confirmation")
+        if any(src.get('layout_unresolved') for src in state['data_access'].get('sources', [])):
+            reasons.append("table layout unresolved: a public individual-kinetics table was found but its columns "
+                           "could not be mapped; confirm the table and map it before extraction")
+        else:
+            reasons.append("figure location verified; extraction method needs visual confirmation")
     if label == "DME":
         reasons.append("uncertain eligibility, data or access; decision remains pending")
 
@@ -596,6 +600,7 @@ def gate(state, ctx):
         elif reason in state.get('data_coverage',{}).get('issues',[]):code, facts = 'kb_coverage', ['kb_relation']
         elif reason.startswith('KB match') or reason.startswith('Verified source-data'):code, facts = 'kb_match', ['kb_relation']
         elif reason.startswith('figure'):code, facts = 'visual_confirmation', ['access']
+        elif reason.startswith('table layout'):code, facts = 'layout_mapping', ['access']
         elif 'Critic' in reason:code = 'critic_disagreement'
         elif reason.startswith('changed'):code = 'changed_without_evidence'
         structured.append({'code':code,'facts':facts,'detail':reason})
@@ -701,7 +706,8 @@ def verification_resolution(state, pending):
     if unsupported:
         tasks.append({'type': 'recover_deciding_evidence', 'fields': unsupported,
                       'status': 'queued', 'question': 'Retrieve evidence for deciding facts: ' + ', '.join(unsupported) + '.'})
-    if state.get('data_access', {}).get('status') == 'source_verified':
+    if state.get('data_access', {}).get('status') == 'source_verified' and not any(
+            src.get('layout_unresolved') for src in state['data_access'].get('sources', [])):
         tasks.append({'type': 'inspect_figure', 'fields': ['access'], 'status': 'queued',
                       'question': 'Inspect figure axes, units, empirical observations and individual time linkage.'})
     judgment = any(reason['code'] in {'critic_disagreement', 'changed_without_evidence', 'kb_match', 'kb_coverage'}

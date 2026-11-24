@@ -296,7 +296,7 @@ def inspect_data(state, ctx):
         inventory = [entry for entry in inventory if not (entry['source_id'] == preview['source_id'] and entry['status'] == 'budget_limited')]
         inventory.append({k: v for k, v in {**preview, 'status': status}.items() if k != 'head'})
     usable = {s['source_id']: s for s in previews[start:] if s.get('head') or s['format'] == 'figure'}
-    errors, verified, decisions = [], [], []
+    errors, verified, decisions, unread = [], [], [], {}
     if usable:
         columns = sorted({cell for source in usable.values() for cell in table_header(source.get('head') or [])[1] if cell})
         schema = {'type': 'object', 'properties': {'mappings': {'type': 'array', 'maxItems': budget,
@@ -347,9 +347,13 @@ def inspect_data(state, ctx):
                     verified.append(call)
                 else:
                     new_errors.append({'source_id': source['source_id'], 'reason': call['result'].get('reason', call['result'].get('error'))})
+                    unread[source['source_id']] = call
             errors = new_errors
             if verified or not errors:
                 break
+        if not verified:
+            verified += [record_unread_layout(box, call) for sid, call in unread.items()
+                         if sid in {e['source_id'] for e in errors if isinstance(e, dict)} and unread_layout(call['result'])]
     status = ('budget_limited' if any(s['status'] == 'budget_limited' for s in inventory) else
               'blocked' if catalog.get('error') else 'complete')
     return {'inspection': {'status': status, 'inventory': inventory, 'previews': previews,
@@ -362,6 +366,33 @@ def inspect_data(state, ctx):
                            'verified_sources': prior.get('verified_sources', 0) + len(verified)},
             'tool_log': box.calls,
             **_done('inspect_data', f'{len(previews)} previews; {len(verified)} verified sources; {status}')}
+
+
+# Structure-check failures that say the columns could not be mapped, not that the data are wrong.
+# 'repeated measurements' failures are evidence against kinetics (Puhach 2022: one swab per person) and stay out.
+_LAYOUT_FAILURE = re.compile(r'^(?:map individual_id, time and measurement|map the time column|'
+                             r'individual, time and measurement must be distinct)')
+
+
+def unread_layout(result):
+    return (result.get('status') == 'unverified' and bool(result.get('location', {}).get('file'))
+            and bool(_LAYOUT_FAILURE.match(str(result.get('reason') or ''))))
+
+
+def record_unread_layout(box, call):
+    """Record a downloaded public table the Locator judged to hold individual kinetics but whose layout the
+    structure check cannot read (Halwe 2024 Fig 3C: one row per cow, one column per day; Caserta 2024
+    Fig 1a: side-by-side sample-type blocks). It goes to source review like a figure location: if
+    Reader/Critic find it relevant, the paper gets DE with a curator mapping task instead of R6 DME."""
+    result = {**call['result'], 'status': 'source_verified', 'access': 'public', 'method_status': 'suggested',
+              'verification_scope': 'source_only', 'layout_unresolved': True,
+              'reason': 'individual-kinetics table found; its layout is not one the structure check reads ('
+                        + str(call['result'].get('reason') or '') + ')'}
+    entry = {'id': f"{box.agent}-{box.attempt}-{len(box.calls) + 1}", 'agent': box.agent,
+             'tool': 'verify_data_access', 'args': {**call['args'], 'layout_unresolved': True}, 'result': result,
+             'recorded_by': 'inspection', 'from_call': call['id']}
+    box.calls.append(entry)
+    return entry
 
 
 def _evidence_text(value):

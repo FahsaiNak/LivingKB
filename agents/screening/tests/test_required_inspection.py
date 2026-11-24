@@ -252,3 +252,50 @@ def test_header_scan_ranks_measurement_tables_and_skips_archived_copies():
     assert order[0] == 'Unblinded_all_analysis.csv'
     assert order.index('Ineffective_analysis.csv') < order.index('symptom_data.csv')
     assert order.index('Archive/Unblinded_all_analysis.csv') > order.index('Ineffective_analysis.csv')
+
+
+def test_relevant_table_with_unreadable_layout_goes_to_source_review_not_dme():
+    """Halwe 2024 Fig 3C: one row per cow, one column per day. The Locator judged it individual kinetics but
+    the structure check cannot map it; it is recorded for source review (DE + mapping task if relevant)."""
+    from core.inspection import inspect_data
+    from core.data_access import assess_access
+    from core.steps import init_state
+    halwe = [[None, 'Milk viral load (Cq-value)', None, None], ['Stable', 'Animal', 'd0', 'd1'],
+             [None, None, 'Pool', 'Pool'], ['H5N1 B3.13', '#87', 45, 20.2], [None, '#92', 45, 22.2]]
+    class Backend:
+        def data_sources(self):
+            return {'status': 'complete', 'sources': [{'url': 'https://example.org/sd', 'file': 'MOESM7.xlsx', 'format': '.xlsx'}]}
+        def peek_table(self, url, file, sheet=None, row_offset=0):
+            return {'sheet': 'FIgure 3C', 'sheets': ['FIgure 3C'], 'head': halwe, 'file': file}
+    class LLM:
+        def complete(self, *args, **kwargs):
+            return {'mappings': [{'source_id': 'file-0', 'relevance': 'individual_kinetics', 'id_column': 'Animal',
+                                  'time_column': '', 'value_column': '', 'reason': 'Milk Cq per cow by day.'}]}
+    result = inspect_data(init_state('p1'), SimpleNamespace(cfg=Config(), llm=LLM(), tool_backend=Backend()))
+    recorded = [c for c in result['tool_log'] if c['result'].get('layout_unresolved')]
+    assert len(recorded) == 1 and recorded[0]['result']['status'] == 'source_verified'
+    assert recorded[0]['tool'] == 'verify_data_access' and recorded[0]['from_call']
+    facts = {'access': {'value': 'public', 'evidence': [{'tool_call_id': recorded[0]['id']}]},
+             'data_exists': {'value': 'yes'}}
+    access = assess_access(facts, result['tool_log'], {recorded[0]['id']: {'status': 'relevant',
+                                                                           'representative_call_id': recorded[0]['id']}})
+    assert access['status'] == 'source_verified'
+    assert access['sources'][0]['extraction_readiness']['status'] == 'needs_mapping'
+
+
+def test_tables_without_repeated_measurements_are_not_recorded_as_unread_layouts():
+    """Puhach 2022: one swab per person. A 'no repeated measurements' failure is evidence against kinetics."""
+    from core.inspection import inspect_data
+    from core.steps import init_state
+    class Backend:
+        def data_sources(self):
+            return {'status': 'complete', 'sources': [{'url': 'https://example.org/sd', 'file': 'MOESM3.xlsx', 'format': '.xlsx'}]}
+        def peek_table(self, url, file, sheet=None, row_offset=0):
+            return {'sheet': 'S1', 'sheets': ['S1'], 'file': file,
+                    'head': [['sample number', 'DPOS', 'RNA load/ml'], ['1', '2', '7.1'], ['2', '3', '6.0']]}
+    class LLM:
+        def complete(self, *args, **kwargs):
+            return {'mappings': [{'source_id': 'file-0', 'relevance': 'individual_kinetics', 'id_column': 'sample number',
+                                  'time_column': 'DPOS', 'value_column': 'RNA load/ml', 'reason': 'Loads by day.'}]}
+    result = inspect_data(init_state('p1'), SimpleNamespace(cfg=Config(), llm=LLM(), tool_backend=Backend()))
+    assert not any(c['result'].get('layout_unresolved') for c in result['tool_log'])

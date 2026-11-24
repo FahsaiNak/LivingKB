@@ -246,6 +246,7 @@ REASON_ACTIONS = {
     'unsupported_facts': lambda r: f"Confirm {_fields(r)} with a quote from the paper",
     'critic_disagreement': lambda r: f"Resolve the Critic's disagreement ({_clean(r.get('detail'))})",
     'visual_confirmation': lambda r: "Open the figure and confirm individual trajectories, axes and units",
+    'layout_mapping': lambda r: "Open the table, confirm it holds individual kinetics, and map individual, time and measurement",
 }
 
 

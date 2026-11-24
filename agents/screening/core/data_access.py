@@ -228,7 +228,10 @@ def assess_access(facts, tool_log, source_reviews=None):
     figure_sources = [{**e['result'], 'evidence_tool_call_id': e['id'], 'scientific_relevance': 'relevant',
                        'source_review_id': source_reviews[e['id']]['representative_call_id'],
                        'extraction_context': source_reviews[e['id']].get('extraction_context', {}),
-                       'extraction_readiness': {'status':'needs_digitization','issues':['Retain complete source-backed digitized observations']}} for e in tool_log
+                       'extraction_readiness': ({'status':'needs_mapping','issues':['Map this table\'s layout (individual, time, '
+                                                 'measurement) before extraction: ' + str(e['result'].get('reason') or '')]}
+                                                if e['result'].get('layout_unresolved') else
+                                                {'status':'needs_digitization','issues':['Retain complete source-backed digitized observations']})} for e in tool_log
                       if e.get('tool') == 'verify_data_access'
                       and e.get('result', {}).get('status') == 'source_verified'
                       and source_reviews.get(e['id'], {}).get('status') == 'relevant']
