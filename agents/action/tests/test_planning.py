@@ -312,3 +312,15 @@ def test_partial_mapper_repair_is_kept(monkeypatch):
     _amend_mapping(candidate, {}, {'mapper_complete': lambda *a: {}})
     assert candidate['extraction_context'] == repaired
     assert candidate['extraction_readiness']['issues'] == ['fields.Units: quote does not state the value']
+
+
+def test_planner_options_use_the_mapper_amended_quotes():
+    from agent.evidence import semantic_options
+    paper = ('This work was approved as research not involving human subjects by the board. '
+             'Informed consent was obtained from all human participants in the study.')
+    old = {'bindings': {'IndivSpecies': {'value': 'Human', 'scope': 'selected_source',
+                                         'quote': 'This work was approved as research not involving human subjects by the board.'}}}
+    new = {'bindings': {'IndivSpecies': {'value': 'Human', 'scope': 'selected_source',
+                                         'quote': 'Informed consent was obtained from all human participants in the study.'}}}
+    options = semantic_options(paper, {'extraction_context': new}, {'extraction_context': old})
+    assert options['IndivSpecies'] == [{'value': 'Human', 'quote': new['bindings']['IndivSpecies']['quote']}]

@@ -238,7 +238,9 @@ def build_context(state):
                 candidate['extraction_readiness']={'status':'needs_review','issues':screened_readiness.get('issues',[])}
             if candidate['extraction_readiness'].get('status')=='needs_mapping':
                 _amend_mapping(candidate, source, state)
-            candidate['semantic_evidence_options']=semantic_options(state.get('paper_text') or '',source,review)
+            # Offer the planner the (possibly Mapper-amended) interpretation, not screening's original quotes.
+            candidate['semantic_evidence_options']=semantic_options(state.get('paper_text') or '',
+                                                                    {**source,'extraction_context':candidate['extraction_context']},review)
             contract=candidate['extraction_context']
             candidate['time_evidence_options']=([{**{k:contract[k] for k in ('time_unit','time_anchor','time_quote')},
                                                  'time_quote_source':contract.get('time_quote_source','paper')}]
