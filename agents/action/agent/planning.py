@@ -358,13 +358,18 @@ def prefill(proposal, context):
         found = stated_columns(name, headers) if name not in fields else []
         if len(found) == 1:
             fields[name] = FieldBinding(column=found[0])
+    if source.get('layout') == 'wide':
+        # A wide table's IDs and values come only from its individual columns: drop IndivID/quantity
+        # bindings a model copied from screening's '(each column is an individual): ...' marker.
+        for name in ('IndivID', 'BiomarkerQuantity'):
+            fields.pop(name, None)
     values = {**plan.model_dump(), 'fields': {k: v.model_dump() for k, v in fields.items()},
               'artifact_sha256': plan.artifact_sha256 or source['artifact_sha256'],
               'source_mapping_id': source['source_mapping_id'],
               'sheet': plan.sheet if plan.sheet is not None else source['sheet']}
     if 'header_row' not in plan.model_fields_set:
         values['header_row'] = source['header_row']
-    if 'individual_columns' not in plan.model_fields_set:
+    if 'individual_columns' not in plan.model_fields_set or (source.get('layout') == 'wide' and not plan.individual_columns):
         values['individual_columns'] = source['individual_columns']
     return proposal.model_copy(update={'extraction_plan': ExtractionPlan.model_validate(values)}), []
 
