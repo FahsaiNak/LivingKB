@@ -24,8 +24,14 @@ PREVIEWABLE = TABULAR | {'table', 'figure'}
 _STORED_PREFIX = re.compile(r'^[0-9a-f]{64}-')
 # Files from a cited tool's test/example folders or docs are not the study's observations.
 _ANCILLARY_PATH = re.compile(r'(?i)(?:^|[/_.-])(?:tests?|test-data|examples?|fixtures?|docs?|vignettes?)(?:[/_.-]|$)')
+# '(?<![a-z])fig', not '\bfig': an underscore is a word character, so '\bfig' skipped 'SI_Fig_4A_data.xlsx'
+# while catching 'Fig_2A_data.xlsx' (Savela 2022: SI storage tables were previewed, the Fig 2 kinetics never).
 _ANCILLARY_NAME = re.compile(r'(?i)calibrat|readme|_lod|code|param|simulat|predict|residual|posterior|prior|'
-                             r'mcmc|trace|summary|figure|\bfig[_ s-]?\d')
+                             r'mcmc|trace|summary|figure|(?<![a-z])fig[_ s-]?\d')
+# Supplementary-figure data come after main-figure data among figure-named files.
+_SI_FIGURE = re.compile(r'(?i)(?<![a-z])(?:si|supp\w*)[_ -]*fig|(?<![a-z])fig(?:ure)?[_ -]*s\d|extended[_ -]*data[_ -]*fig')
+# Superseded copies inside a repository (Wongnak 2024: Analysis_Data/Archive/ held an older, larger table).
+_ARCHIVE_PATH = re.compile(r'(?i)/(?:archived?|archives|old|deprecated|superseded|backups?)/')
 _DATA_NAME = re.compile(r'(?i)raw|data|individual|patient|participant|subject|viral|load|\bct\b|ct_|pcr|'
                         r'shedding|kinetic|longitudinal|swab|sample')
 _SUPPLEMENT = re.compile(r'(?i)/bin/|suppl|supplementary|\bmoesm|\.s\d{3}\b')
@@ -38,16 +44,21 @@ def _priority(source):
     file = source.get('file', '')
     name = _STORED_PREFIX.sub('', file.rsplit('/', 1)[-1]).lower()
     url = (source.get('url') or '').lower()
-    ancillary = bool(_ANCILLARY_PATH.search(url) or _ANCILLARY_NAME.search(name) or _OUTPUT_PATH.search(url))
+    ancillary = bool(_ANCILLARY_PATH.search(url) or _ANCILLARY_NAME.search(name) or _OUTPUT_PATH.search(url)
+                     or _ARCHIVE_PATH.search(url))
     supplement = bool(_SUPPLEMENT.search(url) or _SUPPLEMENT.search(name))
     data_folder = bool(_DATA_PATH.search(url))
     # Fix 2: files the paper names itself (data statement, captions, README) come first among tables.
-    return (source['format'] not in TABULAR | {'table'}, not source.get('paper_named'), ancillary,
-            not (supplement or data_folder), -len(_DATA_NAME.findall(name)), name)
+    # Then tables whose header row names a pathogen measurement with an individual or time column
+    # (scan_headers, no model call); among those, larger tables first: a per-arm subset is smaller
+    # than the table it was cut from (Wongnak: 548 vs 1,164 patients).
+    return (source['format'] not in TABULAR | {'table'}, not source.get('paper_named'),
+            not source.get('kinetic_header'), ancillary, bool(_SI_FIGURE.search(name)),
+            not (supplement or data_folder), -len(_DATA_NAME.findall(name)), -source.get('table_bytes', 0), name)
 
 
 # Fix 3: inside repositories, data folders hold observations; code, results and figure folders do not.
-_DATA_PATH = re.compile(r'(?i)/(?:data|raw|raw[_-]?data|input|inputs|data[_-]?inference|source[_-]?data)/')
+_DATA_PATH = re.compile(r'(?i)/(?:[\w-]*[_-])?(?:data|raw|rawdata|input|inputs)/|/data[_-]?inference/')
 _OUTPUT_PATH = re.compile(r'(?i)/(?:results?|outputs?|figures?|figs?|plots?|code|scripts?|src|models?|fits?|'
                           r'simulations?|posteriors?)/')
 
@@ -93,6 +104,47 @@ def preview_columns(header, limit=PREVIEW_COLUMNS):
             chosen.append(j)
     chosen += [j for j in range(len(header)) if j not in chosen][:limit - len(chosen)]
     return sorted(chosen)
+
+
+MAX_HEADER_SCAN = 150             # tables whose header row is read before ranking
+MAX_HEADER_SCAN_BYTES = 50_000_000
+
+
+def kinetic_header(header):
+    """A header row naming a pathogen measurement plus an individual or time column."""
+    cells = [str(h or '') for h in header]
+    return (any(_MEASUREMENT_HEADER.search(h) for h in cells)
+            and any(_ID_HEADER.search(h) or _TIME_HEADER.search(h) for h in cells))
+
+
+def scan_headers(box, sources):
+    """Read the header row of each downloaded CSV/TSV/XLSX (local, no model call, no preview budget)
+    and flag tables that look like individual pathogen kinetics, with their size, for _priority."""
+    import os
+    scanned = 0
+    for source in sources:
+        if scanned >= MAX_HEADER_SCAN:
+            break
+        if not source.get('file') or source.get('format') not in {'.csv', '.tsv', '.xlsx'} or source.get('sheet'):
+            continue
+        scanned += 1
+        try:
+            result = box._t_peek_table(source['url'], source['file'])
+        except Exception:
+            continue
+        if not isinstance(result, dict) or result.get('error'):
+            continue
+        path = result.get('local_path')
+        try:
+            size = os.path.getsize(path) if path else 0
+        except OSError:
+            size = 0
+        if size > MAX_HEADER_SCAN_BYTES:
+            continue
+        _, header = table_header(result.get('head') or [])
+        source['kinetic_header'] = kinetic_header(header)
+        source['table_bytes'] = size
+    return sources
 
 
 def _preview_prompt(source):
@@ -203,6 +255,8 @@ def inspect_data(state, ctx):
         elif not recovering or not old:
             queue.append(source)
     mark_paper_named(queue, paper.get('text', ''))
+    if not recovering:
+        scan_headers(box, queue)
     queue.sort(key=_recovery_priority if recovering else _priority)
     while queue:
         source = queue.pop(0)

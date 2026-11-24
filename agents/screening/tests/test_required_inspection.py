@@ -212,3 +212,43 @@ def test_plain_words_do_not_mark_files_as_paper_named():
     sources = [{'file': f'p/data/{sha}-symptoms.RDS'}, {'file': f'p/data/{sha}-ct_dat_refined.csv'}]
     mark_paper_named(sources, 'Symptoms were recorded daily; values are in ct_dat_refined on GitHub.')
     assert not sources[0].get('paper_named') and sources[1].get('paper_named')
+
+
+def test_main_figure_data_rank_before_supplementary_figure_data():
+    """Savela 2022: '\\bfig' skipped 'SI_Fig_4A_data.xlsx' (underscore is a word character), so SI storage
+    tables were previewed while the Fig 2 kinetics files were treated as ancillary and never reached."""
+    from core.inspection import _priority
+    sha = 'a1' * 32
+    url = 'https://data.caltech.edu/records/x/files/'
+    sources = [{'format': '.xlsx', 'file': f'p/data/{sha}-{n}', 'url': url + n, 'kinetic_header': True}
+               for n in ('SI_Fig_4A_data.xlsx', 'SI_Fig_3A_data.xlsx', 'Fig_2A_data.xlsx', 'Fig_1_panelA_Participant_Swab_data.xlsx')]
+    names = [s['file'].split('/')[-1][65:] for s in sorted(sources, key=_priority)]
+    assert names[:2] == ['Fig_1_panelA_Participant_Swab_data.xlsx', 'Fig_2A_data.xlsx']
+
+
+def test_header_scan_ranks_measurement_tables_and_skips_archived_copies():
+    """Wongnak 2024: symptom/temperature tables and an alphabetically earlier per-arm subset were previewed
+    first; the full Analysis_Data/Unblinded_all_analysis.csv was never reached."""
+    from core.inspection import _priority, kinetic_header, scan_headers
+    assert kinetic_header(['ID', 'Time', 'Trt', 'log10_viral_load'])
+    assert not kinetic_header(['ID', 'Time', 'heart_rate', 'temperature'])
+    sha = 'b2' * 32
+    base = 'https://raw.githubusercontent.com/a/r/x/Analysis_Data/'
+    tables = {
+        'symptom_data.csv': (['ID', 'Time', 'heart_rate'], 900),
+        'Ineffective_analysis.csv': (['ID', 'Time', 'log10_viral_load'], 400),
+        'Unblinded_all_analysis.csv': (['ID', 'Time', 'log10_viral_load'], 1000),
+        'Archive/Unblinded_all_analysis.csv': (['ID', 'Time', 'log10_viral_load'], 1300),
+    }
+    class Box:
+        def _t_peek_table(self, url, file):
+            header, size = tables[url[len(base):]]
+            return {'head': [header, ['1', '0', '5']], 'local_path': None, 'size': size}
+    sources = [{'format': '.csv', 'file': f'p/data/{sha}-{n.split("/")[-1]}', 'url': base + n} for n in tables]
+    scan_headers(Box(), sources)
+    for s in sources:   # sizes come from the file on disk in a real run
+        s['table_bytes'] = tables[s['url'][len(base):]][1]
+    order = [s['url'][len(base):] for s in sorted(sources, key=_priority)]
+    assert order[0] == 'Unblinded_all_analysis.csv'
+    assert order.index('Ineffective_analysis.csv') < order.index('symptom_data.csv')
+    assert order.index('Archive/Unblinded_all_analysis.csv') > order.index('Ineffective_analysis.csv')
