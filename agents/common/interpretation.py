@@ -266,6 +266,31 @@ def biomarker_from_quote(context, aliases=None):
     return {**context, 'bindings': {**context['bindings'], 'Biomarker': {**binding, 'value': stated[0]}}}
 
 
+def correct_contradicted_values(context, paper, aliases=None):
+    """A vocabulary value that the paper never states, cited with a quote that states exactly one other
+    value of the same field, takes that value (s2213-2600(22)00226-0: 'RT-qPCR' quoted from '... quantified
+    daily by RT-PCR', and the paper never says RT-qPCR). Returns (context, corrected field names)."""
+    from agents.common.vocabulary import canonical_value, semantic_aliases, supporting_term
+    if not isinstance(context, dict) or not isinstance(context.get('bindings'), dict):
+        return context, []
+    vocab = semantic_aliases() if aliases is None else aliases
+    bound = _bound_values(context['bindings'], aliases)
+    bindings, corrected = dict(context['bindings']), []
+    for field, binding in context['bindings'].items():
+        if not (isinstance(binding, dict) and isinstance(binding.get('value'), str) and binding.get('quote')):
+            continue
+        values = vocab.get(field) or {}
+        value = canonical_value(field, binding['value'], aliases)
+        if value not in values or supporting_term(field, value, binding['quote'], aliases, bound=bound) \
+                or supporting_term(field, value, paper or '', aliases, bound=bound):
+            continue
+        stated = [v for v in values if v != value and supporting_term(field, v, binding['quote'], aliases, bound=bound)]
+        if len(stated) == 1:
+            bindings[field] = {**binding, 'value': stated[0]}
+            corrected.append(field)
+    return ({**context, 'bindings': bindings} if corrected else context), corrected
+
+
 def snap_binding_quotes(context, paper, aliases=None):
     """Give each value binding a quote that is the paper's own sentence and states the value.
 
@@ -359,6 +384,8 @@ def repair_quotes(context, paper, columns=None, aliases=None):
     before = ((context or {}).get('bindings') or {}).get('Biomarker')
     context = biomarker_from_column(context, columns)
     repaired = ['Biomarker value'] if ((context or {}).get('bindings') or {}).get('Biomarker') != before else []
+    context, corrected = correct_contradicted_values(context, paper, aliases)
+    repaired += [f'{f} value' for f in corrected]
     context, snapped = snap_binding_quotes(context, paper, aliases)
     repaired += [f'{f} quote' for f in snapped]
     context, timed = snap_time_quote(context, paper, columns.get('time'))

@@ -196,7 +196,7 @@ def source_rank(candidate):
 
 
 def prefer_offset_time(handoff, paper_dir):
-    """Before planning: when a verified long table's time column holds calendar dates and the same table
+    """Before planning: record the real header row of a table with title rows above it; and when a verified long table's time column holds calendar dates and the same table
     has a numeric 'since' offset column (Russell2024: swab_date vs t_since_first_pos), use the offset
     column with the reference event its header declares. The change is recorded on the source
     (time_column_change) and reported as a decision to confirm. Returns the (copied) handoff."""
@@ -204,12 +204,19 @@ def prefer_offset_time(handoff, paper_dir):
     from agent.extraction import _table
     from agents.common.interpretation import offset_time_column
     handoff = deepcopy(handoff or {})
+    from agents.screening.core.data_access import header_index
     for artifact in handoff.get('artifacts', []):
         source = artifact.get('source') or {}
         columns = source.get('columns') or {}
+        location = source.get('location') or {}
+        preview = source.get('preview')
+        skip = header_index(preview) if isinstance(preview, list) and len(preview) > 1 else 0
+        if source.get('status') == 'verified' and skip and not location.get('row_offset'):
+            # Title rows above the header (records screened before the header row was recorded).
+            source['header_row_change'] = {'from': 0, 'to': skip}
+            source['location'] = location = {**location, 'row_offset': skip}
         if source.get('status') != 'verified' or str(columns.get('individual_id', '')).startswith('(each column'):
             continue
-        location = source.get('location') or {}
         try:
             raw = read_verified(Path(paper_dir), artifact)
             header, data = _table(raw, Path(artifact['path']).suffix.lower(),

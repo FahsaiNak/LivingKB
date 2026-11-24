@@ -247,3 +247,30 @@ def test_log10_genomes_per_ml_is_log10_copies():
     from agents.common.vocabulary import canonical_value, supporting_term
     assert canonical_value('Units', 'log10 genomes/mL') == 'log10(copies/mL)'
     assert supporting_term('Units', 'log10(copies/mL)', 'transform the observed Ct values into log10 genomes per mL')
+
+
+def test_plural_forms_state_the_value():
+    from agents.common.vocabulary import supporting_term
+    assert supporting_term('SampleSource', 'nasopharyngeal swab', 'Samples were nasopharyngeal swabs.')
+
+
+def test_value_the_paper_never_states_takes_the_one_its_quote_states():
+    from agents.common.interpretation import correct_contradicted_values
+    paper = 'Viral RNA load was quantified daily by RT-PCR. Swabs were taken daily.'
+    ctx = {'bindings': {'AssayType': {'value': 'RT-qPCR', 'quote': 'Viral RNA load was quantified daily by RT-PCR.'}}}
+    out, fixed = correct_contradicted_values(ctx, paper)
+    assert fixed == ['AssayType'] and out['bindings']['AssayType']['value'] == 'RT-PCR'
+    # the paper states the original value somewhere: leave it for review
+    out, fixed = correct_contradicted_values(ctx, paper + ' Some samples used RT-qPCR.')
+    assert not fixed
+
+
+def test_screening_records_the_header_row_below_a_title():
+    import sys
+    sys.path.insert(0, 'agents/screening')
+    from core.data_access import verify_table
+    head = [[None, 'Viral RT-qPCR (TCID50 equivalent/ml)', None], ['DAY', 'Cow 1', 'Cow 2'],
+            ['1', '10', '20'], ['2', '30', '40']]
+    result = verify_table(head, {'file': 'x.xlsx'}, {'individual_id': '(each column is an individual)',
+                                                      'time': 'DAY', 'measurement': '(each column is an individual)'}, 'read_spreadsheet')
+    assert result['location']['row_offset'] == 1

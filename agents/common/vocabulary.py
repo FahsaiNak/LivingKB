@@ -50,7 +50,9 @@ def _text(value):
 
 def _pattern(term):
     # A hyphen may be any dash, a space or absent: 'RT-qPCR' states 'RTqPCR' and 'RT qPCR' too.
-    return r'(?<!\w)' + ''.join('[-–−‑ ]?' if c in '-–−‑' else re.escape(c) for c in term) + r'(?!\w)'
+    # A term ending in a letter also matches its plural: 'nasopharyngeal swab' states 'nasopharyngeal swabs'.
+    plural = '(?:s|es)?' if term[-1:].isalpha() else ''
+    return r'(?<!\w)' + ''.join('[-–−‑ ]?' if c in '-–−‑' else re.escape(c) for c in term) + plural + r'(?!\w)'
 
 
 def canonical_value(field, value, aliases=None):

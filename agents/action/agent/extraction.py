@@ -511,7 +511,9 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                         else source.get('columns'))
     if not any(s.get('status') == 'verified' and s.get('scientific_relevance') == 'relevant'
                and s.get('columns') == screened_columns
-               and all((s.get('location') or {}).get(k) == location.get(k) for k in ('file', 'sheet', 'row_offset'))
+               and all((s.get('location') or {}).get(k) == location.get(k) for k in ('file', 'sheet'))
+               and int((s.get('location') or {}).get('row_offset') or 0) == int(location.get('row_offset') or 0)
+                   - int((source.get('header_row_change') or {}).get('to') or 0)
                and (not (s.get('location') or {}).get('sha256') or
                     s['location']['sha256'].removeprefix('sha256:') == artifact['sha256'])
                for s in screened_sources):

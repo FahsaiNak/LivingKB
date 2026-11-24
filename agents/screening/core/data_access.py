@@ -79,6 +79,9 @@ def verify_table(head, location, columns, method):
     if not isinstance(head, list) or len(head) < 3:
         return {**result, 'reason': 'preview needs a header and repeated measurements'}
     i = header_index(head)
+    if i:   # title rows above the header: record where the header really is, for extraction
+        location = {**location, 'row_offset': int(location.get('row_offset') or 0) + i}
+        result['location'] = location
     if set(columns) == {'individual_id', 'time', 'measurement'} and columns['individual_id'] == WIDE:
         return _verify_wide(head, i, result, columns)
     header = [str(x or '').strip() for x in head[i]]
