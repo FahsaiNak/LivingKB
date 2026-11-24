@@ -1,5 +1,6 @@
 """Known planning inputs and deterministic completion of verified source bindings."""
 import json
+import re
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -172,6 +173,22 @@ def _amend_mapping(candidate, source, state):
         candidate['extraction_readiness'] = {'status': 'ready', 'issues': [], 'amended_by': 'mapper'}
 
 
+# Fix 1: when several verified tables exist, extract the most useful one first.
+_RAW_LOAD = re.compile(r'(?i)load|\bct\b|ct_|_ct|\bcq\b|cop(?:y|ies)|rna|titr?e|viremia|viraemia|pfu|tcid|ffu|genome')
+_DERIVED = re.compile(r'(?i)probabilit|predict|fitted|\bfit\b|_fit|model|simulat|posterior|summary|mean_|median_|estimate')
+
+
+def source_rank(candidate):
+    """Order verified sources: ready to extract, then raw pathogen load over derived quantities
+    (culture probability, model fits, summaries), then more observed values."""
+    measurement = ((candidate.get('fixed_fields') or {}).get('BiomarkerQuantity') or {}).get('column') or ''
+    name = f"{measurement} {candidate.get('file') or ''} {candidate.get('sheet') or ''}"
+    profile = (candidate.get('table_profile') or {}).get('measurement_summary') or {}
+    return (candidate.get('extraction_readiness', {}).get('status') == 'ready',
+            not _DERIVED.search(name), bool(_RAW_LOAD.search(measurement)),
+            int(profile.get('numeric_count') or 0))
+
+
 def build_context(state):
     schema = load_schema()
     frame = load_kb()
@@ -241,13 +258,18 @@ def build_context(state):
                      for i,o in enumerate(source.pop('time_evidence_options')))
     screened=((state.get('screening') or {}).get('data_access') or {}).get('sources',[])
     readiness='needs_digitization' if not sources and any(s.get('extraction_method')=='digitize_figure' for s in screened) else 'needs_source_bytes' if not sources and state.get('handoff') else 'needs_mapping'
-    active=next((i for i,s in enumerate(sources) if s['extraction_readiness']['status']=='ready'),0)
+    active=max(range(len(sources)),key=lambda i:source_rank(sources[i])) if sources else 0
     if state.get('source_mapping_id'):
         matches=[i for i,s in enumerate(sources) if s['source_mapping_id']==state['source_mapping_id']]
         if not matches:raise ValueError('Requested source mapping is not in the verified handoff')
         active=matches[0]
     return {'kb': {'row_count': len(frame), 'sha256': sha256(settings.kb_path().read_bytes())},
             'active_source_index':active,
+            # Fix 1: every other verified table stays visible, best first, so it can be extracted next.
+            'other_sources':[{k:sources[i].get(k) for k in ('source_mapping_id','file','sheet')}
+                             | {'readiness':sources[i]['extraction_readiness'].get('status'),
+                                'measurement':((sources[i].get('fixed_fields') or {}).get('BiomarkerQuantity') or {}).get('column')}
+                             for i in sorted(range(len(sources)),key=lambda i:source_rank(sources[i]),reverse=True) if i!=active],
             'schema': {'version': schema['version'], 'sha256':sha256(settings.schema_path().read_bytes()), 'canonical_fields': list(schema['fields']),
                        'field_definitions': {k: v['definition'] for k, v in schema['fields'].items()
                                              if v['tier'] == 'essential'}},

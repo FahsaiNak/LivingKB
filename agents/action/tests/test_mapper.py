@@ -106,3 +106,17 @@ def test_mapping_amendment_is_part_of_review_and_printout(capsys):
     run_maintenance.print_mapping_amendment(amendment)
     out = capsys.readouterr().out
     assert 'MAPPER AMENDMENT' in out and "time_anchor: Day of infection peak -> unstated" in out
+
+
+def test_raw_load_tables_are_extracted_before_derived_ones():
+    from agent.planning import source_rank
+    def src(measurement, file, ready=True, n=10):
+        return {'fixed_fields': {'BiomarkerQuantity': {'column': measurement}}, 'file': file,
+                'extraction_readiness': {'status': 'ready' if ready else 'needs_mapping'},
+                'table_profile': {'measurement_summary': {'numeric_count': n}}}
+    jones = [src('log10_viral_load', 'Culture_probability_data_wild_type.csv', n=900),
+             src('log10Load', 'viral-load-with-negatives.tsv', n=50)]
+    assert max(jones, key=source_rank)['file'] == 'viral-load-with-negatives.tsv'      # derived file loses
+    baker = [src('IAV RT-qPCR Ct', 'x.xlsx', n=40), src('IAV RT-qPCR Ct', 'y.xlsx', n=400)]
+    assert max(baker, key=source_rank) is baker[1]                                     # more observations first
+    assert max([src('Ct', 'a.csv', ready=False, n=999), src('Ct', 'b.csv', n=5)], key=source_rank)['file'] == 'b.csv'
