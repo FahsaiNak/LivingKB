@@ -59,7 +59,9 @@ def mark_paper_named(sources, paper_text):
     for source in sources:
         name = _STORED_PREFIX.sub('', str(source.get('file') or '').rsplit('/', 1)[-1]).casefold()
         stem = name.rsplit('.', 1)[0]
-        if name and (name in text or (len(stem) >= 8 and stem in text)):
+        # The full name, or a distinctive stem: plain words ('symptoms', 'combined') are not file references.
+        distinctive = len(stem) >= 8 and bool(re.search(r'[_\-\d]', stem))
+        if name and (name in text or (distinctive and stem in text)):
             source['paper_named'] = True
     return sources
 

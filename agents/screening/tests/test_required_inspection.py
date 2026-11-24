@@ -203,3 +203,12 @@ def test_paper_named_files_and_repo_data_folders_are_previewed_first():
     names = [s['file'].split('/')[-1][65:] for s in sorted(sources, key=_priority)]
     assert names[0] == 'trajectories.csv' and names[1] == 'cohort.csv'
     assert set(names[2:]) == {'fit_summary.csv', 'plot_values.csv'}
+
+
+
+def test_plain_words_do_not_mark_files_as_paper_named():
+    from core.inspection import mark_paper_named
+    sha = 'ab' * 32
+    sources = [{'file': f'p/data/{sha}-symptoms.RDS'}, {'file': f'p/data/{sha}-ct_dat_refined.csv'}]
+    mark_paper_named(sources, 'Symptoms were recorded daily; values are in ct_dat_refined on GitHub.')
+    assert not sources[0].get('paper_named') and sources[1].get('paper_named')
