@@ -201,14 +201,38 @@ def column_problems(plan, header, data, columns):
     return problems
 
 
-def unit_from_date_header(plan):
-    """Days accepted from a raw time header that names a date or day (TestDateIndex, StudyDay) when the
-    paper never states the unit; extraction reports it as a warning for the reviewer to confirm."""
+def unit_from_date_header(plan, day_offsets=False):
+    """Days accepted from a raw time header when the paper never states the unit: the header names a date
+    or day (TestDateIndex, StudyDay), or its values look like day offsets (Russell2024 't': whole numbers
+    from -15 to 32). Extraction reports it as a warning for the reviewer to confirm."""
     return (plan.time_quote_source == 'table_header' and plan.time_unit == 'days'
-            and bool(re.search(r'(?i)date|day', plan.time_quote or '')))
+            and (bool(re.search(r'(?i)date|day', plan.time_quote or '')) or day_offsets))
 
 
-def mapping_problems(plan, header, source, paper_text, fields):
+DAY_OFFSET_RANGE = (-60, 400)   # plausible days relative to an infection-related event
+
+
+def looks_like_day_offsets(header, data, column):
+    """True when a time column holds whole numbers within a plausible day range with several distinct
+    values -- event-relative days rather than hours, dates or an ordinal test number."""
+    if column not in header:
+        return False
+    i = header.index(column)
+    values = []
+    for row in data:
+        if len(row) > i and row[i] not in (None, '') and str(row[i]).strip() not in MISSING:
+            try:
+                values.append(float(str(row[i]).strip()))
+            except ValueError:
+                return False
+    if len(values) < 3:
+        return False
+    whole = sum(v == int(v) for v in values) / len(values)
+    low, high = DAY_OFFSET_RANGE
+    return whole >= 0.95 and low <= min(values) and max(values) <= high and len(set(values)) >= 3
+
+
+def mapping_problems(plan, header, source, paper_text, fields, day_offsets=False):
     """Collect independent contract errors before any observation is materialized."""
     errors = []
     semantic_fields = {'Pathogen','IndivSpecies','AssayType','Biomarker','Units'} | set(_POLICY.get('semantic_aliases', {}))
@@ -289,7 +313,7 @@ def mapping_problems(plan, header, source, paper_text, fields):
     elif not plan.time_anchor.strip() or not _contains(plan.time_anchor, time_evidence):
         errors.append('time_anchor: reference event lacks exact source evidence in time_quote.')
     if not (_contains(plan.time_unit, time_evidence) or _contains(plan.time_unit.rstrip('s'), time_evidence)
-            or unit_from_date_header(plan)):
+            or unit_from_date_header(plan, day_offsets)):
         errors.append(f'time_unit: RAW source unit {plan.time_unit!r} lacks source evidence in time_quote. Select the actual unit, not canonical output days; code converts time.')
     if plan.identifier_cleanup != 'none':
         try:
@@ -466,7 +490,8 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
         raise ValueError('Header differs from selected screening source')
     schema = load_schema()
     fields = schema['fields']
-    problems = mapping_problems(plan, header, source, paper_text, fields)
+    day_offsets = looks_like_day_offsets(header, data, (source.get('columns') or {}).get('time'))
+    problems = mapping_problems(plan, header, source, paper_text, fields, day_offsets)
     if plan.source_context is not None:
         readiness=assess(plan.source_context,source,paper_text)
         if readiness['status']!='ready':
@@ -685,8 +710,9 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                 rows.append(output)
                 provenance.append(evidence)
     repeated_rows = sum(repeat_counts.values())
-    if unit_from_date_header(plan) and not (_contains('days', plan.time_quote) or _contains('day', plan.time_quote)):
-        warnings.append(f"time unit 'days' inferred from the time column header {plan.time_quote!r}; the paper does "
+    if unit_from_date_header(plan, day_offsets) and not (_contains('days', plan.time_quote) or _contains('day', plan.time_quote)):
+        basis = 'the time column header' if re.search(r'(?i)date|day', plan.time_quote or '') else 'day-offset values in'
+        warnings.append(f"time unit 'days' inferred from {basis} {plan.time_quote!r}; the paper does "
                         'not state it -- confirm before approving')
     if plan.time_anchor.strip().casefold() == 'unstated':
         warnings.append(f'time reference event not stated in the paper; TimeDays keeps the raw {plan.time_quote!r} values')

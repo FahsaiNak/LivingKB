@@ -107,7 +107,8 @@ screening acceptance are not evidence. A human still approves any KB mutation.
 # guesses, and the extraction report already flags each one for the approval.
 APPROVED_DECISIONS = """CODE-MADE AND CURATOR-APPROVED DECISIONS (report as warnings, never as errors)
 - Time unit 'days' inferred from a raw time header naming a date or day (e.g. TestDateIndex,
-  StudyDay) when the paper never states the unit; the extraction report warns about it.
+  StudyDay), or from a plain time column whose values are whole-number day offsets (e.g. 't' from
+  -15 to 32), when the paper never states the unit; the extraction report warns about it.
 - Time reference event recorded as 'unstated' with the raw time column header as evidence when the
   paper never says what the column counts from. TimeDays then keeps the raw column values; do not
   demand a shift or conversion that the paper does not give for the data column.

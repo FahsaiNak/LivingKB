@@ -302,3 +302,23 @@ def test_exact_copy_of_a_numbered_repeat_collapses_into_it(extraction_case):
     assert [(r['SampleID'], r['BiomarkerQuantity']) for r in a0] == [('a_0_0_1', '40'), ('a_0_0_2', '39')]
     first = result['rows'].index(a0[0])
     assert result['provenance'][first]['BiomarkerQuantity'].get('duplicate_source_rows') == [4]
+
+
+def test_day_offset_values_justify_days_for_a_plain_time_header(extraction_case):
+    root, bundle, plan, record = _rewrite(extraction_case, b'id,t,load\na,-7,40\na,0,25\na,5,19\nb,-2,40\nb,3,22\nb,9,30\n')
+    record['data_access']['sources'][0]['columns'] = bundle['artifacts'][0]['source']['columns'] = \
+        {'individual_id': 'id', 'time': 't', 'measurement': 'load'}
+    plan['fields']['TimeDays'] = {'column': 't'}
+    plan.update(time_unit='days', time_anchor='unstated', time_quote='t', time_quote_source='table_header')
+    result = run((root, bundle, plan, record))
+    assert [r['TimeDays'] for r in result['rows']] == ['-7', '0', '5', '-2', '3', '9']
+    assert "inferred from day-offset values in 't'" in ' '.join(result['report']['warnings'])
+
+
+def test_hours_or_ordinals_are_not_day_offsets():
+    from agent.extraction import looks_like_day_offsets
+    header = ['id', 't']
+    assert looks_like_day_offsets(header, [['a', '-15'], ['a', '0'], ['a', '32']], 't')
+    assert not looks_like_day_offsets(header, [['a', '0.5'], ['a', '1.25'], ['a', '2.75']], 't')      # fractional
+    assert not looks_like_day_offsets(header, [['a', '0'], ['a', '600'], ['a', '1200']], 't')         # hours-like range
+    assert not looks_like_day_offsets(header, [['a', '1'], ['a', '1'], ['a', '2']], 't')              # too few distinct
