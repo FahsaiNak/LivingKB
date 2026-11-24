@@ -193,10 +193,15 @@ def _normalize_doi(value):
     return re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", "", value.strip(), flags=re.I).lower()
 
 
-def _entry_problem(entry, allow_demo=False):
+# A failed action attempt changed nothing in the KB; it may be retried when asked explicitly.
+RETRYABLE_STATUSES = {"kb_agent_failed"}
+
+
+def _entry_problem(entry, allow_demo=False, retry_failed=False):
     if entry.get("input_error"):
         return entry["input_error"]
-    if entry.get("processing_status") != "screened":
+    allowed = {"screened"} | (RETRYABLE_STATUSES if retry_failed else set())
+    if entry.get("processing_status") not in allowed:
         return f"processing_status={entry.get('processing_status')}"
     if entry.get("screening_label") not in ELIGIBLE_LABELS:
         return f"label {entry.get('screening_label')} is not actioned here"
@@ -377,7 +382,7 @@ def _paper_text(screening_dir, paper_id, record=None) -> str:
     raise ValueError(f"{paper_id}: not in fixtures/papers.json, cannot load its text")
 
 
-def load_intake(screening_dir, key=None, allow_demo=False) -> Intake:
+def load_intake(screening_dir, key=None, allow_demo=False, retry_failed=False) -> Intake:
     """Load one record plus its paper text, refusing anything unsafe to act on."""
     requested = Path(screening_dir)
     s_path = _folder(screening_dir)
@@ -390,9 +395,10 @@ def load_intake(screening_dir, key=None, allow_demo=False) -> Intake:
     if matched_key is None:
         raise ValueError(f"{key}: not ready for KB maintenance (key not in index)")
     entry = index[matched_key]
-    reason = _entry_problem(entry, allow_demo)
+    reason = _entry_problem(entry, allow_demo, retry_failed)
     if reason:
-        raise ValueError(f"{key}: not ready for KB maintenance ({reason})")
+        hint = '; re-run with --retry-failed' if entry.get('processing_status') in RETRYABLE_STATUSES else ''
+        raise ValueError(f"{key}: not ready for KB maintenance ({reason}{hint})")
     paths = [s_path / "outputs" / entry["record_path"], s_path / entry["record_path"]]
     if entry.get("file_path"):
         paths.append(Path(entry["file_path"]))
@@ -402,7 +408,7 @@ def load_intake(screening_dir, key=None, allow_demo=False) -> Intake:
     payload = json.loads(record_path.read_text(encoding="utf-8"))
     record, envelope, data_acquisition, preparation = parse_screening_payload(payload)
     _, current = _index_entry_from_data(payload, record_path, record_path.parent)
-    reason = _entry_problem(current, allow_demo)
+    reason = _entry_problem(current, allow_demo, retry_failed)
     if reason:
         raise ValueError(f"{key}: not ready for KB maintenance ({reason})")
     if record["record_id"] != entry["record_id"]:

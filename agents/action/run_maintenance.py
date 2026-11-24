@@ -360,8 +360,8 @@ def _finish(result, thread_id):
               f"\n  python run_maintenance.py reject {thread_id}")
 
 
-def run_screened(screening_dir, key, allow_demo=False, interactive=False, source_mapping_id=None):
-    item = intake.load_intake(screening_dir, key, allow_demo)
+def run_screened(screening_dir, key, allow_demo=False, interactive=False, source_mapping_id=None, retry_failed=False):
+    item = intake.load_intake(screening_dir, key, allow_demo, retry_failed)
     thread_id = _new_thread(f"kb-{item.record['record_id']}")
     config = _config(thread_id)
     state = {
@@ -466,6 +466,8 @@ def main():
     r.add_argument("--allow-demo", action="store_true")
     r.add_argument('--interactive',action=argparse.BooleanOptionalAction,default=runtime.load()['execution']['interactive'],help='prompt for approval in this process')
     r.add_argument('--source-mapping-id',help='resume a specific verified measurement task from a coverage report')
+    r.add_argument('--retry-failed', action='store_true',
+                   help='re-run a paper whose last action attempt failed (a failed attempt changed nothing in the KB)')
 
     s = sub.add_parser("run")
     s.add_argument("paper")
@@ -513,7 +515,7 @@ def main():
         else:
             ap.error("give a KEY or --all")
         for key in keys:
-            run_screened(a.screening_dir, key, a.allow_demo, a.interactive,a.source_mapping_id)
+            run_screened(a.screening_dir, key, a.allow_demo, a.interactive, a.source_mapping_id, a.retry_failed)
     elif a.command == "run":
         run_standalone(a.paper, a.interactive)
     elif a.command == "review":

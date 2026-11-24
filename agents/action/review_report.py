@@ -106,7 +106,8 @@ def _changed_fields(before, after):
 
 def _actions(doc, decision, run, key, thread, review):
     run_arg = f'desk/runs/{run}'
-    rerun = f"`python run_maintenance.py --screening-dir ../../{run_arg} run-screened {key}`"
+    retry = ' --retry-failed' if decision not in OUTCOMES or decision == 'failed' else ''
+    rerun = f"`python run_maintenance.py --screening-dir ../../{run_arg} run-screened {key}{retry}`"
     if decision == 'review_pending':
         doc.box(f'Read the field sources and sample rows in [{review.name}](action_reviews/{review.name})')
         doc.box(f"Approve: `python run_maintenance.py approve {thread}`")

@@ -158,3 +158,11 @@ def test_successful_application_keeps_its_receipt_when_status_write_fails(ingest
     assert len(database.load_kb()) == 4
     assert list(flow.root.glob('.opkc.csv.applications/*/receipt.json'))
     assert 'recover-application' in capsys.readouterr().out
+
+
+def test_failed_attempt_is_retried_only_when_asked():
+    from agent.intake import _entry_problem
+    entry = {'processing_status': 'kb_agent_failed', 'screening_label': 'DE', 'review_status': 'auto_accepted'}
+    assert _entry_problem(entry) == 'processing_status=kb_agent_failed'
+    assert _entry_problem({**entry, 'processing_status': 'kb_review_pending'}, retry_failed=True)
+    assert _entry_problem(entry, retry_failed=True) in (None, _entry_problem({**entry, 'processing_status': 'screened'}))
