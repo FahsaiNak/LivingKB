@@ -505,6 +505,14 @@ def mark_status(screening_dir, key, record_id, status, stream=None, **extra):
         raise RuntimeError(f"{key}: screening record changed since intake; status not updated")
     path.parent.mkdir(parents=True, exist_ok=True)
 
+    if stream and not entry.get("streams"):
+        # First stream recorded on an entry from before stream tracking: keep its existing proposal as
+        # its own stream, so a pending review is not lost when the paper-level fields are overwritten.
+        legacy = _legacy_streams(entry)
+        for sid in legacy:
+            if sid != stream:
+                entry["streams"] = {sid: {"processing_status": entry.get("processing_status"),
+                                          **{k: v for k, v in entry.items() if k.startswith("kb_")}}}
     entry["processing_status"] = status
     entry.update({f"kb_{k}": v for k, v in extra.items() if v is not None})
     if stream:   # per measurement stream (source mapping): its own status, thread and proposal

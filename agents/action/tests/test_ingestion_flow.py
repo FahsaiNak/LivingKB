@@ -188,3 +188,18 @@ def test_mark_status_records_each_stream(screening_dir):
     intake.mark_status(screening_dir, key, entry['record_id'], 'kb_agent_failed', stream='s2', thread_id='t2')
     streams = intake.load_index(screening_dir)[key]['streams']
     assert streams['s1']['processing_status'] == 'kb_review_pending' and streams['s2']['kb_thread_id'] == 't2'
+
+
+def test_first_stream_on_an_old_entry_keeps_the_pending_proposal(screening_dir, tmp_path):
+    import json
+    from agent import intake
+    index = intake.load_index(screening_dir)
+    key, entry = next(iter(index.items()))
+    old = tmp_path / 'scr-x-a-app1-review_pending.json'
+    old.write_text(json.dumps({'proposal': {'extraction_plan': {'source_mapping_id': 'saliva'}}}))
+    intake.mark_status(screening_dir, key, entry['record_id'], 'kb_review_pending', thread_id='t-saliva',
+                       proposal_path=str(old))
+    intake.mark_status(screening_dir, key, entry['record_id'], 'kb_agent_failed', stream='nasal', thread_id='t-nasal')
+    streams = intake.load_index(screening_dir)[key]['streams']
+    assert streams['saliva']['kb_thread_id'] == 't-saliva' and streams['saliva']['processing_status'] == 'kb_review_pending'
+    assert streams['nasal']['processing_status'] == 'kb_agent_failed'
