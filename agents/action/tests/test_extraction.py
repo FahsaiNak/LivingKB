@@ -406,3 +406,19 @@ def test_serotype_or_variant_column_states_the_pathogen_subtype():
     from agent.extraction import metadata_columns
     assert metadata_columns('PathogenSubtype', ['Study', 'Code', 'Serotype', 'vir']) == ['Serotype']
     assert metadata_columns('PathogenSubtype', ['ID', 'Variant', 'Variant_Imputed']) == ['Variant']
+
+
+def test_paper_calibration_per_cycle_variable():
+    from agent.extraction import cycle_variable, stated_calibration
+    paper = ('This leads to the following formula for the relationship between CN values and viral genome load: '
+             'log10V=11.35−0.25CN where V and CN denote the load. Similarly for saliva: log10V=14.24−0.28Ct here.')
+    assert cycle_variable('Nasal_CN') == 'CN' and cycle_variable('Saliva_Ct') == 'CT'
+    intercept, slope, quote = stated_calibration(paper, 'CN')
+    assert (intercept, slope) == ('11.35', '-0.25') and 'CN values' in quote
+    assert stated_calibration(paper, 'CT')[:2] == ('14.24', '-0.28')
+    assert stated_calibration(paper, 'CQ') is None
+
+
+def test_cn_is_a_ct_unit():
+    from agent.extraction import canonical_value
+    assert canonical_value('Units', 'CN') == 'Ct'

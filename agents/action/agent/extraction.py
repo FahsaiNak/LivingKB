@@ -204,6 +204,35 @@ def stated_detection_limit(paper_text, units):
     return None, [q for qs in found.values() for q in qs]
 
 
+# A paper's linear calibration from a cycle readout to log10 genome load (OPKC convention: values stay raw,
+# the formula goes to GEml_conversion_intercept/slope). Ke2022: 'log10V=11.35-0.25CN', 'log10V=14.24-0.28Ct'.
+_CALIBRATION = re.compile(r'log\s*10\s*\(?\s*V\s*\)?\s*=\s*(-?\d+(?:\.\d+)?)\s*([−–\-+])\s*(\d+(?:\.\d+)?)\s*[·*×]?\s*(Ct|CN|Cq)\b')
+
+
+def cycle_variable(measurement_column, units=''):
+    """The cycle readout a measurement column holds ('Nasal_CN' -> 'CN', 'Saliva_Ct' -> 'CT'), else from Units."""
+    found = re.search(r'(?i)(?:^|[_\s])(ct|cn|cq)(?:$|[_\s])', str(measurement_column or ''))
+    if found:
+        return found.group(1).upper()
+    return 'CT' if canonical_value('Units', units or '') == 'Ct' else None
+
+
+def stated_calibration(paper_text, variable):
+    """(intercept, slope, quote) of the one linear calibration the paper states for this cycle variable, or None."""
+    if not variable:
+        return None
+    found = {}
+    for sentence in re.split(r'(?<=[.!?])\s+', ' '.join((paper_text or '').split())):
+        for m in _CALIBRATION.finditer(sentence):
+            if m.group(4).upper() == variable:
+                slope = float(m.group(3)) * (1 if m.group(2) == '+' else -1)
+                found.setdefault((float(m.group(1)), slope), sentence)
+    if len(found) != 1:
+        return None
+    (intercept, slope), quote = next(iter(found.items()))
+    return numeric_text(number(str(intercept))), numeric_text(number(str(slope))), quote
+
+
 def ceiling_evidence(paper_text, value):
     """Exact paper sentences that state this Ct value means not detected."""
     token = re.compile(r'(?<![\d.])' + re.escape(value) + r'(?:\.0+)?(?![\d.])')
@@ -660,6 +689,12 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
         if row.get('InfectionID') and row.get('GlobalInfectionID'):
             infections.setdefault(row['GlobalIndivID'], {})[row['InfectionID']] = row['GlobalInfectionID']
     skipped_results = []   # indeterminate/inconclusive cells: listed for the curator
+    measured = (plan.fields.get('BiomarkerQuantity').column if plan.fields.get('BiomarkerQuantity') else None) \
+        or (source.get('columns') or {}).get('measurement')
+    calibration = stated_calibration(paper_text, cycle_variable(measured, getattr(plan.fields.get('Units'), 'value', '')))
+    if calibration:
+        warnings.append(f'GEml conversion from the paper\'s calibration: log10 V = {calibration[0]} + ({calibration[1]})·'
+                        f'{cycle_variable(measured)} ({calibration[2][:140]!r}); values stay raw -- confirm before approving')
     units_binding_value = (plan.fields.get('Units').value if plan.fields.get('Units') else None) or ''
     units_value = canonical_value('Units', units_binding_value)
     lod, lod_quote = (stated_detection_limit(paper_text, units_value)
@@ -743,6 +778,11 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                 if value and fields[field]['type'] == 'boolean':
                     value = value.strip().lower()
                 output[field], evidence[field] = value, cell
+            if calibration:
+                for field, value in (('GEml_conversion_intercept', calibration[0]), ('GEml_conversion_slope', calibration[1])):
+                    if field in fields and field not in plan.fields:
+                        output[field] = value
+                        evidence[field] = {'rule': 'stated_calibration', 'quote': calibration[2], 'source_row': index}
             if censor and censor['rule'] == 'non_detect_text':
                 output['BelowLOD'], evidence['BelowLOD'] = 'true', dict(censor)
                 output['LOD_max'], evidence['LOD_max'] = lod, dict(censor)
