@@ -380,12 +380,30 @@ def run_screened(screening_dir, key, allow_demo=False, interactive=False, source
     reports = desk_layout.reports_dir(run_folder)
     if not reports.is_dir():
         reports = run_folder  # preserve legacy status-index placement
-    (reports/f'action_configuration-{thread_id}.json').write_text(json.dumps(state['workflow_configuration'],indent=2)+'\n')
+    record_configuration(reports, state['workflow_configuration'], thread_id)
     result = graph.invoke(state, config)
     if interactive:
         result = _ask_human(result, config)
     _finish(result, thread_id)
     return result
+
+
+def record_configuration(reports, configuration, thread_id):
+    """One reports/action_configuration.json per run: each distinct action configuration once, with
+    the threads that used it (each proposal JSON also keeps its own exact configuration)."""
+    path = Path(reports) / 'action_configuration.json'
+    try:
+        saved = json.loads(path.read_text())['configurations']
+    except (OSError, ValueError, KeyError, TypeError):
+        saved = []
+    entry = next((e for e in saved if e.get('configuration') == configuration), None)
+    if entry is None:
+        entry = {'configuration': configuration, 'threads': []}
+        saved.append(entry)
+    if thread_id not in entry['threads']:
+        entry['threads'].append(thread_id)
+    path.write_text(json.dumps({'configurations': saved}, indent=2) + '\n')
+    return path
 
 
 def run_standalone(paper_path, interactive=False):
