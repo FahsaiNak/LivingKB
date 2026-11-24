@@ -170,12 +170,15 @@ CURRENT DATABASE RECORDS
 {current_records}
 
 SCREENING CONTEXT AND CANDIDATE OPERATIONS / CELL PROVENANCE
+(abbreviated: long entries end in '...[truncated]' and may hold superseded quotes; judge evidence only
+from EXPLICIT SOURCE BINDINGS below, whose quotes are complete and exact)
 {screening_context or '(none)'}
 
 PROPOSED CHANGE
 {json.dumps(proposed)}
 
-EXPLICIT SOURCE BINDINGS (already checked against the full hashed table/paper)
+EXPLICIT SOURCE BINDINGS (complete exact quotes, already checked against the full hashed table/paper;
+a quote is never truncated here, so do not report one as truncated)
 {chr(10).join(bindings) if bindings else '(manual recommendation; inspect supplied evidence)'}
 
 Review the scientific interpretation of these bindings. A direct raw-column
