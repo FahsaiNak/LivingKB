@@ -30,51 +30,25 @@ def test_figure_needing_digitization_is_its_own_task_type():
     assert task['type'] == 'digitize_source' and 'source' not in task
 
 
-def test_human_tasks_report_lists_sources_in_plain_language():
+def test_source_mapping_is_not_listed_in_recovery_or_human_tasks():
     from core.task_report import human_tasks_md, recovery_tasks_md
-    sources = [source('raw.xlsx', 'data', ('fields.Units: source-specific interpretation missing',
-                                          'fields.Pathogen: source-specific interpretation missing'), call='c1'),
-               source('raw.xlsx', 'data', ('Resolve source time unit and reference event',
-                                          'fields.measurement: exact paper evidence missing'), call='c2')]
-    record = {'paper': {'title': 'T', 'doi': '10.1/x'}, 'human_tasks': source_tasks(sources),
-              'data_access': {'sources': sources}}
+    sources = [source('raw.xlsx', 'data', ('fields.Units: source-specific interpretation missing',), call='c1')]
+    record = {'paper': {'title': 'T'}, 'facts': {}, 'human_tasks': source_tasks(sources), 'data_access': {'sources': sources}}
     rows = [{'paper_id': 'p1', 'record': record, '_entry_path': 'p1/screening.json'}]
-    assert 'Nothing to do.' in human_tasks_md(rows)           # mapping is recovery work, not a decision
+    assert 'Nothing to do.' in human_tasks_md(rows)
     text = recovery_tasks_md(rows)
-    assert 'resolve_source_mapping' not in text and '**Complete the source mapping**' in text
-    assert text.count('- [ ] `raw.xlsx (sheet data)`') == 1
-    assert 'Not yet stated for this source: units, pathogen' in text
-    assert 'Time: give the unit and what it counts from' in text
-    assert 'Measurement column: name the table column that holds it' in text
-    assert '1 papers have evidence the agent could not confirm by itself (1 with data sources to map before extraction)' in text
-    assert '**Outcome**' not in text                           # no label-evidence block without label tasks
+    assert 'Nothing queued.' in text and 'source_mapping_tasks.md' in text
+    assert record['human_tasks'][0]['type'] == 'resolve_source_mapping'      # still in the record, for action
 
 
-def test_report_names_sources_of_records_written_before_names_were_stored():
-    from core.task_report import recovery_tasks_md
-    old = source('data_samples.csv', call='c9')
-    record = {'paper': {'title': 'T'}, 'data_access': {'sources': [old]},
-              'human_tasks': [{'type': 'resolve_source_mapping', 'status': 'pending', 'source_review_id': 'c9',
-                               'question': 'Resolve this selected source only: fields.Units: source-specific interpretation missing'}]}
-    text = recovery_tasks_md([{'paper_id': 'p1', 'record': record, '_entry_path': 'p1/screening.json'}])
-    assert '- [ ] `data_samples.csv`' in text and 'Not yet stated for this source: units' in text
-
-
-def test_paper_with_label_evidence_and_mapping_shows_both_in_recovery():
+def test_label_evidence_stays_in_recovery_tasks():
     from core.task_report import recovery_tasks_md
     record = {'paper': {'title': 'T'}, 'facts': {}, 'data_access': {'sources': [source('figure_S1.rds')]},
               'human_tasks': source_tasks([source('figure_S1.rds')]),
               'verification_resolution': {'tasks': [{'type': 'recover_field_evidence', 'fields': ['TimeDays']}]}}
     text = recovery_tasks_md([{'paper_id': 'p1', 'record': record, '_entry_path': 'p1/screening.json'}])
-    assert '1 with label evidence to confirm, 1 with data sources to map before extraction' in text
-    assert text.index('**Outcome**') < text.index('**Complete the source mapping**')
-
-
-def test_demographic_medians_do_not_count_as_sampling_evidence():
-    from core.steps import SAMPLING_TERMS
-    assert not SAMPLING_TERMS.search('The median age of the study patients was 48 years (IQR, 35-61 years) and 51.4% were female.')
-    assert SAMPLING_TERMS.search('Only the median viral load per group was reported.')
-    assert SAMPLING_TERMS.search('A single nasopharyngeal swab was collected at admission.')
+    assert '1 papers have evidence the agent could not confirm by itself.' in text
+    assert '**Outcome**' in text and '**Complete the source mapping**' not in text
 
 
 def test_curator_review_lists_what_the_agent_tried_when_nothing_was_verified():

@@ -412,23 +412,20 @@ def _recovery_task(doc, rec, task):
 
 
 def recovery_tasks_md(rows, checked=frozenset(), run_name=''):
-    sections, label_papers, mapping_papers = [], 0, 0
+    # Source mapping is not listed here: action's Mapper repairs needs_mapping sources from
+    # screening.json, and action reports the ones it could not fix (reports/source_mapping_tasks.md).
+    sections = []
     for i, row in enumerate(rows):
         rec = row.get('record') or {}
         tasks = (rec.get('verification_resolution') or {}).get('tasks') or []
-        mapping = [t for t in rec.get('human_tasks') or [] if t['type'] in SOURCE_TASKS]
-        if tasks or mapping:
-            kinds = sorted({t['type'].replace('_', ' ') for t in tasks} | {TASK_NAMES[t['type']] for t in mapping})
+        if tasks:
+            kinds = sorted({t['type'].replace('_', ' ') for t in tasks})
             sections.append((row.get('paper_id') or f'{i:03d}', row, ', '.join(kinds)))
-            label_papers += bool(tasks); mapping_papers += bool(mapping)
     doc = _Doc(checked)
-    parts = ([f'{label_papers} with label evidence to confirm'] if label_papers else []) + \
-            ([f'{mapping_papers} with data sources to map before extraction'] if mapping_papers else [])
     doc.add(f"# Verification recovery{f': {run_name}' if run_name else ''}", '',
-            f"{len(sections)} papers have evidence the agent could not confirm by itself"
-            + (f" ({', '.join(parts)})" if parts else '') + '.', '',
+            f"{len(sections)} papers have evidence the agent could not confirm by itself.", '',
             '> These tasks are queued: no recovery worker or human approval is implied.',
-            '> Source mapping does not change a paper\'s label; action extracts a source once it is mapped.',
+            '> Data sources that still need mapping are reported by action in `source_mapping_tasks.md`.',
             '> Tick a box (`[x]`) as you finish it; ticks are kept when the run regenerates this file.', '')
     if not sections:
         doc.add('Nothing queued.')
@@ -451,11 +448,6 @@ def recovery_tasks_md(rows, checked=frozenset(), run_name=''):
                 doc.box('Evidence found: send to curator review to decide the label (none proposed yet)')
             doc.box('A check fails: send to curator review with what was found')
             doc.add('')
-        mapping = [t for t in rec.get('human_tasks') or [] if t['type'] in SOURCE_TASKS]
-        for kind in SOURCE_TASKS:
-            if any(t['type'] == kind for t in mapping):
-                _source_tasks(doc, kind, [t for t in mapping if t['type'] == kind], rec)
-                doc.add('')
     return doc.text()
 
 

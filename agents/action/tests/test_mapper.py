@@ -127,3 +127,22 @@ def test_raw_load_tables_are_extracted_before_derived_ones():
     baker = [src('IAV RT-qPCR Ct', 'x.xlsx', n=40), src('IAV RT-qPCR Ct', 'y.xlsx', n=400)]
     assert max(baker, key=source_rank) is baker[1]                                     # more observations first
     assert max([src('Ct', 'a.csv', ready=False, n=999), src('Ct', 'b.csv', n=5)], key=source_rank)['file'] == 'b.csv'
+
+
+def test_unmapped_sources_are_reported_and_removed_once_mapped(tmp_path):
+    import json
+    import run_maintenance
+    (tmp_path / 'reports').mkdir()
+    source = {'source_mapping_id': 'm1', 'file': 'p/data/x-raw.csv', 'sheet': None,
+              'extraction_readiness': {'status': 'needs_mapping', 'issues': ['fields.AssayType: quote does not state the value']},
+              'mapping_amendment': {'status': 'needs_mapping', 'method': 'unchanged',
+                                    'issues_after': ['fields.AssayType: quote does not state the value']}}
+    result = {'screening_dir': str(tmp_path), 'screening_key': '10.1/x', 'status': 'failed',
+              'planning_context': {'active_source_index': 0, 'sources': [source]}}
+    assert run_maintenance.record_mapping_task(result) == '10.1/x|m1'
+    text = (tmp_path / 'reports/source_mapping_tasks.md').read_text()
+    assert '1 selected data sources could not be mapped' in text and 'quote does not state the value' in text
+    assert '--source-mapping-id' in text
+    source['extraction_readiness'] = {'status': 'ready', 'issues': []}
+    run_maintenance.record_mapping_task(result)
+    assert json.loads((tmp_path / 'reports/source_mapping_tasks.json').read_text()) == {}

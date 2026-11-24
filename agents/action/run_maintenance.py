@@ -198,9 +198,57 @@ def _record_status(result, thread_id):
     print(f"Index: {key} -> {status}")
 
 
+def record_mapping_task(result):
+    """Keep reports/source_mapping_tasks.md in the screening run current: list the selected source when the
+    Mapper could not make it ready, remove it once it is mapped. This is where a curator is needed."""
+    from maintain_graph import mapping_amendment
+    screening_dir, key = result.get('screening_dir'), result.get('screening_key')
+    known = result.get('planning_context') or {}
+    sources = known.get('sources') or []
+    index = known.get('active_source_index', 0)
+    if not (screening_dir and key and 0 <= index < len(sources)):
+        return None
+    source = sources[index]
+    amendment = mapping_amendment(result) or {}
+    reports = Path(screening_dir) / 'reports'
+    store_path = reports / 'source_mapping_tasks.json'
+    try:
+        store = json.loads(store_path.read_text())
+    except (OSError, ValueError):
+        store = {}
+    entry_key = f"{key}|{source.get('source_mapping_id')}"
+    ready = (source.get('extraction_readiness') or {}).get('status') == 'ready'
+    if ready:
+        store.pop(entry_key, None)
+    else:
+        store[entry_key] = {'paper': key, 'source_mapping_id': source.get('source_mapping_id'),
+                            'file': (source.get('file') or '').rsplit('/', 1)[-1], 'sheet': source.get('sheet'),
+                            'open_issues': amendment.get('issues_after') or (source.get('extraction_readiness') or {}).get('issues', []),
+                            'mapper': amendment.get('method') or amendment.get('status') or 'not run',
+                            'action_status': result.get('status') or ('awaiting review' if result.get('__interrupt__') else None)}
+    reports.mkdir(parents=True, exist_ok=True)
+    store_path.write_text(json.dumps(store, indent=2) + '\n')
+    lines = ['# Source mapping tasks', '',
+             f'{len(store)} selected data sources could not be mapped automatically by action (the Mapper ran first).', '',
+             '> Fix the evidence for each listed issue, then re-run action for that source:',
+             '> `python run_maintenance.py --screening-dir <run> run-screened <paper> --source-mapping-id <id>`', '']
+    for item in store.values():
+        where = item['file'] + (f" [{item['sheet']}]" if item.get('sheet') else '')
+        lines += [f"## {item['paper']} · `{where}`", '', f"- source mapping id: `{item['source_mapping_id']}`",
+                  f"- Mapper: {item['mapper']}; action: {item['action_status']}", '- still open:']
+        lines += [f'  - {issue}' for issue in item['open_issues']] or ['  - (none recorded)']
+        lines.append('')
+    (reports / 'source_mapping_tasks.md').write_text('\n'.join(lines).rstrip() + '\n')
+    return entry_key
+
+
 def _finish(result, thread_id):
     print_result(result)
     _record_status(result, thread_id)
+    try:
+        record_mapping_task(result)
+    except (OSError, ValueError, KeyError) as exc:
+        print('source mapping task report not updated:', exc)
     if result.get("__interrupt__"):
         print(f"\nPaused for review. Resume with:\n  python run_maintenance.py approve {thread_id}"
               f"\n  python run_maintenance.py reject {thread_id}")
