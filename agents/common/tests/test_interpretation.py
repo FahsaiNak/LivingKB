@@ -169,3 +169,12 @@ def test_snapping_never_quotes_the_reference_list():
     c = repair_context(); c['bindings'] = {'Biomarker': {'value': 'pathogen load', 'quote': 'x' * 20, 'scope': 'current_cohort'}}
     fixed, snapped = snap_binding_quotes(c, paper)
     assert 'SavelaES' not in fixed['bindings']['Biomarker']['quote'] and snapped == []
+
+
+def test_figure_alignment_is_not_a_time_anchor():
+    from agents.common.interpretation import assess, repair_quotes
+    paper = PAPER + " For each person, the points were shifted horizontally so that the peak sits at day 0."
+    c = context(); c.update(time_anchor='day 0', time_quote='For each person, the points were shifted horizontally so that the peak sits at day 0.')
+    assert any('figure was aligned' in i for i in assess(c, {}, paper)['issues'])
+    fixed, items = repair_quotes(c, paper, {'time': 'TestDateIndex'})
+    assert fixed['time_anchor'] == 'unstated' and fixed['time_quote'] == 'TestDateIndex' and 'time basis' in items

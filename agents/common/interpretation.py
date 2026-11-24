@@ -30,6 +30,9 @@ CONTEXT_SCHEMA = {
                  'time_unit','time_anchor','time_quote','raw_scale','raw_units','issues']}
 
 
+# How a plot was drawn ('points were shifted so the peak sits at day 0') is not the data's time anchor.
+FIGURE_ALIGNMENT = re.compile(r'(?i)\b(?:shifted|aligned|re-?centred|re-?centered|plotted|for (?:display|visuali[sz]ation))\b')
+
 # The paper never says what a time column counts from (e.g. TestDateIndex): kept as stated, not guessed.
 UNSTATED_ANCHOR = 'unstated'
 
@@ -175,6 +178,8 @@ def assess(context, source, paper, aliases=None):
             issues.append(f'fields.{field}: quote does not state the value')
     header_time = context.get('time_quote_source')=='table_header' and context['time_quote']==(source.get('columns') or {}).get('time')
     unstated = context['time_anchor'].strip().casefold() == UNSTATED_ANCHOR
+    if not unstated and FIGURE_ALIGNMENT.search(context.get('time_quote') or ''):
+        issues.append('time_anchor: the time quote describes how a figure was aligned or drawn, not the data column')
     if context['time_unit']=='unknown' or not context['time_anchor'].strip() or not (header_time or exact(context['time_quote'],paper)):
         issues.append('Resolve source time unit and reference event')
     elif unstated and not header_time:
@@ -284,11 +289,14 @@ def snap_time_quote(context, paper, time_column=None):
     with none, fall back to the 'unstated' anchor on the raw time column header. Returns (context, snapped)."""
     anchor = (context or {}).get('time_anchor') or ''
     quote = (context or {}).get('time_quote') or ''
-    if not anchor.strip() or anchor.strip().casefold() == UNSTATED_ANCHOR or _states(anchor, quote):
+    if not anchor.strip() or anchor.strip().casefold() == UNSTATED_ANCHOR or (_states(anchor, quote)
+                                                                             and not FIGURE_ALIGNMENT.search(quote)):
         return context, False
     wanted = _words(anchor) - _STOP
     best, best_overlap = None, 1
     for match in _TIME_PHRASE.finditer(paper or ''):
+        if FIGURE_ALIGNMENT.search(paper[max(0, match.start() - 200):match.end()]):
+            continue
         event = re.split(r'\d|(?<=[a-z])(?=[A-Z])', match.group(3))[0].strip(' ,')
         overlap = len((_words(event) - _STOP) & wanted)
         if overlap > best_overlap and len(event) >= 4:

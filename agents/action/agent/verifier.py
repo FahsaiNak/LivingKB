@@ -112,6 +112,9 @@ APPROVED_DECISIONS = """CODE-MADE AND CURATOR-APPROVED DECISIONS (report as warn
 - Time reference event recorded as 'unstated' with the raw time column header as evidence when the
   paper never says what the column counts from. TimeDays then keeps the raw column values; do not
   demand a shift or conversion that the paper does not give for the data column.
+- KB convention: Biomarker is 'pathogen load' for any pathogen measurement (RNA copies, Ct/Cq,
+  titre, antigen); Units says which scale (e.g. Ct). A Ct column with Biomarker 'pathogen load' and
+  Units 'Ct' is correct, not a contradiction.
 - Sentences describing how a FIGURE was aligned or drawn (e.g. points shifted so a peak sits at
   day 0) describe the plot, not the data column; they are not a conversion for the table values.
 - Same-time repeat tests without a source sample column are kept as separate observations with a
