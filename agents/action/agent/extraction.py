@@ -267,6 +267,17 @@ def unit_from_date_header(plan, day_offsets=False):
             and (bool(re.search(r'(?i)date|day', plan.time_quote or '')) or day_offsets))
 
 
+_HEADER_UNITS = {'days': r'days?|dpi|dpe|study_?day', 'hours': r'hours?|hrs?|hpi', 'weeks': r'weeks?|wks?',
+                 'minutes': r'minutes?|mins?'}
+
+
+def header_names_unit(header, unit):
+    """The verified raw time column's own header states the unit ('day', 'days_post', 'hpi')."""
+    words = re.split(r'[^a-z]+', str(header or '').lower())
+    pattern = _HEADER_UNITS.get(unit)
+    return bool(pattern) and any(re.fullmatch(pattern, w) for w in words if w)
+
+
 DAY_OFFSET_RANGE = (-60, 400)   # plausible days relative to an infection-related event
 
 
@@ -376,7 +387,7 @@ def mapping_problems(plan, header, source, paper_text, fields, day_offsets=False
     elif not plan.time_anchor.strip() or not _contains(plan.time_anchor, time_evidence):
         errors.append('time_anchor: reference event lacks exact source evidence in time_quote.')
     if not (_contains(plan.time_unit, time_evidence) or _contains(plan.time_unit.rstrip('s'), time_evidence)
-            or unit_from_date_header(plan, day_offsets)):
+            or unit_from_date_header(plan, day_offsets) or header_names_unit(columns.get('time'), plan.time_unit)):
         errors.append(f'time_unit: RAW source unit {plan.time_unit!r} lacks source evidence in time_quote. Select the actual unit, not canonical output days; code converts time.')
     if plan.identifier_cleanup != 'none':
         try:
@@ -813,6 +824,11 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
         basis = 'the time column header' if re.search(r'(?i)date|day', plan.time_quote or '') else 'day-offset values in'
         warnings.append(f"time unit 'days' inferred from {basis} {plan.time_quote!r}; the paper does "
                         'not state it -- confirm before approving')
+    time_header = (source.get('columns') or {}).get('time')
+    if (not unit_from_date_header(plan, day_offsets) and header_names_unit(time_header, plan.time_unit)
+            and not (_contains(plan.time_unit, plan.time_quote) or _contains(plan.time_unit.rstrip('s'), plan.time_quote))):
+        warnings.append(f"time unit {plan.time_unit!r} taken from the raw time column header {time_header!r}; the time "
+                        'quote does not state it -- confirm before approving')
     if plan.time_anchor.strip().casefold() == 'unstated':
         warnings.append(f'time reference event not stated in the paper; TimeDays keeps the raw {plan.time_quote!r} values')
     change = source.get('time_column_change')

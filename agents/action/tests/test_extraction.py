@@ -393,3 +393,10 @@ def test_not_detected_without_a_stated_lod_is_an_error(extraction_case):
     _table(extraction_case, b'id,hours,load\na,0,Not Detected\na,24,15000\nb,0,22\nb,24,25\n')
     with pytest.raises(ValueError, match='states no single detection limit'):
         run(extraction_case)
+
+
+def test_time_header_states_the_unit():
+    from agent.extraction import header_names_unit
+    assert header_names_unit('day', 'days') and header_names_unit('Days Post-Enrollment', 'days')
+    assert header_names_unit('hpi', 'hours') and not header_names_unit('day', 'hours')
+    assert not header_names_unit('TestDateIndex', 'days')   # handled, with a warning, by unit_from_date_header
