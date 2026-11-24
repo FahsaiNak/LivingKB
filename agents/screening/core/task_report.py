@@ -253,11 +253,61 @@ def _fields(reason):
     return ', '.join(f"`{FACT_NAMES.get(f, f)}`" for f in reason.get('facts') or []) or 'the listed facts'
 
 
+def _stored_name(file):
+    return re.sub(r'^[0-9a-f]{64}-', '', str(file or '').rsplit('/', 1)[-1])
+
+
+MAX_TRIED_LINES = 8
+
+
+def _what_the_agent_tried(doc, rec):
+    """For a paper with no verified data source: which downloaded files/sheets the Locator looked at,
+    why each verification failed, which sheets it judged irrelevant, and whether the preview budget
+    ran out -- so a curator can see in a minute whether the data are actually there."""
+    sources = (rec.get('data_access') or {}).get('sources') or []
+    if sources:
+        return
+    inspection = rec.get('inspection') or {}
+    log = rec.get('tool_log') or []
+    lines = []
+    previews = [p for p in inspection.get('previews') or [] if p.get('file')]
+    if previews:
+        shown = sorted({_stored_name(p['file']) + (f" [{p['sheet']}]" if p.get('sheet') else '') for p in previews})
+        lines.append('Previewed: ' + ', '.join(shown[:MAX_TRIED_LINES]) + (' …' if len(shown) > MAX_TRIED_LINES else ''))
+    failures = {}
+    for call in log:
+        if call.get('tool') != 'verify_data_access':
+            continue
+        result, args = call.get('result') or {}, call.get('args') or {}
+        if result.get('status') in ('verified', 'source_verified'):
+            continue
+        where = _stored_name(args.get('file')) or args.get('table') or args.get('figure') or args.get('url') or 'source'
+        if args.get('sheet'):
+            where += f" [{args['sheet']}]"
+        reason = re.sub(r'\s*\(.*', '', _clean(result.get('reason') or result.get('error') or 'not verified'))
+        failures.setdefault((where, reason), 0)
+        failures[(where, reason)] += 1
+    for (where, reason), n in list(failures.items())[:MAX_TRIED_LINES]:
+        lines.append(f"Verification failed for `{where}`: {reason}" + (f" (×{n})" if n > 1 else ''))
+    for item in [x for x in inspection.get('inventory') or [] if x.get('status') == 'irrelevant'][:MAX_TRIED_LINES]:
+        where = (_stored_name(item.get('file')) or ' in '.join(_clean(item[k]) for k in ('figure', 'table', 'section')
+                                                               if item.get(k)) or 'source')
+        where += f" [{item['sheet']}]" if item.get('sheet') else ''
+        why = _clean(item.get('reason') or item.get('relevance_reason') or '', 140)
+        lines.append(f"Judged irrelevant: `{where}`" + (f" — {why}" if why else ''))
+    budget = [x for x in inspection.get('inventory') or [] if x.get('status') == 'budget_limited']
+    if inspection.get('status') == 'budget_limited' and budget:
+        lines.append(f'Preview budget ran out: {len(budget)} downloaded sources were never opened')
+    if lines:
+        doc.add('**What the agent tried** (no data source was verified)', '', *[f'- {line}' for line in lines], '')
+
+
 def _curator_review(doc, rec):
     reasons = rec.get('review_reasons') or [{'detail': r} for r in (rec.get('review') or {}).get('reasons') or []]
     if reasons:
         doc.add('**Why it needs you**', '', *[f"- {_clean(r.get('detail'))}" for r in reasons], '')
     _facts(doc, rec)
+    _what_the_agent_tried(doc, rec)
     doc.add('**Actions**', '')
     seen = set()
     for reason in reasons:

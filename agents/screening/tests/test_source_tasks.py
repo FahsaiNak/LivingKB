@@ -75,3 +75,25 @@ def test_demographic_medians_do_not_count_as_sampling_evidence():
     assert not SAMPLING_TERMS.search('The median age of the study patients was 48 years (IQR, 35-61 years) and 51.4% were female.')
     assert SAMPLING_TERMS.search('Only the median viral load per group was reported.')
     assert SAMPLING_TERMS.search('A single nasopharyngeal swab was collected at admission.')
+
+
+def test_curator_review_lists_what_the_agent_tried_when_nothing_was_verified():
+    from core.task_report import human_tasks_md
+    sha = 'cd' * 32
+    record = {'paper': {'title': 'T'}, 'facts': {}, 'data_access': {'sources': []},
+              'human_tasks': [{'type': 'curator_review', 'status': 'pending', 'question': 'q'}],
+              'review': {'reasons': ['uncertain eligibility, data or access; decision remains pending']},
+              'inspection': {'status': 'budget_limited',
+                             'previews': [{'file': f'p/data/{sha}-source.xlsx', 'sheet': 'Fig_4b'}],
+                             'inventory': [{'status': 'irrelevant', 'section': 'Results', 'figure': 'Figure 2',
+                                            'reason': 'clinical scores only'},
+                                           {'status': 'budget_limited', 'file': f'p/data/{sha}-other.csv'}]},
+              'tool_log': [{'id': 'locator-inspect-5', 'tool': 'verify_data_access',
+                            'args': {'file': f'p/data/{sha}-source.xlsx', 'sheet': 'Fig_4b'},
+                            'result': {'status': 'unverified', 'reason': 'individual, time and measurement must be distinct columns'}}] * 2}
+    text = human_tasks_md([{'paper_id': 'p1', 'record': record, '_entry_path': 'p1/screening.json'}])
+    assert '**What the agent tried** (no data source was verified)' in text
+    assert 'Previewed: source.xlsx [Fig_4b]' in text
+    assert 'Verification failed for `source.xlsx [Fig_4b]`: individual, time and measurement must be distinct columns (×2)' in text
+    assert 'Judged irrelevant: `Figure 2 in Results` — clinical scores only' in text
+    assert 'Preview budget ran out: 1 downloaded sources were never opened' in text
