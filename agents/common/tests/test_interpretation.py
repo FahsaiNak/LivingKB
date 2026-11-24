@@ -160,3 +160,12 @@ def test_snapping_prefers_a_sentence_over_a_heading():
     c = repair_context(); c['bindings'] = {'Biomarker': {'value': 'pathogen load', 'quote': 'x' * 20, 'scope': 'current_cohort'}}
     fixed, _ = snap_binding_quotes(c, paper)
     assert fixed['bindings']['Biomarker']['quote'].startswith('Viral genome load in saliva was measured')
+
+
+def test_snapping_never_quotes_the_reference_list():
+    from agents.common.interpretation import snap_binding_quotes
+    paper = ('Saliva samples were collected daily from each participant.\n\n## References\n\n'
+             'SavelaES SARS-CoV-2 is detectable using sensitive RNA saliva testing days before viral load reaches detection.')
+    c = repair_context(); c['bindings'] = {'Biomarker': {'value': 'pathogen load', 'quote': 'x' * 20, 'scope': 'current_cohort'}}
+    fixed, snapped = snap_binding_quotes(c, paper)
+    assert 'SavelaES' not in fixed['bindings']['Biomarker']['quote'] and snapped == []

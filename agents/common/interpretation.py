@@ -196,9 +196,17 @@ _SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[\"'(\[]?[A-Z0-9])")
 _NEGATED = re.compile(r'(?i)\b(?:not|no|non|without|never|neither|nor|except|excluding)\b')
 
 
+# Back matter never states this study's own measurements; citations there contain assay and load terms.
+_BACK_MATTER = re.compile(r'(?im)^\s*#{1,6}\s*(?:references?|bibliography|literature cited|acknowledge?ments?|'
+                          r'author contributions?|competing interests?|funding|supplementary references?)\b')
+
+
 def paper_sentences(text):
-    """Sentences of the paper text, markdown markers removed (verbatim otherwise)."""
-    for line in (text or '').splitlines():
+    """Sentences of the paper text before its back matter (references, acknowledgements...), markdown markers
+    removed (verbatim otherwise)."""
+    match = _BACK_MATTER.search(text or '')
+    text = (text or '')[:match.start()] if match else (text or '')
+    for line in text.splitlines():
         line = re.sub(r"^\s*(?:#{1,6}\s+|[-*>]\s+|\d+\.\s+)", "", line).replace('**', '').strip()
         if line:
             yield from (x.strip() for x in _SENTENCE_END.split(line) if x.strip())
