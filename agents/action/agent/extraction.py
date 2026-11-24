@@ -399,7 +399,8 @@ def mapping_problems(plan, header, source, paper_text, fields, day_offsets=False
         for value, mapped in binding.value_map.items():
             # Assay-target codes ('ct_n_gene') are table codes: only the paper's target name must be quoted.
             raw_ok = field in CATEGORY_MAP_FIELDS or _contains(value, binding.quote)
-            if not raw_ok or (mapped and not _contains(mapped, binding.quote)):
+            unchanged = field in CATEGORY_MAP_FIELDS and mapped == value   # a code kept as it is
+            if not raw_ok or (mapped and not unchanged and not _contains(mapped, binding.quote)):
                 errors.append(f'{path}.value_map: category mapping {value!r} to {mapped!r} lacks source evidence.')
         if (binding.scale, binding.offset) != ('1', '0'):
             if fields[field]['type'] != 'number' or field == 'TimeDays':

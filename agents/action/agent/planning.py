@@ -182,6 +182,30 @@ DISTINCTION_SYSTEM = (
     'e.g. duplicate swabs). Answer only with the choice per column.')
 
 
+_NOT_TARGETS = {'ct', 'cq', 'cn', 'rt', 'pcr', 'qpcr', 'dna', 'rna', 'sars', 'cov', 'the', 'and', 'or'}
+
+
+def target_names(codes, paper):
+    """({code: target name}, quote) for gene-target codes that CONTAIN a target the paper names in one
+    sentence about genes/targets ('ORF1ab, N, and S gene Ct values were used' -> ct_n_gene: N, ct_s_gene: S).
+    Codes containing no named target ('ct_value') are kept as they are."""
+    from agents.common.interpretation import paper_sentences
+    for sentence in paper_sentences(paper or ''):
+        if not re.search(r'(?i)\bgenes?\b|\btargets?\b', sentence):
+            continue
+        names = [t for t in re.findall(r'\b([A-Z][A-Za-z0-9]{0,6})\b', sentence) if t.casefold() not in _NOT_TARGETS]
+        if len(set(names)) < 2:
+            continue
+        mapping = {}
+        for code in codes:
+            parts = {x for x in re.split(r'[^a-z0-9]+', str(code).casefold()) if x}
+            hits = [n for n in dict.fromkeys(names) if n.casefold() in parts]
+            mapping[code] = hits[0] if len(hits) == 1 else code
+        if any(mapping[c] != c for c in codes):
+            return mapping, sentence
+    return {}, ''
+
+
 def choose_row_distinctions(columns, measurement, pathogen, complete):
     """Ask the Mapper's model which KB field each distinguishing column records. Returns {column: field}."""
     from agents.common import pathogens
@@ -400,6 +424,11 @@ def build_context(state):
                     complete = state.get('mapper_complete') or _mapper_complete()
                     pathogen = ((candidate['extraction_context'].get('bindings') or {}).get('Pathogen') or {}).get('value')
                     candidate['row_distinctions'] = choose_row_distinctions(distinct, columns.get('measurement'), pathogen, complete)
+                    for d in distinct:   # gene-target codes the paper names: mapped, with its sentence as evidence
+                        if candidate['row_distinctions'].get(d['column']) == 'AssayTargets':
+                            mapping, quote = target_names(d['values'], state.get('paper_text') or '')
+                            if mapping:
+                                candidate.setdefault('category_maps', {})[d['column']] = {'map': mapping, 'quote': quote}
                 except Exception as exc:   # no choice: extraction reports the repeats as before
                     candidate['row_distinctions'] = {}
                     candidate['row_distinctions_error'] = f'{type(exc).__name__}: {exc}'
@@ -491,7 +520,8 @@ def prefill(proposal, context):
         elif field not in fields or fields[field].column is None:
             # The column states this KB field per row; it replaces a paper-wide constant for the same field
             # (Wongnak2024: Swab_ID 'Left_tonsil_1' as SampleSource, more specific than 'oropharyngeal swab').
-            fields[field] = FieldBinding(column=column)
+            category = (source.get('category_maps') or {}).get(column) or {}
+            fields[field] = FieldBinding(column=column, value_map=category.get('map') or {}, quote=category.get('quote') or '')
     if source.get('layout') == 'wide':
         # A wide table's IDs and values come only from its individual columns: drop IndivID/quantity
         # bindings a model copied from screening's '(each column is an individual): ...' marker.

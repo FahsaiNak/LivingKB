@@ -428,3 +428,12 @@ def test_unconverted_values_keep_their_raw_units():
     converted = {'Units': FieldBinding(value='copies/mL', quote='q'), 'BiomarkerQuantity': FieldBinding(column='vir', transform='log10')}
     _units_follow_raw(converted, {'raw_units': 'log10 copies per mL'}, context)
     assert converted['Units'].value == 'copies/mL'   # a declared conversion is left to its own checks
+
+
+def test_target_codes_map_only_when_they_contain_a_named_target():
+    from agent.planning import target_names
+    paper = 'Viral RNA was extracted. ORF1ab, N, and S gene Ct values were used for this analysis.'
+    mapping, quote = target_names(['ct_value', 'ct_n_gene', 'ct_s_gene'], paper)
+    assert mapping == {'ct_value': 'ct_value', 'ct_n_gene': 'N', 'ct_s_gene': 'S'}
+    assert quote.startswith('ORF1ab, N, and S gene')
+    assert target_names(['Dry', 'VTM'], paper) == ({}, '')
