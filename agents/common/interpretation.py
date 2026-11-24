@@ -204,6 +204,15 @@ def paper_sentences(text):
             yield from (x.strip() for x in _SENTENCE_END.split(line) if x.strip())
 
 
+_VERB = re.compile(r'(?i)\b(?:was|were|is|are|been|measured|performed|used|collected|tested|quantified|obtained|'
+                   r'assessed|determined|analy[sz]ed|detected|recorded|reported|sampled|confirmed)\b')
+
+
+def _is_sentence(text):
+    """A full sentence (long enough and with a verb), not a heading, label or caption fragment."""
+    return len(text) >= 40 and bool(_VERB.search(text))
+
+
 def _words(text):
     return set(re.findall(r'[a-z0-9]{3,}', (text or '').casefold()))
 
@@ -249,7 +258,8 @@ def snap_binding_quotes(context, paper, aliases=None):
         if not candidates:
             bindings[field] = binding
             continue
-        best = max(candidates, key=lambda x: (len(_words(x) & target), -len(x)))
+        # A real sentence beats a heading or label ('Viral genome load calibration – saliva samples').
+        best = max(candidates, key=lambda x: (_is_sentence(x), len(_words(x) & target), min(len(x), 300)))
         bindings[field] = {**binding, 'quote': best}
         snapped.append(field)
     return {**context, 'bindings': bindings}, snapped

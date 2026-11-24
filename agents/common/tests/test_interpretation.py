@@ -152,3 +152,11 @@ def test_repair_never_uses_a_negated_sentence():
     c = repair_context(); c['bindings'] = {'IndivSpecies': {'value': 'Human', 'quote': 'x' * 20, 'scope': 'current_cohort'}}
     fixed, _ = snap_binding_quotes(c, REPAIR_PAPER)
     assert 'not tested' not in fixed['bindings']['IndivSpecies']['quote']
+
+
+def test_snapping_prefers_a_sentence_over_a_heading():
+    from agents.common.interpretation import snap_binding_quotes
+    paper = 'Viral genome load calibration - saliva samples\n\nViral genome load in saliva was measured daily for each participant.'
+    c = repair_context(); c['bindings'] = {'Biomarker': {'value': 'pathogen load', 'quote': 'x' * 20, 'scope': 'current_cohort'}}
+    fixed, _ = snap_binding_quotes(c, paper)
+    assert fixed['bindings']['Biomarker']['quote'].startswith('Viral genome load in saliva was measured')

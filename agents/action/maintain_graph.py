@@ -1,4 +1,5 @@
 import json
+import re
 import os
 import sqlite3
 import uuid
@@ -441,6 +442,7 @@ def verification_node(state: AgentState):
         from agent.models import VerificationResult
         result = VerificationResult(approved=False, errors=[f'Verifier returned no usable output ({type(exc).__name__}); '
                                                             'the proposal is not verified'])
+    result = downgrade_restated_errors(result, state['validation'].warnings if state.get('validation') else [])
     if result.approved and result.errors:
         result=result.model_copy(update={'approved':False,'warnings':result.warnings+
             ['Verifier returned approval with errors; treated as unapproved']})
@@ -499,6 +501,35 @@ def route_after_human(state: AgentState):
 # ==========================================================
 # APPLY / TERMINAL NODES
 # ==========================================================
+
+# Curator-approved decisions (see verifier.APPROVED_DECISIONS). Verifier models restate them as errors
+# despite the instructions; code enforces that they stay warnings for the human review.
+# Narrow on purpose: an objection to a WRONG anchor (e.g. a vaccine-dose sentence) must still block.
+_APPROVED_DECISION = re.compile(
+    r"(?i)\bunstated\b|(?:days?|unit)[^.]{0,60}\binferred\b|\binferred\b[^.]{0,60}\b(?:days?|unit)|"
+    r"day-offset|same-time|sequence sampleid")
+_SIGNIFICANT = re.compile(r"[a-z0-9]{4,}")
+
+
+def downgrade_restated_errors(result, report_warnings):
+    """Move verifier errors that only restate a report warning or an approved decision to warnings.
+
+    An error is a restatement when it matches an approved-decision pattern or shares most of its
+    significant words with a warning the extraction report already gives the reviewer. If nothing
+    else remains, the plan is treated as approved; real objections still block."""
+    if not result.errors:
+        return result
+    warned = [set(_SIGNIFICANT.findall(w.casefold())) for w in report_warnings]
+    keep, moved = [], []
+    for error in result.errors:
+        words = set(_SIGNIFICANT.findall(error.casefold()))
+        restates = any(len(words & w) >= max(4, 0.5 * len(w)) for w in warned if w)
+        (moved if restates or _APPROVED_DECISION.search(error) else keep).append(error)
+    if not moved:
+        return result
+    return result.model_copy(update={'errors': keep, 'approved': result.approved or not keep,
+                                     'warnings': result.warnings + [f'(restated by the verifier) {m}' for m in moved]})
+
 
 def mapping_amendment(state):
     """The Mapper's amendment of the selected source (issues before/after and changes), or None."""

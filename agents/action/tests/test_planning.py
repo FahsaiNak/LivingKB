@@ -280,3 +280,22 @@ def test_gpt_oss_gets_low_reasoning_and_more_output_room(monkeypatch):
     monkeypatch.setattr(settings, 'provider', lambda role='main': 'ollama')
     model = llm.make_chat_model('verifier')
     assert model.reasoning == 'low' and model.num_predict >= 4096
+
+
+def test_verifier_errors_restating_approved_decisions_become_warnings():
+    from agent.models import VerificationResult
+    from maintain_graph import downgrade_restated_errors
+    warnings = ["time unit 'days' inferred from day-offset values in 'Time'; the paper does not state it -- confirm before approving",
+                '237 of 904 values are Ct 47, likely the assay no-detection value, but no source states it.']
+    result = VerificationResult(approved=False, errors=[
+        "Field 'TimeDays': the time anchor is marked as 'unstated' and the only evidence is the table header",
+        "Time unit 'days' was inferred from the numeric values in the 'Time' column.",
+        'The extraction report notes that 237 of 904 Ct values are 47, which is likely the no-detection value.',
+        "Field 'Biomarker': the quote is a calibration heading, not evidence for pathogen load."])
+    out = downgrade_restated_errors(result, warnings)
+    assert out.errors == ["Field 'Biomarker': the quote is a calibration heading, not evidence for pathogen load."]
+    assert out.approved is False and sum(w.startswith('(restated by the verifier)') for w in out.warnings) == 3
+    wrong_anchor = VerificationResult(approved=False, errors=['The time anchor is a vaccine booster dose, not infection-related.'])
+    assert downgrade_restated_errors(wrong_anchor, warnings).errors == wrong_anchor.errors
+    only = downgrade_restated_errors(VerificationResult(approved=False, errors=["anchor 'unstated'"]), [])
+    assert only.approved is True and not only.errors
