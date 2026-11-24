@@ -21,6 +21,7 @@ import argparse
 import os
 import uuid
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -198,6 +199,85 @@ def _record_status(result, thread_id):
     print(f"Index: {key} -> {status}")
 
 
+REVIEW_COLUMNS = ['GlobalIndivID', 'InfectionID', 'TimeDays', 'SampleID', 'BiomarkerQuantity', 'Units',
+                  'BelowLOD', 'LOD_max', 'SampleSource']
+
+
+def _md(text, limit=220):
+    return ' '.join(str(text if text is not None else '').split()).replace('|', '\\|')[:limit]
+
+
+def _unique(items):
+    seen, out = set(), []
+    for item in items or []:
+        key = re.sub(r'[\W_]+', ' ', str(item).replace('(restated by the verifier) ', '')).casefold().strip()[:200]
+        if key not in seen:
+            seen.add(key); out.append(item)
+    return out
+
+
+def review_markdown(proposal, thread_id=None, other_sources=None):
+    """A short, human-readable review of one saved proposal: what to confirm, how each KB field is
+    sourced, what the Mapper changed, the verifier's verdict and sample rows -- instead of the raw JSON."""
+    plan = (proposal.get('proposal') or {}).get('extraction_plan') or {}
+    application = proposal.get('application_plan') or {}
+    rows = [op.get('after') or {} for op in application.get('operations') or []]
+    verification = proposal.get('verification') or {}
+    decision = proposal.get('decision')
+    lines = [f"# Review: {proposal.get('screening_record_id') or 'proposal'}", '',
+             f"- **Outcome:** {decision} · action `{(proposal.get('proposal') or {}).get('action')}` · "
+             f"**{len(rows)} rows** to add" + (f" · KB before `{str(application.get('before_sha256'))[:12]}`" if rows else ''),
+             f"- **Verifier:** {'approved' if verification.get('approved') else 'not approved'}"]
+    if thread_id and decision == 'review_pending':
+        lines += [f"- **Decide** (from `agents/action`): `python run_maintenance.py approve {thread_id}` "
+                  f"or `python run_maintenance.py reject {thread_id}`"]
+    confirm = _unique(list(proposal.get('warnings') or []) + list(verification.get('warnings') or []))
+    if confirm:
+        lines += ['', '## Decisions to confirm', ''] + [f'- [ ] {_md(w, 400)}' for w in confirm]
+    fields = plan.get('fields') or {}
+    if fields:
+        lines += ['', '## How each KB field is sourced', '', '| Field | From | Evidence quote |', '| --- | --- | --- |']
+        for name, binding in fields.items():
+            source = f"column `{binding.get('column')}`" if binding.get('column') else f"value **{_md(binding.get('value'), 60)}**"
+            lines.append(f"| {name} | {source} | {_md(binding.get('quote'), 160) or '—'} |")
+        lines += ['', f"Time: unit `{plan.get('time_unit')}`, anchor `{_md(plan.get('time_anchor'), 80)}`, "
+                      f"evidence `{_md(plan.get('time_quote'), 120)}`"]
+    amendment = proposal.get('mapping_amendment') or {}
+    if amendment:
+        lines += ['', '## Mapper (screened interpretation changed before extraction)', '',
+                  f"- result: {amendment.get('status')} via {amendment.get('method')}"]
+        for change in amendment.get('changes') or []:
+            lines += [f'- {_md(line.strip(), 300)}' for line in _change_lines(change)]
+        lines += [f'- still open: {_md(i)}' for i in amendment.get('issues_after') or []]
+    problems = _unique(list(verification.get('errors') or []) + [f for f in proposal.get('failure') or []
+                                                                  if 'Repeated identical invalid proposal' not in f])
+    if problems:
+        lines += ['', '## Problems blocking approval', ''] + [f'- {_md(x, 400)}' for x in problems]
+    if rows:
+        picks = rows[:5]
+        picks += [r for r in rows if r.get('SampleID')][:2] + [r for r in rows if str(r.get('BelowLOD')) == 'true'][:2]
+        picks = [r for i, r in enumerate(picks) if r not in picks[:i]][:10]
+        lines += ['', f'## Sample rows ({len(picks)} of {len(rows)})', '',
+                  '| ' + ' | '.join(REVIEW_COLUMNS) + ' |', '| ' + ' | '.join('---' for _ in REVIEW_COLUMNS) + ' |']
+        lines += ['| ' + ' | '.join(_md(r.get(c), 40) for c in REVIEW_COLUMNS) + ' |' for r in picks]
+        constants = {c: rows[0].get(c) for c in ('Pathogen', 'IndivSpecies', 'AssayType', 'Biomarker', 'StudyID', 'DOI')}
+        lines += ['', 'Same on every row: ' + ', '.join(f'{k} = `{_md(v, 60)}`' for k, v in constants.items())]
+    if other_sources:
+        lines += ['', '## Other verified tables (extract next with `--source-mapping-id`)', '']
+        lines += [f"- `{o.get('source_mapping_id')}` {(o.get('file') or '').rsplit('/', 1)[-1]}"
+                  + (f" [{o['sheet']}]" if o.get('sheet') else '') + f" — {o.get('measurement')} ({o.get('readiness')})"
+                  for o in other_sources]
+    return '\n'.join(lines).rstrip() + '\n'
+
+
+def write_review(proposal_path, thread_id=None, other_sources=None):
+    """Write <proposal>.review.md next to a saved proposal JSON; returns its path."""
+    path = Path(proposal_path)
+    target = path.with_name(path.name.removesuffix('.json') + '.review.md')
+    target.write_text(review_markdown(json.loads(path.read_text()), thread_id, other_sources))
+    return target
+
+
 def record_mapping_task(result):
     """Keep reports/source_mapping_tasks.md in the screening run current: list the selected source when the
     Mapper could not make it ready, remove it once it is mapped. This is where a curator is needed."""
@@ -249,6 +329,14 @@ def _finish(result, thread_id):
         record_mapping_task(result)
     except (OSError, ValueError, KeyError) as exc:
         print('source mapping task report not updated:', exc)
+    pending = result.get('__interrupt__')
+    path = (pending[0].value.get('proposal_path') if pending else None) or result.get('proposal_path')
+    if path and Path(path).exists():
+        try:
+            review = write_review(path, thread_id, (result.get('planning_context') or {}).get('other_sources'))
+            print('Review summary:', review)
+        except (OSError, ValueError, KeyError) as exc:
+            print('review summary not written:', exc)
     if result.get("__interrupt__"):
         print(f"\nPaused for review. Resume with:\n  python run_maintenance.py approve {thread_id}"
               f"\n  python run_maintenance.py reject {thread_id}")
@@ -348,6 +436,9 @@ def main():
     s.add_argument('--interactive',action=argparse.BooleanOptionalAction,default=runtime.load()['execution']['interactive'])
 
     sub.add_parser("approve").add_argument("thread_id")
+    review_parser = sub.add_parser("review", help="write a human-readable <proposal>.review.md for a saved proposal")
+    review_parser.add_argument("proposal", type=Path)
+    review_parser.add_argument("--thread-id")
     sub.add_parser("reject").add_argument("thread_id")
     sub.add_parser('recover-application').add_argument('application_id')
     export = sub.add_parser('export-handoff', help='reuse a ready screening decision with portable source bytes')
@@ -388,6 +479,8 @@ def main():
             run_screened(a.screening_dir, key, a.allow_demo, a.interactive,a.source_mapping_id)
     elif a.command == "run":
         run_standalone(a.paper, a.interactive)
+    elif a.command == "review":
+        print('Review summary:', write_review(a.proposal, a.thread_id))
     elif a.command == "approve":
         resume(a.thread_id, "approve")
     elif a.command == "reject":

@@ -146,3 +146,25 @@ def test_unmapped_sources_are_reported_and_removed_once_mapped(tmp_path):
     source['extraction_readiness'] = {'status': 'ready', 'issues': []}
     run_maintenance.record_mapping_task(result)
     assert json.loads((tmp_path / 'reports/source_mapping_tasks.json').read_text()) == {}
+
+
+def test_review_markdown_is_readable_and_deduplicated(tmp_path):
+    import json
+    import run_maintenance
+    proposal = {'decision': 'review_pending', 'screening_record_id': 'scr-x',
+                'proposal': {'action': 'recruit', 'extraction_plan': {
+                    'fields': {'IndivID': {'column': 'PersonID'}, 'Units': {'value': 'Ct', 'quote': 'Cycle threshold values were recorded.'}},
+                    'time_unit': 'days', 'time_anchor': 'unstated', 'time_quote': 'TestDateIndex'}},
+                'warnings': ["time unit 'days' inferred -- confirm before approving"],
+                'verification': {'approved': True, 'errors': [], 'warnings': ["time unit 'days' inferred – confirm before approving"]},
+                'application_plan': {'before_sha256': 'ab' * 32, 'operations': [
+                    {'after': {'GlobalIndivID': 's_1', 'TimeDays': '0', 'BiomarkerQuantity': '40', 'BelowLOD': 'true', 'SampleID': ''}},
+                    {'after': {'GlobalIndivID': 's_1', 'TimeDays': '1', 'BiomarkerQuantity': '25', 'SampleID': 's_1_1_1'}}]},
+                'mapping_amendment': {'status': 'ready', 'method': 'deterministic', 'changes': [], 'issues_after': []}}
+    path = tmp_path / 'p-review_pending.json'
+    path.write_text(json.dumps(proposal))
+    text = run_maintenance.write_review(path, 'kb-thread-1').read_text()
+    assert '**2 rows** to add' in text and 'approve kb-thread-1' in text
+    assert text.count("inferred") == 1                                   # dash variants deduplicated
+    assert '| Units | value **Ct** | Cycle threshold values were recorded. |' in text
+    assert '## Sample rows (2 of 2)' in text and 'via deterministic' in text
