@@ -322,3 +322,12 @@ def test_hours_or_ordinals_are_not_day_offsets():
     assert not looks_like_day_offsets(header, [['a', '0.5'], ['a', '1.25'], ['a', '2.75']], 't')      # fractional
     assert not looks_like_day_offsets(header, [['a', '0'], ['a', '600'], ['a', '1200']], 't')         # hours-like range
     assert not looks_like_day_offsets(header, [['a', '1'], ['a', '1'], ['a', '2']], 't')              # too few distinct
+
+
+def test_unchanged_column_drops_an_unrelated_quote():
+    from agent.ingestion_models import FieldBinding
+    shifted = 'For each person, the points were shifted horizontally so that the peak sits at day 0.'
+    assert FieldBinding(column='TestDateIndex', quote=shifted).quote == ''
+    assert FieldBinding(column='PersonID', quote='PersonID').quote == 'PersonID'
+    # a conversion keeps its evidence quote
+    assert FieldBinding(column='Time', quote=shifted, scale='24').quote == shifted
