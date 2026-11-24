@@ -102,6 +102,11 @@ class PaperDataTools:
                             for a in result.get('artifacts', []) if a.get('data_candidate', True)],
                 **({'error': result['error']} if result.get('error') else {})}
 
+    def request_data_files(self, names, statement=''):
+        """Open a human request for named supplementary data files (agents/retrieval/core/human_data.py)."""
+        return self._call('request-data', paper_id=self.paper_id, doi=self.paper['meta']['doi'],
+                          names=json.dumps(names), statement=statement)
+
     def list_repo_files(self, url):
         result = self.acquire()
         if result.get('error'):

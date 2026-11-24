@@ -17,7 +17,8 @@ from agents.common import runtime
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('action', choices=['prepare', 'acquire', 'submit-pdf', 'submit-dir', 'requests'])
+    ap.add_argument('action', choices=['prepare', 'acquire', 'submit-pdf', 'submit-dir', 'requests',
+                                        'request-data', 'submit-data', 'data-requests'])
     ap.add_argument('--config', type=Path, help='user configuration JSON')
     ap.add_argument('--doi')
     ap.add_argument('--url', help='publisher HTML URL for preparation and data discovery')
@@ -30,6 +31,10 @@ def main():
     ap.add_argument('--provided-by', help='name of the person supplying the PDF')
     ap.add_argument('--version', help='published, author_manuscript, or preprint revision vN')
     ap.add_argument('--dir', default=str(DESK / 'uploads'), help='submit-dir: folder of PDFs to match to pending requests (default: %(default)s)')
+    ap.add_argument('--file', help='submit-data: supplementary data file (xlsx/csv/tsv/rds/zip) a person downloaded')
+    ap.add_argument('--name', default='', help='submit-data: the requested file name it answers (e.g. "Data file S1")')
+    ap.add_argument('--names', help='request-data: JSON list of named supplementary data files')
+    ap.add_argument('--statement', default='', help='request-data: the paper sentence naming the files')
     ap.add_argument('--version-override', action='append', default=[], metavar='KEY=VERSION',
                     help='submit-dir: per-PDF version; KEY is a filename, filename stem or DOI (repeatable)')
     ap.add_argument('--chapter-pages', action='append', default=[], metavar='KEY=START-END',
@@ -51,6 +56,10 @@ def main():
         ap.error('acquire requires --doi or --paper-id')
     if args.action == 'submit-pdf' and not (args.doi and args.pdf and args.provided_by and args.version):
         ap.error('submit-pdf requires --doi, --pdf, --provided-by and --version')
+    if args.action == 'request-data' and not (args.paper_id and args.doi and args.names):
+        ap.error('request-data requires --paper-id, --doi and --names')
+    if args.action == 'submit-data' and not (args.paper_id and args.file and args.provided_by):
+        ap.error('submit-data requires --paper-id, --file and --provided-by')
     if args.action == 'submit-dir' and not (args.provided_by and args.version):
         ap.error('submit-dir requires --provided-by and --version')
     overrides = {}
@@ -79,6 +88,15 @@ def main():
                 from core.human_fulltext import submit_dir
                 result = submit_dir(deps, args.dir, args.provided_by, args.version,
                                     overrides=overrides, chapter_pages=chapter_pages)
+            elif args.action == 'request-data':
+                from core.human_data import request_data_files
+                result = request_data_files(deps.inbox, args.paper_id, args.doi, json.loads(args.names), args.statement)
+            elif args.action == 'submit-data':
+                from core.human_data import submit_data_file
+                result = submit_data_file(deps.inbox, args.paper_id, args.file, args.provided_by, args.name)
+            elif args.action == 'data-requests':
+                from core.human_data import open_requests
+                result = {'requests': open_requests(deps.inbox)}
             elif args.action == 'requests':
                 result = {'requests':[r for p in sorted((deps.inbox.parent/'uploads'/'open').glob('*.json'))
                                       if (r := json.loads(p.read_text()))['status'] == 'awaiting_full_text']}

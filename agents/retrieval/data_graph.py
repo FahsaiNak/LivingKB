@@ -120,6 +120,11 @@ def build_acquisition_graph(deps,write_report=True):
                 "source_errors": errors, "resource_limited": limited, "queue": queue}
 
     def finish(state):
+        from core.human_data import human_artifacts
+        # Files a person supplied after the publisher blocked download (uploads/data requests).
+        known = {a.get("file") for a in state["artifacts"]}
+        state = {**state, "artifacts": state["artifacts"] + [a for a in human_artifacts(deps.inbox, state["paper_id"])
+                                                            if a["file"] not in known]}
         remaining = state["queue"]
         limited = state["resource_limited"] or bool(remaining)
         data_files = [a for a in state["artifacts"] if a.get("data_candidate", True)]

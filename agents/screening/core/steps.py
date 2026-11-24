@@ -725,6 +725,7 @@ def finalize(state, ctx):
     proposed = state.get('proposed_label',state['label'] if state['label']!='DME' else None)
     pending = bool(state['escalate_reasons']) and ans is None or final_label=='DME'
     resolution = verification_resolution(state, pending)
+    supplement_tasks = _supplement_requests(state, ctx, p) if final_label in {'DE', 'DE-NEA', 'DME'} else []
     record = {
         "schema_version": RECORD_SCHEMA_VERSION,
         "record_id": f"scr-{p['id']}-{uuid.uuid4().hex[:8]}",
@@ -760,7 +761,8 @@ def finalize(state, ctx):
                           "contact_basis": state.get("data_access", {}).get("contact_basis")}]
                         if final_label == "DE-NEA" else [])
                        + ([{"type": "curator_review", "status": "pending", "question": state["question"]}]
-                          if pending and resolution['route'] == 'human_review' else []),
+                          if pending and resolution['route'] == 'human_review' else [])
+                       + supplement_tasks,
         "tags": [],
         "study_type": (state.get("plan") or {}).get("study_type"),
         "leads": _leads(state),
@@ -787,6 +789,31 @@ def finalize(state, ctx):
     record['human_tasks'] += source_tasks(record['data_access'].get('sources',[]))
     return {"record": record, **_done("finalize", f"final label {final_label}"
                                       + (f" (curator {ans['decision']})" if ans else ""))}
+
+
+def _supplement_requests(state, ctx, paper):
+    """Human tasks (and an uploads/data request) for supplementary data files the paper names but
+    acquisition never downloaded (publisher blocked; see core/supplements.py)."""
+    from .supplements import missing_data_files
+    catalog = (state.get('inspection') or {}).get('catalog') or {}
+    missing = missing_data_files(paper.get('text', ''), catalog.get('sources', []))
+    if not missing:
+        return []
+    names = [name for name, _ in missing]
+    statement = next((sentence for _, sentence in missing), '')
+    request = {}
+    backend = getattr(ctx, 'tool_backend', None)
+    if backend is not None and hasattr(backend, 'request_data_files'):
+        try:
+            request = backend.request_data_files(names, statement) or {}
+        except Exception as exc:   # the record still carries the task
+            request = {'error': str(exc)}
+    return [{'type': 'provide_supplementary_file', 'status': 'pending', 'files': names, 'statement': statement,
+             'request_file': request.get('request_file'),
+             'question': ('The paper names ' + ', '.join(names) + ' but no data file was downloaded (publisher '
+                          'blocked or not deposited). Download it in a browser and submit it with '
+                          'agents/retrieval/tool.py submit-data; re-screen afterwards. Digitizing a figure is the '
+                          'fallback only if the file cannot be obtained.')}]
 
 
 def source_tasks(sources):

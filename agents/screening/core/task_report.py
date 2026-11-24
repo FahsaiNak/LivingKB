@@ -160,7 +160,8 @@ def _contents(doc, sections):
 # ---- human tasks ----------------------------------------------------------------------------
 
 TASK_NAMES = {'curator_review': 'curator review', 'request_data': 'contact authors',
-              'resolve_source_mapping': 'complete source mapping', 'digitize_source': 'digitize figure data'}
+              'resolve_source_mapping': 'complete source mapping', 'digitize_source': 'digitize figure data',
+              'provide_supplementary_file': 'supply blocked data file'}
 SOURCE_TASKS = ('resolve_source_mapping', 'digitize_source')
 FIELD_WORDS = {
     'Pathogen': 'pathogen', 'IndivSpecies': 'host species', 'AssayType': 'assay', 'Biomarker': 'biomarker',
