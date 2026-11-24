@@ -68,6 +68,26 @@ def _quote(quote, paper):
         raise ValueError('Mapping quote is not exact source evidence')
 
 
+# Columns that label replicate samples within one time point (Wongnak2024: Swab_ID 'Right_tonsil_1').
+REPLICATE_COLUMNS = {'swabid', 'swab', 'replicate', 'replicateid', 'rep', 'duplicate', 'well', 'swabsite'}
+REPLICATE_SHARE = 0.95
+
+
+def _replicate_column(header, data, first_index, repeat_sources):
+    """A replicate-label column that tells apart the rows of (nearly) every same-time repeat group, or
+    None. Such repeats are real replicate samples, so they are kept even when they are most rows."""
+    for column in header:
+        if re.sub(r'[^a-z]', '', column.lower()) not in REPLICATE_COLUMNS:
+            continue
+        c = header.index(column)
+        groups = [[data[i - first_index][c] for i in rows if 0 <= i - first_index < len(data)]
+                  for rows in repeat_sources.values()]
+        distinct = sum(len(set(map(str, g))) == len(g) for g in groups if g)
+        if groups and distinct >= REPLICATE_SHARE * len(groups):
+            return column
+    return None
+
+
 def _contains(value, quote):
     return bool(re.search(r'(?<!\w)' + re.escape(value) + r'(?!\w)', quote, re.I))
 
@@ -302,7 +322,8 @@ def mapping_problems(plan, header, source, paper_text, fields, day_offsets=False
     if plan.time_quote_source=='table_header':
         if plan.time_quote!=columns.get('time'):
             errors.append('time_quote: header evidence must equal the verified raw time column')
-        time_evidence=plan.time_quote.replace('_',' ')
+        from agents.common.interpretation import header_text
+        time_evidence=header_text(plan.time_quote)   # 't_since_first_pos' also reads 'first positive test'
     else:
         try:
             _quote(plan.time_quote, paper_text)
@@ -726,7 +747,8 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
     if change:
         warnings.append(f"time column changed from {change['from']!r} (calendar dates) to {change['to']!r}, the table's own "
                         f"day offsets since {change['anchor']} declared by its header -- confirm before approving")
-    if repeat_counts and repeated_rows > MAX_REPEAT_SHARE * max(len(rows), 1):
+    replicate = _replicate_column(header, data, plan.header_row + 1, repeat_sources) if repeat_counts else None
+    if repeat_counts and repeated_rows > MAX_REPEAT_SHARE * max(len(rows), 1) and not replicate:
         shown = '; '.join(f'rows {repeat_sources[k]} share {dict((n, v) for n, v in zip(IDENTITY, k) if n != "StudyID" and v)} '
                           f"with quantities {[r['BiomarkerQuantity'] for r in repeat_rows[k]]}" for k in list(repeat_counts)[:5])
         raise ValueError(f'Duplicate or conflicting measurement identity; {len(repeat_counts)} conflicting keys '
@@ -735,7 +757,8 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                          f'distinctions or curator review.')
     if repeat_counts:
         warnings.append(f'{len(repeat_counts)} individual/infection/time keys have repeated same-time tests '
-                        f'({sum(repeat_counts.values())} rows); each test kept with a sequence SampleID')
+                        f'({sum(repeat_counts.values())} rows); each test kept with a sequence SampleID'
+                        + (f'; the table labels them as distinct replicates in {replicate!r}' if replicate else ''))
     if conflicts:
         names = [k for k in IDENTITY if k != 'StudyID']
         shown = '; '.join(f"rows {c['rows']} share {dict((n, v) for n, v in zip(IDENTITY, key) if n in names and v)} "

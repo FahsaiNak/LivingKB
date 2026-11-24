@@ -331,3 +331,15 @@ def test_unchanged_column_drops_an_unrelated_quote():
     assert FieldBinding(column='PersonID', quote='PersonID').quote == 'PersonID'
     # a conversion keeps its evidence quote
     assert FieldBinding(column='Time', quote=shifted, scale='24').quote == shifted
+
+
+def test_labelled_replicates_may_be_most_rows(extraction_case):
+    root, bundle, plan, record = extraction_case
+    raw = (b'id,hours,load,Swab_ID\n'
+           b'a,0,12,Right_1\na,0,13,Left_1\na,24,9,Right_1\na,24,8,Left_1\n'
+           b'b,0,22,Right_1\nb,0,21,Left_1\n')
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    result = run(extraction_case)
+    assert len(result['rows']) == 6
+    assert any("'Swab_ID'" in w for w in result['report'].get('warnings', []))
