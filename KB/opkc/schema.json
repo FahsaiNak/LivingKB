@@ -598,6 +598,11 @@
         ],
         "Measles": [
           "measles"
+        ],
+        "Dengue": [
+          "dengue virus",
+          "dengue",
+          "DENV"
         ]
       },
       "SampleSource": {
@@ -676,6 +681,16 @@
       "SampleMethod": [
         "sample_method",
         "collection_method"
+      ],
+      "PathogenSubtype": [
+        "pathogen_subtype",
+        "subtype",
+        "serotype",
+        "genotype",
+        "lineage",
+        "variant",
+        "clade",
+        "strain"
       ]
     },
     "source_interpretation": "Bind cohort/origin, raw units and scale, time basis and metadata to the selected source. Background, other-cohort, examples and modelling passages are not evidence of this selected observation. Keep unresolved interpretation separate from scientific eligibility.",

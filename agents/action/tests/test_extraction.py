@@ -400,3 +400,9 @@ def test_time_header_states_the_unit():
     assert header_names_unit('day', 'days') and header_names_unit('Days Post-Enrollment', 'days')
     assert header_names_unit('hpi', 'hours') and not header_names_unit('day', 'hours')
     assert not header_names_unit('TestDateIndex', 'days')   # handled, with a warning, by unit_from_date_header
+
+
+def test_serotype_or_variant_column_states_the_pathogen_subtype():
+    from agent.extraction import metadata_columns
+    assert metadata_columns('PathogenSubtype', ['Study', 'Code', 'Serotype', 'vir']) == ['Serotype']
+    assert metadata_columns('PathogenSubtype', ['ID', 'Variant', 'Variant_Imputed']) == ['Variant']

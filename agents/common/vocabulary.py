@@ -75,8 +75,9 @@ def canonical_value(field, value, aliases=None):
     return value
 
 
-# Fields whose value may wrap one KB term in extra words (the pathogen, a specimen).
-CONTAINED_FIELDS = {'Biomarker'}
+# Fields whose value may wrap one KB term in extra words: 'SARS-CoV-2 viral load' (Biomarker), or a list of
+# serotypes of one pathogen, 'DENV-1, DENV-2, DENV-3, DENV-4' (Pathogen; the serotype goes in PathogenSubtype).
+CONTAINED_FIELDS = {'Biomarker', 'Pathogen'}
 # A negation in the few words before a term denies it: 'research not involving human subjects'.
 _NEGATION = re.compile(r'(?i)(?:\b(?:not|no|non|without|never|neither|nor|except|excluding)\b|\bnon-)\W*(?:\w+\W+){0,2}$')
 NEGATION_WINDOW = 3

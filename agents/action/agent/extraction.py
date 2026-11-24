@@ -40,9 +40,9 @@ def numeric_text(value):
 MAX_REPEAT_SHARE = 0.5
 # Fields whose table codes may be mapped to the names the paper states (e.g. a gene-target code -> 'N').
 CATEGORY_MAP_FIELDS = {'AssayTargets'}
-# Measurement-identity fields a table can state per row: code binds such a column when the plan omits
-# it, so rows that differ only by gene target or sample method are not taken for duplicates.
-IDENTITY_COLUMN_FIELDS = ('AssayTargets', 'SampleMethod')
+# Per-row fields a table can state (gene target, sample method, serotype/variant): code binds such a
+# column when the plan omits it and exactly one column matches, so rows keep their own value.
+IDENTITY_COLUMN_FIELDS = ('AssayTargets', 'SampleMethod', 'PathogenSubtype')
 
 
 def _number_repeat(row, evidence, study_id, n):

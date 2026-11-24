@@ -316,3 +316,9 @@ def test_genome_equivalents_are_genome_copies():
     from agents.common.vocabulary import canonical_value
     assert canonical_value('Units', 'genome equivalents (GE) per ml') == 'copies/mL'
     assert canonical_value('Units', 'log10(GE per ml)') == 'log10(copies/mL)'
+
+
+def test_a_list_of_serotypes_is_the_pathogen():
+    from agents.common.vocabulary import canonical_value
+    assert canonical_value('Pathogen', 'DENV-1, DENV-2, DENV-3, DENV-4') == 'Dengue'
+    assert canonical_value('Pathogen', 'SARS-CoV-2 and influenza') == 'SARS-CoV-2 and influenza'   # two pathogens: unchanged
