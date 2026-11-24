@@ -238,3 +238,24 @@ def test_mapper_choice_copies_the_chosen_candidates_value_and_quote():
     assert out['bindings']['SampleSource']['value'] == 'nose+throat'
     assert out['bindings']['SampleSource']['quote'].startswith('Daily nose and throat swabs')
     assert not any('Savela' in o for o in seen['options'])   # never the reference list
+
+
+def test_action_tasks_lists_each_stream_of_a_paper(tmp_path):
+    import json
+    import review_report
+    run = tmp_path / 'run'
+    (run / 'reports/action_reviews').mkdir(parents=True)
+    p1 = tmp_path / 'scr-p1-ab-a1-review_pending.json'
+    p2 = tmp_path / 'scr-p1-ab-a2-failed.json'
+    p1.write_text(json.dumps({'decision': 'review_pending', 'verification': {'approved': True}}))
+    p2.write_text(json.dumps({'decision': 'failed', 'failure': ['x']}))
+    for sid in ('s1aaaaaaa', 's2bbbbbbb'):
+        (run / f'reports/action_reviews/10_1_x__{sid[:8]}.md').write_text('review')
+    (run / 'reports/paper_status_index.json').write_text(json.dumps({'10.1/x': {
+        'paper_id': 'p1', 'doi': '10.1/x', 'kb_thread_id': 't2', 'kb_proposal_path': str(p2),
+        'processing_status': 'kb_agent_failed',
+        'streams': {'s1aaaaaaa': {'processing_status': 'kb_review_pending', 'kb_thread_id': 't1', 'kb_proposal_path': str(p1)},
+                    's2bbbbbbb': {'processing_status': 'kb_agent_failed', 'kb_thread_id': 't2', 'kb_proposal_path': str(p2)}}}}))
+    text = review_report.write_action_tasks(run).read_text()
+    assert '2 papers need a decision' in text and 'p1__s1aaaaaa' in text and 'p1__s2bbbbbb' in text
+    assert 'approve t1' in text and '10_1_x__s1aaaaaa.md' in text

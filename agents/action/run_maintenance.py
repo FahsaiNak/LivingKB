@@ -177,6 +177,19 @@ def _ask_human(result, config):
     return result
 
 
+def _stream_count(result):
+    known = result.get('planning_context') or {}
+    return len(known.get('sources') or [])
+
+
+def active_stream(result):
+    """The source mapping (measurement stream) this run extracted."""
+    known = result.get('planning_context') or {}
+    sources = known.get('sources') or []
+    index = known.get('active_source_index', 0)
+    return result.get('source_mapping_id') or (sources[index].get('source_mapping_id') if 0 <= index < len(sources) else None)
+
+
 def _record_status(result, thread_id):
     """Write this run's outcome into the screener's status index."""
     key = result.get("screening_key")
@@ -188,7 +201,7 @@ def _record_status(result, thread_id):
         status = STATUS_MAP.get(result.get("status"), "kb_agent_failed")
     try:
         intake.mark_status(result["screening_dir"], key, result["screening_record_id"], status,
-                           thread_id=thread_id, proposal_path=result.get("proposal_path"),
+                           stream=active_stream(result), thread_id=thread_id, proposal_path=result.get("proposal_path"),
                            receipt_path=result.get('receipt_path'), application_id=result.get('application_id'))
     except (RuntimeError, OSError) as exc:
         if not result.get('receipt_path'):
@@ -270,7 +283,7 @@ def review_markdown(proposal, thread_id=None, other_sources=None):
     return '\n'.join(lines).rstrip() + '\n'
 
 
-def write_review(proposal_path, thread_id=None, other_sources=None, screening_dir=None, paper_key=None):
+def write_review(proposal_path, thread_id=None, other_sources=None, screening_dir=None, paper_key=None, stream=None):
     """Write the review summary for a saved proposal JSON. With a screening run, it goes to
     <run>/reports/action_reviews/<paper>.md (latest attempt per paper, next to the run's other task
     reports); otherwise next to the proposal as <proposal>.review.md. Returns its path."""
@@ -280,7 +293,7 @@ def write_review(proposal_path, thread_id=None, other_sources=None, screening_di
     if screening_dir:
         text = text.replace('\n', '\n\nBack to the checklist: [action_tasks.md](../action_tasks.md)\n', 1)
         key = paper_key or (path.name.split('-')[1] if path.name.count('-') >= 2 else path.stem)
-        name = re.sub(r'[^A-Za-z0-9]+', '_', str(key)).strip('_')
+        name = re.sub(r'[^A-Za-z0-9]+', '_', str(key)).strip('_') + (f'__{stream[:8]}' if stream else '')
         target = Path(screening_dir) / 'reports' / 'action_reviews' / f'{name}.md'
         target.parent.mkdir(parents=True, exist_ok=True)
     else:
@@ -345,7 +358,8 @@ def _finish(result, thread_id):
     if path and Path(path).exists():
         try:
             review = write_review(path, thread_id, (result.get('planning_context') or {}).get('other_sources'),
-                                  result.get('screening_dir'), result.get('screening_key'))
+                                  result.get('screening_dir'), result.get('screening_key'),
+                                  active_stream(result) if _stream_count(result) > 1 else None)
             print('Review summary:', review)
         except (OSError, ValueError, KeyError) as exc:
             print('review summary not written:', exc)
@@ -361,7 +375,7 @@ def _finish(result, thread_id):
 
 
 def run_screened(screening_dir, key, allow_demo=False, interactive=False, source_mapping_id=None, retry_failed=False):
-    item = intake.load_intake(screening_dir, key, allow_demo, retry_failed)
+    item = intake.load_intake(screening_dir, key, allow_demo, retry_failed, stream=source_mapping_id)
     if item.handoff:
         from agent.planning import prefer_offset_time
         item.handoff = prefer_offset_time(item.handoff, Path(item.record_path).resolve().parent)
@@ -469,6 +483,9 @@ def main():
     r.add_argument("--allow-demo", action="store_true")
     r.add_argument('--interactive',action=argparse.BooleanOptionalAction,default=runtime.load()['execution']['interactive'],help='prompt for approval in this process')
     r.add_argument('--source-mapping-id',help='resume a specific verified measurement task from a coverage report')
+    r.add_argument('--all-streams', action='store_true',
+                   help='after the best-ranked measurement stream, extract every other verified stream of the paper, '
+                        'each as its own proposal')
     r.add_argument('--retry-failed', action='store_true',
                    help='re-run a paper whose last action attempt failed (a failed attempt changed nothing in the KB)')
 
@@ -518,7 +535,15 @@ def main():
         else:
             ap.error("give a KEY or --all")
         for key in keys:
-            run_screened(a.screening_dir, key, a.allow_demo, a.interactive, a.source_mapping_id, a.retry_failed)
+            result = run_screened(a.screening_dir, key, a.allow_demo, a.interactive, a.source_mapping_id, a.retry_failed)
+            if a.all_streams:
+                for other in ((result or {}).get('planning_context') or {}).get('other_sources') or []:
+                    print(f"\n===== next stream {other.get('source_mapping_id', '')[:12]} of {key}")
+                    try:
+                        run_screened(a.screening_dir, key, a.allow_demo, a.interactive,
+                                     other['source_mapping_id'], a.retry_failed)
+                    except ValueError as exc:   # e.g. this stream is already pending review
+                        print('skipped:', exc)
     elif a.command == "run":
         run_standalone(a.paper, a.interactive)
     elif a.command == "review":

@@ -166,3 +166,25 @@ def test_failed_attempt_is_retried_only_when_asked():
     assert _entry_problem(entry) == 'processing_status=kb_agent_failed'
     assert _entry_problem({**entry, 'processing_status': 'kb_review_pending'}, retry_failed=True)
     assert _entry_problem(entry, retry_failed=True) in (None, _entry_problem({**entry, 'processing_status': 'screened'}))
+
+
+def test_streams_are_gated_by_their_own_status():
+    from agent.intake import _entry_problem
+    base = {'screening_label': 'DE', 'review_status': 'auto_accepted'}
+    entry = {**base, 'processing_status': 'kb_review_pending',
+             'streams': {'s1': {'processing_status': 'kb_review_pending'}, 's2': {'processing_status': 'kb_agent_failed'}}}
+    assert _entry_problem(entry) == 'processing_status=kb_review_pending'          # paper-level run: locked
+    assert _entry_problem(entry, stream='s1').startswith('stream s1')                # this stream awaits review
+    assert _entry_problem(entry, stream='s3') is None                                # a new stream may run
+    assert _entry_problem(entry, stream='s2').startswith('stream s2')                # failed: only with retry
+    assert _entry_problem(entry, retry_failed=True, stream='s2') is None
+
+
+def test_mark_status_records_each_stream(screening_dir):
+    from agent import intake
+    index = intake.load_index(screening_dir)
+    key, entry = next(iter(index.items()))
+    intake.mark_status(screening_dir, key, entry['record_id'], 'kb_review_pending', stream='s1', thread_id='t1')
+    intake.mark_status(screening_dir, key, entry['record_id'], 'kb_agent_failed', stream='s2', thread_id='t2')
+    streams = intake.load_index(screening_dir)[key]['streams']
+    assert streams['s1']['processing_status'] == 'kb_review_pending' and streams['s2']['kb_thread_id'] == 't2'

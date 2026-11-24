@@ -184,7 +184,17 @@ def _entries(run):
     except (OSError, ValueError):
         return []
     entries = []
+    rows = []
     for key, row in sorted(index.items()):
+        streams = row.get('streams') or {}
+        explicit = {sid: st for sid, st in streams.items() if st.get('kb_proposal_path') != row.get('kb_proposal_path')}
+        rows.append((key, row, None))
+        # Further measurement streams of the same paper, each its own proposal (one per stream).
+        rows += [(key, {**row, **st, 'processing_status': st.get('processing_status')}, sid) for sid, st in sorted(explicit.items())]
+        if len(rows) and rows[-1 - len(explicit)][2] is None:   # the paper-level row is one of its streams
+            top = next((sid for sid, st in streams.items() if st.get('kb_proposal_path') == row.get('kb_proposal_path')), None)
+            rows[-1 - len(explicit)] = (key, row, top)
+    for key, row, stream in rows:
         proposal_path = row.get('kb_proposal_path')
         if not proposal_path:
             continue
@@ -199,6 +209,7 @@ def _entries(run):
         except (OSError, ValueError):
             continue
         pid = row.get('paper_id') or row.get('entry_id') or key
+        multi = len(row.get('streams') or {}) > 1
         try:
             record = json.loads(desk_layout.record_file(run, pid).read_text())
             record = record.get('record') or record
@@ -206,7 +217,13 @@ def _entries(run):
             record = {}
         title = (record.get('paper') or {}).get('title')
         name = re.sub(r'[^A-Za-z0-9]+', '_', str(key)).strip('_')
-        entries.append((pid, row, proposal, _clean(title or key, 110), reports / 'action_reviews' / f'{name}.md', record))
+        if multi and stream:   # one section and review file per measurement stream
+            review = reports / 'action_reviews' / f'{name}__{stream[:8]}.md'
+            review = review if review.exists() else reports / 'action_reviews' / f'{name}.md'
+            pid, title = f'{pid}__{stream[:8]}', f'{title or key} [stream {stream[:8]}]'
+        else:
+            review = reports / 'action_reviews' / f'{name}.md'
+        entries.append((pid, row, proposal, _clean(title or key, 110), review, record))
     return entries
 
 

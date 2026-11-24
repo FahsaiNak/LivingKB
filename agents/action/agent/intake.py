@@ -197,11 +197,18 @@ def _normalize_doi(value):
 RETRYABLE_STATUSES = {"kb_agent_failed"}
 
 
-def _entry_problem(entry, allow_demo=False, retry_failed=False):
+def _entry_problem(entry, allow_demo=False, retry_failed=False, stream=None):
     if entry.get("input_error"):
         return entry["input_error"]
     allowed = {"screened"} | (RETRYABLE_STATUSES if retry_failed else set())
-    if entry.get("processing_status") not in allowed:
+    streams = entry.get("streams") or {}
+    if stream and streams:
+        # One proposal per measurement stream: a stream is gated by its own status, so a pending or
+        # failed stream of the same paper does not block another.
+        own = (streams.get(stream) or {}).get("processing_status")
+        if own is not None and own not in allowed:
+            return f"stream {stream[:12]} processing_status={own}"
+    elif entry.get("processing_status") not in allowed:
         return f"processing_status={entry.get('processing_status')}"
     if entry.get("screening_label") not in ELIGIBLE_LABELS:
         return f"label {entry.get('screening_label')} is not actioned here"
@@ -382,7 +389,7 @@ def _paper_text(screening_dir, paper_id, record=None) -> str:
     raise ValueError(f"{paper_id}: not in fixtures/papers.json, cannot load its text")
 
 
-def load_intake(screening_dir, key=None, allow_demo=False, retry_failed=False) -> Intake:
+def load_intake(screening_dir, key=None, allow_demo=False, retry_failed=False, stream=None) -> Intake:
     """Load one record plus its paper text, refusing anything unsafe to act on."""
     requested = Path(screening_dir)
     s_path = _folder(screening_dir)
@@ -395,7 +402,7 @@ def load_intake(screening_dir, key=None, allow_demo=False, retry_failed=False) -
     if matched_key is None:
         raise ValueError(f"{key}: not ready for KB maintenance (key not in index)")
     entry = index[matched_key]
-    reason = _entry_problem(entry, allow_demo, retry_failed)
+    reason = _entry_problem(entry, allow_demo, retry_failed, stream)
     if reason:
         hint = '; re-run with --retry-failed' if entry.get('processing_status') in RETRYABLE_STATUSES else ''
         raise ValueError(f"{key}: not ready for KB maintenance ({reason}{hint})")
@@ -467,7 +474,7 @@ def load_intake(screening_dir, key=None, allow_demo=False, retry_failed=False) -
                   bundle, source_verified, paper_source_path)
 
 
-def mark_status(screening_dir, key, record_id, status, **extra):
+def mark_status(screening_dir, key, record_id, status, stream=None, **extra):
     """Update processing_status for one paper, atomically.
 
     Refuses if the entry now points at a different record (the screener
@@ -486,6 +493,9 @@ def mark_status(screening_dir, key, record_id, status, **extra):
 
     entry["processing_status"] = status
     entry.update({f"kb_{k}": v for k, v in extra.items() if v is not None})
+    if stream:   # per measurement stream (source mapping): its own status, thread and proposal
+        entry.setdefault("streams", {})[stream] = {"processing_status": status,
+                                                   **{f"kb_{k}": v for k, v in extra.items() if v is not None}}
     fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
     with os.fdopen(fd, "w") as f:
         json.dump(index, f, indent=2)
