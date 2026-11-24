@@ -15,6 +15,7 @@ so 'ready' means the same thing in both agents. The amendment may change screeni
 the check passes (approved design); it is returned with its before/after changes so it can be
 shown with the final diff for human approval. Nothing here writes files or the KB.
 """
+import json
 from copy import deepcopy
 
 import re
@@ -44,23 +45,19 @@ def candidate_quotes(paper, source=None):
     Candidates only: a sentence that merely contains a term ('research not involving human
     subjects') is not evidence, so the choice is left to the model, then to assess(), the
     verifier and the human review of the final diff. Negated sentences are dropped."""
-    from agents.common.interpretation import contextual_only
-    from agents.common.vocabulary import _pattern
+    from agents.common.interpretation import contextual_only, paper_sentences
+    from agents.common.vocabulary import supporting_term
+    # Whole sentences of the paper body only (paper_sentences stops at the reference list / back matter).
+    sentences = [x for x in paper_sentences(paper) if len(x) >= 12 and not contextual_only(x) and not _NEGATED.search(x)]
     found = {}
     for field, values in aliases().items():
-        for canonical, terms in values.items():
-            for term in [canonical, *terms]:
-                for match in re.finditer(_pattern(term), paper, re.I):
-                    start = paper.rfind('\n', 0, match.start()) + 1
-                    start = max(start, max((paper.rfind(c, 0, match.start()) for c in '.!?'), default=-1) + 1)
-                    end_candidates = [i for i in (paper.find(c, match.end()) for c in '.!?\n') if i != -1]
-                    end = min(end_candidates) + 1 if end_candidates else len(paper)
-                    sentence = paper[start:end].strip()
-                    if len(sentence) < 12 or contextual_only(sentence) or _NEGATED.search(sentence):
-                        continue
-                    bucket = found.setdefault(field, [])
-                    if sentence not in [c['quote'] for c in bucket] and len(bucket) < MAX_CANDIDATES * 3:
-                        bucket.append({'value': canonical, 'quote': sentence})
+        for canonical in values:
+            for sentence in sentences:
+                if not supporting_term(field, canonical, sentence, aliases()):
+                    continue
+                bucket = found.setdefault(field, [])
+                if sentence not in [c['quote'] for c in bucket] and len(bucket) < MAX_CANDIDATES * 3:
+                    bucket.append({'value': canonical, 'quote': sentence})
     return {f: v[:MAX_CANDIDATES * 3] for f, v in found.items()}
 
 
@@ -86,6 +83,41 @@ MODEL_SYSTEM = (
     'bindings unchanged. Use scope unknown when the paper does not state a value; never invent values or quotes.')
 
 
+PICK_SYSTEM = (
+    'Some fields of a data source lack evidence. For each listed field, choose the ONE numbered candidate whose '
+    'sentence states that field for the measured data of this study (not background, other studies or '
+    'methods of a different measurement), or -1 if none does. Answer only with the numbers.')
+
+
+def _failing_fields(issues):
+    return sorted({m.group(1) for i in issues for m in [re.match(r'fields\.(\w+): ', i)] if m})
+
+
+def pick_candidates(ctx, issues, paper, complete):
+    """Ask the model to choose, per failing field, one numbered candidate (value + exact sentence) or none;
+    the code copies the chosen candidate exactly, so the answer can never mix a new quote with an old value.
+    Returns (context, picked {field: candidate})."""
+    candidates = candidate_quotes(paper)
+    fields = [f for f in _failing_fields(issues) if candidates.get(f)]
+    if not fields:
+        return ctx, {}
+    options = {f: [f"{i}: {c['value']} -- {c['quote'][:300]}" for i, c in enumerate(candidates[f])] for f in fields}
+    schema = {'title': 'CandidateChoice', 'type': 'object', 'additionalProperties': False, 'required': fields,
+              'properties': {f: {'type': 'integer', 'minimum': -1, 'maximum': len(candidates[f]) - 1} for f in fields}}
+    user = json.dumps({'fields': options, 'current': {f: (ctx.get('bindings') or {}).get(f) for f in fields}},
+                      ensure_ascii=False)
+    answer = complete(PICK_SYSTEM, user, schema) or {}
+    bindings, picked = dict(ctx.get('bindings') or {}), {}
+    for field in fields:
+        index = answer.get(field)
+        if isinstance(index, int) and 0 <= index < len(candidates[field]):
+            choice = candidates[field][index]
+            bindings[field] = {**(bindings.get(field) or {}), 'value': choice['value'], 'quote': choice['quote'],
+                               'scope': 'selected_source'}
+            picked[field] = choice
+    return {**ctx, 'bindings': bindings}, picked
+
+
 def map_source(context, source, paper, complete=None, attempts=2):
     """Amend one source's interpretation. `complete(system, user, schema) -> dict` is an optional
     model call for what deterministic repair leaves open. Returns a dict with status
@@ -101,6 +133,14 @@ def map_source(context, source, paper, complete=None, attempts=2):
         if items and len(verdict['issues']) < len(result['issues']):
             changes.append({'field': '*', 'before': ctx, 'after': repaired, 'repaired': items})
             ctx, result, method = repaired, verdict, 'deterministic'
+    if complete and result['status'] != 'ready':
+        # Choose among candidates first: a choice is easier and safer than rewriting the interpretation.
+        chosen, picked = pick_candidates(ctx, result['issues'], paper, complete)
+        if picked:
+            verdict = assess(_prepare(chosen), source, paper, aliases())
+            if len(verdict['issues']) < len(result['issues']):
+                changes.append({'field': '*', 'before': ctx, 'after': chosen, 'picked': picked})
+                ctx, result, method = _prepare(chosen), verdict, 'model choice'
     for _ in range(attempts if complete and result['status'] != 'ready' else 0):
         user = json.dumps({'issues': result['issues'], 'current_interpretation': ctx,
                            'columns': (source or {}).get('columns') or {},

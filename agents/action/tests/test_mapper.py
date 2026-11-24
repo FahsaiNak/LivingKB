@@ -1,3 +1,4 @@
+import json
 """Mapper: amend one source's interpretation; candidates are offered, never auto-selected."""
 import copy
 
@@ -50,6 +51,8 @@ def test_model_amendment_is_kept_only_when_the_shared_check_improves():
     fixed = context()
     calls = []
     def complete(system, user, schema):
+        if schema.get('title') == 'CandidateChoice':   # the choice step: no candidate fits here
+            return {f: -1 for f in schema['required']}
         calls.append(schema['properties']['bindings']['required'])
         return copy.deepcopy(fixed)
     out = map_source(bad, SOURCE, PAPER, complete=complete)
@@ -220,3 +223,18 @@ def test_action_tasks_uses_the_attempts_latest_proposal(tmp_path):
         'paper_id': 'p1', 'doi': '10.1/x', 'kb_thread_id': 't1', 'kb_proposal_path': str(draft)}}))
     text = review_report.write_action_tasks(run).read_text()
     assert '1 approve or reject' in text and 'approve t1' in text
+
+
+def test_mapper_choice_copies_the_chosen_candidates_value_and_quote():
+    from agent.mapper import pick_candidates
+    paper = ('Daily nose and throat swabs were placed in viral transport medium for RT-PCR. '
+             'Participants gave saliva samples on day one only.\n\n## References\nSavela ES saliva viral-load curves.')
+    ctx = {'bindings': {'SampleSource': {'value': 'Upper respiratory tract swabs', 'quote': 'combined swab'}}}
+    seen = {}
+    def complete(system, user, schema):
+        seen['options'] = json.loads(user)['fields']['SampleSource']
+        return {'SampleSource': next(i for i, o in enumerate(seen['options']) if 'nose and throat' in o)}
+    out, picked = pick_candidates(ctx, ['fields.SampleSource: quote does not state the value'], paper, complete)
+    assert out['bindings']['SampleSource']['value'] == 'nose+throat'
+    assert out['bindings']['SampleSource']['quote'].startswith('Daily nose and throat swabs')
+    assert not any('Savela' in o for o in seen['options'])   # never the reference list
