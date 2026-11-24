@@ -270,11 +270,21 @@ def review_markdown(proposal, thread_id=None, other_sources=None):
     return '\n'.join(lines).rstrip() + '\n'
 
 
-def write_review(proposal_path, thread_id=None, other_sources=None):
-    """Write <proposal>.review.md next to a saved proposal JSON; returns its path."""
+def write_review(proposal_path, thread_id=None, other_sources=None, screening_dir=None, paper_key=None):
+    """Write the review summary for a saved proposal JSON. With a screening run, it goes to
+    <run>/reports/action_reviews/<paper>.md (latest attempt per paper, next to the run's other task
+    reports); otherwise next to the proposal as <proposal>.review.md. Returns its path."""
     path = Path(proposal_path)
-    target = path.with_name(path.name.removesuffix('.json') + '.review.md')
-    target.write_text(review_markdown(json.loads(path.read_text()), thread_id, other_sources))
+    text = review_markdown(json.loads(path.read_text()), thread_id, other_sources)
+    text += f'\nFull proposal and exact diff: `{path.resolve()}`\n'
+    if screening_dir:
+        key = paper_key or (path.name.split('-')[1] if path.name.count('-') >= 2 else path.stem)
+        name = re.sub(r'[^A-Za-z0-9]+', '_', str(key)).strip('_')
+        target = Path(screening_dir) / 'reports' / 'action_reviews' / f'{name}.md'
+        target.parent.mkdir(parents=True, exist_ok=True)
+    else:
+        target = path.with_name(path.name.removesuffix('.json') + '.review.md')
+    target.write_text(text)
     return target
 
 
@@ -333,7 +343,8 @@ def _finish(result, thread_id):
     path = (pending[0].value.get('proposal_path') if pending else None) or result.get('proposal_path')
     if path and Path(path).exists():
         try:
-            review = write_review(path, thread_id, (result.get('planning_context') or {}).get('other_sources'))
+            review = write_review(path, thread_id, (result.get('planning_context') or {}).get('other_sources'),
+                                  result.get('screening_dir'), result.get('screening_key'))
             print('Review summary:', review)
         except (OSError, ValueError, KeyError) as exc:
             print('review summary not written:', exc)
@@ -439,6 +450,7 @@ def main():
     review_parser = sub.add_parser("review", help="write a human-readable <proposal>.review.md for a saved proposal")
     review_parser.add_argument("proposal", type=Path)
     review_parser.add_argument("--thread-id")
+    review_parser.add_argument("--paper-key", help="paper DOI or ID; with --screening-dir the review goes to its reports")
     sub.add_parser("reject").add_argument("thread_id")
     sub.add_parser('recover-application').add_argument('application_id')
     export = sub.add_parser('export-handoff', help='reuse a ready screening decision with portable source bytes')
@@ -480,7 +492,8 @@ def main():
     elif a.command == "run":
         run_standalone(a.paper, a.interactive)
     elif a.command == "review":
-        print('Review summary:', write_review(a.proposal, a.thread_id))
+        print('Review summary:', write_review(a.proposal, a.thread_id, screening_dir=a.screening_dir,
+                                              paper_key=a.paper_key))
     elif a.command == "approve":
         resume(a.thread_id, "approve")
     elif a.command == "reject":

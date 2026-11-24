@@ -168,3 +168,14 @@ def test_review_markdown_is_readable_and_deduplicated(tmp_path):
     assert text.count("inferred") == 1                                   # dash variants deduplicated
     assert '| Units | value **Ct** | Cycle threshold values were recorded. |' in text
     assert '## Sample rows (2 of 2)' in text and 'via deterministic' in text
+
+
+
+def test_review_goes_to_the_screening_runs_reports(tmp_path):
+    import json
+    import run_maintenance
+    path = tmp_path / 'scr-x-1-failed.json'
+    path.write_text(json.dumps({'decision': 'failed', 'proposal': {'action': 'recruit'}, 'verification': {}}))
+    target = run_maintenance.write_review(path, screening_dir=tmp_path / 'run', paper_key='10.1038/s41564-022-01105-z')
+    assert target == tmp_path / 'run/reports/action_reviews/10_1038_s41564_022_01105_z.md'
+    assert 'Full proposal and exact diff' in target.read_text()
