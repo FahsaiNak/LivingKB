@@ -28,3 +28,21 @@ def test_back_matter_is_excluded_and_openings_fill_remaining_budget():
                                Results=FILLER, References='Smith J. RT-PCR detection of SARS-CoV-2. 2020.'), [], 20000)
     assert 'References' not in out
     assert out['Results'].startswith('Background sentence')      # opening of a result section fills the budget
+
+
+def test_critic_review_is_short_and_applies_as_corrections():
+    import json
+    from core.source_review import CONTEXT_REVIEW_SCHEMA, apply_context_review
+    from agents.common.interpretation import model_context_schema
+    assert len(json.dumps(CONTEXT_REVIEW_SCHEMA)) < len(json.dumps(model_context_schema())) / 2
+    proposed = {'time_anchor': 'symptom onset', 'time_quote': 'days since symptom onset',
+                'bindings': {'Units': {'value': 'copies/mL', 'quote': 'q1', 'scope': 'current_cohort'},
+                             'IndivID': {'column': 'id', 'quote': 'id', 'scope': 'selected_source'}}}
+    same = apply_context_review(proposed, {'agrees': True, 'corrections': []})
+    assert same == proposed and same is not proposed
+    fixed = apply_context_review(proposed, {'agrees': False, 'corrections': [
+        {'field': 'Units', 'value': 'Ct', 'quote': 'Cycle threshold values were recorded.'},
+        {'field': 'time_anchor', 'value': 'first positive test', 'quote': 'days since the first positive test'}]})
+    assert fixed['bindings']['Units'] == {'value': 'Ct', 'quote': 'Cycle threshold values were recorded.', 'scope': 'current_cohort'}
+    assert fixed['time_anchor'] == 'first positive test' and fixed['time_quote'] == 'days since the first positive test'
+    assert proposed['bindings']['Units']['value'] == 'copies/mL'      # Reader's interpretation is untouched

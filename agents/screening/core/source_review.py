@@ -1,4 +1,5 @@
 """Evidence-backed source interpretation, separate from structural preview checks."""
+import copy
 import json
 import re
 
@@ -147,6 +148,14 @@ def review_sources(state, ctx):
                      'extraction_context'],
         'additionalProperties': False}
     schema = {'type': 'object', 'properties': {'sources': {'type': 'array', 'maxItems': len(active), 'items': item}}, 'required': ['sources']}
+    # The Critic only states agreement and at most a few corrections instead of rewriting the whole
+    # interpretation: long nested structured answers made gpt-oss return malformed JSON (Ke2022).
+    critic_item = copy.deepcopy(item)
+    critic_item['properties'].pop('extraction_context')
+    critic_item['properties']['context_review'] = CONTEXT_REVIEW_SCHEMA
+    critic_item['required'] = [k for k in item['required'] if k != 'extraction_context'] + ['context_review']
+    critic_schema = {'type': 'object', 'properties': {'sources': {'type': 'array', 'maxItems': len(active), 'items': critic_item}},
+                     'required': ['sources']}
     reader = {}
     critic = {}
     box = ToolBox(paper, 'reader', f"source-context-{state['replans']}-{len(state['tool_log'])}")
@@ -222,8 +231,10 @@ def review_sources(state, ctx):
             # Same evidence contract, independent model family and explicit challenge instruction.
             out = ctx.llm.complete('critic.sources', paper['id'], system +
                 ' Independently challenge the Reader interpretation; confirm relevance only when evidence supports it. '
-                'Agreement with the Reader is not evidence. Inspect the selected quantity, not a nearby viral-load field.',
-                payload + '\nReader assessments:\n' + json.dumps({k: v for k, v in reader.items() if k in batch_ids}), schema, tier=state['tier'])
+                'Agreement with the Reader is not evidence. Inspect the selected quantity, not a nearby viral-load field. '
+                'Do not rewrite the Reader extraction_context: in context_review set agrees, and list at most four '
+                'corrections (field, corrected value, exact supporting quote) for what is wrong; no corrections when it is right.',
+                payload + '\nReader assessments:\n' + json.dumps({k: v for k, v in reader.items() if k in batch_ids}), critic_schema, tier=state['tier'])
             critic.update({r['source_id']: _expand_evidence(r, choices[r['source_id']]) for r in out.get('sources', []) if r.get('source_id') in batch_ids})
     for call in pending:
         rid = call['id'];r = reader.get(rid, {});c = critic.get(rid, {})
@@ -259,13 +270,16 @@ def review_sources(state, ctx):
                             'Reader: ' + '; '.join(reader_errors) + ' | Critic: ' + '; '.join(critic_errors)}
         proposed = canonicalize_values(normalize_bindings(r.get('extraction_context') or {}))
         readiness = assess(proposed,result,paper['text'])
-        challenged = canonicalize_values(normalize_bindings(c.get('extraction_context') or {}))
+        challenged = canonicalize_values(normalize_bindings(apply_context_review(proposed, c.get('context_review'))
+                                                            if 'context_review' in c else (c.get('extraction_context') or {})))
         def meaning(context):
             keys=('cohort','origin','source_doi','raw_scale','raw_units','time_unit','time_anchor')
             return {**{k:str(context.get(k,'')).casefold().replace('–','-') for k in keys},
                     'bindings':{k:{key:str(value).casefold().replace('–','-') for key,value in v.items() if key in {'column','value'}}
                                 for k,v in context.get('bindings',{}).items()}}
-        if readiness['status']=='ready' and (assess(challenged,result,paper['text'])['status']!='ready' or meaning(proposed)!=meaning(challenged)):
+        disagrees = (c.get('context_review') or {}).get('agrees') is False and not (c.get('context_review') or {}).get('corrections')
+        if readiness['status']=='ready' and (disagrees or assess(challenged,result,paper['text'])['status']!='ready'
+                                             or meaning(proposed)!=meaning(challenged)):
             readiness={'status':'needs_review','issues':['Reader and Critic source interpretations differ']}
         review['extraction_context'] = proposed
         review['extraction_readiness'] = readiness
@@ -338,3 +352,34 @@ def paper_excerpts(paper, column_names, budget):
             continue
         excerpts.setdefault(section, []).append(text)
     return {section: SEPARATOR.join(parts) for section, parts in excerpts.items()}
+
+
+REVIEW_SETTINGS = ('time_unit', 'time_anchor', 'raw_units', 'raw_scale', 'cohort', 'origin')
+CONTEXT_REVIEW_SCHEMA = {
+    'type': 'object', 'additionalProperties': False,
+    'properties': {
+        'agrees': {'type': 'boolean'},
+        'corrections': {'type': 'array', 'maxItems': 4, 'items': {
+            'type': 'object', 'additionalProperties': False,
+            'properties': {'field': {'enum': list(VALUE_FIELDS) + list(COLUMN_FIELDS) + list(REVIEW_SETTINGS)},
+                           'value': {'type': 'string', 'maxLength': 120},
+                           'quote': {'type': 'string', 'maxLength': 300}},
+            'required': ['field', 'value', 'quote']}}},
+    'required': ['agrees', 'corrections']}
+
+
+def apply_context_review(proposed, review):
+    """The Reader's interpretation with the Critic's corrections applied (the Critic's view of it)."""
+    context = copy.deepcopy(proposed or {})
+    bindings = context.setdefault('bindings', {})
+    for fix in (review or {}).get('corrections') or []:
+        field, value, quote = fix.get('field'), fix.get('value', ''), fix.get('quote', '')
+        if field in COLUMN_FIELDS:
+            bindings[field] = {'column': value, 'quote': quote or value, 'scope': 'selected_source'}
+        elif field in VALUE_FIELDS:
+            bindings[field] = {'value': value, 'quote': quote, 'scope': 'current_cohort'}
+        elif field in REVIEW_SETTINGS:
+            context[field] = value
+            if field == 'time_anchor' and quote:
+                context['time_quote'] = quote
+    return context
