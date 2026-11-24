@@ -296,6 +296,13 @@
         "max_attempts": {
           "type": "integer",
           "minimum": 1
+        },
+        "mapper_model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
         }
       }
     },

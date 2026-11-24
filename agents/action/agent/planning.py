@@ -138,15 +138,17 @@ def table_profile(artifact, state):
 
 
 def _mapper_complete():
-    """Structured model call for the Mapper (main action model); None when disabled (KB_MAPPER=off)."""
+    """Structured model call for the Mapper's own model role (action.mapper_model, default the main
+    model qwen3:14b); None when disabled (KB_MAPPER=off)."""
     import os
     if os.environ.get('KB_MAPPER', 'on').lower() in ('off', '0', 'false'):
         return None
     from langchain_core.messages import HumanMessage, SystemMessage
     from agent import llm as llm_module
     from agents.common.interpretation import model_context_schema
-    model = llm_module.structured(llm_module.make_chat_model('main'), model_context_schema(), 'main')
-    def complete(system, user, schema):
+    chat = llm_module.make_chat_model('mapper')
+    def complete(system, user, schema=None):
+        model = llm_module.structured(chat, schema or model_context_schema(), 'mapper')
         out = model.invoke([SystemMessage(system), HumanMessage(user)])
         return out if isinstance(out, dict) else out.model_dump()
     return complete
