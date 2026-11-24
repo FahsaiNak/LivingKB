@@ -414,3 +414,17 @@ def test_row_distinction_column_replaces_a_constant_for_the_same_field():
         if field not in fields or fields[field].column is None:
             fields[field] = FieldBinding(column=column)
     assert fields['SampleSource'].column == 'Swab_ID'
+
+
+def test_unconverted_values_keep_their_raw_units():
+    from agent.planning import _units_follow_raw
+    from agent.ingestion_models import FieldBinding
+    fields = {'Units': FieldBinding(value='copies/mL', quote='q'), 'BiomarkerQuantity': FieldBinding(column='vir')}
+    context = {'semantic_evidence_options': {'Units': [{'value': 'log10(copies/mL)', 'quote': 'viremia in log10 copies per mL'}]}}
+    _units_follow_raw(fields, {'raw_units': 'log-10 copies/ml', 'raw_scale': 'log10'}, context)
+    assert fields['Units'].value == 'log10(copies/mL)'   # 'log-10 copies/ml' is log10 copies per mL
+    _units_follow_raw(fields, {'raw_units': 'log10 copies per mL'}, context)
+    assert fields['Units'].value == 'log10(copies/mL)' and fields['Units'].quote == 'viremia in log10 copies per mL'
+    converted = {'Units': FieldBinding(value='copies/mL', quote='q'), 'BiomarkerQuantity': FieldBinding(column='vir', transform='log10')}
+    _units_follow_raw(converted, {'raw_units': 'log10 copies per mL'}, context)
+    assert converted['Units'].value == 'copies/mL'   # a declared conversion is left to its own checks

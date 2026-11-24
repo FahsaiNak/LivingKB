@@ -510,6 +510,25 @@ def prefill(proposal, context):
     return proposal.model_copy(update={'extraction_plan': ExtractionPlan.model_validate(values)}), []
 
 
+def _units_follow_raw(fields, source_context, context):
+    """Values that are not converted keep their raw units: a plan that writes linear units for log10 raw
+    values (s41564-024: raw 'log10(GE per ml)', Units 'GE per ml') takes the raw units, with an exact
+    sentence from the paper's own evidence options. Unchanged when no such sentence exists."""
+    from agent.evidence import canonical_value
+    units, quantity = fields.get('Units'), fields.get('BiomarkerQuantity')
+    if not (units and units.value is not None and source_context):
+        return
+    if quantity and (quantity.transform != 'identity' or (quantity.scale, quantity.offset) != ('1', '0')):
+        return
+    raw = canonical_value('Units', source_context.get('raw_units') or '')
+    if not raw or canonical_value('Units', units.value) == raw:
+        return
+    option = next((o for o in (context.get('semantic_evidence_options') or {}).get('Units') or []
+                   if canonical_value('Units', o.get('value') or '') == raw and o.get('quote')), None)
+    if option:
+        fields['Units'] = FieldBinding(value=raw, quote=option['quote'], evidence_scope='selected_source')
+
+
 def assemble(decision, context):
     """Translate a narrow model decision into the existing proposal contract."""
     from agent.models import Evidence, KBChangeProposal, RowTarget
@@ -587,6 +606,7 @@ def assemble(decision, context):
             'bindings':{k:{**({'column':b.column} if b.column is not None else {'value':b.value}),
                            'quote':b.quote,'scope':b.evidence_scope if b.value is not None else 'selected_source'}
                         for k,b in fields.items()}}
+    _units_follow_raw(fields, source_context, context)
     # Code-owned, like study_id: attach an evidenced no-detection ceiling; extraction re-validates it.
     ceiling = (source.get('table_profile') or {}).get('detection_ceiling') or {}
     if ceiling.get('evidence'):

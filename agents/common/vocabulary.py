@@ -64,7 +64,10 @@ def _conditional_terms(field, value, bound):
 
 
 def _text(value):
-    return value.casefold().translate(str.maketrans({'–': '-', '−': '-', '‑': '-'}))
+    """A term for comparison: case and dash variants ignored; 'log-10' is 'log10' and ' per ' is '/'."""
+    text = value.casefold().translate(str.maketrans({'–': '-', '−': '-', '‑': '-'}))
+    text = re.sub(r'log\s*-?\s*10', 'log10', text)
+    return re.sub(r'\s*/\s*|\s+per\s+', '/', text)
 
 
 def _pattern(term):

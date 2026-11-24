@@ -335,3 +335,9 @@ def test_pathogen_reference_drives_vocabulary_and_rules():
     assert pathogens.host_warning('Influenza', 'Cattle') is None
     assert 'not among the reference hosts' in pathogens.host_warning('SARS-CoV-2', 'Cattle')
     assert 'Culex' in pathogens.context(['WNV'])
+
+
+def test_unit_spelling_variants():
+    from agents.common.vocabulary import canonical_value
+    assert canonical_value('Units', 'log-10 copies/ml') == 'log10(copies/mL)'
+    assert canonical_value('Units', 'copies per mL') == 'copies/mL'
