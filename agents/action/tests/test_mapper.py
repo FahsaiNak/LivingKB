@@ -33,13 +33,20 @@ def test_negated_sentences_are_not_candidates():
 
 
 def test_without_a_model_nothing_is_changed_or_guessed():
-    bad = context(); bad['bindings']['Pathogen']['quote'] = 'Nasal washes were collected daily.'
+    bad = context(); bad['bindings']['Units'] = {'value': 'PFU/mL', 'quote': 'Nasal washes were collected daily.', 'scope': 'current_cohort'}
     out = map_source(bad, SOURCE, PAPER)
     assert out['status'] == 'needs_mapping' and out['method'] == 'unchanged' and not out['changes']
 
 
+def test_deterministic_repair_fixes_quotes_without_a_model():
+    bad = context(); bad['bindings']['Pathogen']['quote'] = 'Nasal washes were collected daily.'
+    out = map_source(bad, SOURCE, PAPER)
+    assert out['status'] == 'ready' and out['method'] == 'deterministic'
+    assert 'influenza' in out['context']['bindings']['Pathogen']['quote'].lower()
+
+
 def test_model_amendment_is_kept_only_when_the_shared_check_improves():
-    bad = context(); bad['bindings']['Units']['quote'] = 'Nasal washes were collected daily.'
+    bad = context(); bad['bindings']['Units'] = {'value': 'PFU/mL', 'quote': 'Nasal washes were collected daily.', 'scope': 'current_cohort'}
     fixed = context()
     calls = []
     def complete(system, user, schema):
@@ -47,14 +54,14 @@ def test_model_amendment_is_kept_only_when_the_shared_check_improves():
         return copy.deepcopy(fixed)
     out = map_source(bad, SOURCE, PAPER, complete=complete)
     assert out['status'] == 'ready' and out['method'] == 'model' and len(calls) == 1
-    assert out['changes'][0]['before']['bindings']['Units']['quote'] == 'Nasal washes were collected daily.'
+    assert out['changes'][-1]['before']['bindings']['Units']['value'] == 'PFU/mL'
     worse = map_source(bad, SOURCE, PAPER, complete=lambda *a: {'bindings': {}})
     assert worse['status'] == 'needs_mapping' and worse['method'] == 'unchanged'
 
 
 def test_planning_amends_a_needs_mapping_source_and_keeps_the_change_for_review():
     from agent.planning import _amend_mapping
-    bad = context(); bad['bindings']['Units']['quote'] = 'Nasal washes were collected daily.'
+    bad = context(); bad['bindings']['Units'] = {'value': 'PFU/mL', 'quote': 'Nasal washes were collected daily.', 'scope': 'current_cohort'}
     candidate = {'extraction_context': bad, 'extraction_readiness': {'status': 'needs_mapping', 'issues': ['x']}}
     state = {'paper_text': PAPER, 'mapper_complete': lambda *a: copy.deepcopy(context())}
     _amend_mapping(candidate, SOURCE, state)
@@ -65,7 +72,7 @@ def test_planning_amends_a_needs_mapping_source_and_keeps_the_change_for_review(
 
 def test_failed_or_disabled_mapper_leaves_the_source_needs_mapping():
     from agent.planning import _amend_mapping
-    bad = context(); bad['bindings']['Units']['quote'] = 'Nasal washes were collected daily.'
+    bad = context(); bad['bindings']['Units'] = {'value': 'PFU/mL', 'quote': 'Nasal washes were collected daily.', 'scope': 'current_cohort'}
     candidate = {'extraction_context': bad, 'extraction_readiness': {'status': 'needs_mapping', 'issues': ['x']}}
     _amend_mapping(candidate, SOURCE, {'paper_text': PAPER})            # KB_MAPPER=off in tests
     assert 'mapping_amendment' not in candidate and candidate['extraction_readiness']['status'] == 'needs_mapping'

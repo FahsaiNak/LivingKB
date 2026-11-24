@@ -25,7 +25,8 @@ def _text(value):
 
 
 def _pattern(term):
-    return r'(?<!\w)' + ''.join('[-–−‑]' if c in '-–−‑' else re.escape(c) for c in term) + r'(?!\w)'
+    # A hyphen may be any dash, a space or absent: 'RT-qPCR' states 'RTqPCR' and 'RT qPCR' too.
+    return r'(?<!\w)' + ''.join('[-–−‑ ]?' if c in '-–−‑' else re.escape(c) for c in term) + r'(?!\w)'
 
 
 def canonical_value(field, value, aliases=None):

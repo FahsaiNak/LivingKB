@@ -189,3 +189,116 @@ def assess(context, source, paper, aliases=None):
     figure=source.get('extraction_method')=='digitize_figure'
     return {'status':'needs_digitization' if figure else 'needs_mapping' if issues else 'ready',
             'issues':list(dict.fromkeys(issues))}
+
+
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[\"'(\[]?[A-Z0-9])")
+# A sentence that mentions a value only to deny or contrast it is not evidence for it.
+_NEGATED = re.compile(r'(?i)\b(?:not|no|non|without|never|neither|nor|except|excluding)\b')
+
+
+def paper_sentences(text):
+    """Sentences of the paper text, markdown markers removed (verbatim otherwise)."""
+    for line in (text or '').splitlines():
+        line = re.sub(r"^\s*(?:#{1,6}\s+|[-*>]\s+|\d+\.\s+)", "", line).replace('**', '').strip()
+        if line:
+            yield from (x.strip() for x in _SENTENCE_END.split(line) if x.strip())
+
+
+def _words(text):
+    return set(re.findall(r'[a-z0-9]{3,}', (text or '').casefold()))
+
+
+def biomarker_from_column(context, columns):
+    """A Biomarker value that only repeats the raw measurement column name (e.g. 'Saliva_Ct') is not a
+    biomarker; for a verified pathogen-load source the KB term is 'pathogen load'."""
+    binding = ((context or {}).get('bindings') or {}).get('Biomarker')
+    measurement = (columns or {}).get('measurement')
+    if isinstance(binding, dict) and measurement and str(binding.get('value', '')).strip().casefold() == str(measurement).strip().casefold():
+        return {**context, 'bindings': {**context['bindings'], 'Biomarker': {**binding, 'value': 'pathogen load'}}}
+    return context
+
+
+def snap_binding_quotes(context, paper, aliases=None):
+    """Give each value binding a quote that is the paper's own sentence and states the value.
+
+    Models paraphrase quotes or cite a real sentence that does not contain the value (Ke2022: an
+    AssayType quote without 'RT-qPCR'). Only the quote is replaced, never the value: by the paper
+    sentence that states the value (or a KB alias), is not negated or background, and shares the
+    most words with the original quote. Returns (context, snapped field names)."""
+    from agents.common.vocabulary import canonical_value, supporting_term
+    if not isinstance(context, dict) or not isinstance(context.get('bindings'), dict):
+        return context, []
+    sentences = None
+    bindings, snapped = {}, []
+    for field, binding in context['bindings'].items():
+        if not (isinstance(binding, dict) and isinstance(binding.get('value'), str) and binding['value'].strip()):
+            bindings[field] = binding
+            continue
+        value = canonical_value(field, binding['value'], aliases)
+        quote = binding.get('quote') or ''
+        if exact(quote, paper) and supporting_term(field, value, quote, aliases,
+                                                   context.get('cohort', '') + ' ' + context.get('cohort_quote', '')):
+            bindings[field] = binding
+            continue
+        if sentences is None:
+            sentences = [x for x in paper_sentences(paper) if len(x) >= 12 and not _NEGATED.search(x)
+                         and not contextual_only(x) and exact(x, paper)]
+        target = _words(quote)
+        candidates = [x for x in sentences if supporting_term(field, value, x, aliases,
+                                                              context.get('cohort', '') + ' ' + context.get('cohort_quote', ''))]
+        if not candidates:
+            bindings[field] = binding
+            continue
+        best = max(candidates, key=lambda x: (len(_words(x) & target), -len(x)))
+        bindings[field] = {**binding, 'quote': best}
+        snapped.append(field)
+    return {**context, 'bindings': bindings}, snapped
+
+
+_TIME_PHRASE = re.compile(r'(?i)(?<![a-z])(days?|hours?|weeks?)\s+(since|after|from|relative to)\s+([^\n.;:()]{4,100})')
+_STOP = {'the', 'and', 'for', 'with', 'from', 'that', 'this', 'time', 'days', 'day', 'relative', 'since', 'after',
+         'observed', 'each', 'individual'}
+
+
+def snap_time_quote(context, paper, time_column=None):
+    """When the time anchor is the model's wording and not in its time quote, use the paper's own time
+    phrase ('Days since lowest nasal CN value') that shares at least two content words with that anchor;
+    with none, fall back to the 'unstated' anchor on the raw time column header. Returns (context, snapped)."""
+    anchor = (context or {}).get('time_anchor') or ''
+    quote = (context or {}).get('time_quote') or ''
+    if not anchor.strip() or anchor.strip().casefold() == UNSTATED_ANCHOR or _states(anchor, quote):
+        return context, False
+    wanted = _words(anchor) - _STOP
+    best, best_overlap = None, 1
+    for match in _TIME_PHRASE.finditer(paper or ''):
+        event = re.split(r'\d|(?<=[a-z])(?=[A-Z])', match.group(3))[0].strip(' ,')
+        overlap = len((_words(event) - _STOP) & wanted)
+        if overlap > best_overlap and len(event) >= 4:
+            best, best_overlap = (match, event), overlap
+    if not best:
+        if time_column:
+            # The paper never says what the column counts from: record that instead of the model's guess.
+            return {**context, 'time_anchor': UNSTATED_ANCHOR, 'time_quote': time_column,
+                    'time_quote_source': 'table_header'}, True
+        return context, False
+    match, event = best
+    unit = match.group(1).lower().rstrip('s') + 's'
+    return {**context, 'time_unit': unit, 'time_anchor': event, 'time_quote': match.group(0).strip(),
+            'time_quote_source': 'paper'}, True
+
+
+def repair_quotes(context, paper, columns=None, aliases=None):
+    """Deterministic evidence repair shared by screening and the action Mapper: a Biomarker that only
+    names the measurement column becomes 'pathogen load', value quotes become the paper sentence that
+    states the value, and an unstated time anchor is recorded as such. Values otherwise stay as given.
+    Returns (context, list of repaired items)."""
+    columns = columns or {}
+    before = ((context or {}).get('bindings') or {}).get('Biomarker')
+    context = biomarker_from_column(context, columns)
+    repaired = ['Biomarker value'] if ((context or {}).get('bindings') or {}).get('Biomarker') != before else []
+    context, snapped = snap_binding_quotes(context, paper, aliases)
+    repaired += [f'{f} quote' for f in snapped]
+    context, timed = snap_time_quote(context, paper, columns.get('time'))
+    if timed:
+        repaired.append('time basis')
+    return context, repaired

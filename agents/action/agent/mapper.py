@@ -91,8 +91,16 @@ def map_source(context, source, paper, complete=None, attempts=2):
     model call for what deterministic repair leaves open. Returns a dict with status
     ('ready' | 'needs_mapping'), context, issues, changes and method."""
     import json
+    from agents.common.interpretation import repair_quotes
     ctx, result = assess_context(context, source, paper)
     changes, method = [], 'unchanged'
+    if result['status'] != 'ready':
+        # Deterministic first: quotes from the paper's own sentences, the unstated time fallback.
+        repaired, items = repair_quotes(ctx, paper, (source or {}).get('columns'), aliases())
+        verdict = assess(repaired, source, paper, aliases())
+        if items and len(verdict['issues']) < len(result['issues']):
+            changes.append({'field': '*', 'before': ctx, 'after': repaired, 'repaired': items})
+            ctx, result, method = repaired, verdict, 'deterministic'
     for _ in range(attempts if complete and result['status'] != 'ready' else 0):
         user = json.dumps({'issues': result['issues'], 'current_interpretation': ctx,
                            'columns': (source or {}).get('columns') or {},

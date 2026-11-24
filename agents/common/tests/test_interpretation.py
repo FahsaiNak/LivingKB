@@ -119,3 +119,36 @@ def test_slash_alternatives_canonicalize_but_unit_ratios_do_not():
     from agents.common.vocabulary import canonical_value
     assert canonical_value('Units', 'Ct/Cq') == 'Ct'
     assert canonical_value('Units', 'copies/mL') == 'copies/mL'          # a ratio unit is already canonical
+
+
+REPAIR_PAPER = ('We followed 60 participants with daily swabs. The presence of SARS-CoV-2 was confirmed through '
+                'RTqPCR as described previously. Samples were not tested by culture in humans. '
+                'Viral genome load was measured in nasal swabs.')
+
+
+def repair_context(**changes):
+    c = {'cohort': 'cohort', 'cohort_quote': REPAIR_PAPER, 'origin': 'primary', 'source_doi': '', 'raw_scale': 'cycle_threshold',
+         'raw_units': 'Ct', 'time_unit': 'days', 'time_anchor': 'Time relative to the lowest observed values',
+         'time_quote': 'We followed 60 participants with daily swabs.', 'issues': [], 'bindings': {
+             'AssayType': {'value': 'RT-qPCR', 'quote': 'We followed 60 participants with daily swabs.', 'scope': 'current_cohort'},
+             'Biomarker': {'value': 'Nasal_Ct', 'quote': 'Nasal_Ct', 'scope': 'selected_source'}}}
+    c.update(changes)
+    return c
+
+
+def test_repair_snaps_quotes_to_sentences_that_state_the_value():
+    from agents.common.interpretation import repair_quotes
+    fixed, items = repair_quotes(repair_context(), REPAIR_PAPER, {'measurement': 'Nasal_Ct', 'time': 'Time'})
+    assert fixed['bindings']['AssayType']['value'] == 'RT-qPCR'                    # value unchanged
+    assert 'RTqPCR' in fixed['bindings']['AssayType']['quote']                     # hyphen optional
+    assert fixed['bindings']['Biomarker']['value'] == 'pathogen load'              # column name is not a biomarker
+    assert 'Viral genome load' in fixed['bindings']['Biomarker']['quote']
+    assert fixed['time_anchor'] == 'unstated' and fixed['time_quote'] == 'Time' and fixed['time_quote_source'] == 'table_header'
+    assert 'AssayType quote' in items and 'Biomarker value' in items and 'time basis' in items
+
+
+def test_repair_never_uses_a_negated_sentence():
+    from agents.common.interpretation import snap_binding_quotes
+    c = repair_context(); c['bindings'] = {'IndivSpecies': {'value': 'Human', 'quote': 'x' * 20, 'scope': 'current_cohort'}}
+    fixed, _ = snap_binding_quotes(c, REPAIR_PAPER)
+    assert 'not tested' not in fixed['bindings']['IndivSpecies']['quote']

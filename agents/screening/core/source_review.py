@@ -8,7 +8,7 @@ from .data_access import header_index
 from .rules import assess_eligibility
 from .tools import ToolBox
 from agents.common.interpretation import (COLUMN_FIELDS, VALUE_FIELDS, assess, canonicalize_values,
-                                          model_context_schema, normalize_bindings)
+                                          model_context_schema, normalize_bindings, repair_quotes)
 from agents.common.mappings import mapping_id
 
 
@@ -269,6 +269,9 @@ def review_sources(state, ctx):
                             'source review budget exhausted' if call not in active else
                             'Reader: ' + '; '.join(reader_errors) + ' | Critic: ' + '; '.join(critic_errors)}
         proposed = canonicalize_values(normalize_bindings(r.get('extraction_context') or {}))
+        # Paraphrased quotes, quotes that do not state their value and a guessed time anchor are
+        # repaired from the paper's own sentences before the check (values themselves are unchanged).
+        proposed, repaired = repair_quotes(proposed, paper['text'], result.get('columns'))
         readiness = assess(proposed,result,paper['text'])
         challenged = canonicalize_values(normalize_bindings(apply_context_review(proposed, c.get('context_review'))
                                                             if 'context_review' in c else (c.get('extraction_context') or {})))
@@ -282,6 +285,8 @@ def review_sources(state, ctx):
                                              or meaning(proposed)!=meaning(challenged)):
             readiness={'status':'needs_review','issues':['Reader and Critic source interpretations differ']}
         review['extraction_context'] = proposed
+        if repaired:
+            review['repaired_evidence'] = repaired
         review['extraction_readiness'] = readiness
         for alias in groups[source_signature(call)]:reviews[alias['id']] = review
     relevant = [c for c in candidates if reviews.get(c['id'], {}).get('status') == 'relevant']
