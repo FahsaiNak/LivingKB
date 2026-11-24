@@ -311,6 +311,25 @@ def header_names_unit(header, unit):
     return bool(pattern) and any(re.fullmatch(pattern, w) for w in words if w)
 
 
+NUMBER = re.compile(r'[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?')
+_LABEL_UNITS = {'days': r'days?|d|dpi|dpe|dpc', 'hours': r'hours?|hrs?|h|hpi|hpe|hpc', 'weeks': r'weeks?|wks?|w|wpi'}
+
+
+def time_label(label, unit):
+    """A time cell written as a label, in the plan's unit: '1 DPI', 'Day 3', 'D-2', '12 hpi' -> '1', '3', '-2',
+    '12'. A label in another unit, or with no number ('Pre-challenge'), returns None."""
+    words = _LABEL_UNITS.get(unit)
+    text = str(label or '').strip().casefold()
+    if not words:
+        return None
+    m = (re.fullmatch(rf'(?:{words})\s*[-–]?\s*(?P<n>[-+]?\d+(?:\.\d+)?)', text)
+         or re.fullmatch(rf'(?P<n>[-+]?\d+(?:\.\d+)?)\s*(?:{words})(?:\s*post[- ]?\w+)?', text))
+    if not m:
+        return None
+    sign = '-' if re.fullmatch(rf'(?:{words})\s*[-–]\s*\d.*', text) and not m.group('n').startswith('-') else ''
+    return numeric_text(number(sign + m.group('n')))
+
+
 DAY_OFFSET_RANGE = (-60, 400)   # plausible days relative to an infection-related event
 
 
@@ -694,6 +713,7 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
         if row.get('InfectionID') and row.get('GlobalInfectionID'):
             infections.setdefault(row['GlobalIndivID'], {})[row['InfectionID']] = row['GlobalInfectionID']
     skipped_results = []   # indeterminate/inconclusive cells: listed for the curator
+    labelled_times = {}    # time labels read as numbers ('1 DPI' -> 1)
     # Measurement-identity fields read per row from a column: part of a derived repeat SampleID.
     varying = tuple(k for k in IDENTITY if k not in ('StudyID', 'GlobalIndivID', 'TimeDays', 'InfectionID', 'SampleID')
                     and plan.fields.get(k) is not None and plan.fields[k].column)
@@ -735,7 +755,17 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                 censor = {'rule': 'non_detect_text', 'raw_value': raw_value.strip(), 'lod': lod, 'quote': lod_quote,
                           'source_row': index}
                 source_row = {**source_row, bindings['BiomarkerQuantity'].column: lod}
-            elif INDETERMINATE_TEXT.match(raw_value):
+            time_column = bindings['TimeDays'].column if bindings.get('TimeDays') else None
+            if time_column and date_group is None and source_row.get(time_column, '').strip():
+                label = source_row[time_column]
+                if not NUMBER.fullmatch(label.strip()):
+                    parsed = time_label(label, plan.time_unit)
+                    if parsed is None:   # e.g. 'Pre-challenge': no number to place; listed for the curator
+                        skipped_results.append(f"row {index}: time label {label.strip()!r}")
+                        continue
+                    labelled_times[label.strip()] = parsed
+                    source_row = {**source_row, time_column: parsed}
+            if INDETERMINATE_TEXT.match(raw_value):
                 skipped_results.append(f"row {index} ({source_row.get(bindings['IndivID'].column, individual) if bindings['IndivID'].column else individual}, "
                                        f"time {source_row.get(bindings['TimeDays'].column, '')}): {raw_value.strip()!r}")
                 continue
@@ -864,6 +894,9 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                 selected_identities[key] = len(rows)
                 rows.append(output)
                 provenance.append(evidence)
+    if labelled_times:
+        shown = ', '.join(f'{k!r} -> {v}' for k, v in list(labelled_times.items())[:6])
+        warnings.append(f'{len(labelled_times)} time labels read as {plan.time_unit}: {shown} -- confirm before approving')
     nondetects = sum((e.get('BelowLOD') or {}).get('rule') == 'non_detect_text' for e in provenance)
     if nondetects:
         warnings.append(f"{nondetects} 'not detected' cells reported as BelowLOD=true at the paper's stated LOD {lod} "

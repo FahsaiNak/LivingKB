@@ -435,3 +435,21 @@ def test_repeat_ids_differ_for_different_per_row_sources(extraction_case):
     rows = run(extraction_case)['rows']
     ids = [r['SampleID'] for r in rows if r['SampleID']]
     assert len(ids) == len(set(ids)) == 4 and any('_left_' in i for i in ids) and any('_right_' in i for i in ids)
+
+
+def test_time_labels():
+    from agent.extraction import time_label
+    assert time_label('1 DPI', 'days') == '1' and time_label('Day 3', 'days') == '3'
+    assert time_label('D-2', 'days') == '-2' and time_label('12 hpi', 'hours') == '12'
+    assert time_label('Pre-challenge', 'days') is None and time_label('12 hpi', 'days') is None
+
+
+def test_labelled_times_are_read_and_unparsable_ones_listed(extraction_case):
+    root, bundle, plan, record = extraction_case
+    raw = b'id,hours,load\na,0 hpi,12\na,24 hpi,15\nb,Pre-challenge,20\nb,0 hpi,22\nb,24 hpi,25\n'
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    result = run(extraction_case)
+    assert len(result['rows']) == 4
+    warnings = result['report'].get('warnings', [])
+    assert any('time labels read as hours' in w for w in warnings) and any("'Pre-challenge'" in w for w in warnings)
