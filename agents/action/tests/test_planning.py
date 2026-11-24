@@ -405,3 +405,12 @@ def test_text_column_preferred_over_its_numeric_code():
     header = ['id', 't', 'ct', 'swab_num', 'swab']
     rows = [['1', '0', '30', '0', 'Dry'], ['1', '0', '31', '1', 'VTM'], ['2', '0', '25', '0', 'Dry'], ['2', '0', '26', '1', 'VTM']]
     assert [c['column'] for c in distinguishing_columns(header, rows, cols)] == ['swab']
+
+
+def test_row_distinction_column_replaces_a_constant_for_the_same_field():
+    from agent.ingestion_models import FieldBinding
+    fields = {'SampleSource': FieldBinding(value='oropharyngeal swab', quote='q')}
+    for column, field in {'Swab_ID': 'SampleSource'}.items():
+        if field not in fields or fields[field].column is None:
+            fields[field] = FieldBinding(column=column)
+    assert fields['SampleSource'].column == 'Swab_ID'

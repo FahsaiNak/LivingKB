@@ -488,7 +488,9 @@ def prefill(proposal, context):
     for column, field in (source.get('row_distinctions') or {}).items():
         if field == 'replicate':
             replicate = column
-        elif field not in fields:   # the column states this KB field per row
+        elif field not in fields or fields[field].column is None:
+            # The column states this KB field per row; it replaces a paper-wide constant for the same field
+            # (Wongnak2024: Swab_ID 'Left_tonsil_1' as SampleSource, more specific than 'oropharyngeal swab').
             fields[field] = FieldBinding(column=column)
     if source.get('layout') == 'wide':
         # A wide table's IDs and values come only from its individual columns: drop IndivID/quantity
