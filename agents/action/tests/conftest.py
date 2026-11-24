@@ -1,6 +1,23 @@
 """Shared fixtures: a fake screener output tree and a tiny OPKC CSV."""
+import atexit
 import hashlib
 import os
+import shutil
+import tempfile
+
+# Tests write SQLite checkpoints and temp trees. On a network filesystem (HPC scratch, or a TMPDIR
+# pointing there) every SQLite commit waits for a flush, which made this suite take minutes. Keep
+# test files on node-local disk, and never write into the real data/checkpoints.sqlite.
+_LOCAL = None
+if os.path.isdir('/tmp') and os.access('/tmp', os.W_OK):
+    _LOCAL = tempfile.mkdtemp(prefix='kb-action-tests-', dir='/tmp')
+    atexit.register(shutil.rmtree, _LOCAL, ignore_errors=True)
+os.environ['KB_CHECKPOINT_DB'] = os.path.join(_LOCAL or tempfile.mkdtemp(), 'checkpoints.sqlite')
+
+
+def pytest_configure(config):
+    if _LOCAL and not config.option.basetemp:
+        config.option.basetemp = os.path.join(_LOCAL, 'basetemp')
 
 # Tests never reach a model server: the Mapper is injected via state['mapper_complete'] where tested.
 os.environ.setdefault('KB_MAPPER', 'off')
