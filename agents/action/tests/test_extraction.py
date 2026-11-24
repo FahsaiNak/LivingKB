@@ -422,3 +422,16 @@ def test_paper_calibration_per_cycle_variable():
 def test_cn_is_a_ct_unit():
     from agent.extraction import canonical_value
     assert canonical_value('Units', 'CN') == 'Ct'
+
+
+def test_repeat_ids_differ_for_different_per_row_sources(extraction_case):
+    root, bundle, plan, record = extraction_case
+    raw = (b'id,hours,load,site\n'
+           b'a,0,12,left\na,0,13,left\na,0,14,right\na,0,15,right\nb,0,20,left\nb,24,21,left\n'
+           b'b,48,22,left\nb,72,23,left\nc,0,30,left\nc,24,31,left\nc,48,32,left\nc,72,33,left\n')
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    plan['fields']['SampleSource'] = {'column': 'site'}
+    rows = run(extraction_case)['rows']
+    ids = [r['SampleID'] for r in rows if r['SampleID']]
+    assert len(ids) == len(set(ids)) == 4 and any('_left_' in i for i in ids) and any('_right_' in i for i in ids)

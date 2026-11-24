@@ -45,12 +45,16 @@ CATEGORY_MAP_FIELDS = {'AssayTargets'}
 IDENTITY_COLUMN_FIELDS = ('AssayTargets', 'SampleMethod', 'PathogenSubtype')
 
 
-def _number_repeat(row, evidence, study_id, n):
-    """Give one of several same-time tests a derived SampleID: <IndivID>_<InfectionID>_<TimeDays>_<n>."""
-    row['SampleID'] = '_'.join(str(row.get(k) or '0') for k in ('IndivID', 'InfectionID', 'TimeDays')) + f'_{n}'
+def _number_repeat(row, evidence, study_id, n, varying=()):
+    """Give one of several same-time tests a derived SampleID: <IndivID>_<InfectionID>_<TimeDays>[_<per-row
+    identity values>]_<n>. Identity fields read per row from a column (`varying`, e.g. SampleSource from
+    Swab_ID) are part of the ID, so repeats of two different swabs never share one."""
+    parts = [str(row.get(k) or '0') for k in ('IndivID', 'InfectionID', 'TimeDays')]
+    parts += [re.sub(r'\s+', '-', str(row.get(k))) for k in varying if row.get(k)]
+    row['SampleID'] = '_'.join(parts) + f'_{n}'
     row['GlobalSampleID'] = study_id + '_' + row['SampleID']
     evidence['SampleID'] = {'derivation': 'repeated same-time test sequence in source-row order',
-                            'inputs': ['IndivID', 'InfectionID', 'TimeDays'], 'sequence': n}
+                            'inputs': ['IndivID', 'InfectionID', 'TimeDays', *varying], 'sequence': n}
     evidence['GlobalSampleID'] = {'derivation': 'StudyID + _ + SampleID', 'inputs': ['StudyID', 'SampleID']}
 
 
@@ -689,6 +693,9 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
         if row.get('InfectionID') and row.get('GlobalInfectionID'):
             infections.setdefault(row['GlobalIndivID'], {})[row['InfectionID']] = row['GlobalInfectionID']
     skipped_results = []   # indeterminate/inconclusive cells: listed for the curator
+    # Measurement-identity fields read per row from a column: part of a derived repeat SampleID.
+    varying = tuple(k for k in IDENTITY if k not in ('StudyID', 'GlobalIndivID', 'TimeDays', 'InfectionID', 'SampleID')
+                    and plan.fields.get(k) is not None and plan.fields[k].column)
     measured = (plan.fields.get('BiomarkerQuantity').column if plan.fields.get('BiomarkerQuantity') else None) \
         or (source.get('columns') or {}).get('measurement')
     calibration = stated_calibration(paper_text, cycle_variable(measured, getattr(plan.fields.get('Units'), 'value', '')))
@@ -828,14 +835,14 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                     repeat_rows[key] = [dict(rows[first])]
                     repeat_index[key] = [first]
                     repeat_sources[key] = [provenance[first]['BiomarkerQuantity']['source_row']]
-                    _number_repeat(rows[first], provenance[first], plan.study_id, 1)
+                    _number_repeat(rows[first], provenance[first], plan.study_id, 1, varying)
                     selected_identities[identity(rows[first])] = first
                     repeat_counts[key] = 1
                 repeat_rows[key].append(dict(output))
                 repeat_index[key].append(len(rows))
                 repeat_sources[key].append(index)
                 repeat_counts[key] += 1
-                _number_repeat(output, evidence, plan.study_id, repeat_counts[key])
+                _number_repeat(output, evidence, plan.study_id, repeat_counts[key], varying)
                 key = identity(output)
             if key in selected_identities:
                 previous = selected_identities[key]
