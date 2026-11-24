@@ -150,6 +150,26 @@ def _bound_values(bindings, aliases=None):
             if isinstance(b, dict) and isinstance(b.get('value'), str)}
 
 
+# Units on a pathogen-load scale: by KB convention their Biomarker is 'pathogen load' (OPKC ingests Ct and
+# genome copies as Biomarker 'pathogen load'). Infectious titres (PFU, TCID50) are not covered.
+LOAD_UNITS = {'Ct', 'Cq', 'copies/mL', 'log10(copies/mL)'}
+
+
+def evidence_by_structure(field, binding, bindings, columns, aliases=None):
+    """Evidence that is not a paper sentence, accepted for two cases only:
+    - Units named by the raw measurement column's own header ('ct_pcr' states Ct), quoted as that header;
+    - Biomarker 'pathogen load' when the Units binding is a pathogen-load scale (KB convention)."""
+    from agents.common.vocabulary import canonical_value, supporting_term
+    value = canonical_value(field, binding.get('value') or '', aliases)
+    if field == 'Units':
+        header = columns.get('measurement')
+        return bool(header) and binding.get('quote') == header and bool(supporting_term('Units', value, header_text(header), aliases))
+    if field == 'Biomarker' and value == 'pathogen load':
+        units = bindings.get('Units') or {}
+        return canonical_value('Units', units.get('value') or '', aliases) in LOAD_UNITS
+    return False
+
+
 def assess(context, source, paper, aliases=None):
     """Readiness is computed independently of eligibility or model confidence.
 
@@ -179,6 +199,8 @@ def assess(context, source, paper, aliases=None):
     for field,binding in bindings.items():
         if binding['scope'] not in {'selected_source','current_cohort'}:
             issues.append(f'fields.{field}: resolve evidence scope for this selected cohort')
+        if 'value' in binding and evidence_by_structure(field, binding, bindings, source.get('columns') or {}, aliases):
+            continue
         if 'value' in binding and not exact(binding['quote'],paper):
             issues.append(f'fields.{field}: exact paper evidence missing')
         elif 'value' in binding and not supporting_term(field, canonical_value(field, binding['value'], aliases),
@@ -266,6 +288,20 @@ def biomarker_from_quote(context, aliases=None):
     if len(stated) != 1:
         return context
     return {**context, 'bindings': {**context['bindings'], 'Biomarker': {**binding, 'value': stated[0]}}}
+
+
+def biomarker_from_units(context, aliases=None):
+    """A Biomarker outside the vocabulary ('viral RNA') with Units on a pathogen-load scale becomes
+    'pathogen load' (KB convention). Returns (context, changed)."""
+    from agents.common.vocabulary import canonical_value, semantic_aliases
+    bindings = (context or {}).get('bindings') or {}
+    biomarker, units = bindings.get('Biomarker'), bindings.get('Units') or {}
+    vocab = (semantic_aliases() if aliases is None else aliases).get('Biomarker', {})
+    if (isinstance(biomarker, dict) and isinstance(biomarker.get('value'), str)
+            and canonical_value('Biomarker', biomarker['value'], aliases) not in vocab
+            and canonical_value('Units', units.get('value') or '', aliases) in LOAD_UNITS):
+        return {**context, 'bindings': {**bindings, 'Biomarker': {**biomarker, 'value': 'pathogen load'}}}, True
+    return context, False
 
 
 def correct_contradicted_values(context, paper, aliases=None):
@@ -395,6 +431,8 @@ def repair_quotes(context, paper, columns=None, aliases=None):
     before = ((context or {}).get('bindings') or {}).get('Biomarker')
     context = biomarker_from_column(context, columns)
     repaired = ['Biomarker value'] if ((context or {}).get('bindings') or {}).get('Biomarker') != before else []
+    context, conventional = biomarker_from_units(context, aliases)
+    repaired += ['Biomarker value'] if conventional and 'Biomarker value' not in repaired else []
     context, corrected = correct_contradicted_values(context, paper, aliases)
     repaired += [f'{f} value' for f in corrected]
     context, snapped = snap_binding_quotes(context, paper, aliases)

@@ -292,3 +292,15 @@ def test_value_the_paper_never_states_takes_the_papers_only_value():
     assert fixed == ['AssayType'] and out['bindings']['AssayType']['value'] == 'RT-PCR'
     two = paper + ' Antigen testing gave Ct values too.'
     assert not correct_contradicted_values(ctx, two)[1]   # two other values: leave it for review
+
+
+def test_structural_evidence_header_units_and_load_convention():
+    from agents.common.interpretation import evidence_by_structure, biomarker_from_units
+    columns = {'measurement': 'ct_pcr'}
+    units = {'value': 'Ct', 'quote': 'ct_pcr'}
+    assert evidence_by_structure('Units', units, {}, columns)
+    assert not evidence_by_structure('Units', {'value': 'copies/mL', 'quote': 'ct_pcr'}, {}, columns)
+    assert evidence_by_structure('Biomarker', {'value': 'pathogen load', 'quote': 'x'}, {'Units': units}, columns)
+    assert not evidence_by_structure('Biomarker', {'value': 'pathogen load', 'quote': 'x'}, {'Units': {'value': 'PFU/mL'}}, columns)
+    ctx, changed = biomarker_from_units({'bindings': {'Biomarker': {'value': 'viral RNA', 'quote': 'q'}, 'Units': units}})
+    assert changed and ctx['bindings']['Biomarker']['value'] == 'pathogen load'

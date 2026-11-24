@@ -341,7 +341,11 @@ def mapping_problems(plan, header, source, paper_text, fields, day_offsets=False
                 except ValueError:errors.append(f'{path}: a row identifier is not automatically a physical sample/episode ID; supply source identity evidence')
                 if not _contains(binding.column,binding.quote):
                     errors.append(f'{path}: identity evidence must describe the selected identifier column')
-        if binding.value is not None or binding.value_map or (binding.scale, binding.offset) != ('1', '0'):
+        from agents.common.interpretation import evidence_by_structure
+        structural = binding.value is not None and evidence_by_structure(
+            field, {'value': binding.value, 'quote': binding.quote},
+            {f: {'value': b.value, 'quote': b.quote} for f, b in plan.fields.items() if b.value is not None}, columns)
+        if (binding.value is not None or binding.value_map or (binding.scale, binding.offset) != ('1', '0')) and not structural:
             try:
                 _quote(binding.quote, paper_text)
             except ValueError as exc:
@@ -354,7 +358,7 @@ def mapping_problems(plan, header, source, paper_text, fields, day_offsets=False
             if field!='BiomarkerQuantity' or not _contains('log10',binding.quote) or (binding.scale,binding.offset)!=('1','0'):
                 errors.append(f'{path}.transform: log10 requires explicit quantity evidence and cannot be combined with affine coefficients')
         bound = {f: canonical_value(f, b.value) for f, b in plan.fields.items() if b.value is not None}
-        if binding.value is not None and not supporting_term(field, canonical_value(field, binding.value), binding.quote,
+        if binding.value is not None and not structural and not supporting_term(field, canonical_value(field, binding.value), binding.quote,
                                                              bound=bound):
             errors.append(f'{path}.value: Constant {field} value {binding.value!r} is absent from its evidence quote; do not invent it.')
         if binding.value_map and field not in {'BelowLOD', 'Hospitalized'} | CATEGORY_MAP_FIELDS:
