@@ -9,6 +9,7 @@ backend to acquire and preview real files. verify_data_access checks those
 previews or a named source in the validated paper.
 """
 import csv
+import inspect
 import io
 import json
 import re
@@ -25,6 +26,20 @@ ROLE_TOOLS = {
     "locator": ["read_section", "find_data_links", "list_repo_files", "peek_table", "verify_data_access", "inspect_figure", "list_data_sources", "schema_vocabulary"],
     "librarian": ["kb_lookup", "schema_vocabulary"],
 }
+
+
+def missing_required(fn, args):
+    """Required parameter names of bound method `fn` that are absent from `args`.
+
+    Mirrors the signature introspection `_react` (steps.py ~line 150) uses to
+    advertise argument names. A parameter is required when it has no default and
+    is positional (`self` is already dropped because `fn` is bound; `*args`,
+    `**kwargs`, and keyword-only/defaulted params are never required).
+    """
+    required = [p.name for p in inspect.signature(fn).parameters.values()
+                if p.default is inspect.Parameter.empty
+                and p.kind in (p.POSITIONAL_OR_KEYWORD, p.POSITIONAL_ONLY)]
+    return [name for name in required if name not in args]
 
 
 class ToolBox:
@@ -46,10 +61,32 @@ class ToolBox:
         if fn is None or name not in ROLE_TOOLS.get(self.agent, []):
             result = {"error": f"tool '{name}' not available to {self.agent}"}
         else:
+            # The librarian decides kb_relation by looking up the paper DOI, but
+            # gpt-4o-mini keeps emitting kb_lookup with an empty query and never
+            # copies the DOI into args. The DOI is already in self.paper, so when
+            # the librarian's kb_lookup query is missing/blank, default it to the
+            # paper DOI (exactly what the provenance path supplies) before we
+            # dispatch. Scoped to librarian + kb_lookup + empty query so every
+            # other tool/role keeps the nudge-on-error behavior, and a missing or
+            # blank DOI is left untouched so it still falls through to the nudge.
+            if self.agent == "librarian" and name == "kb_lookup" and not str((args.get("query") or "")).strip():
+                doi = (self.paper.get("meta") or {}).get("doi")
+                if str(doi or "").strip():
+                    args = {**args, "query": doi}
             try:
                 result = fn(**args)
             except TypeError as e:
-                result = {"error": f"bad arguments: {e}"}
+                # Nudge-on-error, like the structured-output recovery in llm.py:
+                # when a required argument is missing, tell the model (in the
+                # tool's own vocabulary) what to supply and to retry. Other
+                # TypeErrors are not missing-argument cases and surface as before.
+                missing = missing_required(fn, args)
+                if missing:
+                    names = ", ".join(f"`{m}`" for m in missing)
+                    result = {"error": f"{name} requires {names}: retry the {name} call "
+                                       f"supplying a value for {names}."}
+                else:
+                    result = {"error": f"bad arguments: {e}"}
         entry = {
             "id": f"{self.agent}-{self.attempt}-{len(self.calls) + 1}",
             "agent": self.agent, "tool": name, "args": args, "result": result,

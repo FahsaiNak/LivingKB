@@ -88,9 +88,14 @@ def test_owner_final_excludes_failed_tool_ids():
         def complete(self, role, paper_id, system, user, schema, **kwargs):
             if role.endswith('.step'):
                 self.steps += 1
-                if self.steps < 3:
-                    args = {} if self.steps == 1 else {'query': '10.0000/synthetic.p3'}
-                    return {'action': 'kb_lookup', 'args': args}
+                if self.steps == 1:
+                    # schema_vocabulary is a legal librarian action (ROLE_TOOLS), but
+                    # valid_tool_ref never treats it as grounding evidence, so
+                    # librarian-0-1 stays an invalid ref. Unlike the old empty-args
+                    # kb_lookup, the DOI-default fix does not touch this call.
+                    return {'action': 'schema_vocabulary', 'args': {}}
+                if self.steps == 2:
+                    return {'action': 'kb_lookup', 'args': {'query': '10.0000/synthetic.p3'}}
                 return {'action': 'finish', 'args': {}}
             result = {'facts': {'kb_relation': {'value': 'new',
                       'evidence': [{'tool_call_id': 'librarian-0-1'}]}}}
