@@ -43,8 +43,17 @@ class Config:
         self.__post_init__()
 
     def __post_init__(self):
-        if self.backend != 'ollama':
-            raise ValueError('backend must be ollama')
+        if self.backend not in ('ollama', 'openai'):
+            raise ValueError("backend must be 'ollama' or 'openai'")
+        # OpenAI uses one chat model for every screening role/tier (override with
+        # $KB_MODEL). The role/tier structure is preserved so model_for() is unchanged
+        # and per-role differentiation can be reintroduced later without touching callers.
+        if self.backend == 'openai':
+            import os
+            model = os.environ.get('KB_MODEL') or (self.models.get('openai') or {}).get('default') or 'gpt-4o-mini'
+            roles = ('router', 'planner', 'librarian', 'reader', 'locator', 'critic', 'figure_inspector')
+            per_tier = {r: model for r in roles}
+            self.models = {'small': dict(per_tier), 'large': dict(per_tier), 'openai': {'default': model}}
 
     def model_for(self, role, tier):
         # figure_inspector is optional: None (or absent) disables visual figure checks.

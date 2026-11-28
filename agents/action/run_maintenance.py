@@ -28,7 +28,7 @@ from pathlib import Path
 from langgraph.types import Command
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from agents.common import runtime, desk_layout
+from agents.common import runtime, desk_layout, memory
 
 
 # >>> NEW: model flags. They must be applied BEFORE maintain_graph is imported, because the
@@ -84,6 +84,18 @@ def _new_thread(label):
     return f"{label}-{uuid.uuid4().hex}"
 
 
+def _paper_identity(result):
+    """(title, doi) for this run, from the screening record when present, else the
+    proposal's source_doi / paper path. Either value may be None for a standalone run."""
+    paper = ((result.get("screening") or {}).get("paper")) or {}
+    title = paper.get("title")
+    proposal = result.get("proposal")
+    doi = (paper.get("doi")
+           or getattr(proposal, "source_doi", None)
+           or result.get("screening_key"))
+    return title, doi
+
+
 def _short(value, limit=160):
     text = ' '.join(str(value).split())
     return text if len(text) <= limit else text[:limit - 1] + '…'
@@ -125,6 +137,11 @@ def print_mapping_amendment(amendment):
 def print_result(result):
     print("\n" + "=" * 70 + "\nWORKFLOW RESULT\n" + "=" * 70)
     print("Status:", "awaiting review" if result.get("__interrupt__") else result.get("status"))
+    title, doi = _paper_identity(result)
+    if title:
+        print("PAPER:", title)
+    if doi:
+        print("DOI:", doi)
     p = result.get("proposal")
     if p:
         print(f"\nACTION: {p.action}\n\nREASONING:\n{p.reasoning_summary}\n\nCONFIDENCE: {p.confidence}\n\nCHANGES:")
@@ -152,6 +169,9 @@ def print_result(result):
             where = (o.get('file') or '?').rsplit('/', 1)[-1] + (f" [{o['sheet']}]" if o.get('sheet') else '')
             print(f"  {o.get('source_mapping_id')}  {where}  measurement={o.get('measurement')}  ({o.get('readiness')})")
     pending = result.get('__interrupt__')
+    memory_note = pending[0].value.get('memory_note') if pending else None
+    if memory_note:
+        print('\n' + memory_note)
     from maintain_graph import mapping_amendment as _amendment
     print_mapping_amendment(pending[0].value.get('mapping_amendment') if pending else _amendment(result))
     review_path = pending[0].value.get('proposal_path') if pending else None
@@ -346,9 +366,41 @@ def record_mapping_task(result):
     return entry_key
 
 
+# Terminal statuses that a human approve/reject produced (no_change / failed / pending are not
+# a recorded human choice). approve covers both the applied CSV write and an approved manual plan.
+_HUMAN_DECISION = {'applied': 'approve', 'approved_manual': 'approve', 'rejected': 'reject'}
+
+
+def _remember_decision(result):
+    """Persist the human's approve/reject decision for this paper, when one was made this run."""
+    try:
+        path = memory.store_path()
+    except (ValueError, OSError):
+        return
+    if path is None or result.get('__interrupt__'):
+        return
+    decision = _HUMAN_DECISION.get(result.get('status'))
+    if not decision:
+        return
+    title, doi = _paper_identity(result)
+    if not doi:
+        return
+    proposal = result.get('proposal')
+    warnings = (result.get('validation').warnings if result.get('validation') else None) or []
+    try:
+        memory.remember_action(path, doi, decision=decision,
+                               action=getattr(proposal, 'action', None),
+                               warnings=warnings, source_mapping_id=active_stream(result),
+                               record_id=result.get('screening_record_id'),
+                               proposal_path=result.get('proposal_path'))
+    except (ValueError, OSError) as exc:
+        print('human decision not remembered:', exc)
+
+
 def _finish(result, thread_id):
     print_result(result)
     _record_status(result, thread_id)
+    _remember_decision(result)
     try:
         record_mapping_task(result)
     except (OSError, ValueError, KeyError) as exc:

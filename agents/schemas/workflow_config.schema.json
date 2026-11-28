@@ -8,6 +8,30 @@
     "retrieval",
     "execution"
   ],
+  "$defs": {
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "path"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Record human feedback/choices and reuse them on future runs"
+        },
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "JSON store of remembered decisions; relative paths resolve from the repository root (default desk/memory.json)"
+        }
+      }
+    }
+  },
   "properties": {
     "ollama": {
       "type": "object",
@@ -45,7 +69,10 @@
       ],
       "properties": {
         "backend": {
-          "const": "ollama"
+          "enum": [
+            "ollama",
+            "openai"
+          ]
         },
         "models": {
           "type": "object",
@@ -338,6 +365,9 @@
           "minimum": 1
         }
       }
+    },
+    "memory": {
+      "$ref": "#/$defs/memory"
     },
     "execution": {
       "type": "object",

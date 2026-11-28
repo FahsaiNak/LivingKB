@@ -150,7 +150,182 @@ class OllamaLLM:
             u["seconds"] += seconds
 
 
+def _action_keys_file_value(name):
+    """Last-resort key lookup: the action agent's agents/action/agent/keys.py, so a key
+    set up once there also works for screening. Resolved by path (no cross-package import
+    coupling); a PASTE/placeholder value is ignored."""
+    import importlib.util
+    keys_path = Path(__file__).resolve().parents[2] / "action" / "agent" / "keys.py"
+    if not keys_path.is_file():
+        return None
+    try:
+        spec = importlib.util.spec_from_file_location("_action_keys", keys_path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+    except Exception:
+        return None
+    value = getattr(module, name, None)
+    if value and not str(value).startswith(("PASTE", "sk-PASTE")):
+        return value
+    return None
+
+
+def _strict_ready(schema):
+    """True if every object in the schema already marks all its properties required.
+    OpenAI strict json_schema needs that (plus additionalProperties:false, which
+    _as_strict adds); schemas with genuinely optional fields are not strict-ready."""
+    if not isinstance(schema, dict):
+        return True
+    if schema.get("type") == "object":
+        props = schema.get("properties") or {}
+        if set(props) != set(schema.get("required") or []):
+            return False
+        return all(_strict_ready(v) for v in props.values())
+    if schema.get("type") == "array":
+        return _strict_ready(schema.get("items") or {})
+    return True
+
+
+def _as_strict(schema):
+    """A deep copy with additionalProperties:false on every object, for strict mode.
+    Only call when _strict_ready(schema) is True."""
+    import copy
+    def walk(s):
+        if not isinstance(s, dict):
+            return s
+        s = dict(s)
+        if s.get("type") == "object":
+            s["additionalProperties"] = False
+            s["properties"] = {k: walk(v) for k, v in (s.get("properties") or {}).items()}
+        elif s.get("type") == "array" and "items" in s:
+            s["items"] = walk(s["items"])
+        return s
+    return walk(copy.deepcopy(schema))
+
+
+class OpenAILLM:
+    """OpenAI (or any OpenAI-compatible server) backend with JSON-schema-constrained
+    output. Same complete() contract as OllamaLLM. Key resolution: OPENAI_API_KEY or
+    KB_API_KEY (config.py loads a repo-root .env), then the action agent's
+    agents/action/agent/keys.py as a fallback so one key serves both agents. Token
+    log-probs are not requested (want_probs is unused across the screening workflow);
+    images use vision content blocks."""
+
+    def __init__(self, cfg, api_key=None, base_url=None):
+        import os
+        from openai import OpenAI  # imported lazily so ollama/mock runs need no openai install
+
+        key = (api_key or os.environ.get('OPENAI_API_KEY') or os.environ.get('KB_API_KEY')
+               or _action_keys_file_value('OPENAI_API_KEY'))
+        url = base_url or os.environ.get('KB_BASE_URL')
+        if not key and not url:
+            raise LLMError("No OpenAI API key: set OPENAI_API_KEY (or KB_API_KEY) in the "
+                           "environment or a repo-root .env, put it in agents/action/agent/keys.py, "
+                           "or set KB_BASE_URL for a local OpenAI-compatible server.")
+        self.client = OpenAI(api_key=key or 'not-needed', base_url=url)
+        self.cfg = cfg
+        self.usage = _new_usage()
+        self.lock = threading.Lock()
+
+    def complete(self, role, paper_id, system, user, schema, temperature=0.0,
+                 tier="small", want_probs=False, images=None):
+        with _inference_lock:
+            return self._complete(role, paper_id, system, user, schema, temperature, tier, images)
+
+    _TRIES = 3
+
+    def _complete(self, role, paper_id, system, user, schema, temperature, tier, images=None):
+        model = self.cfg.model_for(role, tier)
+        # OpenAI's non-strict json_schema is only a hint (strict mode would need
+        # additionalProperties:false and every field required on every object, which these
+        # screening schemas do not have). So also state the schema in the prompt -- as the
+        # Ollama backend does -- and validate required top-level fields, retrying with a
+        # corrective nudge. This stops the model from silently omitting required keys.
+        system = system + "\n\nReturn one complete JSON object matching this schema:\n" + json.dumps(schema)
+        content = [{"type": "text", "text": user}]
+        for img in (images or []):
+            data = img if isinstance(img, str) else __import__("base64").b64encode(img).decode()
+            content.append({"type": "image_url",
+                            "image_url": {"url": data if str(data).startswith("http") else f"data:image/png;base64,{data}"}})
+        messages = [{"role": "system", "content": system},
+                    {"role": "user", "content": content if images else user}]
+        # Strict mode GUARANTEES the required fields when the schema qualifies (all
+        # properties required, no optional fields); otherwise fall back to a non-strict
+        # hint plus the prompt-stated schema and the required-field retry below.
+        strict = _strict_ready(schema)
+        json_schema = {"name": "screening_output",
+                       "schema": _as_strict(schema) if strict else schema, "strict": strict}
+        kwargs = dict(model=model, messages=messages,
+                      response_format={"type": "json_schema", "json_schema": json_schema})
+        # Reasoning-style models reject an explicit temperature and use max_completion_tokens.
+        reasoning = model.lower().startswith(("o1", "o3", "o4", "gpt-5"))
+        if not reasoning:
+            kwargs["temperature"] = temperature
+        kwargs["max_completion_tokens" if reasoning else "max_tokens"] = self.cfg.num_predict
+        # Validate the parsed output against the FULL call schema (enums, types and missing
+        # fields), not just top-level required keys: non-strict mode does not enforce enums,
+        # so the model can emit e.g. a tool id where an enum value belongs, which the
+        # downstream screening-record schema then rejects. On a violation, nudge with the
+        # exact error and retry; if it never validates, return the last parse (best-effort,
+        # like the Ollama backend -- callers read fields defensively).
+        try:
+            from jsonschema import Draft202012Validator
+            errors_for = lambda obj: [
+                (".".join(map(str, e.path)) or "root", e.message)
+                for e in sorted(Draft202012Validator(schema).iter_errors(obj), key=lambda e: list(e.path))][:6]
+        except Exception:
+            errors_for = lambda obj: []   # jsonschema unavailable: skip validation, return parse
+        last = None
+        parsed = None  # most recent well-formed JSON, even if schema-invalid
+        for attempt in range(self._TRIES):
+            t0 = time.time()
+            try:
+                resp = self.client.chat.completions.create(**kwargs)
+            except Exception as exc:  # network / API error
+                if attempt == self._TRIES - 1 and parsed is None:
+                    raise LLMBackendError(f"{role}: model {model} OpenAI call failed: {exc}") from exc
+                last = exc
+                continue
+            self._tally(model, resp, time.time() - t0)
+            text = resp.choices[0].message.content or ""
+            try:
+                out = json.loads(text)
+            except json.JSONDecodeError as e:
+                last = e
+                if resp.choices[0].finish_reason == "length":
+                    kwargs["max_completion_tokens" if reasoning else "max_tokens"] *= 2
+                continue
+            parsed = out
+            violations = errors_for(out)
+            if violations and attempt < self._TRIES - 1:
+                last = violations
+                detail = "; ".join(f"{path}: {msg}" for path, msg in violations)
+                messages.append({"role": "assistant", "content": text})
+                messages.append({"role": "user",
+                                 "content": "Your JSON does not match the schema. Fix exactly these and "
+                                            f"return the COMPLETE corrected JSON object: {detail}"})
+                continue
+            return out
+        # Parsed at least once: return it even if schema-invalid (callers read defensively,
+        # matching the Ollama backend). Only a total parse failure is fatal.
+        if parsed is not None:
+            return parsed
+        raise LLMError(f"{role}: model {model} returned no valid JSON after {self._TRIES} tries: {last!r}")
+
+    def _tally(self, model, resp, seconds):
+        with self.lock:
+            u = self.usage
+            u["calls"] += 1
+            u["by_model"][model] = u["by_model"].get(model, 0) + 1
+            usage = getattr(resp, "usage", None)
+            u["prompt_tokens"] += getattr(usage, "prompt_tokens", 0) or 0
+            u["output_tokens"] += getattr(usage, "completion_tokens", 0) or 0
+            u["seconds"] += seconds
+
+
 def create_llm(cfg):
+    if getattr(cfg, "backend", "ollama") == "openai":
+        return OpenAILLM(cfg)
     return OllamaLLM(cfg)
 
 

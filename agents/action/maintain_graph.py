@@ -27,6 +27,7 @@ from agent.database import apply_proposal, compact, kb_columns, select, load_kb
 from agents.common.handoff import sha256
 from agents.common import runtime
 from agent.intake import proposal_links, screening_context
+from agents.common import memory
 from agent.llm import make_chat_model, structured   # >>> NEW
 from agent.models import KBChangeProposal, ValidationResult
 from agent.ingestion_models import TableDecision
@@ -39,6 +40,16 @@ MODEL_NAME = settings.model_name()
 MAX_TOOL_STEPS = runtime.load()['action']['max_tool_steps']   # tool rounds per attempt
 PROPOSALS_DIR = Path(os.environ.get("KB_PROPOSALS_DIR", "data/proposals"))
 
+# Bounded in-node retry when the model returns a malformed structured response
+# (missing required fields / invalid JSON). A transient bad response recovers within
+# the same attempt; a persistent failure still falls through to the clean-failure path.
+PROPOSAL_TRIES = 3
+RETRY_NUDGE = (
+    "\n\nYour previous response was missing required fields or was not valid JSON. "
+    "Return the COMPLETE response as ONE object with ALL required fields for the "
+    "OUTPUT JSON SCHEMA above. Do not omit any required field.")
+
+
 # >>> CHANGED: was a hard-wired ChatOllama(...). Provider, model, key and URL now come from
 # settings (KB_PROVIDER / KB_MODEL / agent/keys.py). The Ollama-only knobs (num_ctx, reasoning)
 # are applied inside agent/llm.py. Names llm_with_tools / proposal_llm are kept: scripted.install() swaps them.
@@ -47,6 +58,27 @@ llm_with_tools = llm.bind_tools(TOOLS)
 proposal_llm = structured(llm, KBChangeProposal)
 table_llm = structured(llm, TableDecision)
 _default_table_llm = table_llm
+
+
+def _paper_doi(state):
+    record = state.get('screening') or {}
+    return ((record.get('paper') or {}).get('doi')
+            or (state.get('envelope') or {}).get('doi')
+            or getattr(state.get('proposal'), 'source_doi', None))
+
+
+def _memory_action_note(state) -> str:
+    """Remembered human approve/reject decision for this paper's measurement stream, or ''."""
+    try:
+        path = memory.store_path()
+    except Exception:
+        return ''
+    if path is None:
+        return ''
+    doi = _paper_doi(state)
+    if not doi:
+        return ''
+    return memory.action_note(path, doi, state.get('source_mapping_id'))
 
 
 def _screening_text(state) -> str:
@@ -75,6 +107,10 @@ def _screening_text(state) -> str:
             'record_id': bundle.get('record_id'), 'paper': bundle.get('paper'),
             'artifact_count': len(bundle.get('artifacts', [])), 'unresolved': bundle.get('unresolved', [])})
     text += '\nSource view: ' + ('verified complete paper' if state.get('source_verified') else 'limited screening quotes; automatic writes blocked')
+    note = _memory_action_note(state)
+    if note:
+        text += '\n\n' + note + ('\nTreat this as human-provided context, not as source evidence; '
+                                 'the human reviews the new proposal again.')
     return text
 
 
@@ -206,7 +242,22 @@ Preserve supplied source mappings and raw units. Do not add legacy edits to a ta
     try:
         # Preserve the scripted model injection used by deterministic graph tests.
         model = structured(llm, output_schema) if table_mode and table_llm is _default_table_llm else (table_llm if table_mode else proposal_llm)
-        output = model.invoke(prompt)
+        # Retry a malformed structured response in-node with a nudge before giving up,
+        # so a transient bad parse recovers within this attempt. The final failure is
+        # re-raised and handled by the existing except block below (unchanged behavior).
+        output = None
+        for _try in range(PROPOSAL_TRIES):
+            try:
+                output = model.invoke(prompt + (RETRY_NUDGE if _try else ""))
+            except (ValidationError, OutputParserException):
+                if _try == PROPOSAL_TRIES - 1:
+                    raise
+                continue
+            if output is None:
+                if _try == PROPOSAL_TRIES - 1:
+                    raise OutputParserException("Structured model returned no output")
+                continue
+            break
         if isinstance(output, TableDecision):
             table_decision = output.model_dump()
             try:
@@ -487,6 +538,7 @@ def human_review_node(state: AgentState):
         "warnings": state["validation"].warnings,
         'application_plan': plan, 'approval_sha256': approval_hash, 'proposal_path': path,
         'mapping_amendment': mapping_amendment(state),
+        'memory_note': _memory_action_note(state) or None,
     })
     status = 'approved' if decision == 'approve' else 'rejected'
     if status == 'rejected':

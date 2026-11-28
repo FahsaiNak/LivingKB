@@ -79,7 +79,7 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
         old_summary = desk_layout.reports_dir(reuse_preparation)/'summary.json'
         if not old_summary.exists():
             old_summary = Path(reuse_preparation)/'summary.json'   # run created before reports/
-        rows = json.loads(old_summary.read_text())
+        rows = json.loads(old_summary.read_text(encoding='utf-8'))
         reused = {(row.get('doi') or row.get('url')): row for row in rows}
         absent = [entry['doi'] or entry.get('url') for entry in entries if (entry['doi'] or entry.get('url')) not in reused]
         if absent:
@@ -87,7 +87,7 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
     summary_path = reports/'summary.json'
     if resume and not summary_path.exists():
         raise ValueError('resume requires an existing run summary (reports/summary.json)')
-    previous = json.loads(summary_path.read_text()) if resume else []
+    previous = json.loads(summary_path.read_text(encoding='utf-8')) if resume else []
     by_id = {row['paper_id']: row for row in previous if row.get('paper_id')}
     by_key = {key: row for row in previous if not row.get('paper_id') for key in (row.get('url'), row.get('doi')) if key}
 
@@ -172,11 +172,11 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
                 row['handoff'] = handoff.build(row, inbox, path.parent)
             if acquisition is not None:
                 paper_dir=output/entry['paper_id'];paper_dir.mkdir(parents=True,exist_ok=True)
-                (paper_dir/'acquisition.json').write_text(json.dumps(acquisition,indent=2)+'\n')
-            path.write_text(json.dumps(row, indent=2) + '\n')
+                (paper_dir/'acquisition.json').write_text(json.dumps(acquisition,indent=2)+'\n', encoding='utf-8')
+            path.write_text(json.dumps(row, indent=2) + '\n', encoding='utf-8')
         rows = state['rows'] + [row]
         later = [old for old in map(previous_for, state['entries'][len(rows):]) if old]
-        summary_path.write_text(json.dumps(rows + later, indent=2) + '\n')
+        summary_path.write_text(json.dumps(rows + later, indent=2) + '\n', encoding='utf-8')
         write_task_files(output, rows + later)
         return {'rows':rows, 'index':state['index'] + 1}
 
@@ -198,5 +198,5 @@ def run_desk(desk_path, inbox, output, prepare_fn, screen_fn, acquire_fn=None, r
     count = len(load_desk(desk_path))
     result = graph.compile().invoke({}, {'recursion_limit':max(10, count * 4 + 5)})
     if not count:
-        summary_path.write_text('[]\n')
+        summary_path.write_text('[]\n', encoding='utf-8')
     return result['rows']

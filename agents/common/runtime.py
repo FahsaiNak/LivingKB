@@ -46,6 +46,9 @@ def _load(default, selected, schema, stamps):
     name = data['execution']['run_name']
     if name is not None and not name.strip():
         raise ValueError('Invalid workflow configuration: run_name must not be blank')
+    # Human-feedback memory is optional in the schema; default it off with no store so
+    # agents can always read config['memory'] without a KeyError.
+    data.setdefault('memory', {'enabled': False, 'path': None})
     return data
 
 

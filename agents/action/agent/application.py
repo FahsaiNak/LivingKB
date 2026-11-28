@@ -1,7 +1,14 @@
 """Hash-bound row diffs and a recoverable, single-writer application journal."""
 import csv
-import fcntl
 import io
+try:
+    import fcntl  # POSIX advisory file locking
+except ImportError:  # pragma: no cover - Windows has no fcntl
+    fcntl = None
+    try:
+        import msvcrt  # Windows mandatory file locking
+    except ImportError:
+        msvcrt = None
 import json
 import os
 import re
@@ -158,11 +165,19 @@ def _replace(path, raw):
             stream.flush()
             os.fsync(stream.fileno())
         os.replace(temporary, path)
-        directory = os.open(path.parent, os.O_RDONLY)
-        try:
-            os.fsync(directory)
-        finally:
-            os.close(directory)
+        # fsync the directory entry so the rename is durable. Opening a directory fd
+        # and fsyncing it is POSIX-only; Windows does not support it (os.replace is
+        # already an atomic rename there), so skip it when unavailable.
+        if hasattr(os, 'O_DIRECTORY') or os.name == 'posix':
+            try:
+                directory = os.open(path.parent, os.O_RDONLY)
+            except (OSError, AttributeError):
+                directory = None
+            if directory is not None:
+                try:
+                    os.fsync(directory)
+                finally:
+                    os.close(directory)
     finally:
         if os.path.exists(temporary):
             os.unlink(temporary)
@@ -171,11 +186,19 @@ def _replace(path, raw):
 @contextmanager
 def _lock(path):
     with path.with_name('.' + path.name + '.lock').open('a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+        if fcntl is not None:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        elif msvcrt is not None:
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
         try:
             yield
         finally:
-            fcntl.flock(lock, fcntl.LOCK_UN)
+            if fcntl is not None:
+                fcntl.flock(lock, fcntl.LOCK_UN)
+            elif msvcrt is not None:
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
 
 
 def _refresh(path):

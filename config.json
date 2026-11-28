@@ -61,6 +61,10 @@
     "max_data_sources": 128,
     "max_data_candidates": 512
   },
+  "memory": {
+    "enabled": true,
+    "path": "desk/memory.json"
+  },
   "execution": {
     "papers": "desk/opkc_papers.json",
     "run_name": null,

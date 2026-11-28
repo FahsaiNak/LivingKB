@@ -60,6 +60,7 @@ file by default, regardless of the agent's working directory.
 | `screening` | Models for each role/tier, context and output sizes, paper-text budget for source interpretation (`source_context_chars`), inspection and recovery budgets |
 | `action` | Planner/provider, verifier model/provider, context/output sizes, retries and tool limits |
 | `retrieval` | Download size, file-count and source-discovery limits |
+| `memory` | Remember human feedback/choices and reuse them on future runs (`enabled`, store `path`) |
 | `execution` | Paper list, optional run name, interactive mode, offline acquisition and creation mode |
 
 For example, change `screening.models.small.reader` for the small-tier Reader,
@@ -199,6 +200,29 @@ Re-run `queue` to inspect the recorded action outcome. The run's generated
 reports contain status; proposals/checkpoints and application receipts use the
 locations described in [action instructions](agents/action/README.md).
 
+## Human-feedback memory
+
+Both agents remember the choices a human makes and reuse them on later runs,
+keyed by the paper's DOI. The store is a single JSON file (default
+[desk/memory.json](desk/memory.json), set under `memory` in
+[config.json](config.json); `enabled: false` turns it off).
+
+- **Screening** records each curator label decision (accept/override and the
+  chosen label with any note). On a later run of the same paper, that decision is
+  shown in the curator prompt, and -- when the run is non-interactive -- it is
+  reused instead of leaving the review pending, so you are not asked again.
+- **Action** records each approve/reject decision per measurement stream, with
+  the "decisions to confirm" warnings you saw. On a later run of the same paper,
+  that decision is surfaced in the review prompt and added to the proposer's and
+  verifier's context as human-provided background (never as source evidence); the
+  new proposal is still reviewed and approved/rejected again.
+
+The store is append-only per paper (newest decision last) and written
+atomically. Because it is keyed by DOI, it is shared across runs and run folders:
+a decision made in one run informs the next. Nothing records a decision the human
+did not actually make (auto-accepted screening and clean `no_action` results are
+not stored). Delete the file to forget all remembered decisions.
+
 ## Files and generated outputs
 
 [The schema](KB/opkc/schema.json) defines the 41 canonical measurement columns
@@ -216,6 +240,7 @@ desk/runs/<run>/<paper_id>/
   acquisition.json                   acquisition report, when acquisition ran
   evidence/                          hashed paper and selected source snapshots
 desk/runs/<run>/reports/              summary, configuration, curator tasks and action status
+desk/memory.json                      remembered human screening/action decisions, keyed by DOI
 ```
 
 Action creates its proposal/checkpoint files and KB application journals when

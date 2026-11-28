@@ -1,0 +1,120 @@
+{
+  "pbtResults": {
+    "1. Write bug condition exploration test": {
+      "status": "passed",
+      "failingExample": "kb_lookup with {} -> {\"error\": \"bad arguments: ToolBox._t_kb_lookup() missing 1 required positional argument: 'query'\"}\nread_section with {} -> {\"error\": \"bad arguments: ToolBox._t_read_section() missing 1 required positional argument: 'name'\"}\nlist_repo_files with {} -> {\"error\": \"bad arguments: ToolBox._t_list_repo_files() missing 1 required positional argument: 'url'\"}\nThe errors name the private _t_ method, not the model-facing tool, and carry no retry instruction (no \"retry\" present).",
+      "lastRunTimestamp": 1795491884389
+    }
+  },
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795491831170
+      },
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795491837416
+      },
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795491896407
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795491831256
+      },
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795491899579
+      },
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795491971156
+      }
+    ],
+    "3.1 Add the `missing_required` helper and wire it into the dispatch": [
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795491831344
+      },
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795491974321
+      },
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795492088893
+      }
+    ],
+    "3.2 Verify bug condition exploration test now passes": [
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795491831400
+      },
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795492091708
+      },
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795492130749
+      }
+    ],
+    "3.3 Verify preservation tests still pass": [
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795491831449
+      },
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795492133866
+      },
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795492159991
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795491831503
+      },
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795492163287
+      },
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795492511320
+      }
+    ],
+    "3. Fix non-actionable missing-argument error in ToolBox dispatch": [
+      {
+        "executionId": "916a13cb-a79d-48ce-a028-493925a85664",
+        "chatSessionId": "sess_df47a2d4-5921-497b-b2b3-4b9fae222079",
+        "timestamp": 1795492160059
+      }
+    ]
+  }
+}

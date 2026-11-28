@@ -44,7 +44,7 @@ def read_checked(path):
     checked, entry = set(), None
     if not Path(path).exists():
         return checked
-    for line in Path(path).read_text().splitlines():
+    for line in Path(path).read_text(encoding='utf-8').splitlines():
         if m := SECTION_RE.match(line):
             entry = m.group(1)
         elif (m := CHECK_RE.match(line)) and m.group(1) in 'xX':
@@ -463,12 +463,12 @@ def write_task_files(output, rows):
           for i,row in enumerate(rows)]
     for name, render in (('human_tasks.md', human_tasks_md), ('recovery_tasks.md', recovery_tasks_md)):
         path = reports / name
-        path.write_text(render(rows, read_checked(path), output.name))
+        path.write_text(render(rows, read_checked(path), output.name), encoding='utf-8')
 
 
 def main(run_dir):
     run = Path(run_dir)
-    rows = [{'paper_id': desk_layout.record_id(p), **json.loads(p.read_text())} for p in desk_layout.entry_files(run)]
+    rows = [{'paper_id': desk_layout.record_id(p), **json.loads(p.read_text(encoding='utf-8'))} for p in desk_layout.entry_files(run)]
     write_task_files(run, rows)
     reports = desk_layout.reports_dir(run)
     print(f"wrote {reports/'human_tasks.md'} and {reports/'recovery_tasks.md'} "

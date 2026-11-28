@@ -13,20 +13,41 @@ from core.llm import create_llm
 from core.retrieval_tools import RetrievalTools
 from desk_graph import run_desk
 from screener_graph import screen_paper
+from core.steps import parse_curator_answer
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 DESK = REPO / 'desk'
 sys.path.insert(0, str(REPO))
-from agents.common import desk_layout, runtime
+from agents.common import desk_layout, runtime, memory
 from KB.opkc import store
+
+
+def _remember_screening(memory_path, record):
+    """Persist the curator's screening decision for this paper, when one was made."""
+    if not isinstance(record, dict):
+        return
+    curator = ((record.get('review') or {}).get('curator')) or None
+    if not curator:
+        return   # review was auto-accepted or left pending; no human choice to remember
+    doi = (record.get('paper') or {}).get('doi')
+    if not doi:
+        return
+    prior = memory.last_screening(memory_path, doi)
+    if prior and prior.get('decision') == curator.get('decision') and prior.get('label') == curator.get('label') \
+            and (prior.get('note') or '') == (curator.get('note') or ''):
+        return   # reused the same remembered decision; do not duplicate it
+    paper_hash = (record.get('paper') or {}).get('content_hash')
+    memory.remember_screening(memory_path, doi, decision=curator.get('decision'),
+                              label=curator.get('label'), note=curator.get('note', ''),
+                              paper_hash=paper_hash, record_id=record.get('record_id'))
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--config', type=Path, help='user configuration JSON (default: repository config.json)')
-    ap.add_argument('--mode', choices=['ollama'], default='ollama',
-                    help='local Ollama inference')
+    ap.add_argument('--mode', choices=['ollama', 'openai'], default='ollama',
+                    help='inference backend: local Ollama (default) or OpenAI (needs OPENAI_API_KEY / KB_API_KEY; model via $KB_MODEL)')
     ap.add_argument('--desk', type=Path, help='JSON or CSV paper list (default: execution.papers in config.json)')
     ap.add_argument('--inbox', type=Path, default=DESK/'inbox', help='prepared papers (default: %(default)s)')
     output = ap.add_mutually_exclusive_group()
@@ -102,11 +123,44 @@ def main():
             backends[pid] = tools.for_paper(pid)
         return backends[pid]
 
+    memory_path = memory.store_path(user_config)
+
+    def paper_doi(pid):
+        try:
+            from core.paper import load_paper
+            return (load_paper(pid, fixtures=args.inbox)['meta'] or {}).get('doi')
+        except (OSError, ValueError, KeyError):
+            return None
+
+    def make_curator(doi):
+        """Curator callback that shows any remembered decision, and -- when no human is at the
+        terminal -- reuses a remembered decision instead of leaving the review pending."""
+        note = memory.screening_note(memory_path, doi) if memory_path else ''
+
+        def curator(payload):
+            question = payload['question'] + ('\n\n' + note if note else '')
+            if args.interactive:
+                return input(question + '\nAnswer: ')
+            remembered = memory.last_screening(memory_path, doi) if memory_path else None
+            if remembered:
+                print(f"Reusing remembered curator decision for {doi}: "
+                      f"{remembered['decision']} -> {remembered.get('label')}")
+                return {'label': remembered.get('label'), 'note': remembered.get('note', '')}
+            return None   # no human and nothing remembered: keep the review pending
+
+        return curator
+
     def screen(pid):
         ctx = SimpleNamespace(cfg=cfg, llm=create_llm(cfg), papers_dir=args.inbox,
                               tool_backend=data_for(pid), kb_enabled=args.kb_index is not None)
-        curator = (lambda payload: input(payload['question'] + '\nAnswer: ')) if args.interactive else None
-        return screen_paper(pid, ctx, curator)
+        doi = paper_doi(pid)
+        remembered = memory.last_screening(memory_path, doi) if memory_path and doi else None
+        # Answer the curator interrupt from the terminal, or from memory when non-interactive.
+        curator = make_curator(doi) if (args.interactive or remembered) else None
+        record = screen_paper(pid, ctx, curator)
+        if memory_path:
+            _remember_screening(memory_path, record)
+        return record
 
     if args.prepare_only:
         # Same required graph node and validation, with no model or data-locator instantiation.

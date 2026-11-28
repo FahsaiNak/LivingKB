@@ -4,6 +4,9 @@ __pycache__/
 *.pyc
 agents/*/outputs/
 agents/retrieval/.cache/
+# Action checkpoints / proposals (runtime artifacts)
+data/checkpoints.sqlite
+data/proposals/
 /docs/
 .DS_Store
 .claude/
@@ -19,6 +22,7 @@ desk/runs/
 eval/runs/
 desk/status.csv
 desk/status.md
+desk/memory.json
 desk/uploads/*.pdf
 desk/uploads/done/*.pdf
 desk/uploads/rejected/
@@ -30,3 +34,7 @@ desk/inbox/**/paper.md
 desk/inbox/**/source.*
 desk/inbox/**/versions/
 .superpowers/
+
+# macOS AppleDouble / resource-fork junk
+._*
+**/__MACOSX/

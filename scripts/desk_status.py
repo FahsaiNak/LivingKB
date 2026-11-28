@@ -23,7 +23,7 @@ STAGES = ['retrieved', 'awaiting_upload', 'not_retrieved']
 
 def _load(path):
     try:
-        return json.loads(Path(path).read_text())
+        return json.loads(Path(path).read_text(encoding='utf-8'))
     except (OSError, ValueError):
         return None
 
@@ -91,7 +91,7 @@ def write_status(desk):
     desk = Path(desk)
     rows = build_status(desk)
     csv_path, md_path = desk / 'status.csv', desk / 'status.md'
-    with csv_path.open('w', newline='') as fh:
+    with csv_path.open('w', newline='', encoding='utf-8') as fh:
         writer = csv.DictWriter(fh, fieldnames=COLUMNS)
         writer.writeheader()
         writer.writerows(rows)
@@ -111,7 +111,7 @@ def write_status(desk):
         lines += [f'| uploads/{_cell(n)} | {_cell(m)} |' for n, m in rejected]
     else:
         lines.append('none')
-    md_path.write_text('\n'.join(lines) + '\n')
+    md_path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     return csv_path, md_path
 
 
