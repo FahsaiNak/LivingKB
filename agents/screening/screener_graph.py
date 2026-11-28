@@ -131,9 +131,11 @@ def screen_paper(paper_id, ctx, curator_fn=None):
     config = {"configurable": {"thread_id": f"screen-{paper_id}"}, "recursion_limit": 60}
     result = graph.invoke(steps.init_state(paper_id), config)
     while result.get("__interrupt__"):
-        if curator_fn is None:
-            # Keep the derived prediction and pending question without fabricating a human decision.
-            return steps.finalize(result, ctx)['record']
         payload = result["__interrupt__"][0].value
-        result = graph.invoke(Command(resume=curator_fn(payload)), config)
+        answer = curator_fn(payload) if curator_fn is not None else None
+        if answer is None:
+            # No human decision available (no curator, or memory had nothing to reuse):
+            # keep the derived prediction and pending question without fabricating one.
+            return steps.finalize(result, ctx)['record']
+        result = graph.invoke(Command(resume=answer), config)
     return result["record"]

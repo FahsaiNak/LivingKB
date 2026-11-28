@@ -27,6 +27,7 @@ from agent.database import apply_proposal, compact, kb_columns, select, load_kb
 from agents.common.handoff import sha256
 from agents.common import runtime
 from agent.intake import proposal_links, screening_context
+from agents.common import memory
 from agent.llm import make_chat_model, structured   # >>> NEW
 from agent.models import KBChangeProposal, ValidationResult
 from agent.ingestion_models import TableDecision
@@ -59,6 +60,27 @@ table_llm = structured(llm, TableDecision)
 _default_table_llm = table_llm
 
 
+def _paper_doi(state):
+    record = state.get('screening') or {}
+    return ((record.get('paper') or {}).get('doi')
+            or (state.get('envelope') or {}).get('doi')
+            or getattr(state.get('proposal'), 'source_doi', None))
+
+
+def _memory_action_note(state) -> str:
+    """Remembered human approve/reject decision for this paper's measurement stream, or ''."""
+    try:
+        path = memory.store_path()
+    except Exception:
+        return ''
+    if path is None:
+        return ''
+    doi = _paper_doi(state)
+    if not doi:
+        return ''
+    return memory.action_note(path, doi, state.get('source_mapping_id'))
+
+
 def _screening_text(state) -> str:
     target = state.get("envelope") or state.get("screening")
     if state.get('handoff'):
@@ -85,6 +107,10 @@ def _screening_text(state) -> str:
             'record_id': bundle.get('record_id'), 'paper': bundle.get('paper'),
             'artifact_count': len(bundle.get('artifacts', [])), 'unresolved': bundle.get('unresolved', [])})
     text += '\nSource view: ' + ('verified complete paper' if state.get('source_verified') else 'limited screening quotes; automatic writes blocked')
+    note = _memory_action_note(state)
+    if note:
+        text += '\n\n' + note + ('\nTreat this as human-provided context, not as source evidence; '
+                                 'the human reviews the new proposal again.')
     return text
 
 
@@ -512,6 +538,7 @@ def human_review_node(state: AgentState):
         "warnings": state["validation"].warnings,
         'application_plan': plan, 'approval_sha256': approval_hash, 'proposal_path': path,
         'mapping_amendment': mapping_amendment(state),
+        'memory_note': _memory_action_note(state) or None,
     })
     status = 'approved' if decision == 'approve' else 'rejected'
     if status == 'rejected':
