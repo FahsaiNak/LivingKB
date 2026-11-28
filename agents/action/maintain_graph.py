@@ -1,4 +1,5 @@
 import json
+import re
 import os
 import sqlite3
 import uuid
@@ -23,8 +24,8 @@ from agent.evidence import source_view
 from agent.checks import repair_proposal, validate
 from agent.columns import normalize_proposal
 from agent.database import apply_proposal, compact, kb_columns, select, load_kb
-from KB.opkc.handoff import sha256
-from KB.opkc import runtime
+from agents.common.handoff import sha256
+from agents.common import runtime
 from agent.intake import proposal_links, screening_context
 from agent.llm import make_chat_model, structured   # >>> NEW
 from agent.models import KBChangeProposal, ValidationResult
@@ -452,12 +453,21 @@ def verification_node(state: AgentState):
                'matching_rows_sample': [compact(row) for row in hits.head(20).to_dict(orient='records')],
                'target_records': records,
                'coverage_note': 'DOI/study presence does not prove complete source/measurement coverage.'}
-    result = verify_proposal(
-        paper=state["paper_text"],
-        proposal=proposal,
-        current_records=json.dumps(current, indent=1),
-        screening_context=context,
-    )
+    try:
+        result = verify_proposal(
+            paper=state["paper_text"],
+            proposal=proposal,
+            current_records=json.dumps(current, indent=1),
+            screening_context=context,
+        )
+    except Exception as exc:  # an empty or unparsable verifier answer must not crash the run
+        from langchain_core.exceptions import OutputParserException
+        if not isinstance(exc, (OutputParserException, ValueError)):
+            raise
+        from agent.models import VerificationResult
+        result = VerificationResult(approved=False, errors=[f'Verifier returned no usable output ({type(exc).__name__}); '
+                                                            'the proposal is not verified'])
+    result = downgrade_restated_errors(result, state['validation'].warnings if state.get('validation') else [])
     if result.approved and result.errors:
         result=result.model_copy(update={'approved':False,'warnings':result.warnings+
             ['Verifier returned approval with errors; treated as unapproved']})
@@ -501,6 +511,7 @@ def human_review_node(state: AgentState):
         "verification": state['verification'].model_dump() if state.get('verification') else None,
         "warnings": state["validation"].warnings,
         'application_plan': plan, 'approval_sha256': approval_hash, 'proposal_path': path,
+        'mapping_amendment': mapping_amendment(state),
     })
     status = 'approved' if decision == 'approve' else 'rejected'
     if status == 'rejected':
@@ -515,6 +526,68 @@ def route_after_human(state: AgentState):
 # ==========================================================
 # APPLY / TERMINAL NODES
 # ==========================================================
+
+# Curator-approved decisions (see verifier.APPROVED_DECISIONS). Verifier models restate them as errors
+# despite the instructions; code enforces that they stay warnings for the human review.
+# Narrow on purpose: an objection to a WRONG anchor (e.g. a vaccine-dose sentence) must still block.
+_APPROVED_DECISION = re.compile(
+    r"(?i)\bunstated\b|(?:days?|unit)[^.]{0,60}\binferred\b|\binferred\b[^.]{0,60}\b(?:days?|unit)|"
+    r"day-offset|same-time|sequence sampleid")
+_SIGNIFICANT = re.compile(r"[a-z0-9]{4,}")
+# Topics of decisions the extraction report itself flags for the reviewer. A verifier item that only
+# touches topics the report already warns about restates them, whatever its wording.
+_TOPICS = {
+    'detection': re.compile(r"(?i)no.?detection|below.?(?:the.)?(?:limit|lod)|belowlod|detection (?:limit|threshold)"),
+    'time_unit': re.compile(r"(?i)time unit|\bunit\b[^.]{0,40}\bdays?\b|\bdays?\b[^.]{0,40}\binferred|inferred[^.]{0,40}\bdays?\b"),
+    'time_anchor': re.compile(r"(?i)\bunstated\b|reference event (?:is )?not stated|(?:does not|doesn't) (?:specify|state) what[^.]{0,40}relative"),
+    'repeats': re.compile(r"(?i)same.time|repeated (?:same.time )?tests|sequence sampleid"),
+    'time_column': re.compile(r"(?i)time column changed"),
+    'replicates': re.compile(r"(?i)\breplicates?\b"),
+}
+
+
+def _topics(text):
+    return {name for name, pattern in _TOPICS.items() if pattern.search(text)}
+
+
+def _restates(item, warned_words, warned_topics):
+    words = set(_SIGNIFICANT.findall(item.casefold()))
+    if any(len(words & w) >= max(4, 0.5 * len(w)) for w in warned_words if w):
+        return True
+    topics = _topics(item)
+    return bool(topics) and topics <= warned_topics
+
+
+def downgrade_restated_errors(result, report_warnings):
+    """Move verifier errors that only restate a report warning or an approved decision to warnings.
+
+    An item is a restatement when it matches an approved-decision pattern, shares most of its
+    significant words with a report warning, or touches only decision topics (detection limit,
+    inferred time unit, unstated anchor, same-time repeats ...) that the report already flags.
+    A verifier that says 'not approved' with no errors and only restated warnings has no
+    objection left, so the plan is approved; real objections still block."""
+    warned_words = [set(_SIGNIFICANT.findall(w.casefold())) for w in report_warnings]
+    warned_topics = set().union(*(_topics(w) for w in report_warnings)) if report_warnings else set()
+    keep, moved = [], []
+    for error in result.errors:
+        (moved if _restates(error, warned_words, warned_topics) or _APPROVED_DECISION.search(error) else keep).append(error)
+    if not moved:
+        if (not result.approved and not result.errors and result.warnings
+                and all(_restates(w, warned_words, warned_topics) or _APPROVED_DECISION.search(w) for w in result.warnings)):
+            return result.model_copy(update={'approved': True, 'warnings': result.warnings +
+                                             ['(verifier withheld approval citing only decisions the report already flags)']})
+        return result
+    return result.model_copy(update={'errors': keep, 'approved': result.approved or not keep,
+                                     'warnings': result.warnings + [f'(restated by the verifier) {m}' for m in moved]})
+
+
+def mapping_amendment(state):
+    """The Mapper's amendment of the selected source (issues before/after and changes), or None."""
+    known = state.get('planning_context') or {}
+    sources = known.get('sources') or []
+    index = known.get('active_source_index', 0)
+    return sources[index].get('mapping_amendment') if 0 <= index < len(sources) else None
+
 
 def _save_proposal(state, decision) -> str:
     PROPOSALS_DIR.mkdir(parents=True, exist_ok=True)
@@ -531,6 +604,9 @@ def _save_proposal(state, decision) -> str:
         'application_id': state.get('application_id'),
         'failure': state.get('failure'),
         'recovery_tasks':state.get('recovery_tasks',[]),
+        # Reviewed together with the final diff (curator decision): what the Mapper changed in the
+        # screened source interpretation before extraction.
+        'mapping_amendment': mapping_amendment(state),
     }, indent=2, default=str))
     return str(path)
 

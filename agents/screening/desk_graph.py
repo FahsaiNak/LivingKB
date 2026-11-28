@@ -13,7 +13,7 @@ from core.task_report import write_task_files
 from desk import load_desk
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from KB.opkc import desk_layout, handoff
+from agents.common import desk_layout, handoff
 
 
 def _verified_version_change(requested, meta, report):

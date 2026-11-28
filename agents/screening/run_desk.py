@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 DESK = REPO / 'desk'
 sys.path.insert(0, str(REPO))
-from KB.opkc import desk_layout, store, runtime
+from agents.common import desk_layout, runtime
+from KB.opkc import store
 
 
 def main():
@@ -87,7 +88,10 @@ def main():
         ap.error('historical run has no saved configuration; use a new output directory')
     if args.resume and config_path.exists():
         saved = json.loads(config_path.read_text())
-        if {k:v for k,v in saved.items() if k!='execution'} != {k:v for k,v in configuration.items() if k!='execution'}:
+        # Execution options and the inference host may change between jobs (each Slurm job runs
+        # its own Ollama server on a job-specific port); models, limits and the KB must not.
+        volatile = {'execution', 'ollama_host'}
+        if {k:v for k,v in saved.items() if k not in volatile} != {k:v for k,v in configuration.items() if k not in volatile}:
             ap.error('resume configuration or KB snapshot differs from the saved run')
     config_path.write_text(json.dumps(configuration,indent=2)+'\n')
     tools = RetrievalTools(args.inbox, args.cache_dir, args.offline, args.kb_index)
@@ -117,7 +121,7 @@ def main():
     pending = sum(row['status'] == 'awaiting_full_text' for row in rows)
     if pending:
         print(f"{pending} papers need a human-supplied full-text PDF. "
-              f"List requests with: python retrieval/tool.py requests --inbox {args.inbox}")
+              f"List requests with: python agents/retrieval/tool.py requests --inbox {args.inbox}")
     try:
         from scripts.desk_status import write_status
         write_status(args.inbox.parent)

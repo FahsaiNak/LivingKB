@@ -31,6 +31,7 @@ produce validated rows automatically.
 | Action | Interpret a selected source, extract rows, validate and review the diff, request approval and apply supported changes | [Action](agents/action/README.md) |
 | Curator workspace | Provide paper lists and PDFs, inspect screening results and tasks | [Desk](desk/README.md) |
 | Shared KB | Authoritative measurements, canonical schema, derived index and inspection | [OPKC KB](KB/opkc/README.md) |
+| Shared agent code | Configuration, desk layout, handoff, interpretation and table readers used by all stages | [Common](agents/common/README.md) |
 
 ## Setup
 
@@ -45,7 +46,7 @@ python -m pip install -r agents/retrieval/requirements.lock \
 ```
 
 Start Ollama and make the models listed in [config.json](config.json) available.
-The action default is `qwen3:4b`; its model can be selected independently.
+The action model is `qwen3:14b` with `gpt-oss:20b` as the independent verifier; each can be selected independently.
 Screening uses local Ollama models and requires no API key.
 
 ## Configure models and workflow parameters
@@ -56,7 +57,7 @@ file by default, regardless of the agent's working directory.
 | Section | Settings |
 | --- | --- |
 | `ollama` | Shared inference host |
-| `screening` | Models for each role/tier, context and output sizes, inspection and recovery budgets |
+| `screening` | Models for each role/tier, context and output sizes, paper-text budget for source interpretation (`source_context_chars`), inspection and recovery budgets |
 | `action` | Planner/provider, verifier model/provider, context/output sizes, retries and tool limits |
 | `retrieval` | Download size, file-count and source-discovery limits |
 | `execution` | Paper list, optional run name, interactive mode, offline acquisition and creation mode |

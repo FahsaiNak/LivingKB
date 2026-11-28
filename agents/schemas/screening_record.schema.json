@@ -851,6 +851,7 @@
                 "enum": [
                   "read_csv",
                   "read_spreadsheet",
+                  "read_rds",
                   "parse_paper_table",
                   "digitize_figure"
                 ]
@@ -971,7 +972,8 @@
               "request_data",
               "curator_review",
               "resolve_source_mapping",
-              "digitize_source"
+              "digitize_source",
+              "provide_supplementary_file"
             ]
           },
           "status": {

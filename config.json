@@ -10,7 +10,7 @@
         "planner": "qwen3:14b",
         "librarian": "qwen3:8b",
         "reader": "qwen3:14b",
-        "locator": "qwen3:8b",
+        "locator": "qwen3:14b",
         "critic": "gpt-oss:20b",
         "figure_inspector": "qwen3.8:latest"
       },
@@ -19,7 +19,7 @@
         "planner": "qwen3:14b",
         "librarian": "qwen3:8b",
         "reader": "qwen3.6:27b",
-        "locator": "qwen3:14b",
+        "locator": "qwen3.6:27b",
         "critic": "gpt-oss:20b",
         "figure_inspector": "qwen3.8:latest"
       }
@@ -36,13 +36,15 @@
     "defend_steps": 3,
     "num_ctx": 16384,
     "critic_num_ctx": 65536,
-    "num_predict": 2048
+    "num_predict": 2048,
+    "source_context_chars": 24000
   },
   "action": {
     "provider": "ollama",
-    "model": "qwen3:4b",
-    "verifier_provider": null,
-    "verifier_model": null,
+    "model": "qwen3:14b",
+    "verifier_provider": "ollama",
+    "verifier_model": "gpt-oss:20b",
+    "mapper_model": "qwen3:14b",
     "base_url": null,
     "verifier_base_url": null,
     "num_ctx": 16384,

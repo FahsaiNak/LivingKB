@@ -102,6 +102,43 @@ screening acceptance are not evidence. A human still approves any KB mutation.
 """
 
 
+# Decisions made by code or approved as curation policy. The verifier may restate them as
+# warnings for the human reviewer, but must not fail a plan because of them: they are not model
+# guesses, and the extraction report already flags each one for the approval.
+APPROVED_DECISIONS = """CODE-MADE AND CURATOR-APPROVED DECISIONS (report as warnings, never as errors)
+- A constant written in the KB's canonical spelling when its quote uses a schema alias of it
+  (ingestion_policy.semantic_aliases / conditional_semantic_aliases): e.g. 'log10 genomes per mL'
+  is log10(copies/mL); 'qPCR' / 'quantitative PCR' is RT-qPCR for an RNA virus. The curator
+  approved these aliases; the canonical value is required, so it never matches the quote verbatim.
+- Time unit 'days' inferred from a raw time header naming a date or day (e.g. TestDateIndex,
+  StudyDay), or from a plain time column whose values are whole-number day offsets (e.g. 't' from
+  -15 to 32), when the paper never states the unit; the extraction report warns about it.
+- Time reference event recorded as 'unstated' with the raw time column header as evidence when the
+  paper never says what the column counts from. TimeDays then keeps the raw column values; do not
+  demand a shift or conversion that the paper does not give for the data column.
+- KB convention: Biomarker is 'pathogen load' for any pathogen measurement (RNA copies, Ct/Cq,
+  titre, antigen); Units says which scale (e.g. Ct). A Ct column with Biomarker 'pathogen load' and
+  Units 'Ct' is correct, not a contradiction.
+- Sentences describing how a FIGURE was aligned or drawn (e.g. points shifted so a peak sits at
+  day 0) describe the plot, not the data column; they are not a conversion for the table values.
+- Same-time repeat tests without a source sample column are kept as separate observations with a
+  derived sequence SampleID (<IndivID>_<InfectionID>_<TimeDays>_<n>); exact copies are collapsed
+  under the shared policy. Neither is a duplicate-identity error.
+- Values computed by code from the verified table (GlobalIndivID, GlobalSampleID, GlobalInfectionID,
+  StudyID, DOI, per-row TimeDays/BiomarkerQuantity) need no per-row quote.
+Still report real problems as errors: a wrong column binding, a contradicted constant, or a
+missing below-detection rule when the paper states a detection cutoff (e.g. Ct values of 40 meaning
+not detected should carry BelowLOD/LOD_max rather than be stored as observed quantities).
+"""
+
+
+def _background(proposal):
+    from agents.common import pathogens
+    plan = proposal.extraction_plan
+    binding = plan.fields.get('Pathogen') if plan else None
+    return pathogens.context([binding.value]) if binding is not None and binding.value else ''
+
+
 def verify_proposal(paper: str, proposal: KBChangeProposal, current_records: str,
                     screening_context: str = ''):
     schema = load_schema()
@@ -113,7 +150,7 @@ def verify_proposal(paper: str, proposal: KBChangeProposal, current_records: str
                 'field_definitions': {k: {name: schema['fields'][k][name] for name in ('definition','type','tier')}
                                       for k in sorted(selected) if k in schema['fields']},
                 'ingestion_policy': {k: schema['ingestion_policy'][k] for k in (
-                    'measurement_identity','semantic_aliases','below_lod','duplicate_observations',
+                    'measurement_identity','semantic_aliases','conditional_semantic_aliases','below_lod','duplicate_observations',
                     'missing_observations','study_namespace') if k in schema['ingestion_policy']}}
     proposed = proposal.model_dump(exclude_none=True, exclude_defaults=True)
     bindings = []
@@ -132,6 +169,10 @@ def verify_proposal(paper: str, proposal: KBChangeProposal, current_records: str
 ACTION-SPECIFIC OBLIGATIONS
 {OBLIGATIONS[proposal.action]}
 
+{APPROVED_DECISIONS}
+
+{_background(proposal)}
+
 CANONICAL OPKC SCHEMA
 {json.dumps(contract)}
 
@@ -142,12 +183,15 @@ CURRENT DATABASE RECORDS
 {current_records}
 
 SCREENING CONTEXT AND CANDIDATE OPERATIONS / CELL PROVENANCE
+(abbreviated: long entries end in '...[truncated]' and may hold superseded quotes; judge evidence only
+from EXPLICIT SOURCE BINDINGS below, whose quotes are complete and exact)
 {screening_context or '(none)'}
 
 PROPOSED CHANGE
 {json.dumps(proposed)}
 
-EXPLICIT SOURCE BINDINGS (already checked against the full hashed table/paper)
+EXPLICIT SOURCE BINDINGS (complete exact quotes, already checked against the full hashed table/paper;
+a quote is never truncated here, so do not report one as truncated)
 {chr(10).join(bindings) if bindings else '(manual recommendation; inspect supplied evidence)'}
 
 Review the scientific interpretation of these bindings. A direct raw-column

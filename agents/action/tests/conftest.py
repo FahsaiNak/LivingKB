@@ -1,5 +1,26 @@
 """Shared fixtures: a fake screener output tree and a tiny OPKC CSV."""
+import atexit
 import hashlib
+import os
+import shutil
+import tempfile
+
+# Tests write SQLite checkpoints and temp trees. On a network filesystem (HPC scratch, or a TMPDIR
+# pointing there) every SQLite commit waits for a flush, which made this suite take minutes. Keep
+# test files on node-local disk, and never write into the real data/checkpoints.sqlite.
+_LOCAL = None
+if os.path.isdir('/tmp') and os.access('/tmp', os.W_OK):
+    _LOCAL = tempfile.mkdtemp(prefix='kb-action-tests-', dir='/tmp')
+    atexit.register(shutil.rmtree, _LOCAL, ignore_errors=True)
+os.environ['KB_CHECKPOINT_DB'] = os.path.join(_LOCAL or tempfile.mkdtemp(), 'checkpoints.sqlite')
+
+
+def pytest_configure(config):
+    if _LOCAL and not config.option.basetemp:
+        config.option.basetemp = os.path.join(_LOCAL, 'basetemp')
+
+# Tests never reach a model server: the Mapper is injected via state['mapper_complete'] where tested.
+os.environ.setdefault('KB_MAPPER', 'off')
 import json
 
 import pytest
@@ -110,7 +131,7 @@ def live_output(tmp_path_factory):
         pytest.skip(f"screener project not found at {project} (set SCREENING_PROJECT)")
     if importlib.util.find_spec("langgraph") is None:
         pytest.skip("langgraph is not installed, so the screener cannot run")
-    # Mirror the repository layout: <root>/agents/screening and <root>/KB/opkc.
+    # Mirror the repository layout: <root>/agents/screening, <root>/agents/common and <root>/KB/opkc.
     work = tmp_path_factory.mktemp("live") / "agents" / "screening"
     central = work.parents[1] / "KB/opkc"
     central.mkdir(parents=True)
@@ -119,6 +140,8 @@ def live_output(tmp_path_factory):
     for helper in (project.parents[1]/'KB/opkc').glob('*.py'):
         shutil.copy(helper,central/helper.name)
     shutil.copytree(project.parent / "schemas", work.parent / "schemas")  # shared handoff contracts
+    shutil.copytree(project.parent / "common", work.parent / "common",  # code shared by the agents
+                    ignore=shutil.ignore_patterns("tests", "__pycache__"))
     shutil.copytree(project, work, ignore=shutil.ignore_patterns(
         ".venv", "venv", "outputs", "docs", "__pycache__", ".pytest_cache"))
     code = ("import sys; sys.path[:0]=['tests','.']; import conftest; from harness import run; from core.paper import list_paper_ids; "

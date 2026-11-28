@@ -11,7 +11,7 @@ load_dotenv(Path(__file__).resolve().parents[2] / '.env', override=False)
 
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from KB.opkc import runtime
+from agents.common import runtime
 
 
 @dataclass(init=False)
@@ -31,6 +31,7 @@ class Config:
     num_ctx: int
     critic_num_ctx: int
     num_predict: int
+    source_context_chars: int
 
     def __init__(self, **overrides):
         values = runtime.load()['screening']

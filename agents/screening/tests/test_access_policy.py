@@ -211,3 +211,57 @@ def test_reused_empirical_data_with_unassessed_coverage_still_requires_review():
     update = gate(state, SimpleNamespace(cfg=Config()))
     assert update['label'] == 'DME'
     assert 'uncertain eligibility, data or access; decision remains pending' in update['escalate_reasons']
+
+
+@pytest.mark.parametrize('statement,matches', [
+    ('Detailed transmission pairs data in this study are provided in the Supplementary Information and viral '
+     'shedding data will be available upon request and approval by a data access committee.', True),   # He 2020
+    ('An anonymised, de-identified version of the dataset can be made available upon request to allow all '
+     'results to be reproduced.', True),                                                                 # Singanayagam 2021
+    ('All relevant data are available from the authors upon request. Source data are provided with this paper.', True),
+    ('For more information on the study and data sharing, qualified researchers may contact the corresponding '
+     'author, Dr A. Author.', True),                                                                     # Berger 2025
+    ('Model code is available upon request.', False),
+    ('Individual-level data are not available upon request.', False),
+])
+def test_on_request_statement_patterns(statement, matches):
+    from core.steps import on_request_statement
+    log = [{'id': 'locator-0-1', 'tool': 'read_section', 'result': statement}]
+    assert bool(on_request_statement(log)) is matches
+
+
+def _on_request_state(extra_calls=(), **changes):
+    from core.schema import FACT_OWNER
+    box = ToolBox(load_paper('p2'), 'locator', 0)
+    call = box.call('read_section', {'name': 'Data availability'})
+    quote = 'Household contacts self-collected anterior nasal swabs every day for 21 days.'
+    values = {**BASE, 'data_exists': 'maybe', 'access': 'unknown', **changes}
+    state = init_state('p2')
+    state.update(necessary=FIELDS, tool_log=box.calls + list(extra_calls))
+    state['facts'] = {k: {'value': v, 'owner': FACT_OWNER[k],
+                          'evidence': [{'tool_call_id': call['id']}] if k in ('data_exists', 'access', 'kb_relation')
+                          else [{'quote': quote}]} for k, v in values.items()}
+    return state, call
+
+
+def test_explicit_on_request_statement_makes_eligible_data_de_nea():
+    from core.steps import verifier
+    state, call = _on_request_state()
+    update = verifier(state, SimpleNamespace(cfg=Config()))
+    assert (update['label'], update['rule'][:2]) == ('DE-NEA', 'R5')
+    assert update['facts']['data_exists'] == {**state['facts']['data_exists'], 'value': 'yes',
+                                              'evidence': [{'tool_call_id': call['id']}]}
+    assert update['facts']['access']['value'] == 'on_request'
+    assert update['data_access']['contact_basis'] == 'explicit_author_statement'
+
+
+@pytest.mark.parametrize('changes,extra', [
+    ({'granularity': 'unknown'}, ()),                                       # eligibility not established
+    ({'data_exists': 'no'}, ()),                                            # only uncertain existence is promoted
+    ({}, ({'id': 'locator-0-9', 'tool': 'verify_data_access', 'result': {'status': 'verified'}},)),
+])
+def test_on_request_statement_is_not_applied_without_its_preconditions(changes, extra):
+    from core.steps import verifier
+    state, _ = _on_request_state(extra, **changes)
+    update = verifier(state, SimpleNamespace(cfg=Config()))
+    assert 'facts' not in update and update['label'] != 'DE-NEA'

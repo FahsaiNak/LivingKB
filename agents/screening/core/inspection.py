@@ -19,15 +19,144 @@ def paper_sources(paper):
     return sources
 
 
+TABULAR = {'.csv', '.tsv', '.xlsx', '.rds'}
+PREVIEWABLE = TABULAR | {'table', 'figure'}
+_STORED_PREFIX = re.compile(r'^[0-9a-f]{64}-')
+# Files from a cited tool's test/example folders or docs are not the study's observations.
+_ANCILLARY_PATH = re.compile(r'(?i)(?:^|[/_.-])(?:tests?|test-data|examples?|fixtures?|docs?|vignettes?)(?:[/_.-]|$)')
+# '(?<![a-z])fig', not '\bfig': an underscore is a word character, so '\bfig' skipped 'SI_Fig_4A_data.xlsx'
+# while catching 'Fig_2A_data.xlsx' (Savela 2022: SI storage tables were previewed, the Fig 2 kinetics never).
+_ANCILLARY_NAME = re.compile(r'(?i)calibrat|readme|_lod|code|param|simulat|predict|residual|posterior|prior|'
+                             r'mcmc|trace|summary|figure|(?<![a-z])fig[_ s-]?\d')
+# Supplementary-figure data come after main-figure data among figure-named files.
+_SI_FIGURE = re.compile(r'(?i)(?<![a-z])(?:si|supp\w*)[_ -]*fig|(?<![a-z])fig(?:ure)?[_ -]*s\d|extended[_ -]*data[_ -]*fig')
+# Superseded copies inside a repository (Wongnak 2024: Analysis_Data/Archive/ held an older, larger table).
+_ARCHIVE_PATH = re.compile(r'(?i)/(?:archived?|archives|old|deprecated|superseded|backups?)/')
+_DATA_NAME = re.compile(r'(?i)raw|data|individual|patient|participant|subject|viral|load|\bct\b|ct_|pcr|'
+                        r'shedding|kinetic|longitudinal|swab|sample')
+_SUPPLEMENT = re.compile(r'(?i)/bin/|suppl|supplementary|\bmoesm|\.s\d{3}\b')
+
+
 def _priority(source):
-    name = source.get('file', '').lower()
-    return (source['format'] not in {'.csv', '.tsv', '.xlsx', 'table'},
-            any(word in name for word in ('calibrat', 'readme', '_lod', 'code')), name)
+    """Preview order: tables first, then the paper's own data files ahead of ancillary files.
+
+    Stored names start with a sha256, so alphabetical order alone is effectively random."""
+    file = source.get('file', '')
+    name = _STORED_PREFIX.sub('', file.rsplit('/', 1)[-1]).lower()
+    url = (source.get('url') or '').lower()
+    ancillary = bool(_ANCILLARY_PATH.search(url) or _ANCILLARY_NAME.search(name) or _OUTPUT_PATH.search(url)
+                     or _ARCHIVE_PATH.search(url))
+    supplement = bool(_SUPPLEMENT.search(url) or _SUPPLEMENT.search(name))
+    data_folder = bool(_DATA_PATH.search(url))
+    # Fix 2: files the paper names itself (data statement, captions, README) come first among tables.
+    # Then tables whose header row names a pathogen measurement with an individual or time column
+    # (scan_headers, no model call); among those, larger tables first: a per-arm subset is smaller
+    # than the table it was cut from (Wongnak: 548 vs 1,164 patients).
+    return (source['format'] not in TABULAR | {'table'}, not source.get('paper_named'),
+            not source.get('kinetic_header'), ancillary, bool(_SI_FIGURE.search(name)),
+            not (supplement or data_folder), -len(_DATA_NAME.findall(name)), -source.get('table_bytes', 0), name)
+
+
+# Fix 3: inside repositories, data folders hold observations; code, results and figure folders do not.
+_DATA_PATH = re.compile(r'(?i)/(?:[\w-]*[_-])?(?:data|raw|rawdata|input|inputs)/|/data[_-]?inference/')
+_OUTPUT_PATH = re.compile(r'(?i)/(?:results?|outputs?|figures?|figs?|plots?|code|scripts?|src|models?|fits?|'
+                          r'simulations?|posteriors?)/')
+
+
+def mark_paper_named(sources, paper_text):
+    """Flag sources whose original filename appears in the paper text (e.g. 'trajectories.csv' in the data
+    availability statement); they are previewed first."""
+    text = (paper_text or '').casefold()
+    for source in sources:
+        name = _STORED_PREFIX.sub('', str(source.get('file') or '').rsplit('/', 1)[-1]).casefold()
+        stem = name.rsplit('.', 1)[0]
+        # The full name, or a distinctive stem: plain words ('symptoms', 'combined') are not file references.
+        distinctive = len(stem) >= 8 and bool(re.search(r'[_\-\d]', stem))
+        if name and (name in text or (distinctive and stem in text)):
+            source['paper_named'] = True
+    return sources
+
+
+PREVIEW_COLUMNS = 20
+# Headers that name a pathogen measurement; on wide-header tables these must stay visible.
+_MEASUREMENT_HEADER = re.compile(
+    r'(?i)\bct\b|_ct\b|\bct_|\bcq\b|cycle.?threshold|viral.?load|\bvl\b|log10|cop(?:y|ies)|titr?e|titer|'
+    r'\bpfu\b|\bffu\b|tcid|\brna\b|q?pcr|genome|shedding|antigen')
+# Individual and time headers past the cut must stay visible too (eLife 81849: PersonID was column 35).
+_ID_HEADER = re.compile(r'(?i)(?:^|_|\b)(?:person|participant|patient|subject|animal|individual|case)?_?id\b'
+                        r'|(?:^|_|\b)(?:person|participant|patient|subject|animal|individual)(?:$|_|\b)')
+_TIME_HEADER = re.compile(r'(?i)(?:^|_|\b)(?:day|days|time|dpi|hpi|dpos|visit|timepoint|since)(?:$|_|\b)')
+
+
+def preview_columns(header, limit=PREVIEW_COLUMNS):
+    """Indices of the columns whose values a model sees: all of them up to `limit`, otherwise the
+    measurement-like headers plus the leading (usually ID/time) columns, in table order.
+
+    Wongnak 2024's 31-column table had log10_viral_load at column 28; cutting at 20 hid it, the
+    mapping left the value column empty and the paper's own public data never verified."""
+    if len(header) <= limit:
+        return list(range(len(header)))
+    def matching(pattern, n):
+        return [j for j, h in enumerate(header) if pattern.search(str(h or ''))][:n]
+    chosen = []
+    for j in matching(_MEASUREMENT_HEADER, limit // 2) + matching(_ID_HEADER, 3) + matching(_TIME_HEADER, 3):
+        if j not in chosen:
+            chosen.append(j)
+    chosen += [j for j in range(len(header)) if j not in chosen][:limit - len(chosen)]
+    return sorted(chosen)
+
+
+MAX_HEADER_SCAN = 150             # tables whose header row is read before ranking
+MAX_HEADER_SCAN_BYTES = 50_000_000
+
+
+def kinetic_header(header):
+    """A header row naming a pathogen measurement plus an individual or time column."""
+    cells = [str(h or '') for h in header]
+    return (any(_MEASUREMENT_HEADER.search(h) for h in cells)
+            and any(_ID_HEADER.search(h) or _TIME_HEADER.search(h) for h in cells))
+
+
+def scan_headers(box, sources):
+    """Read the header row of each downloaded CSV/TSV/XLSX (local, no model call, no preview budget)
+    and flag tables that look like individual pathogen kinetics, with their size, for _priority."""
+    import os
+    scanned = 0
+    for source in sources:
+        if scanned >= MAX_HEADER_SCAN:
+            break
+        if not source.get('file') or source.get('format') not in {'.csv', '.tsv', '.xlsx'} or source.get('sheet'):
+            continue
+        scanned += 1
+        try:
+            result = box._t_peek_table(source['url'], source['file'])
+        except Exception:
+            continue
+        if not isinstance(result, dict) or result.get('error'):
+            continue
+        path = result.get('local_path')
+        try:
+            size = os.path.getsize(path) if path else 0
+        except OSError:
+            size = 0
+        if size > MAX_HEADER_SCAN_BYTES:
+            continue
+        _, header = table_header(result.get('head') or [])
+        source['kinetic_header'] = kinetic_header(header)
+        source['table_bytes'] = size
+    return sources
 
 
 def _preview_prompt(source):
     result = {k: v for k, v in source.items() if k != 'head'}
-    result['head'] = [[str('' if cell is None else cell)[:80] for cell in row[:20]] for row in source.get('head', [])[:4]]
+    head = source.get('head') or []
+    _, header = table_header(head)
+    keep = preview_columns(header)
+    result['head'] = [[str('' if row[j] is None else row[j])[:80] for j in keep if j < len(row)] for row in head[:4]]
+    if len(keep) < len(header):
+        result['all_columns'] = header
+        result['note'] = (f'values shown for {len(keep)} of {len(header)} columns (measurement-like headers first); '
+                          'all_columns lists every header you may map')
     return result
 
 
@@ -44,7 +173,25 @@ def _recovery_priority(source):
 _PATHOGEN = re.compile(r'(?i)vir(al|us)|\brna\b|q?pcr|\bct\b|\bcq\b|titer|titre|tcid|pfu|ffu|copies|genome|'
                        r'load|shedding|antigen|parasit|cfu|bacter')
 _OTHER = re.compile(r'(?i)antibod|serolog|\big[gam]\b|\bhai\b|neutrali|s/p ratio|temperature|weight|yield|'
-                    r'score|symptom|cytokine|cell count')
+                    r'score|symptom|cytokine|cell count|differentially expressed|\bdegs?\b|gene expression|'
+                    r'transcript|rna-?seq')
+_FIGURE_NAME = re.compile(r'(?i)\b(?:extended\s*data\s*)?fig(?:ure)?[\s._-]*(s?\d+)\s*([a-z])?\b')
+EXTRA_PREVIEWS_PER = 100   # one extra preview per this many downloaded tables
+MAX_EXTRA_PREVIEWS = 4
+
+
+def figure_caption(paper, name):
+    """The paper's caption for the figure a sheet or file is named after ('Figure 1B', 'Fig_4b'), or ''.
+
+    Source-data sheets often hold only a time column and participant IDs; the caption says what
+    the values are (e.g. viremia by RT-PCR), which the sheet itself does not."""
+    match = _FIGURE_NAME.search(name or '')
+    if not match:
+        return ''
+    number = match.group(1)
+    found = re.search(r'(?im)^[#*\s]*(?:extended\s+data\s+)?fig(?:ure)?\.?\s*' + re.escape(number) + r'\b[^\n]*',
+                      paper.get('text', ''))
+    return ' '.join(found.group(0).replace('**', '').strip('#* ').split())[:400] if found else ''
 MAX_SHEET_SCAN = 40
 
 
@@ -79,6 +226,9 @@ def inspect_data(state, ctx):
     inventory, previews = deepcopy(prior.get('inventory', [])), deepcopy(prior.get('previews', []))
     start = len(previews)
     budget = min(2, max(0, ctx.cfg.max_followup_previews - prior.get('followup_previews', 0))) if recovering else ctx.cfg.max_inspection_previews
+    if not recovering:
+        tables = sum(1 for x in catalog.get('sources', []) if x.get('format') in TABULAR)
+        budget += min(MAX_EXTRA_PREVIEWS, tables // EXTRA_PREVIEWS_PER)   # very large repositories
     representatives, seen = [], set()
     for source in catalog.get('sources', []):
         identity = _source_identity(source)
@@ -104,10 +254,13 @@ def inspect_data(state, ctx):
                         queue.append({**source, 'sheet': sample.get('sheet'), 'row_offset': sample.get('row_offset', 0)+11})
         elif not recovering or not old:
             queue.append(source)
+    mark_paper_named(queue, paper.get('text', ''))
+    if not recovering:
+        scan_headers(box, queue)
     queue.sort(key=_recovery_priority if recovering else _priority)
     while queue:
         source = queue.pop(0)
-        if source['format'] not in {'.csv', '.tsv', '.xlsx', 'table', 'figure'}:
+        if source['format'] not in PREVIEWABLE:
             if not recovering:inventory.append({**source, 'status': 'unsupported_format'})
             continue
         key = (_source_identity(source), source.get('sheet'), source.get('row_offset', 0))
@@ -130,7 +283,8 @@ def inspect_data(state, ctx):
             if not recovering and source.get('sheet') is None and len(sheets) > 1:
                 ranked, scores = rank_sheets(box, source, sheets, sheet)
                 preview['sheet_scores'] = scores
-                queue[:0] = [{**source, 'sheet': x, 'sheet_score': scores[x]} for x in ranked][:2]
+                # Sheets that look like other measurements (antibodies, gene expression) are not queued.
+                queue[:0] = [{**source, 'sheet': x, 'sheet_score': scores[x]} for x in ranked if scores[x] >= 0][:2]
             status = 'inaccessible' if preview['error'] else 'previewed'
         elif source['format'] == 'table':
             result = inspect_source(box, section=source['section'], table=source['table'], relevance_quote=source['relevance_quote'])
@@ -142,7 +296,7 @@ def inspect_data(state, ctx):
         inventory = [entry for entry in inventory if not (entry['source_id'] == preview['source_id'] and entry['status'] == 'budget_limited')]
         inventory.append({k: v for k, v in {**preview, 'status': status}.items() if k != 'head'})
     usable = {s['source_id']: s for s in previews[start:] if s.get('head') or s['format'] == 'figure'}
-    errors, verified, decisions = [], [], []
+    errors, verified, decisions, unread = [], [], [], {}
     if usable:
         columns = sorted({cell for source in usable.values() for cell in table_header(source.get('head') or [])[1] if cell})
         schema = {'type': 'object', 'properties': {'mappings': {'type': 'array', 'maxItems': budget,
@@ -153,10 +307,16 @@ def inspect_data(state, ctx):
                 'reason': {'type': 'string', 'maxLength': 240}},
                 'required': ['source_id', 'relevance', 'id_column', 'time_column', 'value_column', 'reason'],
                 'additionalProperties': False}}}, 'required': ['mappings']}
+        for s in usable.values():
+            caption = figure_caption(paper, (s.get('sheet') or '') + ' ' + (s.get('file') or '').rsplit('/', 1)[-1])
+            if caption:
+                s['figure_caption'] = caption
         user = f"Paper: {paper['meta']['title']}\nSOURCES:\n" + json.dumps([_preview_prompt(s) for s in usable.values()])
         for attempt in range(ctx.cfg.max_mapping_attempts):
             out = ctx.llm.complete('locator.map_sources', paper['id'],
                 'Select relevant individual-level pathogen kinetics sources from the actual previews. '
+                'A figure_caption, when present, is the paper\'s caption for the figure the sheet holds data for: use '
+                'it to tell what the values measure (a sheet of participant columns may hold viremia by RT-PCR). '
                 'Use only supplied source IDs and exact headers. Map the individual identifier, time and pathogen '
                 'measurement columns. Calibration/assay-storage experiments, model code, aggregate data and pooled host samples '
                 'are not individual-host kinetics. Do not infer clinical day 0 from storage time. '
@@ -187,9 +347,13 @@ def inspect_data(state, ctx):
                     verified.append(call)
                 else:
                     new_errors.append({'source_id': source['source_id'], 'reason': call['result'].get('reason', call['result'].get('error'))})
+                    unread[source['source_id']] = call
             errors = new_errors
             if verified or not errors:
                 break
+        if not verified:
+            verified += [record_unread_layout(box, call) for sid, call in unread.items()
+                         if sid in {e['source_id'] for e in errors if isinstance(e, dict)} and unread_layout(call['result'])]
     status = ('budget_limited' if any(s['status'] == 'budget_limited' for s in inventory) else
               'blocked' if catalog.get('error') else 'complete')
     return {'inspection': {'status': status, 'inventory': inventory, 'previews': previews,
@@ -204,6 +368,33 @@ def inspect_data(state, ctx):
             **_done('inspect_data', f'{len(previews)} previews; {len(verified)} verified sources; {status}')}
 
 
+# Structure-check failures that say the columns could not be mapped, not that the data are wrong.
+# 'repeated measurements' failures are evidence against kinetics (Puhach 2022: one swab per person) and stay out.
+_LAYOUT_FAILURE = re.compile(r'^(?:map individual_id, time and measurement|map the time column|'
+                             r'individual, time and measurement must be distinct)')
+
+
+def unread_layout(result):
+    return (result.get('status') == 'unverified' and bool(result.get('location', {}).get('file'))
+            and bool(_LAYOUT_FAILURE.match(str(result.get('reason') or ''))))
+
+
+def record_unread_layout(box, call):
+    """Record a downloaded public table the Locator judged to hold individual kinetics but whose layout the
+    structure check cannot read (Halwe 2024 Fig 3C: one row per cow, one column per day; Caserta 2024
+    Fig 1a: side-by-side sample-type blocks). It goes to source review like a figure location: if
+    Reader/Critic find it relevant, the paper gets DE with a curator mapping task instead of R6 DME."""
+    result = {**call['result'], 'status': 'source_verified', 'access': 'public', 'method_status': 'suggested',
+              'verification_scope': 'source_only', 'layout_unresolved': True,
+              'reason': 'individual-kinetics table found; its layout is not one the structure check reads ('
+                        + str(call['result'].get('reason') or '') + ')'}
+    entry = {'id': f"{box.agent}-{box.attempt}-{len(box.calls) + 1}", 'agent': box.agent,
+             'tool': 'verify_data_access', 'args': {**call['args'], 'layout_unresolved': True}, 'result': result,
+             'recorded_by': 'inspection', 'from_call': call['id']}
+    box.calls.append(entry)
+    return entry
+
+
 def _evidence_text(value):
     if isinstance(value, str):
         yield value
@@ -215,7 +406,17 @@ def _evidence_text(value):
             yield from _evidence_text(item)
 
 
+SHORT_QUOTE = 12   # same threshold as a paper quote (quote_in_paper)
+
+
 def field_evidence_ok(items, paper, log):
+    """Every item is an exact quote: of the paper, or of the tool result it cites.
+
+    A quote from a tool result shorter than SHORT_QUOTE must equal one complete text value
+    there (a header cell, mapped column or axis label): a single-letter column such as `t`
+    is precise evidence, while the same letter inside a path or sentence proves nothing.
+    Longer quotes may be any part of the result's text.
+    """
     from .paper import normalize, quote_in_paper
     from .tools import valid_tool_ref
     if not items:
@@ -224,10 +425,14 @@ def field_evidence_ok(items, paper, log):
         quote = item.get('quote', '')
         ref = item.get('tool_call_id')
         if ref:
-            if not valid_tool_ref(ref, log) or len(quote.strip()) < 2:
+            if not valid_tool_ref(ref, log) or not quote.strip():
                 return False
             result = next(c['result'] for c in log if c['id'] == ref)
-            if not any(normalize(quote) in normalize(text) for text in _evidence_text(result)):
+            wanted = normalize(quote)
+            if len(quote.strip()) < SHORT_QUOTE:
+                if not any(wanted == normalize(text) for text in _evidence_text(result)):
+                    return False
+            elif not any(wanted in normalize(text) for text in _evidence_text(result)):
                 return False
         elif not quote_in_paper(quote, paper):
             return False

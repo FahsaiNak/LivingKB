@@ -21,13 +21,14 @@ import argparse
 import os
 import uuid
 import json
+import re
 import sys
 from pathlib import Path
 
 from langgraph.types import Command
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from KB.opkc import runtime, desk_layout
+from agents.common import runtime, desk_layout
 
 
 # >>> NEW: model flags. They must be applied BEFORE maintain_graph is imported, because the
@@ -83,6 +84,7 @@ def _new_thread(label):
     return f"{label}-{uuid.uuid4().hex}"
 
 
+<<<<<<< HEAD
 def _paper_identity(result):
     """(title, doi) for this run, from the screening record when present, else the
     proposal's source_doi / paper path. Either value may be None for a standalone run."""
@@ -93,6 +95,44 @@ def _paper_identity(result):
            or getattr(proposal, "source_doi", None)
            or result.get("screening_key"))
     return title, doi
+=======
+def _short(value, limit=160):
+    text = ' '.join(str(value).split())
+    return text if len(text) <= limit else text[:limit - 1] + '…'
+
+
+def _change_lines(change):
+    """Readable before -> after lines for one Mapper change (a field, the time basis, or a whole context)."""
+    field, before, after = change.get('field'), change.get('before') or {}, change.get('after') or {}
+    if field != '*':
+        return [f"  {field}: {_short(before)} -> {_short(after)}"]
+    lines = []
+    for key in ('time_unit', 'time_anchor', 'time_quote', 'time_quote_source', 'raw_scale', 'raw_units', 'cohort'):
+        if before.get(key) != after.get(key):
+            lines.append(f"  {key}: {_short(before.get(key))!s} -> {_short(after.get(key))!s}")
+    old, new = before.get('bindings') or {}, after.get('bindings') or {}
+    for name in sorted(set(old) | set(new)):
+        if old.get(name) != new.get(name):
+            lines.append(f"  {name}: {_short(old.get(name))} -> {_short(new.get(name))}")
+    return lines or ['  (no field-level differences)']
+
+
+def print_mapping_amendment(amendment):
+    """Show the Mapper's amendment so it is approved together with the final diff."""
+    if not amendment:
+        return
+    print(f"\nMAPPER AMENDMENT (screened source interpretation changed before extraction): "
+          f"{amendment.get('status')} via {amendment.get('method', '?')}")
+    if amendment.get('error'):
+        print('  error:', amendment['error'])
+    for issue in amendment.get('issues_before') or []:
+        print('  resolved/open issue before:', issue)
+    for issue in amendment.get('issues_after') or []:
+        print('  still open:', issue)
+    for change in amendment.get('changes') or []:
+        for line in _change_lines(change):
+            print(line)
+>>>>>>> 432187e4bd16e2eac30f0ad65d1a49f942172365
 
 
 def print_result(result):
@@ -122,7 +162,16 @@ def print_result(result):
             print("  ERROR:", x)
     for x in result.get("failure") or []:
         print("  FAILURE:", x)
+    others = (result.get('planning_context') or {}).get('other_sources') or []
+    if others:
+        print(f"\nOTHER VERIFIED TABLES ({len(others)}), best first -- extract one next with "
+              f"run-screened <KEY> --source-mapping-id <ID>:")
+        for o in others:
+            where = (o.get('file') or '?').rsplit('/', 1)[-1] + (f" [{o['sheet']}]" if o.get('sheet') else '')
+            print(f"  {o.get('source_mapping_id')}  {where}  measurement={o.get('measurement')}  ({o.get('readiness')})")
     pending = result.get('__interrupt__')
+    from maintain_graph import mapping_amendment as _amendment
+    print_mapping_amendment(pending[0].value.get('mapping_amendment') if pending else _amendment(result))
     review_path = pending[0].value.get('proposal_path') if pending else None
     if review_path or result.get("proposal_path"):
         print("\nProposal saved:", review_path or result["proposal_path"])
@@ -146,6 +195,19 @@ def _ask_human(result, config):
     return result
 
 
+def _stream_count(result):
+    known = result.get('planning_context') or {}
+    return len(known.get('sources') or [])
+
+
+def active_stream(result):
+    """The source mapping (measurement stream) this run extracted."""
+    known = result.get('planning_context') or {}
+    sources = known.get('sources') or []
+    index = known.get('active_source_index', 0)
+    return result.get('source_mapping_id') or (sources[index].get('source_mapping_id') if 0 <= index < len(sources) else None)
+
+
 def _record_status(result, thread_id):
     """Write this run's outcome into the screener's status index."""
     key = result.get("screening_key")
@@ -157,7 +219,7 @@ def _record_status(result, thread_id):
         status = STATUS_MAP.get(result.get("status"), "kb_agent_failed")
     try:
         intake.mark_status(result["screening_dir"], key, result["screening_record_id"], status,
-                           thread_id=thread_id, proposal_path=result.get("proposal_path"),
+                           stream=active_stream(result), thread_id=thread_id, proposal_path=result.get("proposal_path"),
                            receipt_path=result.get('receipt_path'), application_id=result.get('application_id'))
     except (RuntimeError, OSError) as exc:
         if not result.get('receipt_path'):
@@ -168,16 +230,173 @@ def _record_status(result, thread_id):
     print(f"Index: {key} -> {status}")
 
 
+REVIEW_COLUMNS = ['GlobalIndivID', 'InfectionID', 'TimeDays', 'SampleID', 'BiomarkerQuantity', 'Units',
+                  'BelowLOD', 'LOD_max', 'SampleSource']
+
+
+def _md(text, limit=220):
+    return ' '.join(str(text if text is not None else '').split()).replace('|', '\\|')[:limit]
+
+
+def _unique(items):
+    seen, out = set(), []
+    for item in items or []:
+        key = re.sub(r'[\W_]+', ' ', str(item).replace('(restated by the verifier) ', '')).casefold().strip()[:200]
+        if key not in seen:
+            seen.add(key); out.append(item)
+    return out
+
+
+def review_markdown(proposal, thread_id=None, other_sources=None):
+    """A short, human-readable review of one saved proposal: what to confirm, how each KB field is
+    sourced, what the Mapper changed, the verifier's verdict and sample rows -- instead of the raw JSON."""
+    plan = (proposal.get('proposal') or {}).get('extraction_plan') or {}
+    application = proposal.get('application_plan') or {}
+    rows = [op.get('after') or {} for op in application.get('operations') or []]
+    verification = proposal.get('verification') or {}
+    decision = proposal.get('decision')
+    lines = [f"# Review: {proposal.get('screening_record_id') or 'proposal'}", '',
+             f"- **Outcome:** {decision} · action `{(proposal.get('proposal') or {}).get('action')}` · "
+             f"**{len(rows)} rows** to add" + (f" · KB before `{str(application.get('before_sha256'))[:12]}`" if rows else ''),
+             f"- **Verifier:** {'approved' if verification.get('approved') else 'not approved'}"]
+    if thread_id and decision == 'review_pending':
+        lines += [f"- **Decide** (from `agents/action`): `python run_maintenance.py approve {thread_id}` "
+                  f"or `python run_maintenance.py reject {thread_id}`"]
+    confirm = _unique(list(proposal.get('warnings') or []) + list(verification.get('warnings') or []))
+    if confirm:
+        lines += ['', '## Decisions to confirm (tick them in ../action_tasks.md)', ''] + [f'- {_md(w, 400)}' for w in confirm]
+    fields = plan.get('fields') or {}
+    if fields:
+        lines += ['', '## How each KB field is sourced', '', '| Field | From | Evidence quote |', '| --- | --- | --- |']
+        for name, binding in fields.items():
+            source = f"column `{binding.get('column')}`" if binding.get('column') else f"value **{_md(binding.get('value'), 60)}**"
+            lines.append(f"| {name} | {source} | {_md(binding.get('quote'), 160) or '—'} |")
+        lines += ['', f"Time: unit `{plan.get('time_unit')}`, anchor `{_md(plan.get('time_anchor'), 80)}`, "
+                      f"evidence `{_md(plan.get('time_quote'), 120)}`"]
+    amendment = proposal.get('mapping_amendment') or {}
+    if amendment:
+        lines += ['', '## Mapper (screened interpretation changed before extraction)', '',
+                  f"- result: {amendment.get('status')} via {amendment.get('method')}"]
+        for change in amendment.get('changes') or []:
+            lines += [f'- {_md(line.strip(), 300)}' for line in _change_lines(change)]
+        lines += [f'- still open: {_md(i)}' for i in amendment.get('issues_after') or []]
+    problems = _unique(list(verification.get('errors') or []) + [f for f in proposal.get('failure') or []
+                                                                  if 'Repeated identical invalid proposal' not in f])
+    if problems:
+        lines += ['', '## Problems blocking approval', ''] + [f'- {_md(x, 400)}' for x in problems]
+    if rows:
+        picks = rows[:5]
+        picks += [r for r in rows if r.get('SampleID')][:2] + [r for r in rows if str(r.get('BelowLOD')) == 'true'][:2]
+        picks = [r for i, r in enumerate(picks) if r not in picks[:i]][:10]
+        lines += ['', f'## Sample rows ({len(picks)} of {len(rows)})', '',
+                  '| ' + ' | '.join(REVIEW_COLUMNS) + ' |', '| ' + ' | '.join('---' for _ in REVIEW_COLUMNS) + ' |']
+        lines += ['| ' + ' | '.join(_md(r.get(c), 40) for c in REVIEW_COLUMNS) + ' |' for r in picks]
+        constants = {c: rows[0].get(c) for c in ('Pathogen', 'IndivSpecies', 'AssayType', 'Biomarker', 'StudyID', 'DOI')}
+        lines += ['', 'Same on every row: ' + ', '.join(f'{k} = `{_md(v, 60)}`' for k, v in constants.items())]
+    if other_sources:
+        lines += ['', '## Other verified tables (extract next with `--source-mapping-id`)', '']
+        lines += [f"- `{o.get('source_mapping_id')}` {(o.get('file') or '').rsplit('/', 1)[-1]}"
+                  + (f" [{o['sheet']}]" if o.get('sheet') else '') + f" — {o.get('measurement')} ({o.get('readiness')})"
+                  for o in other_sources]
+    return '\n'.join(lines).rstrip() + '\n'
+
+
+def write_review(proposal_path, thread_id=None, other_sources=None, screening_dir=None, paper_key=None, stream=None):
+    """Write the review summary for a saved proposal JSON. With a screening run, it goes to
+    <run>/reports/action_reviews/<paper>.md (latest attempt per paper, next to the run's other task
+    reports); otherwise next to the proposal as <proposal>.review.md. Returns its path."""
+    path = Path(proposal_path)
+    text = review_markdown(json.loads(path.read_text()), thread_id, other_sources)
+    text += f'\nFull proposal and exact diff: `{path.resolve()}`\n'
+    if screening_dir:
+        text = text.replace('\n', '\n\nBack to the checklist: [action_tasks.md](../action_tasks.md)\n', 1)
+        key = paper_key or (path.name.split('-')[1] if path.name.count('-') >= 2 else path.stem)
+        name = re.sub(r'[^A-Za-z0-9]+', '_', str(key)).strip('_') + (f'__{stream[:8]}' if stream else '')
+        target = Path(screening_dir) / 'reports' / 'action_reviews' / f'{name}.md'
+        target.parent.mkdir(parents=True, exist_ok=True)
+    else:
+        target = path.with_name(path.name.removesuffix('.json') + '.review.md')
+    target.write_text(text)
+    return target
+
+
+def record_mapping_task(result):
+    """Keep reports/source_mapping_tasks.md in the screening run current: list the selected source when the
+    Mapper could not make it ready, remove it once it is mapped. This is where a curator is needed."""
+    from maintain_graph import mapping_amendment
+    screening_dir, key = result.get('screening_dir'), result.get('screening_key')
+    known = result.get('planning_context') or {}
+    sources = known.get('sources') or []
+    index = known.get('active_source_index', 0)
+    if not (screening_dir and key and 0 <= index < len(sources)):
+        return None
+    source = sources[index]
+    amendment = mapping_amendment(result) or {}
+    reports = Path(screening_dir) / 'reports'
+    store_path = reports / 'source_mapping_tasks.json'
+    try:
+        store = json.loads(store_path.read_text())
+    except (OSError, ValueError):
+        store = {}
+    entry_key = f"{key}|{source.get('source_mapping_id')}"
+    ready = (source.get('extraction_readiness') or {}).get('status') == 'ready'
+    if ready:
+        store.pop(entry_key, None)
+    else:
+        store[entry_key] = {'paper': key, 'source_mapping_id': source.get('source_mapping_id'),
+                            'file': (source.get('file') or '').rsplit('/', 1)[-1], 'sheet': source.get('sheet'),
+                            'open_issues': amendment.get('issues_after') or (source.get('extraction_readiness') or {}).get('issues', []),
+                            'mapper': amendment.get('method') or amendment.get('status') or 'not run',
+                            'action_status': result.get('status') or ('awaiting review' if result.get('__interrupt__') else None)}
+    reports.mkdir(parents=True, exist_ok=True)
+    store_path.write_text(json.dumps(store, indent=2) + '\n')
+    lines = ['# Source mapping tasks', '',
+             f'{len(store)} selected data sources could not be mapped automatically by action (the Mapper ran first).', '',
+             '> Fix the evidence for each listed issue, then re-run action for that source:',
+             '> `python run_maintenance.py --screening-dir <run> run-screened <paper> --source-mapping-id <id>`', '']
+    for item in store.values():
+        where = item['file'] + (f" [{item['sheet']}]" if item.get('sheet') else '')
+        lines += [f"## {item['paper']} · `{where}`", '', f"- source mapping id: `{item['source_mapping_id']}`",
+                  f"- Mapper: {item['mapper']}; action: {item['action_status']}", '- still open:']
+        lines += [f'  - {issue}' for issue in item['open_issues']] or ['  - (none recorded)']
+        lines.append('')
+    (reports / 'source_mapping_tasks.md').write_text('\n'.join(lines).rstrip() + '\n')
+    return entry_key
+
+
 def _finish(result, thread_id):
     print_result(result)
     _record_status(result, thread_id)
+    try:
+        record_mapping_task(result)
+    except (OSError, ValueError, KeyError) as exc:
+        print('source mapping task report not updated:', exc)
+    pending = result.get('__interrupt__')
+    path = (pending[0].value.get('proposal_path') if pending else None) or result.get('proposal_path')
+    if path and Path(path).exists():
+        try:
+            review = write_review(path, thread_id, (result.get('planning_context') or {}).get('other_sources'),
+                                  result.get('screening_dir'), result.get('screening_key'),
+                                  active_stream(result) if _stream_count(result) > 1 else None)
+            print('Review summary:', review)
+        except (OSError, ValueError, KeyError) as exc:
+            print('review summary not written:', exc)
+    if result.get('screening_dir'):
+        try:
+            from review_report import write_action_tasks
+            print('Action tasks:', write_action_tasks(result['screening_dir']))
+        except (OSError, ValueError, KeyError) as exc:
+            print('action task list not written:', exc)
     if result.get("__interrupt__"):
         print(f"\nPaused for review. Resume with:\n  python run_maintenance.py approve {thread_id}"
               f"\n  python run_maintenance.py reject {thread_id}")
 
 
-def run_screened(screening_dir, key, allow_demo=False, interactive=False, source_mapping_id=None):
-    item = intake.load_intake(screening_dir, key, allow_demo)
+def run_screened(screening_dir, key, allow_demo=False, interactive=False, source_mapping_id=None, retry_failed=False):
+    item = intake.load_intake(screening_dir, key, allow_demo, retry_failed, stream=source_mapping_id)
+    if item.handoff:
+        from agent.planning import prefer_offset_time
+        item.handoff = prefer_offset_time(item.handoff, Path(item.record_path).resolve().parent)
     thread_id = _new_thread(f"kb-{item.record['record_id']}")
     config = _config(thread_id)
     state = {
@@ -203,12 +422,30 @@ def run_screened(screening_dir, key, allow_demo=False, interactive=False, source
     reports = desk_layout.reports_dir(run_folder)
     if not reports.is_dir():
         reports = run_folder  # preserve legacy status-index placement
-    (reports/f'action_configuration-{thread_id}.json').write_text(json.dumps(state['workflow_configuration'],indent=2)+'\n')
+    record_configuration(reports, state['workflow_configuration'], thread_id)
     result = graph.invoke(state, config)
     if interactive:
         result = _ask_human(result, config)
     _finish(result, thread_id)
     return result
+
+
+def record_configuration(reports, configuration, thread_id):
+    """One reports/action_configuration.json per run: each distinct action configuration once, with
+    the threads that used it (each proposal JSON also keeps its own exact configuration)."""
+    path = Path(reports) / 'action_configuration.json'
+    try:
+        saved = json.loads(path.read_text())['configurations']
+    except (OSError, ValueError, KeyError, TypeError):
+        saved = []
+    entry = next((e for e in saved if e.get('configuration') == configuration), None)
+    if entry is None:
+        entry = {'configuration': configuration, 'threads': []}
+        saved.append(entry)
+    if thread_id not in entry['threads']:
+        entry['threads'].append(thread_id)
+    path.write_text(json.dumps({'configurations': saved}, indent=2) + '\n')
+    return path
 
 
 def run_standalone(paper_path, interactive=False):
@@ -264,12 +501,21 @@ def main():
     r.add_argument("--allow-demo", action="store_true")
     r.add_argument('--interactive',action=argparse.BooleanOptionalAction,default=runtime.load()['execution']['interactive'],help='prompt for approval in this process')
     r.add_argument('--source-mapping-id',help='resume a specific verified measurement task from a coverage report')
+    r.add_argument('--all-streams', action='store_true',
+                   help='after the best-ranked measurement stream, extract every other verified stream of the paper, '
+                        'each as its own proposal')
+    r.add_argument('--retry-failed', action='store_true',
+                   help='re-run a paper whose last action attempt failed (a failed attempt changed nothing in the KB)')
 
     s = sub.add_parser("run")
     s.add_argument("paper")
     s.add_argument('--interactive',action=argparse.BooleanOptionalAction,default=runtime.load()['execution']['interactive'])
 
     sub.add_parser("approve").add_argument("thread_id")
+    review_parser = sub.add_parser("review", help="write a human-readable <proposal>.review.md for a saved proposal")
+    review_parser.add_argument("proposal", type=Path)
+    review_parser.add_argument("--thread-id")
+    review_parser.add_argument("--paper-key", help="paper DOI or ID; with --screening-dir the review goes to its reports")
     sub.add_parser("reject").add_argument("thread_id")
     sub.add_parser('recover-application').add_argument('application_id')
     export = sub.add_parser('export-handoff', help='reuse a ready screening decision with portable source bytes')
@@ -307,9 +553,20 @@ def main():
         else:
             ap.error("give a KEY or --all")
         for key in keys:
-            run_screened(a.screening_dir, key, a.allow_demo, a.interactive,a.source_mapping_id)
+            result = run_screened(a.screening_dir, key, a.allow_demo, a.interactive, a.source_mapping_id, a.retry_failed)
+            if a.all_streams:
+                for other in ((result or {}).get('planning_context') or {}).get('other_sources') or []:
+                    print(f"\n===== next stream {other.get('source_mapping_id', '')[:12]} of {key}")
+                    try:
+                        run_screened(a.screening_dir, key, a.allow_demo, a.interactive,
+                                     other['source_mapping_id'], a.retry_failed)
+                    except ValueError as exc:   # e.g. this stream is already pending review
+                        print('skipped:', exc)
     elif a.command == "run":
         run_standalone(a.paper, a.interactive)
+    elif a.command == "review":
+        print('Review summary:', write_review(a.proposal, a.thread_id, screening_dir=a.screening_dir,
+                                              paper_key=a.paper_key))
     elif a.command == "approve":
         resume(a.thread_id, "approve")
     elif a.command == "reject":

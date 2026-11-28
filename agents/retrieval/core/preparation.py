@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 
 from pathlib import Path
 
-from KB.opkc import desk_layout
+from agents.common import desk_layout
 
 from .http import check_public_url
 

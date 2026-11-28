@@ -23,7 +23,7 @@ Screened intake and verified evidence
 labels and evidence hash mismatches. Figure-only inputs or missing source bytes
 become recovery work rather than fabricated rows.
 
-[Extraction](agent/extraction.py) reads the selected CSV/TSV/XLSX table and
+[Extraction](agent/extraction.py) reads the selected CSV/TSV/XLSX table or R data frame (`.rds`) and
 retains source-cell provenance. Deterministic checks cover mappings, identity,
 units, specimen, species and time. Specific feedback can trigger a corrected
 proposal; repeated plans and exhausted retry budgets stop the attempt.
@@ -56,6 +56,15 @@ working directory, KB and checkpoint configuration:
 python run_maintenance.py approve REPLACE_WITH_THREAD_ID
 python run_maintenance.py reject REPLACE_WITH_THREAD_ID
 ```
+
+Each run updates two reports in the screening run's `reports/` folder:
+
+- `action_tasks.md`: one checklist of every paper that needs a person (approve or
+  reject, fix and re-run, digitize figures), in the same layout as screening's
+  `human_tasks.md`. Ticks are kept when it is regenerated; rebuild it any time with
+  `python review_report.py ../../desk/runs/<run>`.
+- `action_reviews/<paper>.md`: the detail for one paper (how each KB field is
+  sourced, Mapper changes, problems and sample rows).
 
 Choose approve or reject for that review. For a held measurement, pass
 `--source-mapping-id ID` to `run-screened`, using the ID from the saved task.

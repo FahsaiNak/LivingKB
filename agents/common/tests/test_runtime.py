@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 import pytest
-from KB.opkc import runtime
+from agents.common import runtime
 
 
 def test_defaults_and_partial_custom_config_do_not_mutate_each_other(tmp_path,monkeypatch):

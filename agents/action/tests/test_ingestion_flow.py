@@ -51,9 +51,10 @@ def test_nested_run_can_review_and_apply_exact_diff(ingestion_flow):
     assert result.get('__interrupt__') and database.load_kb().empty
     index=json.loads((flow.root/'reports/paper_status_index.json').read_text())
     thread=index['10.1234/test']['kb_thread_id']
-    saved=json.loads((flow.root/f'reports/action_configuration-{thread}.json').read_text())
-    assert saved['model']==settings.model_name()
-    assert result['workflow_configuration']==saved
+    saved=json.loads((flow.root/'reports/action_configuration.json').read_text())['configurations']
+    assert len(saved)==1 and saved[0]['threads']==[thread]
+    assert saved[0]['configuration']['model']==settings.model_name()
+    assert result['workflow_configuration']==saved[0]['configuration']
     flow.rm.resume(thread,'approve')
     assert len(database.load_kb())==4
     index=json.loads((flow.root/'reports/paper_status_index.json').read_text())
@@ -157,3 +158,48 @@ def test_successful_application_keeps_its_receipt_when_status_write_fails(ingest
     assert len(database.load_kb()) == 4
     assert list(flow.root.glob('.opkc.csv.applications/*/receipt.json'))
     assert 'recover-application' in capsys.readouterr().out
+
+
+def test_failed_attempt_is_retried_only_when_asked():
+    from agent.intake import _entry_problem
+    entry = {'processing_status': 'kb_agent_failed', 'screening_label': 'DE', 'review_status': 'auto_accepted'}
+    assert _entry_problem(entry) == 'processing_status=kb_agent_failed'
+    assert _entry_problem({**entry, 'processing_status': 'kb_review_pending'}, retry_failed=True)
+    assert _entry_problem(entry, retry_failed=True) in (None, _entry_problem({**entry, 'processing_status': 'screened'}))
+
+
+def test_streams_are_gated_by_their_own_status():
+    from agent.intake import _entry_problem
+    base = {'screening_label': 'DE', 'review_status': 'auto_accepted'}
+    entry = {**base, 'processing_status': 'kb_review_pending',
+             'streams': {'s1': {'processing_status': 'kb_review_pending'}, 's2': {'processing_status': 'kb_agent_failed'}}}
+    assert _entry_problem(entry) == 'processing_status=kb_review_pending'          # paper-level run: locked
+    assert _entry_problem(entry, stream='s1').startswith('stream s1')                # this stream awaits review
+    assert _entry_problem(entry, stream='s3') is None                                # a new stream may run
+    assert _entry_problem(entry, stream='s2').startswith('stream s2')                # failed: only with retry
+    assert _entry_problem(entry, retry_failed=True, stream='s2') is None
+
+
+def test_mark_status_records_each_stream(screening_dir):
+    from agent import intake
+    index = intake.load_index(screening_dir)
+    key, entry = next(iter(index.items()))
+    intake.mark_status(screening_dir, key, entry['record_id'], 'kb_review_pending', stream='s1', thread_id='t1')
+    intake.mark_status(screening_dir, key, entry['record_id'], 'kb_agent_failed', stream='s2', thread_id='t2')
+    streams = intake.load_index(screening_dir)[key]['streams']
+    assert streams['s1']['processing_status'] == 'kb_review_pending' and streams['s2']['kb_thread_id'] == 't2'
+
+
+def test_first_stream_on_an_old_entry_keeps_the_pending_proposal(screening_dir, tmp_path):
+    import json
+    from agent import intake
+    index = intake.load_index(screening_dir)
+    key, entry = next(iter(index.items()))
+    old = tmp_path / 'scr-x-a-app1-review_pending.json'
+    old.write_text(json.dumps({'proposal': {'extraction_plan': {'source_mapping_id': 'saliva'}}}))
+    intake.mark_status(screening_dir, key, entry['record_id'], 'kb_review_pending', thread_id='t-saliva',
+                       proposal_path=str(old))
+    intake.mark_status(screening_dir, key, entry['record_id'], 'kb_agent_failed', stream='nasal', thread_id='t-nasal')
+    streams = intake.load_index(screening_dir)[key]['streams']
+    assert streams['saliva']['kb_thread_id'] == 't-saliva' and streams['saliva']['processing_status'] == 'kb_review_pending'
+    assert streams['nasal']['processing_status'] == 'kb_agent_failed'

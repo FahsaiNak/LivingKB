@@ -1,5 +1,5 @@
 """Desk folder-layout rules are shared by every stage; they must stay stable and retrieval-compatible."""
-from KB.opkc import desk_layout as layout
+from agents.common import desk_layout as layout
 
 
 def test_paper_id_matches_retrieval_rule():

@@ -28,7 +28,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from KB.opkc import store, runtime
+from agents.common import runtime
+from KB.opkc import store
 
 # >>> NEW: pick up a .env file if python-dotenv is installed (keeps API keys out of the shell history)
 try:
@@ -80,7 +81,7 @@ def provider(role="main") -> str:
 
 
 def _same_as_main(role) -> bool:
-    return role == "main" or provider("verifier") == provider("main")
+    return role in ("main", "mapper") or provider("verifier") == provider("main")
 
 
 # >>> CHANGED: was `os.environ.get("KB_MODEL", "qwen3:4b")`; default now depends on the provider
@@ -93,6 +94,9 @@ def model_name(role="main") -> str:
             return config['verifier_model']
         if _same_as_main(role):
             return model_name('main')
+    elif role == 'mapper':
+        # The Mapper's own model; default qwen3:14b like the planner, so no model reload between them.
+        return os.environ.get('KB_MAPPER_MODEL') or config.get('mapper_model') or model_name('main')
     elif os.environ.get('KB_MODEL'):
         return os.environ['KB_MODEL']
     return config['model'] if provider(role)==config['provider'] else DEFAULT_MODELS[provider(role)]

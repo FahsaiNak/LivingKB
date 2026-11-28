@@ -484,6 +484,7 @@
       "InfectionID",
       "SampleID",
       "SampleSource",
+      "SampleMethod",
       "Biomarker",
       "AssayType",
       "Units",
@@ -507,7 +508,19 @@
           "humans",
           "people",
           "human participants",
+<<<<<<< HEAD
           "homo sapiens"
+=======
+          "participants",
+          "participant",
+          "patients",
+          "patient",
+          "volunteers",
+          "volunteer",
+          "persons",
+          "adults",
+          "children"
+>>>>>>> 432187e4bd16e2eac30f0ad65d1a49f942172365
         ],
         "Dairy cattle": [
           "dairy cattle",
@@ -548,7 +561,12 @@
         "Ct": [
           "cycle threshold",
           "Ct values",
-          "Ct value"
+          "Ct value",
+          "CN",
+          "CN values",
+          "CN value",
+          "cycle number",
+          "cycle numbers"
         ],
         "binary": [
           "positive or negative"
@@ -561,11 +579,23 @@
           "copies/ml",
           "RNA copies/mL",
           "viral genome copies/mL",
-          "genome copies/mL"
+          "genome copies/mL",
+          "GE/mL",
+          "GE per mL",
+          "genome equivalents per mL",
+          "genome equivalents/mL",
+          "genome equivalents (GE) per ml"
         ],
         "log10(copies/mL)": [
           "log10 copies per mL",
-          "log10(RNA copies per mL)"
+          "log10(RNA copies per mL)",
+          "log10 genomes per mL",
+          "log10 genomes/mL",
+          "log10 GE/mL",
+          "log10(GE/mL)",
+          "log10 GE per mL",
+          "log10(GE per mL)",
+          "log10 genome equivalents per mL"
         ]
       },
       "Pathogen": {
@@ -644,8 +674,45 @@
         "sample",
         "sample_rep",
         "matrix"
+      ],
+      "AssayTargets": [
+        "assay_targets",
+        "assay_target",
+        "gene_target",
+        "target_gene",
+        "target"
+      ],
+      "SampleMethod": [
+        "sample_method",
+        "collection_method"
+      ],
+      "PathogenSubtype": [
+        "pathogen_subtype",
+        "subtype",
+        "serotype",
+        "genotype",
+        "lineage",
+        "variant",
+        "clade",
+        "strain"
       ]
     },
-    "source_interpretation": "Bind cohort/origin, raw units and scale, time basis and metadata to the selected source. Background, other-cohort, examples and modelling passages are not evidence of this selected observation. Keep unresolved interpretation separate from scientific eligibility."
+    "source_interpretation": "Bind cohort/origin, raw units and scale, time basis and metadata to the selected source. Background, other-cohort, examples and modelling passages are not evidence of this selected observation. Keep unresolved interpretation separate from scientific eligibility.",
+    "conditional_semantic_aliases": {
+      "_comment": "Aliases that state a value only when another bound field allows it. 'qPCR' on an RNA virus (genome from KB/opkc/pathogens.json) includes reverse transcription, so it states RT-qPCR there; for a DNA virus it does not.",
+      "AssayType": {
+        "RT-qPCR": {
+          "terms": [
+            "qPCR",
+            "quantitative PCR"
+          ],
+          "requires": {
+            "genome": [
+              "RNA"
+            ]
+          }
+        }
+      }
+    }
   }
 }

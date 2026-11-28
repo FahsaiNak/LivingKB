@@ -114,6 +114,9 @@ def test_verifier_receives_action_specific_obligations_and_schema(ingestion_flow
     assert "IndivID <- raw table column 'id'" in capture.prompt
     assert "BiomarkerQuantity <- raw table column 'load'" in capture.prompt
     assert 'Assess four scientific questions' in capture.prompt
+    # Curator-approved and code-made decisions are warnings, not errors (Kissler2023 verifier rejection).
+    assert 'CURATOR-APPROVED DECISIONS (report as warnings, never as errors)' in capture.prompt
+    assert "'unstated'" in capture.prompt and 'describe the plot, not the data column' in capture.prompt
     assert 'Units <- paper constant' in capture.prompt
 
 
@@ -257,3 +260,180 @@ def test_graph_uses_narrow_decision_and_code_supplies_the_complete_plan(ingestio
     assert result['proposal'].study_id.startswith('opkc_')
     assert result['proposal'].source_doi == '10.1234/test'
     assert result['proposal'].extraction_plan.fields['TimeDays'].column == 'hours'
+
+
+def test_unparsable_verifier_output_fails_cleanly_instead_of_crashing(ingestion_flow, monkeypatch):
+    from langchain_core.exceptions import OutputParserException
+    flow = ingestion_flow
+    flow.install([KBChangeProposal(action='recruit', extraction_plan=flow.plan, reasoning_summary='New data', confidence=.9)])
+    def empty(**kwargs):
+        raise OutputParserException('Invalid json output: ')
+    monkeypatch.setattr(flow.mg, 'verify_proposal', empty)
+    result = flow.rm.run_screened(flow.root, 'record.json')
+    assert result['status'] == 'failed'
+    assert any('Verifier returned no usable output' in e for e in result['failure'])
+
+
+def test_gpt_oss_gets_low_reasoning_and_more_output_room(monkeypatch):
+    from agent import llm, settings
+    monkeypatch.setattr(settings, 'model_name', lambda role='main': 'gpt-oss:20b')
+    monkeypatch.setattr(settings, 'provider', lambda role='main': 'ollama')
+    model = llm.make_chat_model('verifier')
+    assert model.reasoning == 'low' and model.num_predict >= 4096
+
+
+def test_verifier_errors_restating_approved_decisions_become_warnings():
+    from agent.models import VerificationResult
+    from maintain_graph import downgrade_restated_errors
+    warnings = ["time unit 'days' inferred from day-offset values in 'Time'; the paper does not state it -- confirm before approving",
+                '237 of 904 values are Ct 47, likely the assay no-detection value, but no source states it.']
+    result = VerificationResult(approved=False, errors=[
+        "Field 'TimeDays': the time anchor is marked as 'unstated' and the only evidence is the table header",
+        "Time unit 'days' was inferred from the numeric values in the 'Time' column.",
+        'The extraction report notes that 237 of 904 Ct values are 47, which is likely the no-detection value.',
+        "Field 'Biomarker': the quote is a calibration heading, not evidence for pathogen load."])
+    out = downgrade_restated_errors(result, warnings)
+    assert out.errors == ["Field 'Biomarker': the quote is a calibration heading, not evidence for pathogen load."]
+    assert out.approved is False and sum(w.startswith('(restated by the verifier)') for w in out.warnings) == 3
+    wrong_anchor = VerificationResult(approved=False, errors=['The time anchor is a vaccine booster dose, not infection-related.'])
+    assert downgrade_restated_errors(wrong_anchor, warnings).errors == wrong_anchor.errors
+    only = downgrade_restated_errors(VerificationResult(approved=False, errors=["anchor 'unstated'"]), [])
+    assert only.approved is True and not only.errors
+
+
+def test_partial_mapper_repair_is_kept(monkeypatch):
+    import agent.mapper as mapper
+    from agent.planning import _amend_mapping
+    repaired = {'bindings': {'AssayType': {'value': 'RT-PCR', 'quote': 'Samples were tested by RT-PCR.'}}}
+    monkeypatch.setattr(mapper, 'map_source', lambda *a, **k: {
+        'status': 'needs_mapping', 'context': repaired, 'issues': ['fields.Units: quote does not state the value'],
+        'changes': [{'field': '*'}], 'method': 'deterministic'})
+    candidate = {'extraction_context': {'bindings': {}}, 'extraction_readiness': {'status': 'needs_mapping', 'issues': ['a', 'b']}}
+    _amend_mapping(candidate, {}, {'mapper_complete': lambda *a: {}})
+    assert candidate['extraction_context'] == repaired
+    assert candidate['extraction_readiness']['issues'] == ['fields.Units: quote does not state the value']
+
+
+def test_planner_options_use_the_mapper_amended_quotes():
+    from agent.evidence import semantic_options
+    paper = ('This work was approved as research not involving human subjects by the board. '
+             'Informed consent was obtained from all human participants in the study.')
+    old = {'bindings': {'IndivSpecies': {'value': 'Human', 'scope': 'selected_source',
+                                         'quote': 'This work was approved as research not involving human subjects by the board.'}}}
+    new = {'bindings': {'IndivSpecies': {'value': 'Human', 'scope': 'selected_source',
+                                         'quote': 'Informed consent was obtained from all human participants in the study.'}}}
+    options = semantic_options(paper, {'extraction_context': new}, {'extraction_context': old})
+    assert options['IndivSpecies'] == [{'value': 'Human', 'quote': new['bindings']['IndivSpecies']['quote']}]
+
+
+def test_time_options_read_a_t_since_header():
+    from agent.evidence import time_options
+    [option] = time_options('No time phrase.', {'time': 't_since_first_pos'})
+    assert (option['time_unit'], option['time_anchor'], option['time_quote_source']) == ('days', 'first pos', 'table_header')
+
+
+def test_unapproved_with_only_restated_warnings_is_approved():
+    """Ke2022 in opkc_digested_2026-11-23: the verifier said 'not approved' with no errors, citing only
+    the Ct-47, inferred-days and unstated-anchor decisions the report already flags."""
+    from agent.models import VerificationResult
+    from maintain_graph import downgrade_restated_errors
+    report = ["237 of 904 values are Ct 47, likely the assay's no-detection value, but no source states it. "
+              "They are extracted as measured values with BelowLOD unknown; confirm before approving.",
+              "time unit 'days' inferred from day-offset values in 'Time'; the paper does not state it -- confirm before approving",
+              "time reference event not stated in the paper; TimeDays keeps the raw 'Time' values"]
+    said = VerificationResult(approved=False, errors=[], warnings=[
+        'The extraction report indicates that 237 of the 904 Ct values are 47, which is likely the assay no-detection '
+        'threshold. The source paper does not explicitly state that a Ct of 47 corresponds to below-limit-of-detection.',
+        'The time unit for the Time column is inferred as days because the values are whole-number offsets.',
+        'The time reference event for the TimeDays column is marked as unstated because the paper does not specify '
+        'what the day-offsets are relative to.'])
+    assert downgrade_restated_errors(said, report).approved is True
+    real = said.model_copy(update={'warnings': said.warnings + ['The Biomarker quote is a reference-list citation.']})
+    assert downgrade_restated_errors(real, report).approved is False
+    # a topic the report does not flag is a real objection
+    assert downgrade_restated_errors(said, report[1:]).approved is False
+
+
+def test_identical_series_in_two_files_is_one_stream():
+    from agent.planning import same_series
+    def src(sid, fingerprint, numeric, measurement='Saliva_Ct'):
+        return {'source_mapping_id': sid, 'file': sid + '.csv', 'sheet': None,
+                'extraction_readiness': {'status': 'ready'},
+                'fixed_fields': {'BiomarkerQuantity': {'column': measurement}},
+                'table_profile': {'series_sha256': fingerprint, 'measurement_summary': {'numeric_count': numeric}}}
+    xlsx, csv, nasal = src('xlsx', 'A', 900), src('csv', 'A', 900), src('nasal', 'B', 800, 'Nasal_CN')
+    kept = same_series([csv, xlsx, nasal])
+    assert [s['source_mapping_id'] for s in kept] in (['csv', 'nasal'], ['xlsx', 'nasal'])
+    dropped = [d['source_mapping_id'] for s in kept for d in s.get('duplicate_sources', [])]
+    assert len(dropped) == 1 and dropped[0] in ('csv', 'xlsx')
+
+
+def test_series_fingerprint_ignores_number_formatting():
+    from agent.planning import _canonical_cell
+    assert _canonical_cell('25.0') == _canonical_cell('25') and _canonical_cell(' a ') == 'a'
+
+
+def test_distinguishing_columns_single_and_pair():
+    from agent.planning import distinguishing_columns
+    cols = {'individual_id': 'id', 'time': 't', 'measurement': 'ct'}
+    header = ['id', 't', 'ct', 'gene', 'swab', 'row']
+    rows = [['1', '0', '30', 'N', 'Dry', '1'], ['1', '0', '31', 'S', 'Dry', '2'],
+            ['1', '0', '29', 'N', 'VTM', '3'], ['1', '0', '28', 'S', 'VTM', '4'],
+            ['2', '1', '25', 'N', 'Dry', '5'], ['2', '1', '26', 'S', 'Dry', '6']]
+    found = [c['column'] for c in distinguishing_columns(header, rows, cols)]
+    assert sorted(found) == ['gene', 'swab']        # neither alone separates person 1 day 0; the pair does
+    single = [r[:4] for r in rows[4:]] + [['3', '0', '20', 'N'], ['3', '0', '21', 'S']]
+    assert [c['column'] for c in distinguishing_columns(header[:4], single, cols)] == ['gene']
+    assert distinguishing_columns(header[:3], [['1', '0', '30'], ['1', '1', '31']], cols) == []   # no repeats
+
+
+def test_model_choice_binds_fields_and_replicates():
+    from agent.planning import choose_row_distinctions
+    seen = {}
+    def complete(system, user, schema):
+        seen['schema'] = schema
+        return {'gene': 'AssayTargets', 'swab': 'replicate', 'bogus': 'x'}
+    out = choose_row_distinctions([{'column': 'gene', 'values': ['N', 'S']}, {'column': 'swab', 'values': ['L', 'R']}],
+                                  'ct', 'SARS-CoV-2', complete)
+    assert out == {'gene': 'AssayTargets', 'swab': 'replicate'}
+    assert seen['schema']['properties']['gene']['enum'][-1] == 'replicate'
+
+
+def test_text_column_preferred_over_its_numeric_code():
+    from agent.planning import distinguishing_columns
+    cols = {'individual_id': 'id', 'time': 't', 'measurement': 'ct'}
+    header = ['id', 't', 'ct', 'swab_num', 'swab']
+    rows = [['1', '0', '30', '0', 'Dry'], ['1', '0', '31', '1', 'VTM'], ['2', '0', '25', '0', 'Dry'], ['2', '0', '26', '1', 'VTM']]
+    assert [c['column'] for c in distinguishing_columns(header, rows, cols)] == ['swab']
+
+
+def test_row_distinction_column_replaces_a_constant_for_the_same_field():
+    from agent.ingestion_models import FieldBinding
+    fields = {'SampleSource': FieldBinding(value='oropharyngeal swab', quote='q')}
+    for column, field in {'Swab_ID': 'SampleSource'}.items():
+        if field not in fields or fields[field].column is None:
+            fields[field] = FieldBinding(column=column)
+    assert fields['SampleSource'].column == 'Swab_ID'
+
+
+def test_unconverted_values_keep_their_raw_units():
+    from agent.planning import _units_follow_raw
+    from agent.ingestion_models import FieldBinding
+    fields = {'Units': FieldBinding(value='copies/mL', quote='q'), 'BiomarkerQuantity': FieldBinding(column='vir')}
+    context = {'semantic_evidence_options': {'Units': [{'value': 'log10(copies/mL)', 'quote': 'viremia in log10 copies per mL'}]}}
+    _units_follow_raw(fields, {'raw_units': 'log-10 copies/ml', 'raw_scale': 'log10'}, context)
+    assert fields['Units'].value == 'log10(copies/mL)'   # 'log-10 copies/ml' is log10 copies per mL
+    _units_follow_raw(fields, {'raw_units': 'log10 copies per mL'}, context)
+    assert fields['Units'].value == 'log10(copies/mL)' and fields['Units'].quote == 'viremia in log10 copies per mL'
+    converted = {'Units': FieldBinding(value='copies/mL', quote='q'), 'BiomarkerQuantity': FieldBinding(column='vir', transform='log10')}
+    _units_follow_raw(converted, {'raw_units': 'log10 copies per mL'}, context)
+    assert converted['Units'].value == 'copies/mL'   # a declared conversion is left to its own checks
+
+
+def test_target_codes_map_only_when_they_contain_a_named_target():
+    from agent.planning import target_names
+    paper = 'Viral RNA was extracted. ORF1ab, N, and S gene Ct values were used for this analysis.'
+    mapping, quote = target_names(['ct_value', 'ct_n_gene', 'ct_s_gene'], paper)
+    assert mapping == {'ct_value': 'ct_value', 'ct_n_gene': 'N', 'ct_s_gene': 'S'}
+    assert quote.startswith('ORF1ab, N, and S gene')
+    assert target_names(['Dry', 'VTM'], paper) == ({}, '')

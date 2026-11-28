@@ -10,10 +10,10 @@ from zipfile import BadZipFile
 
 from agent.columns import load_schema
 from agent.ingestion_models import ExtractionPlan, FieldBinding
-from KB.opkc.handoff import read_verified, sha256
-from KB.opkc.mappings import mapping_id
+from agents.common.handoff import read_verified, sha256
+from agents.common.mappings import mapping_id
 from agent.evidence import supporting_term, canonical_value
-from KB.opkc.interpretation import contradictions, assess
+from agents.common.interpretation import contradictions, assess
 
 _POLICY = load_schema()['ingestion_policy']
 MISSING = set(_POLICY['missing_measurement_tokens'])
@@ -36,6 +36,28 @@ def numeric_text(value):
     return format(number(value).normalize(), 'f')
 
 
+# Same-time repeats are kept (numbered) unless they are most of the rows, which suggests a mapping error.
+MAX_REPEAT_SHARE = 0.5
+# Fields whose table codes may be mapped to the names the paper states (e.g. a gene-target code -> 'N').
+CATEGORY_MAP_FIELDS = {'AssayTargets'}
+# Per-row fields a table can state (gene target, sample method, serotype/variant): code binds such a
+# column when the plan omits it and exactly one column matches, so rows keep their own value.
+IDENTITY_COLUMN_FIELDS = ('AssayTargets', 'SampleMethod', 'PathogenSubtype')
+
+
+def _number_repeat(row, evidence, study_id, n, varying=()):
+    """Give one of several same-time tests a derived SampleID: <IndivID>_<InfectionID>_<TimeDays>[_<per-row
+    identity values>]_<n>. Identity fields read per row from a column (`varying`, e.g. SampleSource from
+    Swab_ID) are part of the ID, so repeats of two different swabs never share one."""
+    parts = [str(row.get(k) or '0') for k in ('IndivID', 'InfectionID', 'TimeDays')]
+    parts += [re.sub(r'\s+', '-', str(row.get(k))) for k in varying if row.get(k)]
+    row['SampleID'] = '_'.join(parts) + f'_{n}'
+    row['GlobalSampleID'] = study_id + '_' + row['SampleID']
+    evidence['SampleID'] = {'derivation': 'repeated same-time test sequence in source-row order',
+                            'inputs': ['IndivID', 'InfectionID', 'TimeDays', *varying], 'sequence': n}
+    evidence['GlobalSampleID'] = {'derivation': 'StudyID + _ + SampleID', 'inputs': ['StudyID', 'SampleID']}
+
+
 def identity(row):
     return tuple(numeric_text(row.get(k, '')) if k == 'TimeDays' and row.get(k, '') != ''
                  else row.get(k, '') for k in IDENTITY)
@@ -50,9 +72,30 @@ def _doi(value):
 
 
 def _quote(quote, paper):
-    # Whitespace normalization only; no fabricated suffix or fuzzy/prefix acceptance.
-    if len(quote.strip()) < 12 or ' '.join(quote.split()) not in ' '.join(paper.split()):
+    # Whitespace and letter-case normalization only; no fabricated suffix or fuzzy/prefix acceptance.
+    from agents.common.interpretation import exact
+    if not exact(quote, paper):
         raise ValueError('Mapping quote is not exact source evidence')
+
+
+# Columns that label replicate samples within one time point.
+REPLICATE_COLUMNS = {'replicate', 'replicateid', 'rep', 'duplicate'}
+REPLICATE_SHARE = 0.95
+
+
+def _replicate_column(header, data, first_index, repeat_sources, chosen=None):
+    """A replicate-label column that tells apart the rows of (nearly) every same-time repeat group, or
+    None. Such repeats are real replicate samples, so they are kept even when they are most rows."""
+    for column in header:
+        if column not in (chosen or []) and re.sub(r'[^a-z]', '', column.lower()) not in REPLICATE_COLUMNS:
+            continue
+        c = header.index(column)
+        groups = [[data[i - first_index][c] for i in rows if 0 <= i - first_index < len(data)]
+                  for rows in repeat_sources.values()]
+        distinct = sum(len(set(map(str, g))) == len(g) for g in groups if g)
+        if groups and distinct >= REPLICATE_SHARE * len(groups):
+            return column
+    return None
 
 
 def _contains(value, quote):
@@ -77,8 +120,15 @@ def _table(raw, suffix, plan):
             rows = list(book[plan.sheet].values)
         finally:
             book.close()
+    elif suffix == '.rds':
+        import tempfile
+        from agents.common.tables import read_rds
+        with tempfile.NamedTemporaryFile(suffix='.rds') as stream:   # pyreadr reads only from a path
+            stream.write(raw)
+            stream.flush()
+            rows = read_rds(stream.name)
     else:
-        raise ValueError('Unsupported extraction method; supply a complete CSV/TSV/XLSX table')
+        raise ValueError('Unsupported extraction method; supply a complete CSV/TSV/XLSX/RDS table')
     if len(rows) < plan.header_row:
         raise ValueError('Header row is outside source table')
     # Unnamed index/spacer columns are common; name them by position so they stay unmappable.
@@ -124,6 +174,67 @@ def ceiling_candidate(values):
     if top == top.to_integral_value() and 35 <= top <= 50 and rows >= 3:
         return {'value': numeric_text(top), 'rows': rows, 'observed': len(numbers)}
     return None
+
+
+# Measurement cells that say the assay detected nothing, or gave no usable result (curator policy
+# 2026-11-24: a non-detect is BelowLOD=true reported at the paper's stated LOD; an indeterminate result
+# has no quantity, which the KB requires, so the row is skipped and listed in the report).
+NON_DETECT_TEXT = re.compile(r'(?i)^\s*(?:not detected|undetected|non[- ]?detect(?:ed)?|ND|<\s*LOD|below (?:the )?(?:LOD|limit of detection))\s*$')
+INDETERMINATE_TEXT = re.compile(r'(?i)^\s*(?:indeterminate|inconclusive|equivocal|invalid)\s*$')
+_LOD_SENTENCE = re.compile(r'(?i)\bLOD\b|limit of detection|detection limit')
+_UNIT_WORDS = {'copies/mL': r'(?:genome |RNA )?cop(?:y|ies)\s*(?:/|per)\s*m[lL]', 'log10(copies/mL)': r'log10'}
+
+
+def stated_detection_limit(paper_text, units):
+    """(value, quote) of the one detection limit the paper states in `units` ('... workflow LOD of 1,000
+    copies/mL'), or (None, candidate quotes). Ranges ('LOD values ... ~10^2 to 10^3 copies/mL') describe
+    other tests and are not used; differing values leave the choice to the curator."""
+    unit = _UNIT_WORDS.get(units)
+    if not unit:
+        return None, []
+    number_unit = re.compile(r'(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*' + unit, re.I)
+    found = {}
+    for sentence in re.split(r'(?<=[.!?])\s+', ' '.join(paper_text.split())):
+        if not _LOD_SENTENCE.search(sentence) or len(sentence) > 500:
+            continue
+        for match in number_unit.finditer(sentence):
+            before = sentence[max(0, match.start() - 12):match.start()]
+            if re.search(r'(?i)\bto\s*$|[∼~≈]\s*$|×\s*$|-\s*$', before):
+                continue   # a range, an approximation or 1 × 10^3 with a lost superscript
+            found.setdefault(numeric_text(number(match.group(1).replace(',', ''))), []).append(sentence)
+    if len(found) == 1:
+        value, quotes = next(iter(found.items()))
+        return value, quotes[0]
+    return None, [q for qs in found.values() for q in qs]
+
+
+# A paper's linear calibration from a cycle readout to log10 genome load (OPKC convention: values stay raw,
+# the formula goes to GEml_conversion_intercept/slope). Ke2022: 'log10V=11.35-0.25CN', 'log10V=14.24-0.28Ct'.
+_CALIBRATION = re.compile(r'log\s*10\s*\(?\s*V\s*\)?\s*=\s*(-?\d+(?:\.\d+)?)\s*([−–\-+])\s*(\d+(?:\.\d+)?)\s*[·*×]?\s*(Ct|CN|Cq)\b')
+
+
+def cycle_variable(measurement_column, units=''):
+    """The cycle readout a measurement column holds ('Nasal_CN' -> 'CN', 'Saliva_Ct' -> 'CT'), else from Units."""
+    found = re.search(r'(?i)(?:^|[_\s])(ct|cn|cq)(?:$|[_\s])', str(measurement_column or ''))
+    if found:
+        return found.group(1).upper()
+    return 'CT' if canonical_value('Units', units or '') == 'Ct' else None
+
+
+def stated_calibration(paper_text, variable):
+    """(intercept, slope, quote) of the one linear calibration the paper states for this cycle variable, or None."""
+    if not variable:
+        return None
+    found = {}
+    for sentence in re.split(r'(?<=[.!?])\s+', ' '.join((paper_text or '').split())):
+        for m in _CALIBRATION.finditer(sentence):
+            if m.group(4).upper() == variable:
+                slope = float(m.group(3)) * (1 if m.group(2) == '+' else -1)
+                found.setdefault((float(m.group(1)), slope), sentence)
+    if len(found) != 1:
+        return None
+    (intercept, slope), quote = next(iter(found.items()))
+    return numeric_text(number(str(intercept))), numeric_text(number(str(slope))), quote
 
 
 def ceiling_evidence(paper_text, value):
@@ -181,7 +292,68 @@ def column_problems(plan, header, data, columns):
     return problems
 
 
-def mapping_problems(plan, header, source, paper_text, fields):
+def unit_from_date_header(plan, day_offsets=False):
+    """Days accepted from a raw time header when the paper never states the unit: the header names a date
+    or day (TestDateIndex, StudyDay), or its values look like day offsets (Russell2024 't': whole numbers
+    from -15 to 32). Extraction reports it as a warning for the reviewer to confirm."""
+    return (plan.time_quote_source == 'table_header' and plan.time_unit == 'days'
+            and (bool(re.search(r'(?i)date|day', plan.time_quote or '')) or day_offsets))
+
+
+_HEADER_UNITS = {'days': r'days?|dpi|dpe|study_?day', 'hours': r'hours?|hrs?|hpi', 'weeks': r'weeks?|wks?',
+                 'minutes': r'minutes?|mins?'}
+
+
+def header_names_unit(header, unit):
+    """The verified raw time column's own header states the unit ('day', 'days_post', 'hpi')."""
+    words = re.split(r'[^a-z]+', str(header or '').lower())
+    pattern = _HEADER_UNITS.get(unit)
+    return bool(pattern) and any(re.fullmatch(pattern, w) for w in words if w)
+
+
+NUMBER = re.compile(r'[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?')
+_LABEL_UNITS = {'days': r'days?|d|dpi|dpe|dpc', 'hours': r'hours?|hrs?|h|hpi|hpe|hpc', 'weeks': r'weeks?|wks?|w|wpi'}
+
+
+def time_label(label, unit):
+    """A time cell written as a label, in the plan's unit: '1 DPI', 'Day 3', 'D-2', '12 hpi' -> '1', '3', '-2',
+    '12'. A label in another unit, or with no number ('Pre-challenge'), returns None."""
+    words = _LABEL_UNITS.get(unit)
+    text = str(label or '').strip().casefold()
+    if not words:
+        return None
+    m = (re.fullmatch(rf'(?:{words})\s*[-–]?\s*(?P<n>[-+]?\d+(?:\.\d+)?)', text)
+         or re.fullmatch(rf'(?P<n>[-+]?\d+(?:\.\d+)?)\s*(?:{words})(?:\s*post[- ]?\w+)?', text))
+    if not m:
+        return None
+    sign = '-' if re.fullmatch(rf'(?:{words})\s*[-–]\s*\d.*', text) and not m.group('n').startswith('-') else ''
+    return numeric_text(number(sign + m.group('n')))
+
+
+DAY_OFFSET_RANGE = (-60, 400)   # plausible days relative to an infection-related event
+
+
+def looks_like_day_offsets(header, data, column):
+    """True when a time column holds whole numbers within a plausible day range with several distinct
+    values -- event-relative days rather than hours, dates or an ordinal test number."""
+    if column not in header:
+        return False
+    i = header.index(column)
+    values = []
+    for row in data:
+        if len(row) > i and row[i] not in (None, '') and str(row[i]).strip() not in MISSING:
+            try:
+                values.append(float(str(row[i]).strip()))
+            except ValueError:
+                return False
+    if len(values) < 3:
+        return False
+    whole = sum(v == int(v) for v in values) / len(values)
+    low, high = DAY_OFFSET_RANGE
+    return whole >= 0.95 and low <= min(values) and max(values) <= high and len(set(values)) >= 3
+
+
+def mapping_problems(plan, header, source, paper_text, fields, day_offsets=False):
     """Collect independent contract errors before any observation is materialized."""
     errors = []
     semantic_fields = {'Pathogen','IndivSpecies','AssayType','Biomarker','Units'} | set(_POLICY.get('semantic_aliases', {}))
@@ -221,7 +393,11 @@ def mapping_problems(plan, header, source, paper_text, fields):
                 except ValueError:errors.append(f'{path}: a row identifier is not automatically a physical sample/episode ID; supply source identity evidence')
                 if not _contains(binding.column,binding.quote):
                     errors.append(f'{path}: identity evidence must describe the selected identifier column')
-        if binding.value is not None or binding.value_map or (binding.scale, binding.offset) != ('1', '0'):
+        from agents.common.interpretation import evidence_by_structure
+        structural = binding.value is not None and evidence_by_structure(
+            field, {'value': binding.value, 'quote': binding.quote},
+            {f: {'value': b.value, 'quote': b.quote} for f, b in plan.fields.items() if b.value is not None}, columns)
+        if (binding.value is not None or binding.value_map or (binding.scale, binding.offset) != ('1', '0')) and not structural:
             try:
                 _quote(binding.quote, paper_text)
             except ValueError as exc:
@@ -233,12 +409,17 @@ def mapping_problems(plan, header, source, paper_text, fields):
                 errors.append(f'{path}.transform: {exc}')
             if field!='BiomarkerQuantity' or not _contains('log10',binding.quote) or (binding.scale,binding.offset)!=('1','0'):
                 errors.append(f'{path}.transform: log10 requires explicit quantity evidence and cannot be combined with affine coefficients')
-        if binding.value is not None and not supporting_term(field, canonical_value(field, binding.value), binding.quote):
+        bound = {f: canonical_value(f, b.value) for f, b in plan.fields.items() if b.value is not None}
+        if binding.value is not None and not structural and not supporting_term(field, canonical_value(field, binding.value), binding.quote,
+                                                             bound=bound):
             errors.append(f'{path}.value: Constant {field} value {binding.value!r} is absent from its evidence quote; do not invent it.')
-        if binding.value_map and field not in {'BelowLOD', 'Hospitalized'}:
-            errors.append(f'{path}.value_map: only boolean category mappings are supported; remove value_map for identifiers, measurements and time.')
+        if binding.value_map and field not in {'BelowLOD', 'Hospitalized'} | CATEGORY_MAP_FIELDS:
+            errors.append(f'{path}.value_map: only boolean or assay-target category mappings are supported; remove value_map for identifiers, measurements and time.')
         for value, mapped in binding.value_map.items():
-            if not _contains(value, binding.quote) or (mapped and not _contains(mapped, binding.quote)):
+            # Assay-target codes ('ct_n_gene') are table codes: only the paper's target name must be quoted.
+            raw_ok = field in CATEGORY_MAP_FIELDS or _contains(value, binding.quote)
+            unchanged = field in CATEGORY_MAP_FIELDS and mapped == value   # a code kept as it is
+            if not raw_ok or (mapped and not unchanged and not _contains(mapped, binding.quote)):
                 errors.append(f'{path}.value_map: category mapping {value!r} to {mapped!r} lacks source evidence.')
         if (binding.scale, binding.offset) != ('1', '0'):
             if fields[field]['type'] != 'number' or field == 'TimeDays':
@@ -249,15 +430,21 @@ def mapping_problems(plan, header, source, paper_text, fields):
     if plan.time_quote_source=='table_header':
         if plan.time_quote!=columns.get('time'):
             errors.append('time_quote: header evidence must equal the verified raw time column')
-        time_evidence=plan.time_quote.replace('_',' ')
+        from agents.common.interpretation import header_text
+        time_evidence=header_text(plan.time_quote)   # 't_since_first_pos' also reads 'first positive test'
     else:
         try:
             _quote(plan.time_quote, paper_text)
         except ValueError as exc:
             errors.append(f'time_quote: {exc}')
-    if not plan.time_anchor.strip() or not _contains(plan.time_anchor, time_evidence):
+    from agents.common.interpretation import UNSTATED_ANCHOR
+    if plan.time_anchor.strip().casefold() == UNSTATED_ANCHOR:
+        if plan.time_quote_source != 'table_header':
+            errors.append('time_anchor: an unstated reference event must cite the raw time column header.')
+    elif not plan.time_anchor.strip() or not _contains(plan.time_anchor, time_evidence):
         errors.append('time_anchor: reference event lacks exact source evidence in time_quote.')
-    if not (_contains(plan.time_unit, time_evidence) or _contains(plan.time_unit.rstrip('s'), time_evidence)):
+    if not (_contains(plan.time_unit, time_evidence) or _contains(plan.time_unit.rstrip('s'), time_evidence)
+            or unit_from_date_header(plan, day_offsets) or header_names_unit(columns.get('time'), plan.time_unit)):
         errors.append(f'time_unit: RAW source unit {plan.time_unit!r} lacks source evidence in time_quote. Select the actual unit, not canonical output days; code converts time.')
     if plan.identifier_cleanup != 'none':
         try:
@@ -419,9 +606,15 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
         raise ValueError('Selected source must have verified access and scientific relevance')
     location = source.get('location') or {}
     screened_sources = (record.get('data_access') or {}).get('sources', [])
+    # A code-made time column swap (planning.prefer_offset_time) keeps the screened columns otherwise.
+    change = source.get('time_column_change') or {}
+    screened_columns = ({**source.get('columns', {}), 'time': change['from']} if change.get('from')
+                        else source.get('columns'))
     if not any(s.get('status') == 'verified' and s.get('scientific_relevance') == 'relevant'
-               and s.get('columns') == source.get('columns')
-               and all((s.get('location') or {}).get(k) == location.get(k) for k in ('file', 'sheet', 'row_offset'))
+               and s.get('columns') == screened_columns
+               and all((s.get('location') or {}).get(k) == location.get(k) for k in ('file', 'sheet'))
+               and int((s.get('location') or {}).get('row_offset') or 0) == int(location.get('row_offset') or 0)
+                   - int((source.get('header_row_change') or {}).get('to') or 0)
                and (not (s.get('location') or {}).get('sha256') or
                     s['location']['sha256'].removeprefix('sha256:') == artifact['sha256'])
                for s in screened_sources):
@@ -434,7 +627,8 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
         raise ValueError('Header differs from selected screening source')
     schema = load_schema()
     fields = schema['fields']
-    problems = mapping_problems(plan, header, source, paper_text, fields)
+    day_offsets = looks_like_day_offsets(header, data, (source.get('columns') or {}).get('time'))
+    problems = mapping_problems(plan, header, source, paper_text, fields, day_offsets)
     if plan.source_context is not None:
         readiness=assess(plan.source_context,source,paper_text)
         if readiness['status']!='ready':
@@ -511,11 +705,28 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
     skipped, blank, duplicates = 0, 0, 0
     selected_identities = {}
     conflicts = {}
+    repeat_counts = {}   # identity key -> number of same-time tests with different values (no source SampleID)
+    repeat_rows, repeat_sources, repeat_index = {}, {}, {}
     cleaned_ids = {}
     infections = {}
     for row in existing:
         if row.get('InfectionID') and row.get('GlobalInfectionID'):
             infections.setdefault(row['GlobalIndivID'], {})[row['InfectionID']] = row['GlobalInfectionID']
+    skipped_results = []   # indeterminate/inconclusive cells: listed for the curator
+    labelled_times = {}    # time labels read as numbers ('1 DPI' -> 1)
+    # Measurement-identity fields read per row from a column: part of a derived repeat SampleID.
+    varying = tuple(k for k in IDENTITY if k not in ('StudyID', 'GlobalIndivID', 'TimeDays', 'InfectionID', 'SampleID')
+                    and plan.fields.get(k) is not None and plan.fields[k].column)
+    measured = (plan.fields.get('BiomarkerQuantity').column if plan.fields.get('BiomarkerQuantity') else None) \
+        or (source.get('columns') or {}).get('measurement')
+    calibration = stated_calibration(paper_text, cycle_variable(measured, getattr(plan.fields.get('Units'), 'value', '')))
+    if calibration:
+        warnings.append(f'GEml conversion from the paper\'s calibration: log10 V = {calibration[0]} + ({calibration[1]})·'
+                        f'{cycle_variable(measured)} ({calibration[2][:140]!r}); values stay raw -- confirm before approving')
+    units_binding_value = (plan.fields.get('Units').value if plan.fields.get('Units') else None) or ''
+    units_value = canonical_value('Units', units_binding_value)
+    lod, lod_quote = (stated_detection_limit(paper_text, units_value)
+                      if any(NON_DETECT_TEXT.match(str(c or '')) for row in data for c in row) else (None, []))
     for index, cells in enumerate(data, start=plan.header_row + 1):
         if all(c is None or str(c).strip() == '' for c in cells):
             blank += 1
@@ -534,6 +745,29 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
             raw_value = source_row[bindings['BiomarkerQuantity'].column]
             if raw_value.strip() in MISSING:
                 skipped += 1
+                continue
+            censor = None
+            if NON_DETECT_TEXT.match(raw_value):
+                if lod is None:
+                    raise ValueError(f'{raw_value.strip()!r} cells at row {index}: a non-detect is reported at the '
+                                     f'paper\'s stated LOD, but the paper states no single detection limit in '
+                                     f'{units_value!r}' + (f' (candidates: {lod_quote[:3]})' if lod_quote else ''))
+                censor = {'rule': 'non_detect_text', 'raw_value': raw_value.strip(), 'lod': lod, 'quote': lod_quote,
+                          'source_row': index}
+                source_row = {**source_row, bindings['BiomarkerQuantity'].column: lod}
+            time_column = bindings['TimeDays'].column if bindings.get('TimeDays') else None
+            if time_column and date_group is None and source_row.get(time_column, '').strip():
+                label = source_row[time_column]
+                if not NUMBER.fullmatch(label.strip()):
+                    parsed = time_label(label, plan.time_unit)
+                    if parsed is None:   # e.g. 'Pre-challenge': no number to place; listed for the curator
+                        skipped_results.append(f"row {index}: time label {label.strip()!r}")
+                        continue
+                    labelled_times[label.strip()] = parsed
+                    source_row = {**source_row, time_column: parsed}
+            if INDETERMINATE_TEXT.match(raw_value):
+                skipped_results.append(f"row {index} ({source_row.get(bindings['IndivID'].column, individual) if bindings['IndivID'].column else individual}, "
+                                       f"time {source_row.get(bindings['TimeDays'].column, '')}): {raw_value.strip()!r}")
                 continue
             for field, binding in bindings.items():
                 value = source_row[binding.column] if binding.column else binding.value
@@ -582,7 +816,17 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                 if value and fields[field]['type'] == 'boolean':
                     value = value.strip().lower()
                 output[field], evidence[field] = value, cell
-            if plan.detection_ceiling is not None:
+            if calibration:
+                for field, value in (('GEml_conversion_intercept', calibration[0]), ('GEml_conversion_slope', calibration[1])):
+                    if field in fields and field not in plan.fields:
+                        output[field] = value
+                        evidence[field] = {'rule': 'stated_calibration', 'quote': calibration[2], 'source_row': index}
+            if censor and censor['rule'] == 'non_detect_text':
+                output['BelowLOD'], evidence['BelowLOD'] = 'true', dict(censor)
+                output['LOD_max'], evidence['LOD_max'] = lod, dict(censor)
+                evidence['BiomarkerQuantity'] = {**evidence['BiomarkerQuantity'], 'raw_value': censor['raw_value'],
+                                                 'reported_at_lod': lod}
+            if plan.detection_ceiling is not None and output.get('BiomarkerQuantity', '') not in ('', None):
                 ceiling = number(plan.detection_ceiling)
                 rule = {'rule': 'detection_ceiling', 'ceiling': numeric_text(ceiling),
                         'quote': plan.detection_ceiling_quote, 'source_row': index}
@@ -604,6 +848,33 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                 output['GlobalInfectionID'] = identifiers[output['InfectionID']]
                 evidence['GlobalInfectionID'] = {'derivation': 'per-individual infection counter', 'inputs': ['GlobalIndivID', 'InfectionID']}
             key = identity(output)
+            if key in repeat_counts and output in repeat_rows[key]:
+                # Exact copy of one numbered same-time test: collapse into it (shared policy), keep the source row.
+                target = repeat_index[key][repeat_rows[key].index(output)]
+                duplicates += 1
+                for field, cell in evidence.items():
+                    if cell.get('source_row') is not None:
+                        provenance[target][field].setdefault('duplicate_source_rows', []).append(cell['source_row'])
+                continue
+            if (key in selected_identities and not output['SampleID'] and not rows[selected_identities[key]]['SampleID']
+                    and rows[selected_identities[key]] != output) or key in repeat_counts:
+                # Exact copies fall through to the shared collapse policy below.
+                # Same individual, infection and time with no source sample ID: repeated tests on one day
+                # (e.g. several swabs per day). Keep every test, numbered in source-row order.
+                if key not in repeat_counts:
+                    first = selected_identities.pop(key)
+                    repeat_rows[key] = [dict(rows[first])]
+                    repeat_index[key] = [first]
+                    repeat_sources[key] = [provenance[first]['BiomarkerQuantity']['source_row']]
+                    _number_repeat(rows[first], provenance[first], plan.study_id, 1, varying)
+                    selected_identities[identity(rows[first])] = first
+                    repeat_counts[key] = 1
+                repeat_rows[key].append(dict(output))
+                repeat_index[key].append(len(rows))
+                repeat_sources[key].append(index)
+                repeat_counts[key] += 1
+                _number_repeat(output, evidence, plan.study_id, repeat_counts[key], varying)
+                key = identity(output)
             if key in selected_identities:
                 previous = selected_identities[key]
                 if key in conflicts or rows[previous] != output:
@@ -623,6 +894,49 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                 selected_identities[key] = len(rows)
                 rows.append(output)
                 provenance.append(evidence)
+    if labelled_times:
+        shown = ', '.join(f'{k!r} -> {v}' for k, v in list(labelled_times.items())[:6])
+        warnings.append(f'{len(labelled_times)} time labels read as {plan.time_unit}: {shown} -- confirm before approving')
+    nondetects = sum((e.get('BelowLOD') or {}).get('rule') == 'non_detect_text' for e in provenance)
+    if nondetects:
+        warnings.append(f"{nondetects} 'not detected' cells reported as BelowLOD=true at the paper's stated LOD {lod} "
+                        f"{units_value} ({lod_quote[:160]!r}) -- confirm before approving")
+    if skipped_results:
+        warnings.append(f'{len(skipped_results)} cells with no usable result were skipped (not in the KB): '
+                        + '; '.join(skipped_results[:10]) + (' ...' if len(skipped_results) > 10 else ''))
+    repeated_rows = sum(repeat_counts.values())
+    if unit_from_date_header(plan, day_offsets) and not (_contains('days', plan.time_quote) or _contains('day', plan.time_quote)):
+        basis = 'the time column header' if re.search(r'(?i)date|day', plan.time_quote or '') else 'day-offset values in'
+        warnings.append(f"time unit 'days' inferred from {basis} {plan.time_quote!r}; the paper does "
+                        'not state it -- confirm before approving')
+    from agents.common import pathogens
+    host = pathogens.host_warning(*(getattr(plan.fields.get(f), 'value', None) for f in ('Pathogen', 'IndivSpecies')))
+    if host:
+        warnings.append(host)
+    time_header = (source.get('columns') or {}).get('time')
+    if (not unit_from_date_header(plan, day_offsets) and header_names_unit(time_header, plan.time_unit)
+            and not (_contains(plan.time_unit, plan.time_quote) or _contains(plan.time_unit.rstrip('s'), plan.time_quote))):
+        warnings.append(f"time unit {plan.time_unit!r} taken from the raw time column header {time_header!r}; the time "
+                        'quote does not state it -- confirm before approving')
+    if plan.time_anchor.strip().casefold() == 'unstated':
+        warnings.append(f'time reference event not stated in the paper; TimeDays keeps the raw {plan.time_quote!r} values')
+    change = source.get('time_column_change')
+    if change:
+        warnings.append(f"time column changed from {change['from']!r} (calendar dates) to {change['to']!r}, the table's own "
+                        f"day offsets since {change['anchor']} declared by its header -- confirm before approving")
+    replicate = (_replicate_column(header, data, plan.header_row + 1, repeat_sources,
+                                   [plan.replicate_column] if plan.replicate_column else None) if repeat_counts else None)
+    if repeat_counts and repeated_rows > MAX_REPEAT_SHARE * max(len(rows), 1) and not replicate:
+        shown = '; '.join(f'rows {repeat_sources[k]} share {dict((n, v) for n, v in zip(IDENTITY, k) if n != "StudyID" and v)} '
+                          f"with quantities {[r['BiomarkerQuantity'] for r in repeat_rows[k]]}" for k in list(repeat_counts)[:5])
+        raise ValueError(f'Duplicate or conflicting measurement identity; {len(repeat_counts)} conflicting keys '
+                         f'({repeated_rows} of {len(rows)} rows): too many same-time repeats to be repeated tests, which '
+                         f'suggests a wrong time or identifier column. {shown}. Supply evidenced sample/assay/replicate '
+                         f'distinctions or curator review.')
+    if repeat_counts:
+        warnings.append(f'{len(repeat_counts)} individual/infection/time keys have repeated same-time tests '
+                        f'({sum(repeat_counts.values())} rows); each test kept with a sequence SampleID'
+                        + (f'; the table labels them as distinct replicates in {replicate!r}' if replicate else ''))
     if conflicts:
         names = [k for k in IDENTITY if k != 'StudyID']
         shown = '; '.join(f"rows {c['rows']} share {dict((n, v) for n, v in zip(IDENTITY, key) if n in names and v)} "

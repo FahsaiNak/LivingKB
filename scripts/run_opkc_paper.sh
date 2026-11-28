@@ -55,7 +55,7 @@ case "$KB_MODE" in snapshot) KB_FLAG=(--kb-index "$REPO/KB/opkc/kb_index.csv") ;
 # Check the models and endpoints selected by the shared configuration.
 (cd "$REPO" && "$PY" - <<'EOF'
 import sys, json, urllib.request
-from KB.opkc import runtime
+from agents.common import runtime
 from agents.action.agent import settings
 config=runtime.load()
 needed={runtime.ollama_host():{m for roles in config['screening']['models'].values() for m in roles.values() if m}}

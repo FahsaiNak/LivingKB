@@ -79,9 +79,16 @@ def verify_table(head, location, columns, method):
     if not isinstance(head, list) or len(head) < 3:
         return {**result, 'reason': 'preview needs a header and repeated measurements'}
     i = header_index(head)
+    if i:   # title rows above the header: record where the header really is, for extraction
+        location = {**location, 'row_offset': int(location.get('row_offset') or 0) + i}
+        result['location'] = location
     if set(columns) == {'individual_id', 'time', 'measurement'} and columns['individual_id'] == WIDE:
         return _verify_wide(head, i, result, columns)
     header = [str(x or '').strip() for x in head[i]]
+    ident, time, value = (str(columns.get(k) or '').strip() for k in ('individual_id', 'time', 'measurement'))
+    if ident and ident == value and ident in header and time in header and _looks_like_individual(ident):
+        # The same individual-named header mapped as id and value: a wide table (one column per individual).
+        return _verify_wide(head, i, result, {**columns, 'individual_id': WIDE, 'measurement': WIDE})
     if set(columns) != {'individual_id', 'time', 'measurement'} or any(
             not value or value not in header for value in columns.values()):
         return {**result, 'reason': 'map individual_id, time and measurement to exact preview headers '
@@ -105,6 +112,22 @@ def verify_table(head, location, columns, method):
             'method_status': 'preview_verified'}
 
 
+def _prefer_offset_time(head, columns):
+    """A calendar-date time column is replaced by the table's own numeric 'since' offset column
+    (agents.common.interpretation.offset_time_column); returns (columns, change or None)."""
+    from agents.common.interpretation import offset_time_column
+    if isinstance(head, str):
+        head = list(csv.reader(io.StringIO(head)))
+    if not isinstance(head, list) or len(head) < 3 or columns.get('individual_id') == WIDE:
+        return columns, None
+    i = header_index(head)
+    header = [str(c) if c is not None else '' for c in head[i]]
+    better = offset_time_column(columns, header, head[i + 1:], columns.get('individual_id'))
+    if not better:
+        return columns, None
+    return {**columns, 'time': better[0]}, {'from': columns['time'], 'to': better[0], 'anchor': better[2]}
+
+
 def inspect_source(box, url='', file='', section='', table='', figure='',
                    id_column='', time_column='', value_column='', relevance_quote='', sheet='', row_offset=0):
     columns = dict(individual_id=id_column, time=time_column, measurement=value_column)
@@ -116,15 +139,35 @@ def inspect_source(box, url='', file='', section='', table='', figure='',
         if preview.get('error'):
             return {'status': 'unverified', 'location': {'url': url, 'file': file},
                     'reason': preview['error'], 'method_status': 'suggested'}
+        file = preview.get('file') or file   # the exact acquired path, when a shorter name was given
         suffix = PurePosixPath(file).suffix.lower()
-        method = 'read_spreadsheet' if suffix == '.xlsx' else 'read_csv'
+        method = {'.xlsx': 'read_spreadsheet', '.rds': 'read_rds'}.get(suffix, 'read_csv')
         location = {'url': url, 'file': file}
         for key in ('sheet', 'local_path', 'sha256', 'row_offset'):
             if preview.get(key):
                 location[key] = preview[key]
-        return verify_table(preview.get('head'), location, columns, method)
+        columns, change = _prefer_offset_time(preview.get('head'), columns)
+        result = verify_table(preview.get('head'), location, columns, method)
+        if change:
+            result['time_column_change'] = change
+        if (result['status'] != 'verified' and 'repeated measurements' in str(result.get('reason'))
+                and preview.get('local_path')):
+            # Rows are often sorted one per individual first: look for repeats in the whole file.
+            from agents.common.tables import read_table_rows
+            try:
+                rows = read_table_rows(preview['local_path'], preview.get('sheet'))
+            except (ValueError, OSError):
+                rows = None
+            full = verify_table(rows, location, columns, method) if rows else result
+            if full['status'] == 'verified':
+                result = {**full, 'preview': preview.get('head'), 'repeats_found_in': 'full_table'}
+        return result
     marker = table or figure
-    body = figure_caption(box, section, marker) if marker else None
+    if not marker:
+        return {'status': 'unverified', 'reason': 'nothing to verify: pass file= (an acquired CSV/TSV/XLSX/RDS '
+                'table from list_data_sources) with id_column, time_column and value_column, or section with '
+                'table= or figure= naming a caption in the paper; a repository URL alone cannot be verified'}
+    body = figure_caption(box, section, marker)
     if body is None:
         return {'status': 'unverified', 'reason': 'named table/figure caption not found in the validated paper'}
     if not relevance_quote or len(relevance_quote) < 30 or normalize(relevance_quote) not in normalize(body):
@@ -185,7 +228,10 @@ def assess_access(facts, tool_log, source_reviews=None):
     figure_sources = [{**e['result'], 'evidence_tool_call_id': e['id'], 'scientific_relevance': 'relevant',
                        'source_review_id': source_reviews[e['id']]['representative_call_id'],
                        'extraction_context': source_reviews[e['id']].get('extraction_context', {}),
-                       'extraction_readiness': {'status':'needs_digitization','issues':['Retain complete source-backed digitized observations']}} for e in tool_log
+                       'extraction_readiness': ({'status':'needs_mapping','issues':['Map this table\'s layout (individual, time, '
+                                                 'measurement) before extraction: ' + str(e['result'].get('reason') or '')]}
+                                                if e['result'].get('layout_unresolved') else
+                                                {'status':'needs_digitization','issues':['Retain complete source-backed digitized observations']})} for e in tool_log
                       if e.get('tool') == 'verify_data_access'
                       and e.get('result', {}).get('status') == 'source_verified'
                       and source_reviews.get(e['id'], {}).get('status') == 'relevant']
@@ -214,7 +260,7 @@ def assess_access(facts, tool_log, source_reviews=None):
             json.dumps(e.get('result', '')).lower()) for e in entries)
         public_lead = public_lead or any(
             e.get('tool') == 'list_repo_files' and isinstance(e.get('result'), dict)
-            and any(str(file).lower().endswith(('.csv', '.tsv', '.xlsx', '.pdf'))
+            and any(str(file).lower().endswith(('.csv', '.tsv', '.xlsx', '.rds', '.pdf'))
                     for file in e['result'].get('files', [])) for e in entries)
         public_lead = public_lead or any(
             isinstance(e.get('result'), dict) and any(

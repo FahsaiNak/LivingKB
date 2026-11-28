@@ -1,4 +1,5 @@
 """Only declarative mappings are model-authored; candidate rows are deterministic."""
+import re
 from typing import Annotated, Literal, Union
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -19,6 +20,12 @@ class FieldBinding(BaseModel):
     def one_input(self):
         if (self.column is None) == (self.value is None):
             raise ValueError('Choose exactly one column or constant value')
+        unchanged = (not self.value_map and (self.scale, self.offset) == ('1', '0') and self.transform == 'identity')
+        if self.column is not None and unchanged and self.quote and not re.search(
+                r'(?<!\w)' + re.escape(self.column) + r'(?!\w)', self.quote, re.I):
+            # An unchanged raw column needs no paper quote; one that does not even name the column is a
+            # leftover model label (a figure-alignment sentence on TimeDays) and would mislead reviewers.
+            self.quote = ''
         return self
 
 
@@ -41,6 +48,7 @@ class ExtractionPlan(BaseModel):
     identifier_cleanup: Literal['none', 'strip_asterisk_annotation'] = 'none'
     identifier_quote: str = ''
     detection_ceiling: str | None = Field(default=None, description='Code-owned: Ct/Cq value that the source states means not detected.')
+    replicate_column: str | None = Field(default=None, description='Code-owned: a column labelling replicate samples at the same individual and time.')
     detection_ceiling_quote: str = ''
 
 

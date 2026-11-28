@@ -156,16 +156,34 @@ def test_malformed_json_retry_stays_bounded_and_reports_diagnostics(monkeypatch)
 
         def chat(self, **kwargs):
             self.calls += 1
-            assert self.calls <= 2
-            assert kwargs['options']['num_predict'] == 2048
+            assert self.calls <= 3
+            # Empty answers after hidden reasoning: retries vary sampling and give the answer more room.
+            seen.append((kwargs['options']['num_predict'], kwargs['options']['temperature']))
             return SimpleNamespace(message=SimpleNamespace(content=''),
                                    done_reason='stop', prompt_eval_count=10, eval_count=25)
 
+    seen = []
     monkeypatch.setattr('ollama.Client', Client)
     llm = OllamaLLM(Config())
     with pytest.raises(LLMError, match='done_reason=stop, output_tokens=25, content_chars=0'):
         llm.complete('critic', 'p5', 'system', 'user', {'type': 'object'})
-    assert llm.usage['calls'] == 2
+    assert llm.usage['calls'] == 3
+    assert seen[0][0] == 2048 and seen[1][0] == 4096 and seen[1][1] > seen[0][1] and seen[2][1] > seen[1][1]
+
+
+def test_empty_answer_retry_can_recover(monkeypatch):
+    class Client:
+        def __init__(self, **kwargs):
+            self.calls = 0
+
+        def chat(self, **kwargs):
+            self.calls += 1
+            content = '' if self.calls == 1 else '{"ok": true}'
+            return SimpleNamespace(message=SimpleNamespace(content=content),
+                                   done_reason='stop', prompt_eval_count=10, eval_count=25)
+
+    monkeypatch.setattr('ollama.Client', Client)
+    assert OllamaLLM(Config()).complete('critic', 'p5', 'system', 'user', {'type': 'object'}) == {'ok': True}
 
 
 def test_empty_backend_response_unloads_before_bounded_recovery(monkeypatch):

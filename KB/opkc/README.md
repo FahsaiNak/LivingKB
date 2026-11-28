@@ -9,12 +9,10 @@ KB and field vocabulary.
 | [schema.json](schema.json) | The 41 canonical columns, types, tiers, field guidance and ingestion policy |
 | [kb_index.csv](kb_index.csv) | Derived paper/study coverage; do not edit separately |
 | [inspection summary](inspection/summary.json) | Derived counts, missing values, type conflicts and content hashes |
-| [store.py](store.py) | Shared paths, index/inspection generation and freshness checks |
-| [handoff.py](handoff.py) | Hash-verified full text and selected source evidence |
-| [interpretation.py](interpretation.py) | Source/cohort interpretation and extraction-readiness checks |
-| [mappings.py](mappings.py) | Shared field-mapping validation |
-| [desk_layout.py](desk_layout.py) | Shared workspace path rules |
-| [runtime.py](runtime.py) | Validated settings from the root configuration, shared by all agents |
+| [store.py](store.py) | KB paths, index/inspection generation and freshness checks |
+
+Code the agents share (configuration, desk layout, screening→action handoff,
+source interpretation and table readers) lives in [agents/common](../../agents/common/README.md).
 
 ## Refresh derived files
 

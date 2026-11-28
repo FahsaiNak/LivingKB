@@ -19,8 +19,19 @@ These demo papers are synthetic. Screen the study described in the text as given
 the synthetic-test disclaimer is not evidence that the described study has no data."""
 
 FACT_GUIDE = """Fact definitions:
-- in_domain: yes if the paper measures a pathogen in hosts or vectors over time;
-  no only with exclusion evidence; unknown when not established.
+- in_domain: the paper's TOPIC, not whether it measured anything. yes if it studies an
+  infectious pathogen of humans, animals or vectors -- its kinetics, shedding, infection
+  course or transmission -- whether with measurements, models or simulations;
+  no only with exclusion evidence (e.g. plant pathogens, non-infectious topics, or host
+  antibodies only, see below); unknown when not established.
+  A modeling or simulation study of such a pathogen is in_domain=yes with
+  empirical=model_only: do not use in_domain=no to say that nothing was measured.
+  Whether pathogen values were measured over time is judged by empirical and granularity.
+  Only pathogen-load measurements are in scope (RNA/Ct, copies, culture titre, antigen),
+  in any specimen, including serum, plasma or blood (e.g. viremia, viral RNA in serum).
+  Host antibody responses (IgG/IgM/IgA, neutralizing titres) are NOT pathogen kinetics:
+  a study whose only longitudinal measurements are antibodies is not eligible, but a
+  serology study that also measures the pathogen over time is.
 - empirical: new_data | reuses_others | model_only | unknown.
   model_only means the contribution is exclusively modeling/simulation, including
   fitting models to published empirical data; this is the only empirical status
@@ -98,9 +109,11 @@ exact sentence for each of your facts.""",
 
 You are the Data Locator. You own: data_exists, access. Find the data-availability
 statement, supplements, in-paper tables, figures and repository links.
-Use list_repo_files and peek_table to inspect candidates. Then call verify_data_access
-for the relevant source, mapping individual_id, time and measurement to its exact
-column headers using id_column, time_column and value_column. For a wide table with one
+Use list_repo_files and peek_table to inspect candidates (CSV, TSV, XLSX and RDS tables
+preview; pass file exactly as list_data_sources lists it). Then call verify_data_access
+with that url and file for the relevant source (a repository URL alone verifies nothing),
+mapping individual_id, time and measurement to its exact column headers using
+id_column, time_column and value_column. For a wide table with one
 column per individual, set id_column and value_column to "(each column is an individual)"
 and time_column to the time header. Missing headers or unpreviewable formats remain
 unverified; do not invent a mapping. Choose sheets by their content: a workbook's first

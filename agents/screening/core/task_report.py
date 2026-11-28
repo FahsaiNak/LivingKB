@@ -1,12 +1,15 @@
 """Human-readable task lists for a desk run: one section per paper, actions as checklists.
 
 human_tasks.md    — decisions only a person can make (curator review, contacting authors).
-recovery_tasks.md — queued verification work: evidence the agent could not confirm itself.
+recovery_tasks.md — queued verification work: evidence the agent could not confirm itself, both
+                    label evidence and the source mapping each verified data source needs before
+                    extraction. Source mapping stays in the record's human_tasks (it must not
+                    block an eligible label), but is reported here as recovery work.
 
 Ticked boxes ('- [x]') survive regeneration: they are matched by paper ID and checkbox text.
 Regenerate an existing run without screening again:
 
-    python screening/core/task_report.py desk/runs/<run>
+    python agents/screening/core/task_report.py desk/runs/<run>
 """
 import json
 import re
@@ -15,7 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from KB.opkc import desk_layout
+from agents.common import desk_layout
 
 LABELS = {
     'DE': 'data extractable: eligible data publicly accessible',
@@ -156,11 +159,95 @@ def _contents(doc, sections):
 
 # ---- human tasks ----------------------------------------------------------------------------
 
+TASK_NAMES = {'curator_review': 'curator review', 'request_data': 'contact authors',
+              'resolve_source_mapping': 'complete source mapping', 'digitize_source': 'digitize figure data',
+              'provide_supplementary_file': 'supply blocked data file'}
+SOURCE_TASKS = ('resolve_source_mapping', 'digitize_source')
+FIELD_WORDS = {
+    'Pathogen': 'pathogen', 'IndivSpecies': 'host species', 'AssayType': 'assay', 'Biomarker': 'biomarker',
+    'Units': 'units', 'SampleSource': 'specimen', 'IndivID': 'individual ID column', 'TimeDays': 'time column',
+    'BiomarkerQuantity': 'measurement column', 'measurement': 'measurement column', 'individual_id': 'individual ID column',
+    'time': 'time column'}
+COLUMN_ROLES = {'IndivID', 'TimeDays', 'BiomarkerQuantity', 'measurement', 'individual_id', 'time'}
+ISSUE_WORDS = [
+    (re.compile(r'Resolve source time unit and reference event'), 'Time: give the unit and what it counts from (e.g. days since symptom onset)'),
+    (re.compile(r'Resolve raw quantity scale'), 'Measurement: say whether values are linear, log10 or Ct'),
+    (re.compile(r'Resolve raw quantity units'), 'Measurement: give the units of the raw values'),
+    (re.compile(r'Cohort identity lacks current-source evidence'), "Cohort: quote the sentence identifying this study's cohort"),
+    (re.compile(r'Establish empirical source origin and cohort lineage'), 'Origin: confirm the values are this study\'s own measurements'),
+    (re.compile(r'Resolve the underlying source publication/cohort.*'), 'Origin: name the publication the reused data come from'),
+    (re.compile(r'Review cross-publication cohort lineage.*'), 'Origin: confirm how the reused cohort relates to this study'),
+    (re.compile(r'time_anchor: reference event is not stated in the time quote'), 'Time: quote the sentence that names what time is counted from'),
+    (re.compile(r'Reader and Critic source interpretations differ'), 'The two model reviews disagree about this source; check its meaning'),
+]
+
+
+def _source_issues(task):
+    """Plain-language lines for one source's open issues; unrecognized issues are kept as written."""
+    issues = task.get('issues')
+    if issues is None:   # records written before issues were stored separately
+        question = task.get('question') or ''
+        issues = question.split(': ', 1)[1].split('; ') if ': ' in question else [question]
+    missing, lines = [], []
+    for issue in issues:
+        if m := re.fullmatch(r'fields\.(\w+): source-specific interpretation missing', issue):
+            missing.append(FIELD_WORDS.get(m.group(1), m.group(1)))
+        elif (m := re.fullmatch(r'fields\.(\w+): exact paper evidence missing', issue)) and m.group(1) in COLUMN_ROLES:
+            lines.append(f"{FIELD_WORDS[m.group(1)].capitalize()}: name the table column that holds it")
+        elif m := re.fullmatch(r'fields\.(\w+): exact paper evidence missing', issue):
+            lines.append(f"{FIELD_WORDS.get(m.group(1), m.group(1)).capitalize()}: needs an exact quote from the paper")
+        elif m := re.fullmatch(r'fields\.(\w+): quote does not state the value', issue):
+            lines.append(f"{FIELD_WORDS.get(m.group(1), m.group(1)).capitalize()}: the quoted sentence does not state the value")
+        elif m := re.fullmatch(r'fields\.(\w+): resolve evidence scope for this selected cohort', issue):
+            lines.append(f"{FIELD_WORDS.get(m.group(1), m.group(1)).capitalize()}: confirm the quote is about this study's cohort")
+        else:
+            lines.append(next((words for pattern, words in ISSUE_WORDS if pattern.fullmatch(issue)), _clean(issue)))
+    if missing:
+        lines.insert(0, 'Not yet stated for this source: ' + ', '.join(missing))
+    return list(dict.fromkeys(lines))
+
+
+def _source_name(task, rec):
+    """Readable name of the task's source: stored name, else the verified source it reviews."""
+    if task.get('source'):
+        return task['source']
+    review = task.get('source_review_id')
+    for source in (rec.get('data_access') or {}).get('sources') or []:
+        if review and review in (source.get('source_review_id'), source.get('evidence_tool_call_id')):
+            loc = source.get('location') or {}
+            if loc.get('file'):
+                name = re.sub(r'^[0-9a-f]{64}-', '', loc['file'].rsplit('/', 1)[-1])
+                return name + (f" (sheet {loc['sheet']})" if loc.get('sheet') else '')
+            if loc.get('table') or loc.get('figure'):
+                return ' in '.join(_clean(loc[k]) for k in ('table', 'figure', 'section') if loc.get(k))
+    return 'the selected source'
+
+
+def _source_tasks(doc, kind, tasks, rec):
+    if kind == 'digitize_source':
+        doc.add('**Digitize figure data**', '',
+                'These sources are figures. Action can only use them once the plotted individual values are '
+                'digitized into a table.', '')
+    else:
+        doc.add('**Complete the source mapping**', '',
+                'The data below are verified, but action cannot extract rows until each detail is confirmed '
+                'from the paper. Note the supporting quote next to each item.', '')
+    sources = {}   # records written before tasks were grouped per source repeat a source
+    for task in tasks:
+        lines = sources.setdefault(_source_name(task, rec), [])
+        lines += [line for line in _source_issues(task) if line not in lines]
+    for name, lines in sources.items():
+        doc.box(f"`{name}`" if name != 'the selected source' else name)
+        for line in lines:
+            doc.add(f"  - {line}")
+
+
 REASON_ACTIONS = {
     'required_fields': lambda r: f"Find the required field(s) {_fields(r)} in the paper or data files",
     'unsupported_facts': lambda r: f"Confirm {_fields(r)} with a quote from the paper",
     'critic_disagreement': lambda r: f"Resolve the Critic's disagreement ({_clean(r.get('detail'))})",
     'visual_confirmation': lambda r: "Open the figure and confirm individual trajectories, axes and units",
+    'layout_mapping': lambda r: "Open the table, confirm it holds individual kinetics, and map individual, time and measurement",
 }
 
 
@@ -168,11 +255,61 @@ def _fields(reason):
     return ', '.join(f"`{FACT_NAMES.get(f, f)}`" for f in reason.get('facts') or []) or 'the listed facts'
 
 
+def _stored_name(file):
+    return re.sub(r'^[0-9a-f]{64}-', '', str(file or '').rsplit('/', 1)[-1])
+
+
+MAX_TRIED_LINES = 8
+
+
+def _what_the_agent_tried(doc, rec):
+    """For a paper with no verified data source: which downloaded files/sheets the Locator looked at,
+    why each verification failed, which sheets it judged irrelevant, and whether the preview budget
+    ran out -- so a curator can see in a minute whether the data are actually there."""
+    sources = (rec.get('data_access') or {}).get('sources') or []
+    if sources:
+        return
+    inspection = rec.get('inspection') or {}
+    log = rec.get('tool_log') or []
+    lines = []
+    previews = [p for p in inspection.get('previews') or [] if p.get('file')]
+    if previews:
+        shown = sorted({_stored_name(p['file']) + (f" [{p['sheet']}]" if p.get('sheet') else '') for p in previews})
+        lines.append('Previewed: ' + ', '.join(shown[:MAX_TRIED_LINES]) + (' …' if len(shown) > MAX_TRIED_LINES else ''))
+    failures = {}
+    for call in log:
+        if call.get('tool') != 'verify_data_access':
+            continue
+        result, args = call.get('result') or {}, call.get('args') or {}
+        if result.get('status') in ('verified', 'source_verified'):
+            continue
+        where = _stored_name(args.get('file')) or args.get('table') or args.get('figure') or args.get('url') or 'source'
+        if args.get('sheet'):
+            where += f" [{args['sheet']}]"
+        reason = re.sub(r'\s*\(.*', '', _clean(result.get('reason') or result.get('error') or 'not verified'))
+        failures.setdefault((where, reason), 0)
+        failures[(where, reason)] += 1
+    for (where, reason), n in list(failures.items())[:MAX_TRIED_LINES]:
+        lines.append(f"Verification failed for `{where}`: {reason}" + (f" (×{n})" if n > 1 else ''))
+    for item in [x for x in inspection.get('inventory') or [] if x.get('status') == 'irrelevant'][:MAX_TRIED_LINES]:
+        where = (_stored_name(item.get('file')) or ' in '.join(_clean(item[k]) for k in ('figure', 'table', 'section')
+                                                               if item.get(k)) or 'source')
+        where += f" [{item['sheet']}]" if item.get('sheet') else ''
+        why = _clean(item.get('reason') or item.get('relevance_reason') or '', 140)
+        lines.append(f"Judged irrelevant: `{where}`" + (f" — {why}" if why else ''))
+    budget = [x for x in inspection.get('inventory') or [] if x.get('status') == 'budget_limited']
+    if inspection.get('status') == 'budget_limited' and budget:
+        lines.append(f'Preview budget ran out: {len(budget)} downloaded sources were never opened')
+    if lines:
+        doc.add('**What the agent tried** (no data source was verified)', '', *[f'- {line}' for line in lines], '')
+
+
 def _curator_review(doc, rec):
     reasons = rec.get('review_reasons') or [{'detail': r} for r in (rec.get('review') or {}).get('reasons') or []]
     if reasons:
         doc.add('**Why it needs you**', '', *[f"- {_clean(r.get('detail'))}" for r in reasons], '')
     _facts(doc, rec)
+    _what_the_agent_tried(doc, rec)
     doc.add('**Actions**', '')
     seen = set()
     for reason in reasons:
@@ -204,10 +341,9 @@ def _request_data(doc, rec, task):
 def human_tasks_md(rows, checked=frozenset(), run_name=''):
     sections = []
     for i, row in enumerate(rows):
-        tasks = (row.get('record') or {}).get('human_tasks') or []
+        tasks = [t for t in (row.get('record') or {}).get('human_tasks') or [] if t['type'] not in SOURCE_TASKS]
         if tasks:
-            kinds = sorted({'curator review' if t['type'] == 'curator_review' else
-                            'contact authors' if t['type'] == 'request_data' else t['type'] for t in tasks})
+            kinds = sorted({TASK_NAMES.get(t['type'], t['type']) for t in tasks})
             sections.append((row.get('paper_id') or f'{i:03d}', row, ', '.join(kinds)))
     doc = _Doc(checked)
     counts = {}
@@ -218,8 +354,8 @@ def human_tasks_md(rows, checked=frozenset(), run_name=''):
             f"{len(sections)} papers need a decision from you"
             + (' (' + ', '.join(f'{n} {k}' for k, n in sorted(counts.items())) + ')' if counts else '') + '.', '',
             '> Tick a box (`[x]`) as you finish it; ticks are kept when the run regenerates this file.',
-            '> Missing full-text PDFs are listed separately: `python retrieval/tool.py requests --inbox <inbox>`.',
-            '> Verification work the agent queued for itself is in `recovery_tasks.md`.', '')
+            '> Missing full-text PDFs are listed separately: `python agents/retrieval/tool.py requests` (from the repository root).',
+            '> Verification work the agent queued for itself, including mapping verified data sources, is in `recovery_tasks.md`.', '')
     if not sections:
         doc.add('Nothing to do.')
         return doc.text()
@@ -227,13 +363,16 @@ def human_tasks_md(rows, checked=frozenset(), run_name=''):
     for entry, row, _ in sections:
         rec = row.get('record') or {}
         _header(doc, entry, row)
-        for task in rec.get('human_tasks') or []:
+        tasks = rec.get('human_tasks') or []
+        for task in tasks:
+            if task['type'] in SOURCE_TASKS:
+                continue   # recovery work: reported in recovery_tasks.md
             if task['type'] == 'curator_review':
                 _curator_review(doc, rec)
             elif task['type'] == 'request_data':
                 _request_data(doc, rec, task)
             else:
-                doc.add(f"**{task['type']}**", '')
+                doc.add(f"**{TASK_NAMES.get(task['type'], task['type'])}**", '')
                 doc.box(_clean(task.get('question')))
             doc.add('')
     return doc.text()
@@ -275,9 +414,12 @@ def _recovery_task(doc, rec, task):
 
 
 def recovery_tasks_md(rows, checked=frozenset(), run_name=''):
+    # Source mapping is not listed here: action's Mapper repairs needs_mapping sources from
+    # screening.json, and action reports the ones it could not fix (reports/source_mapping_tasks.md).
     sections = []
     for i, row in enumerate(rows):
-        tasks = ((row.get('record') or {}).get('verification_resolution') or {}).get('tasks') or []
+        rec = row.get('record') or {}
+        tasks = (rec.get('verification_resolution') or {}).get('tasks') or []
         if tasks:
             kinds = sorted({t['type'].replace('_', ' ') for t in tasks})
             sections.append((row.get('paper_id') or f'{i:03d}', row, ', '.join(kinds)))
@@ -285,6 +427,7 @@ def recovery_tasks_md(rows, checked=frozenset(), run_name=''):
     doc.add(f"# Verification recovery{f': {run_name}' if run_name else ''}", '',
             f"{len(sections)} papers have evidence the agent could not confirm by itself.", '',
             '> These tasks are queued: no recovery worker or human approval is implied.',
+            '> Data sources that still need mapping are reported by action in `source_mapping_tasks.md`.',
             '> Tick a box (`[x]`) as you finish it; ticks are kept when the run regenerates this file.', '')
     if not sections:
         doc.add('Nothing queued.')
@@ -293,17 +436,20 @@ def recovery_tasks_md(rows, checked=frozenset(), run_name=''):
     for entry, row, _ in sections:
         rec = row.get('record') or {}
         _header(doc, entry, row)
-        _facts(doc, rec)
-        doc.add('**Actions**', '')
-        for task in rec['verification_resolution']['tasks']:
-            _recovery_task(doc, rec, task)
-        proposed = rec.get('proposed_label')
-        doc.add('', '**Outcome**', '')
-        if proposed:
-            doc.box(f"All checks pass: confirm the proposed label `{proposed}`")
-        else:
-            doc.box('Evidence found: send to curator review to decide the label (none proposed yet)')
-        doc.box('A check fails: send to curator review with what was found')
+        tasks = (rec.get('verification_resolution') or {}).get('tasks') or []
+        if tasks:
+            _facts(doc, rec)
+            doc.add('**Actions**', '')
+            for task in tasks:
+                _recovery_task(doc, rec, task)
+            proposed = rec.get('proposed_label')
+            doc.add('', '**Outcome**', '')
+            if proposed:
+                doc.box(f"All checks pass: confirm the proposed label `{proposed}`")
+            else:
+                doc.box('Evidence found: send to curator review to decide the label (none proposed yet)')
+            doc.box('A check fails: send to curator review with what was found')
+            doc.add('')
     return doc.text()
 
 

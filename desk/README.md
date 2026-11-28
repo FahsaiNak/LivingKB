@@ -65,7 +65,7 @@ desk/
     papers.json                     prepared-paper index
     <paper_id>/
       paper.md                      validated full text
-      source.*                      retained source, when available
+      source.pdf                    downloaded PDF, when full text came from a PDF
       <paper_id>.meta.json           metadata and provenance
       datasets.json                 acquisition cache manifest
       data/                         downloaded supplements and datasets
@@ -84,6 +84,11 @@ desk/
   status.csv                        generated retrieval status for the default list
   status.md                         generated missing-PDF summary
 ```
+
+`source.pdf` exists only when the full text came from a downloaded PDF; papers
+converted from JATS XML (PMC, Europe PMC, preprint servers) keep only `paper.md`.
+A folder holding just `source.pdf` is a download that failed validation (for
+example the wrong version); its paper stays on the missing-PDF list.
 
 Run folders use the requested paper ID. Retrieval may resolve a published version
 with a different inbox ID. Agents reuse the inbox, while each run retains its own

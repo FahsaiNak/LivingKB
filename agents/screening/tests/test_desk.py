@@ -211,7 +211,7 @@ def test_data_acquisition_is_a_required_step_for_eligible_predictions(tmp_path):
 def test_desk_accepts_url_only_and_passes_url_to_preparation(tmp_path):
     url = 'https://www.nature.com/articles/example'
     desk = tmp_path/'desk.json'; desk.write_text(json.dumps([{'url':url}]))
-    from KB.opkc.desk_layout import url_slug
+    from agents.common.desk_layout import url_slug
     assert load_desk(desk) == [{'doi':None, 'title':'', 'url':url, 'paper_id':url_slug(url)}]
     inbox = tmp_path/'inbox'
     def prepare(doi, url=None):
@@ -384,7 +384,7 @@ def test_reused_preparation_screens_without_preparing_again(tmp_path):
 
 
 def test_desk_emits_portable_hashed_paper_without_repeating_preparation(tmp_path):
-    from KB.opkc.handoff import read_verified
+    from agents.common.handoff import read_verified
     desk = tmp_path / 'desk.json'
     desk.write_text(json.dumps({'papers': [{'doi': '10.1000/one'}]}))
     inbox, output = tmp_path / 'inbox', tmp_path / 'run'
@@ -471,7 +471,7 @@ def test_resume_after_inserting_queue_file(tmp_path):
 
 
 def test_preprint_and_published_entries_distinct(tmp_path):
-    from KB.opkc.desk_layout import entry_files, paper_id_for
+    from agents.common.desk_layout import entry_files, paper_id_for
     pre, pub = '10.1101/2020.03.09.20032896', '10.1000/published'
     desk = tmp_path/'desk.json'; desk.write_text(json.dumps([{'doi': pre}, {'doi': pub}]))
     inbox, out = tmp_path/'inbox', tmp_path/'out'

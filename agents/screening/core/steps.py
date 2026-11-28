@@ -17,7 +17,7 @@ from . import recovery
 from .kb import enabled as kb_enabled, creation_coverage
 from .data_access import assess_access
 from .vocabulary import SCHEMA_PATH, VOCABULARY, accepted_mappings
-from .paper import load_paper, normalize, quote_in_paper
+from .paper import load_paper, normalize, quote_in_paper, snap_quote
 from .rules import derive_label, assess_compatibility, assess_eligibility
 from .schema import (DEFEND_SCHEMA, FACT_OWNER, FACT_VALUES, OWNERS, PLAN_SCHEMA,
                      ROUTER_SCHEMA, VERDICTS_SCHEMA, facts_of, owner_schema, step_schema)
@@ -171,6 +171,21 @@ def _react(ctx, p, owner, role, system, task, box, max_steps, tier):
     return transcript
 
 
+def snap_evidence(facts, paper):
+    """Replace quotes that are not in the paper by the paper sentence they paraphrase; returns snapped facts."""
+    snapped = []
+    for fact, value in facts.items():
+        items = []
+        for item in value.get("evidence", []):
+            quote = item.get("quote")
+            if quote and not quote_in_paper(quote, paper) and (real := snap_quote(quote, paper)):
+                item = {**item, "quote": real}
+                snapped.append(fact)
+            items.append(item)
+        value["evidence"] = items
+    return sorted(set(snapped))
+
+
 def owner_step(state, ctx, owner):
     """Reader-Extractor / Data Locator / KB Librarian. In debate, answers the Critic."""
     if owner == 'librarian' and not kb_enabled(ctx):
@@ -202,9 +217,11 @@ def owner_step(state, ctx, owner):
                              task + "\n\nTranscript:\n" + "\n".join(transcript) + "\n\n"
                              + prompts.OWNER_FINAL, schema, tier=state["tier"])
     facts = {f: {**final["facts"][f], "owner": owner} for f in facts_of(owner) if f in final["facts"]}
+    snapped = snap_evidence(facts, p)
     upd = {"facts": facts, "tool_log": box.calls,
            **_done(owner, f"{len(box.calls)} tool calls -> "
-                   + ", ".join(f"{f}={v['value']}" for f, v in facts.items()))}
+                   + ", ".join(f"{f}={v['value']}" for f, v in facts.items())
+                   + (f"; quotes replaced by the paper's sentence: {', '.join(snapped)}" if snapped else ""))}
     if owner == "reader":
         upd["necessary"] = final.get("necessary", {})
         upd["identifier_assignments"] = final.get("identifier_assignments", {})
@@ -252,7 +269,9 @@ def _unseen_sheets(inspection):
 
 SAMPLING_TERMS = re.compile(
     r'(?i)\bsingle\b|\bonce\b|\bone (?:sample|specimen|time ?point|measurement|visit|swab)|cross.?sectional|'
-    r'\bbaseline\b|\bpool(?:ed|s|ing)?\b|\bmean\b|\bmedian\b|\baverage|aggregat|summar|per (?:group|cohort|week|day)|'
+    r'\bbaseline\b|\bpool(?:ed|s|ing)?\b|aggregat|summar|per (?:group|cohort|week|day)|'
+    # a summary statistic only describes the data level when it summarizes a measurement, not age or sex
+    r'(?:\bmean\b|\bmedian\b|\baverage)\s+(?:\w+\s+){0,2}(?:viral|virus|rna|load|ct\b|cq\b|titr?e|copies|shedding|concentration)|'
     r'\bweekly\b|\bincidence\b|\bprevalence\b|\bproportion|\bcounts?\b|at (?:admission|enrol?lment|diagnosis|presentation)|'
     r'first (?:positive )?(?:sample|specimen|test)|\bindividual|\bper (?:patient|participant|animal)|\brepeated\b|\bserial\b|'
     r'\blongitudinal\b|\bdaily\b|time ?points?|follow.?up|\bsampling\b|each (?:day|week|visit)|every (?:day|week|\d+)|'
@@ -301,6 +320,51 @@ def exclusion_issue(fact, value, evidence, paper, state):
     return None
 
 
+ON_REQUEST_STATEMENT = re.compile(
+    r'(?i)\b(?:data|datasets?|data ?set)\b[^.;]{0,200}?\b(?:available|provided|shared|obtained|accessible|released)\b'
+    r'[^.;]{0,100}?\b(?:up)?on\s+(?:a\s+)?(?:reasonable\s+)?request\b'
+    r'|\bdata(?: sharing| access)?\b[^.;]{0,150}?\b(?:may|can|should)\s+(?:contact|write to|e-?mail)\b')
+
+
+def on_request_statement(tool_log):
+    """The first tool call whose result states that this study's data are available on request."""
+    for entry in tool_log:
+        if entry.get('tool') not in {'read_section', 'find_data_links', 'search_paper'}:
+            continue
+        result = entry.get('result')
+        if isinstance(result, dict):
+            if result.get('error'):
+                continue
+            result = result.get('data_availability_statement') or result.get('text') or json.dumps(result)
+        for sentence in re.split(r'(?<=[.;])\s+', str(result or '')):
+            if ON_REQUEST_STATEMENT.search(sentence) and not NO_DATA_STATEMENT.search(sentence):
+                return entry
+    return None
+
+
+def promote_on_request(facts, tool_log, unsupported):
+    """An explicit on-request statement establishes that eligible data exist (DE-NEA, rule R5).
+
+    The Locator often keeps data_exists=maybe after a failed preview even though the paper says the
+    individual-level data are available on request. Only applies once scientific eligibility is
+    supported and no public source was verified; returns the changed facts or None."""
+    values = _values(facts)
+    if values.get('data_exists') != 'maybe' or values.get('access') not in {'on_request', 'unknown'}:
+        return None
+    if assess_eligibility(values)['status'] != 'eligible' or any(
+            u['fact'] in {'in_domain', 'empirical', 'granularity'} for u in unsupported):
+        return None
+    if any(e.get('tool') == 'verify_data_access' and (e.get('result') or {}).get('status')
+           in {'verified', 'source_verified'} for e in tool_log):
+        return None
+    entry = on_request_statement(tool_log)
+    if not entry:
+        return None
+    evidence = [{'tool_call_id': entry['id']}]
+    return {f: {**facts[f], 'value': v, 'evidence': evidence}
+            for f, v in (('data_exists', 'yes'), ('access', 'on_request'))}
+
+
 def verifier(state, ctx):
     """No LLM: check every piece of evidence, then derive the label by rules."""
     p = _paper(state["paper_id"], ctx)
@@ -324,11 +388,23 @@ def verifier(state, ctx):
             unsupported.append({"fact": f, "reason": why})
         elif (issue := exclusion_issue(f, d.get("value"), d.get("evidence", []), p, state)):
             unsupported.append({"fact": f, "reason": issue})
-    access_check = assess_access(state["facts"], state["tool_log"], state.get("source_reviews", {}))
+    facts = state["facts"]
+    promoted = promote_on_request(facts, state["tool_log"], unsupported)
+    if promoted:
+        facts = {**facts, **promoted}
+        unsupported = [u for u in unsupported if u["fact"] not in promoted]
+    access_check = assess_access(facts, state["tool_log"], state.get("source_reviews", {}))
     from .provenance import remaining_access
     coverage = state.get("data_coverage") if kb_enabled(ctx) else creation_coverage()
     access_check = remaining_access(access_check, state.get("data_provenance", {}), coverage or {})
-    label, rule, deciding = derive_label(_values(state["facts"]), necessary, coverage)
+    label, rule, deciding = derive_label(_values(facts), necessary, coverage)
+    waived = []
+    if label in {"NA", "MO"}:
+        # An exclusion rests only on its deciding fact (e.g. in_domain for R1, empirical for R2).
+        # Gaps in other facts -- such as an unstated data absence -- cannot change the label,
+        # so they must not block the Critic or force re-plans.
+        waived = [u for u in unsupported if u["fact"] not in deciding]
+        unsupported = [u for u in unsupported if u["fact"] in deciding]
     if label not in {"NA", "MO", "DAI"} and not any(
             u['fact'] in {'in_domain', 'empirical', 'granularity'} for u in unsupported):
         unsupported.extend({"fact": "access", "reason": reason} for reason in access_check['issues'])
@@ -339,7 +415,7 @@ def verifier(state, ctx):
         deciding = sorted({u['fact'] for u in unsupported})
     compatibility = assess_compatibility(necessary)
     missing_fields = compatibility["missing_fields"]
-    eligibility = assess_eligibility(_values(state["facts"]))
+    eligibility = assess_eligibility(_values(facts))
     scientific_gaps = sorted({u["fact"] for u in unsupported
                               if u["fact"] in {"in_domain", "empirical", "granularity"}})
     if scientific_gaps:
@@ -354,7 +430,12 @@ def verifier(state, ctx):
     msg = f"label {label} ({rule})"
     if unsupported:
         msg += "; UNSUPPORTED " + "; ".join(f"{u['fact']}: {u['reason']}" for u in unsupported)
-    return {"necessary": necessary, "identifier_assignments": assignments,
+    if waived:
+        msg += "; not deciding this exclusion: " + ", ".join(sorted({u['fact'] for u in waived}))
+    if promoted:
+        msg += (f"; data_exists=yes, access=on_request from the on-request statement in "
+                f"{promoted['data_exists']['evidence'][0]['tool_call_id']}")
+    return {**({"facts": promoted} if promoted else {}),"necessary": necessary, "identifier_assignments": assignments,
             "check_results": checks, "data_coverage":coverage, "missing_fields": missing_fields, "data_access": access_check, "unsupported": unsupported, "label": label, "rule": rule, "deciding": deciding,
             **_done("verifier", msg)}
 
@@ -491,7 +572,11 @@ def gate(state, ctx):
             label in {"NA", "MO"} and not state["critic_agreed"]):
         label, rule = "DME", "R0: unresolved evidence or exclusion; curator must decide"
     if state.get('data_access', {}).get('status') == 'source_verified':
-        reasons.append("figure location verified; extraction method needs visual confirmation")
+        if any(src.get('layout_unresolved') for src in state['data_access'].get('sources', [])):
+            reasons.append("table layout unresolved: a public individual-kinetics table was found but its columns "
+                           "could not be mapped; confirm the table and map it before extraction")
+        else:
+            reasons.append("figure location verified; extraction method needs visual confirmation")
     if label == "DME":
         reasons.append("uncertain eligibility, data or access; decision remains pending")
 
@@ -515,6 +600,7 @@ def gate(state, ctx):
         elif reason in state.get('data_coverage',{}).get('issues',[]):code, facts = 'kb_coverage', ['kb_relation']
         elif reason.startswith('KB match') or reason.startswith('Verified source-data'):code, facts = 'kb_match', ['kb_relation']
         elif reason.startswith('figure'):code, facts = 'visual_confirmation', ['access']
+        elif reason.startswith('table layout'):code, facts = 'layout_mapping', ['access']
         elif 'Critic' in reason:code = 'critic_disagreement'
         elif reason.startswith('changed'):code = 'changed_without_evidence'
         structured.append({'code':code,'facts':facts,'detail':reason})
@@ -620,7 +706,8 @@ def verification_resolution(state, pending):
     if unsupported:
         tasks.append({'type': 'recover_deciding_evidence', 'fields': unsupported,
                       'status': 'queued', 'question': 'Retrieve evidence for deciding facts: ' + ', '.join(unsupported) + '.'})
-    if state.get('data_access', {}).get('status') == 'source_verified':
+    if state.get('data_access', {}).get('status') == 'source_verified' and not any(
+            src.get('layout_unresolved') for src in state['data_access'].get('sources', [])):
         tasks.append({'type': 'inspect_figure', 'fields': ['access'], 'status': 'queued',
                       'question': 'Inspect figure axes, units, empirical observations and individual time linkage.'})
     judgment = any(reason['code'] in {'critic_disagreement', 'changed_without_evidence', 'kb_match', 'kb_coverage'}
@@ -638,6 +725,7 @@ def finalize(state, ctx):
     proposed = state.get('proposed_label',state['label'] if state['label']!='DME' else None)
     pending = bool(state['escalate_reasons']) and ans is None or final_label=='DME'
     resolution = verification_resolution(state, pending)
+    supplement_tasks = _supplement_requests(state, ctx, p) if final_label in {'DE', 'DE-NEA', 'DME'} else []
     record = {
         "schema_version": RECORD_SCHEMA_VERSION,
         "record_id": f"scr-{p['id']}-{uuid.uuid4().hex[:8]}",
@@ -673,7 +761,8 @@ def finalize(state, ctx):
                           "contact_basis": state.get("data_access", {}).get("contact_basis")}]
                         if final_label == "DE-NEA" else [])
                        + ([{"type": "curator_review", "status": "pending", "question": state["question"]}]
-                          if pending and resolution['route'] == 'human_review' else []),
+                          if pending and resolution['route'] == 'human_review' else [])
+                       + supplement_tasks,
         "tags": [],
         "study_type": (state.get("plan") or {}).get("study_type"),
         "leads": _leads(state),
@@ -697,17 +786,63 @@ def finalize(state, ctx):
         "tool_log": state["tool_log"],
         "trace": state["trace"],
     }
-    seen=set()
-    for source in record['data_access'].get('sources',[]):
-        readiness=source.get('extraction_readiness') or {}
-        key=source.get('source_review_id') or source.get('evidence_tool_call_id')
-        if readiness.get('status') not in {None,'ready'} and key not in seen:
-            seen.add(key)
-            record['human_tasks'].append({'type':'digitize_source' if readiness['status']=='needs_digitization' else 'resolve_source_mapping',
-                'status':'pending','source_review_id':key,
-                'question':'Resolve this selected source only: '+'; '.join(readiness.get('issues',[]))})
+    record['human_tasks'] += source_tasks(record['data_access'].get('sources',[]))
     return {"record": record, **_done("finalize", f"final label {final_label}"
                                       + (f" (curator {ans['decision']})" if ans else ""))}
+
+
+def _supplement_requests(state, ctx, paper):
+    """Human tasks (and an uploads/data request) for supplementary data files the paper names but
+    acquisition never downloaded (publisher blocked; see core/supplements.py)."""
+    from .supplements import missing_data_files
+    catalog = (state.get('inspection') or {}).get('catalog') or {}
+    missing = missing_data_files(paper.get('text', ''), catalog.get('sources', []))
+    if not missing:
+        return []
+    names = [name for name, _ in missing]
+    statement = next((sentence for _, sentence in missing), '')
+    request = {}
+    backend = getattr(ctx, 'tool_backend', None)
+    if backend is not None and hasattr(backend, 'request_data_files'):
+        try:
+            request = backend.request_data_files(names, statement) or {}
+        except Exception as exc:   # the record still carries the task
+            request = {'error': str(exc)}
+    return [{'type': 'provide_supplementary_file', 'status': 'pending', 'files': names, 'statement': statement,
+             'request_file': request.get('request_file'),
+             'question': ('The paper names ' + ', '.join(names) + ' but no data file was downloaded (publisher '
+                          'blocked or not deposited). Download it in a browser and submit it with '
+                          'agents/retrieval/tool.py submit-data; re-screen afterwards. Digitizing a figure is the '
+                          'fallback only if the file cannot be obtained.')}]
+
+
+def source_tasks(sources):
+    """One curator task per selected source that is not ready to extract.
+
+    A source is a file + sheet, or a paper table/figure. Several verification calls on the
+    same source share one task, with their issues merged in order.
+    """
+    tasks={}
+    for source in sources:
+        readiness=source.get('extraction_readiness') or {}
+        if readiness.get('status') in {None,'ready'}:
+            continue
+        review=source.get('source_review_id') or source.get('evidence_tool_call_id')
+        location=source.get('location') or {}
+        identity=tuple(location.get(k) for k in ('file','sheet','paper_id','section','table','figure')) if location else (review,)
+        kind='digitize_source' if readiness['status']=='needs_digitization' else 'resolve_source_mapping'
+        task=tasks.get((kind,identity))
+        if task is None:
+            task=tasks[(kind,identity)]={'type':kind,'status':'pending','source_review_id':review,'issues':[]}
+            if location.get('file'):
+                name=re.sub(r'^[0-9a-f]{64}-','',location['file'].rsplit('/',1)[-1])   # stored names carry a sha256 prefix
+                task['source']=name+(f" (sheet {location['sheet']})" if location.get('sheet') else '')
+        task['issues']+=[i for i in readiness.get('issues',[]) if i not in task['issues']]
+    out=[]
+    for task in tasks.values():
+        where=f" ({task['source']})" if task.get('source') else ''
+        out.append(task | {'question':f'Resolve this selected source only{where}: '+'; '.join(task['issues'])})
+    return out
 
 
 # ===================================================================== routing

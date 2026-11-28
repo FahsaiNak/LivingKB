@@ -22,7 +22,7 @@ import pandas as pd
 from agent import settings
 from agent.columns import NUMERIC_COLUMNS, normalize_proposal, values_equal
 from agent.extraction import identity, row_id, validate_rows
-from KB.opkc.handoff import sha256
+from agents.common.handoff import sha256
 
 
 def digest(plan):

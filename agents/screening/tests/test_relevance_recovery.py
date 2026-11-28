@@ -205,3 +205,48 @@ def test_duplicate_calls_share_review_and_uncertainty_can_retry_with_feedback():
     second = review_sources(state,ctx);assert llm.calls == 4
     assert second['source_reviews'][alias['id']]['status'] == 'relevant'
     assert second['source_reviews'][alias['id']]['attempts'] == 2
+
+
+def test_scale_misreading_is_uncertain_not_permanently_irrelevant():
+    # Hakki 2022: both models called linear copies "irrelevant" (measurement_kind unknown) by
+    # comparing the first rows with the paper's log10 medians. Only a named wrong kind is final.
+    from copy import deepcopy
+    from core.source_review import review_sources
+    for kind, expected in (('unknown', 'uncertain'), ('calibration', 'irrelevant'),
+                           ('other_biomarker', 'irrelevant')):
+        state, item = _review_case()
+        misread = {**deepcopy(item), 'relevance': 'irrelevant', 'measurement_kind': kind,
+                   'reason': 'values like 1 and 990 do not match the log10 median of 8.4'}
+        class LLM:
+            def complete(self, *args, **kwargs):return {'sources': [misread]}
+        update = review_sources(state, SimpleNamespace(cfg=Config(), llm=LLM()))
+        assert update['source_reviews'][item['source_id']]['status'] == expected, kind
+
+
+def _table_result(tmp_path, rows, columns):
+    import csv
+    path = tmp_path / 'trajectories.csv'
+    with open(path, 'w', newline='') as f:csv.writer(f).writerows(rows)
+    return {'location': {'local_path': str(path), 'file': 'trajectories.csv'}, 'columns': columns}
+
+
+def test_measurement_summary_covers_the_whole_table_and_reports_log10_peaks(tmp_path):
+    from core.source_review import measurement_summary
+    rows = [['participant', 'day', 'copy']]
+    for pid, loads in (('1', [1, 990, 1e8, 1e6]), ('2', [1, 5e3, 1e9, 1e7]), ('3', [2, 3e8, '.', 10])):
+        rows += [[pid, day, load] for day, load in enumerate(loads)]
+    s = measurement_summary(_table_result(tmp_path, rows, {'individual_id': 'participant', 'time': 'day',
+                                                            'measurement': 'copy'}))
+    assert s['individuals'] == 3 and s['rows_with_values'] == 11 and s['max'] == 1e9
+    assert s['median_individual_peak'] == 3e8 and s['log10_of_median_individual_peak'] == 8.48
+
+
+def test_measurement_summary_reads_wide_tables_and_fails_quietly(tmp_path):
+    from core.data_access import WIDE
+    from core.source_review import measurement_summary
+    rows = [['DAY', 'Cow #4', 'Cow #11'], [1, 100, 10], [2, 1000, 'ND'], [3, 10, 100000]]
+    s = measurement_summary(_table_result(tmp_path, rows, {'individual_id': f'{WIDE}: Cow #4, Cow #11',
+                                                            'time': 'DAY', 'measurement': 'cell values'}))
+    assert s['individuals'] == 2 and s['median_individual_peak'] == 50500 and s['max'] == 100000
+    assert measurement_summary({'location': {}, 'columns': {}}) is None
+    assert measurement_summary(_table_result(tmp_path, rows, {'individual_id': 'missing', 'measurement': 'x'})) is None

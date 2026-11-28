@@ -44,7 +44,7 @@ def test_json_tool_works_from_screening_without_core_import_collision(world):
     from pathlib import Path
     prepare_for_screening(world,NEW_DOI)
     root=Path(__file__).resolve().parents[2]
-    result=subprocess.run([sys.executable,str(root/'retrieval/tool.py'),'prepare','--doi',NEW_DOI,
+    result=subprocess.run([sys.executable,str(root.parent/'agents/retrieval/tool.py'),'prepare','--doi',NEW_DOI,
       '--inbox',str(world.inbox),'--offline'],cwd=root/'screening',capture_output=True,text=True,check=True)
     report=json.loads(result.stdout)
     assert report['delivered'] and report['cached']
@@ -112,7 +112,7 @@ def test_json_tool_accepts_url_and_reuses_validated_handoff(world):
     path.write_bytes(gzip.compress(json.dumps({'status':200, 'content_type':'text/html'}).encode()
         + b'\n' + f'<meta name="citation_doi" content="{NEW_DOI}">'.encode()))
     root = Path(__file__).resolve().parents[2]
-    result = subprocess.run([sys.executable, str(root/'retrieval/tool.py'), 'prepare', '--url', PUBLISHER,
+    result = subprocess.run([sys.executable, str(root.parent/'agents/retrieval/tool.py'), 'prepare', '--url', PUBLISHER,
         '--inbox', str(world.inbox), '--cache-dir', str(world.http.cache_dir), '--offline'],
         cwd=root/'screening', capture_output=True, text=True, check=True)
     report = json.loads(result.stdout)

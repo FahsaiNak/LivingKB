@@ -53,7 +53,7 @@ def test_complete_long_table_and_cell_provenance(extraction_case):
 
 
 @pytest.mark.parametrize('change', ['missing_essential', 'invented_constant', 'bad_time', 'bad_number',
-                                     'unverified', 'mapping_mismatch', 'duplicate', 'malformed', 'namespace', 'missing_doi'])
+                                     'unverified', 'mapping_mismatch', 'malformed', 'namespace', 'missing_doi'])
 def test_extraction_blocks_unsupported_or_ambiguous_data(extraction_case, change):
     root, bundle, plan, record = extraction_case
     existing = []
@@ -240,3 +240,216 @@ def test_sample_time_identity_compares_numeric_days(extraction_case):
     existing[0]['TimeDays'] = '0.0'
     result = extract(ExtractionPlan.model_validate(plan), bundle, root, PAPER, record, existing, allow_existing=True)
     assert len(result['rows']) == 2
+
+
+def test_rds_data_frame_extracts_like_a_csv(extraction_case, tmp_path):
+    import pandas as pd
+    pyreadr = pytest.importorskip('pyreadr')
+    root, bundle, plan, record = extraction_case
+    path = root / 'data.rds'
+    pyreadr.write_rds(str(path), pd.DataFrame({'id': ['a', 'a', 'b', 'b'], 'hours': [0, 24, 0, 24],
+                                               'load': [12, 15, 22, 25]}))
+    raw = path.read_bytes()
+    bundle['artifacts'][0].update(path=path.name, sha256=hashlib.sha256(raw).hexdigest())
+    plan['artifact_sha256'] = bundle['artifacts'][0]['sha256']
+    result = run((root, bundle, plan, record))
+    assert [r['BiomarkerQuantity'] for r in result['rows']] == ['12', '15', '22', '25']
+    assert [r['TimeDays'] for r in result['rows']] == ['0', '1', '0', '1']
+
+
+
+def _rewrite(case, raw):
+    root, bundle, plan, record = case
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    return case
+
+
+def test_same_time_repeat_tests_are_kept_with_sequence_sample_ids(extraction_case):
+    case = _rewrite(extraction_case, b'id,hours,load\na,0,12\na,0,13\na,24,15\nb,0,22\nb,24,25\nb,48,26\n')
+    result = run(case)
+    a0 = [r for r in result['rows'] if r['IndivID'] == 'a' and r['TimeDays'] == '0']
+    assert [r['BiomarkerQuantity'] for r in a0] == ['12', '13'] and [r['SampleID'] for r in a0] == ['a_0_0_1', 'a_0_0_2']
+    assert a0[1]['GlobalSampleID'] == 'Test2026_a_0_0_2'
+    assert all(r['SampleID'] == '' for r in result['rows'] if r not in a0)
+    assert any('repeated same-time tests' in w for w in result['report'].get('warnings', []))
+
+
+def test_mostly_repeated_keys_still_block_as_a_likely_mapping_error(extraction_case):
+    case = _rewrite(extraction_case, b'id,hours,load\na,0,12\na,0,13\na,0,14\nb,0,22\nb,0,25\n')
+    with pytest.raises(ValueError, match='too many same-time repeats'):
+        run(case)
+
+
+
+def test_days_from_a_date_index_header_is_accepted_with_review_warnings(extraction_case):
+    root, bundle, plan, record = _rewrite(extraction_case, b'id,TestDateIndex,load\na,0,12\na,1,15\nb,0,22\nb,2,25\n')
+    record['data_access']['sources'][0]['columns'] = bundle['artifacts'][0]['source']['columns'] = \
+        {'individual_id': 'id', 'time': 'TestDateIndex', 'measurement': 'load'}
+    plan['fields']['TimeDays'] = {'column': 'TestDateIndex'}
+    plan.update(time_unit='days', time_anchor='unstated', time_quote='TestDateIndex', time_quote_source='table_header')
+    result = run((root, bundle, plan, record))
+    assert [r['TimeDays'] for r in result['rows']] == ['0', '1', '0', '2']
+    warnings = ' '.join(result['report']['warnings'])
+    assert "inferred from the time column header 'TestDateIndex'" in warnings and 'reference event not stated' in warnings
+
+
+
+def test_exact_copy_of_a_numbered_repeat_collapses_into_it(extraction_case):
+    case = _rewrite(extraction_case, b'id,hours,load\na,0,40\na,0,39\na,0,40\na,24,15\nb,0,22\nb,24,25\nb,48,26\n')
+    result = run(case)
+    a0 = [r for r in result['rows'] if r['IndivID'] == 'a' and r['TimeDays'] == '0']
+    assert [(r['SampleID'], r['BiomarkerQuantity']) for r in a0] == [('a_0_0_1', '40'), ('a_0_0_2', '39')]
+    first = result['rows'].index(a0[0])
+    assert result['provenance'][first]['BiomarkerQuantity'].get('duplicate_source_rows') == [4]
+
+
+def test_day_offset_values_justify_days_for_a_plain_time_header(extraction_case):
+    root, bundle, plan, record = _rewrite(extraction_case, b'id,t,load\na,-7,40\na,0,25\na,5,19\nb,-2,40\nb,3,22\nb,9,30\n')
+    record['data_access']['sources'][0]['columns'] = bundle['artifacts'][0]['source']['columns'] = \
+        {'individual_id': 'id', 'time': 't', 'measurement': 'load'}
+    plan['fields']['TimeDays'] = {'column': 't'}
+    plan.update(time_unit='days', time_anchor='unstated', time_quote='t', time_quote_source='table_header')
+    result = run((root, bundle, plan, record))
+    assert [r['TimeDays'] for r in result['rows']] == ['-7', '0', '5', '-2', '3', '9']
+    assert "inferred from day-offset values in 't'" in ' '.join(result['report']['warnings'])
+
+
+def test_hours_or_ordinals_are_not_day_offsets():
+    from agent.extraction import looks_like_day_offsets
+    header = ['id', 't']
+    assert looks_like_day_offsets(header, [['a', '-15'], ['a', '0'], ['a', '32']], 't')
+    assert not looks_like_day_offsets(header, [['a', '0.5'], ['a', '1.25'], ['a', '2.75']], 't')      # fractional
+    assert not looks_like_day_offsets(header, [['a', '0'], ['a', '600'], ['a', '1200']], 't')         # hours-like range
+    assert not looks_like_day_offsets(header, [['a', '1'], ['a', '1'], ['a', '2']], 't')              # too few distinct
+
+
+def test_unchanged_column_drops_an_unrelated_quote():
+    from agent.ingestion_models import FieldBinding
+    shifted = 'For each person, the points were shifted horizontally so that the peak sits at day 0.'
+    assert FieldBinding(column='TestDateIndex', quote=shifted).quote == ''
+    assert FieldBinding(column='PersonID', quote='PersonID').quote == 'PersonID'
+    # a conversion keeps its evidence quote
+    assert FieldBinding(column='Time', quote=shifted, scale='24').quote == shifted
+
+
+def test_labelled_replicates_may_be_most_rows(extraction_case):
+    root, bundle, plan, record = extraction_case
+    raw = (b'id,hours,load,replicate\n'
+           b'a,0,12,Right_1\na,0,13,Left_1\na,24,9,Right_1\na,24,8,Left_1\n'
+           b'b,0,22,Right_1\nb,0,21,Left_1\n')
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    result = run(extraction_case)
+    assert len(result['rows']) == 6
+    assert any("'replicate'" in w for w in result['report'].get('warnings', []))
+
+
+def test_gene_target_and_swab_method_columns_separate_rows(extraction_case):
+    root, bundle, plan, record = extraction_case
+    raw = (b'id,hours,load,ct_type,swab_type\n'
+           b'a,0,30,ct_value,Dry\na,0,31,ct_n_gene,Dry\na,0,29,ct_value,VTM\na,24,25,ct_value,Dry\n')
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    plan['fields']['AssayTargets'] = {'column': 'ct_type'}
+    plan['fields']['SampleMethod'] = {'column': 'swab_type'}
+    rows = run(extraction_case)['rows']
+    assert len(rows) == 4 and not any(r.get('SampleID') for r in rows)
+    assert {r['AssayTargets'] for r in rows} == {'ct_value', 'ct_n_gene'} and {r['SampleMethod'] for r in rows} == {'Dry', 'VTM'}
+
+
+def _with_paper(case, extra):
+    root, bundle, plan, record = case
+    paper = PAPER + ' ' + extra
+    bundle['paper']['sha256'] = hashlib.sha256(paper.encode()).hexdigest()
+    for binding in plan['fields'].values():
+        if binding.get('quote') == PAPER:
+            binding['quote'] = paper
+    plan['time_quote'] = paper
+    return paper
+
+
+def _table(case, raw):
+    root, bundle, plan, record = case
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+
+
+def test_not_detected_is_below_lod_at_the_papers_stated_lod(extraction_case):
+    root, bundle, plan, record = extraction_case
+    paper = _with_paper(extraction_case, 'High-sensitivity tests have LOD values of ~100 to 1000 copies/mL. '
+                                         'The assay workflow LOD of 1,000 copies/mL was established.')
+    _table(extraction_case, b'id,hours,load\na,0,Not Detected\na,24,15000\nb,0,Indeterminate\nb,24,25000\n')
+    result = extract(ExtractionPlan.model_validate(plan), bundle, root, paper, record, [])
+    rows = {(r['IndivID'], r['TimeDays']): r for r in result['rows']}
+    nd = next(r for r in result['rows'] if r['BelowLOD'] == 'true')
+    assert (nd['BiomarkerQuantity'], nd['LOD_max']) == ('1000', '1000')
+    assert len(result['rows']) == 3   # the indeterminate cell is skipped
+    assert any('not detected' in w for w in result['report']['warnings'])
+    assert any("'Indeterminate'" in w and 'skipped' in w for w in result['report']['warnings'])
+
+
+def test_not_detected_without_a_stated_lod_is_an_error(extraction_case):
+    _table(extraction_case, b'id,hours,load\na,0,Not Detected\na,24,15000\nb,0,22\nb,24,25\n')
+    with pytest.raises(ValueError, match='states no single detection limit'):
+        run(extraction_case)
+
+
+def test_time_header_states_the_unit():
+    from agent.extraction import header_names_unit
+    assert header_names_unit('day', 'days') and header_names_unit('Days Post-Enrollment', 'days')
+    assert header_names_unit('hpi', 'hours') and not header_names_unit('day', 'hours')
+    assert not header_names_unit('TestDateIndex', 'days')   # handled, with a warning, by unit_from_date_header
+
+
+def test_serotype_or_variant_column_states_the_pathogen_subtype():
+    from agent.extraction import metadata_columns
+    assert metadata_columns('PathogenSubtype', ['Study', 'Code', 'Serotype', 'vir']) == ['Serotype']
+    assert metadata_columns('PathogenSubtype', ['ID', 'Variant', 'Variant_Imputed']) == ['Variant']
+
+
+def test_paper_calibration_per_cycle_variable():
+    from agent.extraction import cycle_variable, stated_calibration
+    paper = ('This leads to the following formula for the relationship between CN values and viral genome load: '
+             'log10V=11.35−0.25CN where V and CN denote the load. Similarly for saliva: log10V=14.24−0.28Ct here.')
+    assert cycle_variable('Nasal_CN') == 'CN' and cycle_variable('Saliva_Ct') == 'CT'
+    intercept, slope, quote = stated_calibration(paper, 'CN')
+    assert (intercept, slope) == ('11.35', '-0.25') and 'CN values' in quote
+    assert stated_calibration(paper, 'CT')[:2] == ('14.24', '-0.28')
+    assert stated_calibration(paper, 'CQ') is None
+
+
+def test_cn_is_a_ct_unit():
+    from agent.extraction import canonical_value
+    assert canonical_value('Units', 'CN') == 'Ct'
+
+
+def test_repeat_ids_differ_for_different_per_row_sources(extraction_case):
+    root, bundle, plan, record = extraction_case
+    raw = (b'id,hours,load,site\n'
+           b'a,0,12,left\na,0,13,left\na,0,14,right\na,0,15,right\nb,0,20,left\nb,24,21,left\n'
+           b'b,48,22,left\nb,72,23,left\nc,0,30,left\nc,24,31,left\nc,48,32,left\nc,72,33,left\n')
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    plan['fields']['SampleSource'] = {'column': 'site'}
+    rows = run(extraction_case)['rows']
+    ids = [r['SampleID'] for r in rows if r['SampleID']]
+    assert len(ids) == len(set(ids)) == 4 and any('_left_' in i for i in ids) and any('_right_' in i for i in ids)
+
+
+def test_time_labels():
+    from agent.extraction import time_label
+    assert time_label('1 DPI', 'days') == '1' and time_label('Day 3', 'days') == '3'
+    assert time_label('D-2', 'days') == '-2' and time_label('12 hpi', 'hours') == '12'
+    assert time_label('Pre-challenge', 'days') is None and time_label('12 hpi', 'days') is None
+
+
+def test_labelled_times_are_read_and_unparsable_ones_listed(extraction_case):
+    root, bundle, plan, record = extraction_case
+    raw = b'id,hours,load\na,0 hpi,12\na,24 hpi,15\nb,Pre-challenge,20\nb,0 hpi,22\nb,24 hpi,25\n'
+    (root / 'data.csv').write_bytes(raw)
+    bundle['artifacts'][0]['sha256'] = plan['artifact_sha256'] = hashlib.sha256(raw).hexdigest()
+    result = run(extraction_case)
+    assert len(result['rows']) == 4
+    warnings = result['report'].get('warnings', [])
+    assert any('time labels read as hours' in w for w in warnings) and any("'Pre-challenge'" in w for w in warnings)

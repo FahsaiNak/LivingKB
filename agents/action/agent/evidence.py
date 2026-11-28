@@ -1,45 +1,24 @@
 """Bounded exact excerpts and schema-governed vocabulary; never fabricated quotes."""
 import re
-from functools import lru_cache
-
-from agent.columns import load_schema
 from agent import settings
-from KB.opkc.interpretation import contextual_only, contradictions, exact
+from agents.common.interpretation import contextual_only, contradictions, exact
 
 
-def _text(value):
-    return value.casefold().translate(str.maketrans({'–': '-', '−': '-', '‑': '-'}))
-
-
-def _pattern(term):
-    return r'(?<!\w)' + ''.join('[-–−‑]' if c in '-–−‑' else re.escape(c) for c in term) + r'(?!\w)'
-
-
-@lru_cache(maxsize=8)
-def _aliases(path,mtime,size):
-    return load_schema()['ingestion_policy'].get('semantic_aliases',{})
+from agents.common import vocabulary
+from agents.common.vocabulary import _pattern  # noqa: F401  (used by semantic_options)
 
 
 def aliases():
-    path=settings.schema_path();stat=path.stat()
-    return _aliases(str(path.resolve()),stat.st_mtime_ns,stat.st_size)
+    """Aliases of the configured target schema (OPKC_SCHEMA_PATH may select a custom one)."""
+    return vocabulary.semantic_aliases(settings.schema_path())
 
 
-def supporting_term(field, value, quote):
-    values = aliases().get(field,{})
-    for term in [value, *values.get(value, [])]:
-        match = re.search(_pattern(term), quote, re.I)
-        if match:
-            return quote[match.start():match.end()]
-    return None
+def supporting_term(field, value, quote, bound=None):
+    return vocabulary.supporting_term(field, value, quote, aliases(), bound=bound)
 
 
 def canonical_value(field, value):
-    values = aliases().get(field,{})
-    for canonical, terms in values.items():
-        if _text(value) in {_text(t) for t in [canonical, *terms]}:
-            return canonical
-    return value
+    return vocabulary.canonical_value(field, value, aliases())
 
 
 def semantic_options(paper, source=None, review=None):
@@ -82,6 +61,11 @@ def time_options(paper, columns=None):
     if declared:
         return [{'time_unit':declared[1].lower().rstrip('s')+'s','time_anchor':declared[2].replace('_',' '),
                  'time_quote':column,'time_quote_source':'table_header','time_evidence_index':0}]
+    from agents.common.interpretation import header_time_basis
+    if header_time_basis(column):   # 't_since_first_pos' -> days since first positive test
+        unit, anchor = header_time_basis(column)
+        return [{'time_unit':unit,'time_anchor':anchor,'time_quote':column,'time_quote_source':'table_header',
+                 'time_evidence_index':0}]
     pattern = r'(?i)(?<![a-z])(days?|hours?|weeks?|minutes?|seconds?)\s+(since|after|from|relative to)\s+([^\n.]{4,100})'
     options = []
     for match in re.finditer(pattern, paper):
@@ -98,7 +82,23 @@ def time_options(paper, columns=None):
     observed_axes = [o for o in options if re.search(r'(?i)\bsince\b', o['time_quote'])
                      and not re.search(r'(?i)predict|model|estimate', o['time_quote'])]
     selected = observed_axes or options
+    # Only phrases about sampling or infection can anchor a time column; vaccine-dose timing cannot,
+    # unless the column itself is about doses.
+    dosing_column = bool(_DOSING_TIME.search(column.replace('_', ' ')))
+    selected = [o for o in selected if _SAMPLING_TIME.search(o['time_quote'])
+                and (dosing_column or not _DOSING_TIME.search(o['time_quote']))]
+    if column:
+        # Fallback: the paper never says what this column counts from; record that instead of guessing.
+        from agents.common.interpretation import UNSTATED_ANCHOR
+        selected.append({'time_unit': 'days', 'time_anchor': UNSTATED_ANCHOR, 'time_quote': column,
+                         'time_quote_source': 'table_header'})
     return [{**o, 'time_evidence_index': i} for i, o in enumerate(selected)]
+
+
+_SAMPLING_TIME = re.compile(r'(?i)\b(?:test\w*|swab\w*|sampl\w*|specimen\w*|positive|symptom\w*|onset|infect\w*|'
+                            r'inoculat\w*|challeng\w*|exposure|enrol\w*|admission|diagnos\w*|detect\w*|peak|'
+                            r'lowest|highest|minimum|maximum|nadir|viral|load|ct|cn|titr?e)\b')
+_DOSING_TIME = re.compile(r'(?i)\b(?:dose|doses|vaccin\w*|boost\w*|immuni[sz]\w*)\b')
 
 
 def identifier_options(paper):
