@@ -52,7 +52,8 @@
     "reasoning": "off",
     "max_rows_per_target": 1000,
     "max_tool_steps": 8,
-    "max_attempts": 3
+    "max_attempts": 3,
+    "auto_recruit": false
   },
   "retrieval": {
     "max_datasets": 256,

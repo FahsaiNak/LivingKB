@@ -7,9 +7,13 @@ particular mapping or mutation correct.
 
 Actions:
 - recruit: add new source observations. An empty KB is a valid recruitment target.
+  Only recruit a paper that is NOT already represented in the KB.
 - revise: correct existing observations using supported source values.
 - no_action: observations are already represented correctly, or explain precisely
   which unresolved issue prevents a supported change. Never fabricate a correction.
+  Default to no_action when this paper is ALREADY represented: the KB already holds
+  rows for its DOI/StudyID, the screening label is DAI (data already in KB), or the
+  corpus marks it as already digested. Recruiting it again would duplicate the data.
 - retire/schema_gap: manual policy/migration recommendations; no automatic writes.
 
 For automatic recruit/revise, supply extraction_plan. Python reads the complete

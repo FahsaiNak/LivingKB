@@ -510,8 +510,24 @@ def route_after_verification(state: AgentState):
         # A clean no_action needs no human; anything surprising still does.
         if proposal.action == "no_action" and not validation.warnings:
             return "no_change"
+        if _auto_recruit_ready(state):
+            return "apply"
         return "human_review"
     return "failed" if state.get('repeated_proposal') or _out_of_attempts(state) else "retry_verification"
+
+
+def _auto_recruit_ready(state: AgentState) -> bool:
+    """A verified recruit that the auto-recruit option may apply without a human pause:
+    the option is on, the action is recruit, a complete validated row diff exists, nothing was
+    flagged for review, and the paper is not already represented in the KB. Validation already
+    blocks a recruit of a represented paper; this is a final guard before an unattended write."""
+    from agent.checks import already_in_kb_reasons
+    proposal, validation = state["proposal"], state["validation"]
+    if not state.get("auto_recruit") or proposal.action != "recruit":
+        return False
+    if validation.warnings or not state.get("application_plan"):
+        return False
+    return not already_in_kb_reasons(proposal, state.get("screening"))
 
 
 def retry_verification_node(state: AgentState):
@@ -642,11 +658,16 @@ def apply_node(state: AgentState):
     path = _save_proposal(state, "approved")
     if state["proposal"].action == "no_action":
         return {"status": "no_change", "proposal_path": path}
+    # Auto-recruit reaches here without the human_review pause, so it never set approval_hash;
+    # derive it from the validated plan the same way the human path does.
+    approval_hash = state.get('approval_hash')
+    if approval_hash is None and state.get('application_plan'):
+        approval_hash = application.digest(state['application_plan'])
     try:
-        if not state.get('application_plan') or not state.get('approval_hash'):
+        if not state.get('application_plan') or not approval_hash:
             raise ValueError('No complete validated row diff; approved recommendation requires manual handling')
         receipt = apply_proposal(state["proposal"], approved_plan=state['application_plan'],
-            approval_hash=state['approval_hash'], application_id=state['application_id'])
+            approval_hash=approval_hash, application_id=state['application_id'])
     except (ValueError, OSError) as e:
         return {"status": "approved_manual", "failure": [str(e)], "proposal_path": path}
     return {"status": "applied", "proposal_path": path, 'receipt_path': receipt['receipt_path']}

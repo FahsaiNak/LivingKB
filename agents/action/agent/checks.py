@@ -172,6 +172,39 @@ def _value_rule_errors(changes, columns):
     return errors, warnings
 
 
+def already_in_kb_reasons(proposal, record=None):
+    """Why this paper's observations are already represented in the KB, as human-readable reasons.
+
+    A non-empty result means a fresh recruit would duplicate existing data, so the supported
+    recommendation defaults to no_action. Checks three independent signals:
+      - duplicate rows already stored under this DOI / StudyID,
+      - a DAI ('data already in KB') screening label,
+      - the retrieval/screening corpus marking this DOI as already digested.
+    Returns [] for a paper with no prior representation (the normal recruit case).
+    """
+    reasons = []
+    if proposal.source_doi or proposal.study_id:
+        n = count_duplicates(doi=proposal.source_doi, study_id=proposal.study_id)
+        if n:
+            reasons.append(f"the KB already holds {n} row(s) for this DOI/StudyID.")
+    doi = None
+    if record:
+        if record.get("label", {}).get("status") == "DAI":
+            reasons.append("the screening label is DAI (data already in KB).")
+        doi = (record.get("paper") or {}).get("doi")
+    doi = doi or proposal.source_doi
+    if doi:
+        try:
+            info = corpus.lookup(doi)
+        except Exception:
+            info = {}
+        if info.get("known") and info.get("already_in_kb"):
+            study = f", study_id {info['study_id']!r}" if info.get("study_id") else ""
+            reasons.append(f"the corpus marks {doi} as already represented "
+                           f"(status {info.get('corpus_status')}{study}).")
+    return reasons
+
+
 def validate(proposal, paper_text, record=None):
     revisions = getattr(proposal, 'row_revisions', [])
     if revisions:
@@ -288,18 +321,23 @@ def validate(proposal, paper_text, record=None):
                                       f"Propose a different value the paper supports, drop this change, "
                                       f"or use no_action if the KB is already correct.")
 
-    # ---- cross-checks against the screener (warnings only)
-    if proposal.action == "recruit" and (proposal.source_doi or proposal.study_id):
-        n = count_duplicates(doi=proposal.source_doi, study_id=proposal.study_id)
-        if n:
-            warnings.append(f"RECRUIT, but the KB already has {n} row(s) for this "
-                            f"DOI/StudyID. Check for duplicates.")
+    # ---- a recruit for a paper already represented in the KB must default to no_action.
+    # Duplicate rows for this DOI/StudyID, a DAI screening label, or a corpus "already in KB"
+    # status all mean the observations already exist. Recruiting them again would duplicate
+    # the data, so this is an ERROR that steers the next attempt to no_action (or a supported
+    # revise), not merely a warning.
+    if proposal.action == "recruit":
+        for reason in already_in_kb_reasons(proposal, record):
+            errors.append(
+                f"RECRUIT rejected: {reason} Default to no_action (the observations are already "
+                f"represented), or propose a revise only for a value the paper reports DIFFERENTLY "
+                f"from the KB.")
+
+    # ---- remaining cross-checks against the screener (warnings only)
     if record:
         label = record["label"]["status"]
         if label == "DE" and proposal.action in ("revise", "retire"):
             warnings.append(f"Screening label is DE (new data) but action is {proposal.action}.")
-        if label == "DAI" and proposal.action == "recruit":
-            warnings.append("Screening label is DAI (already in KB) but action is recruit.")
         if label == "DE" and proposal.action == "no_action":
             warnings.append("Screening label is DE (new data) but action is no_action.")
         match = record.get("kb_match")
@@ -307,17 +345,5 @@ def validate(proposal, paper_text, record=None):
             if select({"StudyID": match["study_id"]}, limit=0)[0] == 0:
                 warnings.append(f"Screening matched KB study {match['study_id']}, but the OPKC CSV has "
                                 f"no rows for it. The screener's KB index and the OPKC CSV disagree.")
-
-    # ---- cross-check against the wider corpus (retrieval + screening reference data)
-    doi = (record.get("paper") or {}).get("doi") if record else None
-    doi = doi or proposal.source_doi
-    if doi:
-        info = corpus.lookup(doi)
-        if info.get("known") and info.get("already_in_kb") and proposal.action == "recruit":
-            warnings.append(
-                f"Corpus reference marks {doi} as already represented in the KB "
-                f"(status {info.get('corpus_status')}"
-                + (f", study_id {info['study_id']!r}" if info.get("study_id") else "")
-                + "). A recruit would duplicate it; prefer revise or no_action.")
 
     return list(dict.fromkeys(errors)), warnings

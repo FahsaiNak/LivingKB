@@ -16,6 +16,9 @@ class AgentState(TypedDict, total=False):
     paper_path: str
     source_mapping_id: str | None
     paper_text: str
+    # When true, a verified recruit of a paper NOT already in the KB is applied without the
+    # human approval pause. Already-represented papers (duplicate data / DAI) never recruit.
+    auto_recruit: bool
 
     # Upstream screening hand-off (all optional: standalone runs have none)
     screening: dict | None          # the screening record, as written by the screener

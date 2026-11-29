@@ -35,6 +35,16 @@ Source-backed `recruit` and `revise` plans can be applied after approval.
 Ambiguous mappings, duplicate observations and publication-lineage issues become
 explicit recovery tasks.
 
+A paper already represented in the KB defaults to `no_action`: a `recruit` is
+rejected when the KB already holds rows for the paper's DOI/StudyID, the screening
+label is `DAI` (data already in KB), or the corpus marks it as already digested, so
+the data is never duplicated. With the **auto-recruit** option on, a verified
+`recruit` of a paper that is *not* already represented is applied without the human
+approval pause (anything with warnings, or any `revise`/`retire`, still pauses). It
+is off by default: set `action.auto_recruit` in configuration, `KB_AUTO_RECRUIT=1`,
+or pass `--auto-recruit` to `run-screened`/`run` (and `--no-auto-recruit` to force it
+off for one run).
+
 ## Execute
 
 After [setup](../../README.md#setup) and a completed screening run, use

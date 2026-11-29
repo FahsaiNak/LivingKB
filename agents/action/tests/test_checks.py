@@ -119,14 +119,19 @@ def test_a_tool_call_id_in_evidence_ids_is_linked_not_rejected(kb):
     assert any("locator-0-2" in e for e in run(errored)[0])    # tool call errored upstream: not usable
 
 
-def test_recruit_duplicate_warning(kb):
+def test_recruit_for_a_doi_already_in_the_kb_is_rejected(kb):
+    """A paper whose DOI already has rows cannot recruit again; it must default to no_action."""
     p = prop("recruit", evidence=[ev("e2", tool="locator-0-1")],
              changes=[ch("Load", None, "1", ["e2"])], source_doi="10.0000/p1")
-    assert any("already has 2 row" in w for w in run(p)[1])
+    errors = run(p)[0]
+    assert any("already holds 2 row" in e and "no_action" in e for e in errors)
 
 
-def test_dai_recruit_and_standalone(kb):
+def test_dai_recruit_rejected_and_no_action_clean(kb):
     dai = make_record("p2", "DAI")
     p = prop("recruit", evidence=[ev("e2", tool="locator-0-1")], changes=[ch("Load", None, "1", ["e2"])])
-    assert any("DAI" in w for w in run(p, dai)[1])
+    errors = run(p, dai)[0]
+    assert any("DAI" in e and "no_action" in e for e in errors)
+    # The default no_action recommendation for an already-represented paper is clean.
     assert checks.validate(prop("no_action"), PAPER, None) == ([], [])
+    assert checks.validate(prop("no_action"), PAPER, dai) == ([], [])
