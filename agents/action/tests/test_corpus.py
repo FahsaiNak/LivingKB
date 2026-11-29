@@ -67,8 +67,8 @@ def test_missing_corpus_dir_degrades_to_unknown(monkeypatch):
     corpus._load.cache_clear()
 
 
-def test_validate_warns_when_recruiting_a_paper_the_corpus_has(corpus_dir, kb):
-    """A recruit of a DOI the corpus marks DIGESTED earns a duplicate warning."""
+def test_validate_rejects_recruiting_a_paper_the_corpus_has(corpus_dir, kb):
+    """A recruit of a DOI the corpus marks DIGESTED is rejected and steered to no_action."""
     from types import SimpleNamespace as NS
     from agent import checks
     ev = NS(evidence_id="e1", claim="c", quote="Viral load was measured daily by RT-PCR in 40 participants.",
@@ -78,8 +78,8 @@ def test_validate_warns_when_recruiting_a_paper_the_corpus_has(corpus_dir, kb):
                   source_doi="10.1/digested", study_id=None)
     record = {"label": {"status": "DE"}, "paper": {"doi": "10.1/digested"}}
     from conftest import PAPER
-    _, warnings = checks.validate(proposal, PAPER, record)
-    assert any("already represented in the KB" in w and "Doe2022" in w for w in warnings)
+    errors, _ = checks.validate(proposal, PAPER, record)
+    assert any("already represented" in e and "Doe2022" in e and "no_action" in e for e in errors)
 
 
 def test_lookup_corpus_tool_uses_the_paper_under_review(corpus_dir):

@@ -426,7 +426,8 @@ def _finish(result, thread_id):
               f"\n  python run_maintenance.py reject {thread_id}")
 
 
-def run_screened(screening_dir, key, allow_demo=False, interactive=False, source_mapping_id=None, retry_failed=False):
+def run_screened(screening_dir, key, allow_demo=False, interactive=False, source_mapping_id=None,
+                 retry_failed=False, auto_recruit=None):
     item = intake.load_intake(screening_dir, key, allow_demo, retry_failed, stream=source_mapping_id)
     if item.handoff:
         from agent.planning import prefer_offset_time
@@ -435,6 +436,7 @@ def run_screened(screening_dir, key, allow_demo=False, interactive=False, source
     config = _config(thread_id)
     state = {
         'source_mapping_id':source_mapping_id,
+        "auto_recruit": settings.auto_recruit() if auto_recruit is None else auto_recruit,
         "paper_path": str(item.record_path.resolve()),
         "paper_text": item.paper_text,
         "handoff": item.handoff, "source_verified": item.source_verified,
@@ -482,16 +484,17 @@ def record_configuration(reports, configuration, thread_id):
     return path
 
 
-def run_standalone(paper_path, interactive=False):
+def run_standalone(paper_path, interactive=False, auto_recruit=None):
     p = Path(paper_path)
     if p.suffix.lower() == ".json":
         # Screening JSON must pass intake; rejected records are never paper text.
-        return run_screened(str(p.parent), p.name, interactive=interactive)
+        return run_screened(str(p.parent), p.name, interactive=interactive, auto_recruit=auto_recruit)
     thread_id = _new_thread(p.stem)
     config = _config(thread_id)
     result = graph.invoke({
         "paper_path": str(paper_path), "paper_text": p.read_bytes().decode("utf-8"),
         "source_verified": True, "paper_source_path": str(p.resolve()),
+        "auto_recruit": settings.auto_recruit() if auto_recruit is None else auto_recruit,
         'workflow_configuration':settings.effective_config(),
         "attempt": 0, "max_attempts": runtime.load()['action']['max_attempts'], "agent_feedback": [], "status": "running",
     }, config)
@@ -540,10 +543,16 @@ def main():
                         'each as its own proposal')
     r.add_argument('--retry-failed', action='store_true',
                    help='re-run a paper whose last action attempt failed (a failed attempt changed nothing in the KB)')
+    r.add_argument('--auto-recruit', action=argparse.BooleanOptionalAction, default=settings.auto_recruit(),
+                   help='automatically add (recruit) a verified paper that is NOT already in the KB, without the '
+                        'human approval pause; a paper already represented (duplicate data or a DAI label) stays '
+                        'no_action. Default from config action.auto_recruit / $KB_AUTO_RECRUIT.')
 
     s = sub.add_parser("run")
     s.add_argument("paper")
     s.add_argument('--interactive',action=argparse.BooleanOptionalAction,default=runtime.load()['execution']['interactive'])
+    s.add_argument('--auto-recruit', action=argparse.BooleanOptionalAction, default=settings.auto_recruit(),
+                   help='automatically add (recruit) a paper not already in the KB, without the human approval pause')
 
     sub.add_parser("approve").add_argument("thread_id")
     review_parser = sub.add_parser("review", help="write a human-readable <proposal>.review.md for a saved proposal")
@@ -587,17 +596,18 @@ def main():
         else:
             ap.error("give a KEY or --all")
         for key in keys:
-            result = run_screened(a.screening_dir, key, a.allow_demo, a.interactive, a.source_mapping_id, a.retry_failed)
+            result = run_screened(a.screening_dir, key, a.allow_demo, a.interactive, a.source_mapping_id,
+                                  a.retry_failed, a.auto_recruit)
             if a.all_streams:
                 for other in ((result or {}).get('planning_context') or {}).get('other_sources') or []:
                     print(f"\n===== next stream {other.get('source_mapping_id', '')[:12]} of {key}")
                     try:
                         run_screened(a.screening_dir, key, a.allow_demo, a.interactive,
-                                     other['source_mapping_id'], a.retry_failed)
+                                     other['source_mapping_id'], a.retry_failed, a.auto_recruit)
                     except ValueError as exc:   # e.g. this stream is already pending review
                         print('skipped:', exc)
     elif a.command == "run":
-        run_standalone(a.paper, a.interactive)
+        run_standalone(a.paper, a.interactive, a.auto_recruit)
     elif a.command == "review":
         print('Review summary:', write_review(a.proposal, a.thread_id, screening_dir=a.screening_dir,
                                               paper_key=a.paper_key))

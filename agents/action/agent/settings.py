@@ -157,6 +157,16 @@ def reasoning():
     return None if os.environ.get("KB_REASONING", runtime.load()["action"]["reasoning"]).lower() in ("default", "on", "auto") else False
 
 
+def auto_recruit() -> bool:
+    """Whether a verified recruit of a NOT-yet-represented paper may be applied without the
+    human approval pause. Off by default (every KB write still needs a person). Set via
+    config action.auto_recruit or the KB_AUTO_RECRUIT environment variable (1/true/on)."""
+    env = os.environ.get("KB_AUTO_RECRUIT")
+    if env is not None:
+        return env.strip().lower() in ("1", "true", "on", "yes")
+    return bool(runtime.load()["action"].get("auto_recruit", False))
+
+
 def effective_config():
     """Serializable run settings; credential values are deliberately excluded."""
     config = runtime.load()['action']
@@ -165,4 +175,5 @@ def effective_config():
             'base_url':base_url(), 'verifier_base_url':base_url('verifier'),
             'num_ctx':num_ctx(), 'num_predict':num_predict(),
             'max_rows_per_target':max_rows_per_target(),
-            'reasoning':os.environ.get('KB_REASONING',config['reasoning'])}
+            'reasoning':os.environ.get('KB_REASONING',config['reasoning']),
+            'auto_recruit':auto_recruit()}

@@ -212,16 +212,17 @@ def test_p1_rejects_a_fabricated_quote_and_a_made_up_tool_id(screener_output, op
     assert sum("not verifiable" in e for e in errors) == 2
 
 
-def test_p4_recruit_is_flagged_because_the_study_is_already_in_the_kb(screener_output, opkc_kb):
+def test_p4_recruit_is_rejected_because_the_study_is_already_in_the_kb(screener_output, opkc_kb):
     rec = helpers.record(screener_output, "p4")
     links = intake.proposal_links(rec)                          # what the graph stamps on the proposal
     p = _prop("recruit", [_ev("e1", helpers.quotes(rec)[0])],
               changes=[_ch("Pathogen", None, "SARS-CoV-2", ["e1"])],
               source_doi=links["source_doi"], study_id=links["study_id"])
-    errors, warnings = _validate(screener_output, "p4", p)
-    assert errors == []
-    assert any("DAI" in w for w in warnings)
-    assert any("already has 3 row" in w for w in warnings)      # found via study_id, not the preprint DOI
+    errors, _ = _validate(screener_output, "p4", p)
+    # Already represented (DAI label and rows under the matched study): recruit is rejected
+    # and steered to no_action, so the data is not duplicated.
+    assert any("DAI" in e and "no_action" in e for e in errors)
+    assert any("already holds 3 row" in e for e in errors)      # found via study_id, not the preprint DOI
 
 
 def test_p4_revise_of_an_existing_row_validates_against_the_live_kb(screener_output, opkc_kb):
