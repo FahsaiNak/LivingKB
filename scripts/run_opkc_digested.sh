@@ -1,0 +1,25 @@
+#!/bin/bash
+# Run the ACTION stage over a whole folder of already-digested (screened) papers, then diff
+# the resulting KB against the authoritative baseline CSV.
+#
+# This is the folder-level counterpart to scripts/run_opkc_paper.sh (which runs retrieval +
+# screening + action on ONE paper). Here retrieval and screening are already done: the input is
+# a subfolder of completed screening records, e.g. desk/runs/11-28/opkc_digested.
+#
+# All the real work is in scripts/run_opkc_digested.py; this wrapper just forwards to it with the
+# repo's venv python, matching the run_opkc_paper.sh convention.
+#
+# Usage (from anywhere):
+#   scripts/run_opkc_digested.sh                                   # defaults: 11-28/opkc_digested
+#   scripts/run_opkc_digested.sh --source desk/runs/<run>/opkc_digested --run-name my_rerun --auto-recruit
+#   scripts/run_opkc_digested.sh --in-place --keep-kb --no-reset   # act on the source as-is
+#
+# The diff is written to KB/opkc-og/<run-name>.diff. See the Python script's --help for options.
+
+set -euo pipefail
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PY="${PY:-$REPO/.venv/bin/python}"
+[[ -x "$PY" ]] || PY="$REPO/.venv/Scripts/python.exe"
+[[ -x "$PY" ]] || { echo "ERROR: no Python at $REPO/.venv (set PY=/path/to/python)" >&2; exit 1; }
+
+exec "$PY" "$REPO/scripts/run_opkc_digested.py" "$@"
