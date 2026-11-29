@@ -52,8 +52,17 @@ def log(msg):
     print(f"[{dt.datetime.now():%H:%M:%S}] {msg}", flush=True)
 
 
+# The interpreter used for the action/diff subprocesses. Overridable with --python so a batch
+# job (sbatch) can pass the exact venv python it already resolved, instead of this script having
+# to guess it from a path relative to the repo (which fails when sbatch copies the script to a
+# spool directory). Set in main() before any subprocess runs.
+_PYTHON = None
+
+
 def python_exe():
-    for candidate in (REPO / ".venv/Scripts/python.exe", REPO / ".venv/bin/python"):
+    if _PYTHON:
+        return _PYTHON
+    for candidate in (REPO / ".venv/bin/python", REPO / ".venv/Scripts/python.exe"):
         if candidate.exists():
             return str(candidate)
     return sys.executable
@@ -138,7 +147,14 @@ def main():
     ap.add_argument("--baseline", type=Path, default=OG_CSV, help=f"baseline KB CSV (default: {OG_CSV})")
     ap.add_argument("--json", action="store_true", help="also write the full row lists as <diff>.json")
     ap.add_argument("--skip-action", action="store_true", help="only (re)compute the diff; do not run action")
+    ap.add_argument("--python", default=None,
+                    help="interpreter for the action/diff subprocesses (default: the repo venv). "
+                         "A batch job should pass the exact venv python it resolved.")
     args = ap.parse_args()
+
+    global _PYTHON
+    if args.python:
+        _PYTHON = args.python
 
     source = args.source.resolve()
     if not source.is_dir():
