@@ -74,7 +74,11 @@ def context(names=None, limit=900):
     for canonical, item in chosen:
         if not item:
             continue
-        parts = [f"{item.get('genome')} virus ({item.get('family')})",
+        # pathogen_type is virus/bacterium/parasite; an entry without one is not assumed to be a virus.
+        # The genome is shown for viruses (RNA vs DNA matters there); cellular pathogens are all DNA.
+        kind = item.get('pathogen_type') or 'pathogen'
+        genome = f"{item.get('genome')} " if kind in ('virus', 'pathogen') and item.get('genome') else ''
+        parts = [f"{genome}{kind} ({item.get('family')})",
                  'reservoir: ' + ', '.join(item.get('reservoir') or []) if item.get('reservoir') else '',
                  'vectors: ' + ', '.join(item.get('vectors')) if item.get('vectors') else 'no vector',
                  'transmission: ' + ', '.join(item.get('transmission') or []),

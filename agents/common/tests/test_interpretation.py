@@ -337,6 +337,21 @@ def test_pathogen_reference_drives_vocabulary_and_rules():
     assert 'Culex' in pathogens.context(['WNV'])
 
 
+def test_pathogen_context_names_the_pathogen_type():
+    from agents.common import pathogens
+    assert ': RNA virus (Flaviviridae)' in pathogens.context(['WNV'])
+    staph = pathogens.context(['Staphylococcus aureus'])
+    assert 'bacterium (Staphylococcaceae)' in staph and 'virus' not in staph.split('\n', 1)[1]
+    assert 'parasite (Plasmodiidae)' in pathogens.context(['Plasmodium'])
+    untyped = {'Example': {'genome': 'DNA', 'family': 'Examplidae', 'aliases': []}}
+    original = pathogens.reference
+    try:
+        pathogens.reference = lambda path=None: untyped
+        assert 'DNA pathogen (Examplidae)' in pathogens.context()
+    finally:
+        pathogens.reference = original
+
+
 def test_unit_spelling_variants():
     from agents.common.vocabulary import canonical_value
     assert canonical_value('Units', 'log-10 copies/ml') == 'log10(copies/mL)'
