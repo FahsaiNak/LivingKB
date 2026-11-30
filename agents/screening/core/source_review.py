@@ -216,7 +216,13 @@ def review_sources(state, ctx):
             'to days_since_peak. A source may remain eligible while extraction context needs mapping or digitization. '
             'Use unknown fields and issues rather than guessing. An external cohort needs its source publication.')
         from agents.common import pathogens
-        background = pathogens.context()
+        # Background only for the paper's own pathogens (title and Pathogen evidence quotes, else the
+        # paper's opening text), not the whole reference: 44 entries would add ~2k tokens per call.
+        pathogen_text = ' '.join([str(paper['meta'].get('title') or '')] +
+                                 [str(e.get('quote') or '') for e in state.get('necessary_evidence', {}).get('Pathogen') or []
+                                  if isinstance(e, dict)])
+        names = pathogens.mentioned(pathogen_text) or pathogens.mentioned(str(paper.get('text') or '')[:4000])
+        background = pathogens.context(names) if names else ''
         if background:   # reservoir/vector/host background helps judge relevance (e.g. mosquito pools for WNV)
             system += '\n\n' + background
         # A full scoped context fits one source per bounded response. Equivalent

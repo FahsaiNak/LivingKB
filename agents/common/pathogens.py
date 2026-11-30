@@ -26,8 +26,9 @@ def reference(path=None):
     return _load(str(path.resolve()), path.stat().st_mtime_ns)
 
 
-def _norm(text):
-    return re.sub(r'[\s\-–−_]+', ' ', str(text or '')).strip().casefold()
+def _norm(text, fold=True):
+    text = re.sub(r'[\s\-\u2010\u2011\u2012\u2013\u2014\u2212_]+', ' ', str(text or '')).strip()
+    return text.casefold() if fold else text
 
 
 def entry(name):
@@ -39,6 +40,23 @@ def entry(name):
         if wanted in {_norm(canonical), *(_norm(a) for a in item.get('aliases') or [])}:
             return canonical, item
     return None, None
+
+
+def mentioned(text):
+    """Canonical reference pathogens whose name or an alias appears as a whole term in `text`,
+    in reference order. Used to scope prompt background to the pathogens a paper is about."""
+    # Short aliases (RSV, HIV, MeV, IAV) match case-sensitively so 'MeV' as a unit or 'hiv' inside
+    # other wording is not read as a pathogen; longer names match case-insensitively.
+    folded, exact = f" {_norm(text)} ", f" {_norm(text, fold=False)} "
+    found = []
+    for canonical, item in reference().items():
+        for term in (canonical, *(item.get('aliases') or [])):
+            short = len(_norm(term)) <= 4
+            term, haystack = (_norm(term, fold=False), exact) if short else (_norm(term), folded)
+            if term and re.search(r'(?<![0-9A-Za-z])' + re.escape(term) + r'(?![0-9A-Za-z])', haystack):
+                found.append(canonical)
+                break
+    return found
 
 
 def vocabulary_aliases():

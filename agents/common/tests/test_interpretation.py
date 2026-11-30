@@ -337,6 +337,16 @@ def test_pathogen_reference_drives_vocabulary_and_rules():
     assert 'Culex' in pathogens.context(['WNV'])
 
 
+def test_mentioned_pathogens_scope_prompt_background():
+    from agents.common import pathogens
+    assert pathogens.mentioned('SARS‐CoV‐2 viral dynamic modeling') == ['SARS-CoV-2']   # Unicode hyphens
+    assert pathogens.mentioned('Comparing influenza and RSV viral dynamics') == ['Influenza', 'RSV']
+    assert pathogens.mentioned('Viral kinetics of H5N1 infections in dairy cattle') == ['Influenza']
+    assert pathogens.mentioned('a model of superspreading') == []
+    assert pathogens.mentioned('the rsv and hiv folders') == []          # short aliases are case-sensitive
+    assert pathogens.mentioned('HIV-1 viral load') == ['HIV']
+
+
 def test_pathogen_context_names_the_pathogen_type():
     from agents.common import pathogens
     assert ': RNA virus (Flaviviridae)' in pathogens.context(['WNV'])
