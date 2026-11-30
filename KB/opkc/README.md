@@ -7,6 +7,7 @@ KB and field vocabulary.
 | --- | --- |
 | [opkc.csv](opkc.csv) | Authoritative measurement rows; currently headers with no data rows |
 | [schema.json](schema.json) | The 41 canonical columns, types, tiers, field guidance and ingestion policy |
+| [pathogens.json](pathogens.json) | Pathogen reference: background biology and name aliases (see below) |
 | [kb_index.csv](kb_index.csv) | Derived paper/study coverage; do not edit separately |
 | [inspection summary](inspection/summary.json) | Derived counts, missing values, type conflicts and content hashes |
 | [store.py](store.py) | KB paths, index/inspection generation and freshness checks |
@@ -57,6 +58,34 @@ New screening records use it for the report, vocabulary and accepted mappings.
 [The screening-record contract](../../agents/schemas/screening_record.schema.json)
 validates these fields; [action](../../agents/action/README.md) validates intake
 before extracting rows.
+
+## Pathogen reference
+
+[pathogens.json](pathogens.json) holds background biology for each pathogen:
+`pathogen_type` (`virus`, `bacterium` or `parasite`), `family`, `genome`,
+`aliases`, `hosts`/`incidental_hosts`, `reservoir`, `vectors`, `transmission`,
+`specimens` and `subtypes`. It is read by
+[agents/common/pathogens.py](../../agents/common/pathogens.py) and serves three
+purposes:
+
+- **Name normalization.** Every entry's name and aliases are merged into the
+  `Pathogen` vocabulary ([agents/common/vocabulary.py](../../agents/common/vocabulary.py)),
+  so a source term such as `DENV` or `influenza A virus` is recognized as the
+  canonical `Dengue` or `Influenza`. `Pathogen` is a free-text schema field, so
+  the reference does not restrict which values a row may hold; it decides which
+  names are recognized.
+- **Code rules.** An RNA `genome` makes a reported qPCR an RT-qPCR; listed
+  `vectors` make pooled vector surveillance relevant; a host outside `hosts` and
+  `incidental_hosts` raises a curator warning (never an error, since a new host
+  can be the paper's finding).
+- **Model context.** Short background lines are added to screening and action
+  prompts.
+
+It is never evidence for a paper's own values: `Pathogen`, `IndivSpecies`,
+`SampleSource` and the rest still need the paper's quotes. Every entry is
+`status: draft` until a curator confirms it, and listing a pathogen here does not
+mean the KB holds data for it. `pathogen_type` is descriptive and not yet read by
+code.
 
 ## Applied changes
 
