@@ -32,6 +32,43 @@ def _replace(path, content):
     temporary.replace(path)
 
 
+MISSING_MARKERS = {'<na>', 'na', 'n/a', 'nan', 'none', 'null'}
+# Row columns summarised into each index entry's data_scope, with the label used in the summary.
+SCOPE_FIELDS = {'IndivID': 'individuals', 'SampleID': 'samples', 'IndivSpecies': 'host',
+                'PathogenSubtype': 'subtype', 'SampleSource': 'specimen', 'SampleMethod': 'sampling',
+                'Biomarker': 'biomarker', 'AssayType': 'assay', 'Units': 'units', 'TimeDays': 'TimeDays'}
+
+
+def _listed(counter, limit=5):
+    names = [name for name, _ in counter.most_common(limit)]
+    extra = len(counter) - len(names)
+    return ', '.join(names) + (f' (+{extra} more)' if extra > 0 else '')
+
+
+def data_scope(group):
+    """What the KB holds for one study/DOI, derived from its rows, so screening can compare a
+    paper's observations with the KB instead of matching on the DOI alone."""
+    values = group['values']
+    parts = [f"{group['count']} measurement rows"]
+    for name in ('IndivID', 'SampleID'):
+        if values.get(name):
+            parts.append(f"{len(values[name])} distinct {SCOPE_FIELDS[name]}")
+    for name in ('IndivSpecies', 'PathogenSubtype', 'SampleSource', 'SampleMethod', 'Biomarker', 'AssayType', 'Units'):
+        if values.get(name):
+            parts.append(f"{SCOPE_FIELDS[name]}: {_listed(values[name])}")
+    days = []
+    for value in values.get('TimeDays', {}):
+        try:
+            number = float(value)
+        except ValueError:
+            continue
+        if math.isfinite(number):
+            days.append(number)
+    if days:
+        parts.append(f"TimeDays {min(days):g} to {max(days):g}")
+    return '; '.join(parts) + '. Rows present in the target CSV; completeness against the source is not asserted.'
+
+
 def refresh(root=ROOT):
     """Derive a paper index and inspection report without changing the source CSV."""
     root = Path(root)
@@ -73,10 +110,14 @@ def refresh(root=ROOT):
             dois.add(doi)
         if not study or not doi:
             continue
-        group = groups.setdefault((study, doi), {'count': 0, 'pathogens': set()})
+        group = groups.setdefault((study, doi), {'count': 0, 'pathogens': set(), 'values': {}})
         group['count'] += 1
         if row.get('Pathogen'):
             group['pathogens'].add(row['Pathogen'])
+        for name in SCOPE_FIELDS:
+            value = (row.get(name) or '').strip()
+            if value and value.casefold() not in MISSING_MARKERS:
+                group['values'].setdefault(name, Counter())[value] += 1
     source_hash = _hash(raw)
     buffer = io.StringIO(newline='')
     writer = csv.DictWriter(buffer, fieldnames=INDEX_COLUMNS, lineterminator='\n')
@@ -85,7 +126,7 @@ def refresh(root=ROOT):
         writer.writerow({'study_id': study, 'doi': doi, 'title': '', 'cohort': '',
                          'status': 'IN_KB', 'row_count': group['count'],
                          'pathogen': '; '.join(sorted(group['pathogens'])),
-                         'data_scope': 'Measurements present in target CSV; complete source coverage not asserted.',
+                         'data_scope': data_scope(group),
                          'source_sha256': source_hash})
     index = buffer.getvalue()
     report = {'generated_at': datetime.now(timezone.utc).isoformat(),

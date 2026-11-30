@@ -37,6 +37,22 @@ def test_refresh_derives_index_and_inspection_from_the_actual_csv(kb_root):
     assert (kb_root / 'inspection/summary.json').exists()
 
 
+def test_index_data_scope_summarises_what_the_kb_holds(tmp_path):
+    fields = ['StudyID', 'DOI', 'Pathogen', 'IndivID', 'IndivSpecies', 'PathogenSubtype', 'SampleSource', 'TimeDays']
+    (tmp_path / 'schema.json').write_text(json.dumps({'fields': {
+        name: {'type': 'number' if name == 'TimeDays' else 'string'} for name in fields}}))
+    (tmp_path / 'opkc.csv').write_text(
+        ','.join(fields) + '\n'
+        'B,10.1/b,Influenza,c1,Dairy cattle,H5N1,milk,0\n'
+        'B,10.1/b,Influenza,c1,Dairy cattle,H5N1,milk,2.5\n'
+        'B,10.1/b,Influenza,c2,Dairy cattle,<NA>,milk,24\n')
+    store.refresh(tmp_path)
+    scope = next(csv.DictReader((tmp_path / 'kb_index.csv').open()))['data_scope']
+    assert scope.startswith('3 measurement rows; 2 distinct individuals; host: Dairy cattle; subtype: H5N1; specimen: milk')
+    assert 'TimeDays 0 to 24' in scope and '<NA>' not in scope
+    assert 'completeness against the source is not asserted' in scope
+
+
 def test_freshness_refreshes_changed_csv_schema_or_index(kb_root):
     first = store.ensure_fresh(kb_root)
     assert store.ensure_fresh(kb_root)['generated_at'] == first['generated_at']
