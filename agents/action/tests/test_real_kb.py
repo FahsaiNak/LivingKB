@@ -128,7 +128,9 @@ def test_a_revise_written_with_schema_names_validates(real_df, real_env):
 
 def test_old_values_compare_as_numbers_in_numeric_columns(real_df, real_env):
     row, target = _row(real_df)
-    p = _prop(target_rows=[target], changes=[_change("Biomarker Quantity", row["BiomarkerQuantity"] + "0", "99.5")])
+    value = row["BiomarkerQuantity"]
+    same_number = value + ("0" if "." in value else ".0")          # '1.5' -> '1.50', '1' -> '1.0'
+    p = _prop(target_rows=[target], changes=[_change("Biomarker Quantity", same_number, "99.5")])
     assert checks.validate(p, PAPER)[0] == []
 
 
@@ -221,15 +223,15 @@ def test_non_numeric_value_for_a_strictly_numeric_column_is_blocked(real_df, rea
     assert any("TimeDays" in e and "NUMBER field" in e for e in errors)
 
 
-def test_recruit_warns_about_duplicates_and_missing_essential_columns(real_df, real_env):
+def test_recruit_of_a_paper_in_the_kb_is_rejected_and_missing_essentials_warn(real_df, real_env):
     known_doi = real_df["DOI"].iloc[0]
     n = int((real_df["DOI"] == known_doi).sum())
     p = _prop("recruit", changes=[_change("Pathogen", None, "Influenza")], source_doi=known_doi)
-    _, warnings = checks.validate(p, PAPER)
-    assert any(f"already has {n} row" in w for w in warnings)
+    errors, warnings = checks.validate(p, PAPER)
+    assert any(f"RECRUIT rejected: the KB already holds {n} row" in e for e in errors)
     assert any("essential" in w and "TimeDays" in w and "IndivID" in w for w in warnings)
     fresh = _prop("recruit", changes=[_change("Pathogen", None, "Influenza")], source_doi="10.0000/not-in-the-kb")
-    assert not any("already has" in w for w in checks.validate(fresh, PAPER)[1])
+    assert not any("already holds" in e for e in checks.validate(fresh, PAPER)[0])
 
 
 # ------------------------------------------------------------ applying edits (on a copy)
@@ -240,7 +242,7 @@ def test_a_revise_changes_exactly_one_cell_and_the_rest_is_byte_identical(real_d
 
     before, after = kb_copy.original.read_bytes().split(b"\n"), kb_copy.path.read_bytes().split(b"\n")
     assert len(before) == len(after) and sum(a != b for a, b in zip(before, after)) == 1
-    assert b"\r\n" not in kb_copy.path.read_bytes()
+    assert (b"\r\n" in kb_copy.path.read_bytes()) == (b"\r\n" in kb_copy.original.read_bytes())  # line endings preserved
     diff = db.diff_kb(kb_copy.original, kb_copy.path)
     assert diff["changed_cells"] == 1 and diff["rows_before"] == diff["rows_after"] == len(real_df)
     assert diff["examples"][0] | {"row": None} == {"row": None, "StudyID": row["StudyID"],
@@ -265,7 +267,12 @@ def test_an_over_broad_target_is_refused_at_apply(real_df, kb_copy):
 
 
 def test_clearing_a_value_writes_a_blank_not_the_word_none(real_df, kb_copy):
-    row, target = _row(real_df)
+    candidates = real_df[real_df["SampleMethod"] != ""]
+    try:
+        row = db.find_unique_row(candidates)
+    except LookupError:
+        pytest.skip("no uniquely identifiable row with a SampleMethod to clear in the real KB")
+    target = NS(match=db.identity_match(row))
     db.apply_proposal(_prop(target_rows=[target], changes=[_change("Sample Method", row["SampleMethod"], None)]))
     after = pd.read_csv(kb_copy.path, dtype=str, keep_default_na=False)
     mask = (after["GlobalIndivID"] == row["GlobalIndivID"]) & (after["TimeDays"] == row["TimeDays"])
