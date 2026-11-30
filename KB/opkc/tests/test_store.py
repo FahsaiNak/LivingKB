@@ -1,0 +1,81 @@
+"""Derived indexes and inspection are tied to the authoritative CSV, not labels."""
+import csv
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+
+from KB.opkc import store
+
+
+@pytest.fixture
+def kb_root(tmp_path):
+    schema = {'fields': {
+        'StudyID': {'type': 'string'}, 'DOI': {'type': 'string'},
+        'Pathogen': {'type': 'string'}, 'TimeDays': {'type': 'number'},
+        'BelowLOD': {'type': 'boolean'},
+    }}
+    (tmp_path / 'schema.json').write_text(json.dumps(schema))
+    (tmp_path / 'opkc.csv').write_text(
+        'StudyID,DOI,Pathogen,TimeDays,BelowLOD\n'
+        'A,https://doi.org/10.1000/TEST,Influenza,0,Detected\n'
+        'A,10.1000/test,Influenza,1,Unspecified\n')
+    return tmp_path
+
+
+def test_refresh_derives_index_and_inspection_from_the_actual_csv(kb_root):
+    report = store.refresh(kb_root)
+    rows = list(csv.DictReader((kb_root / 'kb_index.csv').open()))
+    assert len(rows) == 1
+    assert rows[0]['study_id'] == 'A' and rows[0]['doi'] == '10.1000/test'
+    assert rows[0]['row_count'] == '2' and rows[0]['status'] == 'IN_KB'
+    assert report['row_count'] == 2 and report['study_count'] == 1
+    assert report['source_sha256'] == hashlib.sha256((kb_root / 'opkc.csv').read_bytes()).hexdigest()
+    assert report['index_sha256'] == hashlib.sha256((kb_root / 'kb_index.csv').read_bytes()).hexdigest()
+    assert report['type_conflicts']['BelowLOD'] == {'Detected': 1}
+    assert (kb_root / 'inspection/summary.json').exists()
+
+
+def test_freshness_refreshes_changed_csv_schema_or_index(kb_root):
+    first = store.ensure_fresh(kb_root)
+    assert store.ensure_fresh(kb_root)['generated_at'] == first['generated_at']
+    with (kb_root / 'opkc.csv').open('a') as f:
+        f.write('B,10.1000/other,RSV,2,true\n')
+    assert store.ensure_fresh(kb_root)['row_count'] == 3
+    (kb_root / 'kb_index.csv').write_text('corrupted')
+    store.ensure_fresh(kb_root)
+    assert len(list(csv.DictReader((kb_root / 'kb_index.csv').open()))) == 2
+    schema = json.loads((kb_root / 'schema.json').read_text())
+    schema['version'] = 'new'
+    (kb_root / 'schema.json').write_text(json.dumps(schema))
+    report = store.ensure_fresh(kb_root)
+    assert report['schema_sha256'] == hashlib.sha256((kb_root / 'schema.json').read_bytes()).hexdigest()
+
+
+def test_header_only_kb_produces_a_valid_empty_index(kb_root):
+    path = kb_root / 'opkc.csv'
+    path.write_text(path.read_text().splitlines()[0] + '\n')
+    report = store.refresh(kb_root)
+    assert report['row_count'] == 0
+    assert list(csv.DictReader((kb_root / 'kb_index.csv').open())) == []
+
+
+def test_malformed_kb_does_not_replace_a_good_index(kb_root):
+    store.refresh(kb_root)
+    before = (kb_root / 'kb_index.csv').read_bytes()
+    with (kb_root / 'opkc.csv').open('a') as f:
+        f.write('missing,columns\n')
+    with pytest.raises(ValueError, match='Malformed'):
+        store.refresh(kb_root)
+    assert (kb_root / 'kb_index.csv').read_bytes() == before
+
+
+def test_measurement_only_change_versions_the_derived_index(kb_root):
+    first = store.refresh(kb_root)
+    path = kb_root / 'opkc.csv'
+    path.write_text(path.read_text().replace('Influenza,0,Detected', 'Influenza,3,Detected'))
+    second = store.ensure_fresh(kb_root)
+    assert first['index_sha256'] != second['index_sha256']
+    rows = list(csv.DictReader((kb_root / 'kb_index.csv').open()))
+    assert rows[0]['source_sha256'] == second['source_sha256']

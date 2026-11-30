@@ -11,6 +11,11 @@
 # Submit from anywhere:
 #   sbatch scripts/hpc/run_opkc_digested.sbatch
 #   SOURCE=desk/runs/11-28/opkc_digested RUN_NAME=opkc_digested_rerun sbatch scripts/hpc/run_opkc_digested.sbatch
+# Submit with automatic approval:
+#   AUTO_APPROVE=1 sbatch scripts/hpc/run_opkc_digested.sbatch
+#
+# Submit with automatic recruitment and approval:
+#   AUTO_RECRUIT=1 AUTO_APPROVE=1 sbatch scripts/hpc/run_opkc_digested.sbatch
 #
 # Overrides (export before sbatch, or pass with --export=ALL,VAR=value):
 #   SOURCE        folder of completed screening records   (default: desk/runs/11-28/opkc_digested)
@@ -19,6 +24,9 @@
 #   AUTO_RECRUIT  1 = apply a verified recruit of a not-yet-represented paper without the human
 #                 pause (a batch job cannot prompt, so an interactive recruit would only be saved
 #                 as a pending proposal); 0 = leave recruits pending for later approval  (default: 1)
+#   AUTO_APPROVE  1 = automatically approve proposals entering pending_approval
+#                 using the action agent's approval workflow; 0 = leave them
+#                 pending for human review (default: 0)
 #   KEEP_KB       1 = do NOT empty the working KB first (diff reflects its full contents)  (default: 0)
 #   NO_RESET      1 = do NOT reset prior action statuses (only `screened`/failed papers run) (default: 0)
 #   IN_PLACE      1 = act on SOURCE directly instead of copying it to a fresh run dir     (default: 0)
@@ -35,27 +43,26 @@
 # papers still ready. A fresh run (no IN_PLACE) copies SOURCE anew and empties the KB from scratch.
 
 #SBATCH --job-name=opkc-digested
-#SBATCH --account=ucb535_asc4
-#SBATCH --partition=ah200
+#SBATCH --partition=artxpro6000
 #SBATCH --qos=gpu-normal
-#SBATCH --gres=gpu:h200_3g.71gb:1
+#SBATCH --gres=gpu:rtx_pro_6000
 #SBATCH --nodes=1
-#SBATCH --ntasks=1
-#SBATCH --cpus-per-task=4
-#SBATCH --mem=32G
-#SBATCH --time=12:00:00
-#SBATCH --signal=B:USR1@600
-#SBATCH --output=/scratch/alpine/fana6609/ai-agents/LivingKB/outputs/slurm-%x-%j.out
+#SBATCH --ntasks=4
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=64G
+#SBATCH --time=16:00:00
+#SBATCH --output=/scratch/alpine/rala5772/LivingKB/outputs/slurm-%x-%j.out
 
 set -euo pipefail
 
-REPO=/scratch/alpine/fana6609/ai-agents/LivingKB
+REPO=/scratch/alpine/rala5772/LivingKB
 PY="$REPO/.venv/bin/python"
 source "$REPO/scripts/workflow_defaults.sh"
 
 SOURCE=${SOURCE:-desk/runs/11-28/opkc_digested}
 RUN_NAME=${RUN_NAME:-}
 AUTO_RECRUIT=${AUTO_RECRUIT:-1}
+AUTO_APPROVE=${AUTO_APPROVE:-1}
 KEEP_KB=${KEEP_KB:-0}
 NO_RESET=${NO_RESET:-0}
 IN_PLACE=${IN_PLACE:-0}
@@ -72,7 +79,7 @@ echo "[$(date)] job $SLURM_JOB_ID on $(hostname); source=$SOURCE run_name=${RUN_
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 
 # ---- Private Ollama server (same setup as run_opkc_action.sbatch) ----------------------
-export OLLAMA_MODELS=/scratch/alpine/fana6609/ollama/models
+export OLLAMA_MODELS=/scratch/alpine/rala5772/my_ollama_models
 set +u                                 # Lmod scripts reference unset variables
 module purge
 module load ollama
@@ -108,6 +115,7 @@ export PYTHONUNBUFFERED=1
 ARGS=("$REPO/scripts/run_opkc_digested.py" --source "$SOURCE" --baseline "$BASELINE" --python "$PY")
 [[ -n "$RUN_NAME" ]]        && ARGS+=(--run-name "$RUN_NAME")
 [[ "$AUTO_RECRUIT" == 1 ]]  && ARGS+=(--auto-recruit)
+[[ "$AUTO_APPROVE" == 1 ]]  && ARGS+=(--auto-approve)
 [[ "$KEEP_KB" == 1 ]]       && ARGS+=(--keep-kb)
 [[ "$NO_RESET" == 1 ]]      && ARGS+=(--no-reset)
 [[ "$IN_PLACE" == 1 ]]      && ARGS+=(--in-place)

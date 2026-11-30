@@ -315,13 +315,48 @@ def test_day_offset_values_justify_days_for_a_plain_time_header(extraction_case)
     assert "inferred from day-offset values in 't'" in ' '.join(result['report']['warnings'])
 
 
-def test_hours_or_ordinals_are_not_day_offsets():
+def test_day_offsets_accept_whole_and_fractional_days_in_range():
     from agent.extraction import looks_like_day_offsets
     header = ['id', 't']
-    assert looks_like_day_offsets(header, [['a', '-15'], ['a', '0'], ['a', '32']], 't')
-    assert not looks_like_day_offsets(header, [['a', '0.5'], ['a', '1.25'], ['a', '2.75']], 't')      # fractional
+    assert looks_like_day_offsets(header, [['a', '-15'], ['a', '0'], ['a', '32']], 't')               # whole days
+    # Fractional days from intensive longitudinal sampling (PLATCOV's 'time' column) ARE day offsets.
+    assert looks_like_day_offsets(header, [['a', '0.5'], ['a', '1.25'], ['a', '2.75']], 't')
+    assert looks_like_day_offsets(header, [['a', '0'], ['a', '0.5'], ['a', '1'], ['a', '3.2']], 't')
     assert not looks_like_day_offsets(header, [['a', '0'], ['a', '600'], ['a', '1200']], 't')         # hours-like range
+    assert not looks_like_day_offsets(header, [['a', '0.5'], ['a', '450'], ['a', '900']], 't')        # out of day range
     assert not looks_like_day_offsets(header, [['a', '1'], ['a', '1'], ['a', '2']], 't')              # too few distinct
+
+
+def test_constant_sample_source_is_rejected_when_the_table_has_a_specimen_column(extraction_case):
+    """A per-row specimen column (Blood/Saliva/...) must bind SampleSource, not a paper constant.
+    Regression for dairy-cattle (s41586-024-08166-6) / abi5273, where a constant mislabelled rows."""
+    root, bundle, plan, record = extraction_case
+    raw = b'id,hours,load,specimen\na,0,12,Blood\na,24,15,Saliva\nb,0,22,Blood\nb,24,25,Saliva\n'
+    _rewrite((root, bundle, plan, record), raw)
+    # SampleSource stays the paper-level constant from the fixture ('nasal').
+    with pytest.raises(ValueError, match="SampleSource.*varies by row|varies by row.*specimen"):
+        run((root, bundle, plan, record))
+
+
+def test_sample_source_column_binding_is_accepted(extraction_case):
+    """Binding SampleSource to the specimen column satisfies the check and keeps each row's value
+    (canonicalised to lowercase)."""
+    root, bundle, plan, record = extraction_case
+    raw = b'id,hours,load,specimen\na,0,12,Blood\na,24,15,Saliva\nb,0,22,Blood\nb,24,25,Saliva\n'
+    _rewrite((root, bundle, plan, record), raw)
+    plan['fields']['SampleSource'] = {'column': 'specimen'}
+    result = run((root, bundle, plan, record))
+    assert [r['SampleSource'] for r in result['rows']] == ['blood', 'saliva', 'blood', 'saliva']
+
+
+def test_single_value_specimen_column_does_not_force_a_binding(extraction_case):
+    """A specimen column with one value (every row the same) does not force a column binding; a
+    paper constant remains acceptable, so ordinary single-specimen tables are unaffected."""
+    root, bundle, plan, record = extraction_case
+    raw = b'id,hours,load,specimen\na,0,12,nasal\na,24,15,nasal\nb,0,22,nasal\nb,24,25,nasal\n'
+    _rewrite((root, bundle, plan, record), raw)
+    result = run((root, bundle, plan, record))     # the constant 'nasal' agrees with the single value
+    assert len(result['rows']) == 4
 
 
 def test_unchanged_column_drops_an_unrelated_quote():

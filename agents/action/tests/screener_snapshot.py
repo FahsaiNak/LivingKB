@@ -169,8 +169,11 @@ def build_snapshot(dest):
     out = dest / "outputs"
     out.mkdir()
 
-    papers = json.loads((fixtures / "papers.json").read_text())
-    texts = {pid: (fixtures / m["file"]).read_text() for pid, m in papers.items()}
+    papers = json.loads((fixtures / "papers.json").read_text(encoding="utf-8"))
+    # Hash the paper text exactly as intake reads it: read_bytes().decode('utf-8'), NOT read_text.
+    # read_text applies universal-newline translation (CRLF -> LF) on the checked-out fixtures, so
+    # it would hash a different string than the reader sees and fail the content_hash check.
+    texts = {pid: (fixtures / m["file"]).read_bytes().decode("utf-8") for pid, m in papers.items()}
     index = {}
     for pid, spec in _specs(texts).items():
         meta = papers[pid]

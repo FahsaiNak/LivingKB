@@ -88,3 +88,12 @@ def test_clean_no_action_still_needs_no_human(kb):
     no_action = KBChangeProposal(action="no_action", confidence=0.0, reasoning_summary="already represented")
     state = _approved_recruit_state(proposal=no_action, application_plan=None)
     assert mg.route_after_verification(state) == "no_change"
+
+
+def test_every_verify_route_is_a_registered_graph_edge():
+    """Regression: `apply` (and every other route route_after_verification can return) must be a
+    destination registered on the compiled `verify` branch, or LangGraph raises KeyError at run
+    time. This guards the graph wiring, which the routing-function unit tests above do not touch."""
+    edges = mg.builder.branches["verify"]["route_after_verification"].ends
+    for route in ("retry_verification", "human_review", "apply", "no_change", "failed"):
+        assert route in edges, f"route {route!r} is not wired into the verify branch"

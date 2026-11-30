@@ -110,11 +110,24 @@ Code copies the value and exact original quote. Do not rewrite these quotations.
 Include additional semantic fields required by OUTPUT JSON SCHEMA, such as
 SampleSource when the paper supplies specimen evidence; distinguish saliva from
 nasal observations using the selected raw measurement column and source context.
+SampleSource: if the raw table has a per-row specimen column (headers such as
+Sample, sample_type, specimen, tissue, site, with values like Blood, Saliva, OPS,
+sputum, swab), you MUST bind SampleSource to that column, not to one paper-level
+constant; a constant mislabels every row when specimens are mixed. Use a constant
+only when every row shares the one specimen the paper states.
 time_quote must contain the real unit and reference event; copy the event phrase
 from that quote as time_anchor. Do not assume symptom onset or infection day.
 Prefer selecting a relevant time_evidence_index from time_evidence_options; code
 copies its exact unit/anchor/quote. Observed-time tables use the observed-time
 axis, not a model-predicted peak or a clinical enrollment interval.
+When screening's extraction_context already resolved the time basis (time_unit,
+time_anchor, time_quote, time_quote_source), REUSE it exactly; do not re-derive or
+downgrade it. When the raw time column holds day offsets (whole or fractional, e.g.
+0, 0.5, 1.2) and its header is a bare name like 'time' or 'Day', set time_unit=days,
+time_quote=the exact column header and time_quote_source=table_header (an unstated
+anchor then cites that header). Never relabel a bare-header day column as hours just
+because the header omits the unit, and do not paste an unrelated paper sentence as
+time_quote to satisfy the unit check.
 Coverage is the selected measurement, not the whole study. Do not substitute a
 duration/outcome column for Ct or antigen observations. Unknown censoring stays
 unknown. Identifier asterisks are preserved unless identifier_cleanup is explicitly

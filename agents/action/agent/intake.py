@@ -278,7 +278,9 @@ def _index_entry_from_data(data: dict, file_path: Path, rel_base: Path) -> tuple
         'entry_id':desk_layout.record_id(file_path),
         "paper_id": paper_id or doi or desk_layout.record_id(file_path),
         "record_id": record.get("record_id") if isinstance(record, dict) else None,
-        "record_path": str(file_path.relative_to(rel_base)),
+        # POSIX separators so the stored key and its forward-slash aliases match on every platform
+        # (Windows would otherwise store 'submission\\screening.json' and miss 'submission/...').
+        "record_path": file_path.relative_to(rel_base).as_posix(),
         "file_path": str(file_path.resolve()), "doi": doi,
         "screening_label": None, "review_status": "invalid", "processing_status": "invalid",
     }

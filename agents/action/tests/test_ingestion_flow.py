@@ -19,7 +19,7 @@ def ingestion_flow(extraction_case, monkeypatch, tmp_path):
     record = envelope['record']
     record['paper_id'] = 'p1'
     record['paper'].update(doi='10.1234/test', content_hash='sha256:' + hashlib.sha256(PAPER.encode()).hexdigest())
-    (root / 'paper.md').write_text(PAPER)
+    (root / 'paper.md').write_bytes(PAPER.encode())   # exact hashed bytes; avoid Windows CRLF rewrite
     bundle['paper']['path'] = 'paper.md'
     bundle.update(version='1', record_id=record['record_id'])
     # Keep the published legacy screening source shape; the bundle supplies the full file.

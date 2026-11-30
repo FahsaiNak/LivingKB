@@ -64,7 +64,9 @@ def screening_dir(tmp_path):
     root = tmp_path / "screening"
     (root / "outputs").mkdir(parents=True)
     (root / "fixtures" / "papers").mkdir(parents=True)
-    (root / "fixtures" / "papers" / "p.md").write_text(PAPER)
+    # write_bytes, not write_text: the content_hash is over PAPER.encode() (LF), but
+    # write_text on Windows rewrites LF to CRLF, so the on-disk bytes would mismatch.
+    (root / "fixtures" / "papers" / "p.md").write_bytes(PAPER.encode())
     (root / "fixtures" / "papers.json").write_text(json.dumps({
         "p1": {"file": "papers/p.md"}, "p2": {"paper_md": "papers/p.md"},
         "p7": {"file": "papers/p.md"}}))

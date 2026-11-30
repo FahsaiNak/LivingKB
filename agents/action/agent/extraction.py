@@ -334,8 +334,13 @@ DAY_OFFSET_RANGE = (-60, 400)   # plausible days relative to an infection-relate
 
 
 def looks_like_day_offsets(header, data, column):
-    """True when a time column holds whole numbers within a plausible day range with several distinct
-    values -- event-relative days rather than hours, dates or an ordinal test number."""
+    """True when a time column holds numbers within a plausible day range with several distinct
+    values -- event-relative days rather than hours, dates or an ordinal test number.
+
+    Whole numbers (StudyDay, day post-inoculation) qualify, and so do fractional day offsets from
+    intensive longitudinal sampling (PLATCOV's 'time' column: 0, 0.5, 1.2 ... days). A fractional
+    column is never an ordinal test index, so fractions are accepted; Excel date serials and hour
+    counts fall outside DAY_OFFSET_RANGE and are rejected by the range check."""
     if column not in header:
         return False
     i = header.index(column)
@@ -346,11 +351,16 @@ def looks_like_day_offsets(header, data, column):
                 values.append(float(str(row[i]).strip()))
             except ValueError:
                 return False
-    if len(values) < 3:
+    if len(values) < 3 or len(set(values)) < 3:
+        return False
+    low, high = DAY_OFFSET_RANGE
+    if not (low <= min(values) and max(values) <= high):
         return False
     whole = sum(v == int(v) for v in values) / len(values)
-    low, high = DAY_OFFSET_RANGE
-    return whole >= 0.95 and low <= min(values) and max(values) <= high and len(set(values)) >= 3
+    fractional = sum(v != int(v) for v in values) / len(values)
+    # Accept a mostly-whole day column (as before) OR a column with real fractional days (which a
+    # discrete test-index column never has). A fraction share of a few percent is enough signal.
+    return whole >= 0.95 or fractional >= 0.02
 
 
 def mapping_problems(plan, header, source, paper_text, fields, day_offsets=False):
@@ -944,7 +954,22 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
         raise ValueError(f'Duplicate or conflicting measurement identity; {len(conflicts)} conflicting keys. '
                          f'{shown}. Supply evidenced sample/assay/replicate distinctions or curator review.')
     if not rows:
-        raise ValueError('Extraction produced no complete observations')
+        measurement_column = (bindings.get('BiomarkerQuantity').column if bindings.get('BiomarkerQuantity') else None) \
+            or (source.get('columns') or {}).get('measurement')
+        reasons = []
+        if skipped:
+            reasons.append(f'{skipped} had a missing/blank value in the selected measurement column '
+                           f'{measurement_column!r}')
+        if skipped_results:
+            reasons.append(f'{len(skipped_results)} held an indeterminate/non-numeric result')
+        if blank:
+            reasons.append(f'{blank} were entirely empty')
+        detail = ('; '.join(reasons) + '. ') if reasons else ''
+        raise ValueError(
+            f'Extraction produced no complete observations from {len(data)} source rows. {detail}'
+            f'Every row was dropped, so the selected measurement column is likely wrong or the table '
+            f'reports the measurement elsewhere: check the BiomarkerQuantity mapping and the selected '
+            f'source_index/sheet, or choose another verified table.')
     validate_rows(rows, existing, schema, allow_existing=allow_existing)
     selected_mapping = mapping_id(artifact)
     unselected = sorted({mapping_id(a) for a in bundle['artifacts']} - {selected_mapping})

@@ -749,7 +749,7 @@ builder.add_conditional_edges("validate", route_after_validation,
 builder.add_edge("retry", "proposal")
 builder.add_conditional_edges("verify", route_after_verification,
                               {"retry_verification": "retry_verification",
-                               "human_review": "human_review",
+                               "human_review": "human_review", "apply": "apply",
                                "no_change": "no_change", "failed": "failed"})
 builder.add_edge("retry_verification", "proposal")
 builder.add_conditional_edges("human_review", route_after_human, {"apply": "apply", "end": END})

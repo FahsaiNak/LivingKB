@@ -1,0 +1,715 @@
+{
+  "name": "Open Pathogen Kinetics Commons",
+  "version": "2.4.0",
+  "source": "https://openpkcommons.org/charts/data_standard/",
+  "upstream_schema": "https://github.com/OpenPKCommons/OPKC/blob/main/code/ingest_studies/schema.py",
+  "upstream_identifiers": "https://github.com/OpenPKCommons/OPKC/blob/main/code/ingest_studies/create_schema.py",
+  "row_granularity": "sample_measurement",
+  "policy": "Aliases are candidates, never data evidence. Scope, KB coverage and access policy are separate.",
+  "fields": {
+    "StudyID": {
+      "tier": "encouraged",
+      "type": "string",
+      "definition": "Stable study identifier; namespaces local individual and sample identifiers. Distinct from the publication DOI."
+    },
+    "IndivID": {
+      "tier": "essential",
+      "type": "string",
+      "definition": "Existing anonymized individual ID, or assignable with evidence that individuals remain distinguishable and a plan. For pooled vector surveillance, the trap/site (collection unit) identifier is the unit followed over time.",
+      "aliases": [
+        "Code",
+        "Ind",
+        "PersonID",
+        "Participant",
+        "patient",
+        "animal ID",
+        "ear tag",
+        "trap",
+        "trap ID",
+        "site",
+        "collection site"
+      ],
+      "evidence_required": "Code/Ind or another identifier must distinguish the same individual across samples; assignment needs an evidenced plan.",
+      "counterexamples": [
+        "Row order, sample IDs without patient linkage, and pooled host samples do not establish individual identity.",
+        "A pool ID alone is not a unit followed over time; link pools to their trap/site."
+      ],
+      "context_pattern": "(?i)participant|patient|individual|ear tag|study ID|animal|\\bCode\\b|\\btrap|collection site",
+      "allowed_derivations": [
+        "Assign a stable anonymized identifier only from evidenced individual-level linkage; retain the assignment plan.",
+        "For pooled vector surveillance, use the trap/site identifier linked to each pool; record that the unit is a vector pool."
+      ]
+    },
+    "GlobalIndivID": {
+      "tier": "derived",
+      "type": "string",
+      "definition": "Study-scoped individual identifier: StudyID + \"_\" + IndivID. Does not establish that individuals in different studies are the same person.",
+      "derived_from": [
+        "StudyID",
+        "IndivID"
+      ],
+      "derivation": "Concatenate StudyID, \"_\", and IndivID only when both components are present; otherwise leave missing."
+    },
+    "Pathogen": {
+      "tier": "essential",
+      "type": "string",
+      "definition": "Specific pathogen measured; may be established from the paper.",
+      "aliases": [
+        "SARS-CoV-2",
+        "influenza A",
+        "H5N1",
+        "dengue",
+        "RSV"
+      ],
+      "evidence_required": "Paper or data dictionary explicitly identifies the pathogen for these measurements.",
+      "counterexamples": [
+        "A clinical syndrome or generic virus mention does not identify the measured pathogen."
+      ],
+      "context_pattern": "(?i)SARS.CoV.2|influenza|H5N1|dengue|RSV|virus",
+      "allowed_derivations": [
+        "Normalize an explicitly identified pathogen name without inferring an unspecified strain."
+      ]
+    },
+    "IndivSpecies": {
+      "tier": "essential",
+      "type": "string",
+      "definition": "Species of the measured individual; separate from individual identity.",
+      "aliases": [
+        "Homo sapiens",
+        "human",
+        "cattle",
+        "cow",
+        "ferret",
+        "macaque",
+        "mosquito",
+        "tick",
+        "sandfly"
+      ],
+      "evidence_required": "Methods explicitly identifies the species of the measured hosts/vectors.",
+      "counterexamples": [
+        "Do not infer host species from author affiliations, geography or the pathogen alone."
+      ],
+      "context_pattern": "(?i)human|patient|participant|ferret|cows?|cattle|macaque|mosquito|tick|sandfl|animal",
+      "allowed_derivations": [
+        "Normalize an explicitly identified host species; never infer it solely from the pathogen."
+      ]
+    },
+    "InfectionID": {
+      "tier": "encouraged",
+      "type": "string",
+      "definition": "Source infection identifier within an individual; retain the source value."
+    },
+    "GlobalInfectionID": {
+      "tier": "derived",
+      "type": "number",
+      "definition": "Counter within each GlobalIndivID: distinct source InfectionID values numbered 1..n in first-appearance order. Missing infection IDs form one implicit infection. Must be paired with GlobalIndivID, not used alone as a global key.",
+      "derived_from": [
+        "GlobalIndivID",
+        "InfectionID"
+      ]
+    },
+    "SampleID": {
+      "tier": "encouraged",
+      "type": "string",
+      "definition": "Source sample identifier within a study; retain the source value."
+    },
+    "GlobalSampleID": {
+      "tier": "derived",
+      "type": "string",
+      "definition": "Study-scoped sample identifier: StudyID + \"_\" + SampleID; missing if either component is missing.",
+      "derived_from": [
+        "StudyID",
+        "SampleID"
+      ]
+    },
+    "TimeDays": {
+      "tier": "essential",
+      "type": "number",
+      "unit": "days",
+      "definition": "Sample time in days relative to a documented event, with a supported conversion if needed.",
+      "aliases": [
+        "Time",
+        "day",
+        "illness day",
+        "DOI",
+        "DPI",
+        "days post-inoculation",
+        "Days Post-Enrollment"
+      ],
+      "evidence_required": "Document the sampling event anchor and conversion to days; DOI may mean day of illness in a table.",
+      "counterexamples": [
+        "A calendar date or undefined Time/DOI column alone does not establish event-relative days."
+      ],
+      "context_pattern": "(?i)onset|inoculat|exposure|enrol|enroll|first positive|day 0|day.of.illness",
+      "allowed_derivations": [
+        "Convert documented hours to days by dividing by 24, preserving the documented reference event.",
+        "Derive day of illness from a DOI column only when Methods or a dictionary defines that meaning."
+      ]
+    },
+    "Symptoms1": {
+      "tier": "accepted",
+      "type": "string",
+      "definition": "Reported individual symptom, slot 1 of up to four entries."
+    },
+    "Symptoms2": {
+      "tier": "accepted",
+      "type": "string",
+      "definition": "Reported individual symptom, slot 2 of up to four entries."
+    },
+    "Symptoms3": {
+      "tier": "accepted",
+      "type": "string",
+      "definition": "Reported individual symptom, slot 3 of up to four entries."
+    },
+    "Symptoms4": {
+      "tier": "accepted",
+      "type": "string",
+      "definition": "Reported individual symptom, slot 4 of up to four entries."
+    },
+    "Comorbidity1": {
+      "tier": "accepted",
+      "type": "string",
+      "definition": "Reported individual comorbidity, slot 1 of up to four entries."
+    },
+    "Comorbidity2": {
+      "tier": "accepted",
+      "type": "string",
+      "definition": "Reported individual comorbidity, slot 2 of up to four entries."
+    },
+    "Comorbidity3": {
+      "tier": "accepted",
+      "type": "string",
+      "definition": "Reported individual comorbidity, slot 3 of up to four entries."
+    },
+    "Comorbidity4": {
+      "tier": "accepted",
+      "type": "string",
+      "definition": "Reported individual comorbidity, slot 4 of up to four entries."
+    },
+    "Treatment1": {
+      "tier": "accepted",
+      "type": "string",
+      "definition": "Reported individual treatment, slot 1 of up to four entries."
+    },
+    "Treatment2": {
+      "tier": "accepted",
+      "type": "string",
+      "definition": "Reported individual treatment, slot 2 of up to four entries."
+    },
+    "Treatment3": {
+      "tier": "accepted",
+      "type": "string",
+      "definition": "Reported individual treatment, slot 3 of up to four entries."
+    },
+    "Treatment4": {
+      "tier": "accepted",
+      "type": "string",
+      "definition": "Reported individual treatment, slot 4 of up to four entries."
+    },
+    "Hospitalized": {
+      "tier": "accepted",
+      "type": "boolean",
+      "definition": "Reported hospitalization status of the measured individual."
+    },
+    "SampleSource": {
+      "tier": "encouraged",
+      "type": "string",
+      "definition": "Biological material or anatomical source of the measured sample."
+    },
+    "SampleMethod": {
+      "tier": "encouraged",
+      "type": "string",
+      "definition": "Reported sample collection method."
+    },
+    "AgeRng1": {
+      "tier": "accepted",
+      "type": "number",
+      "definition": "Lower bound of the reported individual age range."
+    },
+    "AgeRng2": {
+      "tier": "accepted",
+      "type": "number",
+      "definition": "Upper bound of the reported individual age range."
+    },
+    "PathogenSubtype": {
+      "tier": "accepted",
+      "type": "string",
+      "definition": "Reported subtype, lineage or strain of the measured pathogen."
+    },
+    "AssayType": {
+      "tier": "essential",
+      "type": "string",
+      "definition": "Assay used for the selected biomarker measurement.",
+      "aliases": [
+        "RT-qPCR",
+        "qPCR",
+        "plaque assay",
+        "viral culture",
+        "antibody titer"
+      ],
+      "evidence_required": "Methods or dictionary links the assay to this exact selected measurement.",
+      "counterexamples": [
+        "A Ct column alone does not prove a particular PCR protocol or platform."
+      ],
+      "context_pattern": "(?i)RT.{0,3}q?PCR|culture|plaque assay",
+      "allowed_derivations": [
+        "Normalize an explicitly named assay; keep assay type separate from targets and instruments."
+      ]
+    },
+    "DOI": {
+      "tier": "essential",
+      "type": "string",
+      "definition": "Source publication DOI; StudyID is separate encouraged metadata, not a substitute.",
+      "aliases": [
+        "publication DOI",
+        "source DOI"
+      ],
+      "evidence_required": "Use verified source-publication metadata or an explicit publication DOI citation; not StudyID.",
+      "counterexamples": [
+        "A table DOI meaning day of illness is not a publication identifier."
+      ],
+      "context_pattern": "(?i)doi.org/|10\\.\\d{4,9}/",
+      "allowed_derivations": [
+        "Use the canonical DOI from validated publication metadata; never manufacture a DOI from a StudyID."
+      ]
+    },
+    "Biomarker": {
+      "tier": "essential",
+      "type": "string",
+      "definition": "Identity of the measured marker, e.g. pathogen load, IgG titer or IFN-gamma; not the numeric value.",
+      "aliases": [
+        "viral load",
+        "viral RNA",
+        "pathogen load",
+        "IgG titer",
+        "IFN-γ"
+      ],
+      "evidence_required": "Identify the measured biological quantity in Methods or a linked data dictionary.",
+      "counterexamples": [
+        "Milk consistency, clinical scores, model output and cohort means are not pathogen-load observations."
+      ],
+      "context_pattern": "(?i)viral load|viral RNA|pathogen load|IgG|IFN|biomarker",
+      "allowed_derivations": [
+        "Normalize an explicitly described measured quantity; keep other biomarkers distinct from pathogen load."
+      ]
+    },
+    "BiomarkerQuantity": {
+      "tier": "essential",
+      "type": "number",
+      "definition": "Measured value of the identified biomarker, linked to its individual and sample time.",
+      "aliases": [
+        "Ct",
+        "Cq",
+        "RNA load/ml",
+        "vir",
+        "Saliva_Ct",
+        "log10_viral_load"
+      ],
+      "evidence_required": "Select numeric observed measurements linked to the same individual and sample time.",
+      "counterexamples": [
+        "Simulated trajectories and calibration controls do not establish observed host measurements."
+      ],
+      "context_pattern": "(?i)viral load|viral RNA|copies|Ct values|titer|titre",
+      "allowed_derivations": [
+        "Preserve observed values and reported censoring; do not generate values from simulated curves."
+      ]
+    },
+    "BelowLOD": {
+      "tier": "encouraged",
+      "type": "boolean",
+      "definition": "Indicator that the reported measurement falls below the assay detection limit; retain source censoring information."
+    },
+    "Units": {
+      "tier": "essential",
+      "type": "string",
+      "definition": "Units or measurement scale for that biomarker quantity, e.g. Ct or log10 copies/mL.",
+      "aliases": [
+        "Ct",
+        "Cq",
+        "copies/mL",
+        "log10 copies/mL",
+        "PFU/mL",
+        "TCID50/mL"
+      ],
+      "evidence_required": "Header, dictionary or Methods explicitly establishes the selected quantity scale.",
+      "counterexamples": [
+        "Do not silently convert Ct into copies/mL or infer units from a nearby unrelated column."
+      ],
+      "context_pattern": "(?i)copies.{0,15}m[lL]|log10|Ct values|PFU|TCID",
+      "allowed_derivations": [
+        "Preserve the reported scale; convert only with explicit source-supported conversion parameters."
+      ]
+    },
+    "GEml_conversion_intercept": {
+      "tier": "encouraged",
+      "type": "number",
+      "definition": "Source-supported genome-equivalent unit conversion parameter: GEml_conversion_intercept. Never infer a value without evidence."
+    },
+    "GEml_conversion_slope": {
+      "tier": "encouraged",
+      "type": "number",
+      "definition": "Source-supported genome-equivalent unit conversion parameter: GEml_conversion_slope. Never infer a value without evidence."
+    },
+    "LOD_min": {
+      "tier": "encouraged",
+      "type": "number",
+      "definition": "Reported lower assay detection limit, expressed on the measurement scale."
+    },
+    "LOD_max": {
+      "tier": "encouraged",
+      "type": "number",
+      "definition": "Reported upper assay detection limit, expressed on the measurement scale."
+    },
+    "AssayTargets": {
+      "tier": "encouraged",
+      "type": "string",
+      "definition": "Reported molecular or biological targets of the assay."
+    },
+    "ReagentSystem": {
+      "tier": "encouraged",
+      "type": "string",
+      "definition": "Reported assay reagent system or kit."
+    },
+    "ReadoutPlatform": {
+      "tier": "encouraged",
+      "type": "string",
+      "definition": "Reported instrument or platform used to read the assay."
+    }
+  },
+  "legacy_field_names": {
+    "Pathogen": [
+      "Pathogen"
+    ],
+    "Time": [
+      "TimeDays"
+    ],
+    "Biomarker Quantity": [
+      "BiomarkerQuantity"
+    ],
+    "Biomarker": [
+      "Biomarker"
+    ],
+    "Assay Type": [
+      "AssayType"
+    ],
+    "Units": [
+      "Units"
+    ],
+    "DOI": [
+      "DOI"
+    ],
+    "Patient Identifier": [
+      "GlobalIndivID"
+    ],
+    "Patient Species": [
+      "IndivSpecies"
+    ],
+    "StudyID": [
+      "StudyID"
+    ],
+    "InfectionID": [
+      "InfectionID"
+    ],
+    "Sample Source": [
+      "SampleSource"
+    ],
+    "Sample Method": [
+      "SampleMethod"
+    ],
+    "Assay Targets": [
+      "AssayTargets"
+    ],
+    "Reagent System": [
+      "ReagentSystem"
+    ],
+    "Readout Platform": [
+      "ReadoutPlatform"
+    ],
+    "LOD min": [
+      "LOD_min"
+    ],
+    "LOD max": [
+      "LOD_max"
+    ],
+    "BelowLOD": [
+      "BelowLOD"
+    ],
+    "Age": [
+      "AgeRng1",
+      "AgeRng2"
+    ],
+    "Symptoms": [
+      "Symptoms1",
+      "Symptoms2",
+      "Symptoms3",
+      "Symptoms4"
+    ],
+    "Treatments": [
+      "Treatment1",
+      "Treatment2",
+      "Treatment3",
+      "Treatment4"
+    ],
+    "Comorbidities": [
+      "Comorbidity1",
+      "Comorbidity2",
+      "Comorbidity3",
+      "Comorbidity4"
+    ],
+    "Hospitalization": [
+      "Hospitalized"
+    ],
+    "Pathogen Subtype": [
+      "PathogenSubtype"
+    ]
+  },
+  "ingestion_policy": {
+    "version": "3",
+    "required_identifiers": [
+      "StudyID",
+      "IndivID",
+      "GlobalIndivID"
+    ],
+    "study_namespace": "An explicit StudyID belongs to one source DOI; cross-publication/cohort linking requires separate reviewed lineage. An existing DOI must reuse an established namespace; a new cohort/version requires explicit lineage review.",
+    "new_boolean_values": [
+      "true",
+      "false",
+      ""
+    ],
+    "below_lod": "true means explicitly below the assay detection limit; false requires explicit support; blank is unknown. Historical Detected/Unspecified values are not silently coerced.",
+    "measurement_identity": [
+      "StudyID",
+      "GlobalIndivID",
+      "TimeDays",
+      "InfectionID",
+      "SampleID",
+      "SampleSource",
+      "SampleMethod",
+      "Biomarker",
+      "AssayType",
+      "Units",
+      "AssayTargets",
+      "ReagentSystem",
+      "ReadoutPlatform"
+    ],
+    "missing_measurement_tokens": [
+      "",
+      "NA",
+      "N/A",
+      "NaN",
+      "nan"
+    ],
+    "time": "Declare a source-backed anchor and unit. Preserve raw values and deterministic conversion in associated cell provenance.",
+    "identifier_revisions": "Require a reviewed namespace migration; individual cell revisions cannot silently rename identities.",
+    "provenance": "Retain complete extraction cell references, source and paper hashes, transformations, selected-source scope and immutable application receipts outside the 41-column measurement CSV.",
+    "semantic_aliases": {
+      "IndivSpecies": {
+        "Human": [
+          "humans",
+          "people",
+          "human participants",
+          "homo sapiens",
+          "participants",
+          "participant",
+          "patients",
+          "patient",
+          "volunteers",
+          "volunteer",
+          "persons",
+          "adults",
+          "children"
+        ],
+        "Dairy cattle": [
+          "dairy cattle",
+          "dairy cows",
+          "lactating cows"
+        ],
+        "Cattle": [
+          "cow",
+          "cows",
+          "cattle",
+          "bovine"
+        ]
+      },
+      "AssayType": {
+        "RT-qPCR": [
+          "RT–qPCR",
+          "RT−qPCR",
+          "RT qPCR"
+        ],
+        "RT-PCR": [
+          "RT–PCR"
+        ],
+        "Antigen": [
+          "antigen fluorescent immunoassay",
+          "antigen testing"
+        ]
+      },
+      "Biomarker": {
+        "pathogen load": [
+          "viral load",
+          "viral loads",
+          "viral genome load",
+          "viral genome loads",
+          "viral RNA shedding"
+        ]
+      },
+      "Units": {
+        "Ct": [
+          "cycle threshold",
+          "Ct values",
+          "Ct value",
+          "CN",
+          "CN values",
+          "CN value",
+          "cycle number",
+          "cycle numbers"
+        ],
+        "binary": [
+          "positive or negative"
+        ],
+        "copies/mL": [
+          "RNA copies per mL",
+          "genome copies per mL",
+          "viral genome copies per mL",
+          "copies per mL",
+          "copies/ml",
+          "RNA copies/mL",
+          "viral genome copies/mL",
+          "genome copies/mL",
+          "GE/mL",
+          "GE per mL",
+          "genome equivalents per mL",
+          "genome equivalents/mL",
+          "genome equivalents (GE) per ml"
+        ],
+        "log10(copies/mL)": [
+          "log10 copies per mL",
+          "log10(RNA copies per mL)",
+          "log10 genomes per mL",
+          "log10 genomes/mL",
+          "log10 GE/mL",
+          "log10(GE/mL)",
+          "log10 GE per mL",
+          "log10(GE per mL)",
+          "log10 genome equivalents per mL"
+        ]
+      },
+      "Pathogen": {
+        "SARS-CoV-2": [
+          "SARS–CoV–2"
+        ],
+        "Influenza": [
+          "influenza"
+        ],
+        "Measles": [
+          "measles"
+        ]
+      },
+      "SampleSource": {
+        "saliva": [
+          "saliva samples"
+        ],
+        "nasal": [
+          "nasal swab",
+          "nasal swabs"
+        ],
+        "plasma": [
+          "plasma"
+        ],
+        "serum": [
+          "serum"
+        ],
+        "blood": [
+          "blood"
+        ],
+        "milk": [
+          "milk samples"
+        ],
+        "nose+throat": [
+          "combined nose and throat",
+          "nose and throat swabs",
+          "nose and throat"
+        ]
+      }
+    },
+    "identifier_cleanup": "Preserve raw IDs unless strip_asterisk_annotation is explicitly selected with exact source evidence describing asterisks. Reject collisions; retain raw IDs and the rule in provenance.",
+    "missing_observations": "Skip missing quantities and count them explicitly; preserve qualitative source readouts. BelowLOD remains unknown without an explicit supported mapping.",
+    "duplicate_observations": "collapse_identical_selected_rows",
+    "duplicate_provenance": "Within one selected extraction, collapse rows only when the entire canonical row matches; preserve all physical source-row references and report the count. Conflicting same-identity rows and duplicates against existing KB rows remain blocked. Human approval reviews this curation.",
+    "metadata_column_aliases": {
+      "Pathogen": [
+        "pathogen",
+        "virus"
+      ],
+      "IndivSpecies": [
+        "species",
+        "host_species",
+        "animal_species",
+        "host",
+        "organism"
+      ],
+      "AssayType": [
+        "assay",
+        "assay_type"
+      ],
+      "Biomarker": [
+        "biomarker",
+        "analyte"
+      ],
+      "Units": [
+        "units",
+        "unit"
+      ],
+      "SampleSource": [
+        "sample_source",
+        "specimen",
+        "specimen_type",
+        "tissue",
+        "sample_type",
+        "site",
+        "sample",
+        "sample_rep",
+        "matrix"
+      ],
+      "AssayTargets": [
+        "assay_targets",
+        "assay_target",
+        "gene_target",
+        "target_gene",
+        "target"
+      ],
+      "SampleMethod": [
+        "sample_method",
+        "collection_method"
+      ],
+      "PathogenSubtype": [
+        "pathogen_subtype",
+        "subtype",
+        "serotype",
+        "genotype",
+        "lineage",
+        "variant",
+        "clade",
+        "strain"
+      ]
+    },
+    "source_interpretation": "Bind cohort/origin, raw units and scale, time basis and metadata to the selected source. Background, other-cohort, examples and modelling passages are not evidence of this selected observation. Keep unresolved interpretation separate from scientific eligibility.",
+    "conditional_semantic_aliases": {
+      "_comment": "Aliases that state a value only when another bound field allows it. 'qPCR' on an RNA virus (genome from KB/opkc/pathogens.json) includes reverse transcription, so it states RT-qPCR there; for a DNA virus it does not.",
+      "AssayType": {
+        "RT-qPCR": {
+          "terms": [
+            "qPCR",
+            "quantitative PCR"
+          ],
+          "requires": {
+            "genome": [
+              "RNA"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
