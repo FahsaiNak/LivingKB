@@ -259,6 +259,65 @@ def test_partial_coverage_requires_positive_overlap_not_only_negative_comparison
     assert result['status']=='unknown' and not result['verified']
 
 
+def _publication_case(tmp_path, monkeypatch, coverage_status, edge_coverage):
+    """A paper whose reused source cannot be confirmed, but whose own DOI is filed in the KB as two records."""
+    from config import Config
+    from core.steps import init_state
+    from core import steps
+    from core.provenance import resolve_provenance
+    from core.kb import lookup
+    reused='We retrieved longitudinal milk Ct values from two experimentally infected cows [7], see 10.1000/other.'
+    natural='Ct values from twelve naturally infected cows were also analysed.'
+    paper={'id':'case','meta':{'doi':'10.1000/current','title':'Viral kinetics in dairy cattle'},
+           'text':reused+' '+natural,'sections':{'Methods':reused+' '+natural}}
+    monkeypatch.setattr(steps,'_paper',lambda *a:paper)
+    kb=tmp_path/'kb.csv';kb.write_text('study_id,doi,title,cohort,data_scope\n'
+        'Cur_A,10.1000/current,,,2 distinct individuals; host: Dairy cattle; specimen: milk\n'
+        'Cur_B,10.1000/current,,,12 distinct individuals; host: Dairy cattle; specimen: milk\n')
+    hits=lookup(kb,'10.1000/current')['matches']
+    roles=[]
+    class Backend:
+        def kb_lookup(self,query):return lookup(kb,query)
+    class LLM:
+        def complete(self,role,*args,**kwargs):
+            roles.append(role)
+            if role=='reader.provenance':return selected_trace({'origin':'reused','additional_data':'yes','additions_evidence':[{'quote':natural}],
+                'sources':[{'source_doi':'10.1000/other','dataset_id':'','cohort':'C','scope':'Two cows','contribution':'reused','source_call_ids':['src'],'evidence':[{'quote':reused}]}]},args[2])
+            if role=='critic.provenance':return {'origin_confirmed':True,'additional_data_confirmed':True,'confirmed_source_ids':[],'reason':'Cited DOI is not the data source.'}
+            if role=='librarian.coverage':
+                assert 'filed under this publication' in args[1]
+                return {'status':coverage_status,'matches':[{'source_id':'publication','kb_record_id':h['record_id'],'coverage':edge_coverage,
+                        'source_quote':q,'kb_quote':h['data_scope']} for h,q in zip(hits,[reused,natural])],'reason':'Compared by host, specimen and individuals.'}
+            assert role=='critic.coverage'
+            return {'confirmed':True,'reason':'Both records match the analysed cows.'}
+    state=init_state('case');state.update(facts={k:{'value':v} for k,v in VALUES.items()},
+        tool_log=[{'id':'src','tool':'verify_data_access','result':{'status':'verified'}}])
+    result=resolve_provenance(state,SimpleNamespace(kb_enabled=True,llm=LLM(),cfg=Config(),tool_backend=Backend()))
+    return result, roles
+
+
+def test_unresolved_reuse_still_compares_kb_records_filed_under_the_paper_doi(tmp_path,monkeypatch):
+    result,roles=_publication_case(tmp_path,monkeypatch,'all','partial')
+    coverage=result['data_coverage']
+    assert 'librarian.coverage' in roles and coverage['basis']=='publication_doi'
+    assert coverage['status']=='all' and coverage['verified'] and coverage['additional_data']=='no'
+    assert 'source_relationship_not_confirmed' in coverage['provenance_issues']
+    assert derive_label(VALUES,FIELDS,coverage)[0]=='DAI'
+
+
+def test_publication_level_partial_coverage_is_new_data(tmp_path,monkeypatch):
+    coverage=_publication_case(tmp_path,monkeypatch,'partial','partial')[0]['data_coverage']
+    assert coverage['status']=='partial' and coverage['additional_data']=='yes'
+    assert derive_label(VALUES,FIELDS,coverage)[0]=='DE'
+
+
+def test_kb_lookup_accepts_a_labelled_doi_query(tmp_path):
+    from core.kb import lookup
+    kb=tmp_path/'kb.csv';kb.write_text('study_id,doi,title,cohort,dataset_id,data_scope\ns1,10.1000/a12,Study,C,DS1,All subjects\n')
+    for query in ['DOI 10.1000/a12','doi:10.1000/A12','https://doi.org/10.1000/a12']:
+        assert [m['match_type'] for m in lookup(kb,query)['matches']]==['identifier']
+
+
 def selected_trace(raw, user):
     payload=json.loads(user);choices=payload['evidence_choices'];candidates=payload['source_candidates']
     def select(proof):

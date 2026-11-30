@@ -8,7 +8,11 @@ from .paper import normalize
 
 
 def _doi(value):
-    return re.sub(r'^https?://(?:dx\.)?doi.org/', '', value.strip(), flags=re.I).lower()
+    """Bare lower-case DOI: strips a doi.org URL and a 'doi:' / 'DOI ' label, which models
+    often prepend to a kb_lookup query ('DOI 10.1101/...' otherwise matched nothing)."""
+    value = re.sub(r'^https?://(?:dx\.)?doi\.org/', '', value.strip(), flags=re.I)
+    value = re.sub(r'^doi(?:\s*:\s*|\s+)(?=10\.)', '', value, flags=re.I)
+    return value.strip().lower()
 
 
 def lookup(path, query):

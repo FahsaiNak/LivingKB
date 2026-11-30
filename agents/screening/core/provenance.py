@@ -5,7 +5,7 @@ import re
 from .inspection import field_evidence_ok
 from .rules import assess_eligibility
 from .tools import ToolBox
-from .kb import enabled as kb_enabled, creation_coverage
+from .kb import enabled as kb_enabled, creation_coverage, _doi as kb_doi
 from .paper import normalize
 from .llm import LLMError, LLMBackendError
 
@@ -99,8 +99,9 @@ def validate_sources(out, paper, log):
             'rejected_candidates':rejected,'issues':list(dict.fromkeys(issues))}
 
 
-def validate_coverage(proposal, provenance, matches, critic_confirmed=False):
-    """Candidate identities cannot stand in for evidence of observation coverage."""
+def validate_coverage(proposal, provenance, matches, critic_confirmed=False, combined=False):
+    """Candidate identities cannot stand in for evidence of observation coverage. With combined=True
+    (one publication filed as several KB records) partial edges may together cover a source."""
     sources = {s['source_id']:s for s in provenance['sources']}
     accepted, issues = [], []
     pairs = set()
@@ -120,9 +121,10 @@ def validate_coverage(proposal, provenance, matches, critic_confirmed=False):
         accepted.append(item)
     status = proposal.get('status','unknown')
     all_ids = {m['source_id'] for m in accepted if m.get('coverage')=='all'}
+    covered_ids = {m['source_id'] for m in accepted if m.get('coverage') in ({'all','partial'} if combined else {'all'})}
     if not critic_confirmed:
         issues.append('Critic has not independently confirmed the coverage assessment.')
-    if status == 'all' and (not sources or all_ids!=set(sources) or provenance['additional_data']!='no'):
+    if status == 'all' and (not sources or covered_ids!=set(sources) or provenance['additional_data']!='no'):
         issues.append('Complete inclusion requires every source covered and evidenced absence of additional observations.')
     if status == 'partial' and (not any(m.get('coverage') in {'all','partial'} for m in accepted)
                                 or provenance['additional_data']!='yes'):
@@ -139,6 +141,60 @@ def validate_coverage(proposal, provenance, matches, critic_confirmed=False):
     return {'status':status if not issues else 'unknown', 'verified':not issues and status!='unknown',
             'critic_confirmed':critic_confirmed, 'additional_data':provenance['additional_data'],
             'matches':accepted, 'issues':issues}
+
+
+def publication_provenance(provenance, paper, state):
+    """One source standing for every observation the publication reports or analyses, evidenced by the
+    trace's origin/additions quotes and the Reader's empirical fact. None without evidence to quote."""
+    evidence, seen = [], set()
+    for item in (provenance.get('origin_evidence') or []) + (provenance.get('additions_evidence') or []) \
+            + (state['facts'].get('empirical',{}).get('evidence') or []):
+        if isinstance(item,dict) and item.get('quote') and item['quote'] not in seen:
+            seen.add(item['quote']);evidence.append(item)
+    if not evidence:
+        return None
+    calls = [c['id'] for c in state['tool_log'] if c['tool']=='verify_data_access'
+             and c['result'].get('status') in {'verified','source_verified'}]
+    source = {'source_id':'publication','source_doi':kb_doi(paper['meta']['doi']),'dataset_id':'','cohort':'',
+              'scope':'All observations this publication reports or analyses, including data reused from other studies',
+              'contribution':'original','source_call_ids':calls,'evidence':evidence}
+    return {**{k:v for k,v in provenance.items() if k not in {'semantic_review','rejected_candidates'}},
+            'sources':[source],'issues':[],'additional_data':'unknown'}
+
+
+def assess_coverage(provenance, matches, paper, ctx, state, publication_level=False):
+    """Librarian proposes source/KB coverage edges against the KB data_scope; the Critic challenges them."""
+    edge = {'type':'object','properties':{'source_id':{'enum':[s['source_id'] for s in provenance['sources']]},
+        'kb_record_id':{'enum':list(matches)},'coverage':{'enum':['all','partial','none','unknown']},
+        'source_quote':{'type':'string','maxLength':240},'kb_quote':{'type':'string','maxLength':1000}},
+        'required':['source_id','kb_record_id','coverage','source_quote','kb_quote'],'additionalProperties':False}
+    schema = {'type':'object','properties':{'status':{'enum':['all','partial','none','unknown']},
+        'matches':{'type':'array','maxItems':8,'items':edge},'reason':{'type':'string','maxLength':240}},
+        'required':['status','matches','reason'],'additionalProperties':False}
+    system = ('Compare the specific source observations with actual KB record data_scope. DOI/cohort/preprint '
+        'identity alone is only a candidate. Return all only if every relevant observation is included and no '
+        'new patients/measurements/follow-up exist. For mixed data return partial with identified additions. '
+        'Return none for related candidates only with an explicit non-overlap comparison for every source/candidate pair. '
+        'Missing KB scope or uncertain comparison is unknown. Quote source evidence and exact KB data_scope; '
+        'do not invent matches or use a screening/reference label as inclusion proof.')
+    if publication_level:
+        system += (' These KB records are filed under this publication\'s own DOI. Compare every observation the '
+            'publication reports or analyses, including data it reused from other studies, with the combined '
+            'data_scope of all records: hosts, specimens, individuals, assays, units and time span. Several '
+            'records together may cover the publication. Return all only if they cover every such observation.')
+    payload = json.dumps({'provenance':provenance,'kb_matches':matches},ensure_ascii=False)
+    proposal = ctx.llm.complete('librarian.coverage',paper['id'],system,payload,schema,tier=state['tier'])
+    review_schema = {'type':'object','properties':{'confirmed':{'type':'boolean'},'reason':{'type':'string','maxLength':240}},
+                     'required':['confirmed','reason'],'additionalProperties':False}
+    review = ctx.llm.complete('critic.coverage',paper['id'],system+' Independently challenge the proposed coverage; '
+        'confirm only if identifiers, observation scope, additions and every edge are supported.',
+        payload+'\nProposal:\n'+json.dumps(proposal),review_schema,tier=state['tier'])
+    if publication_level:
+        # Whether observations beyond the KB exist is exactly what this comparison decides.
+        provenance = {**provenance,'additional_data':{'all':'no','partial':'yes'}.get(proposal.get('status'),'unknown')}
+    coverage = validate_coverage(proposal,provenance,matches,review.get('confirmed') is True,combined=publication_level)
+    coverage.update(librarian_assessment=proposal,critic_assessment=review)
+    return coverage
 
 
 def resolve_provenance(state, ctx):
@@ -249,32 +305,22 @@ def resolve_provenance(state, ctx):
     elif not available:
         coverage['issues'] = ['Target KB unavailable, truncated, or changed snapshot; no-match cannot be asserted.']
     elif not provenance['sources'] or provenance['issues'] or provenance['origin']=='unknown':
-        coverage['issues'] = ['Relevant source-data origins are not fully established.'] + provenance['issues']
+        # Upstream origins unresolved (e.g. a reused source whose DOI the paper never prints). When the KB
+        # already holds records under this publication's own DOI, compare the publication as a whole with
+        # them instead of giving up: those records are the publication's data as curated into the KB.
+        own = {rid:m for rid,m in matches.items() if m.get('match_type')=='identifier'
+               and kb_doi(paper['meta']['doi']) in (m.get('doi'),m.get('source_doi'))}
+        publication = (publication_provenance(provenance,paper,state)
+                       if own and 'provenance_response_invalid' not in provenance['issues'] else None)
+        if publication is None:
+            coverage['issues'] = ['Relevant source-data origins are not fully established.'] + provenance['issues']
+        else:
+            coverage = assess_coverage(publication,own,paper,ctx,state,publication_level=True)
+            coverage.update(basis='publication_doi',provenance_issues=list(provenance['issues']))
     elif not matches:
         coverage.update(status='none',verified=True,issues=[],critic_confirmed=False)
     else:
-        edge = {'type':'object','properties':{'source_id':{'enum':[s['source_id'] for s in provenance['sources']]},
-            'kb_record_id':{'enum':list(matches)},'coverage':{'enum':['all','partial','none','unknown']},
-            'source_quote':{'type':'string','maxLength':240},'kb_quote':{'type':'string','maxLength':1000}},
-            'required':['source_id','kb_record_id','coverage','source_quote','kb_quote'],'additionalProperties':False}
-        schema = {'type':'object','properties':{'status':{'enum':['all','partial','none','unknown']},
-            'matches':{'type':'array','maxItems':8,'items':edge},'reason':{'type':'string','maxLength':240}},
-            'required':['status','matches','reason'],'additionalProperties':False}
-        system = ('Compare the specific source observations with actual KB record data_scope. DOI/cohort/preprint '
-            'identity alone is only a candidate. Return all only if every relevant observation is included and no '
-            'new patients/measurements/follow-up exist. For mixed data return partial with identified additions. '
-            'Return none for related candidates only with an explicit non-overlap comparison for every source/candidate pair. '
-            'Missing KB scope or uncertain comparison is unknown. Quote source evidence and exact KB data_scope; '
-            'do not invent matches or use a screening/reference label as inclusion proof.')
-        payload = json.dumps({'provenance':provenance,'kb_matches':matches},ensure_ascii=False)
-        proposal = ctx.llm.complete('librarian.coverage',paper['id'],system,payload,schema,tier=state['tier'])
-        review_schema = {'type':'object','properties':{'confirmed':{'type':'boolean'},'reason':{'type':'string','maxLength':240}},
-                         'required':['confirmed','reason'],'additionalProperties':False}
-        review = ctx.llm.complete('critic.coverage',paper['id'],system+' Independently challenge the proposed coverage; '
-            'confirm only if identifiers, observation scope, additions and every edge are supported.',
-            payload+'\nProposal:\n'+json.dumps(proposal),review_schema,tier=state['tier'])
-        coverage = validate_coverage(proposal,provenance,matches,review.get('confirmed') is True)
-        coverage.update(librarian_assessment=proposal,critic_assessment=review)
+        coverage = assess_coverage(provenance,matches,paper,ctx,state)
     if kb_enabled(ctx):coverage['mode']='snapshot'
     coverage.update(snapshot_sha256=next(iter(snapshots)) if available else None,
                     lookup_tool_call_ids=list(dict.fromkeys(c['id'] for c in kb.calls+prior_calls)),kb_records=list(matches.values()))
