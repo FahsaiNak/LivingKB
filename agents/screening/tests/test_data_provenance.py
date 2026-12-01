@@ -517,6 +517,50 @@ def test_a_coverage_model_crash_leaves_the_paper_for_review_instead_of_stopping(
     assert any('failed' in str(i) for i in coverage['issues']) or coverage['critic_assessment']['confirmed'] is False
 
 
+def test_confirmed_complete_kb_coverage_outranks_a_scientific_exclusion():
+    covered={'status':'all','verified':True,'critic_confirmed':True,'additional_data':'no'}
+    excluded={**VALUES,'empirical':'model_only','granularity':'aggregate'}
+    assert derive_label(excluded,FIELDS,covered)[0]=='DAI'
+    assert derive_label(excluded,FIELDS,{**covered,'critic_confirmed':False})[0]=='NA'     # unconfirmed: exclusion stands
+
+
+def test_an_excluded_paper_with_own_kb_records_still_gets_the_kb_check(tmp_path,monkeypatch):
+    from config import Config
+    from core.steps import init_state
+    from core import steps
+    from core.provenance import resolve_provenance
+    from core.kb import lookup
+    text='We collected 19,941 viral samples from 173 participants of the National Basketball Association.'
+    paper={'id':'n','meta':{'doi':'10.1056/nejm1','title':'Viral dynamics'},'text':text,'sections':{'Main':text}}
+    monkeypatch.setattr(steps,'_paper',lambda *a:paper)
+    kb=_cohort_index(tmp_path)
+    roles=[]
+    class Backend:
+        tools=SimpleNamespace(kb_index=kb)
+        def kb_lookup(self,query):return lookup(kb,query)
+    class LLM:
+        def complete(self,role,paper_id,system,user,*a,**k):
+            roles.append(role)
+            if role=='librarian.coverage':
+                rid=next(iter(json.loads(user)['kb_matches']))
+                return {'status':'all','matches':[{'source_id':'publication','kb_record_id':rid,'coverage':'all',
+                        'source_quote':text,'kb_quote':'1918 distinct individuals'}],'reason':'Same NBA cohort, in the KB.'}
+            return {'confirmed':True,'reason':'No contradiction.'}
+    values={**VALUES,'empirical':'model_only','granularity':'aggregate'}
+    state=init_state('n');state.update(facts={k:{'value':v,'evidence':[{'quote':text}]} for k,v in values.items()},tool_log=[])
+    result=resolve_provenance(state,SimpleNamespace(kb_enabled=True,llm=LLM(),cfg=Config(),tool_backend=Backend()))
+    coverage=result['data_coverage']
+    assert roles==['librarian.coverage','critic.coverage'] and coverage['basis']=='publication_doi_excluded'
+    assert derive_label(values,FIELDS,coverage)[0]=='DAI'
+    state['data_provenance']=result['data_provenance']                                  # unchanged basis: reused
+    assert 'reuse' in resolve_provenance(state,SimpleNamespace(kb_enabled=True,llm=LLM(),cfg=Config(),tool_backend=Backend()))['trace'][-1]
+    unrelated={**paper,'meta':{'doi':'10.1/unrelated','title':'x'}}
+    monkeypatch.setattr(steps,'_paper',lambda *a:unrelated);roles.clear()
+    state=init_state('u');state.update(facts={k:{'value':v,'evidence':[{'quote':text}]} for k,v in values.items()},tool_log=[])
+    none=resolve_provenance(state,SimpleNamespace(kb_enabled=True,llm=LLM(),cfg=Config(),tool_backend=Backend()))
+    assert roles==[] and none['data_coverage']['status']=='unknown'                     # no own records: no model call
+
+
 def selected_trace(raw, user):
     payload=json.loads(user);choices=payload['evidence_choices'];candidates=payload['source_candidates']
     def select(proof):

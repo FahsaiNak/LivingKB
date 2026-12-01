@@ -317,13 +317,49 @@ def assess_coverage(provenance, matches, paper, ctx, state, publication_level=Fa
     return coverage
 
 
+def own_records(matches, paper):
+    """KB records filed under this publication's DOI or listing it as a source: its own observations."""
+    paper_doi = kb_doi(paper['meta']['doi'])
+    return {rid:m for rid,m in matches.items() if m.get('match_type') in ('identifier','related')
+            and (paper_doi in (m.get('doi'),m.get('source_doi'))
+                 or paper_doi in {kb_doi(d) for d in kb_split(m.get('source_dois',''))})}
+
+
+def excluded_coverage(state, ctx, values):
+    """A scientific exclusion (NA/MO) still gets a KB check when the KB holds records filed under, or
+    listing, this publication: if they cover its observations the paper is DAI, which outranks the
+    exclusion (an exclusion can rest on a misread; the KB holding its data is the stronger fact)."""
+    from .steps import _paper, _done
+    excluded = {'origin':'not_applicable','sources':[],'additional_data':'unknown','additions_evidence':[],'issues':[]}
+    if not kb_enabled(ctx):
+        return {'data_provenance':excluded,'data_coverage':creation_coverage(),
+                **_done('resolve_provenance','scientific exclusion; no DAI assessment')}
+    paper = _paper(state['paper_id'],ctx)
+    kb = ToolBox(paper,'librarian',f"provenance-x-{state['replans']}-{len(state['tool_log'])}",backend=getattr(ctx,'tool_backend',None))
+    current = kb.call('kb_lookup',{'query':paper['meta']['doi']})
+    result = current['result']
+    signature = hashlib.sha256(json.dumps({'excluded':True,'values':{k:values.get(k) for k in ('in_domain','empirical','granularity')},
+        'snapshot':result.get('snapshot_sha256')},sort_keys=True).encode()).hexdigest()
+    previous = state.get('data_provenance',{})
+    if previous.get('basis_hash')==signature:
+        return {'tool_log':kb.calls, **_done('resolve_provenance','reuse KB check of the excluded paper for an unchanged basis')}
+    own = own_records({m['record_id']:m for m in result.get('matches',[])}, paper) if result.get('status')=='available' else {}
+    publication = publication_provenance({'origin_evidence':[],'additions_evidence':[]},paper,state,own) if own else None
+    if publication is None:
+        return {'data_provenance':{**excluded,'basis_hash':signature},'data_coverage':{**UNKNOWN,'mode':'snapshot','issues':[]},
+                'tool_log':kb.calls, **_done('resolve_provenance','scientific exclusion; no own KB records, no DAI assessment')}
+    coverage = assess_coverage(publication,own,paper,ctx,state,publication_level=True)
+    coverage.update(basis='publication_doi_excluded',mode='snapshot',snapshot_sha256=result.get('snapshot_sha256'),
+                    lookup_tool_call_ids=[c['id'] for c in kb.calls],kb_records=list(own.values()))
+    return {'data_provenance':{**excluded,'basis_hash':signature},'data_coverage':coverage,'tool_log':kb.calls,
+            **_done('resolve_provenance',f"scientific exclusion with own KB records; KB coverage={coverage['status']}")}
+
+
 def resolve_provenance(state, ctx):
     from .steps import _paper, _done
     values = {k:v['value'] for k,v in state['facts'].items()}
     if assess_eligibility(values)['status']=='ineligible':
-        return {'data_provenance':{'origin':'not_applicable','sources':[],'additional_data':'unknown','additions_evidence':[],'issues':[]},
-                'data_coverage':{**UNKNOWN,'mode':'snapshot','issues':[]} if kb_enabled(ctx) else creation_coverage(),
-                **_done('resolve_provenance','scientific exclusion; no DAI assessment')}
+        return excluded_coverage(state, ctx, values)
     paper = _paper(state['paper_id'],ctx)
     kb = ToolBox(paper,'librarian',f"provenance-{state['replans']}-{len(state['tool_log'])}",backend=getattr(ctx,'tool_backend',None))
     current = kb.call('kb_lookup',{'query':paper['meta']['doi']}) if kb_enabled(ctx) else {'result':{'status':'skipped'}}
@@ -440,10 +476,7 @@ def resolve_provenance(state, ctx):
         # Records filed under this publication's DOI, or listing it as a source, hold this publication's
         # observations as curated into the KB: compare the publication as a whole with them, whether or
         # not every upstream origin was traced (a reused source's DOI is often never printed).
-        paper_doi = kb_doi(paper['meta']['doi'])
-        own = {rid:m for rid,m in matches.items() if m.get('match_type') in ('identifier','related')
-               and (paper_doi in (m.get('doi'),m.get('source_doi'))
-                    or paper_doi in {kb_doi(d) for d in kb_split(m.get('source_dois',''))})}
+        own = own_records(matches, paper)
         publication = (publication_provenance(provenance,paper,state,own)
                        if own and 'provenance_response_invalid' not in provenance['issues'] else None)
         if publication is not None:

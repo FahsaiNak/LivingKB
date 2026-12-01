@@ -38,7 +38,11 @@ def assess_eligibility(values):
 
 
 def derive_label(values, necessary, coverage=None):
-    """Compose scientific, coverage, compatibility and access checks."""
+    """Compose scientific, coverage, compatibility and access checks. Verified, Critic-confirmed complete
+    KB coverage (DAI) outranks a scientific exclusion: the KB holding the paper's data is the stronger fact."""
+    if (coverage is not None and coverage.get('status') == 'all' and coverage.get('verified')
+            and coverage.get('critic_confirmed') and coverage.get('additional_data') == 'no'):
+        return 'DAI', 'R3: relevant data verified as already included', ['kb_relation']
     eligibility = assess_eligibility(values)
     if eligibility['label']:
         return eligibility['label'], eligibility['rule'], eligibility['deciding']
