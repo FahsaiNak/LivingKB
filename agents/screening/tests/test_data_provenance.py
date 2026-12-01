@@ -478,6 +478,28 @@ def test_records_opkc_curated_from_the_paper_count_as_confirmed_and_bring_their_
     assert 'The data for the 12 naturally infected cows are from Caserta et al.' in quotes and 'invented sentence' not in quotes
 
 
+def test_a_pair_is_judged_by_its_valid_edges_and_quotes_may_come_from_study_evidence_or_the_paper():
+    from core.provenance import validate_coverage
+    text='Thirty-four healthy adult volunteers were inoculated. Eighteen developed sustained infection.'
+    paper={'id':'w','meta':{'doi':'10.1/w'},'text':text,'sections':{'Main':text}}
+    source={'source_id':'publication','source_doi':'10.1/w','dataset_id':'','contribution':'original',
+            'evidence':[{'quote':'Eighteen developed sustained infection.'}]}
+    hit={'doi':'10.1/w','source_doi':'','data_scope':'1368 measurement rows; 18 distinct individuals',
+         'evidence':'individual-level VL data were previously presented in the challenge study'}
+    prov={'sources':[source],'additional_data':'no','issues':[]}
+    bad={'source_id':'publication','kb_record_id':'k','coverage':'all','source_quote':'an invented sentence about cows',
+         'kb_quote':'1368 measurement rows'}
+    from_paper={'source_id':'publication','kb_record_id':'k','coverage':'all',
+                'source_quote':'Thirty-four healthy adult volunteers were inoculated.',
+                'kb_quote':'individual-level VL data were previously presented'}
+    ok=validate_coverage({'status':'all','matches':[bad,from_paper]},prov,{'k':hit},True,paper=paper)
+    assert ok['status']=='all' and ok['verified'] and ok['matches']==[from_paper]
+    none=validate_coverage({'status':'all','matches':[bad]},prov,{'k':hit},True,paper=paper)
+    assert none['status']=='unknown' and any('lacks source evidence' in i for i in none['issues'])
+    no_paper=validate_coverage({'status':'all','matches':[from_paper]},prov,{'k':hit},True)
+    assert no_paper['status']=='unknown'                       # without the paper, only traced evidence counts
+
+
 def selected_trace(raw, user):
     payload=json.loads(user);choices=payload['evidence_choices'];candidates=payload['source_candidates']
     def select(proof):

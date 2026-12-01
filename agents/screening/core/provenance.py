@@ -107,7 +107,8 @@ def _excerpt_of(quote, texts, minimum=20):
                                for t in texts)
 
 
-KB_QUOTE_FIELDS = ('title', 'cohort', 'cohort_aliases', 'collection_period', 'data_scope', 'source_dois')
+KB_QUOTE_FIELDS = ('title', 'cohort', 'cohort_aliases', 'collection_period', 'data_scope', 'source_dois',
+                   'evidence')
 _FIELD_LABEL = re.compile(r'^(?:' + '|'.join(KB_QUOTE_FIELDS) + r')\s*:\s*', re.I)
 
 
@@ -124,26 +125,32 @@ def _kb_quote_ok(quote, hit):
             and all(any(part in field for field in fields if field) for part in parts))
 
 
-def validate_coverage(proposal, provenance, matches, critic_confirmed=False, combined=False):
+def validate_coverage(proposal, provenance, matches, critic_confirmed=False, combined=False, paper=None):
     """Candidate identities cannot stand in for evidence of observation coverage. With combined=True
-    (one publication filed as several KB records) partial edges may together cover a source."""
+    (one publication filed as several KB records) partial edges may together cover a source.
+
+    A source/record pair is accepted when at least one of its edges is valid: the models often repeat a
+    pair once per quote, and one weak quote must not discard the others. A source quote may come from
+    the traced evidence or, verbatim, from the paper itself; a KB quote from any KB record field."""
+    from .paper import quote_in_paper
     sources = {s['source_id']:s for s in provenance['sources']}
     accepted, issues = [], []
-    pairs = {}
+    edges = {}
     for item in proposal.get('matches',[]):
-        pair = (item.get('source_id'),item.get('kb_record_id'))
-        if pair in pairs:
-            # The same comparison repeated (e.g. once per evidence quote) is merged; only a different
-            # verdict for the same pair is a contradiction.
-            if pairs[pair] != item.get('coverage'):
-                issues.append('Duplicate or contradictory source/KB coverage comparison.')
-            continue
-        pairs[pair] = item.get('coverage')
-        source = sources.get(item.get('source_id'));hit = matches.get(item.get('kb_record_id'))
-        if (not source or not hit or not hit.get('data_scope')
-                or not _excerpt_of(item.get('source_quote'), [e['quote'] for e in source['evidence']])
-                or not _kb_quote_ok(item.get('kb_quote'), hit)):
+        edges.setdefault((item.get('source_id'),item.get('kb_record_id')),[]).append(item)
+    for pair, items in edges.items():
+        source = sources.get(pair[0]);hit = matches.get(pair[1])
+        def quoted(item):
+            quote = item.get('source_quote') or ''
+            return ((_excerpt_of(quote, [e['quote'] for e in source['evidence']])
+                     or (paper is not None and len(normalize(quote)) >= 20 and quote_in_paper(quote, paper)))
+                    and _kb_quote_ok(item.get('kb_quote'), hit))
+        valid = [item for item in items if source and hit and hit.get('data_scope') and quoted(item)]
+        if not valid:
             issues.append('Coverage match lacks source evidence or a real KB data-scope quote.');continue
+        if len({item.get('coverage') for item in valid}) > 1:
+            issues.append('Duplicate or contradictory source/KB coverage comparison.');continue
+        item = valid[0]
         linked = {kb_doi(d) for d in kb_split(hit.get('source_dois',''))}
         same_identifier = ((source.get('source_doi') and (source['source_doi'] in (hit.get('doi'),hit.get('source_doi'))
                                                           or kb_doi(source['source_doi']) in linked))
@@ -295,7 +302,8 @@ def assess_coverage(provenance, matches, paper, ctx, state, publication_level=Fa
     if publication_level:
         # Whether observations beyond the KB exist is exactly what this comparison decides.
         provenance = {**provenance,'additional_data':{'all':'no','partial':'yes'}.get(proposal.get('status'),'unknown')}
-    coverage = validate_coverage(proposal,provenance,matches,review.get('confirmed') is True,combined=publication_level)
+    coverage = validate_coverage(proposal,provenance,matches,review.get('confirmed') is True,combined=publication_level,
+                                 paper=paper)
     coverage.update(librarian_assessment=proposal,critic_assessment=review)
     return coverage
 
