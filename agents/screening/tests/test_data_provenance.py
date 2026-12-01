@@ -430,6 +430,7 @@ def test_strongest_match_per_record_and_confirmed_link_reach_the_comparison(tmp_
     assert coverage['basis']=='publication_doi' and coverage['status']=='all' and coverage['additional_data']=='no'
     assert 'Curators have established' in prompts['librarian.coverage'] and 'hold MORE' in prompts['critic.coverage']
     assert 'KB counts LARGER' in prompts['critic.coverage']
+    assert 'IN THE KB never prevent all' in prompts['critic.coverage'] and 'no new patients' not in prompts['critic.coverage']
     assert derive_label({**VALUES,'empirical':'new_data'},FIELDS,coverage)[0]=='DAI'
 
 

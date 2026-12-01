@@ -257,8 +257,10 @@ def assess_coverage(provenance, matches, paper, ctx, state, publication_level=Fa
         'matches':{'type':'array','maxItems':8,'items':edge},'reason':{'type':'string','maxLength':600}},
         'required':['status','matches','reason'],'additionalProperties':False}
     system = ('Compare the specific source observations with actual KB record data_scope. DOI/cohort/preprint '
-        'identity alone is only a candidate. Return all only if every relevant observation is included and no '
-        'new patients/measurements/follow-up exist. For mixed data return partial with identified additions. '
+        'identity alone is only a candidate. Return all only if every relevant observation OF THE SOURCE is '
+        'in the KB records, i.e. the source has no patients, measurements or follow-up that the KB records lack; '
+        'extra patients, measurements or follow-up IN THE KB never prevent all. Return partial when the source '
+        'has observations the KB records lack (its additions), naming them. '
         'Return none for related candidates only with an explicit non-overlap comparison for every source/candidate pair. '
         'Missing KB scope or uncertain comparison is unknown. Quote source evidence and exact KB data_scope; '
         'do not invent matches or use a screening/reference label as inclusion proof. '
