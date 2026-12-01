@@ -378,6 +378,60 @@ def test_related_doi_counts_as_an_identifier_for_coverage():
     assert result['status']=='all' and result['verified']
 
 
+def test_repeated_agreeing_edges_and_scope_excerpts_are_accepted():
+    from core.provenance import validate_coverage
+    source={'source_id':'s0','source_doi':'10.1/p','dataset_id':'','contribution':'original',
+            'evidence':[{'quote':'We sampled 68 NBA players daily between June and December 2020.'}]}
+    scope='21554 measurement rows; 1918 distinct individuals; host: Human; specimen: nasal+oropharyngeal'
+    hit={'doi':'10.1/k','source_doi':'','source_dois':'10.1/p','data_scope':scope}
+    edge=lambda cov,q='68 NBA players daily':{'source_id':'s0','kb_record_id':'k','coverage':cov,'source_quote':q,
+                                             'kb_quote':'1918 distinct individuals; host: Human'}
+    prov={'sources':[source],'additional_data':'no','issues':[]}
+    ok=validate_coverage({'status':'all','matches':[edge('all'),edge('all','between June and December 2020')]},prov,{'k':hit},True)
+    assert ok['status']=='all' and ok['verified'] and len(ok['matches'])==1
+    clash=validate_coverage({'status':'all','matches':[edge('all'),edge('partial')]},prov,{'k':hit},True)
+    assert clash['status']=='unknown' and any('contradictory' in i for i in clash['issues'])
+    short=validate_coverage({'status':'all','matches':[{**edge('all'),'kb_quote':'Human'}]},prov,{'k':hit},True)
+    assert short['status']=='unknown'                                   # a few words are not a quote
+
+
+def test_strongest_match_per_record_and_confirmed_link_reach_the_comparison(tmp_path,monkeypatch):
+    """The paper's DOI finds Kissler2023 as 'related' (confirmed) and a cohort lookup finds it again as
+    'cohort': the record keeps 'related', the publication is compared as a whole, and the models are told
+    the link is curator-confirmed and that a larger KB record can still cover everything."""
+    from config import Config
+    from core.steps import init_state
+    from core import steps
+    from core.provenance import resolve_provenance
+    from core.kb import lookup
+    kb=_cohort_index(tmp_path)
+    text='We followed 68 players of the National Basketball Association with daily tests.'
+    paper={'id':'case','meta':{'doi':'10.1371/pbio1','title':'Viral dynamics'},'text':text,'sections':{'Methods':text}}
+    monkeypatch.setattr(steps,'_paper',lambda *a:paper)
+    prompts={}
+    class Backend:
+        tools=SimpleNamespace(kb_index=kb)
+        def kb_lookup(self,query):return lookup(kb,query)
+    class LLM:
+        def complete(self,role,paper_id,system,user,*args,**kwargs):
+            prompts[role]=system
+            if role=='reader.provenance':return selected_trace({'origin':'primary','additional_data':'yes','additions_evidence':[{'quote':text}],
+                'sources':[{'source_doi':'10.1371/pbio1','dataset_id':'','cohort':'NBA','scope':'68 players','contribution':'original','source_call_ids':['src'],'evidence':[{'quote':text}]}]},user)
+            if role=='critic.provenance':return {'origin_confirmed':True,'additional_data_confirmed':True,'confirmed_source_ids':['source-0'],'reason':'ok'}
+            if role=='librarian.coverage':
+                rid=json.loads(user)['kb_matches'];rid=next(iter(rid))
+                return {'status':'all','matches':[{'source_id':'publication','kb_record_id':rid,'coverage':'all',
+                        'source_quote':text,'kb_quote':'1918 distinct individuals'}],'reason':'Confirmed link; no contradiction.'}
+            return {'confirmed':True,'reason':'Period, host and specimen agree.'}
+    state=init_state('case');state.update(facts={k:{'value':v,'evidence':[{'quote':text}]} for k,v in {**VALUES,'empirical':'new_data'}.items()},
+        tool_log=[{'id':'src','tool':'verify_data_access','result':{'status':'verified'}}])
+    coverage=resolve_provenance(state,SimpleNamespace(kb_enabled=True,llm=LLM(),cfg=Config(),tool_backend=Backend()))['data_coverage']
+    assert [(r['study_id'],r['match_type'],r['link_confirmed']) for r in coverage['kb_records']]==[('Kissler2023','related',True)]
+    assert coverage['basis']=='publication_doi' and coverage['status']=='all' and coverage['additional_data']=='no'
+    assert 'A curator has confirmed' in prompts['librarian.coverage'] and 'hold MORE' in prompts['critic.coverage']
+    assert derive_label({**VALUES,'empirical':'new_data'},FIELDS,coverage)[0]=='DAI'
+
+
 def selected_trace(raw, user):
     payload=json.loads(user);choices=payload['evidence_choices'];candidates=payload['source_candidates']
     def select(proof):

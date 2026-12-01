@@ -9,6 +9,7 @@ from .kb import enabled as kb_enabled, creation_coverage, _doi as kb_doi, _split
 from .paper import normalize
 from .llm import LLMError, LLMBackendError
 
+MATCH_STRENGTH = {'identifier':0, 'related':1, 'cohort':2, 'candidate':3}
 UNKNOWN = {'status':'unknown', 'verified':False, 'critic_confirmed':False,
            'additional_data':'unknown', 'matches':[], 'issues':[]}
 
@@ -99,20 +100,32 @@ def validate_sources(out, paper, log):
             'rejected_candidates':rejected,'issues':list(dict.fromkeys(issues))}
 
 
+def _excerpt_of(quote, texts, minimum=20):
+    """True when `quote` is one of `texts` or a verbatim excerpt (at least `minimum` characters) of one."""
+    quote = normalize(quote or '')
+    return bool(quote) and any(quote == normalize(t) or (len(quote) >= minimum and quote in normalize(t))
+                               for t in texts)
+
+
 def validate_coverage(proposal, provenance, matches, critic_confirmed=False, combined=False):
     """Candidate identities cannot stand in for evidence of observation coverage. With combined=True
     (one publication filed as several KB records) partial edges may together cover a source."""
     sources = {s['source_id']:s for s in provenance['sources']}
     accepted, issues = [], []
-    pairs = set()
+    pairs = {}
     for item in proposal.get('matches',[]):
         pair = (item.get('source_id'),item.get('kb_record_id'))
         if pair in pairs:
-            issues.append('Duplicate or contradictory source/KB coverage comparison.');continue
-        pairs.add(pair)
+            # The same comparison repeated (e.g. once per evidence quote) is merged; only a different
+            # verdict for the same pair is a contradiction.
+            if pairs[pair] != item.get('coverage'):
+                issues.append('Duplicate or contradictory source/KB coverage comparison.')
+            continue
+        pairs[pair] = item.get('coverage')
         source = sources.get(item.get('source_id'));hit = matches.get(item.get('kb_record_id'))
-        if (not source or not hit or not hit.get('data_scope') or item.get('source_quote') not in
-                [e['quote'] for e in source['evidence']] or item.get('kb_quote') != hit['data_scope']):
+        if (not source or not hit or not hit.get('data_scope')
+                or not _excerpt_of(item.get('source_quote'), [e['quote'] for e in source['evidence']])
+                or not _excerpt_of(item.get('kb_quote'), [hit['data_scope']])):
             issues.append('Coverage match lacks source evidence or a real KB data-scope quote.');continue
         linked = {kb_doi(d) for d in kb_split(hit.get('source_dois',''))}
         same_identifier = ((source.get('source_doi') and (source['source_doi'] in (hit.get('doi'),hit.get('source_doi'))
@@ -178,7 +191,17 @@ def assess_coverage(provenance, matches, paper, ctx, state, publication_level=Fa
         'new patients/measurements/follow-up exist. For mixed data return partial with identified additions. '
         'Return none for related candidates only with an explicit non-overlap comparison for every source/candidate pair. '
         'Missing KB scope or uncertain comparison is unknown. Quote source evidence and exact KB data_scope; '
-        'do not invent matches or use a screening/reference label as inclusion proof.')
+        'do not invent matches or use a screening/reference label as inclusion proof. '
+        'Coverage is about the SOURCE observations: all means every one of them is already in the KB records; '
+        'KB records that hold MORE (other people, periods, variants, specimens) are still all. Use partial '
+        'only when the source has observations the KB records lack, and name them; never lower coverage '
+        'because the KB holds extra data. kb_quote may be an exact excerpt of data_scope.')
+    confirmed = [rid for rid, m in matches.items() if m.get('link_confirmed')]
+    if confirmed:
+        system += (' A curator has confirmed (KB studies.csv, link_confirmed=true) that this publication\'s '
+            'observations are included in KB records ' + ', '.join(confirmed) + '. Treat that as inclusion '
+            'evidence: return all for them unless the source and the KB record contradict each other on '
+            'collection period, host, specimen or assay; state any contradiction found.')
     if publication_level:
         system += (' These KB records are filed under this publication\'s own DOI. Compare every observation the '
             'publication reports or analyses, including data it reused from other studies, with the combined '
@@ -303,7 +326,14 @@ def resolve_provenance(state, ctx):
     results = [c['result'] for c in kb.calls]
     snapshots = {r.get('snapshot_sha256') for r in results}
     available = all(r.get('status')=='available' and not r.get('truncated') for r in results) and len(snapshots)==1 and all(isinstance(h,str) and re.fullmatch(r'[a-f0-9]{64}',h) for h in snapshots)
-    matches = {m['record_id']:m for result in results+prior_candidates for m in result.get('matches',[])}
+    matches = {}
+    for m in (m for result in results+prior_candidates for m in result.get('matches',[])):
+        # One record can be found by several lookups (its DOI, then a cohort name): keep the strongest.
+        kept = matches.get(m['record_id'])
+        if kept is None or MATCH_STRENGTH.get(m.get('match_type'),9) < MATCH_STRENGTH.get(kept.get('match_type'),9):
+            matches[m['record_id']] = {**m, 'link_confirmed': bool(m.get('link_confirmed') or (kept or {}).get('link_confirmed'))}
+        elif m.get('link_confirmed'):
+            kept['link_confirmed'] = True
     coverage = {**UNKNOWN,'additional_data':provenance['additional_data']}
     if not kb_enabled(ctx):
         coverage = creation_coverage()
@@ -311,25 +341,25 @@ def resolve_provenance(state, ctx):
         coverage.update(status='none',verified=True,basis='empty_snapshot',issues=[])
     elif not available:
         coverage['issues'] = ['Target KB unavailable, truncated, or changed snapshot; no-match cannot be asserted.']
-    elif not provenance['sources'] or provenance['issues'] or provenance['origin']=='unknown':
-        # Upstream origins unresolved (e.g. a reused source whose DOI the paper never prints). When the KB
-        # already holds records under this publication's own DOI, compare the publication as a whole with
-        # them instead of giving up: those records are the publication's data as curated into the KB.
+    else:
+        # Records filed under this publication's DOI, or listing it as a source, hold this publication's
+        # observations as curated into the KB: compare the publication as a whole with them, whether or
+        # not every upstream origin was traced (a reused source's DOI is often never printed).
         paper_doi = kb_doi(paper['meta']['doi'])
         own = {rid:m for rid,m in matches.items() if m.get('match_type') in ('identifier','related')
                and (paper_doi in (m.get('doi'),m.get('source_doi'))
                     or paper_doi in {kb_doi(d) for d in kb_split(m.get('source_dois',''))})}
         publication = (publication_provenance(provenance,paper,state)
                        if own and 'provenance_response_invalid' not in provenance['issues'] else None)
-        if publication is None:
-            coverage['issues'] = ['Relevant source-data origins are not fully established.'] + provenance['issues']
-        else:
+        if publication is not None:
             coverage = assess_coverage(publication,own,paper,ctx,state,publication_level=True)
             coverage.update(basis='publication_doi',provenance_issues=list(provenance['issues']))
-    elif not matches:
-        coverage.update(status='none',verified=True,issues=[],critic_confirmed=False)
-    else:
-        coverage = assess_coverage(provenance,matches,paper,ctx,state)
+        elif not provenance['sources'] or provenance['issues'] or provenance['origin']=='unknown':
+            coverage['issues'] = ['Relevant source-data origins are not fully established.'] + provenance['issues']
+        elif not matches:
+            coverage.update(status='none',verified=True,issues=[],critic_confirmed=False)
+        else:
+            coverage = assess_coverage(provenance,matches,paper,ctx,state)
     if kb_enabled(ctx):coverage['mode']='snapshot'
     coverage.update(snapshot_sha256=next(iter(snapshots)) if available else None,
                     lookup_tool_call_ids=list(dict.fromkeys(c['id'] for c in kb.calls+prior_calls)),kb_records=list(matches.values()))

@@ -25,6 +25,44 @@ from agent.extraction import identity, row_id, validate_rows
 from agents.common.handoff import sha256
 
 
+def lineage(record):
+    """What screening's provenance trace says about where this paper's observations come from:
+    {'paper_doi', 'title', 'cohort', 'related': [{'doi', 'contribution', 'quote'}], 'source_doi'}.
+    'source_doi' is set only when exactly one other publication is the source, so rows never name
+    an arbitrary one of several. These are candidate links for curation, not proof."""
+    record = record or {}
+    paper = record.get('paper') or {}
+    doi = settings.store._bare_doi(paper.get('doi'))
+    related, cohort = [], ''
+    for source in (record.get('data_provenance') or {}).get('sources') or []:
+        source_doi = settings.store._bare_doi(source.get('source_doi'))
+        if not source_doi or source_doi == doi:
+            cohort = cohort or (source.get('cohort') or '').strip()
+            continue
+        if source_doi not in [r['doi'] for r in related]:
+            quotes = [e.get('quote', '') for e in source.get('evidence') or [] if e.get('quote')]
+            related.append({'doi': source_doi, 'contribution': source.get('contribution') or '',
+                            'quote': quotes[0][:250] if quotes else ''})
+    return {'paper_doi': doi, 'title': (paper.get('title') or '').strip(), 'cohort': cohort,
+            'related': related, 'source_doi': related[0]['doi'] if len(related) == 1 else ''}
+
+
+def study_entries(rows, line):
+    """Unconfirmed studies.csv rows for the studies a recruit creates, from the paper's lineage."""
+    entries = {}
+    for row in rows:
+        key = (row.get('StudyID', ''), settings.store._bare_doi(row.get('DOI')))
+        if key[0] and key not in entries:
+            related = line.get('related') or []
+            entries[key] = {
+                'study_id': key[0], 'doi': key[1], 'title': line.get('title', ''), 'cohort': line.get('cohort', ''),
+                'related_dois': '; '.join(r['doi'] for r in related),
+                'relation': 'contains_data_from' if related else '',
+                'evidence': ' | '.join(['screening provenance trace'] + [r['quote'] for r in related if r['quote']]),
+                'confirmed': 'no'}
+    return list(entries.values())
+
+
 def digest(plan):
     return sha256(json.dumps(plan, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode())
 
@@ -77,12 +115,14 @@ def prepare(proposal, *, candidates=None, dependencies=(), context=None):
     def provenance_columns():
         """Workflow column values for a row this plan inserts (blank when the target has none)."""
         values = {'RecordOrigin': 'agent_recruit', 'AddedAt': datetime.now(timezone.utc).date().isoformat(),
+                  'SourceDOI': (context.get('lineage') or {}).get('source_doi') or '',
                   'ApplicationID': application_id, 'ScreeningRecordID': context.get('screening_record_id') or '',
                   'SourceMappingID': context.get('source_mapping_id') or '',
                   'SourceSHA256': context.get('source_sha256') or ''}
         return {c: values.get(c, '') for c in workflow}
     operations = []
     provenance = []
+    studies = []
     if proposal.action == 'recruit':
         if getattr(proposal, 'row_revisions', []) or proposal.target_rows or proposal.changes:
             raise ValueError('Extracted RECRUIT cannot mix generated rows with legacy edits')
@@ -96,6 +136,7 @@ def prepare(proposal, *, candidates=None, dependencies=(), context=None):
                 raise ValueError('Extraction provenance does not cover every populated cell')
             operations.append({'operation': 'insert', 'row_id': row_id(row), 'after': {**row, **provenance_columns()}})
         provenance = candidates['provenance']
+        studies = study_entries(candidates['rows'], context.get('lineage') or {})
     elif proposal.action == 'revise' and candidates:
         if proposal.target_rows or proposal.changes or getattr(proposal, 'row_revisions', []):
             raise ValueError('Source-backed revision cannot mix extracted rows with model edits')
@@ -170,7 +211,7 @@ def prepare(proposal, *, candidates=None, dependencies=(), context=None):
             'after_sha256': sha256(after), 'schema_sha256': sha256(settings.schema_path().read_bytes()),
             'proposal': _dump(proposal), 'operations': operations, 'provenance': provenance,
             'extraction_report': candidates['report'] if candidates else None,
-            'dependencies': list(dependencies), 'context': context}
+            'dependencies': list(dependencies), 'context': context, 'studies': studies}
 
 
 def _replace(path, raw):
@@ -273,6 +314,9 @@ def apply(plan, approval_hash, application_id):
         else:
             if sha256((folder / 'after.csv').read_bytes()) != current_hash:
                 raise ValueError('Recovery snapshot hash mismatch')
+        if plan.get('studies'):
+            # Study metadata next to the KB (append-only; a curator confirms the candidate links).
+            settings.store.add_studies(path.parent, plan['studies'])
         _refresh(path)
         receipt = {'application_id': application_id, 'approval_sha256': approval_hash,
                    'before_sha256': plan['before_sha256'], 'after_sha256': plan['after_sha256'],

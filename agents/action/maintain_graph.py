@@ -368,6 +368,7 @@ def validation_node(state: AgentState):
             context['source_mapping_id']=proposal.extraction_plan.source_mapping_id if proposal.extraction_plan else None
             context['source_sha256']=proposal.extraction_plan.artifact_sha256 if proposal.extraction_plan else None
             context['application_id']=application_id
+            context['lineage']=application.lineage(state.get('screening'))
             plan = application.prepare(proposal, candidates=candidates, dependencies=dependencies, context=context)
         except (ValueError, OSError, KeyError) as exc:
             errors.extend(str(exc).splitlines())

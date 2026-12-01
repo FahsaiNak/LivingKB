@@ -51,14 +51,17 @@ OPKC-format CSV. A CSV with only the OPKC columns (e.g. via `OPKC_KB_PATH`) stil
 observations the study contains or that report the same cohort), `relation`, `evidence`
 (exact quotes from the study's paper) and `confirmed`. The index carries them as
 `cohort_aliases`, `collection_period`, `source_dois` (every listed link plus rows'
-`SourceDOI`) and `confirmed_source_dois` (only `confirmed=yes` links plus `SourceDOI`).
+`SourceDOI`) and `confirmed_source_dois` (only `confirmed=yes` links).
 
 - Screening treats `source_dois` as links to compare: a paper whose DOI is listed, or
   which names a cohort or alias, is compared with that study's `data_scope` rather than
   recorded as having no KB overlap. Cohort names alone never establish inclusion.
 - The action agent treats only `confirmed_source_dois` as already in the KB.
-- A study first seen in the KB rows (e.g. one the action agent recruited) gets an
-  unconfirmed stub row; existing rows are never changed by code. Keep aliases
+- When the action agent recruits a new study it appends that study's row, with the
+  related publications from screening's provenance trace as unconfirmed candidates, and
+  fills `SourceDOI` on the new rows when exactly one other publication is the source.
+  Any other study first seen in the KB rows gets an unconfirmed stub. Existing rows are
+  never changed by code: confirming a link is a curator's edit. Keep aliases
   distinctive: a generic phrase ("human challenge") makes unrelated papers candidates.
 
 ## Refresh derived files

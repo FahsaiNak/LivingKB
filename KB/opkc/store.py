@@ -22,7 +22,8 @@ INDEX_COLUMNS = ['study_id', 'doi', 'title', 'cohort', 'cohort_aliases', 'collec
                  'confirmed_source_dois', 'status', 'row_count', 'pathogen', 'data_scope', 'source_sha256']
 # Curated study-level metadata (one row per StudyID/DOI): cohort names, collection period and the
 # other publications whose observations a study contains. Drafted rows stay confirmed=no until a
-# curator checks them; only confirmed links (and rows' SourceDOI) count as proof of inclusion.
+# curator checks them; only confirmed links count as proof of inclusion. Rows' SourceDOI (written by
+# the action agent from screening's provenance trace) is a candidate link, like an unconfirmed row.
 STUDIES_FILE = 'studies.csv'
 STUDY_COLUMNS = ['study_id', 'doi', 'title', 'authors', 'year', 'cohort', 'cohort_aliases', 'setting',
                  'collection_start', 'collection_end', 'related_dois', 'relation', 'evidence', 'confirmed']
@@ -68,14 +69,18 @@ def load_studies(root=ROOT):
     return {(row.get('study_id', '').strip(), _bare_doi(row.get('doi'))): row for row in rows}
 
 
-def _add_study_stubs(root, keys):
-    """Append an unconfirmed stub for each KB study/DOI that studies.csv does not list yet, so a study
-    the action agent creates gets a row to curate. Existing rows are never changed."""
+def add_studies(root, entries):
+    """Append study metadata rows (dicts with STUDY_COLUMNS keys) for studies studies.csv does not list
+    yet. Existing rows, curated or not, are never changed. Returns the number of rows added."""
     path = Path(root) / STUDIES_FILE
     known = load_studies(root)
-    missing = [key for key in sorted(keys) if key not in known]
-    if not missing:
-        return
+    new = []
+    for entry in entries:
+        key = ((entry.get('study_id') or '').strip(), _bare_doi(entry.get('doi')))
+        if key[0] and key not in known and key not in {(e['study_id'], _bare_doi(e['doi'])) for e in new}:
+            new.append({column: entry.get(column, '') or '' for column in STUDY_COLUMNS})
+    if not new:
+        return 0
     text = path.read_bytes().decode('utf-8-sig') if path.exists() else ''
     buffer = io.StringIO(newline='')
     writer = csv.DictWriter(buffer, fieldnames=STUDY_COLUMNS, lineterminator='\n')
@@ -83,10 +88,17 @@ def _add_study_stubs(root, keys):
         writer.writeheader()
     elif not text.endswith('\n'):
         buffer.write('\n')
-    for study, doi in missing:
-        writer.writerow({'study_id': study, 'doi': doi, 'confirmed': 'no',
-                         'evidence': 'auto-added: study first seen in the KB rows; curate cohort and related DOIs'})
+    writer.writerows(new)
     _replace(path, text + buffer.getvalue())
+    return len(new)
+
+
+def _add_study_stubs(root, keys):
+    """An unconfirmed stub for each KB study/DOI that studies.csv does not list yet, so every study
+    (including one recruited without screening provenance) has a row to curate."""
+    add_studies(root, [{'study_id': study, 'doi': doi, 'confirmed': 'no',
+                        'evidence': 'auto-added: study first seen in the KB rows; curate cohort and related DOIs'}
+                       for study, doi in sorted(keys)])
 
 
 def _hash(data):
@@ -210,7 +222,7 @@ def refresh(root=ROOT):
                          'cohort_aliases': '; '.join(_split(meta.get('cohort_aliases'))),
                          'collection_period': period,
                          'source_dois': '; '.join(sorted(set(related) | group['source_dois'])),
-                         'confirmed_source_dois': '; '.join(sorted(set(confirmed) | group['source_dois'])),
+                         'confirmed_source_dois': '; '.join(sorted(confirmed)),
                          'status': 'IN_KB', 'row_count': group['count'],
                          'pathogen': '; '.join(sorted(group['pathogens'])),
                          'data_scope': data_scope(group),

@@ -122,15 +122,30 @@ def test_living_kb_rows_carry_workflow_provenance(application_case):
     workflow = settings.store.workflow_fields(schema)
     assert workflow and 'RecordOrigin' in workflow
     path.write_text(','.join(list(schema['fields']) + workflow) + '\n')
+    record = {'paper': {'doi': 'https://doi.org/10.1/CURRENT', 'title': 'A reuse study'},
+              'data_provenance': {'sources': [
+                  {'source_doi': '10.1/current', 'cohort': 'Cohort X', 'contribution': 'original', 'evidence': []},
+                  {'source_doi': '10.1/Original', 'contribution': 'reused',
+                   'evidence': [{'quote': 'Data were obtained from Smith et al.'}]}]}}
     context = {'application_id': 'app-1', 'screening_record_id': 'rec-1', 'source_mapping_id': 'map-1',
-               'source_sha256': 'abc'}
+               'source_sha256': 'abc', 'lineage': application.lineage(record)}
     plan = application.prepare(proposal, candidates=candidates, dependencies=dependencies, context=context)
     inserted = plan['operations'][0]['after']
     assert {k: inserted[k] for k in ('RecordOrigin', 'ApplicationID', 'ScreeningRecordID', 'SourceMappingID',
                                      'SourceSHA256')} == {'RecordOrigin': 'agent_recruit', 'ApplicationID': 'app-1',
                                      'ScreeningRecordID': 'rec-1', 'SourceMappingID': 'map-1', 'SourceSHA256': 'abc'}
-    assert inserted['AddedAt'] and inserted['SourceDOI'] == '' and inserted['OriginRelease'] == ''
+    assert inserted['AddedAt'] and inserted['SourceDOI'] == '10.1/original' and inserted['OriginRelease'] == ''
+    study = plan['studies'][0]
+    assert (study['related_dois'], study['relation'], study['cohort'], study['confirmed']) == \
+        ('10.1/original', 'contains_data_from', 'Cohort X', 'no')
     application.apply(plan, application.digest(plan), 'app-1')
+    studies = list(csv.DictReader((path.parent / 'studies.csv').open()))
+    assert [(s['study_id'], s['related_dois'], s['confirmed']) for s in studies] == \
+        [(inserted['StudyID'], '10.1/original', 'no')]
+    assert 'Data were obtained from Smith et al.' in studies[0]['evidence']
+    two = application.lineage({**record, 'data_provenance': {'sources': record['data_provenance']['sources'] + [
+        {'source_doi': '10.1/second', 'contribution': 'reused', 'evidence': []}]}})
+    assert two['source_doi'] == '' and [r['doi'] for r in two['related']] == ['10.1/original', '10.1/second']
     rows = list(csv.DictReader(path.open()))
     assert list(rows[0])[-len(workflow):] == workflow and rows[0]['ApplicationID'] == 'app-1'
     target = RowTarget(match={'GlobalIndivID': 'Test2026_a', 'TimeDays': '0'})
