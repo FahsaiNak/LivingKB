@@ -43,6 +43,12 @@ def _looks_like_individual(name):
             and len(name.split()) <= 5)
 
 
+def _mostly_individuals(header, time):
+    """The wide-table test of _verify_wide: at least two and 80% of the non-time headers name individuals."""
+    names = [h for h in header if h and h != time]
+    return sum(_looks_like_individual(h) for h in names) >= max(2, len(names) * 0.8)
+
+
 def _verify_wide(head, i, result, columns):
     """Wide layout: a time column plus one column per individual, values in the cells."""
     title, header = table_header(head)
@@ -86,8 +92,12 @@ def verify_table(head, location, columns, method):
         return _verify_wide(head, i, result, columns)
     header = [str(x or '').strip() for x in head[i]]
     ident, time, value = (str(columns.get(k) or '').strip() for k in ('individual_id', 'time', 'measurement'))
-    if ident and ident == value and ident in header and time in header and _looks_like_individual(ident):
-        # The same individual-named header mapped as id and value: a wide table (one column per individual).
+    if (ident and value and ident in header and value in header and time in header
+            and _looks_like_individual(ident) and _looks_like_individual(value)
+            and (ident == value or _mostly_individuals(header, time))):
+        # Individual-named headers mapped as id and value -- the same one, or two of them in a sheet whose
+        # columns are nearly all individuals (Waickman 2024: id '301', value '302' in a Day x participant
+        # sheet; not Savela 2022's long 'Participant' / 'Viral Load N1' table): one column per individual.
         return _verify_wide(head, i, result, {**columns, 'individual_id': WIDE, 'measurement': WIDE})
     if set(columns) != {'individual_id', 'time', 'measurement'} or any(
             not value or value not in header for value in columns.values()):
@@ -107,7 +117,10 @@ def verify_table(head, location, columns, method):
             continue
         seen.setdefault(str(ident), set()).add(str(time))
     if not any(len(times) >= 2 for times in seen.values()):
-        return {**result, 'reason': 'preview does not demonstrate repeated measurements for an individual'}
+        others = [h for j, h in enumerate(header) if h and j != indices['time'] and _looks_like_individual(h)]
+        hint = (f'; headers such as {", ".join(others[:4])} look like one column per individual: set id_column '
+                f'and value_column to {WIDE!r}' if _mostly_individuals(header, columns['time']) else '')
+        return {**result, 'reason': 'preview does not demonstrate repeated measurements for an individual' + hint}
     return {**result, 'status': 'verified', 'access': 'public',
             'method_status': 'preview_verified'}
 
@@ -141,7 +154,7 @@ def inspect_source(box, url='', file='', section='', table='', figure='',
                     'reason': preview['error'], 'method_status': 'suggested'}
         file = preview.get('file') or file   # the exact acquired path, when a shorter name was given
         suffix = PurePosixPath(file).suffix.lower()
-        method = {'.xlsx': 'read_spreadsheet', '.rds': 'read_rds'}.get(suffix, 'read_csv')
+        method = {'.xlsx': 'read_spreadsheet', '.rds': 'read_rds', '.json': 'read_json'}.get(suffix, 'read_csv')
         location = {'url': url, 'file': file}
         for key in ('sheet', 'local_path', 'sha256', 'row_offset'):
             if preview.get(key):
@@ -150,8 +163,8 @@ def inspect_source(box, url='', file='', section='', table='', figure='',
         result = verify_table(preview.get('head'), location, columns, method)
         if change:
             result['time_column_change'] = change
-        if (result['status'] != 'verified' and 'repeated measurements' in str(result.get('reason'))
-                and preview.get('local_path')):
+        if (result['status'] != 'verified' and 'repeated' in str(result.get('reason'))
+                and preview.get('local_path')):   # long or wide ('repeated numeric measurements')
             # Rows are often sorted one per individual first: look for repeats in the whole file.
             from agents.common.tables import read_table_rows
             try:
@@ -260,7 +273,7 @@ def assess_access(facts, tool_log, source_reviews=None):
             json.dumps(e.get('result', '')).lower()) for e in entries)
         public_lead = public_lead or any(
             e.get('tool') == 'list_repo_files' and isinstance(e.get('result'), dict)
-            and any(str(file).lower().endswith(('.csv', '.tsv', '.xlsx', '.rds', '.pdf'))
+            and any(str(file).lower().endswith(('.csv', '.tsv', '.xlsx', '.rds', '.json', '.pdf'))
                     for file in e['result'].get('files', [])) for e in entries)
         public_lead = public_lead or any(
             isinstance(e.get('result'), dict) and any(

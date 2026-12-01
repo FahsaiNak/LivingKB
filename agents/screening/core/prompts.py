@@ -69,8 +69,13 @@ FACT_GUIDE = """Fact definitions:
 
 EVIDENCE_RULE = """EVIDENCE RULE: every fact needs evidence. Evidence is either an EXACT sentence
 copied from the paper (field "quote", plus its "section") or the id of a tool call from
-the transcript (field "tool_call_id"). Never paraphrase a quote. A fact without valid
-evidence will be rejected. Repository filenames, table rows and KB lookup results
+the transcript (field "tool_call_id"). Never paraphrase a quote. A quote is the paper's
+own words, never your summary or conclusion ("The study is a modeling effort ..." is not a
+quote). To support an exclusion, quote the authors' sentence that shows it: for model_only
+the sentence describing their model or simulation or saying where their data came from;
+for a review or out-of-scope design the sentence that says so; for single-timepoint or
+aggregate data the sentence saying how and when samples were collected (an enrollment
+count or attack rate does not show this). A fact without valid evidence will be rejected. Repository filenames, table rows and KB lookup results
 are TOOL output, not paper quotes: cite their tool_call_id instead. Copy the id
 inside the transcript's brackets exactly, without the brackets."""
 

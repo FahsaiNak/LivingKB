@@ -49,16 +49,72 @@ def read_rds(path, max_rows=None):
 
 
 MAX_TABLE_ROWS = 200_000
+MAX_JSON_BYTES = 200_000_000
+
+
+def _records(data):
+    """The list of records in a JSON document: the document itself, or its largest list of objects
+    one level down ({"people": [...]})."""
+    if isinstance(data, list) and data and all(isinstance(x, dict) for x in data):
+        return data
+    if isinstance(data, dict):
+        lists = [v for v in data.values() if isinstance(v, list) and v and all(isinstance(x, dict) for x in v)]
+        if lists:
+            return max(lists, key=len)
+    raise ValueError('JSON file holds no list of records')
+
+
+def read_json(source, max_rows=None):
+    """Rows of a JSON table: [header, *rows], every cell text or None.
+
+    Each record is one individual or one sample. Scalar fields repeat on every row; list fields of the
+    record's common length are parallel per-sample series and are spread one element per row (Jones 2021
+    min-3-timeseries.json: per person, viralLoad[] and date[]). Other lists and objects stay as JSON text.
+    """
+    import json
+    from collections import Counter
+    raw = source if isinstance(source, bytes) else Path(source).read_bytes()   # bytes or a path
+    if len(raw) > MAX_JSON_BYTES:
+        raise ValueError('JSON file exceeds the table budget')
+    try:
+        records = _records(json.loads(raw))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f'JSON file is not valid JSON: {exc}') from exc
+    header, rows = [], []
+
+    def text(value):
+        if isinstance(value, (list, dict)):
+            return json.dumps(value)
+        return 'TRUE' if value is True else 'FALSE' if value is False else _cell(value)
+
+    for record in records:
+        series_lengths = Counter(len(v) for v in record.values()
+                                 if isinstance(v, list) and len(v) > 1 and not any(isinstance(x, (list, dict)) for x in v))
+        n = series_lengths.most_common(1)[0][0] if series_lengths else 1
+        for key in record:
+            if key not in header:
+                header.append(key)
+        series = {k for k, v in record.items() if n > 1 and isinstance(v, list) and len(v) == n
+                  and not any(isinstance(x, (list, dict)) for x in v)}
+        for i in range(n):
+            rows.append({k: text(v[i] if k in series else v) for k, v in record.items()})
+            if max_rows is not None and len(rows) >= max_rows:
+                break
+        if max_rows is not None and len(rows) >= max_rows:
+            break
+    return [header] + [[row.get(k) for k in header] for row in rows]
 
 
 def read_table_rows(path, sheet=None, max_rows=MAX_TABLE_ROWS):
-    """All rows of a CSV/TSV/XLSX/RDS table as lists (cells text or None), header included."""
+    """All rows of a CSV/TSV/XLSX/RDS/JSON table as lists (cells text or None), header included."""
     import csv
     import io
     path = Path(path)
     suffix = path.suffix.lower()
     if suffix == '.rds':
         return read_rds(path)[:max_rows]
+    if suffix == '.json':
+        return read_json(path, max_rows=max_rows)
     if suffix in ('.csv', '.tsv'):
         text = path.read_text(encoding='utf-8-sig', errors='replace')
         try:

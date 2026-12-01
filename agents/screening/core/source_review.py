@@ -122,7 +122,11 @@ def review_sources(state, ctx):
     candidates = [c for c in state['tool_log'] if c['tool'] == 'verify_data_access'
                   and c['result'].get('status') in {'verified', 'source_verified'}]
     groups = {}
-    for call in candidates:groups.setdefault(source_signature(call), []).append(call)
+    by_id = {c['id']: c for c in candidates}
+    for call in candidates:
+        # A sibling file found by inspection.sweep_siblings has its template's columns: one shared review.
+        template = by_id.get(call.get('sibling_of'))
+        groups.setdefault(source_signature(template or call), []).append(call)
     pending = []
     for calls in groups.values():
         cached = next((reviews[c['id']] for c in calls if c['id'] in reviews), None)

@@ -172,8 +172,12 @@ class PaperDataTools:
                 from agents.common.tables import read_rds
                 rows = read_rds(path)
                 head = rows[:1] + rows[1 + row_offset:12 + row_offset]
+            elif path.suffix.lower() == '.json':
+                from agents.common.tables import read_json
+                rows = read_json(path, max_rows=12 + row_offset)
+                head = rows[:1] + rows[1 + row_offset:12 + row_offset]
             else:
-                return {'error':'preview supports CSV, TSV, XLSX and RDS; file remains available for review'}
+                return {'error':'preview supports CSV, TSV, XLSX, RDS and JSON; file remains available for review'}
             # Keep every column up to a generous cap: identifiers are often far right (e.g. PersonID at column 35).
             count = len(head[0]) if head else 0
             return {'head':[[None if v is None else str(v)[:300] for v in row[:MAX_PREVIEW_COLUMNS]] for row in head],

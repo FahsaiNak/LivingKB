@@ -18,7 +18,7 @@ from pathlib import Path
 
 from agents.common import desk_layout
 
-DATA_SUFFIXES = {'.csv', '.tsv', '.xlsx', '.xls', '.rds', '.txt', '.zip'}
+DATA_SUFFIXES = {'.csv', '.tsv', '.xlsx', '.xls', '.rds', '.json', '.txt', '.zip'}
 MAX_BYTES = 200_000_000
 MANIFEST = 'human_data.json'
 

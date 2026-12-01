@@ -12,7 +12,7 @@ import re
 _NAMED = re.compile(r'(?i)\b(?:supplementary\s+)?data(?:\s+files?)?\s+(S?\d+)\b')
 _NEEDS_TERM = re.compile(r'(?i)data\s+files?|supplementary\s+data')
 _STATEMENT = re.compile(r'(?i)availab|provided|tabulated|underlying|deposited')
-_TABULAR = {'.csv', '.tsv', '.xlsx', '.xls', '.rds', '.zip'}
+_TABULAR = {'.csv', '.tsv', '.xlsx', '.xls', '.rds', '.json', '.zip'}
 
 
 def named_data_files(text):

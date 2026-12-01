@@ -17,7 +17,7 @@ from . import recovery
 from .kb import enabled as kb_enabled, creation_coverage
 from .data_access import assess_access
 from .vocabulary import SCHEMA_PATH, VOCABULARY, accepted_mappings
-from .paper import load_paper, normalize, quote_in_paper, snap_quote
+from .paper import _sentences, load_paper, normalize, quote_in_paper, snap_quote
 from .rules import derive_label, assess_compatibility, assess_eligibility
 from .schema import (DEFEND_SCHEMA, FACT_OWNER, FACT_VALUES, OWNERS, PLAN_SCHEMA,
                      ROUTER_SCHEMA, VERDICTS_SCHEMA, facts_of, owner_schema, step_schema)
@@ -201,8 +201,18 @@ def owner_step(state, ctx, owner):
             f"Study type: {plan.get('study_type', 'unknown')}\nFocus: {plan.get('focus', '')}")
     attempts = state.get("recovery", {}).get("attempts", [])
     if attempts:
-        mine = [request for request in attempts[-1]["requests"] if request["owner"] == owner]
+        mine = []
+        for request in attempts[-1]["requests"]:
+            if request["owner"] != owner:
+                continue
+            candidates = exclusion_candidates(request["target"], p) if request["kind"] == "fact" else []
+            mine.append({**request, "candidate_quotes": candidates} if candidates else request)
+        offered = any("candidate_quotes" in request for request in mine)
         task += "\nTARGETED RECOVERY: " + json.dumps(mine)
+        if offered:
+            task += ("\ncandidate_quotes are exact sentences of this paper found by code. Cite one verbatim (with its "
+                     "section) if it supports your value; if they show repeated sampling or new measurements, "
+                     "change the value instead of repeating it.")
         task += "\nUse a targeted tool action to resolve each gap. Reuse existing evidence when sufficient; do not repeat broad searches."
     if state["reflections"]:
         task += "\nLessons from earlier attempts: " + " | ".join(state["reflections"][-3:])
@@ -320,6 +330,88 @@ def exclusion_issue(fact, value, evidence, paper, state):
     return None
 
 
+def granularity_from_verified_source(facts, tool_log):
+    """{'granularity': individual_longitudinal} when the Reader excluded on granularity but a source
+    was verified, else {}.
+
+    'verified' means repeated measurements per individual were checked: a table by verify_table, a
+    figure by visual inspection (caption-only figures are 'source_verified' and do not count). The
+    verifier used to reject the exclusion and re-plan the Reader, who repeated it until the budget ran
+    out (Zhao, Liu, Kujawski, Danis and Woelfel 2020; OPKC DE/DE-NEA). The checked source settles it;
+    whether it measures the pathogen is still decided by source review."""
+    current = facts.get('granularity') or {}
+    if current.get('value') not in EXCLUSION_VALUES['granularity']:
+        return {}
+    verified = [e['id'] for e in tool_log if e.get('tool') == 'verify_data_access'
+                and (e.get('result') or {}).get('status') == 'verified']
+    if not verified:
+        return {}
+    return {'granularity': {**current, 'value': 'individual_longitudinal',
+                            'evidence': [{'tool_call_id': verified[0]}]}}
+
+
+_SPECIMEN = re.compile(r'(?i)sampl|specimen|swab|serum|plasma|blood|saliva|sputum|stool|faec|fec|urine|lavage|wash|'
+                       r'viral|virus|rna\b|load|titr|\bct\b|\bcq\b|pcr|culture|shedding|isolat')
+_SERIAL = re.compile(r'(?i)serial(?![\s-]+intervals?)|daily|consecutive|repeated|longitudinal|every (?:day|other day|\d+)|each day|'
+                     r'follow.?up|days? (?:after|post|since)|time ?points?|\bday \d+')
+_SPECIMEN_WORD = (r'(?:samples?|specimens?|swabs?|washes|wash|lavages?|aspirates?|serum|sera|plasma|blood|sputum|'
+                  r'stools?|faeces|feces|urine|saliva|milk)')
+_COLLECTED = re.compile(rf'(?i)\b{_SPECIMEN_WORD}\b[^.]{{0,80}}?\b(?:(?:were|was|are|is)\s+(?:\w+\s+)?)?'
+                        rf'(?:collected|obtained|taken|drawn|sampled|performed)\b|\b(?:collected|obtained|took|drew)\b[^.]{{0,40}}\b{_SPECIMEN_WORD}\b')
+# Laboratory processing ("plates were evaluated for cytopathic effect daily") is not the sampling design.
+_LAB_PROCESS = re.compile(r'(?i)cytopathic|\bcpe\b|\bplates?\b|monolayers?|incubat|dilutions?|\bwells?\b|'
+                          r'centrifug|stored at|frozen|passag')
+_STUDY_DESIGN = {
+    # empirical = model_only: the authors describing their own model, or saying their data came from elsewhere
+    'empirical': re.compile(
+        r'(?i)\bwe (?:developed|built|constructed|used|fitted|fit|propose|present|formulated|parameteri[sz]ed|'
+        r'simulated|estimated)\b[^.]{0,150}\b(?:model|simulation|framework|parameters?)|mathematical model|'
+        r'agent.based|compartmental|stochastic model|\bsimulat(?:ed|ions?)\b|'
+        r'(?:data|cases|measurements) (?:were|was) (?:obtained|taken|extracted|collated|digitized) from|'
+        r'publicly available data|previously (?:published|reported|described) (?:data|studies|cohort)'),
+    # in_domain = no: the authors calling their work a review/commentary, or an in-vitro design of their own
+    'in_domain': re.compile(
+        r'(?i)\b(?:this|we|our|the present) (?:review|systematic review|perspective|commentary|meta.?analysis)|'
+        r'\bwe (?:review|summari[sz]e|searched|discuss)\b|this (?:article|perspective|commentary|editorial) |'
+        r'\b(?:we|our)\b[^.]{0,80}\b(?:in vitro|cell lines?|cell cultures?)\b'),
+}
+CANDIDATE_FACTS = ('granularity', 'empirical', 'in_domain')
+MAX_CANDIDATES = 6
+
+
+def exclusion_candidates(fact, paper):
+    """Exact sentences of this study's own sections that can decide `fact`, found by code.
+
+    A re-plan used to get only the verifier's complaint, and the Reader repeated an enrollment count
+    as granularity evidence or wrote its own summary ("The study is a modeling effort ...") as a quote
+    for model_only. These are real sentences the Reader can quote -- or that show its value is wrong.
+    Granularity: sampling-design sentences, serial sampling first; empirical/in_domain: design sentences."""
+    if fact not in CANDIDATE_FACTS:
+        return []
+    found, seen = [], set()
+    for section, body in (paper.get('sections') or {}).items():
+        if BACKGROUND_HEADING.match(section) or not body:
+            continue
+        for sentence in _sentences(body):
+            if len(sentence) < 30 or len(sentence) > 400 or normalize(sentence) in seen:
+                continue
+            if fact == 'granularity':
+                if not (SAMPLING_TERMS.search(sentence) and _SPECIMEN.search(sentence)) or _LAB_PROCESS.search(sentence):
+                    continue
+                if re.search(r'(?i)serial[\s-]+intervals?', sentence) and not _COLLECTED.search(sentence):
+                    continue   # the epidemiological serial interval is not a sampling schedule
+                # 'Swabs were collected daily' first, then other collection sentences, then serial wording.
+                rank = (0 if _COLLECTED.search(sentence) else 2) + (0 if _SERIAL.search(sentence) else 1)
+            elif _STUDY_DESIGN[fact].search(sentence):
+                rank = 0 if re.search(r'(?i)\b(?:we|our|this (?:study|review|article))\b', sentence) else 1
+            else:
+                continue
+            if quote_in_paper(sentence, paper):
+                seen.add(normalize(sentence))
+                found.append((rank, len(found), {'section': section, 'quote': sentence}))
+    return [item for _, _, item in sorted(found, key=lambda x: x[:2])][:MAX_CANDIDATES]
+
+
 ON_REQUEST_STATEMENT = re.compile(
     r'(?i)\b(?:data|datasets?|data ?set)\b[^.;]{0,200}?\b(?:available|provided|shared|obtained|accessible|released)\b'
     r'[^.;]{0,100}?\b(?:up)?on\s+(?:a\s+)?(?:reasonable\s+)?request\b'
@@ -389,6 +481,10 @@ def verifier(state, ctx):
         elif (issue := exclusion_issue(f, d.get("value"), d.get("evidence", []), p, state)):
             unsupported.append({"fact": f, "reason": issue})
     facts = state["facts"]
+    corrected = granularity_from_verified_source(facts, state["tool_log"])
+    if corrected:
+        facts = {**facts, **corrected}
+        unsupported = [u for u in unsupported if u["fact"] != "granularity"]
     promoted = promote_on_request(facts, state["tool_log"], unsupported)
     if promoted:
         facts = {**facts, **promoted}
@@ -435,7 +531,12 @@ def verifier(state, ctx):
     if promoted:
         msg += (f"; data_exists=yes, access=on_request from the on-request statement in "
                 f"{promoted['data_exists']['evidence'][0]['tool_call_id']}")
-    return {**({"facts": promoted} if promoted else {}),"necessary": necessary, "identifier_assignments": assignments,
+    if corrected:
+        msg += (f"; granularity=individual_longitudinal from verified source "
+                f"{corrected['granularity']['evidence'][0]['tool_call_id']} "
+                f"(reader said {state['facts']['granularity']['value']})")
+    changed = {**corrected, **(promoted or {})}
+    return {**({"facts": changed} if changed else {}),"necessary": necessary, "identifier_assignments": assignments,
             "check_results": checks, "data_coverage":coverage, "missing_fields": missing_fields, "data_access": access_check, "unsupported": unsupported, "label": label, "rule": rule, "deciding": deciding,
             **_done("verifier", msg)}
 

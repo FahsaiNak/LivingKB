@@ -19,7 +19,7 @@ def paper_sources(paper):
     return sources
 
 
-TABULAR = {'.csv', '.tsv', '.xlsx', '.rds'}
+TABULAR = {'.csv', '.tsv', '.xlsx', '.rds', '.json'}
 PREVIEWABLE = TABULAR | {'table', 'figure'}
 _STORED_PREFIX = re.compile(r'^[0-9a-f]{64}-')
 # Files from a cited tool's test/example folders or docs are not the study's observations.
@@ -178,6 +178,9 @@ _OTHER = re.compile(r'(?i)antibod|serolog|\big[gam]\b|\bhai\b|neutrali|s/p ratio
 _FIGURE_NAME = re.compile(r'(?i)\b(?:extended\s*data\s*)?fig(?:ure)?[\s._-]*(s?\d+)\s*([a-z])?\b')
 EXTRA_PREVIEWS_PER = 100   # one extra preview per this many downloaded tables
 MAX_EXTRA_PREVIEWS = 4
+SMALL_REPO_SLACK = 4       # open every table when at most this many exceed the preview budget
+MAX_SIBLINGS = 12          # extra verified files from the sibling sweep (they share their template's review)
+MAX_SIBLING_SCAN = 80      # headers read (locally, no model) while looking for siblings
 
 
 def figure_caption(paper, name):
@@ -236,6 +239,11 @@ def inspect_data(state, ctx):
             if not recovering:inventory.append({**source, 'status': 'duplicate'})
         else:
             representatives.append(dict(source));seen.add(identity)
+    if not recovering:
+        # A few tables over budget (Eales 2025: 7 tables, budget 6, Caserta_Fig2b never opened): open them all.
+        tabular = sum(1 for x in representatives if x.get('format') in TABULAR)
+        if budget < tabular <= budget + SMALL_REPO_SLACK:
+            budget = tabular
     queue = []
     visited = {(_source_identity(x), x.get('sheet'), x.get('row_offset', 0)) for x in previews}
     for source in representatives:
@@ -319,7 +327,12 @@ def inspect_data(state, ctx):
                 'it to tell what the values measure (a sheet of participant columns may hold viremia by RT-PCR). '
                 'Use only supplied source IDs and exact headers. Map the individual identifier, time and pathogen '
                 'measurement columns. Calibration/assay-storage experiments, model code, aggregate data and pooled host samples '
-                'are not individual-host kinetics. Do not infer clinical day 0 from storage time. '
+                'are not individual-host kinetics. Pooled vector surveillance is in scope: a mosquito/tick pool table '
+                'with a trap or site identifier, a collection date and a pathogen measurement (Ct, positive pools) is '
+                'individual_kinetics with the trap/site as id_column. Do not infer clinical day 0 from storage time. '
+                'A calendar-date time column (one date per sample) does not make a source irrelevant: map it as '
+                'time_column (prefer the sampling date over a per-individual constant such as days in milk at '
+                'diagnosis); days are aligned later to an event-date column or the first sample. '
                 'Use other or uncertain when appropriate. For figures use empty column names. '
                 f'When each column holds one individual (wide table), set id_column and value_column to "{WIDE}" '
                 'and time_column to the time header.' + prompts.FIELD_GUIDE,
@@ -332,10 +345,19 @@ def inspect_data(state, ctx):
                     new_errors.append('unknown source_id; choose only a supplied source')
                     continue
                 entries = [e for e in inventory if e['source_id'] == source['source_id']]
+                relevance, reason = mapping.get('relevance'), mapping.get('reason')
+                if relevance == 'other' and source['source_id'] in unread:
+                    # Chosen as kinetics earlier but failed the deterministic check: a retry that gives up is
+                    # not evidence of irrelevance (Waickman 2024 lost its source data this way). Keep it open.
+                    relevance = 'uncertain'
+                    failure = unread[source['source_id']]['result'].get('reason', '')
+                    reason = f'selected as individual kinetics, then not verified: {failure}; retry said: {reason}'[:400]
+                    # Still a candidate for record_unread_layout below when the failure was the layout.
+                    new_errors.append({'source_id': source['source_id'], 'reason': failure})
                 for entry in entries:
-                    entry.update(relevance=mapping.get('relevance'), reason=mapping.get('reason'),
-                                 status='irrelevant' if mapping.get('relevance') == 'other' else 'uncertain')
-                if mapping.get('relevance') != 'individual_kinetics':
+                    entry.update(relevance=relevance, reason=reason,
+                                 status='irrelevant' if relevance == 'other' else 'uncertain')
+                if relevance != 'individual_kinetics':
                     continue
                 args = {k: source[k] for k in ('url', 'file', 'section', 'table', 'figure', 'relevance_quote', 'sheet', 'row_offset') if source.get(k)}
                 args.update({k: mapping.get(k, '') for k in ('id_column', 'time_column', 'value_column')})
@@ -354,9 +376,19 @@ def inspect_data(state, ctx):
         if not verified:
             verified += [record_unread_layout(box, call) for sid, call in unread.items()
                          if sid in {e['source_id'] for e in errors if isinstance(e, dict)} and unread_layout(call['result'])]
+        elif not recovering:
+            verified += sweep_siblings(box, representatives, previews, inventory, verified)
     status = ('budget_limited' if any(s['status'] == 'budget_limited' for s in inventory) else
               'blocked' if catalog.get('error') else 'complete')
-    return {'inspection': {'status': status, 'inventory': inventory, 'previews': previews,
+    # A verified source shows repeated individual measurements: correct an excluding granularity here,
+    # before reconciliation and source review skip the paper as excluded (the verifier keeps a backstop).
+    from .steps import granularity_from_verified_source
+    corrected = granularity_from_verified_source(state.get('facts') or {}, (state.get('tool_log') or []) + box.calls)
+    note = (f"; granularity=individual_longitudinal from verified source "
+            f"{corrected['granularity']['evidence'][0]['tool_call_id']} "
+            f"(reader said {state['facts']['granularity']['value']})" if corrected else '')
+    return {**({'facts': corrected} if corrected else {}),
+            'inspection': {'status': status, 'inventory': inventory, 'previews': previews,
                            'mapping_errors': prior.get('mapping_errors', []) + errors, 'mapping_decisions': prior.get('mapping_decisions', []) + decisions,
                            'catalog': catalog, 'last_replan': state['replans'], 'last_new_previews': len(previews)-start,
                            'followup_previews': prior.get('followup_previews', 0) + (len(previews)-start if recovering else 0),
@@ -365,7 +397,73 @@ def inspect_data(state, ctx):
                            'source_errors': catalog.get('source_errors', []) + ([catalog['error']] if catalog.get('error') else []),
                            'verified_sources': prior.get('verified_sources', 0) + len(verified)},
             'tool_log': box.calls,
-            **_done('inspect_data', f'{len(previews)} previews; {len(verified)} verified sources; {status}')}
+            **_done('inspect_data', f'{len(previews)} previews; {len(verified)} verified sources; {status}{note}')}
+
+
+def _value_match(value, header):
+    """The verified measurement header in a sibling: the same name, or one that contains it
+    ('Viral Load N1 (copies/mL)' -> 'Adjusted Viral Load N1 (copies/mL)')."""
+    if value in header:
+        return value
+    key = value.strip().lower()
+    hits = [h for h in header if key and key in h.strip().lower()]
+    return hits[0] if len(hits) == 1 else None
+
+
+def sweep_siblings(box, representatives, previews, inventory, verified):
+    """Verified calls for downloaded tables that share a verified long table's columns.
+
+    Inspection stops at the first verified source, but a repository often splits one cohort's
+    measurements across files with the same layout (Savela 2022 on CaltechDATA: Fig_2A..2G and SI_Fig_4*
+    all have Participant / Days Post-Enrollment / viral-load columns; OPKC ingested Fig 2A and SI Fig 4G).
+    Headers are read locally and checked by code with the verified mapping: no model call. Each sibling
+    shares the source review of the verified call it copies (no extra Reader/Critic calls)."""
+    from .data_access import table_header
+    templates = []
+    for call in verified:
+        args, result = call.get('args') or {}, call.get('result') or {}
+        cols = result.get('columns') or {}
+        if result.get('layout') == 'wide' or not args.get('file') or result.get('status') != 'verified':
+            continue
+        ident = cols.get('individual_id') or args.get('id_column')
+        time = cols.get('time') or args.get('time_column')
+        value = cols.get('measurement') or args.get('value_column')
+        if ident and time and value and (ident, time, value) not in [t[:3] for t in templates]:
+            templates.append((ident, time, value, args['file'].rsplit('/', 1)[-1], call['id']))
+    if not templates:
+        return []
+    opened = {_source_identity(p) for p in previews}
+    found, scanned = [], 0
+    # Files the paper names first (Savela: 'Fig. 2G' -> Fig_2G_data.xlsx), then by name for a stable order.
+    for source in sorted(representatives, key=lambda s: (not s.get('paper_named'), s.get('file') or '')):
+        if len(found) >= MAX_SIBLINGS or scanned >= MAX_SIBLING_SCAN:
+            break
+        if source.get('format') not in TABULAR or not source.get('file') or _source_identity(source) in opened:
+            continue
+        scanned += 1
+        try:
+            head = box._t_peek_table(source['url'], source['file']).get('head') or []
+        except Exception:   # noqa: BLE001 -- an unreadable sibling is simply not swept
+            continue
+        header = table_header(head)[1]
+        for ident, time, value, origin, template_id in templates:
+            measure = _value_match(value, header)
+            if ident not in header or time not in header or not measure:
+                continue
+            call = box.call('verify_data_access', {'url': source['url'], 'file': source['file'],
+                                                    'id_column': ident, 'time_column': time, 'value_column': measure})
+            if call['result'].get('status') == 'verified':
+                call['sibling_of'] = template_id   # source review reuses the template's review
+                found.append(call)
+                note = {'status': 'verified', 'relevance': 'individual_kinetics', 'sibling_of': origin,
+                        'reason': f'same individual/time columns as verified {origin} (checked by code)'}
+                matched = [e for e in inventory if _source_identity(e) == _source_identity(source)]
+                for entry in matched:
+                    entry.update(note)
+                if not matched:
+                    inventory.append({**source, **note})
+            break
+    return found
 
 
 # Structure-check failures that say the columns could not be mapped, not that the data are wrong.
@@ -566,6 +664,9 @@ def reconcile_fields(state, ctx):
     new_hits = sum(hit['quote'] not in old_quotes for hits in context['result']['snippets'].values() for hit in hits)
     facts = {k: {**v, 'owner': 'reader'} for k, v in out.get('facts', {}).items()
              if k in {'in_domain', 'empirical', 'granularity'}}
+    # Reconciliation must not restore an excluding granularity that a verified source contradicts.
+    from .steps import granularity_from_verified_source
+    facts.update(granularity_from_verified_source({**state.get('facts', {}), **facts}, state['tool_log'] + box.calls))
     return {'facts': facts if state.get('debate_round', 0) != 3 else {}, 'necessary': fields, 'necessary_evidence': evidence,
             'identifier_assignments': assignments,
             'reconciliation': {'status': 'complete', 'new_context_hits': new_hits, 'rejected_fields': rejected,

@@ -127,8 +127,11 @@ def _table(raw, suffix, plan):
             stream.write(raw)
             stream.flush()
             rows = read_rds(stream.name)
+    elif suffix == '.json':
+        from agents.common.tables import read_json
+        rows = read_json(raw)
     else:
-        raise ValueError('Unsupported extraction method; supply a complete CSV/TSV/XLSX/RDS table')
+        raise ValueError('Unsupported extraction method; supply a complete CSV/TSV/XLSX/RDS/JSON table')
     if len(rows) < plan.header_row:
         raise ValueError('Header row is outside source table')
     # Unnamed index/spacer columns are common; name them by position so they stay unmappable.

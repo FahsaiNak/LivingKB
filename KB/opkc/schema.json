@@ -138,12 +138,13 @@
       ],
       "evidence_required": "Document the sampling event anchor and conversion to days; DOI may mean day of illness in a table.",
       "counterexamples": [
-        "A calendar date or undefined Time/DOI column alone does not establish event-relative days."
+        "A calendar date or undefined Time/DOI column alone does not establish event-relative days; calendar dates still count as sample times once aligned as below."
       ],
       "context_pattern": "(?i)onset|inoculat|exposure|enrol|enroll|first positive|day 0|day.of.illness",
       "allowed_derivations": [
         "Convert documented hours to days by dividing by 24, preserving the documented reference event.",
-        "Derive day of illness from a DOI column only when Methods or a dictionary defines that meaning."
+        "Derive day of illness from a DOI column only when Methods or a dictionary defines that meaning.",
+        "Align per-sample calendar dates to a per-individual event-date column (onset, diagnosis, inoculation), or to the individual's first sample or first positive test when the paper states that reference; a calendar-date time column does not make a table unusable."
       ]
     },
     "Symptoms1": {
