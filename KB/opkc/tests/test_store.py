@@ -53,6 +53,28 @@ def test_index_data_scope_summarises_what_the_kb_holds(tmp_path):
     assert 'completeness against the source is not asserted' in scope
 
 
+def test_studies_csv_feeds_the_index_and_new_studies_get_stubs(kb_root):
+    (kb_root / 'studies.csv').write_text(
+        'study_id,doi,title,authors,year,cohort,cohort_aliases,setting,collection_start,collection_end,'
+        'related_dois,relation,evidence,confirmed\n'
+        'A,10.1000/test,Study A,X,2020,NBA occupational health program,NBA; National Basketball Association,'
+        'USA,2020-03,2022-07,10.1000/earlier; 10.1000/other,same_cohort,quote,no\n')
+    store.refresh(kb_root)
+    row = next(csv.DictReader((kb_root / 'kb_index.csv').open()))
+    assert row['title'] == 'Study A' and row['cohort_aliases'] == 'NBA; National Basketball Association'
+    assert row['collection_period'] == '2020-03 to 2022-07'
+    assert row['source_dois'] == '10.1000/earlier; 10.1000/other' and row['confirmed_source_dois'] == ''
+    text = (kb_root / 'studies.csv').read_text().replace(',quote,no', ',quote,yes')
+    (kb_root / 'studies.csv').write_text(text)
+    assert store.ensure_fresh(kb_root)['studies_sha256'] == hashlib.sha256(text.encode()).hexdigest()
+    assert next(csv.DictReader((kb_root / 'kb_index.csv').open()))['confirmed_source_dois'] == '10.1000/earlier; 10.1000/other'
+    with (kb_root / 'opkc.csv').open('a') as stream:
+        stream.write('B,10.1000/new,Influenza,0,\n')
+    store.refresh(kb_root)
+    stubs = list(csv.DictReader((kb_root / 'studies.csv').open()))
+    assert [r['study_id'] for r in stubs] == ['A', 'B'] and stubs[1]['confirmed'] == 'no' and stubs[0]['confirmed'] == 'yes'
+
+
 def test_freshness_refreshes_changed_csv_schema_or_index(kb_root):
     first = store.ensure_fresh(kb_root)
     assert store.ensure_fresh(kb_root)['generated_at'] == first['generated_at']

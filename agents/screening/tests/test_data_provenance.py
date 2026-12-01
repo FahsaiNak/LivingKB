@@ -318,6 +318,66 @@ def test_kb_lookup_accepts_a_labelled_doi_query(tmp_path):
         assert [m['match_type'] for m in lookup(kb,query)['matches']]==['identifier']
 
 
+def _cohort_index(tmp_path):
+    kb=tmp_path/'kb_index.csv'
+    kb.write_text('study_id,doi,title,cohort,cohort_aliases,collection_period,source_dois,confirmed_source_dois,data_scope\n'
+        'Kissler2023,10.1038/k23,Viral kinetics,NBA occupational health program,NBA; National Basketball Association,'
+        '2020-03 to 2022-07,10.1371/pbio1; 10.1056/nejm1,10.1371/pbio1,1918 distinct individuals\n')
+    return kb
+
+
+def test_kb_lookup_finds_related_publications_and_named_cohorts(tmp_path):
+    from core.kb import lookup, cohort_mentions
+    kb=_cohort_index(tmp_path)
+    related=lookup(kb,'DOI 10.1371/PBIO1')['matches']
+    assert [(m['study_id'],m['match_type'],m['link_confirmed']) for m in related]==[('Kissler2023','related',True)]
+    assert lookup(kb,'10.1056/nejm1')['matches'][0]['link_confirmed'] is False
+    assert lookup(kb,'National Basketball Association occupational health program')['matches'][0]['match_type'] in ('cohort','candidate')
+    assert lookup(kb,'NBA')['matches'][0]['match_type']=='cohort'
+    assert cohort_mentions(kb,'Participants from the NBA were sampled daily.')==['NBA']
+    assert cohort_mentions(kb,'the nba draft')==[]                                  # acronyms are case-sensitive
+    assert cohort_mentions(kb,'members of the National Basketball Association')==['National Basketball Association']
+
+
+def test_paper_naming_a_kb_cohort_is_compared_not_assumed_new(tmp_path,monkeypatch):
+    """No DOI links the paper to the KB, but it names a cohort a KB study holds: coverage must be
+    assessed against that study instead of being recorded as a verified 'none'."""
+    from config import Config
+    from core.steps import init_state
+    from core import steps
+    from core.provenance import resolve_provenance
+    from core.kb import lookup
+    kb=_cohort_index(tmp_path)
+    text='We sampled 173 participants of the National Basketball Association occupational health program daily.'
+    paper={'id':'case','meta':{'doi':'10.1000/unlinked','title':'Viral dynamics'},'text':text,'sections':{'Methods':text}}
+    monkeypatch.setattr(steps,'_paper',lambda *a:paper)
+    roles=[]
+    class Backend:
+        tools=SimpleNamespace(kb_index=kb)
+        def kb_lookup(self,query):return lookup(kb,query)
+    class LLM:
+        def complete(self,role,*args,**kwargs):
+            roles.append(role)
+            if role=='librarian.coverage':return {'status':'unknown','matches':[],'reason':'Same cohort; overlap needs review.'}
+            return {'confirmed':False,'reason':'Cannot tell which participants overlap.'}
+    values={**VALUES,'empirical':'new_data'}
+    state=init_state('case');state.update(facts={k:{'value':v,'evidence':[{'quote':text}]} for k,v in values.items()},
+        tool_log=[{'id':'src','tool':'verify_data_access','result':{'status':'verified'}}])
+    coverage=resolve_provenance(state,SimpleNamespace(kb_enabled=True,llm=LLM(),cfg=Config(),tool_backend=Backend()))['data_coverage']
+    assert 'librarian.coverage' in roles and coverage['status']=='unknown' and not coverage['verified']
+    assert [r['match_type'] for r in coverage['kb_records']]==['cohort']
+    assert derive_label(values,FIELDS,coverage)[0]=='DME'
+
+
+def test_related_doi_counts_as_an_identifier_for_coverage():
+    from core.provenance import validate_coverage
+    source={'source_id':'s0','source_doi':'10.1371/pbio1','dataset_id':'','evidence':[{'quote':'q'}],'contribution':'original'}
+    hit={'doi':'10.1038/k23','source_doi':'','source_dois':'10.1371/pbio1; 10.1056/nejm1','data_scope':'scope'}
+    edge={'source_id':'s0','kb_record_id':'k','coverage':'all','source_quote':'q','kb_quote':'scope'}
+    result=validate_coverage({'status':'all','matches':[edge]},{'sources':[source],'additional_data':'no','issues':[]},{'k':hit},True)
+    assert result['status']=='all' and result['verified']
+
+
 def selected_trace(raw, user):
     payload=json.loads(user);choices=payload['evidence_choices'];candidates=payload['source_candidates']
     def select(proof):

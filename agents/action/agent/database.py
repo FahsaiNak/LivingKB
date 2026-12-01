@@ -170,7 +170,9 @@ def _row_identity(row: dict) -> dict:
 def _duplicate_mask(df, doi=None, study_id=None, patient_id=None):
     mask = pd.Series(False, index=df.index)
     if doi is not None:
-        mask |= df["DOI"] == str(doi)
+        # Compare bare lower-case DOIs, so 'https://doi.org/10.1/A' finds rows stored as '10.1/a'.
+        from agent.corpus import _norm_doi
+        mask |= df["DOI"].map(_norm_doi) == _norm_doi(str(doi))
     if study_id is not None:
         mask |= df["StudyID"] == str(study_id)
     if patient_id is not None:

@@ -5,7 +5,7 @@ import re
 from .inspection import field_evidence_ok
 from .rules import assess_eligibility
 from .tools import ToolBox
-from .kb import enabled as kb_enabled, creation_coverage, _doi as kb_doi
+from .kb import enabled as kb_enabled, creation_coverage, _doi as kb_doi, _split as kb_split, cohort_mentions
 from .paper import normalize
 from .llm import LLMError, LLMBackendError
 
@@ -114,7 +114,9 @@ def validate_coverage(proposal, provenance, matches, critic_confirmed=False, com
         if (not source or not hit or not hit.get('data_scope') or item.get('source_quote') not in
                 [e['quote'] for e in source['evidence']] or item.get('kb_quote') != hit['data_scope']):
             issues.append('Coverage match lacks source evidence or a real KB data-scope quote.');continue
-        same_identifier = ((source.get('source_doi') and source['source_doi'] in (hit.get('doi'),hit.get('source_doi')))
+        linked = {kb_doi(d) for d in kb_split(hit.get('source_dois',''))}
+        same_identifier = ((source.get('source_doi') and (source['source_doi'] in (hit.get('doi'),hit.get('source_doi'))
+                                                          or kb_doi(source['source_doi']) in linked))
                            or (source.get('dataset_id') and source['dataset_id']==hit.get('dataset_id')))
         if not same_identifier and item.get('coverage') != 'none':
             issues.append('Coverage match has no exact source DOI or dataset identifier.');continue
@@ -293,6 +295,11 @@ def resolve_provenance(state, ctx):
                                 (s.get('source_doi'),s.get('dataset_id'),s.get('cohort')) if identifier and identifier!=paper['meta']['doi']))
     if kb_enabled(ctx):
         for query in queries[:12]:kb.call('kb_lookup',{'query':query})
+        # A cohort the KB already holds (e.g. 'NBA', 'ATACCC') named anywhere in the paper is a candidate
+        # even when no DOI links them: an earlier/later paper on the same participants.
+        index = getattr(getattr(getattr(ctx,'tool_backend',None),'tools',None),'kb_index',None)
+        for name in [n for n in cohort_mentions(index, paper.get('text') or '') if n not in queries][:6]:
+            kb.call('kb_lookup',{'query':name})
     results = [c['result'] for c in kb.calls]
     snapshots = {r.get('snapshot_sha256') for r in results}
     available = all(r.get('status')=='available' and not r.get('truncated') for r in results) and len(snapshots)==1 and all(isinstance(h,str) and re.fullmatch(r'[a-f0-9]{64}',h) for h in snapshots)
@@ -308,8 +315,10 @@ def resolve_provenance(state, ctx):
         # Upstream origins unresolved (e.g. a reused source whose DOI the paper never prints). When the KB
         # already holds records under this publication's own DOI, compare the publication as a whole with
         # them instead of giving up: those records are the publication's data as curated into the KB.
-        own = {rid:m for rid,m in matches.items() if m.get('match_type')=='identifier'
-               and kb_doi(paper['meta']['doi']) in (m.get('doi'),m.get('source_doi'))}
+        paper_doi = kb_doi(paper['meta']['doi'])
+        own = {rid:m for rid,m in matches.items() if m.get('match_type') in ('identifier','related')
+               and (paper_doi in (m.get('doi'),m.get('source_doi'))
+                    or paper_doi in {kb_doi(d) for d in kb_split(m.get('source_dois',''))})}
         publication = (publication_provenance(provenance,paper,state)
                        if own and 'provenance_response_invalid' not in provenance['issues'] else None)
         if publication is None:

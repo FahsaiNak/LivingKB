@@ -18,7 +18,14 @@ OPKC_FILE = 'opkc.csv'
 KB_PATH = ROOT / KB_FILE
 SCHEMA_PATH = ROOT / 'schema.json'
 INDEX_PATH = ROOT / 'kb_index.csv'
-INDEX_COLUMNS = ['study_id', 'doi', 'title', 'cohort', 'status', 'row_count', 'pathogen', 'data_scope', 'source_sha256']
+INDEX_COLUMNS = ['study_id', 'doi', 'title', 'cohort', 'cohort_aliases', 'collection_period', 'source_dois',
+                 'confirmed_source_dois', 'status', 'row_count', 'pathogen', 'data_scope', 'source_sha256']
+# Curated study-level metadata (one row per StudyID/DOI): cohort names, collection period and the
+# other publications whose observations a study contains. Drafted rows stay confirmed=no until a
+# curator checks them; only confirmed links (and rows' SourceDOI) count as proof of inclusion.
+STUDIES_FILE = 'studies.csv'
+STUDY_COLUMNS = ['study_id', 'doi', 'title', 'authors', 'year', 'cohort', 'cohort_aliases', 'setting',
+                 'collection_start', 'collection_end', 'related_dois', 'relation', 'evidence', 'confirmed']
 BOOLEAN_VALUES = {'true', 'false', 'yes', 'no', '0', '1', 't', 'f', 'y', 'n',
                   'unspecified', 'unknown', 'na'}
 
@@ -42,6 +49,44 @@ def header_problem(header, schema):
         return None
     return ('KB headers must be the canonical schema columns in order, optionally followed by the '
             'workflow columns in order.')
+
+
+def _bare_doi(value):
+    return re.sub(r'^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)', '', (value or '').strip(), flags=re.I).lower()
+
+
+def _split(value):
+    return [part.strip() for part in re.split(r'[;|]', value or '') if part.strip()]
+
+
+def load_studies(root=ROOT):
+    """{(study_id, doi): row} from studies.csv, or {} when there is none."""
+    path = Path(root) / STUDIES_FILE
+    if not path.exists():
+        return {}
+    rows = csv.DictReader(io.StringIO(path.read_bytes().decode('utf-8-sig')))
+    return {(row.get('study_id', '').strip(), _bare_doi(row.get('doi'))): row for row in rows}
+
+
+def _add_study_stubs(root, keys):
+    """Append an unconfirmed stub for each KB study/DOI that studies.csv does not list yet, so a study
+    the action agent creates gets a row to curate. Existing rows are never changed."""
+    path = Path(root) / STUDIES_FILE
+    known = load_studies(root)
+    missing = [key for key in sorted(keys) if key not in known]
+    if not missing:
+        return
+    text = path.read_bytes().decode('utf-8-sig') if path.exists() else ''
+    buffer = io.StringIO(newline='')
+    writer = csv.DictWriter(buffer, fieldnames=STUDY_COLUMNS, lineterminator='\n')
+    if not text.strip():
+        writer.writeheader()
+    elif not text.endswith('\n'):
+        buffer.write('\n')
+    for study, doi in missing:
+        writer.writerow({'study_id': study, 'doi': doi, 'confirmed': 'no',
+                         'evidence': 'auto-added: study first seen in the KB rows; curate cohort and related DOIs'})
+    _replace(path, text + buffer.getvalue())
 
 
 def _hash(data):
@@ -138,20 +183,34 @@ def refresh(root=ROOT):
             dois.add(doi)
         if not study or not doi:
             continue
-        group = groups.setdefault((study, doi), {'count': 0, 'pathogens': set(), 'values': {}})
+        group = groups.setdefault((study, doi), {'count': 0, 'pathogens': set(), 'values': {}, 'source_dois': set()})
         group['count'] += 1
         if row.get('Pathogen'):
             group['pathogens'].add(row['Pathogen'])
+        if (row.get('SourceDOI') or '').strip():
+            group['source_dois'].add(_bare_doi(row['SourceDOI']))
         for name in SCOPE_FIELDS:
             value = (row.get(name) or '').strip()
             if value and value.casefold() not in MISSING_MARKERS:
                 group['values'].setdefault(name, Counter())[value] += 1
     source_hash = _hash(raw)
+    _add_study_stubs(root, groups)
+    curated = load_studies(root)
     buffer = io.StringIO(newline='')
     writer = csv.DictWriter(buffer, fieldnames=INDEX_COLUMNS, lineterminator='\n')
     writer.writeheader()
     for (study, doi), group in sorted(groups.items()):
-        writer.writerow({'study_id': study, 'doi': doi, 'title': '', 'cohort': '',
+        meta = curated.get((study, doi), {})
+        related = [_bare_doi(d) for d in _split(meta.get('related_dois'))]
+        confirmed = related if (meta.get('confirmed') or '').strip().lower() == 'yes' else []
+        period = ' to '.join(p for p in ((meta.get('collection_start') or '').strip(),
+                                         (meta.get('collection_end') or '').strip()) if p)
+        writer.writerow({'study_id': study, 'doi': doi, 'title': (meta.get('title') or '').strip(),
+                         'cohort': (meta.get('cohort') or '').strip(),
+                         'cohort_aliases': '; '.join(_split(meta.get('cohort_aliases'))),
+                         'collection_period': period,
+                         'source_dois': '; '.join(sorted(set(related) | group['source_dois'])),
+                         'confirmed_source_dois': '; '.join(sorted(set(confirmed) | group['source_dois'])),
                          'status': 'IN_KB', 'row_count': group['count'],
                          'pathogen': '; '.join(sorted(group['pathogens'])),
                          'data_scope': data_scope(group),
@@ -160,6 +219,8 @@ def refresh(root=ROOT):
     report = {'generated_at': datetime.now(timezone.utc).isoformat(),
               'source_file': source.name, 'source_sha256': source_hash,
               'schema_file': 'schema.json', 'schema_sha256': _hash(schema_raw),
+              'studies_file': STUDIES_FILE, 'studies_sha256': _hash((root / STUDIES_FILE).read_bytes())
+              if (root / STUDIES_FILE).exists() else None,
               'index_file': 'kb_index.csv', 'index_sha256': _hash(index.encode('utf-8')),
               'row_count': count, 'study_count': len(studies), 'doi_count': len(dois),
               'index_entry_count': len(groups), 'missing_values': dict(missing),
@@ -176,7 +237,9 @@ def ensure_fresh(root=ROOT):
         report = json.loads((root / 'inspection/summary.json').read_text())
         expected = [(kb_file(root).name, 'source_sha256'), ('schema.json', 'schema_sha256'),
                     ('kb_index.csv', 'index_sha256')]
-        if all(report[key] == _hash((root / name).read_bytes()) for name, key in expected):
+        studies = root / STUDIES_FILE
+        if all(report[key] == _hash((root / name).read_bytes()) for name, key in expected) and \
+                report.get('studies_sha256') == (_hash(studies.read_bytes()) if studies.exists() else None):
             return report
     except (OSError, ValueError, KeyError, TypeError):
         pass

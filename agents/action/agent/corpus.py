@@ -52,6 +52,15 @@ def _load(dir_str: str, index_hash: str = "") -> dict:
                 # study_id may be under study_id (kb_index) or name (opkc_papers)
                 e.setdefault("study_id", row.get("study_id") or row.get("name") or None)
                 e.setdefault("corpus_status", row.get("status") or row.get("label") or None)
+                # A curator-confirmed related publication (kb_index confirmed_source_dois) is already in
+                # the KB inside this study: recruiting it again would duplicate those observations.
+                for source in (row.get("confirmed_source_dois") or "").split(";"):
+                    if source.strip() and _norm_doi(source) != _norm_doi(doi):
+                        s = entry(source)
+                        s.setdefault("study_id", row.get("study_id") or None)
+                        s.setdefault("corpus_status", "IN_KB")
+                        s.setdefault("provenance", f"observations included in KB study {row.get('study_id')} "
+                                                   f"(DOI {row.get('doi')})")
         except Exception:
             continue
 
