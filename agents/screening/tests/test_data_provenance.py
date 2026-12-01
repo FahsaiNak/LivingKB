@@ -561,6 +561,39 @@ def test_an_excluded_paper_with_own_kb_records_still_gets_the_kb_check(tmp_path,
     assert roles==[] and none['data_coverage']['status']=='unknown'                     # no own records: no model call
 
 
+def _dai_state(records, matches):
+    from core.steps import init_state
+    coverage={'status':'all','verified':True,'critic_confirmed':True,'additional_data':'no','issues':[],
+              'kb_records':records,'matches':matches}
+    state=init_state('p');state.update(label='DAI',rule='R3',deciding=['kb_relation'],critic_agreed=True,
+                                       facts={'kb_relation':{'value':'same_cohort','evidence':[],'owner':'librarian'}},data_coverage=coverage)
+    return state
+
+
+@pytest.mark.parametrize('records,reviewed',[
+    ([{'record_id':'k','match_type':'identifier','record_origin':'opkc_import'}],False),     # OPKC-curated own DOI
+    ([{'record_id':'k','match_type':'related','link_confirmed':True}],False),                # confirmed link
+    ([{'record_id':'k','match_type':'related','link_confirmed':False}],True),                # inferred, unconfirmed
+    ([{'record_id':'k','match_type':'identifier','record_origin':'agent_recruit'}],True),    # agent-recruited rows
+])
+def test_dai_resting_on_curator_established_inclusion_skips_review(records,reviewed):
+    from core.steps import gate
+    state=_dai_state(records,[{'source_id':'publication','kb_record_id':'k','coverage':'all'}])
+    reasons=gate(state,SimpleNamespace(kb_enabled=True))['review_reasons']
+    assert bool(reasons)==reviewed
+    if reviewed:
+        assert any('DAI requires curator review' in str(r) for r in reasons)
+
+
+def test_dai_with_any_unestablished_record_is_still_reviewed():
+    from core.provenance import inclusion_established
+    records=[{'record_id':'a','match_type':'identifier','record_origin':'opkc_import'},
+             {'record_id':'b','match_type':'cohort'}]
+    state=_dai_state(records,[{'kb_record_id':'a','coverage':'all'},{'kb_record_id':'b','coverage':'all'}])
+    assert not inclusion_established(state['data_coverage'])
+    assert not inclusion_established({**state['data_coverage'],'critic_confirmed':False,'matches':[{'kb_record_id':'a'}]})
+
+
 def selected_trace(raw, user):
     payload=json.loads(user);choices=payload['evidence_choices'];candidates=payload['source_candidates']
     def select(proof):

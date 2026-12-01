@@ -317,6 +317,21 @@ def assess_coverage(provenance, matches, paper, ctx, state, publication_level=Fa
     return coverage
 
 
+def inclusion_established(coverage):
+    """True when verified, Critic-confirmed complete coverage rests only on curator-established inclusion:
+    every accepted record is OPKC-curated under the paper's own DOI (identifier match, opkc_import rows)
+    or a related record whose link to the paper is confirmed in studies.csv. Such a DAI needs no curator
+    review; DAI inferred from unconfirmed links or cohort matches still does."""
+    if not (coverage.get('status') == 'all' and coverage.get('verified') and coverage.get('critic_confirmed')
+            and coverage.get('additional_data') == 'no'):
+        return False
+    records = {m.get('record_id'): m for m in coverage.get('kb_records') or []}
+    used = [records.get(m.get('kb_record_id')) for m in coverage.get('matches') or []]
+    return bool(used) and all(m is not None and ((m.get('match_type') == 'identifier' and m.get('record_origin') == 'opkc_import')
+                                                 or (m.get('match_type') == 'related' and m.get('link_confirmed')))
+                              for m in used)
+
+
 def own_records(matches, paper):
     """KB records filed under this publication's DOI or listing it as a source: its own observations."""
     paper_doi = kb_doi(paper['meta']['doi'])

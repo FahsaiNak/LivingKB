@@ -554,9 +554,13 @@ def gate(state, ctx):
     if relevant_unsupported:
         reasons.append("unsupported after re-plans: " + ", ".join(u["fact"] for u in relevant_unsupported))
     rel = state["facts"].get("kb_relation", {}).get("value")
-    if state["label"] not in {"NA","MO"} and kb_enabled(ctx) and rel and rel not in {"new", "unknown"}:
+    # A DAI resting only on curator-established inclusion (OPKC-curated records under the paper's DOI, or
+    # links confirmed in KB studies.csv) with the Critic's confirmation is accepted without review.
+    from .provenance import inclusion_established
+    established = state["label"] == "DAI" and inclusion_established(state.get("data_coverage", {}))
+    if state["label"] not in {"NA","MO"} and kb_enabled(ctx) and rel and rel not in {"new", "unknown"} and not established:
         reasons.append(f"KB match (kb_relation={rel}); KB matches are always reviewed")
-    if state.get("data_coverage", {}).get("status") == "all":
+    if state.get("data_coverage", {}).get("status") == "all" and not established:
         reasons.append("Verified source-data inclusion; DAI requires curator review")
     if state.get("data_coverage", {}).get("issues"):
         reasons.extend(state["data_coverage"]["issues"])
