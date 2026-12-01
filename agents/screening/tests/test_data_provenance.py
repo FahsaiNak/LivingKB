@@ -432,6 +432,32 @@ def test_strongest_match_per_record_and_confirmed_link_reach_the_comparison(tmp_
     assert derive_label({**VALUES,'empirical':'new_data'},FIELDS,coverage)[0]=='DAI'
 
 
+def test_kb_quotes_may_cite_any_record_field_with_labels():
+    from core.provenance import _kb_quote_ok
+    hit={'cohort':'NBA occupational health program','cohort_aliases':'National Basketball Association; NBA',
+         'collection_period':'2020-03-11 to 2022-07-28',
+         'data_scope':'21554 measurement rows; 1918 distinct individuals; host: Human; subtype: BA.1, Delta; specimen: nasal+oropharyngeal'}
+    assert _kb_quote_ok('collection_period: 2020-03-11 to 2022-07-28', hit)
+    assert _kb_quote_ok('cohort: NBA occupational health program; collection_period: 2020-03-11 to 2022-07-28', hit)
+    assert _kb_quote_ok('data_scope: subtype: BA.1, Delta; host: Human', hit)          # reordered data_scope parts
+    assert not _kb_quote_ok('cohort: NBA occupational health program; 68 players', hit)  # invented part
+    assert not _kb_quote_ok('Human', hit)                                               # too little to be a quote
+
+
+def test_models_see_relation_and_confirmation_plainly_and_combined_totals():
+    from core.provenance import _for_models, _combined
+    matches={'a':{'record_id':'a','match_type':'related','link_confirmed':True,'study_id':'K','data_scope':'x'},
+             'b':{'record_id':'b','match_type':'identifier','link_confirmed':False,'study_id':'E1',
+                  'data_scope':'485 measurement rows; 2 distinct individuals; TimeDays 0 to 24'},
+             'c':{'record_id':'c','match_type':'identifier','study_id':'E2',
+                  'data_scope':'167 measurement rows; 13 distinct individuals; TimeDays 1 to 92'}}
+    seen=_for_models(matches,{})
+    assert seen['a']['inclusion_confirmed_by_curator'] is True and 'match_type' not in seen['a']
+    assert seen['b']['relation_to_publication'].startswith("filed under this publication")
+    total=_combined({k:matches[k] for k in ('b','c')})
+    assert (total['measurement_rows'],total['distinct_individuals_summed_across_records'],total['TimeDays_span'])==(652,15,'0 to 92')
+
+
 def selected_trace(raw, user):
     payload=json.loads(user);choices=payload['evidence_choices'];candidates=payload['source_candidates']
     def select(proof):

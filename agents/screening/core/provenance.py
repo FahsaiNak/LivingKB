@@ -107,6 +107,23 @@ def _excerpt_of(quote, texts, minimum=20):
                                for t in texts)
 
 
+KB_QUOTE_FIELDS = ('title', 'cohort', 'cohort_aliases', 'collection_period', 'data_scope', 'source_dois')
+_FIELD_LABEL = re.compile(r'^(?:' + '|'.join(KB_QUOTE_FIELDS) + r')\s*:\s*', re.I)
+
+
+def _kb_quote_ok(quote, hit):
+    """A KB quote must be copied from the record: the whole data_scope, or excerpts of its fields
+    (title, cohort, aliases, collection period, data_scope, source DOIs) joined with ';', each
+    optionally labelled with its field name ('collection_period: 2020-03-11 to 2022-07-28')."""
+    if _excerpt_of(quote, [hit.get('data_scope', '')]):
+        return True
+    fields = [normalize(hit.get(name) or '') for name in KB_QUOTE_FIELDS]
+    parts = [normalize(_FIELD_LABEL.sub('', part.strip())) for part in (quote or '').split(';')]
+    parts = [part for part in parts if part]
+    return (bool(parts) and sum(len(p) for p in parts) >= 10
+            and all(any(part in field for field in fields if field) for part in parts))
+
+
 def validate_coverage(proposal, provenance, matches, critic_confirmed=False, combined=False):
     """Candidate identities cannot stand in for evidence of observation coverage. With combined=True
     (one publication filed as several KB records) partial edges may together cover a source."""
@@ -125,7 +142,7 @@ def validate_coverage(proposal, provenance, matches, critic_confirmed=False, com
         source = sources.get(item.get('source_id'));hit = matches.get(item.get('kb_record_id'))
         if (not source or not hit or not hit.get('data_scope')
                 or not _excerpt_of(item.get('source_quote'), [e['quote'] for e in source['evidence']])
-                or not _excerpt_of(item.get('kb_quote'), [hit['data_scope']])):
+                or not _kb_quote_ok(item.get('kb_quote'), hit)):
             issues.append('Coverage match lacks source evidence or a real KB data-scope quote.');continue
         linked = {kb_doi(d) for d in kb_split(hit.get('source_dois',''))}
         same_identifier = ((source.get('source_doi') and (source['source_doi'] in (hit.get('doi'),hit.get('source_doi'))
@@ -177,6 +194,41 @@ def publication_provenance(provenance, paper, state):
             'sources':[source],'issues':[],'additional_data':'unknown'}
 
 
+RELATION = {'identifier': "filed under this publication's own DOI",
+            'related': 'lists this publication among the publications whose observations it contains',
+            'cohort': 'names the same cohort (not proof of shared participants)',
+            'candidate': 'title/cohort/scope text match only'}
+
+
+def _for_models(matches, paper):
+    """KB records as the models see them: the relation spelled out and the curator's confirmation as an
+    explicit yes/no, instead of internal match types that read like a weaker kind of link."""
+    out = {}
+    for rid, m in matches.items():
+        record = {k: v for k, v in m.items() if k not in ('match_type', 'link_confirmed', 'record_id') and v not in ('', None)}
+        record['relation_to_publication'] = RELATION.get(m.get('match_type'), m.get('match_type'))
+        record['inclusion_confirmed_by_curator'] = bool(m.get('link_confirmed'))
+        out[rid] = record
+    return out
+
+
+def _combined(matches):
+    """Totals over several KB records, read from their data_scope, so the models need not add them up."""
+    rows = individuals = 0
+    days = []
+    for m in matches.values():
+        scope = m.get('data_scope') or ''
+        rows += int((re.search(r'(\d+) measurement rows', scope) or [0, 0])[1])
+        individuals += int((re.search(r'(\d+) distinct individuals', scope) or [0, 0])[1])
+        span = re.search(r'TimeDays (-?[\d.]+) to (-?[\d.]+)', scope)
+        if span:
+            days += [float(span[1]), float(span[2])]
+    return {'records': len(matches), 'measurement_rows': rows,
+            'distinct_individuals_summed_across_records': individuals,
+            'note': 'Each record has its own StudyID, so individuals add up across records.',
+            **({'TimeDays_span': f'{min(days):g} to {max(days):g}'} if days else {})}
+
+
 def assess_coverage(provenance, matches, paper, ctx, state, publication_level=False):
     """Librarian proposes source/KB coverage edges against the KB data_scope; the Critic challenges them."""
     edge = {'type':'object','properties':{'source_id':{'enum':[s['source_id'] for s in provenance['sources']]},
@@ -198,16 +250,19 @@ def assess_coverage(provenance, matches, paper, ctx, state, publication_level=Fa
         'because the KB holds extra data. kb_quote may be an exact excerpt of data_scope.')
     confirmed = [rid for rid, m in matches.items() if m.get('link_confirmed')]
     if confirmed:
-        system += (' A curator has confirmed (KB studies.csv, link_confirmed=true) that this publication\'s '
-            'observations are included in KB records ' + ', '.join(confirmed) + '. Treat that as inclusion '
+        system += (' A curator has confirmed (KB studies.csv) that this publication\'s '
+            'observations are included in KB records ' + ', '.join(confirmed) + ' (inclusion_confirmed_by_curator=true). Treat that as inclusion '
             'evidence: return all for them unless the source and the KB record contradict each other on '
             'collection period, host, specimen or assay; state any contradiction found.')
     if publication_level:
         system += (' These KB records are filed under this publication\'s own DOI. Compare every observation the '
             'publication reports or analyses, including data it reused from other studies, with the combined '
             'data_scope of all records: hosts, specimens, individuals, assays, units and time span. Several '
-            'records together may cover the publication. Return all only if they cover every such observation.')
-    payload = json.dumps({'provenance':provenance,'kb_matches':matches},ensure_ascii=False)
+            'records together may cover the publication: compare against combined_kb_records (totals over all '
+            'records) rather than any single record. Return all only if they cover every such observation.')
+    payload = json.dumps({'provenance':provenance,'kb_matches':_for_models(matches, paper),
+                          **({'combined_kb_records':_combined(matches)} if publication_level and len(matches) > 1 else {})},
+                         ensure_ascii=False)
     proposal = ctx.llm.complete('librarian.coverage',paper['id'],system,payload,schema,tier=state['tier'])
     review_schema = {'type':'object','properties':{'confirmed':{'type':'boolean'},'reason':{'type':'string','maxLength':240}},
                      'required':['confirmed','reason'],'additionalProperties':False}
