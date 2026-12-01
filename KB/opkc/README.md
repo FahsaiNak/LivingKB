@@ -7,6 +7,7 @@ KB and field vocabulary.
 | --- | --- |
 | [opkc-kb.csv](opkc-kb.csv) | The living KB: authoritative measurement rows the agents read and write. OPKC columns, then the workflow provenance columns |
 | [import_report.json](import_report.json) | What the last OPKC import changed (counts and examples) |
+| [studies.csv](studies.csv) | Curated study metadata: cohort names and aliases, collection period, related publications (`confirmed` yes/no) |
 | `opkc.csv` | OPKC-format export of the living KB (`scripts/export_opkc.py`); generated, git-ignored |
 | [schema.json](schema.json) | The 41 canonical columns, types, tiers, field guidance and ingestion policy; `workflow_fields` declares the living KB's provenance columns |
 | [pathogens.json](pathogens.json) | Pathogen reference: background biology and name aliases (see below) |
@@ -42,6 +43,23 @@ Workflow columns (`schema.json` `workflow_fields`) follow the 41 OPKC columns:
 `SourceSHA256`, `SourceDOI` and `ImportNote`. The action application fills them;
 proposals cannot change them. `scripts/export_opkc.py` drops them to produce an
 OPKC-format CSV. A CSV with only the OPKC columns (e.g. via `OPKC_KB_PATH`) still works.
+
+## Study metadata and related publications
+
+`studies.csv` has one row per KB study (StudyID + DOI): title, authors, year, `cohort`,
+`cohort_aliases`, `setting`, collection period, `related_dois` (other publications whose
+observations the study contains or that report the same cohort), `relation`, `evidence`
+(exact quotes from the study's paper) and `confirmed`. The index carries them as
+`cohort_aliases`, `collection_period`, `source_dois` (every listed link plus rows'
+`SourceDOI`) and `confirmed_source_dois` (only `confirmed=yes` links plus `SourceDOI`).
+
+- Screening treats `source_dois` as links to compare: a paper whose DOI is listed, or
+  which names a cohort or alias, is compared with that study's `data_scope` rather than
+  recorded as having no KB overlap. Cohort names alone never establish inclusion.
+- The action agent treats only `confirmed_source_dois` as already in the KB.
+- A study first seen in the KB rows (e.g. one the action agent recruited) gets an
+  unconfirmed stub row; existing rows are never changed by code. Keep aliases
+  distinctive: a generic phrase ("human challenge") makes unrelated papers candidates.
 
 ## Refresh derived files
 
