@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "generated_at": "2026-12-01T04:33:48.763537+00:00",
   "source_file": "opkc.csv",
   "source_sha256": "3a9ab6656e281544c4354d7f508f49755aa2fdf9828fd4cb9ec4d06d5c68b857",
@@ -10,12 +11,26 @@
   "study_count": 3,
   "doi_count": 3,
   "index_entry_count": 3,
+=======
+  "generated_at": "2026-11-30T22:00:42.257463+00:00",
+  "source_file": "opkc.csv",
+  "source_sha256": "92d9ff46e64464957c18f8aee28b1d2a620ecead5a60d815b2864d05163a4481",
+  "schema_file": "schema.json",
+  "schema_sha256": "134f256670c7d6bb8ea112818932e0cba5dc74c9a5c128d87a1b6c46f87c3f40",
+  "index_file": "kb_index.csv",
+  "index_sha256": "972d46eab3481ded16f799c104a278fa9861b13e22acb10fc55c5d1337809469",
+  "row_count": 0,
+  "study_count": 0,
+  "doi_count": 0,
+  "index_entry_count": 0,
+>>>>>>> 513d2db79d82460b61e68ddba05dd5e9a53ba3c3
   "missing_values": {
     "StudyID": 0,
     "IndivID": 0,
     "GlobalIndivID": 0,
     "Pathogen": 0,
     "IndivSpecies": 0,
+<<<<<<< HEAD
     "InfectionID": 1746,
     "GlobalInfectionID": 1746,
     "SampleID": 17764,
@@ -39,10 +54,36 @@
     "AgeRng1": 21998,
     "AgeRng2": 21998,
     "PathogenSubtype": 21100,
+=======
+    "InfectionID": 0,
+    "GlobalInfectionID": 0,
+    "SampleID": 0,
+    "GlobalSampleID": 0,
+    "TimeDays": 0,
+    "Symptoms1": 0,
+    "Symptoms2": 0,
+    "Symptoms3": 0,
+    "Symptoms4": 0,
+    "Comorbidity1": 0,
+    "Comorbidity2": 0,
+    "Comorbidity3": 0,
+    "Comorbidity4": 0,
+    "Treatment1": 0,
+    "Treatment2": 0,
+    "Treatment3": 0,
+    "Treatment4": 0,
+    "Hospitalized": 0,
+    "SampleSource": 0,
+    "SampleMethod": 0,
+    "AgeRng1": 0,
+    "AgeRng2": 0,
+    "PathogenSubtype": 0,
+>>>>>>> 513d2db79d82460b61e68ddba05dd5e9a53ba3c3
     "AssayType": 0,
     "DOI": 0,
     "Biomarker": 0,
     "BiomarkerQuantity": 0,
+<<<<<<< HEAD
     "BelowLOD": 16604,
     "Units": 0,
     "GEml_conversion_intercept": 21100,
@@ -52,6 +93,17 @@
     "AssayTargets": 21998,
     "ReagentSystem": 21998,
     "ReadoutPlatform": 21998
+=======
+    "BelowLOD": 0,
+    "Units": 0,
+    "GEml_conversion_intercept": 0,
+    "GEml_conversion_slope": 0,
+    "LOD_min": 0,
+    "LOD_max": 0,
+    "AssayTargets": 0,
+    "ReagentSystem": 0,
+    "ReadoutPlatform": 0
+>>>>>>> 513d2db79d82460b61e68ddba05dd5e9a53ba3c3
   },
   "type_conflicts": {}
 }

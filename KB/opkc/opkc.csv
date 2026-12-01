@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 StudyID,IndivID,GlobalIndivID,Pathogen,IndivSpecies,InfectionID,GlobalInfectionID,SampleID,GlobalSampleID,TimeDays,Symptoms1,Symptoms2,Symptoms3,Symptoms4,Comorbidity1,Comorbidity2,Comorbidity3,Comorbidity4,Treatment1,Treatment2,Treatment3,Treatment4,Hospitalized,SampleSource,SampleMethod,AgeRng1,AgeRng2,PathogenSubtype,AssayType,DOI,Biomarker,BiomarkerQuantity,BelowLOD,Units,GEml_conversion_intercept,GEml_conversion_slope,LOD_min,LOD_max,AssayTargets,ReagentSystem,ReadoutPlatform
 opkc_51a73a0d1c3de150,ATA0029,opkc_51a73a0d1c3de150_ATA0029,SARS-CoV-2,Human,,,,,0,,,,,,,,,,,,,,nose+throat,,,,,RT-PCR,10.1016/s2213-2600(22)00226-0,pathogen load,1,,copies/mL,,,,,,,
 opkc_51a73a0d1c3de150,ATA0029,opkc_51a73a0d1c3de150_ATA0029,SARS-CoV-2,Human,,,,,1,,,,,,,,,,,,,,nose+throat,,,,,RT-PCR,10.1016/s2213-2600(22)00226-0,pathogen load,990.0827631385179,,copies/mL,,,,,,,
@@ -21997,3 +21998,6 @@ opkc_b80edfb7a302de62,433409,opkc_b80edfb7a302de62_433409,SARS-CoV-2,Human,,,,,2
 opkc_b80edfb7a302de62,433409,opkc_b80edfb7a302de62_433409,SARS-CoV-2,Human,,,,,3,,,,,,,,,,,,,,saliva,,,,B.1.2,RTqPCR,10.1038/s41564-022-01105-z,pathogen load,28.74,,Ct,14.24,-0.28,,,,,
 opkc_b80edfb7a302de62,433409,opkc_b80edfb7a302de62_433409,SARS-CoV-2,Human,,,,,4,,,,,,,,,,,,,,saliva,,,,B.1.2,RTqPCR,10.1038/s41564-022-01105-z,pathogen load,30.43,,Ct,14.24,-0.28,,,,,
 opkc_b80edfb7a302de62,433409,opkc_b80edfb7a302de62_433409,SARS-CoV-2,Human,,,,,5,,,,,,,,,,,,,,saliva,,,,B.1.2,RTqPCR,10.1038/s41564-022-01105-z,pathogen load,28.72,,Ct,14.24,-0.28,,,,,
+=======
+StudyID,IndivID,GlobalIndivID,Pathogen,IndivSpecies,InfectionID,GlobalInfectionID,SampleID,GlobalSampleID,TimeDays,Symptoms1,Symptoms2,Symptoms3,Symptoms4,Comorbidity1,Comorbidity2,Comorbidity3,Comorbidity4,Treatment1,Treatment2,Treatment3,Treatment4,Hospitalized,SampleSource,SampleMethod,AgeRng1,AgeRng2,PathogenSubtype,AssayType,DOI,Biomarker,BiomarkerQuantity,BelowLOD,Units,GEml_conversion_intercept,GEml_conversion_slope,LOD_min,LOD_max,AssayTargets,ReagentSystem,ReadoutPlatform
+>>>>>>> 513d2db79d82460b61e68ddba05dd5e9a53ba3c3
