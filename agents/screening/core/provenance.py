@@ -220,7 +220,7 @@ def _combined(matches):
         scope = m.get('data_scope') or ''
         rows += int((re.search(r'(\d+) measurement rows', scope) or [0, 0])[1])
         individuals += int((re.search(r'(\d+) distinct individuals', scope) or [0, 0])[1])
-        span = re.search(r'TimeDays (-?[\d.]+) to (-?[\d.]+)', scope)
+        span = re.search(r'TimeDays (-?\d+(?:\.\d+)?) to (-?\d+(?:\.\d+)?)', scope)   # a full stop may end it
         if span:
             days += [float(span[1]), float(span[2])]
     return {'records': len(matches), 'measurement_rows': rows,

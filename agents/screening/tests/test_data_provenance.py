@@ -450,12 +450,12 @@ def test_models_see_relation_and_confirmation_plainly_and_combined_totals():
              'b':{'record_id':'b','match_type':'identifier','link_confirmed':False,'study_id':'E1',
                   'data_scope':'485 measurement rows; 2 distinct individuals; TimeDays 0 to 24'},
              'c':{'record_id':'c','match_type':'identifier','study_id':'E2',
-                  'data_scope':'167 measurement rows; 13 distinct individuals; TimeDays 1 to 92'}}
+                  'data_scope':'167 measurement rows; 13 distinct individuals; TimeDays 1 to 92.0226. Rows present.'}}
     seen=_for_models(matches,{})
     assert seen['a']['inclusion_confirmed_by_curator'] is True and 'match_type' not in seen['a']
     assert seen['b']['relation_to_publication'].startswith("filed under this publication")
     total=_combined({k:matches[k] for k in ('b','c')})
-    assert (total['measurement_rows'],total['distinct_individuals_summed_across_records'],total['TimeDays_span'])==(652,15,'0 to 92')
+    assert (total['measurement_rows'],total['distinct_individuals_summed_across_records'],total['TimeDays_span'])==(652,15,'0 to 92.0226')
 
 
 def selected_trace(raw, user):
