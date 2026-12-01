@@ -43,13 +43,13 @@
 # papers still ready. A fresh run (no IN_PLACE) copies SOURCE anew and empties the KB from scratch.
 
 #SBATCH --job-name=opkc-digested
-#SBATCH --partition=artxpro6000
+#SBATCH --partition=ah200
 #SBATCH --qos=gpu-normal
-#SBATCH --gres=gpu:rtx_pro_6000
+#SBATCH --gres=gpu:h200_3g.71gb
 #SBATCH --nodes=1
 #SBATCH --ntasks=4
-#SBATCH --cpus-per-task=8
-#SBATCH --mem=64G
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=32G
 #SBATCH --time=16:00:00
 #SBATCH --output=/scratch/alpine/rala5772/LivingKB/outputs/slurm-%x-%j.out
 
