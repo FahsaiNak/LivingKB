@@ -56,7 +56,9 @@ observations the study contains or that report the same cohort), `relation`, `ev
 - Screening treats `source_dois` as links to compare: a paper whose DOI is listed, or
   which names a cohort or alias, is compared with that study's `data_scope` rather than
   recorded as having no KB overlap. Cohort names alone never establish inclusion.
-- The action agent treats only `confirmed_source_dois` as already in the KB.
+- The action agent sees a confirmed link as `IN_KB_RELATED` context (some of that
+  publication's observations are in the study); full inclusion is screening's DAI decision.
+- `confirmed` is `yes` (all related DOIs), `no`/blank (none), or the DOIs it confirms.
 - When the action agent recruits a new study it appends that study's row, with the
   related publications from screening's provenance trace as unconfirmed candidates, and
   fills `SourceDOI` on the new rows when exactly one other publication is the source.

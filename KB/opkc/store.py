@@ -60,6 +60,18 @@ def _split(value):
     return [part.strip() for part in re.split(r'[;|]', value or '') if part.strip()]
 
 
+def confirmed_links(value, related):
+    """The related DOIs a studies.csv `confirmed` cell confirms: 'yes' confirms all, 'no' or blank none,
+    and a semicolon-separated list of DOIs confirms just those (each must be one of the related DOIs)."""
+    value = (value or '').strip()
+    if value.lower() == 'yes':
+        return list(related)
+    if value.lower() in ('', 'no'):
+        return []
+    listed = {_bare_doi(d) for d in _split(value)}
+    return [d for d in related if d in listed]
+
+
 def load_studies(root=ROOT):
     """{(study_id, doi): row} from studies.csv, or {} when there is none."""
     path = Path(root) / STUDIES_FILE
@@ -214,7 +226,7 @@ def refresh(root=ROOT):
     for (study, doi), group in sorted(groups.items()):
         meta = curated.get((study, doi), {})
         related = [_bare_doi(d) for d in _split(meta.get('related_dois'))]
-        confirmed = related if (meta.get('confirmed') or '').strip().lower() == 'yes' else []
+        confirmed = confirmed_links(meta.get('confirmed'), related)
         period = ' to '.join(p for p in ((meta.get('collection_start') or '').strip(),
                                          (meta.get('collection_end') or '').strip()) if p)
         writer.writerow({'study_id': study, 'doi': doi, 'title': (meta.get('title') or '').strip(),

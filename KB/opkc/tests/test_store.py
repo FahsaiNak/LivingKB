@@ -68,6 +68,10 @@ def test_studies_csv_feeds_the_index_and_new_studies_get_stubs(kb_root):
     (kb_root / 'studies.csv').write_text(text)
     assert store.ensure_fresh(kb_root)['studies_sha256'] == hashlib.sha256(text.encode()).hexdigest()
     assert next(csv.DictReader((kb_root / 'kb_index.csv').open()))['confirmed_source_dois'] == '10.1000/earlier; 10.1000/other'
+    (kb_root / 'studies.csv').write_text(text.replace(',quote,yes', ',quote,10.1000/OTHER'))
+    store.refresh(kb_root)
+    assert next(csv.DictReader((kb_root / 'kb_index.csv').open()))['confirmed_source_dois'] == '10.1000/other'
+    (kb_root / 'studies.csv').write_text(text)
     with (kb_root / 'opkc.csv').open('a') as stream:
         stream.write('B,10.1000/new,Influenza,0,\n')
     store.refresh(kb_root)
