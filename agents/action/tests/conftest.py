@@ -248,7 +248,7 @@ def _real(env, default):
 
 @pytest.fixture(scope="session")
 def real_kb_path():
-    path = _real("OPKC_KB_PATH", "../../KB/opkc/opkc.csv")
+    path = _real("OPKC_KB_PATH", "../../KB/opkc/opkc-kb.csv")
     import csv
     with path.open(newline='') as stream:
         reader = csv.reader(stream)

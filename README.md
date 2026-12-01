@@ -228,7 +228,7 @@ not stored). Delete the file to forget all remembered decisions.
 [The schema](KB/opkc/schema.json) defines the 41 canonical measurement columns
 and shared vocabulary. New screening records use its shared release version,
 currently `2.4.0`. Stage-specific message contracts live in [agent schemas](agents/schemas/).
-[The authoritative CSV](KB/opkc/opkc.csv) currently has headers and no data rows.
+[The living KB](KB/opkc/opkc-kb.csv) starts from the OPKC release in `KB/opkc-og/` (see [KB/opkc](KB/opkc/README.md#the-living-kb)) and grows as the action agent applies approved changes.
 
 The inbox and runs start empty. The following paths are **generated during execution**:
 

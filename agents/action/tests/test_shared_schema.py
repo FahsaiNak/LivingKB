@@ -100,7 +100,7 @@ def test_default_kb_is_central_and_custom_kb_does_not_read_frozen_references(tmp
     monkeypatch.delenv('OPKC_CORPUS_DIR', raising=False)
     monkeypatch.chdir(tmp_path)
     expected = ROOT / 'KB/opkc'
-    assert settings.kb_path() == expected / 'opkc.csv'
+    assert settings.kb_path() == expected / 'opkc-kb.csv'          # the living KB
     assert settings.corpus_dir() == expected
     monkeypatch.setenv('OPKC_KB_PATH', str(tmp_path / 'other.csv'))
     assert settings.corpus_dir() is None

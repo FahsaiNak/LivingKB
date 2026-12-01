@@ -5,8 +5,10 @@ KB and field vocabulary.
 
 | File | Workflow role |
 | --- | --- |
-| [opkc.csv](opkc.csv) | Authoritative measurement rows; currently headers with no data rows |
-| [schema.json](schema.json) | The 41 canonical columns, types, tiers, field guidance and ingestion policy |
+| [opkc-kb.csv](opkc-kb.csv) | The living KB: authoritative measurement rows the agents read and write. OPKC columns, then the workflow provenance columns |
+| [import_report.json](import_report.json) | What the last OPKC import changed (counts and examples) |
+| `opkc.csv` | OPKC-format export of the living KB (`scripts/export_opkc.py`); generated, git-ignored |
+| [schema.json](schema.json) | The 41 canonical columns, types, tiers, field guidance and ingestion policy; `workflow_fields` declares the living KB's provenance columns |
 | [pathogens.json](pathogens.json) | Pathogen reference: background biology and name aliases (see below) |
 | [kb_index.csv](kb_index.csv) | Derived paper/study coverage; do not edit separately |
 | [inspection summary](inspection/summary.json) | Derived counts, missing values, type conflicts and content hashes |
@@ -14,6 +16,32 @@ KB and field vocabulary.
 
 Code the agents share (configuration, desk layout, screening→action handoff,
 source interpretation and table readers) lives in [agents/common](../../agents/common/README.md).
+
+## The living KB
+
+`opkc-kb.csv` starts from an OPKC release (`KB/opkc-og/`, never modified) and grows as
+the action agent applies approved changes. Build it with:
+
+```sh
+python scripts/import_opkc.py            # refuses to replace an existing living KB
+python scripts/import_opkc.py --force    # rebuild from the OPKC release (drops agent-added rows)
+```
+
+The import keeps every OPKC value and writes it the way the action agent writes
+values, so the agent's duplicate detection and revisions recognise imported rows:
+placeholder missing values (`<NA>`, `nan`) become blank, DOIs become bare lower-case
+DOIs (a preprint `v1` suffix is removed), booleans become `true`/`false`, and numbers
+use canonical text (`1.0` -> `1`). A sample ID that OPKC shares across specimens of
+one individual gets a specimen-specific suffix, noted in that row's `ImportNote`. The
+result must pass the action agent's admission check before it is written, and
+`import_report.json` records every change.
+
+Workflow columns (`schema.json` `workflow_fields`) follow the 41 OPKC columns:
+`RecordOrigin` (`opkc_import` or `agent_recruit`), `OriginRelease`, `AddedAt`,
+`ApplicationID`, `RevisedByApplicationID`, `ScreeningRecordID`, `SourceMappingID`,
+`SourceSHA256`, `SourceDOI` and `ImportNote`. The action application fills them;
+proposals cannot change them. `scripts/export_opkc.py` drops them to produce an
+OPKC-format CSV. A CSV with only the OPKC columns (e.g. via `OPKC_KB_PATH`) still works.
 
 ## Refresh derived files
 

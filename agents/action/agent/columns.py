@@ -13,7 +13,10 @@ SCHEMA_TO_CSV = {
     **_SHARED_SCHEMA['legacy_field_names'],
     **{name: [name] for name in _SHARED_SCHEMA['fields']},
 }
-CSV_ONLY = []  # Every OPKC column is described by the shared schema.
+# LivingKB workflow columns (schema.json workflow_fields): provenance the application writes itself.
+# Agents never propose values for them.
+WORKFLOW_COLUMNS = [name for name in _SHARED_SCHEMA.get('workflow_fields', {}) if not name.startswith('_')]
+CSV_ONLY = list(WORKFLOW_COLUMNS)
 NUMERIC_COLUMNS = {name for name, spec in _SHARED_SCHEMA['fields'].items()
                    if spec['type'] == 'number'}
 

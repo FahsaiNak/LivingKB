@@ -67,8 +67,20 @@ def prepare(proposal, *, candidates=None, dependencies=(), context=None):
     path = settings.kb_path().resolve()
     raw = path.read_bytes()
     frame = _data(raw)
-    if candidates and list(frame.columns) != list(json.loads(settings.schema_path().read_text())['fields']):
-        raise ValueError('Target columns must match canonical schema headers and order')
+    schema = json.loads(settings.schema_path().read_text())
+    problem = settings.store.header_problem(list(frame.columns), schema)
+    if candidates and problem:
+        raise ValueError(problem)
+    workflow = [c for c in settings.store.workflow_fields(schema) if c in frame.columns]
+    context = context or {}
+    application_id = context.get('application_id') or ''
+    def provenance_columns():
+        """Workflow column values for a row this plan inserts (blank when the target has none)."""
+        values = {'RecordOrigin': 'agent_recruit', 'AddedAt': datetime.now(timezone.utc).date().isoformat(),
+                  'ApplicationID': application_id, 'ScreeningRecordID': context.get('screening_record_id') or '',
+                  'SourceMappingID': context.get('source_mapping_id') or '',
+                  'SourceSHA256': context.get('source_sha256') or ''}
+        return {c: values.get(c, '') for c in workflow}
     operations = []
     provenance = []
     if proposal.action == 'recruit':
@@ -82,7 +94,7 @@ def prepare(proposal, *, candidates=None, dependencies=(), context=None):
         for row, evidence in zip(candidates['rows'], candidates['provenance']):
             if any(value and key not in evidence for key, value in row.items()):
                 raise ValueError('Extraction provenance does not cover every populated cell')
-            operations.append({'operation': 'insert', 'row_id': row_id(row), 'after': row})
+            operations.append({'operation': 'insert', 'row_id': row_id(row), 'after': {**row, **provenance_columns()}})
         provenance = candidates['provenance']
     elif proposal.action == 'revise' and candidates:
         if proposal.target_rows or proposal.changes or getattr(proposal, 'row_revisions', []):
@@ -105,6 +117,8 @@ def prepare(proposal, *, candidates=None, dependencies=(), context=None):
                         raise ValueError('Observed revision value has no cell provenance')
                     after[field] = value
             if after != before:
+                if application_id and 'RevisedByApplicationID' in workflow:
+                    after['RevisedByApplicationID'] = application_id
                 operations.append({'operation': 'revise', 'row_index': index, 'row_id': row_id(before),
                                    'before': before, 'after': after})
                 provenance.append(evidence)
@@ -134,6 +148,8 @@ def prepare(proposal, *, candidates=None, dependencies=(), context=None):
             for change in normalized.changes:
                 if change.field in {'StudyID', 'IndivID', 'GlobalIndivID', 'InfectionID', 'GlobalInfectionID', 'SampleID', 'GlobalSampleID'}:
                     raise ValueError('Identifier revisions require a reviewed namespace migration')
+                if change.field in workflow:
+                    raise ValueError(f'{change.field} is a workflow provenance column; it is not revised by proposals')
                 cell = (index, change.field)
                 if cell in touched:
                     raise ValueError('Overlapping changes target the same cell')
@@ -143,6 +159,8 @@ def prepare(proposal, *, candidates=None, dependencies=(), context=None):
                 if values_equal(before[change.field], change.new_value, change.field in NUMERIC_COLUMNS):
                     raise ValueError('Revision is a no-op')
                 after[change.field] = '' if change.new_value is None else str(change.new_value)
+            if application_id and 'RevisedByApplicationID' in workflow:
+                after['RevisedByApplicationID'] = application_id
             by_row[index] = {'operation': 'revise', 'row_index': index, 'row_id': row_id(before), 'before': before, 'after': after}
         operations = list(by_row.values())
     else:
@@ -152,7 +170,7 @@ def prepare(proposal, *, candidates=None, dependencies=(), context=None):
             'after_sha256': sha256(after), 'schema_sha256': sha256(settings.schema_path().read_bytes()),
             'proposal': _dump(proposal), 'operations': operations, 'provenance': provenance,
             'extraction_report': candidates['report'] if candidates else None,
-            'dependencies': list(dependencies), 'context': context or {}}
+            'dependencies': list(dependencies), 'context': context}
 
 
 def _replace(path, raw):

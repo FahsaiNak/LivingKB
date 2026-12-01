@@ -114,6 +114,37 @@ def test_row_scoped_revisions_change_independent_values(application_case):
     assert [r['BiomarkerQuantity'] for r in rows] == ['13', '17', '22', '25']
 
 
+def test_living_kb_rows_carry_workflow_provenance(application_case):
+    """A target with the schema's workflow columns gets them filled for inserted rows and marked on
+    revisions; proposals can never revise a workflow column."""
+    path, proposal, candidates, dependencies = application_case
+    schema = json.loads(settings.schema_path().read_text())
+    workflow = settings.store.workflow_fields(schema)
+    assert workflow and 'RecordOrigin' in workflow
+    path.write_text(','.join(list(schema['fields']) + workflow) + '\n')
+    context = {'application_id': 'app-1', 'screening_record_id': 'rec-1', 'source_mapping_id': 'map-1',
+               'source_sha256': 'abc'}
+    plan = application.prepare(proposal, candidates=candidates, dependencies=dependencies, context=context)
+    inserted = plan['operations'][0]['after']
+    assert {k: inserted[k] for k in ('RecordOrigin', 'ApplicationID', 'ScreeningRecordID', 'SourceMappingID',
+                                     'SourceSHA256')} == {'RecordOrigin': 'agent_recruit', 'ApplicationID': 'app-1',
+                                     'ScreeningRecordID': 'rec-1', 'SourceMappingID': 'map-1', 'SourceSHA256': 'abc'}
+    assert inserted['AddedAt'] and inserted['SourceDOI'] == '' and inserted['OriginRelease'] == ''
+    application.apply(plan, application.digest(plan), 'app-1')
+    rows = list(csv.DictReader(path.open()))
+    assert list(rows[0])[-len(workflow):] == workflow and rows[0]['ApplicationID'] == 'app-1'
+    target = RowTarget(match={'GlobalIndivID': 'Test2026_a', 'TimeDays': '0'})
+    revise = KBChangeProposal(action='revise', confidence=1, reasoning_summary='Fix a value',
+        target_rows=[target], changes=[FieldChange(field='BiomarkerQuantity', old_value='12', new_value='13')])
+    diff = application.prepare(revise, context={'application_id': 'app-2'})
+    assert diff['operations'][0]['after']['RevisedByApplicationID'] == 'app-2'
+    assert diff['operations'][0]['after']['ApplicationID'] == 'app-1'
+    tamper = KBChangeProposal(action='revise', confidence=1, reasoning_summary='Rewrite provenance',
+        target_rows=[target], changes=[FieldChange(field='RecordOrigin', old_value='agent_recruit', new_value='opkc_import')])
+    with pytest.raises(ValueError, match='workflow provenance column'):
+        application.prepare(tamper)
+
+
 def test_ambiguous_revision_and_overlapping_cells_are_blocked(application_case):
     plan, approved = prepared(application_case)
     application.apply(plan, approved, 'seed')

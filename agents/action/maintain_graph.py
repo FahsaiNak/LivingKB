@@ -327,6 +327,8 @@ def validation_node(state: AgentState):
     if state['proposal'].unresolved_questions:
         warnings.extend('Unresolved task: ' + question for question in state['proposal'].unresolved_questions)
     candidates, plan = None, None
+    # Chosen before the plan is prepared so rows the plan writes can name the application.
+    application_id = uuid.uuid4().hex
     proposal = state['proposal']
     if proposal.action == 'revise' and not proposal.extraction_plan:
         warnings.append('Revision lacks source-cell bindings; recommendation requires manual handling')
@@ -364,11 +366,13 @@ def validation_node(state: AgentState):
                 dependencies.append({'path': str(record_path), 'sha256': sha256(record_path.read_bytes())})
             context = {k: state[k] for k in ('screening_dir', 'screening_key', 'screening_record_id') if k in state}
             context['source_mapping_id']=proposal.extraction_plan.source_mapping_id if proposal.extraction_plan else None
+            context['source_sha256']=proposal.extraction_plan.artifact_sha256 if proposal.extraction_plan else None
+            context['application_id']=application_id
             plan = application.prepare(proposal, candidates=candidates, dependencies=dependencies, context=context)
         except (ValueError, OSError, KeyError) as exc:
             errors.extend(str(exc).splitlines())
     result = {"validation": ValidationResult(valid=not errors, errors=errors, warnings=warnings),
-              'extraction': candidates, 'application_plan': plan, 'application_id': uuid.uuid4().hex}
+              'extraction': candidates, 'application_plan': plan, 'application_id': application_id}
     if plan:
         result['proposal_path'] = _save_proposal({**state, **result}, 'candidate')
     return result

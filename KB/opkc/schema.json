@@ -376,6 +376,49 @@
       "definition": "Reported instrument or platform used to read the assay."
     }
   },
+  "workflow_fields": {
+    "_comment": "LivingKB workflow columns, appended after the OPKC fields in KB/opkc/opkc-kb.csv. They record where each row came from. They are not OPKC measurement fields: agents never propose values for them, and export to OPKC format drops them. A CSV with only the OPKC fields remains a valid target.",
+    "RecordOrigin": {
+      "type": "string",
+      "definition": "How the row entered the living KB: opkc_import (from an OPKC release) or agent_recruit (added by the action agent)."
+    },
+    "OriginRelease": {
+      "type": "string",
+      "definition": "For opkc_import rows: the imported OPKC file and the first 12 hex digits of its sha256."
+    },
+    "AddedAt": {
+      "type": "string",
+      "definition": "UTC date the row was imported, or the action plan that added it was prepared (YYYY-MM-DD)."
+    },
+    "ApplicationID": {
+      "type": "string",
+      "definition": "Action application (receipt folder under .opkc-kb.csv.applications/) that added the row."
+    },
+    "RevisedByApplicationID": {
+      "type": "string",
+      "definition": "Most recent action application that revised a value in the row."
+    },
+    "ScreeningRecordID": {
+      "type": "string",
+      "definition": "Screening record that justified the action agent's change."
+    },
+    "SourceMappingID": {
+      "type": "string",
+      "definition": "Verified source table/worksheet mapping the values were extracted from."
+    },
+    "SourceSHA256": {
+      "type": "string",
+      "definition": "sha256 of the source artifact the values were extracted from."
+    },
+    "SourceDOI": {
+      "type": "string",
+      "definition": "Publication that first reported these observations when it differs from DOI (data reused or compiled from another study); blank when unknown or the same."
+    },
+    "ImportNote": {
+      "type": "string",
+      "definition": "What the OPKC import changed in this row beyond representation (e.g. a specimen-specific SampleID); blank otherwise."
+    }
+  },
   "legacy_field_names": {
     "Pathogen": [
       "Pathogen"

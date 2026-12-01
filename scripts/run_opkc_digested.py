@@ -8,8 +8,9 @@ Steps:
      under desk/runs/<run-name> (skip with --in-place).
   2. Reset previous action statuses to `screened`
      (skip with --no-reset).
-  3. Back up and empty the working KB
-     (skip with --keep-kb).
+  3. Back up and empty this run's own working KB, <run dir>/kb/opkc.csv
+     (skip with --keep-kb). The action agent is pointed at it with
+     OPKC_KB_PATH, so the living KB (KB/opkc/opkc-kb.csv) is never touched.
   4. Run run_maintenance.py run-screened --all --retry-failed.
   5. Diff the resulting KB against the baseline.
 
@@ -34,6 +35,7 @@ import argparse
 import csv
 import datetime as dt
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -52,12 +54,15 @@ OG_CSV = (
     / "combined_cleaned_data_published.csv"
 )
 
-WORKING_KB = (
+LIVING_KB = (
     REPO
     / "KB"
     / "opkc"
-    / "opkc.csv"
+    / "opkc-kb.csv"
 )
+
+# Set in main() to <run dir>/kb/opkc.csv: an evaluation KB private to this run.
+WORKING_KB = None
 
 ACTION_DIR = REPO / "agents" / "action"
 
@@ -399,7 +404,7 @@ def main():
     ap.add_argument(
         "--keep-kb",
         action="store_true",
-        help="do not empty the working KB first",
+        help="do not empty this run's working KB first",
     )
 
     ap.add_argument(
@@ -537,6 +542,14 @@ def main():
             f"({index_path.relative_to(REPO)})"
         )
 
+    # The action agent writes to this run's private KB, never the living KB.
+    global WORKING_KB
+    WORKING_KB = run_dir / "kb" / "opkc.csv"
+    if WORKING_KB.resolve() == LIVING_KB.resolve():
+        ap.error("the working KB must not be the living KB")
+    os.environ["OPKC_KB_PATH"] = str(WORKING_KB)
+    log(f"Working KB for this run: {WORKING_KB}")
+
     # -------------------------------------------------
     # INITIAL STATUS SUMMARY
     # -------------------------------------------------
@@ -556,13 +569,13 @@ def main():
 
     if not args.skip_action:
 
-        if not args.keep_kb:
+        if not args.keep_kb or not WORKING_KB.exists():
 
             backup = empty_kb(WORKING_KB)
 
             log(
                 f"Emptied working KB "
-                f"{WORKING_KB.relative_to(REPO)} "
+                f"{WORKING_KB} "
                 f"(backup: {backup.name})"
             )
 
@@ -595,7 +608,7 @@ def main():
 
     log(
         f"Diffing "
-        f"{WORKING_KB.relative_to(REPO)} "
+        f"{WORKING_KB} "
         f"against {args.baseline.name}"
     )
 
