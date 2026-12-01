@@ -460,7 +460,10 @@ def resolve_provenance(state, ctx):
                         'source_call_ids':[c['id'] for c in state['tool_log'] if c['tool']=='verify_data_access' and c['result'].get('status') in {'verified','source_verified'}],
                         'evidence':evidence}]}
     provenance['basis_hash'] = signature
-    queries = list(dict.fromkeys(identifier for s in provenance['sources'] for identifier in
+    # Rejected candidate sources are looked up too: an unconfirmed origin may still be a KB study, and a
+    # no-match can only be asserted once every identifier the trace proposed has been checked.
+    candidates = provenance['sources'] + [r.get('candidate') or {} for r in provenance.get('rejected_candidates') or []]
+    queries = list(dict.fromkeys(identifier for s in candidates for identifier in
                                 (s.get('source_doi'),s.get('dataset_id'),s.get('cohort')) if identifier and identifier!=paper['meta']['doi']))
     if kb_enabled(ctx):
         for query in queries[:12]:kb.call('kb_lookup',{'query':query})
@@ -497,10 +500,13 @@ def resolve_provenance(state, ctx):
         if publication is not None:
             coverage = assess_coverage(publication,own,paper,ctx,state,publication_level=True)
             coverage.update(basis='publication_doi',provenance_issues=list(provenance['issues']))
+        elif not matches and 'provenance_response_invalid' not in provenance['issues']:
+            # Nothing in the KB for the paper's DOI, its cohort names, or any proposed source identifier
+            # (accepted or rejected): an unresolved origin cannot point at KB data, so there is no overlap.
+            coverage.update(status='none',verified=True,issues=[],critic_confirmed=False,
+                            basis='no_kb_match',provenance_issues=list(provenance['issues']))
         elif not provenance['sources'] or provenance['issues'] or provenance['origin']=='unknown':
             coverage['issues'] = ['Relevant source-data origins are not fully established.'] + provenance['issues']
-        elif not matches:
-            coverage.update(status='none',verified=True,issues=[],critic_confirmed=False)
         else:
             coverage = assess_coverage(provenance,matches,paper,ctx,state)
     if kb_enabled(ctx):coverage['mode']='snapshot'

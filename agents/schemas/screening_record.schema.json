@@ -853,7 +853,8 @@
                   "read_spreadsheet",
                   "read_rds",
                   "parse_paper_table",
-                  "digitize_figure"
+                  "digitize_figure",
+                  "read_json"
                 ]
               },
               "method_status": {
@@ -871,7 +872,8 @@
                   "preview_only",
                   "caption_only",
                   "structure_only",
-                  "figure_image"
+                  "figure_image",
+                  "source_only"
                 ]
               },
               "extraction_context": {
@@ -1904,8 +1906,26 @@
         },
         "basis": {
           "enum": [
-            "empty_snapshot"
-          ]
+            "empty_snapshot",
+            "publication_doi",
+            "publication_doi_excluded",
+            "no_kb_match"
+          ],
+          "description": "empty_snapshot: the KB has no rows; publication_doi: compared as a whole with KB records filed under or listing the paper DOI; publication_doi_excluded: the same for a scientifically excluded paper; no_kb_match: no KB record for the paper DOI, its cohort names or any proposed source identifier"
+        },
+        "provenance_issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Source-origin issues left unresolved when coverage was decided on another basis"
+        },
+        "model_failure": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Coverage step whose model backend failed; the paper is left for review"
         }
       },
       "required": [

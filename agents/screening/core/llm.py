@@ -58,6 +58,28 @@ def value_probs(logprobs, parsed):
     return probs
 
 
+# A string field the schema leaves unbounded gets this many characters at most. Ollama applies the schema as
+# a grammar, so one runaway field (a model repeating itself inside a quote) can no longer consume the whole
+# output budget and leave unterminated JSON (Baker 2024, Wongnak 2024, Savela 2022, ppat.1012171).
+STRING_CAP = 2000
+SHORTEN = ("\n\nYour previous answer ran past the length limit inside a text field. Keep every string short: "
+           "quote at most two sentences and give reasons in a few sentences.")
+
+
+def bounded(schema, cap=STRING_CAP):
+    """A copy of a JSON schema in which every string without a maxLength (and no enum/const) has one."""
+    if isinstance(schema, list):
+        return [bounded(item, cap) for item in schema]
+    if not isinstance(schema, dict):
+        return schema
+    out = {key: bounded(value, cap) if isinstance(value, (dict, list)) else value for key, value in schema.items()}
+    types = out.get('type')
+    if (types == 'string' or (isinstance(types, list) and 'string' in types)) \
+            and 'maxLength' not in out and 'enum' not in out and 'const' not in out:
+        out['maxLength'] = cap
+    return out
+
+
 class OllamaLLM:
     def __init__(self, cfg, host=None):
         import ollama  # imported lazily so mock runs need no Ollama install
@@ -85,6 +107,7 @@ class OllamaLLM:
     def _complete(self, role, paper_id, system, user, schema, temperature,
                   tier, want_probs, images=None):
         model = self.cfg.model_for(role, tier)
+        schema = bounded(schema)
         system += "\n\nReturn one complete JSON object matching this schema:\n" + json.dumps(schema)
         message = {"role": "user", "content": user, **({"images": list(images)} if images else {})}
         kwargs = dict(model=model, format=schema, keep_alive=0,
@@ -124,7 +147,12 @@ class OllamaLLM:
             except json.JSONDecodeError as e:
                 last = e
                 if getattr(resp, "done_reason", None) == "length":
+                    # At temperature 0 an identical retry repeats the same runaway text: vary the sampling
+                    # and ask for short strings as well as giving the answer more room.
                     kwargs["options"]["num_predict"] = self.cfg.num_predict * 2
+                    kwargs["options"]["temperature"] = max(temperature, 0.2) + 0.2 * attempt
+                    if not kwargs["messages"][0]["content"].endswith(SHORTEN):
+                        kwargs["messages"][0]["content"] += SHORTEN
                 elif not (resp.message.content or '').strip():
                     # A reasoning model can stop after its hidden reasoning with no answer; an identical
                     # retry repeats it, so vary the sampling and give the answer more room.

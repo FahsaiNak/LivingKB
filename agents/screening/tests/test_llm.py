@@ -34,6 +34,45 @@ def test_ollama_completion_sends_bounded_schema_grounded_request(monkeypatch):
     assert result == {}
 
 
+def test_unbounded_strings_get_a_length_cap_and_enums_or_set_caps_are_kept():
+    from core.llm import bounded, STRING_CAP
+    schema = {'type': 'object', 'properties': {
+        'reason': {'type': 'string'}, 'quote': {'type': 'string', 'maxLength': 240},
+        'label': {'type': 'string', 'enum': ['a', 'b']}, 'maybe': {'type': ['string', 'null']},
+        'items': {'type': 'array', 'items': {'type': 'string'}}}}
+    out = bounded(schema)
+    props = out['properties']
+    assert props['reason']['maxLength'] == STRING_CAP and props['quote']['maxLength'] == 240
+    assert 'maxLength' not in props['label'] and props['maybe']['maxLength'] == STRING_CAP
+    assert props['items']['items']['maxLength'] == STRING_CAP
+    assert 'maxLength' not in schema['properties']['reason']                       # the caller's schema is untouched
+
+
+def test_a_length_truncated_answer_is_retried_with_varied_sampling_and_a_shortening_request(monkeypatch):
+    calls = []
+
+    class Client:
+        def __init__(self, **kwargs):
+            pass
+
+        def chat(self, **kwargs):
+            calls.append({'temperature': kwargs['options']['temperature'], 'system': kwargs['messages'][0]['content'],
+                          'format': kwargs['format']})
+            if len(calls) == 1:
+                return SimpleNamespace(message=SimpleNamespace(content='{"reason": "aaaa'), done_reason='length',
+                                       prompt_eval_count=1, eval_count=4096)
+            return SimpleNamespace(message=SimpleNamespace(content='{"reason": "short"}'), done_reason='stop',
+                                   prompt_eval_count=1, eval_count=5)
+
+    monkeypatch.setattr('ollama.Client', Client)
+    out = OllamaLLM(Config()).complete('reader.step', 'p1', 'system', 'user',
+                                       {'type': 'object', 'properties': {'reason': {'type': 'string'}}})
+    assert out == {'reason': 'short'} and len(calls) == 2
+    assert calls[0]['temperature'] == 0.0 and calls[1]['temperature'] > 0
+    assert 'ran past the length limit' in calls[1]['system'] and 'ran past' not in calls[0]['system']
+    assert calls[0]['format']['properties']['reason']['maxLength'] > 0
+
+
 def test_react_documents_exact_tool_argument_names():
     from core.paper import load_paper
 

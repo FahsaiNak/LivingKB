@@ -594,6 +594,37 @@ def test_dai_with_any_unestablished_record_is_still_reviewed():
     assert not inclusion_established({**state['data_coverage'],'critic_confirmed':False,'matches':[{'kb_record_id':'a'}]})
 
 
+def test_unresolved_origins_with_nothing_in_the_kb_are_no_overlap(tmp_path,monkeypatch):
+    """A meta-analysis whose source trace was rejected, and a KB with nothing for the paper, its cohorts or the
+    rejected candidate DOIs: coverage is a verified none (DE), not unresolved (DME)."""
+    from config import Config
+    from core.steps import init_state
+    from core import steps
+    from core.provenance import resolve_provenance
+    from core.kb import lookup
+    reused='We pooled published viral loads from non-human primate studies, see 10.1000/other.'
+    paper={'id':'m','meta':{'doi':'10.1000/meta','title':'A meta-analysis'},'text':reused,'sections':{'Methods':reused}}
+    monkeypatch.setattr(steps,'_paper',lambda *a:paper)
+    kb=tmp_path/'kb.csv';kb.write_text('study_id,doi,title,cohort,data_scope\nX,10.9/x,Unrelated,,1 measurement rows\n')
+    queries=[]
+    class Backend:
+        def kb_lookup(self,query):queries.append(query);return lookup(kb,query)
+    class LLM:
+        def complete(self,role,*args,**kwargs):
+            if role=='reader.provenance':return selected_trace({'origin':'reused','additional_data':'no','additions_evidence':[],
+                'sources':[{'source_doi':'10.1000/other','dataset_id':'','cohort':'','scope':'NHP studies','contribution':'reused',
+                            'source_call_ids':['src'],'evidence':[{'quote':reused}]}]},args[2])
+            if role=='critic.provenance':return {'origin_confirmed':True,'additional_data_confirmed':True,'confirmed_source_ids':[],'reason':'unclear'}
+            raise AssertionError(role)
+    state=init_state('m');state.update(facts={k:{'value':v,'evidence':[{'quote':reused}]} for k,v in VALUES.items()},
+        tool_log=[{'id':'src','tool':'verify_data_access','result':{'status':'verified'}}])
+    coverage=resolve_provenance(state,SimpleNamespace(kb_enabled=True,llm=LLM(),cfg=Config(),tool_backend=Backend()))['data_coverage']
+    assert '10.1000/other' in queries                                                 # rejected candidate looked up
+    assert coverage['status']=='none' and coverage['verified'] and coverage['basis']=='no_kb_match'
+    assert 'source_relationship_not_confirmed' in coverage['provenance_issues']
+    assert derive_label(VALUES,FIELDS,coverage)[0]=='DE'
+
+
 def selected_trace(raw, user):
     payload=json.loads(user);choices=payload['evidence_choices'];candidates=payload['source_candidates']
     def select(proof):
