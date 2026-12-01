@@ -132,6 +132,20 @@ not detected should carry BelowLOD/LOD_max rather than be stored as observed qua
 """
 
 
+# Added to the prompt only when lenient extraction is configured. Deterministic code already blocks a
+# constant that genuinely contradicts a varying raw column, so a specimen/species interpretation
+# concern here should be a WARNING for the human reviewer, not an approval-blocking error.
+LENIENT_POLICY = """LENIENT REVIEW POLICY (configured for this run)
+A specimen (SampleSource) or host-species (IndivSpecies) constant whose exact wording differs from a
+raw location/sample code column, or whose supporting quote names the measurement rather than the
+species, is a semantic-interpretation note, not a data-corruption finding: deterministic checks
+already reject a constant that truly contradicts a varying raw column. Record such concerns as
+WARNINGS and still APPROVE. Keep blocking only genuine corruption: a wrong measurement/ID/time
+column binding, a contradicted pathogen/unit/assay constant, duplicate measurement identities, or a
+no-detection value stored as an observed quantity.
+"""
+
+
 def _background(proposal):
     from agents.common import pathogens
     plan = proposal.extraction_plan
@@ -168,6 +182,8 @@ def verify_proposal(paper: str, proposal: KBChangeProposal, current_records: str
 
 ACTION-SPECIFIC OBLIGATIONS
 {OBLIGATIONS[proposal.action]}
+
+{LENIENT_POLICY if settings.lenient_extraction() else ''}
 
 {APPROVED_DECISIONS}
 

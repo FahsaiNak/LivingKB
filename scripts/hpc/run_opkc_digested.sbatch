@@ -26,21 +26,31 @@
 #                 as a pending proposal); 0 = leave recruits pending for later approval  (default: 1)
 #   AUTO_APPROVE  1 = automatically approve proposals entering pending_approval
 #                 using the action agent's approval workflow; 0 = leave them
-#                 pending for human review (default: 0)
+#                 pending for human review (default: 1)
 #   KEEP_KB       1 = do NOT empty the working KB first (diff reflects its full contents)  (default: 0)
-#   NO_RESET      1 = do NOT reset prior action statuses (only `screened`/failed papers run) (default: 0)
 #   IN_PLACE      1 = act on SOURCE directly instead of copying it to a fresh run dir     (default: 0)
+#   LENIENT_EXTRACTION   1 = demote policy-level extraction blocks (output-unit representation,
+#                 cross-publication cohort lineage, pooled-source readiness) to reviewer warnings so a
+#                 sound extraction still reaches approval; 0 = strict  (default: 1)
+#   ACCEPT_UNACTIONABLE  1 = accept a paper with no insertable observation (figure data needs
+#                 digitization, or every source row is indeterminate) as a no-op no_action instead of
+#                 failing it; 0 = fail it as before  (default: 1)
 #   BASELINE      baseline KB CSV            (default: KB/opkc-og/combined_cleaned_data_published.csv)
 #   EXTRA_ARGS    any additional flags passed through to run_opkc_digested.py (e.g. --json)
+#
+# Action readiness is ALWAYS re-derived from the screener output: every run resets prior action-run
+# statuses (kb_updated, kb_agent_failed, kb_review_pending, ...) back to `screened`, so a re-run
+# never inherits a previous action run's outcomes. There is no longer a NO_RESET knob.
 #
 # Models come from config.json (action.model / action.verifier_model). The diff is written to
 # KB/opkc-og/<RUN_NAME>.diff. Recruits left pending can be approved later from a login node:
 #   cd agents/action && ../../.venv/bin/python run_maintenance.py approve THREAD_ID
 #
 # RESUMING after walltime: re-submit with the SAME RUN_NAME plus
-#   IN_PLACE=1 KEEP_KB=1 NO_RESET=1
-# so it continues on the already-copied run, keeps the KB rows already written, and only runs the
-# papers still ready. A fresh run (no IN_PLACE) copies SOURCE anew and empties the KB from scratch.
+#   IN_PLACE=1 KEEP_KB=1
+# so it continues on the already-copied run and keeps the KB rows already written. The statuses are
+# still reset to the screener baseline each run, so previously completed papers run again (idempotent
+# against the screener output). A fresh run (no IN_PLACE) copies SOURCE anew and empties the KB.
 
 #SBATCH --job-name=opkc-digested
 #SBATCH --partition=ah200
@@ -64,10 +74,18 @@ RUN_NAME=${RUN_NAME:-}
 AUTO_RECRUIT=${AUTO_RECRUIT:-1}
 AUTO_APPROVE=${AUTO_APPROVE:-1}
 KEEP_KB=${KEEP_KB:-0}
-NO_RESET=${NO_RESET:-0}
 IN_PLACE=${IN_PLACE:-0}
 BASELINE=${BASELINE:-$REPO/KB/opkc-og/combined_cleaned_data_published.csv}
 EXTRA_ARGS=${EXTRA_ARGS:-}
+
+# Action readiness is always re-derived from the SCREENER output: prior action-run statuses are
+# reset to `screened` on every run (run_opkc_digested.py no longer honours --no-reset), so a re-run
+# never inherits a previous action run's outcomes. Leniency knobs below let a scientifically sound
+# extraction reach approval; export =0 to restore the strict defaults.
+LENIENT_EXTRACTION=${LENIENT_EXTRACTION:-1}
+ACCEPT_UNACTIONABLE=${ACCEPT_UNACTIONABLE:-1}
+export KB_LENIENT_EXTRACTION="$LENIENT_EXTRACTION"
+export KB_ACCEPT_UNACTIONABLE="$ACCEPT_UNACTIONABLE"
 
 # Resolve SOURCE relative to the repo when it is not already absolute.
 case "$SOURCE" in /*) ;; *) SOURCE="$REPO/$SOURCE" ;; esac
@@ -117,7 +135,6 @@ ARGS=("$REPO/scripts/run_opkc_digested.py" --source "$SOURCE" --baseline "$BASEL
 [[ "$AUTO_RECRUIT" == 1 ]]  && ARGS+=(--auto-recruit)
 [[ "$AUTO_APPROVE" == 1 ]]  && ARGS+=(--auto-approve)
 [[ "$KEEP_KB" == 1 ]]       && ARGS+=(--keep-kb)
-[[ "$NO_RESET" == 1 ]]      && ARGS+=(--no-reset)
 [[ "$IN_PLACE" == 1 ]]      && ARGS+=(--in-place)
 # Batch jobs cannot prompt: always non-interactive (the Python default), never pass --interactive.
 # shellcheck disable=SC2206

@@ -112,8 +112,12 @@ def search_kb(query: str) -> dict:
 def _record_mask(df, patient_id=None, doi=None, study_id=None, time=None):
     mask = pd.Series(True, index=df.index)
     if study_id is not None:
+        if "StudyID" not in df.columns:
+            return pd.Series(False, index=df.index)
         mask &= df["StudyID"] == str(study_id)
     if doi is not None:
+        if "DOI" not in df.columns:
+            return pd.Series(False, index=df.index)
         mask &= df["DOI"] == str(doi)
     if patient_id is not None:
         ids = pd.Series(False, index=df.index)
@@ -169,9 +173,9 @@ def _row_identity(row: dict) -> dict:
 
 def _duplicate_mask(df, doi=None, study_id=None, patient_id=None):
     mask = pd.Series(False, index=df.index)
-    if doi is not None:
+    if doi is not None and "DOI" in df.columns:
         mask |= df["DOI"] == str(doi)
-    if study_id is not None:
+    if study_id is not None and "StudyID" in df.columns:
         mask |= df["StudyID"] == str(study_id)
     if patient_id is not None:
         for col in ID_COLUMNS:

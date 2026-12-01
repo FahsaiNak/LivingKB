@@ -6,8 +6,8 @@ then diff the resulting knowledge base against the authoritative baseline CSV.
 Steps:
   1. Copy the source digested folder into a fresh run directory
      under desk/runs/<run-name> (skip with --in-place).
-  2. Reset previous action statuses to `screened`
-     (skip with --no-reset).
+  2. Reset previous action-run statuses to `screened` so readiness is always re-derived
+     from the screener output (this now happens every run; --no-reset is accepted but ignored).
   3. Back up and empty the working KB
      (skip with --keep-kb).
   4. Run run_maintenance.py run-screened --all --retry-failed.
@@ -216,22 +216,17 @@ def empty_kb(kb_path: Path) -> Path:
     )
 
     if kb_path.exists():
-
+        # Back up whatever is there, but NEVER reuse its header: a prior interrupted run can leave
+        # the working KB empty or with a wrong/partial header, which would then be copied forward
+        # and break every per-paper duplicate/column check (KeyError 'DOI'). The authoritative
+        # header is always the baseline/schema CSV.
         shutil.copy2(kb_path, backup)
 
-        with kb_path.open(
-            newline="",
-            encoding="utf-8",
-        ) as fh:
-            header = next(csv.reader(fh))
-
-    else:
-
-        with OG_CSV.open(
-            newline="",
-            encoding="utf-8",
-        ) as fh:
-            header = next(csv.reader(fh))
+    with OG_CSV.open(
+        newline="",
+        encoding="utf-8",
+    ) as fh:
+        header = next(csv.reader(fh))
 
     kb_path.parent.mkdir(
         parents=True,
@@ -393,7 +388,8 @@ def main():
     ap.add_argument(
         "--no-reset",
         action="store_true",
-        help="do not reset previous action statuses",
+        help="DEPRECATED/ignored: action-run statuses are always reset to `screened` "
+             "so readiness is re-derived from the screener output every run",
     )
 
     ap.add_argument(
@@ -526,16 +522,24 @@ def main():
     # -------------------------------------------------
     # RESET PAPER STATUSES
     # -------------------------------------------------
+    # Readiness is always re-derived from the SCREENER's output: every action-run outcome
+    # (kb_updated, kb_agent_failed, kb_review_pending, ...) is reset to `screened` on every run, so
+    # a re-run never depends on a previous action run. Screening statuses (invalid,
+    # pending_recovery, pending_review) are left untouched because the screener did not produce a
+    # usable `screened` record for them. The historical --no-reset flag is accepted but ignored.
 
-    if not args.no_reset:
-
-        n = reset_statuses(index_path)
-
+    if args.no_reset:
         log(
-            f"Reset {n} paper(s) to `screened` "
-            f"for a clean re-run "
-            f"({index_path.relative_to(REPO)})"
+            "--no-reset is ignored: action readiness is always re-derived from the "
+            "screener output, so prior action statuses are reset every run."
         )
+
+    n = reset_statuses(index_path)
+
+    log(
+        f"Reset {n} paper(s) from a previous action run back to `screened` "
+        f"({index_path.relative_to(REPO)})"
+    )
 
     # -------------------------------------------------
     # INITIAL STATUS SUMMARY

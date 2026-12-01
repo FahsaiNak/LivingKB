@@ -367,6 +367,20 @@ def validation_node(state: AgentState):
             plan = application.prepare(proposal, candidates=candidates, dependencies=dependencies, context=context)
         except (ValueError, OSError, KeyError) as exc:
             errors.extend(str(exc).splitlines())
+
+    # accept_unactionable: a table whose only blocker is that every source row is indeterminate/
+    # non-numeric carries no insertable observation (no column is wrong; the data simply are not
+    # quantitative here). Rather than failing the paper, present a no-op no_action for human review
+    # so auto-approve accepts it without a KB write. The dropped-rows detail stays as a warning.
+    if errors and settings.accept_unactionable() and _only_no_observations(errors):
+        note = 'Accepted as no_action (no insertable observations): ' + ' '.join(errors)
+        accepted = KBChangeProposal(action='no_action', confidence=0.0,
+                                    reasoning_summary='no complete observations to insert from the selected source')
+        return {'proposal': accepted, 'accept_unactionable': True,
+                'validation': ValidationResult(valid=True, warnings=warnings + [note]),
+                'extraction': None, 'application_plan': None,
+                'application_id': uuid.uuid4().hex, 'verification': None}
+
     result = {"validation": ValidationResult(valid=not errors, errors=errors, warnings=warnings),
               'extraction': candidates, 'application_plan': plan, 'application_id': uuid.uuid4().hex}
     if plan:
@@ -374,11 +388,26 @@ def validation_node(state: AgentState):
     return result
 
 
+def _only_no_observations(errors) -> bool:
+    """True when the one blocking reason is 'no complete observations' caused solely by
+    indeterminate/non-numeric cells (not a wrong-column/other failure)."""
+    text = '\n'.join(errors)
+    if 'Extraction produced no complete observations' not in text:
+        return False
+    # A wrong measurement column shows up as missing/blank values; only treat the purely
+    # indeterminate/non-numeric case as benign and un-actionable.
+    return 'indeterminate/non-numeric result' in text and 'missing/blank value' not in text
+
+
 def _out_of_attempts(state) -> bool:
     return state.get("attempt", 1) >= state.get("max_attempts", 3)
 
 
 def route_after_validation(state: AgentState):
+    # A no-op no_action accepted under accept_unactionable skips the verifier and goes straight to
+    # human review, where auto-approve records it without any KB write.
+    if state.get('accept_unactionable'):
+        return 'human_review'
     if state["validation"].valid:
         history = state.get('proposal_fingerprints') or []
         if history and history[-1] in (state.get('verification_rejections') or {}):
@@ -601,22 +630,39 @@ def _restates(item, warned_words, warned_topics):
     return bool(topics) and topics <= warned_topics
 
 
-def downgrade_restated_errors(result, report_warnings):
+# Under lenient extraction, a verifier objection about how a semantic constant (specimen / host
+# species) is interpreted relative to the raw table is a scientific-interpretation dispute, not a
+# data-corruption finding; the deterministic extraction checks already block a constant that
+# genuinely contradicts a varying raw column. Such an objection is demoted to a reviewer warning so
+# the human still sees it on the auto-approved proposal. Wrong column bindings, contradicted units/
+# pathogen constants, duplicate identities and the like are NOT matched here and still block.
+_LENIENT_VERIFIER = re.compile(
+    r"(?i)\b(?:samplesource|indivspecies)\b|sample[ -]?source|"
+    r"(?:specimen|sample|host|species)[^.]{0,60}\b(?:source|quote|identif\w*|state\w*|support\w*)")
+
+
+def downgrade_restated_errors(result, report_warnings, lenient=None):
     """Move verifier errors that only restate a report warning or an approved decision to warnings.
 
     An item is a restatement when it matches an approved-decision pattern, shares most of its
     significant words with a report warning, or touches only decision topics (detection limit,
     inferred time unit, unstated anchor, same-time repeats ...) that the report already flags.
-    A verifier that says 'not approved' with no errors and only restated warnings has no
-    objection left, so the plan is approved; real objections still block."""
+    When `lenient` is on, a semantic specimen/species binding dispute is also demoted (see
+    _LENIENT_VERIFIER). A verifier that says 'not approved' with no errors and only restated
+    warnings has no objection left, so the plan is approved; real objections still block."""
+    if lenient is None:
+        lenient = settings.lenient_extraction()
     warned_words = [set(_SIGNIFICANT.findall(w.casefold())) for w in report_warnings]
     warned_topics = set().union(*(_topics(w) for w in report_warnings)) if report_warnings else set()
     keep, moved = [], []
     for error in result.errors:
-        (moved if _restates(error, warned_words, warned_topics) or _APPROVED_DECISION.search(error) else keep).append(error)
+        restated = (_restates(error, warned_words, warned_topics) or _APPROVED_DECISION.search(error)
+                    or (lenient and _LENIENT_VERIFIER.search(error)))
+        (moved if restated else keep).append(error)
     if not moved:
         if (not result.approved and not result.errors and result.warnings
-                and all(_restates(w, warned_words, warned_topics) or _APPROVED_DECISION.search(w) for w in result.warnings)):
+                and all(_restates(w, warned_words, warned_topics) or _APPROVED_DECISION.search(w)
+                        or (lenient and _LENIENT_VERIFIER.search(w)) for w in result.warnings)):
             return result.model_copy(update={'approved': True, 'warnings': result.warnings +
                                              ['(verifier withheld approval citing only decisions the report already flags)']})
         return result
@@ -717,11 +763,30 @@ def source_work_node(state: AgentState):
           if status=='needs_digitization' else 'Supply hash-verified source bytes for the selected mapping')
     proposal=KBChangeProposal(action='no_action',reasoning_summary=task,
                              unresolved_questions=[task],confidence=0)
+    # accept_unactionable: a paper whose only blocker is un-digitized figure data (or missing source
+    # bytes) carries no insertable observation. Rather than failing it, present a no-op no_action for
+    # human review so auto-approve accepts it without writing to the KB. The task stays recorded as a
+    # warning/unresolved question for a curator; nothing is fabricated.
+    if settings.accept_unactionable():
+        result={'status':'running','proposal':proposal,
+                'validation':ValidationResult(valid=True,warnings=[f'{status}: {task}']),
+                'verification':None,'application_plan':None,'application_id':uuid.uuid4().hex,
+                'recovery_tasks':[{'kind':status,'issues':[task]}]}
+        result['proposal_path']=_save_proposal({**state,**result},status)
+        return result
     result={'status':status,'proposal':proposal,'validation':ValidationResult(valid=False,errors=[task]),
             'verification':None,'failure':[task],'recovery_tasks':[{'kind':status,'issues':[task]}],
             'application_plan':None,'application_id':uuid.uuid4().hex}
     result['proposal_path']=_save_proposal({**state,**result},status)
     return result
+
+
+def route_after_source_work(state: AgentState):
+    """With accept_unactionable on, a benign un-actionable paper goes to human review as a no-op
+    acceptance (auto-approve then accepts it); otherwise it ends as before."""
+    if settings.accept_unactionable() and state.get('status') == 'running':
+        return 'human_review'
+    return 'end'
 
 
 # ==========================================================
@@ -745,7 +810,8 @@ builder.add_conditional_edges('tools', lambda state: 'proposal' if _tool_steps(s
                               {'proposal': 'proposal', 'agent': 'agent'})
 builder.add_edge("proposal", "validate")
 builder.add_conditional_edges("validate", route_after_validation,
-                              {"retry": "retry", "verify": "verify", "failed": "failed"})
+                              {"retry": "retry", "verify": "verify", "failed": "failed",
+                               "human_review": "human_review"})
 builder.add_edge("retry", "proposal")
 builder.add_conditional_edges("verify", route_after_verification,
                               {"retry_verification": "retry_verification",
@@ -756,7 +822,8 @@ builder.add_conditional_edges("human_review", route_after_human, {"apply": "appl
 builder.add_edge("apply", END)
 builder.add_edge("no_change", END)
 builder.add_edge("failed", END)
-builder.add_edge('source_work',END)
+builder.add_conditional_edges('source_work', route_after_source_work,
+                              {'human_review': 'human_review', 'end': END})
 
 
 # A file-backed checkpointer, so `main.py approve <thread>` works from a

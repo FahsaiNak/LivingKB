@@ -1,48 +1,52 @@
-# KB diff: opkc_digested_2026-11-30_23-10-38UTC
+# KB diff: opkc_digested_2026-12-01_05-50-50UTC
 
-- **New (run):** `/gpfs/alpine1/scratch/rala5772/LivingKB/KB/opkc/opkc.csv` — 21998 rows
+- **New (run):** `/gpfs/alpine1/scratch/rala5772/LivingKB/KB/opkc/opkc.csv` — 47118 rows
 - **Old (baseline):** `/gpfs/alpine1/scratch/rala5772/LivingKB/KB/opkc-og/combined_cleaned_data_published.csv` — 94171 rows
-- **Added** (in new, not in old): **21998** rows
+- **Added** (in new, not in old): **47118** rows
 - **Removed** (in old, not in new): **94171** rows
-- **Net row change:** -72173
+- **Net row change:** -47053
 
 ## Added rows by study
 
 | StudyID | DOI | Pathogen | rows |
 | --- | --- | --- | --- |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | SARS-CoV-2 | 24556 |
 | opkc_1f47b3a66ed33e03 | 10.1038/s41467-023-41941-z | SARS-CoV-2 | 20252 |
 | opkc_b80edfb7a302de62 | 10.1038/s41564-022-01105-z | SARS-CoV-2 | 898 |
 | opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | SARS-CoV-2 | 848 |
+| opkc_e1350a506928c6ed | 10.1038/s41586-024-08166-6 | Influenza | 428 |
+| opkc_5d041ccaa1892613 | 10.1128/jcm.01785-21 | SARS-CoV-2 | 86 |
+| opkc_4e51cf500cae43c5 | 10.1126/science.abi5273 | SARS-CoV-2 | 50 |
 
-### Sample added rows (25 of 21998)
+### Sample added rows (25 of 47118)
 
 | StudyID | DOI | GlobalIndivID | InfectionID | SampleID | TimeDays | Biomarker | BiomarkerQuantity | Units | AssayType | SampleSource |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 0 | pathogen load | 1 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 1 | pathogen load | 990.0827631385179 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 2 | pathogen load | 1 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 3 | pathogen load | 1 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 4 | pathogen load | 585380.31704999 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 5 | pathogen load | 131707750.42642015 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 6 | pathogen load | 1 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 7 | pathogen load | 91920489.70633122 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 8 | pathogen load | 12317868.11360696 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 9 | pathogen load | 28614.85723128305 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 10 | pathogen load | 2068549.8318487133 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 11 | pathogen load | 7653.532081777846 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 12 | pathogen load | 37408.91860271456 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 13 | pathogen load | 587.5296786616808 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 14 | pathogen load | 2373.829195969484 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 15 | pathogen load | 1 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 16 | pathogen load | 1 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 17 | pathogen load | 1 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 18 | pathogen load | 1 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 19 | pathogen load | 1 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0029 |  |  | 20 | pathogen load | 1 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0034 |  |  | 0 | pathogen load | 1 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0034 |  |  | 1 | pathogen load | 3916.5437342776936 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0034 |  |  | 2 | pathogen load | 6303425.485713762 | copies/mL | RT-PCR | nose+throat |
-| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | opkc_51a73a0d1c3de150_ATA0034 |  |  | 3 | pathogen load | 64606475.91768999 | copies/mL | RT-PCR | nose+throat |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 0.0152777777777778 | pathogen load | 7.67280194880049 | log10(copies/mL) | RT-qPCR | TSL1 |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 0.0152777777777778 | pathogen load | 7.70827406464391 | log10(copies/mL) | RT-qPCR | RTS1 |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 0.0180555555555556 | pathogen load | 6.77713102375397 | log10(copies/mL) | RT-qPCR | TSL2 |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 0.0180555555555556 | pathogen load | 6.30712548882856 | log10(copies/mL) | RT-qPCR | RTS2 |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 0.913194444444444 | pathogen load | 6.95744761262472 | log10(copies/mL) | RT-qPCR | TSL |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 0.913194444444444 | pathogen load | 6.88945939059148 | log10(copies/mL) | RT-qPCR | RTS |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 1.82291666666667 | pathogen load | 5.30208220659815 | log10(copies/mL) | RT-qPCR | TSL |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 1.82291666666667 | pathogen load | 4.57194782215428 | log10(copies/mL) | RT-qPCR | RTS |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 2.82569444444444 | pathogen load | 4.0901182486144 | log10(copies/mL) | RT-qPCR | TSL |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 2.82569444444444 | pathogen load | 5.69523149052946 | log10(copies/mL) | RT-qPCR | RTS |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 3.87569444444444 | pathogen load | 4.5749038318079 | log10(copies/mL) | RT-qPCR | TSL |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 3.87569444444444 | pathogen load | 5.50013485339061 | log10(copies/mL) | RT-qPCR | RTS |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 4.97777777777778 | pathogen load | 6.08838077446077 | log10(copies/mL) | RT-qPCR | TSL |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 4.97777777777778 | pathogen load | 4.94144902885664 | log10(copies/mL) | RT-qPCR | RTS |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 5.82986111111111 | pathogen load | 2.46431293912402 | log10(copies/mL) | RT-qPCR | TSL |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 5.82986111111111 | pathogen load | 4.44188339739505 | log10(copies/mL) | RT-qPCR | RTS |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 6.81666666666667 | pathogen load | 1.53316989823407 | log10(copies/mL) | RT-qPCR | TSL |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 6.81666666666667 | pathogen load | 3.44275213447187 | log10(copies/mL) | RT-qPCR | RTS |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 14.0354166666667 | pathogen load | 1.16071268187809 | log10(copies/mL) | RT-qPCR | TSL |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 14.0354166666667 | pathogen load | 1.16071268187809 | log10(copies/mL) | RT-qPCR | RTS |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-003 |  |  | 0.0326388888888889 | pathogen load | 6.42536587497332 | log10(copies/mL) | RT-qPCR | TSL1 |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-003 |  |  | 0.0326388888888889 | pathogen load | 6.64411058934112 | log10(copies/mL) | RT-qPCR | RTS1 |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-003 |  |  | 0.0340277777777778 | pathogen load | 6.01743654277391 | log10(copies/mL) | RT-qPCR | TSL2 |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-003 |  |  | 0.0340277777777778 | pathogen load | 5.43805865066461 | log10(copies/mL) | RT-qPCR | RTS2 |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-003 |  |  | 1.05069444444444 | pathogen load | 5.22522595560405 | log10(copies/mL) | RT-qPCR | TSL |
 
 ## Removed rows by study
 

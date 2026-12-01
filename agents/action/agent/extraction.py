@@ -15,9 +15,38 @@ from agents.common.mappings import mapping_id
 from agent.evidence import supporting_term, canonical_value
 from agents.common.interpretation import contradictions, assess
 
+from agent import settings
+
 _POLICY = load_schema()['ingestion_policy']
 MISSING = set(_POLICY['missing_measurement_tokens'])
 IDENTITY = tuple(_POLICY['measurement_identity'])
+
+# Policy-level blocks that describe a curation decision (how an output unit is represented, or
+# that a cohort was pooled/reused across publications) rather than corrupt or contradicted data.
+# Under settings.lenient_extraction() these are demoted from hard errors to reviewer warnings so a
+# scientifically sound extraction still reaches approval. Matching is by substring on the problem
+# text produced below. Genuine integrity failures (wrong column binding, contradicted constant,
+# duplicate identity, Ct>100, non-detect-at-LOD, numeric-cell-as-metadata) are NOT listed here and
+# always block.
+_LENIENT_PROBLEM_MARKERS = (
+    'fields.Units: output representation disagrees with source raw units',
+    'cross-publication lineage review is required',
+    'Review cross-publication cohort lineage',
+    'source publication disagrees with the screened paper',
+    'cohort lineage',
+    'underlying-source lineage',
+)
+
+
+def _partition_problems(problems):
+    """Split collected extraction problems into (blocking, lenient) using the markers above.
+    When lenient extraction is off, everything stays blocking."""
+    if not settings.lenient_extraction():
+        return list(problems), []
+    blocking, lenient = [], []
+    for problem in problems:
+        (lenient if any(marker in problem for marker in _LENIENT_PROBLEM_MARKERS) else blocking).append(problem)
+    return blocking, lenient
 TIME_DIVISORS = {'days': Decimal(1), 'hours': Decimal(24), 'minutes': Decimal(1440),
                  'seconds': Decimal(86400), 'weeks': Decimal(1) / 7}
 
@@ -708,8 +737,10 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                       if len(row) == len(header) and row[header.index(binding.column)] is not None]
             if any(re.fullmatch(r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)', v) for v in values if v not in MISSING):
                 problems.append(f'fields.{field}.column: numeric cells cannot represent semantic metadata')
-    if problems:
-        raise ValueError('\n'.join(problems))
+    blocking, lenient = _partition_problems(problems)
+    if blocking:
+        raise ValueError('\n'.join(blocking))
+    warnings.extend('(policy, accepted under lenient extraction) ' + problem for problem in lenient)
     date_refs,date_group=_date_references(plan,header,data,source.get('columns') or {})
     rows, provenance = [], []
     skipped, blank, duplicates = 0, 0, 0

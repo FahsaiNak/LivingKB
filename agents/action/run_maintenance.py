@@ -1584,7 +1584,9 @@ def main():
 
             except Exception as exc:
                 failed += 1
-                print(f"\nERROR processing {key}: {exc}")
+                import traceback
+                print(f"\nERROR processing {key}: {exc!r}")
+                traceback.print_exc()
                 print("Continuing with the next paper.")
 
             elapsed = time.monotonic() - start_time

@@ -69,6 +69,11 @@ class AgentState(TypedDict, total=False):
     # changes); validation_node surfaces them to the verifier and human reviewer.
     repair_warnings: list[str]
 
+    # Set when a paper carries no insertable observation for a benign reason (figure data needs
+    # digitization, or every source row is indeterminate). The graph routes it to human review as a
+    # no-op no_action so auto-approve records acceptance without any KB write.
+    accept_unactionable: bool
+
     # Final state
     status: str
     failure: list[str]

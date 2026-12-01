@@ -167,6 +167,31 @@ def auto_recruit() -> bool:
     return bool(runtime.load()["action"].get("auto_recruit", False))
 
 
+def _flag(env_name: str, config_key: str, default: bool = False) -> bool:
+    env = os.environ.get(env_name)
+    if env is not None:
+        return env.strip().lower() in ("1", "true", "on", "yes")
+    return bool(runtime.load()["action"].get(config_key, default))
+
+
+def lenient_extraction() -> bool:
+    """Demote a named set of policy-level extraction blocks (output-unit representation vs. raw
+    units, cross-publication cohort lineage, pooled-source readiness) from hard errors to
+    reviewer warnings, so a scientifically sound extraction still reaches approval. The genuine
+    data-integrity checks (wrong column bindings, contradicted constants, duplicate identities,
+    Ct>100, non-detect-at-LOD) still block. Set via config action.lenient_extraction or the
+    KB_LENIENT_EXTRACTION environment variable (1/true/on)."""
+    return _flag("KB_LENIENT_EXTRACTION", "lenient_extraction")
+
+
+def accept_unactionable() -> bool:
+    """Route a paper that cannot produce an insertable change for a benign reason (figure data
+    needs digitization, or every source row is indeterminate/non-numeric) to human review as a
+    no-op acceptance instead of a failure, so auto-approve accepts it without a KB write. Set via
+    config action.accept_unactionable or the KB_ACCEPT_UNACTIONABLE environment variable."""
+    return _flag("KB_ACCEPT_UNACTIONABLE", "accept_unactionable")
+
+
 def effective_config():
     """Serializable run settings; credential values are deliberately excluded."""
     config = runtime.load()['action']
@@ -176,4 +201,6 @@ def effective_config():
             'num_ctx':num_ctx(), 'num_predict':num_predict(),
             'max_rows_per_target':max_rows_per_target(),
             'reasoning':os.environ.get('KB_REASONING',config['reasoning']),
-            'auto_recruit':auto_recruit()}
+            'auto_recruit':auto_recruit(),
+            'lenient_extraction':lenient_extraction(),
+            'accept_unactionable':accept_unactionable()}
