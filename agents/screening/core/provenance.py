@@ -291,14 +291,23 @@ def assess_coverage(provenance, matches, paper, ctx, state, publication_level=Fa
     payload = json.dumps({'provenance':provenance,'kb_matches':_for_models(matches, paper),
                           **({'combined_kb_records':_combined(matches)} if publication_level and len(matches) > 1 else {})},
                          ensure_ascii=False)
-    proposal = ctx.llm.complete('librarian.coverage',paper['id'],system,payload,schema,tier=state['tier'])
+    # A model backend failure here (e.g. a GPU kernel crash on one prompt) leaves this paper's coverage
+    # unresolved for review instead of stopping the whole screening run.
+    try:
+        proposal = ctx.llm.complete('librarian.coverage',paper['id'],system,payload,schema,tier=state['tier'])
+    except LLMBackendError as exc:
+        return {**UNKNOWN,'additional_data':provenance.get('additional_data','unknown'),
+                'issues':[f'Coverage model failed; comparison left for review: {exc}'[:300]],'model_failure':'librarian.coverage'}
     review_schema = {'type':'object','properties':{'confirmed':{'type':'boolean'},'reason':{'type':'string','maxLength':600}},
                      'required':['confirmed','reason'],'additionalProperties':False}
-    review = ctx.llm.complete('critic.coverage',paper['id'],system+' Independently challenge the proposed coverage; '
+    try:
+        review = ctx.llm.complete('critic.coverage',paper['id'],system+' Independently challenge the proposed coverage; '
         'confirm only if identifiers, observation scope, additions and every edge are supported. KB counts LARGER '
         'than the publication\'s (more individuals, rows, samples, a longer period) are consistent with all; only a '
         'publication count above the KB\'s, or a host, specimen, assay or period the KB records lack, is a mismatch.',
         payload+'\nProposal:\n'+json.dumps(proposal),review_schema,tier=state['tier'])
+    except LLMBackendError as exc:
+        review = {'confirmed': False, 'reason': f'Critic model failed; not confirmed: {exc}'[:600], 'model_failure': True}
     if publication_level:
         # Whether observations beyond the KB exist is exactly what this comparison decides.
         provenance = {**provenance,'additional_data':{'all':'no','partial':'yes'}.get(proposal.get('status'),'unknown')}

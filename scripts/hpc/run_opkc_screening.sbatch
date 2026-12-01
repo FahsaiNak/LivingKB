@@ -11,6 +11,7 @@
 #   MODE          ollama; must match the prepare job
 #                 (default: ollama)
 #   MAX_RESUBMITS times the job requeues itself when walltime runs out     (default: 4)
+#   OLLAMA_FLASH_ATTENTION  1 (default) or 0 to disable flash attention in the private Ollama server
 #   DESK          desk JSON for a subset run (default: desk/opkc_papers.json)
 #   REUSE_PREPARATION  earlier run dir; a new RUN_NAME takes its preparation results instead
 #                 of needing run_opkc_prepare.sbatch (e.g. desk/runs/opkc_all)
@@ -69,7 +70,9 @@ module load ollama                     # PATH, LD_LIBRARY_PATH, OLLAMA_TMPDIR, N
 set -u
 # The module also starts an idle server on the shared fixed port 44242 (logs discarded).
 # Screening uses a private server on a job-specific port so it can't hit another job's server.
-export OLLAMA_FLASH_ATTENTION=1        # smaller KV cache for the 65k-context Critic
+# Flash attention keeps the 65k-context Critic's KV cache small. Override with OLLAMA_FLASH_ATTENTION=0
+# (gpt-oss:20b crashed with 'CUDA error: an illegal memory access' on one Critic prompt with it on).
+export OLLAMA_FLASH_ATTENTION=${OLLAMA_FLASH_ATTENTION:-1}
 export OLLAMA_HOST=127.0.0.1:$((20000 + SLURM_JOB_ID % 20000))
 mkdir -p "$OLLAMA_TMPDIR" "$OUT"
 OLLAMA_LOG="$REPO/outputs/ollama-$SLURM_JOB_ID.log"

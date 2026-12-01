@@ -500,6 +500,23 @@ def test_a_pair_is_judged_by_its_valid_edges_and_quotes_may_come_from_study_evid
     assert no_paper['status']=='unknown'                       # without the paper, only traced evidence counts
 
 
+@pytest.mark.parametrize('failing',['librarian.coverage','critic.coverage'])
+def test_a_coverage_model_crash_leaves_the_paper_for_review_instead_of_stopping(failing):
+    from core.provenance import assess_coverage
+    from core.llm import LLMBackendError
+    class LLM:
+        def complete(self,role,*args,**kwargs):
+            if role==failing:raise LLMBackendError('CUDA error: an illegal memory access was encountered')
+            if role=='librarian.coverage':return {'status':'all','matches':[],'reason':'r'}
+            return {'confirmed':True,'reason':'ok'}
+    source={'source_id':'publication','source_doi':'10.1/p','dataset_id':'','contribution':'original','evidence':[{'quote':'q'}]}
+    coverage=assess_coverage({'sources':[source],'additional_data':'no','issues':[]},
+        {'k':{'record_id':'k','match_type':'identifier','doi':'10.1/p','data_scope':'s'}},
+        {'id':'p','meta':{'doi':'10.1/p'},'text':'q','sections':{}},SimpleNamespace(llm=LLM()),{'tier':'small'},publication_level=True)
+    assert coverage['status']=='unknown' and not coverage['verified']
+    assert any('failed' in str(i) for i in coverage['issues']) or coverage['critic_assessment']['confirmed'] is False
+
+
 def selected_trace(raw, user):
     payload=json.loads(user);choices=payload['evidence_choices'];candidates=payload['source_candidates']
     def select(proof):
