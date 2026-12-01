@@ -16,7 +16,7 @@ def _doi(value):
 
 
 HIT_FIELDS = ('study_id','doi','source_doi','title','cohort','cohort_aliases','collection_period',
-              'source_dois','confirmed_source_dois','dataset_id','data_scope')
+              'source_dois','confirmed_source_dois','record_origin','dataset_id','data_scope','evidence')
 
 
 def _split(value):

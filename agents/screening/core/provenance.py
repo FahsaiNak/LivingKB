@@ -175,12 +175,18 @@ def validate_coverage(proposal, provenance, matches, critic_confirmed=False, com
             'matches':accepted, 'issues':issues}
 
 
-def publication_provenance(provenance, paper, state):
+def publication_provenance(provenance, paper, state, records=None):
     """One source standing for every observation the publication reports or analyses, evidenced by the
-    trace's origin/additions quotes and the Reader's empirical fact. None without evidence to quote."""
+    trace's origin/additions quotes, the Reader's empirical fact and, for the matched KB records, their
+    curated study evidence (KB studies.csv) where it quotes this paper - e.g. the sentence naming each
+    source the paper pooled, which the trace may have missed. None without evidence to quote."""
+    from .paper import quote_in_paper
+    curated = [{'quote': q.strip(), 'source': f"KB study evidence ({m.get('study_id')})"}
+               for m in (records or {}).values() for q in (m.get('evidence') or '').split(' | ')
+               if q.strip() and quote_in_paper(q.strip(), paper)]
     evidence, seen = [], set()
     for item in (provenance.get('origin_evidence') or []) + (provenance.get('additions_evidence') or []) \
-            + (state['facts'].get('empirical',{}).get('evidence') or []):
+            + (state['facts'].get('empirical',{}).get('evidence') or []) + curated:
         if isinstance(item,dict) and item.get('quote') and item['quote'] not in seen:
             seen.add(item['quote']);evidence.append(item)
     if not evidence:
@@ -200,14 +206,26 @@ RELATION = {'identifier': "filed under this publication's own DOI",
             'candidate': 'title/cohort/scope text match only'}
 
 
+def _curated_from(match, paper):
+    """A KB record filed under this publication's own DOI whose rows OPKC curators imported from it."""
+    return (match.get('match_type') == 'identifier' and match.get('record_origin') == 'opkc_import'
+            and kb_doi(paper['meta']['doi']) == match.get('doi'))
+
+
+def _inclusion_confirmed(match, paper):
+    return bool(match.get('link_confirmed')) or _curated_from(match, paper)
+
+
 def _for_models(matches, paper):
     """KB records as the models see them: the relation spelled out and the curator's confirmation as an
     explicit yes/no, instead of internal match types that read like a weaker kind of link."""
     out = {}
     for rid, m in matches.items():
-        record = {k: v for k, v in m.items() if k not in ('match_type', 'link_confirmed', 'record_id') and v not in ('', None)}
-        record['relation_to_publication'] = RELATION.get(m.get('match_type'), m.get('match_type'))
-        record['inclusion_confirmed_by_curator'] = bool(m.get('link_confirmed'))
+        record = {k: v for k, v in m.items() if k not in ('match_type', 'link_confirmed', 'record_id', 'record_origin')
+                  and v not in ('', None)}
+        record['relation_to_publication'] = ('curated by OPKC from this publication and filed under its DOI'
+                                             if _curated_from(m, paper) else RELATION.get(m.get('match_type'), m.get('match_type')))
+        record['inclusion_confirmed_by_curator'] = _inclusion_confirmed(m, paper)
         out[rid] = record
     return out
 
@@ -236,7 +254,7 @@ def assess_coverage(provenance, matches, paper, ctx, state, publication_level=Fa
         'source_quote':{'type':'string','maxLength':240},'kb_quote':{'type':'string','maxLength':1000}},
         'required':['source_id','kb_record_id','coverage','source_quote','kb_quote'],'additionalProperties':False}
     schema = {'type':'object','properties':{'status':{'enum':['all','partial','none','unknown']},
-        'matches':{'type':'array','maxItems':8,'items':edge},'reason':{'type':'string','maxLength':240}},
+        'matches':{'type':'array','maxItems':8,'items':edge},'reason':{'type':'string','maxLength':600}},
         'required':['status','matches','reason'],'additionalProperties':False}
     system = ('Compare the specific source observations with actual KB record data_scope. DOI/cohort/preprint '
         'identity alone is only a candidate. Return all only if every relevant observation is included and no '
@@ -248,9 +266,10 @@ def assess_coverage(provenance, matches, paper, ctx, state, publication_level=Fa
         'KB records that hold MORE (other people, periods, variants, specimens) are still all. Use partial '
         'only when the source has observations the KB records lack, and name them; never lower coverage '
         'because the KB holds extra data. kb_quote may be an exact excerpt of data_scope.')
-    confirmed = [rid for rid, m in matches.items() if m.get('link_confirmed')]
+    confirmed = [rid for rid, m in matches.items() if _inclusion_confirmed(m, paper)]
     if confirmed:
-        system += (' A curator has confirmed (KB studies.csv) that this publication\'s '
+        system += (' Curators have established (OPKC curated these records from this publication, or KB '
+            'studies.csv confirms the link) that this publication\'s '
             'observations are included in KB records ' + ', '.join(confirmed) + ' (inclusion_confirmed_by_curator=true). Treat that as inclusion '
             'evidence: return all for them unless the source and the KB record contradict each other on '
             'collection period, host, specimen or assay; state any contradiction found.')
@@ -264,10 +283,12 @@ def assess_coverage(provenance, matches, paper, ctx, state, publication_level=Fa
                           **({'combined_kb_records':_combined(matches)} if publication_level and len(matches) > 1 else {})},
                          ensure_ascii=False)
     proposal = ctx.llm.complete('librarian.coverage',paper['id'],system,payload,schema,tier=state['tier'])
-    review_schema = {'type':'object','properties':{'confirmed':{'type':'boolean'},'reason':{'type':'string','maxLength':240}},
+    review_schema = {'type':'object','properties':{'confirmed':{'type':'boolean'},'reason':{'type':'string','maxLength':600}},
                      'required':['confirmed','reason'],'additionalProperties':False}
     review = ctx.llm.complete('critic.coverage',paper['id'],system+' Independently challenge the proposed coverage; '
-        'confirm only if identifiers, observation scope, additions and every edge are supported.',
+        'confirm only if identifiers, observation scope, additions and every edge are supported. KB counts LARGER '
+        'than the publication\'s (more individuals, rows, samples, a longer period) are consistent with all; only a '
+        'publication count above the KB\'s, or a host, specimen, assay or period the KB records lack, is a mismatch.',
         payload+'\nProposal:\n'+json.dumps(proposal),review_schema,tier=state['tier'])
     if publication_level:
         # Whether observations beyond the KB exist is exactly what this comparison decides.
@@ -404,7 +425,7 @@ def resolve_provenance(state, ctx):
         own = {rid:m for rid,m in matches.items() if m.get('match_type') in ('identifier','related')
                and (paper_doi in (m.get('doi'),m.get('source_doi'))
                     or paper_doi in {kb_doi(d) for d in kb_split(m.get('source_dois',''))})}
-        publication = (publication_provenance(provenance,paper,state)
+        publication = (publication_provenance(provenance,paper,state,own)
                        if own and 'provenance_response_invalid' not in provenance['issues'] else None)
         if publication is not None:
             coverage = assess_coverage(publication,own,paper,ctx,state,publication_level=True)

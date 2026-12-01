@@ -19,7 +19,8 @@ KB_PATH = ROOT / KB_FILE
 SCHEMA_PATH = ROOT / 'schema.json'
 INDEX_PATH = ROOT / 'kb_index.csv'
 INDEX_COLUMNS = ['study_id', 'doi', 'title', 'cohort', 'cohort_aliases', 'collection_period', 'source_dois',
-                 'confirmed_source_dois', 'status', 'row_count', 'pathogen', 'data_scope', 'source_sha256']
+                 'confirmed_source_dois', 'record_origin', 'status', 'row_count', 'pathogen', 'data_scope',
+                 'evidence', 'source_sha256']
 # Curated study-level metadata (one row per StudyID/DOI): cohort names, collection period and the
 # other publications whose observations a study contains. Drafted rows stay confirmed=no until a
 # curator checks them; only confirmed links count as proof of inclusion. Rows' SourceDOI (written by
@@ -207,8 +208,10 @@ def refresh(root=ROOT):
             dois.add(doi)
         if not study or not doi:
             continue
-        group = groups.setdefault((study, doi), {'count': 0, 'pathogens': set(), 'values': {}, 'source_dois': set()})
+        group = groups.setdefault((study, doi), {'count': 0, 'pathogens': set(), 'values': {}, 'source_dois': set(),
+                                                 'origins': set()})
         group['count'] += 1
+        group['origins'].add((row.get('RecordOrigin') or '').strip())
         if row.get('Pathogen'):
             group['pathogens'].add(row['Pathogen'])
         if (row.get('SourceDOI') or '').strip():
@@ -235,6 +238,10 @@ def refresh(root=ROOT):
                          'collection_period': period,
                          'source_dois': '; '.join(sorted(set(related) | group['source_dois'])),
                          'confirmed_source_dois': '; '.join(sorted(confirmed)),
+                         # How the study's rows entered the KB: opkc_import (curated by OPKC from this DOI's
+                         # publication), agent_recruit, or mixed; blank for an OPKC-format CSV.
+                         'record_origin': next(iter(group['origins'])) if len(group['origins']) == 1 else 'mixed',
+                         'evidence': (meta.get('evidence') or '').strip(),
                          'status': 'IN_KB', 'row_count': group['count'],
                          'pathogen': '; '.join(sorted(group['pathogens'])),
                          'data_scope': data_scope(group),

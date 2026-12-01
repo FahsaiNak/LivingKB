@@ -428,7 +428,8 @@ def test_strongest_match_per_record_and_confirmed_link_reach_the_comparison(tmp_
     coverage=resolve_provenance(state,SimpleNamespace(kb_enabled=True,llm=LLM(),cfg=Config(),tool_backend=Backend()))['data_coverage']
     assert [(r['study_id'],r['match_type'],r['link_confirmed']) for r in coverage['kb_records']]==[('Kissler2023','related',True)]
     assert coverage['basis']=='publication_doi' and coverage['status']=='all' and coverage['additional_data']=='no'
-    assert 'A curator has confirmed' in prompts['librarian.coverage'] and 'hold MORE' in prompts['critic.coverage']
+    assert 'Curators have established' in prompts['librarian.coverage'] and 'hold MORE' in prompts['critic.coverage']
+    assert 'KB counts LARGER' in prompts['critic.coverage']
     assert derive_label({**VALUES,'empirical':'new_data'},FIELDS,coverage)[0]=='DAI'
 
 
@@ -456,6 +457,24 @@ def test_models_see_relation_and_confirmation_plainly_and_combined_totals():
     assert seen['b']['relation_to_publication'].startswith("filed under this publication")
     total=_combined({k:matches[k] for k in ('b','c')})
     assert (total['measurement_rows'],total['distinct_individuals_summed_across_records'],total['TimeDays_span'])==(652,15,'0 to 92.0226')
+
+
+def test_records_opkc_curated_from_the_paper_count_as_confirmed_and_bring_their_evidence():
+    from core.provenance import _for_models, publication_provenance
+    text='We pooled two studies. The data for the 12 naturally infected cows are from Caserta et al.'
+    paper={'id':'e','meta':{'doi':'10.1101/eales'},'text':text,'sections':{'Methods':text}}
+    own={'k1':{'record_id':'k1','match_type':'identifier','doi':'10.1101/eales','record_origin':'opkc_import',
+               'study_id':'Eales_Caserta','data_scope':'167 rows',
+               'evidence':'The data for the 12 naturally infected cows are from Caserta et al. | invented sentence'},
+         'k2':{'record_id':'k2','match_type':'identifier','doi':'10.1101/eales','record_origin':'agent_recruit',
+               'study_id':'Eales_Agent','data_scope':'5 rows'}}
+    seen=_for_models(own,paper)
+    assert seen['k1']['inclusion_confirmed_by_curator'] is True and 'curated by OPKC' in seen['k1']['relation_to_publication']
+    assert seen['k2']['inclusion_confirmed_by_curator'] is False                     # agent rows get the full comparison
+    state={'facts':{'empirical':{'evidence':[{'quote':'We pooled two studies.'}]}},'tool_log':[]}
+    pub=publication_provenance({'origin_evidence':[],'additions_evidence':[]},paper,state,own)
+    quotes=[e['quote'] for e in pub['sources'][0]['evidence']]
+    assert 'The data for the 12 naturally infected cows are from Caserta et al.' in quotes and 'invented sentence' not in quotes
 
 
 def selected_trace(raw, user):

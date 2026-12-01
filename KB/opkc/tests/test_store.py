@@ -64,6 +64,7 @@ def test_studies_csv_feeds_the_index_and_new_studies_get_stubs(kb_root):
     assert row['title'] == 'Study A' and row['cohort_aliases'] == 'NBA; National Basketball Association'
     assert row['collection_period'] == '2020-03 to 2022-07'
     assert row['source_dois'] == '10.1000/earlier; 10.1000/other' and row['confirmed_source_dois'] == ''
+    assert row['evidence'] == 'quote' and row['record_origin'] == ''      # OPKC-format CSV: no workflow columns
     text = (kb_root / 'studies.csv').read_text().replace(',quote,no', ',quote,yes')
     (kb_root / 'studies.csv').write_text(text)
     assert store.ensure_fresh(kb_root)['studies_sha256'] == hashlib.sha256(text.encode()).hexdigest()
