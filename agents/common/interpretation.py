@@ -479,10 +479,31 @@ def header_text(header):
     return ' '.join(words) + ' | ' + expanded
 
 
+# A bare numeric time column named by its unit (study week/day/dpi ...). The baseline OPKC used the
+# 'week' column, not the calendar 'trap_date', as the West Nile time axis, so a bare epidemiological
+# time column is a better axis than a calendar-date column.
+_BARE_TIME_UNIT = {'days': r'days?|dpi|dpe|dpc|study_?day', 'weeks': r'weeks?|wks?|epi_?week|study_?week',
+                   'hours': r'hours?|hrs?|hpi', 'minutes': r'minutes?|mins?'}
+
+
+def bare_time_basis(header):
+    """(unit, anchor) for a bare numeric time column named only by its unit: 'week' -> ('weeks',
+    'study start'), 'dpi' -> ('days', 'inoculation'). The anchor is the generic study epoch the
+    column counts from; it is reported for confirmation, never claimed as a stated biological event
+    beyond what the unit implies."""
+    word = re.sub(r'[^a-z]', '', str(header or '').lower())
+    for unit, pattern in _BARE_TIME_UNIT.items():
+        if re.fullmatch(pattern, word):
+            anchor = {'dpi': 'inoculation', 'dpe': 'exposure', 'dpc': 'challenge'}.get(word, 'study start')
+            return unit, anchor
+    return None
+
+
 def offset_time_column(columns, header, rows, id_column=None):
     """A better time column when the selected one holds calendar dates and the table also has a numeric
-    'since' offset column that varies within individuals (sampling time, not a per-person constant such
-    as time since the last dose). Returns (column, unit, anchor) or None."""
+    time column: either a 'since/post/after' offset that varies within individuals (sampling time, not
+    a per-person constant such as time since the last dose), or a bare unit-named epidemiological time
+    column (study week/day) that is numeric for most rows. Returns (column, unit, anchor) or None."""
     time = (columns or {}).get('time')
     if time not in header:
         return None
@@ -491,8 +512,10 @@ def offset_time_column(columns, header, rows, id_column=None):
     if not values or sum(bool(_DATE_VALUE.match(v)) for v in values) < 0.8 * len(values):
         return None
     ident = header.index(id_column) if id_column in header else None
+    bare_fallback = None
     for column in header:
-        basis = header_time_basis(column)
+        offset_basis = header_time_basis(column)
+        basis = offset_basis or bare_time_basis(column)
         if not basis or _NOT_SAMPLING.search(column):
             continue
         c = header.index(column)
@@ -506,7 +529,11 @@ def offset_time_column(columns, header, rows, id_column=None):
                 continue
             numeric += 1
             per_person.setdefault(row[ident] if ident is not None else None, set()).add(value)
+        if numeric < 0.8 * len(values):
+            continue
         varies = any(len(v) > 1 for v in per_person.values())
-        if numeric >= 0.8 * len(values) and varies:
-            return column, *basis
-    return None
+        if offset_basis and varies:
+            return column, *basis   # an explicit 'since' offset is the strongest signal
+        if bare_fallback is None:
+            bare_fallback = (column, *basis)   # a bare unit column: use it only if no 'since' column wins
+    return bare_fallback

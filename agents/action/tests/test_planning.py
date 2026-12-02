@@ -429,6 +429,40 @@ def test_unconverted_values_keep_their_raw_units():
     _units_follow_raw(converted, {'raw_units': 'log10 copies per mL'}, context)
     assert converted['Units'].value == 'copies/mL'   # a declared conversion is left to its own checks
 
+    # No separate Units evidence option, but the source contract records a log10 raw scale: an
+    # unconverted quantity must keep the raw log10 units (s41564-024 / elife.92606 baseline), carried
+    # by the source_context's own units quote rather than left as linear 'copies/mL'.
+    no_option = {'Units': FieldBinding(value='copies/mL', quote='q'), 'BiomarkerQuantity': FieldBinding(column='vir')}
+    _units_follow_raw(no_option, {'raw_units': 'log10 copies per mL', 'raw_scale': 'log10',
+                                  'raw_units_quote': 'viremia reported as log10 copies per mL'}, {})
+    assert no_option['Units'].value == 'log10(copies/mL)'
+    assert no_option['Units'].quote == 'viremia reported as log10 copies per mL'
+    # A linear raw scale with no option is left for the normal checks (no forcing).
+    linear = {'Units': FieldBinding(value='copies/mL', quote='q'), 'BiomarkerQuantity': FieldBinding(column='vir')}
+    _units_follow_raw(linear, {'raw_units': 'GE/mL', 'raw_scale': 'linear'}, {})
+    assert linear['Units'].value == 'copies/mL'
+
+
+def test_molecular_measurement_assay_overrides_an_antigen_pick():
+    # A log10-copies viremia measurement bound to an antigen test (elife.92606 mapper error) is
+    # corrected to the RT-qPCR candidate the paper itself supplies.
+    from agent.planning import _assay_follows_measurement
+    from agent.ingestion_models import FieldBinding
+    fields = {'AssayType': FieldBinding(value='Antigen', quote='positive dengue NS1 antigen test')}
+    context = {'semantic_evidence_options': {'AssayType': [
+        {'value': 'RT-qPCR', 'quote': 'viremia was quantified by reverse-transcription PCR'}]}}
+    _assay_follows_measurement(fields, {'raw_units': 'log10 copies per mL', 'raw_scale': 'log10'}, context)
+    assert fields['AssayType'].value == 'RT-qPCR'
+    # No PCR candidate available: the binding is left for the verifier to block (no silent guess).
+    none_avail = {'AssayType': FieldBinding(value='Antigen', quote='NS1 antigen test')}
+    _assay_follows_measurement(none_avail, {'raw_units': 'Ct', 'raw_scale': 'cycle_threshold'},
+                               {'semantic_evidence_options': {'AssayType': []}})
+    assert none_avail['AssayType'].value == 'Antigen'
+    # A genuinely linear (non-molecular) measurement leaves an antigen/ELISA assay untouched.
+    ser = {'AssayType': FieldBinding(value='ELISA', quote='antibody titres by ELISA')}
+    _assay_follows_measurement(ser, {'raw_units': 'OD', 'raw_scale': 'linear'}, context)
+    assert ser['AssayType'].value == 'ELISA'
+
 
 def test_target_codes_map_only_when_they_contain_a_named_target():
     from agent.planning import target_names

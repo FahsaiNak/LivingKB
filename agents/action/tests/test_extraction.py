@@ -315,6 +315,28 @@ def test_day_offset_values_justify_days_for_a_plain_time_header(extraction_case)
     assert "inferred from day-offset values in 't'" in ' '.join(result['report']['warnings'])
 
 
+def test_calendar_date_first_sample_alignment_computes_day_offsets(extraction_case):
+    # The extraction engine aligns calendar dates (non-ISO M/D/Y accepted) to each individual's own
+    # earliest sample when the plan declares a first_sample origin with supporting evidence.
+    import hashlib
+    root, bundle, plan, record = _rewrite(
+        extraction_case, b'id,swab_date,load\na,6/6/2022,12\na,6/13/2022,15\nb,6/6/2022,22\nb,6/20/2022,25\n')
+    record['data_access']['sources'][0]['columns'] = bundle['artifacts'][0]['source']['columns'] = \
+        {'individual_id': 'id', 'time': 'swab_date', 'measurement': 'load'}
+    anchor_quote = 'Samples are reported as days from the first sample for each participant.'
+    paper = PAPER + ' ' + anchor_quote
+    bundle['paper']['sha256'] = hashlib.sha256(paper.encode()).hexdigest()
+    for binding in plan['fields'].values():
+        if binding.get('quote') == PAPER:
+            binding['quote'] = paper
+    plan['fields']['TimeDays'] = {'column': 'swab_date'}
+    plan.update(time_unit='days', time_anchor='first sample', time_quote=anchor_quote,
+                time_quote_source='paper', time_origin_fallback='first_sample')
+    result = extract(ExtractionPlan.model_validate(plan), bundle, root, paper, record, [])
+    assert [r['TimeDays'] for r in result['rows']] == ['0', '7', '0', '14']
+    assert result['provenance'][1]['TimeDays']['reference_basis'] == 'first_sample'
+
+
 def test_day_offsets_accept_whole_and_fractional_days_in_range():
     from agent.extraction import looks_like_day_offsets
     header = ['id', 't']
@@ -457,6 +479,28 @@ def test_paper_calibration_per_cycle_variable():
 def test_cn_is_a_ct_unit():
     from agent.extraction import canonical_value
     assert canonical_value('Units', 'CN') == 'Ct'
+
+
+def test_table_header_quote_that_is_a_paper_sentence_is_accepted_as_paper_evidence(extraction_case):
+    # The mapper tagged a paper-stated anchor ('days from clinical diagnosis') as table_header even
+    # though it is not the raw header. Because the quote is a verbatim paper sentence, it is accepted
+    # as paper evidence instead of blocking (s41467-025-61553 cow-H5N1 failure).
+    import hashlib
+    root, bundle, plan, record = _rewrite(
+        extraction_case, b'id,Day,load\na,0,12\na,2,15\nb,0,22\nb,3,25\n')
+    record['data_access']['sources'][0]['columns'] = bundle['artifacts'][0]['source']['columns'] = \
+        {'individual_id': 'id', 'time': 'Day', 'measurement': 'load'}
+    anchor = 'Viral loads are reported as days from clinical diagnosis for each cow.'
+    paper = PAPER + ' ' + anchor
+    bundle['paper']['sha256'] = hashlib.sha256(paper.encode()).hexdigest()
+    for binding in plan['fields'].values():
+        if binding.get('quote') == PAPER:
+            binding['quote'] = paper
+    plan['fields']['TimeDays'] = {'column': 'Day'}
+    plan.update(time_unit='days', time_anchor='clinical diagnosis',
+                time_quote='days from clinical diagnosis', time_quote_source='table_header')
+    result = extract(ExtractionPlan.model_validate(plan), bundle, root, paper, record, [])
+    assert [r['TimeDays'] for r in result['rows']] == ['0', '2', '0', '3']
 
 
 def test_repeat_ids_differ_for_different_per_row_sources(extraction_case):

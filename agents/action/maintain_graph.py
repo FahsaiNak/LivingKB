@@ -759,8 +759,13 @@ def failed_node(state: AgentState):
 
 def source_work_node(state: AgentState):
     status=state['planning_context']['coverage']['readiness']
-    task=('Retain complete digitized observations with series/individual and axis evidence'
-          if status=='needs_digitization' else 'Supply hash-verified source bytes for the selected mapping')
+    if status=='needs_digitization':
+        task=('Figure-only source: the observations live in a plot, not a digitized table, so the '
+              'table extractor cannot read them. Digitize the figure into a CSV (one row per point '
+              'with series/individual id, x-axis time and y-axis value plus axis evidence), attach it '
+              'as a verified source, and re-run run-screened for this paper.')
+    else:
+        task='Supply hash-verified source bytes for the selected mapping'
     proposal=KBChangeProposal(action='no_action',reasoning_summary=task,
                              unresolved_questions=[task],confidence=0)
     # accept_unactionable: a paper whose only blocker is un-digitized figure data (or missing source

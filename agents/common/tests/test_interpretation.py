@@ -225,6 +225,20 @@ def test_date_time_column_gives_way_to_a_since_offset_column():
     assert offset_time_column({'time': 't_since_first_pos'}, header, rows, 'id') is None   # already numeric
 
 
+def test_bare_week_column_beats_a_calendar_date_axis():
+    # The baseline OPKC used the 'week' column, not the calendar 'trap_date', as the West Nile time
+    # axis; a bare unit-named epidemiological time column is a better axis than calendar dates.
+    from agents.common.interpretation import bare_time_basis, offset_time_column
+    assert bare_time_basis('week') == ('weeks', 'study start')
+    assert bare_time_basis('dpi') == ('days', 'inoculation')
+    assert bare_time_basis('ct') is None
+    header = ['trap_id', 'week', 'trap_date', 'cq']
+    rows = [['FC-038', '23', '6/6/2022', '55.55'], ['LV-095', '24', '6/13/2022', '30.1'],
+            ['FC-006', '25', '6/20/2022', '28.0']]
+    assert offset_time_column({'time': 'trap_date', 'individual_id': 'trap_id'}, header, rows, 'trap_id') \
+        == ('week', 'weeks', 'study start')
+
+
 def test_header_declared_time_basis_is_ready():
     from agents.common.interpretation import snap_time_quote
     ctx = {'time_unit': 'days', 'time_anchor': 'unstated', 'time_quote': 'swab', 'time_quote_source': 'paper'}

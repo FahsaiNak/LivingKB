@@ -29,6 +29,10 @@
 #                 pending for human review (default: 1)
 #   KEEP_KB       1 = do NOT empty the working KB first (diff reflects its full contents)  (default: 0)
 #   IN_PLACE      1 = act on SOURCE directly instead of copying it to a fresh run dir     (default: 0)
+#   SECOND_PASS   1 = after pass 1, run a second, more thorough action pass over the same screener
+#                 output: retries the papers that failed and extracts the additional verified source
+#                 tables surfaced in pass 1 (--retry-failed --all-streams), adding to the same KB
+#                 (default: 0)
 #   LENIENT_EXTRACTION   1 = demote policy-level extraction blocks (output-unit representation,
 #                 cross-publication cohort lineage, pooled-source readiness) to reviewer warnings so a
 #                 sound extraction still reaches approval; 0 = strict  (default: 1)
@@ -60,7 +64,7 @@
 #SBATCH --ntasks=4
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
-#SBATCH --time=16:00:00
+#SBATCH --time=02:00:00
 #SBATCH --output=/scratch/alpine/rala5772/LivingKB/outputs/slurm-%x-%j.out
 
 set -euo pipefail
@@ -69,12 +73,13 @@ REPO=/scratch/alpine/rala5772/LivingKB
 PY="$REPO/.venv/bin/python"
 source "$REPO/scripts/workflow_defaults.sh"
 
-SOURCE=${SOURCE:-desk/runs/11-28/opkc_digested}
+SOURCE=${SOURCE:-desk/runs/12-01/opkc_digested}
 RUN_NAME=${RUN_NAME:-}
 AUTO_RECRUIT=${AUTO_RECRUIT:-1}
 AUTO_APPROVE=${AUTO_APPROVE:-1}
 KEEP_KB=${KEEP_KB:-0}
 IN_PLACE=${IN_PLACE:-0}
+SECOND_PASS=${SECOND_PASS:-0}
 BASELINE=${BASELINE:-$REPO/KB/opkc-og/combined_cleaned_data_published.csv}
 EXTRA_ARGS=${EXTRA_ARGS:-}
 
@@ -136,6 +141,7 @@ ARGS=("$REPO/scripts/run_opkc_digested.py" --source "$SOURCE" --baseline "$BASEL
 [[ "$AUTO_APPROVE" == 1 ]]  && ARGS+=(--auto-approve)
 [[ "$KEEP_KB" == 1 ]]       && ARGS+=(--keep-kb)
 [[ "$IN_PLACE" == 1 ]]      && ARGS+=(--in-place)
+[[ "$SECOND_PASS" == 1 ]]   && ARGS+=(--second-pass)
 # Batch jobs cannot prompt: always non-interactive (the Python default), never pass --interactive.
 # shellcheck disable=SC2206
 [[ -n "$EXTRA_ARGS" ]]      && ARGS+=($EXTRA_ARGS)

@@ -65,6 +65,31 @@ def numeric_text(value):
     return format(number(value).normalize(), 'f')
 
 
+# Accepted calendar-date formats for per-individual date alignment. ISO first (unchanged behaviour),
+# then the common US/European day-first forms seen in supplementary tables (e.g. '6/6/2022'). A plain
+# number is never a date (that is a numeric offset column, handled separately).
+_DATE_FORMATS = ('%m/%d/%Y', '%m/%d/%y', '%d/%m/%Y', '%d/%m/%y', '%Y/%m/%d', '%Y-%m-%d')
+
+
+def parse_source_date(text):
+    """Parse one source date to a datetime, tolerant of ISO and slash-separated calendar dates.
+    Raises ValueError when the text is not a recognisable date (so a numeric offset is not mistaken
+    for a date). US month-first is preferred; an impossible month-first value falls back to day-first."""
+    raw = str(text or '').strip()
+    if not raw:
+        raise ValueError('empty date')
+    try:
+        return datetime.fromisoformat(raw.replace('Z', '+00:00'))
+    except ValueError:
+        pass
+    for fmt in _DATE_FORMATS:
+        try:
+            return datetime.strptime(raw, fmt)
+        except ValueError:
+            continue
+    raise ValueError(f'Unrecognised source date {raw!r}; use ISO (YYYY-MM-DD) or M/D/Y')
+
+
 # Same-time repeats are kept (numbered) unless they are most of the rows, which suggests a mapping error.
 MAX_REPEAT_SHARE = 0.5
 # Fields whose table codes may be mapped to the names the paper states (e.g. a gene-target code -> 'N').
@@ -466,7 +491,18 @@ def mapping_problems(plan, header, source, paper_text, fields, day_offsets=False
             if not all(_contains(v, binding.quote) for v in (binding.scale, binding.offset)):
                 errors.append(f'{path}: conversion coefficients are absent from evidence.')
     time_evidence=plan.time_quote
-    if plan.time_quote_source=='table_header':
+    # A time_quote_source of 'table_header' whose quote is NOT the raw header but IS a verbatim
+    # sentence of the paper is a mislabeled paper quote (the mapper wrote the stated anchor phrase,
+    # e.g. 'days from clinical diagnosis', and tagged it table_header). Treat it as paper evidence
+    # instead of blocking, since the anchor is genuinely paper-stated.
+    quote_source = plan.time_quote_source
+    if quote_source == 'table_header' and plan.time_quote != columns.get('time'):
+        try:
+            _quote(plan.time_quote, paper_text)
+            quote_source = 'paper'
+        except ValueError:
+            pass
+    if quote_source=='table_header':
         if plan.time_quote!=columns.get('time'):
             errors.append('time_quote: header evidence must equal the verified raw time column')
         from agents.common.interpretation import header_text
@@ -478,7 +514,7 @@ def mapping_problems(plan, header, source, paper_text, fields, day_offsets=False
             errors.append(f'time_quote: {exc}')
     from agents.common.interpretation import UNSTATED_ANCHOR
     if plan.time_anchor.strip().casefold() == UNSTATED_ANCHOR:
-        if plan.time_quote_source != 'table_header':
+        if quote_source != 'table_header':
             errors.append('time_anchor: an unstated reference event must cite the raw time column header.')
     elif not plan.time_anchor.strip() or not _contains(plan.time_anchor, time_evidence):
         errors.append('time_anchor: reference event lacks exact source evidence in time_quote.')
@@ -605,12 +641,14 @@ def _date_references(plan, header, data, columns):
         if len(cells)!=len(header):raise ValueError('Malformed source row during date alignment')
         row=['' if x is None else str(x).strip() for x in cells];key=group(row)
         if not any(row):continue
+        sampled_cell=row[header.index(columns['time'])]
+        if sampled_cell in MISSING:continue   # no sample date on this row; the row loop skips it
         try:
-            sampled=datetime.fromisoformat(row[header.index(columns['time'])].replace('Z','+00:00'))
+            sampled=parse_source_date(sampled_cell)
             onset=row[header.index(plan.time_origin_column)] if plan.time_origin_column else ''
-            origin=datetime.fromisoformat(onset.replace('Z','+00:00')) if onset not in MISSING else None
+            origin=parse_source_date(onset) if onset not in MISSING else None
         except ValueError as exc:
-            raise ValueError('Date alignment requires unambiguous ISO source dates') from exc
+            raise ValueError('Date alignment requires unambiguous ISO (YYYY-MM-DD) or M/D/Y source dates') from exc
         item=refs.setdefault(key,{'sample':sampled,'origin':None})
         try:
             item['sample']=min(item['sample'],sampled)
@@ -842,8 +880,8 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                     value = cleaned
                 if field=='TimeDays' and date_group is not None:
                     reference=date_refs[date_group([source_row[h] for h in header])]
-                    try:delta=datetime.fromisoformat(value.replace('Z','+00:00'))-reference['origin']
-                    except (ValueError,TypeError) as exc:raise ValueError('Invalid ISO dates/timezones in date alignment') from exc
+                    try:delta=parse_source_date(value)-reference['origin']
+                    except (ValueError,TypeError) as exc:raise ValueError('Invalid source dates/timezones in date alignment') from exc
                     value=numeric_text(Decimal(delta.days)+Decimal(delta.seconds)/86400+Decimal(delta.microseconds)/86400000000)
                     origin=reference['origin']
                     reference_value=origin.date().isoformat() if origin.time().isoformat()=='00:00:00' and origin.tzinfo is None else origin.isoformat()

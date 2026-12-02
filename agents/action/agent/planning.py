@@ -355,17 +355,45 @@ def prefer_offset_time(handoff, paper_dir):
         except Exception:   # unreadable here: extraction reports it as before
             continue
         better = offset_time_column(columns, header, data, columns.get('individual_id'))
-        if not better:
+        if better:
+            column, unit, anchor = better
+            source['time_column_change'] = {'from': columns['time'], 'to': column, 'anchor': anchor}
+            source['columns'] = {**columns, 'time': column}
+            context = source.get('extraction_context')
+            if isinstance(context, dict):
+                source['extraction_context'] = {**context, 'time_unit': unit, 'time_anchor': anchor,
+                                                'time_quote': column, 'time_quote_source': 'table_header'}
+            source.pop('extraction_readiness', None)   # reassessed with the new column
             continue
-        column, unit, anchor = better
-        source['time_column_change'] = {'from': columns['time'], 'to': column, 'anchor': anchor}
-        source['columns'] = {**columns, 'time': column}
-        context = source.get('extraction_context')
-        if isinstance(context, dict):
-            source['extraction_context'] = {**context, 'time_unit': unit, 'time_anchor': anchor,
-                                            'time_quote': column, 'time_quote_source': 'table_header'}
-        source.pop('extraction_readiness', None)   # reassessed with the new column
+        # No numeric 'since' offset column, but the time column itself holds calendar dates: align
+        # each individual's samples to that individual's earliest sampling date (first_sample origin),
+        # so the day axis is computable instead of dropping every row. Recorded so planning sets the
+        # fallback and the decision is reported for confirmation.
+        if date_valued_time_column(columns, header, data):
+            # No biological anchor is stated for a pure calendar-date axis; the only defensible
+            # numeric day axis is each individual's elapsed days from its OWN earliest sample (a
+            # table-relative epoch). Record that honest anchor so validation permits the alignment
+            # and the reviewer sees exactly what day 0 means.
+            anchor = 'earliest sample per individual (table-relative date epoch; no stated biological anchor)'
+            source['date_alignment'] = {'time_column': columns['time'], 'basis': 'first_sample', 'anchor': anchor}
+            context = source.get('extraction_context')
+            if isinstance(context, dict):
+                source['extraction_context'] = {**context, 'time_unit': 'days', 'time_anchor': anchor,
+                                                'time_quote': anchor, 'time_quote_source': 'table_header'}
+            source.pop('extraction_readiness', None)
     return handoff
+
+
+def date_valued_time_column(columns, header, rows):
+    """True when the selected time column holds calendar dates (so it needs date alignment, not a
+    numeric day axis) and the table has no better numeric offset column was found by the caller."""
+    from agents.common.interpretation import _DATE_VALUE
+    time = (columns or {}).get('time')
+    if not time or time not in header:
+        return False
+    i = header.index(time)
+    values = [str(r[i]).strip() for r in rows if len(r) == len(header) and r[i] not in (None, '') and str(r[i]).strip()]
+    return bool(values) and sum(bool(_DATE_VALUE.match(v)) for v in values) >= 0.8 * len(values)
 
 
 def _pathogen_background(semantics):
@@ -557,6 +585,42 @@ def _units_follow_raw(fields, source_context, context):
                    if canonical_value('Units', o.get('value') or '') == raw and o.get('quote')), None)
     if option:
         fields['Units'] = FieldBinding(value=raw, quote=option['quote'], evidence_scope='selected_source')
+        return
+    # No separate Units evidence option, but the source contract already records the raw units and a
+    # log/cycle scale that an unconverted quantity must keep. Writing linear units for log10 raw values
+    # mislabels the scale (e.g. s41564-024 / elife.92606: raw 'log10(GE per ml)' / 'log10(copies/mL)'
+    # written as 'copies/mL'). Take the raw units, carrying the source_context's own units quote.
+    if source_context.get('raw_scale') in ('log10', 'cycle_threshold'):
+        quote = (source_context.get('raw_units_quote') or (source_context.get('bindings') or {})
+                 .get('Units', {}).get('quote') or units.quote or '')
+        fields['Units'] = FieldBinding(value=raw, quote=quote, evidence_scope='selected_source')
+
+
+# Assay families that cannot be the quantitation assay for a molecular pathogen-load measurement
+# (RNA copies / log10 copies / Ct). An antigen or serological test detects protein/antibody, not the
+# viral RNA load being extracted; picking it contradicts the measurement (elife.92606 baseline: the
+# viremia column is RT-qPCR, not the NS1 antigen test mentioned for case definition).
+_NON_MOLECULAR_ASSAY = re.compile(r'(?i)\b(antigen|ns1|elisa|serolog|antibod|lateral.?flow|rapid.?(?:diagnostic|test)|rdt)\b')
+_MOLECULAR_ASSAY = re.compile(r'(?i)rt.?q?pcr|\bpcr\b|qpcr|reverse.?transcription|nucleic.?acid|molecular')
+
+
+def _assay_follows_measurement(fields, source_context, context):
+    """A quantitative molecular pathogen-load measurement (log10/Ct/copies) cannot be reported by an
+    antigen/serology assay. If AssayType resolved to such a non-molecular test, replace it with an
+    RT-PCR/RT-qPCR candidate from the paper's own evidence options when one exists."""
+    from agent.evidence import canonical_value
+    assay = fields.get('AssayType')
+    if not assay or assay.value is None or not _NON_MOLECULAR_ASSAY.search(assay.value):
+        return
+    raw_units = canonical_value('Units', (source_context or {}).get('raw_units') or '')
+    molecular_measurement = ((source_context or {}).get('raw_scale') in ('log10', 'cycle_threshold')
+                             or raw_units in {'Ct', 'Cq', 'CN'} or 'copies' in raw_units.lower())
+    if not molecular_measurement:
+        return
+    options = (context.get('semantic_evidence_options') or {}).get('AssayType') or []
+    pcr = next((o for o in options if o.get('value') and _MOLECULAR_ASSAY.search(o['value']) and o.get('quote')), None)
+    if pcr:
+        fields['AssayType'] = FieldBinding(value=pcr['value'], quote=pcr['quote'], evidence_scope='selected_source')
 
 
 def assemble(decision, context):
@@ -637,15 +701,23 @@ def assemble(decision, context):
                            'quote':b.quote,'scope':b.evidence_scope if b.value is not None else 'selected_source'}
                         for k,b in fields.items()}}
     _units_follow_raw(fields, source_context, context)
+    _assay_follows_measurement(fields, source_context, context)
     # Code-owned, like study_id: attach an evidenced no-detection ceiling; extraction re-validates it.
     ceiling = (source.get('table_profile') or {}).get('detection_ceiling') or {}
     if ceiling.get('evidence'):
         identifiers = {**identifiers, 'detection_ceiling': ceiling['value'],
                        'detection_ceiling_quote': ceiling['evidence'][0]}
+    # Calendar-date time column with no numeric offset alternative: default to first_sample date
+    # alignment (set by prefer_offset_time) unless the model already chose an explicit origin. This
+    # makes a pure-date axis computable instead of dropping every row.
+    time_origin_fallback = choice.time_origin_fallback
+    if (source.get('date_alignment') and not choice.time_origin_column
+            and choice.time_origin_fallback == 'none'):
+        time_origin_fallback = 'first_sample'
     plan = ExtractionPlan(artifact_sha256=source['artifact_sha256'], study_id=study_id,
         source_mapping_id=source['source_mapping_id'],
         fields=fields, sheet=source['sheet'], header_row=source['header_row'],
         individual_columns=source['individual_columns'], **time,
         **identifiers,source_context=source_context,time_origin_column=choice.time_origin_column,
-        time_origin_fallback=choice.time_origin_fallback)
+        time_origin_fallback=time_origin_fallback)
     return KBChangeProposal(**common, study_id=study_id, extraction_plan=plan)

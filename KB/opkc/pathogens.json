@@ -20,16 +20,17 @@
     "Influenza": {
       "status": "draft",
       "pathogen_type": "virus",
-      "aliases": ["influenza", "influenza virus", "influenza A virus", "influenza B virus", "IAV", "IBV", "avian influenza", "H5N1", "HPAI H5N1"],
+      "aliases": [
+        "influenza", "influenza virus", "influenza A virus", "influenza B virus", "IAV", "IBV", "avian influenza", "H5N1", "HPAI H5N1", "bovine H5N1", "bovine influenza A H5N1", "highly pathogenic avian influenza A(H5N1)", "influenza A(H5N1)"],
       "family": "Orthomyxoviridae",
       "genome": "RNA",
-      "reservoir": ["wild aquatic birds"],
-      "hosts": ["Human", "Ferret", "Pig", "Mouse", "Cattle", "Chicken", "Duck", "Cat"],
+      "reservoir": [ "wild aquatic birds", "infected cattle"],
+      "hosts": [ "Human", "Ferret", "Pig", "Mouse", "Cattle", "Chicken", "Duck", "Cat"],
       "vectors": [],
-      "transmission": ["respiratory droplets", "aerosol", "contact", "raw milk (H5N1 in cattle)"],
-      "specimens": ["nasal swab", "nasal wash", "nasopharyngeal swab", "throat swab", "milk", "blood", "tissue"],
-      "subtype_label": "type / subtype / clade",
-      "subtypes": ["A(H1N1)", "A(H3N2)", "A(H5N1)", "clade 2.3.4.4b", "B/Victoria", "B/Yamagata"]
+      "transmission": [ "respiratory droplets", "aerosol", "contact", "raw milk (H5N1 in cattle)"],
+      "specimens": [ "nasal swab", "nasal wash", "nasopharyngeal swab", "throat swab", "milk", "blood", "serum", "urine", "feces", "nasal secretions", "mammary tissue", "lymph node", "lung tissue", "liver tissue", "spleen tissue", "kidney tissue", "air samples"],
+      "subtype_label": "type / subtype / clade / genotype",
+      "subtypes": [ "A(H1N1)", "A(H3N2)", "A(H5N1)", "clade 2.3.4.4b", "genotype B3.13", "B/Victoria", "B/Yamagata"]
     },
     "Measles": {
       "status": "draft",

@@ -3,20 +3,28 @@
 """Run the action agent over a folder of ALREADY-DIGESTED papers,
 then diff the resulting knowledge base against the authoritative baseline CSV.
 
+The paper inventory and screening statuses come from the SCREENER'S OWN output in
+<run>/reports/index.csv (falling back to summary.json), never from the action agent's
+paper_status_index.json. The action overlay is only cleared so readiness re-derives from the
+screener; it is read back afterwards only to report what the action agent did this run.
+
 Steps:
   1. Copy the source digested folder into a fresh run directory
      under desk/runs/<run-name> (skip with --in-place).
-  2. Reset previous action-run statuses to `screened` so readiness is always re-derived
-     from the screener output (this now happens every run; --no-reset is accepted but ignored).
+  2. Clear previous action-run outcomes so readiness is always re-derived from the screener output
+     (this happens every run; --no-reset is accepted but ignored).
   3. Back up and empty the working KB
      (skip with --keep-kb).
   4. Run run_maintenance.py run-screened --all --retry-failed.
-  5. Diff the resulting KB against the baseline.
+  5. With --second-pass, run a second, more thorough action pass over the same screener output:
+     retry the papers that failed and extract the additional verified source tables the first pass
+     surfaced (--retry-failed --all-streams), adding to the same KB.
+  6. Diff the resulting KB against the baseline.
 
 Progress monitoring:
-  - Initial total paper count and status breakdown.
+  - Initial total paper count and screening-status breakdown (from index.csv).
   - Live action-agent paper progress.
-  - Final status breakdown.
+  - Final status breakdown (action outcomes over the screener inventory).
   - Total execution time.
 
 Usage:
@@ -102,22 +110,97 @@ def python_exe():
 
 
 def reports_index(run_dir: Path) -> Path:
-    """Find the action status index."""
+    """The action status overlay the action agent writes/reads, resolved the SAME way the action
+    agent resolves it (agents/action/agent/intake._index_path): prefer an existing file, then the
+    nested reports/ location when reports/ is a directory (the action agent writes there), then
+    outputs/, then the run dir. Resolving this consistently matters because the overlay usually does
+    not exist yet before pass 1 runs; a path that disagrees with where the agent writes would make
+    the pass-2 reset read the wrong (absent) file and clear nothing."""
 
-    nested = (
-        run_dir
-        / "reports"
-        / "paper_status_index.json"
-    )
+    nested = run_dir / "reports" / "paper_status_index.json"
+    outputs = run_dir / "outputs" / "paper_status_index.json"
+    direct = run_dir / "paper_status_index.json"
 
-    if nested.exists():
+    for existing in (nested, outputs, direct):
+        if existing.exists():
+            return existing
+
+    if (run_dir / "reports").is_dir():
         return nested
+    return outputs if (run_dir / "outputs").is_dir() else direct
 
-    return run_dir / "paper_status_index.json"
+
+def _reports_dir(run_dir: Path) -> Path:
+    """The screener's reports folder (holds index.csv, summary.json), or the run dir itself."""
+    nested = run_dir / "reports"
+    return nested if nested.is_dir() else run_dir
+
+
+def screening_index_path(run_dir: Path) -> Path:
+    """The screener's own paper inventory (index.csv), independent of any action run."""
+    return _reports_dir(run_dir) / "index.csv"
+
+
+def screening_summary_path(run_dir: Path) -> Path:
+    """The screener's full per-paper output (summary.json), independent of any action run."""
+    return _reports_dir(run_dir) / "summary.json"
+
+
+def load_screening_index(run_dir: Path) -> dict:
+    """Read the screener's index.csv into {paper_id: {doi, status, review_status, ...}}.
+
+    This is the screener's authoritative inventory and status; the action agent never writes it.
+    Falls back to summary.json when index.csv is absent (older runs)."""
+    path = screening_index_path(run_dir)
+    if path.exists():
+        with path.open(newline="", encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        index = {}
+        for row in rows:
+            key = (row.get("resolved_paper_id") or row.get("paper_id") or row.get("doi") or "").strip()
+            if not key:
+                continue
+            index[key] = {
+                "paper_id": row.get("paper_id"),
+                "doi": (row.get("doi") or "").strip() or None,
+                "screening_status": (row.get("status") or "").strip() or "unknown",
+                "label": (row.get("final_label") or row.get("derived_label")
+                          or row.get("proposed_label") or "").strip() or None,
+                "review_status": (row.get("review_status") or "").strip() or None,
+                "acquisition_status": (row.get("acquisition_status") or "").strip() or None,
+                "error": (row.get("error") or "").strip() or None,
+            }
+        return index
+
+    summary = screening_summary_path(run_dir)
+    if summary.exists():
+        data = json.loads(summary.read_text(encoding="utf-8"))
+        index = {}
+        for entry in (data if isinstance(data, list) else []):
+            key = (entry.get("paper_id") or entry.get("doi") or "").strip()
+            if not key:
+                continue
+            index[key] = {
+                "paper_id": entry.get("paper_id"),
+                "doi": entry.get("doi"),
+                "screening_status": entry.get("status") or "unknown",
+                "label": None, "review_status": None,
+                "acquisition_status": (entry.get("data_acquisition") or {}).get("status"),
+                "error": entry.get("error"),
+            }
+        return index
+
+    return {}
 
 
 def reset_statuses(index_path: Path) -> int:
-    """Reset previous action outcomes to screened."""
+    """Clear previous action outcomes from the action overlay so readiness re-derives from the
+    screener's records. A missing overlay is fine: the action agent then starts purely from the
+    screener output (load_index reads the per-paper screening records and treats the absent overlay
+    as all-screened)."""
+
+    if not index_path.exists():
+        return 0
 
     index = json.loads(
         index_path.read_text(encoding="utf-8")
@@ -150,57 +233,178 @@ def reset_statuses(index_path: Path) -> int:
     return reset
 
 
-def summarize_papers(index_path: Path):
-    """Count papers by processing status."""
+def _count(statuses: dict) -> dict:
+    """Count papers per status value from {key: status_string}."""
+    counts = {}
+    for status in statuses.values():
+        counts[status] = counts.get(status, 0) + 1
+    return counts
 
-    index = json.loads(
-        index_path.read_text(encoding="utf-8")
-    )
+
+def screening_statuses(run_dir: Path):
+    """(total, {screening_status: count}) straight from the screener's index.csv/summary.json.
+
+    Independent of any action run: this is the screener's own output."""
+    index = load_screening_index(run_dir)
+    return len(index), _count({k: v["screening_status"] for k, v in index.items()})
+
+
+# Action outcomes ranked best -> worst. When a paper is run in more than one pass (a second pass
+# re-runs applied papers to reach their extra streams, and an already-applied paper can wrongly flip
+# to kb_agent_failed on the re-run even though its pass-1 rows are safely in the KB), the FINAL
+# summary reports the BEST outcome the paper ever reached. A higher rank wins.
+_ACTION_STATUS_RANK = {
+    "kb_updated": 5,          # rows written to the KB
+    "kb_proposal_approved": 4,
+    "kb_review_pending": 3,   # a usable proposal awaiting a human
+    "kb_no_change": 2,        # a clean no-op (already represented / nothing to insert)
+    "kb_no_action": 2,
+    "kb_proposal_rejected": 1,
+    "kb_agent_failed": 0,     # worst action outcome
+}
+
+
+def _action_rank(status) -> int:
+    """Ordering key for choosing the better of two statuses. Action outcomes rank above any
+    screening status (which is the baseline when the agent never produced an action outcome)."""
+    if status in _ACTION_STATUS_RANK:
+        return _ACTION_STATUS_RANK[status]
+    return -1   # a screening status (screened / pending_* / invalid) sits below every action outcome
+
+
+def _overlay_action_map(overlay: dict) -> dict:
+    """{'doi:<doi>'|'pid:<paper_id>': processing_status} for ACTION-RUN outcomes only (kb_*).
+
+    A leftover screening status in the overlay is ignored so it cannot override the screener's own
+    index.csv status for a paper the action agent did not touch."""
+    out = {}
+    for entry in overlay.values():
+        status = entry.get("processing_status")
+        if not status or not status.startswith("kb_"):
+            continue
+        if entry.get("doi"):
+            out[f"doi:{str(entry['doi']).strip().lower()}"] = status
+        if entry.get("paper_id"):
+            out[f"pid:{str(entry['paper_id']).strip()}"] = status
+    return out
+
+
+def _read_overlay(overlay_path: Path) -> dict:
+    if overlay_path and overlay_path.exists():
+        try:
+            return json.loads(overlay_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return {}
+    return {}
+
+
+def action_statuses(run_dir: Path, prior_overlays=()):
+    """(total, {processing_status: count}) after an action run.
+
+    The inventory comes from the screener's index.csv; each paper's status is the BEST action
+    outcome it reached across the current overlay and any `prior_overlays` snapshots (pass-1 vs
+    pass-2), falling back to the screener's own status when the agent never actioned it. This keeps
+    the paper set screener-defined and never reports a paper worse than a pass it already passed."""
+    screening = load_screening_index(run_dir)
+    maps = [_overlay_action_map(o) for o in (*prior_overlays, _read_overlay(reports_index(run_dir)))]
 
     statuses = {}
-
-    for entry in index.values():
-
-        status = entry.get(
-            "processing_status",
-            "unknown",
-        )
-
-        statuses[status] = (
-            statuses.get(status, 0) + 1
-        )
-
-    return len(index), statuses
+    for key, meta in screening.items():
+        doi = (meta.get("doi") or "").strip().lower()
+        pid = str(meta.get("paper_id")).strip()
+        candidates = [m[k] for m in maps for k in (f"doi:{doi}", f"pid:{pid}") if k in m]
+        statuses[key] = max(candidates, key=_action_rank) if candidates else meta["screening_status"]
+    return len(screening), statuses
 
 
-def print_paper_summary(
-    index_path: Path,
-    heading="PAPER STATUS SUMMARY",
-):
-    """Print total papers and their processing-status breakdown."""
+def _merge_streams(a, b):
+    """Union of two per-stream status dicts, keeping the better-ranked status for each stream id, so
+    a stream applied in either pass is recorded as done. Returns {} when neither has streams."""
+    a, b = a or {}, b or {}
+    out = dict(a)
+    for sid, meta in b.items():
+        kept = out.get(sid)
+        if kept is None or _action_rank((meta or {}).get("processing_status")) > _action_rank((kept or {}).get("processing_status")):
+            out[sid] = meta
+    return out
 
-    total, statuses = summarize_papers(index_path)
 
+def _entry_keys(entry: dict):
+    """Lookup keys for matching an overlay entry across passes: DOI first, then paper_id."""
+    keys = []
+    if entry.get("doi"):
+        keys.append(f"doi:{str(entry['doi']).strip().lower()}")
+    if entry.get("paper_id"):
+        keys.append(f"pid:{str(entry['paper_id']).strip()}")
+    return keys
+
+
+def merge_best_outcomes(run_dir: Path, prior_overlays=()) -> int:
+    """Persist the BEST action outcome per paper back into the on-disk status index.
+
+    After a second pass, the overlay holds pass-2's last write, which can be WORSE than pass 1 (a
+    re-run of an already-applied paper can flip to kb_agent_failed even though its rows are in the
+    KB). For any paper whose pass-1 snapshot holds a strictly higher-ranked action outcome, this
+    restores that snapshot's WHOLE entry -- including its kb_thread_id / kb_proposal_path /
+    kb_application_id / streams -- so a later `run_maintenance approve` or re-run sees the applied
+    result and its artifacts, not the inferior re-run. Returns the number of entries restored.
+
+    Never downgrades: a current entry is replaced only by a strictly better prior one. Writes
+    atomically and leaves the index untouched when nothing improves."""
+    overlay_path = reports_index(run_dir)
+    current = _read_overlay(overlay_path)
+    if not current or not prior_overlays:
+        return 0
+
+    # Index every prior-snapshot entry by its lookup keys, keeping the best-ranked per key.
+    best_prior = {}
+    for snapshot in prior_overlays:
+        for entry in snapshot.values():
+            status = entry.get("processing_status")
+            if not status or not status.startswith("kb_"):
+                continue
+            for key in _entry_keys(entry):
+                kept = best_prior.get(key)
+                if kept is None or _action_rank(status) > _action_rank(kept.get("processing_status")):
+                    best_prior[key] = entry
+
+    restored = 0
+    for overlay_key, entry in list(current.items()):
+        candidate = next((best_prior[k] for k in _entry_keys(entry) if k in best_prior), None)
+        if candidate is None:
+            continue
+        if _action_rank(candidate.get("processing_status")) > _action_rank(entry.get("processing_status")):
+            # Restore the better pass-1 entry, but keep the current entry's screener-owned identity
+            # fields (record_id / record_path / file_path / entry_id) so intake still resolves it,
+            # and merge the per-stream progress best-per-stream so an extra stream a later pass
+            # applied is not dropped from the index.
+            preserved = {k: entry[k] for k in
+                         ("record_id", "record_path", "file_path", "entry_id",
+                          "screening_label", "review_status") if k in entry}
+            merged = {**candidate, **preserved}
+            merged_streams = _merge_streams(candidate.get("streams"), entry.get("streams"))
+            if merged_streams:
+                merged["streams"] = merged_streams
+            current[overlay_key] = merged
+            restored += 1
+
+    if restored:
+        tmp = overlay_path.with_suffix(overlay_path.suffix + ".tmp")
+        tmp.write_text(json.dumps(current, indent=2), encoding="utf-8")
+        tmp.replace(overlay_path)
+    return restored
+
+
+def print_status_summary(total, statuses, heading="PAPER STATUS SUMMARY"):
+    """Print total papers and their status breakdown (statuses is {status: count})."""
     print("\n" + "=" * 65)
     print(heading)
     print("=" * 65)
-
     print(f"Total papers: {total}")
-
     for status, count in sorted(statuses.items()):
-
-        percentage = (
-            count / total * 100
-            if total else 0
-        )
-
-        print(
-            f"  {status}: {count} "
-            f"({percentage:.1f}%)"
-        )
-
+        percentage = count / total * 100 if total else 0
+        print(f"  {status}: {count} ({percentage:.1f}%)")
     print("=" * 65)
-
     return total
 
 
@@ -250,6 +454,7 @@ def run_action(
     auto_recruit: bool,
     interactive: bool,
     auto_approve: bool,
+    all_streams: bool = False,
 ):
     args = [
         python_exe(),
@@ -260,6 +465,9 @@ def run_action(
         "--all",
         "--retry-failed",
     ]
+
+    if all_streams:
+        args.append("--all-streams")
 
     args.append(
         "--interactive"
@@ -436,6 +644,14 @@ def main():
     )
 
     ap.add_argument(
+        "--second-pass",
+        action="store_true",
+        help="after the first action pass, run a second, more thorough pass over the same screener "
+             "output: retries papers that failed and extracts the additional verified source tables "
+             "surfaced in the first pass (--retry-failed --all-streams), adding to the same KB",
+    )
+
+    ap.add_argument(
         "--python",
         default=None,
         help="interpreter for action/diff subprocesses",
@@ -454,6 +670,10 @@ def main():
     if args.python:
         _PYTHON = args.python
 
+    # Pass-1 outcome snapshot for the FINAL "best of both passes" summary; filled in only when a
+    # second pass runs (before its reset overwrites the overlay). Empty otherwise.
+    pass1_overlay = {}
+
     # -------------------------------------------------
     # VALIDATE SOURCE
     # -------------------------------------------------
@@ -463,9 +683,9 @@ def main():
     if not source.is_dir():
         ap.error(f"not a directory: {source}")
 
-    if not reports_index(source).exists():
+    if not (screening_index_path(source).exists() or screening_summary_path(source).exists()):
         ap.error(
-            f"no paper_status_index.json under {source}; "
+            f"no screening index.csv or summary.json under {source}/reports; "
             "is this a completed screening run folder?"
         )
 
@@ -536,19 +756,28 @@ def main():
 
     n = reset_statuses(index_path)
 
-    log(
-        f"Reset {n} paper(s) from a previous action run back to `screened` "
-        f"({index_path.relative_to(REPO)})"
-    )
+    if index_path.exists():
+        log(
+            f"Cleared {n} prior action outcome(s) so readiness re-derives from the screener "
+            f"({index_path.relative_to(REPO)})"
+        )
+    else:
+        log(
+            "No action overlay present; readiness comes purely from the screener output "
+            "(index.csv / per-paper records)."
+        )
 
     # -------------------------------------------------
-    # INITIAL STATUS SUMMARY
+    # INITIAL STATUS SUMMARY (from the screener's index.csv/summary.json)
     # -------------------------------------------------
 
-    total_papers = print_paper_summary(
-        index_path,
-        "INITIAL PAPER STATUS SUMMARY",
+    initial_total, initial_statuses = screening_statuses(run_dir)
+    print_status_summary(
+        initial_total,
+        initial_statuses,
+        "INITIAL PAPER STATUS SUMMARY (screening output)",
     )
+    total_papers = initial_total
 
     log(
         f"Starting action pipeline for {total_papers} papers"
@@ -570,7 +799,7 @@ def main():
                 f"(backup: {backup.name})"
             )
 
-        log("Starting action agent")
+        log("Starting action agent (pass 1)")
 
         run_action(
             run_dir,
@@ -579,7 +808,52 @@ def main():
             args.auto_approve,
         )
 
-        log("Action agent finished")
+        log("Action agent finished (pass 1)")
+
+        if args.second_pass:
+            # Second pass: a more thorough analysis over the SAME screener output. Pass 1 wrote its
+            # outcomes to the action overlay (resolved by reports_index to the SAME nested reports/
+            # path the action agent writes). Clearing those outcomes back to `screened` -- including
+            # the per-paper `streams` entries -- makes EVERY actioned paper considerable again, so
+            # `--all` re-queues both the papers that FAILED (retried) and the papers that were
+            # APPLIED (so `--all-streams` can reach the additional verified source tables each one
+            # surfaced in pass 1). The working KB is kept, so pass 2 adds to what pass 1 wrote; the
+            # action agent's duplicate checks turn an already-applied primary stream into no_action
+            # rather than inserting it twice.
+            # Snapshot pass 1's outcomes BEFORE the reset wipes them, so the FINAL summary can report
+            # the better of each paper's pass-1 / pass-2 result (a re-run of an already-applied paper
+            # can flip to kb_agent_failed even though its rows are already in the KB).
+            pass1_overlay = _read_overlay(index_path)
+            cleared = reset_statuses(index_path)
+            if cleared:
+                log(
+                    f"Pass 2: reset {cleared} pass-1 outcome(s) to `screened` so the failed papers "
+                    f"are retried and the applied papers' additional streams are reached (KB kept)."
+                )
+            else:
+                log(
+                    "Pass 2: no pass-1 action outcomes found to reset "
+                    f"(looked in {index_path.relative_to(REPO)}); nothing extra to re-queue."
+                )
+            log("Starting action agent (pass 2: retry failed + additional streams)")
+            run_action(
+                run_dir,
+                args.auto_recruit,
+                args.interactive,
+                args.auto_approve,
+                all_streams=True,
+            )
+            log("Action agent finished (pass 2)")
+
+            # Persist the best-of-both-passes outcome back into the status index, so a later
+            # `run_maintenance approve`/re-run sees each paper's applied result and its artifacts
+            # rather than an inferior pass-2 re-run of an already-applied paper.
+            restored = merge_best_outcomes(run_dir, prior_overlays=[pass1_overlay])
+            if restored:
+                log(
+                    f"Restored {restored} paper(s) to their better pass-1 outcome in the status "
+                    f"index ({index_path.relative_to(REPO)})."
+                )
 
     else:
 
@@ -619,9 +893,12 @@ def main():
 
     elapsed = time.time() - start_time
 
-    final_total, final_statuses = summarize_papers(
-        index_path
-    )
+    # Report the BEST outcome each paper reached across passes: the pass-1 snapshot (taken before the
+    # pass-2 reset) plus the final overlay. With no second pass the snapshot is empty and this is just
+    # the single overlay.
+    final_total, final_status_map = action_statuses(
+        run_dir, prior_overlays=[pass1_overlay] if pass1_overlay else [])
+    final_statuses = _count(final_status_map)
 
     print("\n" + "=" * 65)
     print("FINAL RUN SUMMARY")
