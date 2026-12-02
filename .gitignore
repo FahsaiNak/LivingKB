@@ -2,5 +2,46 @@
 __pycache__/
 .pytest_cache/
 *.pyc
-screening/outputs/
-screening/docs/
+agents/*/outputs/
+agents/retrieval/.cache/
+# Action checkpoints / proposals (runtime artifacts)
+data/checkpoints.sqlite
+data/proposals/
+/docs/
+.DS_Store
+.claude/
+.kiro/
+outputs/
+doc/
+
+# Local API keys
+.env
+.env.*
+
+# Shared desk: track the paper list and paper metadata; never paper PDFs, full text, data or runs.
+desk/runs/
+eval/runs/
+desk/status.csv
+desk/status.md
+desk/memory.json
+desk/uploads/*.pdf
+desk/uploads/done/*.pdf
+desk/uploads/rejected/
+desk/uploads/.staging/
+desk/inbox/**/data/
+desk/**/*.pdf
+desk/**/*.PDF
+desk/inbox/**/paper.md
+desk/inbox/**/source.*
+desk/inbox/**/versions/
+.superpowers/
+
+# macOS AppleDouble / resource-fork junk
+._*
+**/__MACOSX/
+KB/opkc/.opkc.csv.lock
+KB/opkc/.opkc.csv.applications/
+KB/opkc/opkc.backup_*.csv
+KB/opkc/.opkc-kb.csv.lock
+KB/opkc/.opkc-kb.csv.applications/
+KB/opkc/opkc.csv

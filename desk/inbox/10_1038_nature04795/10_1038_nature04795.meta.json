@@ -1,0 +1,64 @@
+{
+  "paper_id": "10_1038_nature04795",
+  "doi": "10.1038/nature04795",
+  "title": "Strategies for mitigating an influenza pandemic",
+  "is_preprint": false,
+  "version": "published",
+  "paper_md": "paper.md",
+  "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7095311/fullTextXML",
+  "retrieved_at": "2026-11-23T03:09:02Z",
+  "content_hash": "sha256:db89579b674c2022aaf492db3f509753982aeeabf39967d731496fde98ee40a3",
+  "supplement_urls": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7095311/bin/41586_2006_BFnature04795_MOESM28_ESM.pdf",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7095311/bin/41586_2006_BFnature04795_MOESM29_ESM.avi",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7095311/bin/41586_2006_BFnature04795_MOESM30_ESM.avi"
+  ],
+  "authors": [
+    "Ferguson",
+    "Cummings",
+    "Fraser",
+    "Cajka",
+    "Cooley",
+    "Burke"
+  ],
+  "published_date": "2006-04-26",
+  "retrieval": {
+    "route": "jats_pmc",
+    "fidelity": 1.0,
+    "warnings": [
+      {
+        "code": "R2",
+        "severity": "warning",
+        "message": "no '## ...availability...' section; the paper may not have one, or conversion missed it"
+      },
+      {
+        "code": "FIDELITY_APPROXIMATE",
+        "severity": "warning",
+        "message": "1 of 11 abstract sentences match only approximately (reference abstract worded differently, or minor conversion damage)"
+      }
+    ],
+    "related_versions": [],
+    "reference_dois": [
+      "10.1038/35097116",
+      "10.1126/science.1065973",
+      "10.1126/science.1086478",
+      "10.1126/science.1086616",
+      "10.1038/nature04017",
+      "10.1126/science.1115717",
+      "10.3201/eid1102.041061",
+      "10.1056/nejmra052211",
+      "10.3201/eid1201.051371",
+      "10.3201/eid1111.050729",
+      "10.3201/eid1011.040729",
+      "10.1073/pnas.0308344101",
+      "10.3201/eid1201.051370",
+      "10.3201/eid1209.041344",
+      "10.1136/bmj.330.7490.495",
+      "10.1093/jac/dkg136",
+      "10.1093/oxfordjournals.aje.a113356",
+      "10.1002/sim.1912",
+      "10.1038/nature02007",
+      "10.1126/science.1096898"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "imported_at": "2026-12-01T02:19:01+00:00",
+  "source": "KB/opkc-og/combined_cleaned_data_published.csv",
+  "source_sha256": "2041fd53413daff5279890d3e629df59b2201a2203f42d529b485f1f517d3e5f",
+  "release": "combined_cleaned_data_published.csv@2041fd53413d",
+  "output": "KB/opkc/opkc-kb.csv",
+  "output_sha256": "356ac08feb57e597c3ff50becb5e5c218ecaf185d84374cbdd8967f8c168323b",
+  "rows": 94171,
+  "studies": 18,
+  "changes": {
+    "boolean_lowercased:BelowLOD": 16065,
+    "doi_normalized": 41041,
+    "non_numeric_kept:BiomarkerQuantity": 790,
+    "number_canonicalized:AgeRng1": 72670,
+    "number_canonicalized:AgeRng2": 70309,
+    "number_canonicalized:BiomarkerQuantity": 11314,
+    "number_canonicalized:LOD_max": 2204,
+    "number_canonicalized:LOD_min": 5256,
+    "number_canonicalized:TimeDays": 68452,
+    "placeholder_to_blank:AssayTargets": 18645,
+    "placeholder_to_blank:BiomarkerQuantity": 11829,
+    "placeholder_to_blank:Comorbidity1": 94171,
+    "placeholder_to_blank:Comorbidity2": 94171,
+    "placeholder_to_blank:Comorbidity3": 94171,
+    "placeholder_to_blank:Comorbidity4": 94171,
+    "placeholder_to_blank:InfectionID": 72617,
+    "placeholder_to_blank:PathogenSubtype": 8184,
+    "placeholder_to_blank:ReadoutPlatform": 18687,
+    "placeholder_to_blank:ReagentSystem": 92076,
+    "placeholder_to_blank:SampleID": 54278,
+    "placeholder_to_blank:Symptoms1": 92720,
+    "placeholder_to_blank:Symptoms2": 94171,
+    "placeholder_to_blank:Symptoms3": 94171,
+    "placeholder_to_blank:Symptoms4": 94171,
+    "placeholder_to_blank:Treatment1": 69612,
+    "placeholder_to_blank:Treatment2": 94171,
+    "placeholder_to_blank:Treatment3": 94171,
+    "placeholder_to_blank:Treatment4": 94171,
+    "preprint_version_removed": 726,
+    "sample_id_made_specimen_specific": 143
+  },
+  "examples": {
+    "preprint_version_removed": [
+      "10.1101/2025.02.01.636082v1 -> 10.1101/2025.02.01.636082"
+    ],
+    "non_numeric_kept:BiomarkerQuantity": [
+      "Neg",
+      "Pos"
+    ],
+    "sample_id_made_specimen_specific": [
+      "Penamosca2025"
+    ]
+  },
+  "admission_check": "passed"
+}

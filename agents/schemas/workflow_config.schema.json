@@ -1,0 +1,411 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ollama",
+    "screening",
+    "action",
+    "retrieval",
+    "execution"
+  ],
+  "$defs": {
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "path"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Record human feedback/choices and reuse them on future runs"
+        },
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "JSON store of remembered decisions; relative paths resolve from the repository root (default desk/memory.json)"
+        }
+      }
+    }
+  },
+  "properties": {
+    "ollama": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "host"
+      ],
+      "properties": {
+        "host": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "screening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backend",
+        "models",
+        "router_mode",
+        "tiering",
+        "default_tier",
+        "max_inspection_previews",
+        "max_followup_previews",
+        "max_source_reviews",
+        "max_mapping_attempts",
+        "max_replans",
+        "max_react_steps",
+        "defend_steps",
+        "num_ctx",
+        "critic_num_ctx",
+        "num_predict",
+        "source_context_chars"
+      ],
+      "properties": {
+        "backend": {
+          "enum": [
+            "ollama",
+            "openai"
+          ]
+        },
+        "models": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "small",
+            "large"
+          ],
+          "properties": {
+            "small": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "router",
+                "planner",
+                "librarian",
+                "reader",
+                "locator",
+                "critic",
+                "figure_inspector"
+              ],
+              "properties": {
+                "router": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "planner": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "librarian": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reader": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "critic": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "figure_inspector": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                }
+              }
+            },
+            "large": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "router",
+                "planner",
+                "librarian",
+                "reader",
+                "locator",
+                "critic",
+                "figure_inspector"
+              ],
+              "properties": {
+                "router": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "planner": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "librarian": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reader": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "critic": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "figure_inspector": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "router_mode": {
+          "enum": [
+            "tier",
+            "off"
+          ]
+        },
+        "tiering": {
+          "type": "boolean"
+        },
+        "default_tier": {
+          "enum": [
+            "small",
+            "large"
+          ]
+        },
+        "max_inspection_previews": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_followup_previews": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_source_reviews": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_mapping_attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_replans": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_react_steps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "defend_steps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "num_ctx": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "critic_num_ctx": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "num_predict": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_context_chars": {
+          "type": "integer",
+          "minimum": 1000,
+          "description": "Characters of verbatim paper text given to source interpretation (Reader and Critic)"
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "model",
+        "verifier_provider",
+        "verifier_model",
+        "base_url",
+        "verifier_base_url",
+        "num_ctx",
+        "num_predict",
+        "reasoning",
+        "max_rows_per_target",
+        "max_tool_steps",
+        "max_attempts"
+      ],
+      "properties": {
+        "provider": {
+          "enum": [
+            "ollama",
+            "openai",
+            "anthropic"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verifier_provider": {
+          "enum": [
+            "ollama",
+            "openai",
+            "anthropic",
+            null
+          ]
+        },
+        "verifier_model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "base_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "verifier_base_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "num_ctx": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "num_predict": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reasoning": {
+          "enum": [
+            "off",
+            "default",
+            "on",
+            "auto"
+          ]
+        },
+        "max_rows_per_target": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_tool_steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_attempts": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "mapper_model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "auto_recruit": {
+          "type": "boolean"
+        }
+      }
+    },
+    "retrieval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_datasets",
+        "max_dataset_bytes",
+        "max_total_dataset_bytes",
+        "max_data_sources",
+        "max_data_candidates"
+      ],
+      "properties": {
+        "max_datasets": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_dataset_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_total_dataset_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_data_sources": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_data_candidates": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "memory": {
+      "$ref": "#/$defs/memory"
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "papers",
+        "run_name",
+        "interactive",
+        "offline",
+        "creation"
+      ],
+      "properties": {
+        "papers": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?!\\.{1,2}$)[^/\\\\]+$",
+          "minLength": 1
+        },
+        "interactive": {
+          "type": "boolean"
+        },
+        "offline": {
+          "type": "boolean"
+        },
+        "creation": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

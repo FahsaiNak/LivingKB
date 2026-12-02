@@ -1,0 +1,76 @@
+{
+  "ollama": {
+    "host": "http://localhost:11434"
+  },
+  "screening": {
+    "backend": "ollama",
+    "models": {
+      "small": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3:14b",
+        "locator": "qwen3:14b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      },
+      "large": {
+        "router": "qwen3:8b",
+        "planner": "qwen3:14b",
+        "librarian": "qwen3:8b",
+        "reader": "qwen3.6:27b",
+        "locator": "qwen3.6:27b",
+        "critic": "gpt-oss:20b",
+        "figure_inspector": "qwen3.8:latest"
+      }
+    },
+    "router_mode": "tier",
+    "tiering": true,
+    "default_tier": "small",
+    "max_inspection_previews": 6,
+    "max_followup_previews": 4,
+    "max_source_reviews": 12,
+    "max_mapping_attempts": 2,
+    "max_replans": 2,
+    "max_react_steps": 8,
+    "defend_steps": 3,
+    "num_ctx": 16384,
+    "critic_num_ctx": 65536,
+    "num_predict": 2048,
+    "source_context_chars": 24000
+  },
+  "action": {
+    "provider": "ollama",
+    "model": "qwen3:14b",
+    "verifier_provider": "ollama",
+    "verifier_model": "gpt-oss:20b",
+    "mapper_model": "qwen3:14b",
+    "base_url": null,
+    "verifier_base_url": null,
+    "num_ctx": 16384,
+    "num_predict": 2048,
+    "reasoning": "off",
+    "max_rows_per_target": 1000,
+    "max_tool_steps": 8,
+    "max_attempts": 3,
+    "auto_recruit": false
+  },
+  "retrieval": {
+    "max_datasets": 256,
+    "max_dataset_bytes": 200000000,
+    "max_total_dataset_bytes": 1000000000,
+    "max_data_sources": 128,
+    "max_data_candidates": 512
+  },
+  "memory": {
+    "enabled": true,
+    "path": "desk/memory.json"
+  },
+  "execution": {
+    "papers": "desk/opkc_papers.json",
+    "run_name": null,
+    "interactive": false,
+    "offline": false,
+    "creation": false
+  }
+}

@@ -1,0 +1,3060 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "screening_record.schema.json",
+  "title": "Screening Record (screening agents -> recruit/revise/retire agent)",
+  "description": "One record per paper per run. Describes the paper; it does not recommend an action. New records use the shared OPKC release version; historical 1.x formats remain supported.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "record_id",
+    "created_at",
+    "paper_id",
+    "paper",
+    "label",
+    "kb_match",
+    "facts",
+    "necessary_fields",
+    "tags",
+    "leads",
+    "open_questions",
+    "confidence",
+    "review",
+    "routing",
+    "agent_versions",
+    "path",
+    "tool_log",
+    "trace"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0",
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6",
+        "1.7",
+        "2.4.0"
+      ]
+    },
+    "record_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "paper_id": {
+      "type": "string"
+    },
+    "paper": {
+      "type": "object",
+      "required": [
+        "doi",
+        "title",
+        "is_preprint",
+        "version",
+        "content_hash"
+      ],
+      "properties": {
+        "doi": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "is_preprint": {
+          "type": "boolean"
+        },
+        "version": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retrieved_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content_hash": {
+          "type": "string"
+        }
+      }
+    },
+    "label": {
+      "type": "object",
+      "required": [
+        "status",
+        "derived",
+        "rule"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "DE",
+            "DE-NEA",
+            "DME",
+            "DME*",
+            "NA",
+            "MO",
+            "DAI"
+          ],
+          "description": "Final label, after any curator decision"
+        },
+        "derived": {
+          "enum": [
+            "DE",
+            "DE-NEA",
+            "DME",
+            "DME*",
+            "NA",
+            "MO",
+            "DAI"
+          ],
+          "description": "Label the agents derived by rules, before the curator"
+        },
+        "rule": {
+          "type": "string",
+          "description": "Which rule fired, e.g. 'R4: exists + open + ...'"
+        }
+      }
+    },
+    "kb_match": {
+      "description": "The KB record behind kb_relation; null when kb_relation is new",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "study_id",
+            "relation",
+            "found_by"
+          ],
+          "properties": {
+            "study_id": {
+              "type": "string"
+            },
+            "doi": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cohort": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kb_status": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "relation": {
+              "enum": [
+                "same_doi",
+                "same_cohort",
+                "preprint_of",
+                "sub_study_of",
+                "new",
+                "unknown"
+              ]
+            },
+            "found_by": {
+              "type": "string",
+              "description": "tool_log id of the kb_lookup call"
+            }
+          }
+        }
+      ]
+    },
+    "facts": {
+      "type": "object",
+      "properties": {
+        "in_domain": {
+          "type": "object",
+          "required": [
+            "value",
+            "evidence",
+            "owner"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "yes",
+                "no",
+                "unknown"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  },
+                  "section": {
+                    "type": "string"
+                  },
+                  "tool_call_id": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "owner": {
+              "enum": [
+                "reader",
+                "locator",
+                "librarian"
+              ]
+            }
+          }
+        },
+        "empirical": {
+          "type": "object",
+          "required": [
+            "value",
+            "evidence",
+            "owner"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "new_data",
+                "reuses_others",
+                "model_only",
+                "unknown"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  },
+                  "section": {
+                    "type": "string"
+                  },
+                  "tool_call_id": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "owner": {
+              "enum": [
+                "reader",
+                "locator",
+                "librarian"
+              ]
+            }
+          }
+        },
+        "granularity": {
+          "type": "object",
+          "required": [
+            "value",
+            "evidence",
+            "owner"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "individual_longitudinal",
+                "pooled_vector",
+                "individual_single_timepoint",
+                "aggregate",
+                "unknown"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  },
+                  "section": {
+                    "type": "string"
+                  },
+                  "tool_call_id": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "owner": {
+              "enum": [
+                "reader",
+                "locator",
+                "librarian"
+              ]
+            }
+          }
+        },
+        "data_exists": {
+          "type": "object",
+          "required": [
+            "value",
+            "evidence",
+            "owner"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "yes",
+                "maybe",
+                "no"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  },
+                  "section": {
+                    "type": "string"
+                  },
+                  "tool_call_id": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "owner": {
+              "enum": [
+                "reader",
+                "locator",
+                "librarian"
+              ]
+            }
+          }
+        },
+        "access": {
+          "type": "object",
+          "required": [
+            "value",
+            "evidence",
+            "owner"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "open_machine_readable",
+                "extract_from_figure",
+                "on_request",
+                "unknown",
+                "public"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  },
+                  "section": {
+                    "type": "string"
+                  },
+                  "tool_call_id": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "owner": {
+              "enum": [
+                "reader",
+                "locator",
+                "librarian"
+              ]
+            }
+          }
+        },
+        "kb_relation": {
+          "type": "object",
+          "required": [
+            "value",
+            "evidence",
+            "owner"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "new",
+                "same_doi",
+                "same_cohort",
+                "preprint_of",
+                "sub_study_of",
+                "unknown"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  },
+                  "section": {
+                    "type": "string"
+                  },
+                  "tool_call_id": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "owner": {
+              "enum": [
+                "reader",
+                "locator",
+                "librarian"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "necessary_fields": {
+      "type": "object",
+      "properties": {
+        "pathogen": {
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ]
+        },
+        "time_relative_to_day0": {
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ]
+        },
+        "pathogen_load": {
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ]
+        },
+        "units": {
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ]
+        },
+        "assay_type": {
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ]
+        },
+        "study_identifier": {
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ]
+        },
+        "individual_id_and_species": {
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ]
+        },
+        "Pathogen": {
+          "type": "string",
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ],
+          "description": "Specific pathogen measured; may be established from the paper."
+        },
+        "TimeDays": {
+          "type": "string",
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ],
+          "description": "Sample time in days relative to a documented event, with a supported conversion if needed."
+        },
+        "Biomarker": {
+          "type": "string",
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ],
+          "description": "Identity of the measured marker, e.g. pathogen load, IgG titer or IFN-gamma; not the numeric value."
+        },
+        "BiomarkerQuantity": {
+          "type": "string",
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ],
+          "description": "Measured value of the identified biomarker, linked to its individual and sample time."
+        },
+        "AssayType": {
+          "type": "string",
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ],
+          "description": "Assay used for the selected biomarker measurement."
+        },
+        "Units": {
+          "type": "string",
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ],
+          "description": "Units or measurement scale for that biomarker quantity, e.g. Ct or log10 copies/mL."
+        },
+        "DOI": {
+          "type": "string",
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ],
+          "description": "Source publication DOI; StudyID is separate encouraged metadata, not a substitute."
+        },
+        "IndivID": {
+          "type": "string",
+          "enum": [
+            "present",
+            "derivable",
+            "missing",
+            "assignable"
+          ],
+          "description": "Existing anonymized individual ID, or assignable with evidence that individuals remain distinguishable and a plan."
+        },
+        "IndivSpecies": {
+          "type": "string",
+          "enum": [
+            "present",
+            "derivable",
+            "missing"
+          ],
+          "description": "Species of the measured individual; separate from individual identity."
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "XS",
+          "sx",
+          "MA",
+          "REF",
+          "LAB",
+          "LOD",
+          "SEQ",
+          "Ab",
+          "BIN",
+          "MOSP",
+          "PACK",
+          "VAX"
+        ]
+      }
+    },
+    "study_type": {
+      "enum": [
+        "cohort",
+        "challenge",
+        "trial",
+        "animal",
+        "vector_surveillance",
+        "meta_analysis",
+        "modeling",
+        "other",
+        null
+      ]
+    },
+    "leads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "REF"
+            ]
+          },
+          "citation": {
+            "type": "string"
+          },
+          "doi": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "required": [
+        "score",
+        "signals"
+      ],
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "signals": {
+          "type": "object"
+        },
+        "kind": {
+          "const": "heuristic"
+        },
+        "calibrated": {
+          "const": false
+        },
+        "used_for_review": {
+          "const": false
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "required",
+        "reasons",
+        "question",
+        "curator"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "question": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "curator": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "decision",
+                "label"
+              ],
+              "properties": {
+                "decision": {
+                  "enum": [
+                    "accept",
+                    "override"
+                  ]
+                },
+                "label": {
+                  "enum": [
+                    "DE",
+                    "DE-NEA",
+                    "DME",
+                    "DME*",
+                    "NA",
+                    "MO",
+                    "DAI"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "routing": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "tier",
+            "confidence",
+            "vote",
+            "off"
+          ]
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "tier": {
+          "enum": [
+            "small",
+            "large"
+          ]
+        },
+        "router_labels": {
+          "type": "array"
+        }
+      }
+    },
+    "agent_versions": {
+      "type": "object",
+      "required": [
+        "prompts",
+        "rules",
+        "models"
+      ]
+    },
+    "usage": {
+      "type": "object"
+    },
+    "path": {
+      "type": "object"
+    },
+    "tool_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "agent",
+          "tool",
+          "args",
+          "result"
+        ]
+      }
+    },
+    "trace": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data_access": {
+      "type": "object",
+      "required": [
+        "access",
+        "status",
+        "sources",
+        "contact_basis",
+        "issues"
+      ],
+      "properties": {
+        "access": {
+          "enum": [
+            "public",
+            "on_request",
+            "unknown"
+          ]
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "source_verified",
+            "contact_required",
+            "unverified"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "location",
+              "extraction_method",
+              "method_status",
+              "evidence_tool_call_id",
+              "verification_scope"
+            ],
+            "properties": {
+              "location": {
+                "type": "object"
+              },
+              "extraction_method": {
+                "enum": [
+                  "read_csv",
+                  "read_spreadsheet",
+                  "read_rds",
+                  "parse_paper_table",
+                  "digitize_figure",
+                  "read_json"
+                ]
+              },
+              "method_status": {
+                "enum": [
+                  "suggested",
+                  "preview_verified",
+                  "visually_verified"
+                ]
+              },
+              "evidence_tool_call_id": {
+                "type": "string"
+              },
+              "verification_scope": {
+                "enum": [
+                  "preview_only",
+                  "caption_only",
+                  "structure_only",
+                  "figure_image",
+                  "source_only"
+                ]
+              },
+              "extraction_context": {
+                "$ref": "#/$defs/source_extraction_context"
+              },
+              "extraction_readiness": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "ready",
+                      "needs_mapping",
+                      "needs_digitization",
+                      "needs_review"
+                    ]
+                  },
+                  "issues": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "status",
+                  "issues"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "method_status": {
+                      "const": "visually_verified"
+                    }
+                  },
+                  "required": [
+                    "method_status"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "extraction_method": {
+                      "const": "digitize_figure"
+                    },
+                    "verification_scope": {
+                      "const": "figure_image"
+                    },
+                    "visual_inspection": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "const": "verified"
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "visual_inspection"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "contact_basis": {
+          "enum": [
+            null,
+            "explicit_author_statement",
+            "no_public_route_established"
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "human_tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "status",
+          "question"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "request_data",
+              "curator_review",
+              "resolve_source_mapping",
+              "digitize_source",
+              "provide_supplementary_file"
+            ]
+          },
+          "status": {
+            "const": "pending"
+          },
+          "question": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "inspection": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "reconciliation": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "necessary_evidence": {
+      "type": "object",
+      "properties": {
+        "pathogen": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "quote"
+            ],
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "time_relative_to_day0": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "quote"
+            ],
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "pathogen_load": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "quote"
+            ],
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "quote"
+            ],
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "assay_type": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "quote"
+            ],
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "individual_id_and_species": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "quote"
+            ],
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "study_identifier": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "quote"
+            ],
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "Pathogen": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "section": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "quote"
+            ]
+          }
+        },
+        "TimeDays": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "section": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "quote"
+            ]
+          }
+        },
+        "Biomarker": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "section": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "quote"
+            ]
+          }
+        },
+        "BiomarkerQuantity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "section": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "quote"
+            ]
+          }
+        },
+        "AssayType": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "section": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "quote"
+            ]
+          }
+        },
+        "Units": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "section": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "quote"
+            ]
+          }
+        },
+        "DOI": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "section": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "quote"
+            ]
+          }
+        },
+        "IndivID": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "section": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "quote"
+            ]
+          }
+        },
+        "IndivSpecies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "section": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "quote"
+            ]
+          }
+        }
+      }
+    },
+    "identifier_assignments": {
+      "type": "object",
+      "properties": {
+        "IndivID": {
+          "type": "object",
+          "properties": {
+            "basis": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  },
+                  "section": {
+                    "type": "string"
+                  },
+                  "tool_call_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "quote"
+                ]
+              }
+            }
+          },
+          "required": [
+            "basis",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "StudyID": {
+          "type": "object",
+          "properties": {
+            "basis": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  },
+                  "section": {
+                    "type": "string"
+                  },
+                  "tool_call_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "quote"
+                ]
+              }
+            }
+          },
+          "required": [
+            "basis",
+            "evidence"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "check_results": {
+      "type": "object",
+      "properties": {
+        "opkc_compatibility": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "ready",
+                "incomplete"
+              ]
+            },
+            "missing_fields": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "Pathogen",
+                  "TimeDays",
+                  "Biomarker",
+                  "BiomarkerQuantity",
+                  "AssayType",
+                  "Units",
+                  "DOI",
+                  "IndivID",
+                  "IndivSpecies"
+                ]
+              }
+            },
+            "assignable_fields": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "IndivID"
+                ]
+              }
+            },
+            "scope": {
+              "const": "screening_evidence_only"
+            }
+          },
+          "required": [
+            "status",
+            "missing_fields",
+            "assignable_fields",
+            "scope"
+          ]
+        },
+        "screening_eligibility": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "eligible",
+                "ineligible",
+                "uncertain",
+                "already_included"
+              ]
+            },
+            "label": {
+              "enum": [
+                null,
+                "NA",
+                "MO",
+                "DME",
+                "DAI"
+              ]
+            },
+            "rule": {
+              "type": "string"
+            },
+            "deciding": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "status",
+            "label",
+            "rule",
+            "deciding"
+          ]
+        },
+        "access_policy": {
+          "type": "object",
+          "properties": {
+            "access": {
+              "enum": [
+                "public",
+                "on_request",
+                "unknown"
+              ]
+            },
+            "status": {
+              "enum": [
+                "verified",
+                "source_verified",
+                "contact_required",
+                "unverified"
+              ]
+            },
+            "contact_basis": {
+              "enum": [
+                null,
+                "explicit_author_statement",
+                "no_public_route_established"
+              ]
+            },
+            "issues": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "access",
+            "status",
+            "contact_basis",
+            "issues"
+          ]
+        },
+        "database_coverage": {
+          "$ref": "#/properties/data_coverage"
+        }
+      },
+      "required": [
+        "opkc_compatibility",
+        "screening_eligibility",
+        "access_policy"
+      ],
+      "additionalProperties": false
+    },
+    "source_reviews": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "relevant",
+              "irrelevant",
+              "uncertain"
+            ]
+          },
+          "representative_call_id": {
+            "type": "string"
+          },
+          "reader": {
+            "type": "object"
+          },
+          "critic": {
+            "type": "object"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "last_replan": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "extraction_context": {
+            "$ref": "#/$defs/source_extraction_context"
+          },
+          "extraction_readiness": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "ready",
+                  "needs_mapping",
+                  "needs_digitization",
+                  "needs_review"
+                ]
+              },
+              "issues": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "status",
+              "issues"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "status",
+          "representative_call_id",
+          "reader",
+          "critic",
+          "reason",
+          "attempts",
+          "last_replan"
+        ]
+      }
+    },
+    "data_provenance": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "enum": [
+            "primary",
+            "reused",
+            "mixed",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_id": {
+                "type": "string"
+              },
+              "source_doi": {
+                "type": "string"
+              },
+              "dataset_id": {
+                "type": "string"
+              },
+              "cohort": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "contribution": {
+                "enum": [
+                  "original",
+                  "reused",
+                  "unknown"
+                ]
+              },
+              "source_call_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "quote": {
+                      "type": "string"
+                    },
+                    "section": {
+                      "type": "string"
+                    },
+                    "tool_call_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "quote"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "source_key": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "source_id",
+              "source_doi",
+              "dataset_id",
+              "scope",
+              "contribution",
+              "source_call_ids",
+              "evidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "additional_data": {
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "additions_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "section": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "quote"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "basis_hash": {
+          "type": "string"
+        },
+        "origin_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "origin_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rejected_candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "candidate": {
+                "type": "object"
+              },
+              "reasons": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "candidate",
+              "reasons"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "semantic_review": {
+          "type": "object",
+          "properties": {
+            "origin_confirmed": {
+              "type": "boolean"
+            },
+            "additional_data_confirmed": {
+              "type": "boolean"
+            },
+            "confirmed_source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "origin_confirmed",
+            "additional_data_confirmed",
+            "confirmed_source_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "response_error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin",
+        "sources",
+        "additional_data",
+        "additions_evidence",
+        "issues"
+      ],
+      "additionalProperties": false
+    },
+    "data_coverage": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "all",
+            "partial",
+            "none",
+            "unknown",
+            "not_assessed"
+          ]
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "critic_confirmed": {
+          "type": "boolean"
+        },
+        "additional_data": {
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_id": {
+                "type": "string"
+              },
+              "kb_record_id": {
+                "type": "string"
+              },
+              "coverage": {
+                "enum": [
+                  "all",
+                  "partial",
+                  "none",
+                  "unknown"
+                ]
+              },
+              "source_quote": {
+                "type": "string"
+              },
+              "kb_quote": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source_id",
+              "kb_record_id",
+              "coverage",
+              "source_quote",
+              "kb_quote"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "snapshot_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lookup_tool_call_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "kb_records": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "librarian_assessment": {
+          "type": "object"
+        },
+        "critic_assessment": {
+          "type": "object"
+        },
+        "mode": {
+          "enum": [
+            "creation",
+            "snapshot"
+          ]
+        },
+        "kb_check": {
+          "enum": [
+            "skipped",
+            "performed"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "empty_snapshot",
+            "publication_doi",
+            "publication_doi_excluded",
+            "no_kb_match"
+          ],
+          "description": "empty_snapshot: the KB has no rows; publication_doi: compared as a whole with KB records filed under or listing the paper DOI; publication_doi_excluded: the same for a scientifically excluded paper; no_kb_match: no KB record for the paper DOI, its cohort names or any proposed source identifier"
+        },
+        "provenance_issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Source-origin issues left unresolved when coverage was decided on another basis"
+        },
+        "model_failure": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Coverage step whose model backend failed; the paper is left for review"
+        }
+      },
+      "required": [
+        "status",
+        "verified",
+        "critic_confirmed",
+        "additional_data",
+        "matches",
+        "issues"
+      ],
+      "additionalProperties": false
+    },
+    "schema_vocabulary": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "version",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "field_mappings": {
+      "type": "object",
+      "properties": {
+        "Pathogen": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/field_mapping"
+            },
+            {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "present",
+                    "derivable"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "TimeDays": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/field_mapping"
+            },
+            {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "present",
+                    "derivable"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "Biomarker": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/field_mapping"
+            },
+            {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "present",
+                    "derivable"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "BiomarkerQuantity": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/field_mapping"
+            },
+            {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "present",
+                    "derivable"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "AssayType": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/field_mapping"
+            },
+            {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "present",
+                    "derivable"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "Units": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/field_mapping"
+            },
+            {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "present",
+                    "derivable"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "DOI": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/field_mapping"
+            },
+            {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "present",
+                    "derivable"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "IndivID": {
+          "$ref": "#/$defs/field_mapping"
+        },
+        "IndivSpecies": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/field_mapping"
+            },
+            {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "present",
+                    "derivable"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "proposed_label": {
+      "enum": [
+        "DE",
+        "DE-NEA",
+        "DAI",
+        "NA",
+        "MO",
+        null
+      ]
+    },
+    "final_label": {
+      "enum": [
+        "DE",
+        "DE-NEA",
+        "DAI",
+        "NA",
+        "MO",
+        null
+      ]
+    },
+    "review_status": {
+      "enum": [
+        "pending",
+        "resolved",
+        "not_required"
+      ]
+    },
+    "review_reasons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "facts",
+          "detail"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "verification_resolution": {
+      "type": "object",
+      "required": [
+        "route",
+        "tasks"
+      ],
+      "properties": {
+        "route": {
+          "enum": [
+            "resolved",
+            "recovery_needed",
+            "human_review"
+          ]
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "fields",
+              "status",
+              "question"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "recover_field_evidence",
+                  "recover_deciding_evidence",
+                  "inspect_figure"
+                ]
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "status": {
+                "const": "queued"
+              },
+              "question": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "recovery": {
+      "type": "object",
+      "required": [
+        "attempts",
+        "stop_reason"
+      ],
+      "properties": {
+        "attempts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "cycle",
+              "requests",
+              "evidence_before"
+            ],
+            "properties": {
+              "cycle": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "requests": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "target",
+                    "owner",
+                    "reason",
+                    "tools"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "fact",
+                        "field"
+                      ]
+                    },
+                    "target": {
+                      "type": "string"
+                    },
+                    "owner": {
+                      "enum": [
+                        "reader",
+                        "locator",
+                        "librarian"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "tools": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "evidence_before": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "stop_reason": {
+          "enum": [
+            "no_remaining_targeted_gap",
+            "replan_budget_exhausted",
+            "no_new_evidence",
+            null
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "enum": [
+              "1.1",
+              "1.2",
+              "1.3",
+              "1.4",
+              "1.5",
+              "1.6",
+              "1.7",
+              "2.4.0"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "data_access",
+          "human_tasks"
+        ],
+        "properties": {
+          "label": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "DE",
+                  "DE-NEA",
+                  "DME",
+                  "NA",
+                  "MO",
+                  "DAI"
+                ]
+              },
+              "derived": {
+                "enum": [
+                  "DE",
+                  "DE-NEA",
+                  "DME",
+                  "NA",
+                  "MO",
+                  "DAI"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "enum": [
+              "1.1",
+              "1.2",
+              "1.3",
+              "1.4",
+              "1.5",
+              "1.6",
+              "1.7",
+              "2.4.0"
+            ]
+          },
+          "label": {
+            "properties": {
+              "derived": {
+                "const": "DME"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "properties": {
+              "required": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "enum": [
+              "1.2",
+              "1.3",
+              "1.4",
+              "1.5",
+              "1.6",
+              "1.7",
+              "2.4.0"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "inspection",
+          "reconciliation",
+          "necessary_evidence"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "enum": [
+              "1.3",
+              "1.4",
+              "1.5",
+              "1.6",
+              "1.7",
+              "2.4.0"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "identifier_assignments",
+          "check_results"
+        ],
+        "properties": {
+          "necessary_fields": {
+            "type": "object",
+            "properties": {
+              "Pathogen": {
+                "$ref": "#/properties/necessary_fields/properties/Pathogen"
+              },
+              "TimeDays": {
+                "$ref": "#/properties/necessary_fields/properties/TimeDays"
+              },
+              "Biomarker": {
+                "$ref": "#/properties/necessary_fields/properties/Biomarker"
+              },
+              "BiomarkerQuantity": {
+                "$ref": "#/properties/necessary_fields/properties/BiomarkerQuantity"
+              },
+              "AssayType": {
+                "$ref": "#/properties/necessary_fields/properties/AssayType"
+              },
+              "Units": {
+                "$ref": "#/properties/necessary_fields/properties/Units"
+              },
+              "DOI": {
+                "$ref": "#/properties/necessary_fields/properties/DOI"
+              },
+              "IndivID": {
+                "$ref": "#/properties/necessary_fields/properties/IndivID"
+              },
+              "IndivSpecies": {
+                "$ref": "#/properties/necessary_fields/properties/IndivSpecies"
+              }
+            },
+            "required": [
+              "Pathogen",
+              "TimeDays",
+              "Biomarker",
+              "BiomarkerQuantity",
+              "AssayType",
+              "Units",
+              "DOI",
+              "IndivID",
+              "IndivSpecies"
+            ],
+            "additionalProperties": false
+          },
+          "necessary_evidence": {
+            "type": "object",
+            "properties": {
+              "Pathogen": {
+                "$ref": "#/properties/necessary_evidence/properties/Pathogen"
+              },
+              "TimeDays": {
+                "$ref": "#/properties/necessary_evidence/properties/TimeDays"
+              },
+              "Biomarker": {
+                "$ref": "#/properties/necessary_evidence/properties/Biomarker"
+              },
+              "BiomarkerQuantity": {
+                "$ref": "#/properties/necessary_evidence/properties/BiomarkerQuantity"
+              },
+              "AssayType": {
+                "$ref": "#/properties/necessary_evidence/properties/AssayType"
+              },
+              "Units": {
+                "$ref": "#/properties/necessary_evidence/properties/Units"
+              },
+              "DOI": {
+                "$ref": "#/properties/necessary_evidence/properties/DOI"
+              },
+              "IndivID": {
+                "$ref": "#/properties/necessary_evidence/properties/IndivID"
+              },
+              "IndivSpecies": {
+                "$ref": "#/properties/necessary_evidence/properties/IndivSpecies"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "enum": [
+              "1.3",
+              "1.4",
+              "1.5",
+              "1.6",
+              "1.7",
+              "2.4.0"
+            ]
+          },
+          "necessary_fields": {
+            "properties": {
+              "IndivID": {
+                "const": "assignable"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "identifier_assignments": {
+            "required": [
+              "IndivID"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "enum": [
+              "1.4",
+              "1.5",
+              "1.6",
+              "1.7",
+              "2.4.0"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "source_reviews"
+        ],
+        "properties": {
+          "data_access": {
+            "properties": {
+              "sources": {
+                "items": {
+                  "required": [
+                    "scientific_relevance",
+                    "source_review_id"
+                  ],
+                  "properties": {
+                    "scientific_relevance": {
+                      "const": "relevant"
+                    },
+                    "source_review_id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "enum": [
+              "1.5",
+              "1.6",
+              "1.7",
+              "2.4.0"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "data_provenance",
+          "data_coverage",
+          "schema_vocabulary",
+          "field_mappings"
+        ],
+        "properties": {
+          "check_results": {
+            "required": [
+              "database_coverage"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "enum": [
+              "1.5",
+              "1.6",
+              "1.7",
+              "2.4.0"
+            ]
+          },
+          "label": {
+            "properties": {
+              "derived": {
+                "const": "DAI"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data_coverage": {
+            "properties": {
+              "status": {
+                "const": "all"
+              },
+              "verified": {
+                "const": true
+              },
+              "critic_confirmed": {
+                "const": true
+              },
+              "matches": {
+                "minItems": 1
+              },
+              "additional_data": {
+                "const": "no"
+              },
+              "issues": {
+                "maxItems": 0
+              }
+            }
+          },
+          "review": {
+            "properties": {
+              "required": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "enum": [
+              "1.6",
+              "1.7",
+              "2.4.0"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "proposed_label",
+          "final_label",
+          "review_status",
+          "review_reasons"
+        ],
+        "properties": {
+          "data_coverage": {
+            "required": [
+              "mode"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "enum": [
+              "1.6",
+              "1.7",
+              "2.4.0"
+            ]
+          },
+          "review_status": {
+            "const": "pending"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "final_label": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "enum": [
+              "1.6",
+              "1.7",
+              "2.4.0"
+            ]
+          },
+          "data_coverage": {
+            "properties": {
+              "mode": {
+                "const": "creation"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data_coverage": {
+            "properties": {
+              "status": {
+                "const": "not_assessed"
+              },
+              "kb_check": {
+                "const": "skipped"
+              },
+              "reason": {
+                "const": "no_kb_index_provided"
+              },
+              "verified": {
+                "const": false
+              }
+            },
+            "required": [
+              "kb_check",
+              "reason"
+            ]
+          },
+          "label": {
+            "properties": {
+              "status": {
+                "not": {
+                  "const": "DAI"
+                }
+              },
+              "derived": {
+                "not": {
+                  "const": "DAI"
+                }
+              }
+            }
+          },
+          "proposed_label": {
+            "not": {
+              "const": "DAI"
+            }
+          },
+          "final_label": {
+            "not": {
+              "const": "DAI"
+            }
+          },
+          "facts": {
+            "properties": {
+              "kb_relation": {
+                "properties": {
+                  "value": {
+                    "const": "unknown"
+                  },
+                  "evidence": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "schema_version": {
+                "not": {
+                  "enum": [
+                    "1.6",
+                    "1.7",
+                    "2.4.0"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "data_coverage": {
+                "properties": {
+                  "mode": {
+                    "not": {
+                      "const": "creation"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "facts": {
+            "properties": {
+              "kb_relation": {
+                "properties": {
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "2.4.0"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "schema_vocabulary": {
+            "properties": {
+              "version": {
+                "const": "2.4.0"
+              }
+            }
+          },
+          "field_mappings": {
+            "additionalProperties": {
+              "properties": {
+                "vocabulary_version": {
+                  "const": "2.4.0"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "field_mapping": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "present",
+            "derivable",
+            "assignable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "section": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "quote"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "source_columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tool_call_id": {
+                "type": "string"
+              },
+              "column": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "tool_call_id",
+              "column"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "vocabulary_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "evidence",
+        "source_columns",
+        "vocabulary_version"
+      ],
+      "additionalProperties": false
+    },
+    "source_extraction_context": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cohort": {
+              "type": "string"
+            },
+            "cohort_quote": {
+              "type": "string"
+            },
+            "origin": {
+              "enum": [
+                "primary",
+                "reused",
+                "mixed",
+                "model_derived",
+                "unknown"
+              ]
+            },
+            "source_doi": {
+              "type": "string"
+            },
+            "bindings": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "column": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "type": "string"
+                  },
+                  "scope": {
+                    "enum": [
+                      "selected_source",
+                      "current_cohort",
+                      "external_cohort",
+                      "background",
+                      "unknown"
+                    ]
+                  }
+                },
+                "required": [
+                  "quote",
+                  "scope"
+                ],
+                "oneOf": [
+                  {
+                    "required": [
+                      "value"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "column"
+                    ]
+                  }
+                ]
+              }
+            },
+            "time_unit": {
+              "enum": [
+                "days",
+                "hours",
+                "minutes",
+                "seconds",
+                "weeks",
+                "unknown"
+              ]
+            },
+            "time_anchor": {
+              "type": "string"
+            },
+            "time_quote": {
+              "type": "string"
+            },
+            "time_quote_source": {
+              "enum": [
+                "paper",
+                "table_header"
+              ]
+            },
+            "raw_scale": {
+              "enum": [
+                "linear",
+                "log10",
+                "cycle_threshold",
+                "categorical",
+                "unknown"
+              ]
+            },
+            "raw_units": {
+              "type": "string"
+            },
+            "issues": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "cohort",
+            "cohort_quote",
+            "origin",
+            "source_doi",
+            "bindings",
+            "time_unit",
+            "time_anchor",
+            "time_quote",
+            "raw_scale",
+            "raw_units",
+            "issues"
+          ]
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  }
+}

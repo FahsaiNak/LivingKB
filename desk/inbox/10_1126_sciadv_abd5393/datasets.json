@@ -1,0 +1,36 @@
+{
+  "paper_id": "10_1126_sciadv_abd5393",
+  "doi": "10.1126/sciadv.abd5393",
+  "datasets": [
+    {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_SM.pdf",
+      "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7775777.1/abd5393_SM.pdf?md5=58380481fa739e5383193c79dc047876",
+      "file": "10_1126_sciadv_abd5393/data/c34b1e4b0e3f5a6015ec33fde684e09eab3517ba962acace79898ed06422ccc0-abd5393_SM.pdf",
+      "filename": "abd5393_SM.pdf",
+      "media_type": "binary/octet-stream",
+      "size_bytes": 1136635,
+      "sha256": "c34b1e4b0e3f5a6015ec33fde684e09eab3517ba962acace79898ed06422ccc0",
+      "retrieved_at": "2026-11-23T17:28:30Z",
+      "discovered_from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775777/bin/abd5393_SM.pdf",
+      "repository_revision": null,
+      "data_candidate": true,
+      "contents_verified": false,
+      "warnings": []
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/LarremoreLab/covid_testing/bc9b2a3d7db4d4436f278a70371ba7aa8e501015/COPYING.txt",
+      "download_url": "https://raw.githubusercontent.com/LarremoreLab/covid_testing/bc9b2a3d7db4d4436f278a70371ba7aa8e501015/COPYING.txt",
+      "file": "10_1126_sciadv_abd5393/data/32f7345240f11d524b4a455c2ef0afee360d3d8e71105ff86921f204044f0c36-COPYING.txt",
+      "filename": "COPYING.txt",
+      "media_type": "text/plain; charset=utf-8",
+      "size_bytes": 32421,
+      "sha256": "32f7345240f11d524b4a455c2ef0afee360d3d8e71105ff86921f204044f0c36",
+      "retrieved_at": "2026-11-23T17:28:30Z",
+      "discovered_from": "https://github.com/LarremoreLab/covid_testing",
+      "repository_revision": "bc9b2a3d7db4d4436f278a70371ba7aa8e501015",
+      "data_candidate": true,
+      "contents_verified": false,
+      "warnings": []
+    }
+  ]
+}
