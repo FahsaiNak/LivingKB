@@ -143,4 +143,9 @@ rows = [json.loads(p.read_text()) for p in desk_layout.entry_files(out)]
 print(f"{len(rows)} entry files in {out}")
 print("statuses:", dict(collections.Counter(r.get('status') for r in rows)))
 EOF
+
+# Tool-use audit of the finished run (read-only). The output mirrors RUN_NAME so runs that
+# share a group name (e.g. <config>/opkc_mo) do not overwrite each other.
+"$PY" -B eval/scripts/trajectory_audit.py "$OUT" --out "$REPO/eval/runs/$RUN_NAME/trajectory_audit" \
+    || echo "trajectory_audit.py failed (run results are unaffected)"
 exit $STATUS
