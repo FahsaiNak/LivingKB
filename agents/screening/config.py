@@ -32,9 +32,11 @@ class Config:
     critic_num_ctx: int
     num_predict: int
     source_context_chars: int
+    working_memory: bool
 
     def __init__(self, **overrides):
-        values = runtime.load()['screening']
+        # Optional in the schema so configurations saved by earlier runs still load; on by default.
+        values = {'working_memory': True} | runtime.load()['screening']
         unknown = overrides.keys() - values.keys()
         if unknown:
             raise TypeError(f'Unknown screening settings: {sorted(unknown)}')

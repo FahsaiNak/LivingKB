@@ -235,6 +235,11 @@
           "type": "integer",
           "minimum": 1000,
           "description": "Characters of verbatim paper text given to source interpretation (Reader and Critic)"
+        },
+        "working_memory": {
+          "type": "boolean",
+          "default": true,
+          "description": "Recovery attempts and Critic defences see the owner's earlier calls, unopened sources and accepted facts, and a repeated tool call is answered from its stored result instead of being run again. false restores the behaviour before working memory (only an immediately repeated call is blocked)"
         }
       }
     },

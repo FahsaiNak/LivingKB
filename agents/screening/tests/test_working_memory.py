@@ -117,3 +117,28 @@ def test_first_attempt_has_no_working_memory_and_retry_gets_it():
     assert 'WORKING MEMORY' in seen[0][1] and '[reader-0-1] read_section' in seen[0][1]
     assert out['tool_log'] == []   # the repeat was served, not run again
     assert out['trajectories'][0]['steps'][0]['outcome'] == 'repeat_served'
+
+
+def test_working_memory_off_restores_the_behaviour_before_it():
+    state = init_state('p1')
+    state['tool_log'] = [_earlier('read_section', {'name': 'Methods'}, 'Swabs were collected daily.')]
+    state['recovery'] = {'attempts': [{'cycle': 1, 'requests': []}]}
+    state['replans'] = 1
+    llm, seen = _scripted([{'action': 'read_section', 'args': {'name': 'Methods'}},
+                           {'action': 'list_sections', 'args': {}},
+                           {'action': 'read_section', 'args': {'name': 'Methods'}},
+                           {'action': 'read_section', 'args': {'name': 'Methods'}}])
+    out = owner_step(state, SimpleNamespace(cfg=Config(working_memory=False), llm=llm), 'reader')
+    assert 'WORKING MEMORY' not in seen[0][1]
+    # the earlier attempt's call and the non-consecutive repeat both run again; only the
+    # immediate repeat is blocked, as before working memory
+    assert [c['tool'] for c in out['tool_log']] == ['read_section', 'list_sections', 'read_section']
+    assert [s['outcome'] for s in out['trajectories'][0]['steps']][:4] == ['call', 'call', 'call', 'repeat_blocked']
+
+
+def test_working_memory_defaults_on_when_a_saved_configuration_lacks_it(monkeypatch):
+    import config as config_module
+    loaded = config_module.runtime.load()
+    screening = {k: v for k, v in loaded['screening'].items() if k != 'working_memory'}
+    monkeypatch.setattr(config_module.runtime, 'load', lambda *a, **k: {**loaded, 'screening': screening})
+    assert Config().working_memory is True

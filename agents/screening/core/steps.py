@@ -151,12 +151,13 @@ def planner(state, ctx):
 FREE_SERVED_REPEATS = 2
 
 
-def _react(ctx, p, owner, role, system, task, box, max_steps, tier, prior=None):
+def _react(ctx, p, owner, role, system, task, box, max_steps, tier, prior=None, serve_repeats=True):
     """Minimal ReAct loop: one tool call per turn until 'finish' (or a cap / repeat).
 
     prior: {(tool, args): entry} of the owner's earlier calls (working_memory.prior_calls).
     A call matching one of those, or an earlier call of this loop, is not run again: the
-    stored result is shown instead and its id stays citable (box.served)."""
+    stored result is shown instead and its id stays citable (box.served). serve_repeats=False
+    (working memory off) runs every call except an immediate repeat, as before working memory."""
     signatures = [f"{name}{inspect.signature(getattr(box, f'_t_{name}'))}"
                   for name in ROLE_TOOLS[owner]]
     system += ("\n\nAvailable tools and exact argument names:\n" + "\n".join(signatures)
@@ -193,7 +194,7 @@ def _react(ctx, p, owner, role, system, task, box, max_steps, tier, prior=None):
                 break
             continue
         last = key
-        if key in known:  # repeat protection: answer from working memory
+        if serve_repeats and key in known:  # repeat protection: answer from working memory
             stored = known[key]
             if free < FREE_SERVED_REPEATS:
                 free += 1
@@ -263,13 +264,14 @@ def owner_step(state, ctx, owner):
     if state["reflections"]:
         task += "\nLessons from earlier attempts: " + " | ".join(state["reflections"][-3:])
     prior = None
-    if attempts:
+    if attempts and ctx.cfg.working_memory:
         memory_note = working_memory.summary(state, owner)
         if memory_note:
             task += "\n" + memory_note
         prior = working_memory.prior_calls(state["tool_log"], owner)
     transcript = _react(ctx, p, owner, owner, prompts.OWNER_STEP[owner], task, box,
-                        ctx.cfg.max_react_steps, state["tier"], prior=prior)
+                        ctx.cfg.max_react_steps, state["tier"], prior=prior,
+                        serve_repeats=ctx.cfg.working_memory)
     schema = deepcopy(owner_schema(owner))
     tool_ids = [entry["id"] for entry in box.calls if valid_tool_ref(entry["id"], box.calls)]
     tool_ids += [ref for ref in box.served if valid_tool_ref(ref, state["tool_log"])]
@@ -670,7 +672,8 @@ def defend(state, ctx, owner):
             + json.dumps({f: state["facts"][f] for f in mine}, indent=1))
     transcript = _react(ctx, p, owner, f"{owner}.defend", prompts.DEFEND, task, box,
                         ctx.cfg.defend_steps, state["tier"],
-                        prior=working_memory.prior_calls(state["tool_log"], owner))
+                        prior=working_memory.prior_calls(state["tool_log"], owner) if ctx.cfg.working_memory else None,
+                        serve_repeats=ctx.cfg.working_memory)
     out = ctx.llm.complete(f"{owner}.defend", p["id"], prompts.DEFEND,
                            task + "\n\nTranscript:\n" + "\n".join(transcript), DEFEND_SCHEMA,
                            tier=state["tier"])
