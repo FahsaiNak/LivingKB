@@ -42,6 +42,33 @@ def missing_required(fn, args):
     return [name for name in required if name not in args]
 
 
+# Where an abstract starts inside the Title section of papers whose abstract has no heading.
+ABSTRACT_START = re.compile(r'(?im)^[#*_>\s]*(abstract|summary|background)\b[\s*_.:]*')
+
+
+def _name_words(name):
+    """Section-name words without a plural 's' ('Conclusions' ~ 'conclusion')."""
+    return {w[:-1] if len(w) > 3 and w.endswith('s') else w for w in normalize(name).split()}
+
+
+def _resolve_section(sections, name):
+    """Body of the section an agent most likely meant by a name the paper does not use, or None.
+
+    'Abstract' resolves to the abstract inside the Title section when the paper has no abstract
+    heading; otherwise a name resolves to the one section whose name contains all its words
+    ('METHODS' -> 'MATERIALS AND METHODS', 'Conclusion' -> 'CONCLUSIONS'). Ambiguous or unknown
+    names stay unresolved, so the caller reports the section list."""
+    wanted = _name_words(name)
+    if not wanted:
+        return None
+    if wanted == {'abstract'} and 'Title' in sections:
+        title = sections['Title']
+        match = ABSTRACT_START.search(title)
+        return title[match.start():].lstrip() if match else title
+    candidates = [k for k in sections if wanted <= _name_words(k)]
+    return sections[candidates[0]] if len(candidates) == 1 else None
+
+
 class ToolBox:
     def __init__(self, paper, agent, attempt, fixtures=None, backend=None, ctx=None, tier='small'):
         self.paper, self.agent, self.attempt = paper, agent, attempt
@@ -134,10 +161,18 @@ class ToolBox:
         return list(self.paper["sections"].keys())
 
     def _t_read_section(self, name):
-        for k, v in self.paper["sections"].items():
+        sections = self.paper["sections"]
+        for k, v in sections.items():
             if normalize(k) == normalize(name):
                 return v[:3000]
-        return {"error": f"no section '{name}'", "sections": list(self.paper["sections"])}
+        # Agents ask for the conventional names first ('Abstract', 'METHODS'); resolve those to the
+        # paper's own section instead of failing (the most common tool error in the v8 audit).
+        body = _resolve_section(sections, name)
+        if body is not None:
+            return body[:3000]
+        return {"error": f"no section '{name}'; use one of the listed section names exactly. Tables and "
+                         "figures are inside sections, not sections of their own.",
+                "sections": list(sections)}
 
     def _t_read_required_context(self, fields=None, offset=0):
         """Ranked evidence candidates per required field (see core/field_search.py).
@@ -162,13 +197,26 @@ class ToolBox:
         return {'paper': {k: self.paper['meta'][k] for k in ('doi', 'title')}, 'snippets': snippets}
 
     def _t_search_paper(self, query):
-        words = [w for w in normalize(query).split() if len(w) > 2]
-        hits = []
+        words = list(dict.fromkeys(w for w in normalize(query).split() if len(w) > 2))
+        hits, partial = [], []
         for sec, body in self.paper["sections"].items():
             for sent in re.split(r"(?<=[.!?])\s+", body):
-                if words and all(w in normalize(sent) for w in words):
+                text = normalize(sent)
+                found = sum(w in text for w in words)
+                if words and found == len(words):
                     hits.append({"section": sec, "sentence": sent.strip()})
-        return hits[:8] or {"error": "no match; try fewer or different words"}
+                elif found >= max(2, (len(words) + 1) // 2):
+                    partial.append((-found, len(partial), {"section": sec, "sentence": sent.strip()}))
+        if hits:
+            return hits[:8]
+        # Queries are often field names or task phrases ('IndivID TimeDays Biomarker') that no
+        # sentence contains in full: fall back to the sentences sharing the most query words.
+        if partial:
+            return {"note": "no sentence contains every word; these share the most words with the query. "
+                            "Search with words the paper itself would use.",
+                    "partial_matches": [item for _, _, item in sorted(partial, key=lambda x: x[:2])[:8]]}
+        return {"error": "no match; search with words the paper itself would use (e.g. 'serial samples', "
+                         "'viral load', 'days after'), not field names, and fewer of them"}
 
     def _t_find_data_links(self):
         out = []

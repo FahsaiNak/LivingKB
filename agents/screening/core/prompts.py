@@ -107,7 +107,10 @@ OWNER_STEP = {
 You are the Reader-Extractor. You own: in_domain, empirical, granularity, the
 Necessary fields. Use the tools to read the paper section by section
 (start with Methods). Each turn, pick ONE action. Choose "finish" when you have an
-exact sentence for each of your facts.""",
+exact sentence for each of your facts.
+search_paper finds sentences containing your words: search with a few words the paper
+itself would use (e.g. "serial samples", "days after", "viral load"), never with field
+names such as IndivID, TimeDays or BiomarkerQuantity.""",
     "locator": f"""{KB_CONTEXT}
 
 {FACT_GUIDE}
