@@ -2287,7 +2287,7 @@
     },
     "trajectories": {
       "type": "array",
-      "description": "Per ReAct run: every step the model chose (tool call, blocked repeat, finish) and why the loop stopped.",
+      "description": "Per ReAct run: every step the model chose (tool call, blocked repeat, repeat answered from working memory, finish) and why the loop stopped.",
       "items": {
         "type": "object",
         "required": [
@@ -2318,6 +2318,7 @@
                   "enum": [
                     "call",
                     "repeat_blocked",
+                    "repeat_served",
                     "finish"
                   ]
                 }

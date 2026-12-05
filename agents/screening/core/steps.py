@@ -14,6 +14,7 @@ from pathlib import Path
 
 from . import prompts
 from . import recovery
+from . import working_memory
 from .kb import enabled as kb_enabled, creation_coverage
 from .data_access import assess_access
 from .vocabulary import SCHEMA_PATH, VOCABULARY, accepted_mappings
@@ -145,30 +146,45 @@ def planner(state, ctx):
     return upd
 
 
-def _react(ctx, p, owner, role, system, task, box, max_steps, tier):
-    """Minimal ReAct loop: one tool call per turn until 'finish' (or a cap / repeat)."""
+# Repeats answered from working memory that do not use up a step, per loop; later ones do,
+# so a model that keeps asking for stored results still reaches its step cap.
+FREE_SERVED_REPEATS = 2
+
+
+def _react(ctx, p, owner, role, system, task, box, max_steps, tier, prior=None):
+    """Minimal ReAct loop: one tool call per turn until 'finish' (or a cap / repeat).
+
+    prior: {(tool, args): entry} of the owner's earlier calls (working_memory.prior_calls).
+    A call matching one of those, or an earlier call of this loop, is not run again: the
+    stored result is shown instead and its id stays citable (box.served)."""
     signatures = [f"{name}{inspect.signature(getattr(box, f'_t_{name}'))}"
                   for name in ROLE_TOOLS[owner]]
     system += ("\n\nAvailable tools and exact argument names:\n" + "\n".join(signatures)
                + '\nPut arguments in "args" using exactly those names. No-argument tools and finish use {}.')
     transcript, last, repeats = [], None, 0
+    known = dict(prior or {})
+    box.served = []
     # Every step the model takes, including blocked repeats that never reach the tool_log,
     # so tool-use quality can be audited per agent run (see trajectory_audit.py).
     trajectory = {"agent": owner, "role": role, "attempt": str(box.attempt),
                   "max_steps": max_steps, "steps": [], "stop": "max_steps"}
     box.trajectory = trajectory
-    for i in range(max_steps):
+    spent, free, i = 0, 0, 0
+    while spent < max_steps:
+        i += 1
         user = task + ("\n\nTranscript so far:\n" + "\n".join(transcript) if transcript else "")
         step = ctx.llm.complete(f"{role}.step", p["id"], system, user,
                                 step_schema(ROLE_TOOLS[owner]), tier=tier)
         action, args = step["action"], step.get("args") or {}
         if action == "finish":
-            trajectory["steps"].append({"step": i + 1, "action": "finish", "outcome": "finish"})
+            trajectory["steps"].append({"step": i, "action": "finish", "outcome": "finish"})
             trajectory["stop"] = "finish"
             break
-        if (action, json.dumps(args, sort_keys=True)) == last:  # ReAct loop guard
+        key = working_memory.call_key(action, args)
+        if key == last:  # ReAct loop guard
+            spent += 1
             repeats += 1
-            trajectory["steps"].append({"step": i + 1, "action": action, "args": args,
+            trajectory["steps"].append({"step": i, "action": action, "args": args,
                                         "outcome": "repeat_blocked"})
             transcript.append(f"(note) You already called {action} with these arguments. "
                               "Choose a different action or finish.")
@@ -176,9 +192,25 @@ def _react(ctx, p, owner, role, system, task, box, max_steps, tier):
                 trajectory["stop"] = "repeat_guard"
                 break
             continue
-        last = (action, json.dumps(args, sort_keys=True))
+        last = key
+        if key in known:  # repeat protection: answer from working memory
+            stored = known[key]
+            if free < FREE_SERVED_REPEATS:
+                free += 1
+            else:
+                spent += 1
+            if stored["id"] not in box.served and stored not in box.calls:
+                box.served.append(stored["id"])
+            trajectory["steps"].append({"step": i, "action": action, "args": args,
+                                        "outcome": "repeat_served", "call_id": stored["id"]})
+            transcript.append(f"(memory) This exact call was already made as [{stored['id']}]; it was not run "
+                              "again. Stored result: " + _fmt_tool(stored)
+                              + "\nCite that id if it helps; otherwise choose an action you have not taken.")
+            continue
+        spent += 1
         entry = box.call(action, args)
-        trajectory["steps"].append({"step": i + 1, "action": action, "args": args, "outcome": "call",
+        known[key] = entry
+        trajectory["steps"].append({"step": i, "action": action, "args": args, "outcome": "call",
                                     "call_id": entry["id"],
                                     "error": isinstance(entry["result"], dict) and "error" in entry["result"]})
         transcript.append(_fmt_tool(entry))
@@ -230,10 +262,17 @@ def owner_step(state, ctx, owner):
         task += "\nUse a targeted tool action to resolve each gap. Reuse existing evidence when sufficient; do not repeat broad searches."
     if state["reflections"]:
         task += "\nLessons from earlier attempts: " + " | ".join(state["reflections"][-3:])
+    prior = None
+    if attempts:
+        memory_note = working_memory.summary(state, owner)
+        if memory_note:
+            task += "\n" + memory_note
+        prior = working_memory.prior_calls(state["tool_log"], owner)
     transcript = _react(ctx, p, owner, owner, prompts.OWNER_STEP[owner], task, box,
-                        ctx.cfg.max_react_steps, state["tier"])
+                        ctx.cfg.max_react_steps, state["tier"], prior=prior)
     schema = deepcopy(owner_schema(owner))
     tool_ids = [entry["id"] for entry in box.calls if valid_tool_ref(entry["id"], box.calls)]
+    tool_ids += [ref for ref in box.served if valid_tool_ref(ref, state["tool_log"])]
     if tool_ids:
         for fact in schema["properties"]["facts"]["properties"].values():
             fact["properties"]["evidence"]["items"]["properties"]["tool_call_id"]["enum"] = tool_ids
@@ -630,7 +669,8 @@ def defend(state, ctx, owner):
             + "\n\nYOUR CURRENT FACTS:\n"
             + json.dumps({f: state["facts"][f] for f in mine}, indent=1))
     transcript = _react(ctx, p, owner, f"{owner}.defend", prompts.DEFEND, task, box,
-                        ctx.cfg.defend_steps, state["tier"])
+                        ctx.cfg.defend_steps, state["tier"],
+                        prior=working_memory.prior_calls(state["tool_log"], owner))
     out = ctx.llm.complete(f"{owner}.defend", p["id"], prompts.DEFEND,
                            task + "\n\nTranscript:\n" + "\n".join(transcript), DEFEND_SCHEMA,
                            tier=state["tier"])
