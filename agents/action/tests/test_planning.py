@@ -471,3 +471,67 @@ def test_target_codes_map_only_when_they_contain_a_named_target():
     assert mapping == {'ct_value': 'ct_value', 'ct_n_gene': 'N', 'ct_s_gene': 'S'}
     assert quote.startswith('ORF1ab, N, and S gene')
     assert target_names(['Dry', 'VTM'], paper) == ({}, '')
+
+
+def test_constant_is_recovered_to_the_value_its_quote_supports():
+    """A mis-stated semantic constant is corrected to the single canonical value its own quote
+    names (the dengue failure), instead of being rejected for inventing a value."""
+    from agent.ingestion_models import FieldBinding
+    from agent.planning import _recover_constants_from_quotes
+    fields = {'Units': FieldBinding(value='log10(copies/mL)',
+                                    quote='viral RNA load was quantified in genome equivalents per ml of plasma')}
+    _recover_constants_from_quotes(fields)
+    assert fields['Units'].value == 'copies/mL'
+
+
+def test_recovery_leaves_a_supported_value_and_a_column_binding_untouched():
+    from agent.ingestion_models import FieldBinding
+    from agent.planning import _recover_constants_from_quotes
+    fields = {'AssayType': FieldBinding(value='RT-qPCR', quote='Ct values from RT-qPCR'),
+              'SampleSource': FieldBinding(column='specimen', quote='')}
+    _recover_constants_from_quotes(fields)
+    assert fields['AssayType'].value == 'RT-qPCR'          # already supported: unchanged
+    assert fields['SampleSource'].column == 'specimen' and fields['SampleSource'].value is None
+
+
+def test_recovery_does_not_guess_when_the_quote_is_ambiguous():
+    """When a quote names more than one canonical value for a field, recovery leaves the binding
+    for the model/verifier rather than guessing (the jcm paper's 'saliva and nasal swabs')."""
+    from agent.evidence import canonical_from_quote
+    from agent.ingestion_models import FieldBinding
+    from agent.planning import _recover_constants_from_quotes
+    quote = 'paired saliva samples and nasal swabs were collected daily'
+    assert canonical_from_quote('SampleSource', quote) is None
+    # An unrecoverable, unsupported value is left as-is (validation still flags it, with a hint).
+    fields = {'SampleSource': FieldBinding(value='milk', quote=quote)}
+    _recover_constants_from_quotes(fields)
+    assert fields['SampleSource'].value == 'milk'
+
+
+def test_constant_recovery_runs_twice_so_a_recoverable_value_is_fixed_once():
+    """Recovery is idempotent: applying it twice (as assemble does, before and after merging the
+    screened/Mapper contract bindings) yields the same corrected value."""
+    from agent.ingestion_models import FieldBinding
+    from agent.planning import _recover_constants_from_quotes
+    fields = {'Units': FieldBinding(value='log10(copies/mL)',
+                                    quote='viraemia reported as copies per mL of plasma')}
+    _recover_constants_from_quotes(fields)
+    _recover_constants_from_quotes(fields)
+    assert fields['Units'].value == 'copies/mL'
+
+
+def test_lenient_does_not_demote_a_real_specimen_contradiction():
+    """Under lenient extraction a SOFT specimen note is demoted, but a wrong-column / mixed-column /
+    code-in-SampleSource objection stays an error (it would corrupt the KB). PLATCOV + cows regression."""
+    from agent.models import VerificationResult
+    from maintain_graph import downgrade_restated_errors
+    real = VerificationResult(approved=False, errors=[
+        'SampleSource is incorrectly bound to the raw Site column, which conflicts with the paper',
+        'the binding claims a single uniform sample source while the data show multiple distinct sample types'])
+    out = downgrade_restated_errors(real, [], lenient=True)
+    assert out.errors == real.errors and out.approved is False   # both still block
+
+    soft = VerificationResult(approved=False, errors=[
+        'the SampleSource quote names the measurement rather than the specimen site'])
+    out2 = downgrade_restated_errors(soft, [], lenient=True)
+    assert out2.errors == [] and any('restated by the verifier' in w for w in out2.warnings)

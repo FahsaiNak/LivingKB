@@ -96,9 +96,10 @@ def test_reports_index_resolves_to_the_nested_reports_path_before_the_overlay_ex
     assert rod.reports_index(run) == run / "reports" / "paper_status_index.json"
 
 
-def test_second_pass_reset_requeues_applied_and_failed_papers(tmp_path):
-    # Simulate the pass-1 overlay the action agent writes (nested), then the pass-2 reset: applied
-    # papers (with per-stream entries) and failed papers both return to `screened`, re-queuing them.
+def test_reset_statuses_default_clears_every_action_outcome(tmp_path):
+    # The default (no `statuses` argument) resets EVERY resettable action outcome -- applied papers
+    # (with per-stream entries) and failed papers alike -- back to `screened`. This is the fresh-run
+    # reset used before pass 1.
     run = tmp_path / "run"
     (run / "reports").mkdir(parents=True)
     overlay = rod.reports_index(run)   # resolves to the nested path even though it does not exist yet
@@ -113,6 +114,31 @@ def test_second_pass_reset_requeues_applied_and_failed_papers(tmp_path):
     assert after["10.1/a"]["processing_status"] == "screened" and "streams" not in after["10.1/a"]
     assert after["10.1/b"]["processing_status"] == "screened"
     assert after["10.1/c"]["processing_status"] == "invalid"   # a screening status is left alone
+
+
+def test_second_pass_reset_requeues_only_failed_papers(tmp_path):
+    # The second pass retries ONLY the papers that failed pass 1. Passing statuses={"kb_agent_failed"}
+    # resets just those to `screened`; every successful outcome (applied, no-change, review-pending)
+    # is left in place so a later `--all` does not re-run it. This is what --second-pass does now.
+    run = tmp_path / "run"
+    (run / "reports").mkdir(parents=True)
+    overlay = rod.reports_index(run)
+    overlay.write_text(json.dumps({
+        "10.1/a": {"doi": "10.1/a", "paper_id": "pa", "processing_status": "kb_updated",
+                   "kb_thread_id": "t1", "streams": {"sid1": {"processing_status": "kb_updated"}}},
+        "10.1/b": {"doi": "10.1/b", "paper_id": "pb", "processing_status": "kb_agent_failed"},
+        "10.1/c": {"doi": "10.1/c", "paper_id": "pc", "processing_status": "kb_no_change"},
+        "10.1/d": {"doi": "10.1/d", "paper_id": "pd", "processing_status": "kb_review_pending"},
+        "10.1/e": {"doi": "10.1/e", "paper_id": "pe", "processing_status": "invalid"},
+    }))
+    assert rod.reset_statuses(overlay, statuses={"kb_agent_failed"}) == 1
+    after = json.loads(overlay.read_text())
+    assert after["10.1/b"]["processing_status"] == "screened"     # the failed paper is re-queued
+    assert after["10.1/a"]["processing_status"] == "kb_updated"   # applied: kept, not re-run
+    assert "streams" in after["10.1/a"]                           # its artifacts are preserved
+    assert after["10.1/c"]["processing_status"] == "kb_no_change"
+    assert after["10.1/d"]["processing_status"] == "kb_review_pending"
+    assert after["10.1/e"]["processing_status"] == "invalid"
 
 
 def test_final_summary_prefers_the_better_of_pass1_and_pass2(tmp_path):
@@ -219,6 +245,28 @@ def test_final_summary_with_no_prior_overlay_uses_the_single_overlay(tmp_path):
         "10.1/a": {"doi": "10.1/a", "paper_id": "pa", "processing_status": "kb_updated"}}))
     total, status_map = rod.action_statuses(run)   # no prior_overlays
     assert total == 1 and status_map["pa"] == "kb_updated"
+
+
+def test_load_token_usage_sums_streams_per_paper_and_overall(tmp_path):
+    log = tmp_path / "tok.jsonl"
+    log.write_text("\n".join([
+        json.dumps({"doi": "10.1/a", "input_tokens": 100, "output_tokens": 20,
+                    "total_tokens": 120, "model_calls": 3}),
+        json.dumps({"doi": "10.1/a", "input_tokens": 40, "output_tokens": 10,
+                    "total_tokens": 50, "model_calls": 1}),   # a second stream of the same paper
+        json.dumps({"doi": "10.1/b", "input_tokens": 200, "output_tokens": 50,
+                    "total_tokens": 250, "model_calls": 5}),
+        "", "not-json",   # blank and malformed lines are skipped, not fatal
+    ]))
+    per_paper, totals = rod.load_token_usage(log)
+    assert per_paper["10.1/a"] == {"input_tokens": 140, "output_tokens": 30,
+                                   "total_tokens": 170, "model_calls": 4, "runs": 2}
+    assert totals["total_tokens"] == 420 and totals["runs"] == 3 and totals["model_calls"] == 9
+
+
+def test_load_token_usage_is_empty_without_a_log(tmp_path):
+    per_paper, totals = rod.load_token_usage(tmp_path / "missing.jsonl")
+    assert per_paper == {} and totals["total_tokens"] == 0
 
 
 def test_falls_back_to_summary_json_when_index_csv_absent(tmp_path):

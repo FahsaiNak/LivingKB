@@ -21,6 +21,11 @@ def canonical_value(field, value):
     return vocabulary.canonical_value(field, value, aliases())
 
 
+def canonical_from_quote(field, quote, bound=None):
+    """The one canonical value the quote supports for this field, or None (none or ambiguous)."""
+    return vocabulary.canonical_from_quote(field, quote, aliases(), bound=bound)
+
+
 def semantic_options(paper, source=None, review=None):
     """Candidate normalizations backed by exact text, not inferred table values."""
     options = {}

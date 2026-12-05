@@ -50,6 +50,21 @@ def test_context_lists_tool_ids(screening_dir):
     assert "[locator-0-1]" in ctx and "label: DE" in ctx
 
 
+def test_prior_failure_is_surfaced_for_an_informed_retry(screening_dir):
+    """A `prior_failure` recorded on the overlay (by the second-pass reset) reaches the Intake, so
+    run_maintenance can feed the pass-1 failure reasons into the retry prompt."""
+    overlay = screening_dir / "outputs" / "paper_status_index.json"
+    index = json.loads(overlay.read_text())
+    index["10.0000/p1"]["prior_failure"] = ["Duplicate or conflicting measurement identity; 36 keys"]
+    overlay.write_text(json.dumps(index))
+    item = intake.load_intake(screening_dir, "10.0000/p1")
+    assert item.prior_failure == ["Duplicate or conflicting measurement identity; 36 keys"]
+
+
+def test_prior_failure_absent_leaves_it_none(screening_dir):
+    assert intake.load_intake(screening_dir, "10.0000/p2").prior_failure is None
+
+
 # ------------------------------------------------------------ Screened paper output envelope tests
 FIXTURES_OUTPUTS = Path(__file__).parent / "fixtures" / "screening_outputs"
 

@@ -143,6 +143,25 @@ def num_ctx() -> int:
     return int(os.environ.get("KB_NUM_CTX", runtime.load()["action"]["num_ctx"]))
 
 
+def paper_excerpt_chars(default: int = 8000) -> int:
+    """Character budget for the bounded paper excerpt shown to the proposer and verifier. A larger
+    budget lets them read more of the paper (find the right quote, time anchor and cohort sentence),
+    at the cost of more input tokens. Scales with the context window so a bigger num_ctx actually
+    pulls in more source text; capped so it never dominates the window. Override with
+    KB_PAPER_EXCERPT_CHARS or config action.paper_excerpt_chars."""
+    env = os.environ.get("KB_PAPER_EXCERPT_CHARS")
+    if env is not None:
+        try:
+            return max(1000, int(env))
+        except ValueError:
+            pass
+    configured = runtime.load()["action"].get("paper_excerpt_chars")
+    if configured:
+        return max(1000, int(configured))
+    # ~3.5 chars/token; use up to half the context window for the paper excerpt, floored at `default`.
+    return max(default, int(num_ctx() * 3.5 * 0.5))
+
+
 def max_rows_per_target() -> int:
     return int(os.environ.get("KB_MAX_ROWS_PER_TARGET", runtime.load()["action"]["max_rows_per_target"]))
 

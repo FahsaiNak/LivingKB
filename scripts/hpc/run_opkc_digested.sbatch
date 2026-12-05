@@ -29,9 +29,9 @@
 #                 pending for human review (default: 1)
 #   KEEP_KB       1 = do NOT empty the working KB first (diff reflects its full contents)  (default: 0)
 #   IN_PLACE      1 = act on SOURCE directly instead of copying it to a fresh run dir     (default: 0)
-#   SECOND_PASS   1 = after pass 1, run a second, more thorough action pass over the same screener
-#                 output: retries the papers that failed and extracts the additional verified source
-#                 tables surfaced in pass 1 (--retry-failed --all-streams), adding to the same KB
+#   SECOND_PASS   1 = after pass 1, run a second action pass that retries ONLY the papers that
+#                 failed in pass 1, processing each paper once (--retry-failed, no --all-streams);
+#                 successful pass-1 outcomes are kept and not re-run, adding to the same KB
 #                 (default: 0)
 #   LENIENT_EXTRACTION   1 = demote policy-level extraction blocks (output-unit representation,
 #                 cross-publication cohort lineage, pooled-source readiness) to reviewer warnings so a
@@ -64,7 +64,7 @@
 #SBATCH --ntasks=4
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
-#SBATCH --time=02:00:00
+#SBATCH --time=12:00:00
 #SBATCH --output=/scratch/alpine/rala5772/LivingKB/outputs/slurm-%x-%j.out
 
 set -euo pipefail
@@ -79,7 +79,7 @@ AUTO_RECRUIT=${AUTO_RECRUIT:-1}
 AUTO_APPROVE=${AUTO_APPROVE:-1}
 KEEP_KB=${KEEP_KB:-0}
 IN_PLACE=${IN_PLACE:-0}
-SECOND_PASS=${SECOND_PASS:-0}
+SECOND_PASS=${SECOND_PASS:-1}
 BASELINE=${BASELINE:-$REPO/KB/opkc-og/combined_cleaned_data_published.csv}
 EXTRA_ARGS=${EXTRA_ARGS:-}
 

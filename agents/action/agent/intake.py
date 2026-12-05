@@ -94,6 +94,9 @@ class Intake:
     handoff: dict | None = None
     source_verified: bool = False
     paper_source_path: str | None = None
+    # Concrete reasons a previous action attempt on this paper failed, preserved in the overlay
+    # (prior_failure) across a retry reset. Fed to the agent so an informed retry addresses them.
+    prior_failure: list | None = None
 
     @property
     def doi(self) -> str | None:
@@ -518,8 +521,9 @@ def load_intake(screening_dir, key=None, allow_demo=False, retry_failed=False, s
     if text is None:
         text = synthesize_paper_text(record)
 
+    prior_failure = entry.get("prior_failure") if isinstance(entry.get("prior_failure"), list) else None
     return Intake(matched_key, record, text, record_path, envelope, data_acquisition, preparation,
-                  bundle, source_verified, paper_source_path)
+                  bundle, source_verified, paper_source_path, prior_failure=prior_failure)
 
 
 def mark_status(screening_dir, key, record_id, status, stream=None, **extra):

@@ -135,8 +135,16 @@ def agent_node(state: AgentState):
     if not messages:
         context = _screening_text(state)
         known = planning.build_context(state)
+        prior_failure = state.get('prior_failure') or []
+        prior_failure_note = (
+            "A PREVIOUS ATTEMPT ON THIS PAPER FAILED for these reasons; focus your tool use on "
+            "resolving them (e.g. find the right specimen/species evidence, the correct measurement "
+            "or identifier column, or the time anchor):\n"
+            + "\n".join(f"  - {r}" for r in prior_failure) + "\n\n"
+        ) if prior_failure else ""
         prompt = (
-            f"SOURCE PAPER EXCERPTS (complete source retained for search and validation)\n{source_view(state['paper_text'])}\n\n"
+            f"SOURCE PAPER EXCERPTS (complete source retained for search and validation)\n{source_view(state['paper_text'],limit=settings.paper_excerpt_chars())}\n\n"
+            + prior_failure_note
             + (f"{SCREENING_NOTE}\n{context}\n\n" if context else "")
             + "KNOWN INPUTS (code-inspected target/schema and verified source mappings):\n"
             + json.dumps(known) + "\nUse tools only for unresolved evidence. Do not directly modify the database.\n"
@@ -203,11 +211,18 @@ def proposal_node(state: AgentState):
         prior=previous_view['extraction_plan']
         prior.pop('source_context',None)
         prior['fields']={name:{k:v for k,v in binding.items() if k not in {'quote'}} for name,binding in prior.get('fields',{}).items()}
+    prior_failure = state.get('prior_failure') or []
+    prior_failure_block = (
+        "\nWHY A PREVIOUS ATTEMPT ON THIS PAPER FAILED (an earlier run produced an invalid proposal "
+        "for exactly these reasons; your decision MUST resolve every one of them -- do not repeat the "
+        "same binding, column, specimen, time anchor or identity choice that caused them):\n"
+        + "\n".join(f"  - {r}" for r in prior_failure) + "\n"
+    ) if prior_failure else ""
     prompt = f"""Produce the structured action decision under this contract:
 {contract}
-
+{prior_failure_block}
 SOURCE PAPER EXCERPTS (exact source text; use search_paper for missing context)
-{source_view(state['paper_text'],limit=6000)}
+{source_view(state['paper_text'],limit=settings.paper_excerpt_chars())}
 
 {SCREENING_NOTE}
 {_screening_text(state)}
@@ -630,15 +645,24 @@ def _restates(item, warned_words, warned_topics):
     return bool(topics) and topics <= warned_topics
 
 
-# Under lenient extraction, a verifier objection about how a semantic constant (specimen / host
-# species) is interpreted relative to the raw table is a scientific-interpretation dispute, not a
-# data-corruption finding; the deterministic extraction checks already block a constant that
-# genuinely contradicts a varying raw column. Such an objection is demoted to a reviewer warning so
-# the human still sees it on the auto-approved proposal. Wrong column bindings, contradicted units/
-# pathogen constants, duplicate identities and the like are NOT matched here and still block.
+# Under lenient extraction, a SOFT verifier objection about how a semantic constant (specimen / host
+# species) is interpreted -- e.g. its quote names the measurement rather than the species, or the
+# wording is less specific than the paper -- is a scientific-interpretation note, not a
+# data-corruption finding, and is demoted to a reviewer warning. The topic must be specimen/species.
 _LENIENT_VERIFIER = re.compile(
     r"(?i)\b(?:samplesource|indivspecies)\b|sample[ -]?source|"
     r"(?:specimen|sample|host|species)[^.]{0,60}\b(?:source|quote|identif\w*|state\w*|support\w*)")
+
+# A specimen/species objection is NOT demoted when it reports a real data contradiction: a field
+# bound to the WRONG column, a constant that disagrees with a MIXED/varying raw column, or values
+# that plainly are not a specimen (a site/trial code in SampleSource). These corrupt the KB and must
+# still block even under lenient extraction. (PLATCOV: SampleSource='Site' holding 'th001'; cows
+# 08166-6: constant 'milk' over a Blood/NS/OPS/Saliva column.)
+_BLOCKING_SPECIMEN = re.compile(
+    r"(?i)incorrectly bound|wrong column|bound to the (?:raw )?\S+ column|mislabel|"
+    r"multiple (?:distinct )?(?:sample|specimen) types|mixed (?:sample|specimen)|"
+    r"heterogeneous|contradict|conflicts? with|cannot be justified for all rows|"
+    r"not (?:a|an|the) (?:specimen|anatomical|sample source)|internal (?:sample )?identifier")
 
 
 def downgrade_restated_errors(result, report_warnings, lenient=None):
@@ -654,15 +678,20 @@ def downgrade_restated_errors(result, report_warnings, lenient=None):
         lenient = settings.lenient_extraction()
     warned_words = [set(_SIGNIFICANT.findall(w.casefold())) for w in report_warnings]
     warned_topics = set().union(*(_topics(w) for w in report_warnings)) if report_warnings else set()
+    def _lenient_demote(text):
+        # A specimen/species interpretation note is demoted, but NEVER a real contradiction / wrong
+        # column / non-specimen value: those corrupt the KB and must keep blocking.
+        return (lenient and _LENIENT_VERIFIER.search(text) and not _BLOCKING_SPECIMEN.search(text))
+
     keep, moved = [], []
     for error in result.errors:
         restated = (_restates(error, warned_words, warned_topics) or _APPROVED_DECISION.search(error)
-                    or (lenient and _LENIENT_VERIFIER.search(error)))
+                    or _lenient_demote(error))
         (moved if restated else keep).append(error)
     if not moved:
         if (not result.approved and not result.errors and result.warnings
                 and all(_restates(w, warned_words, warned_topics) or _APPROVED_DECISION.search(w)
-                        or (lenient and _LENIENT_VERIFIER.search(w)) for w in result.warnings)):
+                        or _lenient_demote(w) for w in result.warnings)):
             return result.model_copy(update={'approved': True, 'warnings': result.warnings +
                                              ['(verifier withheld approval citing only decisions the report already flags)']})
         return result

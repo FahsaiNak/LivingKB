@@ -273,13 +273,28 @@ def _mapper_complete():
     if os.environ.get('KB_MAPPER', 'on').lower() in ('off', '0', 'false'):
         return None
     from langchain_core.messages import HumanMessage, SystemMessage
+    from langchain_core.exceptions import OutputParserException
+    from pydantic import ValidationError
     from agent import llm as llm_module
     from agents.common.interpretation import model_context_schema
     chat = llm_module.make_chat_model('mapper')
+    _NUDGE = ('\n\nYour previous reply was not valid JSON for the schema. Reply with ONE JSON object '
+              'that matches the schema exactly: no prose, no markdown fences, all required fields.')
     def complete(system, user, schema=None):
         model = llm_module.structured(chat, schema or model_context_schema(), 'mapper')
-        out = model.invoke([SystemMessage(system), HumanMessage(user)])
-        return out if isinstance(out, dict) else out.model_dump()
+        # A local qwen3 model occasionally emits prose or a truncated object that the structured
+        # parser rejects (OutputParserException). Retry with an explicit nudge, then give up by
+        # returning None rather than raising: the Mapper tolerates None (complete(...) or {}) and
+        # keeps whatever deterministic repair it already made, instead of losing the whole amendment.
+        for attempt in range(3):
+            try:
+                out = model.invoke([SystemMessage(system), HumanMessage(user + (_NUDGE if attempt else ''))])
+            except (OutputParserException, ValidationError):
+                continue
+            if out is None:
+                continue
+            return out if isinstance(out, dict) else out.model_dump()
+        return None
     return complete
 
 
@@ -623,6 +638,34 @@ def _assay_follows_measurement(fields, source_context, context):
         fields['AssayType'] = FieldBinding(value=pcr['value'], quote=pcr['quote'], evidence_scope='selected_source')
 
 
+# Semantic fields whose constant value must be stated verbatim (or by a schema alias) in its quote.
+# When the model names a value its own quote does not support but the quote DOES name exactly one
+# valid canonical value, snap to the evidenced value instead of failing: this yields the correct
+# row the paper actually states (e.g. Units='copies/mL' with a 'genome equivalents per ml' quote ->
+# the canonical copies/mL the quote names; AssayType mis-worded -> the assay the quote names).
+_RECOVERABLE_CONSTANT_FIELDS = ('Units', 'Biomarker', 'AssayType', 'IndivSpecies', 'Pathogen', 'SampleSource')
+
+
+def _recover_constants_from_quotes(fields):
+    """Correct a mis-stated semantic constant to the single canonical value its quote supports.
+
+    Only acts on constant bindings (value set, no column) whose current value is NOT supported by
+    the quote; leaves a value the quote already supports, and leaves an ambiguous quote (several
+    canonical values present) untouched so the model/verifier still resolves it. In-place."""
+    from agent.evidence import supporting_term, canonical_value, canonical_from_quote
+    bound = {f: canonical_value(f, b.value) for f, b in fields.items() if b.value is not None}
+    for name in _RECOVERABLE_CONSTANT_FIELDS:
+        binding = fields.get(name)
+        if binding is None or binding.column is not None or binding.value is None or not binding.quote:
+            continue
+        if supporting_term(name, canonical_value(name, binding.value), binding.quote, bound=bound):
+            continue   # the quote already supports the stated value
+        recovered = canonical_from_quote(name, binding.quote, bound=bound)
+        if recovered and canonical_value(name, binding.value) != recovered:
+            fields[name] = binding.model_copy(update={'value': recovered})
+            bound[name] = recovered
+
+
 def assemble(decision, context):
     """Translate a narrow model decision into the existing proposal contract."""
     from agent.models import Evidence, KBChangeProposal, RowTarget
@@ -681,6 +724,7 @@ def assemble(decision, context):
     if duplicate:
         raise ValueError('optional_fields: must not override semantic_fields: ' + ', '.join(sorted(duplicate)))
     fields.update(optional_fields)
+    _recover_constants_from_quotes(fields)
     if choice.quantity_transform!='identity' or (choice.quantity_scale,choice.quantity_offset)!=('1','0'):
         raw=(source['fixed_fields'].get('BiomarkerQuantity') or {}).get('column')
         if not raw:raise ValueError('Wide quantity transforms need a reviewed stream mapping; preserve raw values')
@@ -694,6 +738,10 @@ def assemble(decision, context):
             if name!='Units' and name in fields and binding.get('value') is not None and fields[name].value is not None and canonical_value(name,binding['value'])!=canonical_value(name,fields[name].value):
                 raise ValueError(f'fields.{name}: contradicts the screened source contract; request a targeted source-mapping amendment')
             fields.setdefault(name,FieldBinding(**{k:v for k,v in binding.items() if k in {'value','column','quote'}},evidence_scope=binding['scope']))
+        # Constants merged from the screened/Mapper contract can also mis-state a value their quote does
+        # not support (elife.92606: Units 'log10(copies/mL)' from a 'copies per mL' quote). Correct them
+        # to the value the evidence names, so a sound extraction reaches approval instead of failing.
+        _recover_constants_from_quotes(fields)
     elif getattr(type(choice),'_requires_source_context',False) or choice.cohort:
         source_context={'cohort':choice.cohort,'cohort_quote':choice.cohort_quote,'origin':choice.source_origin,
             'source_doi':choice.source_doi,'raw_scale':choice.raw_scale,'raw_units':choice.raw_units,'issues':[],**time,

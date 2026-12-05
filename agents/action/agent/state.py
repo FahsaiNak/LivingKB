@@ -74,6 +74,10 @@ class AgentState(TypedDict, total=False):
     # no-op no_action so auto-approve records acceptance without any KB write.
     accept_unactionable: bool
 
+    # Concrete reasons a PREVIOUS action attempt on this paper failed (from the retry overlay), fed
+    # to the proposer/explorer so an informed retry addresses them instead of repeating the error.
+    prior_failure: list[str]
+
     # Final state
     status: str
     failure: list[str]

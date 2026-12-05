@@ -90,6 +90,18 @@ def parse_source_date(text):
     raise ValueError(f'Unrecognised source date {raw!r}; use ISO (YYYY-MM-DD) or M/D/Y')
 
 
+def _is_source_date(text) -> bool:
+    """True when `text` parses as a calendar date (not a plain number)."""
+    raw = str(text or '').strip()
+    if not raw or re.fullmatch(r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)', raw):
+        return False   # a bare number is a day offset, not a date
+    try:
+        parse_source_date(raw)
+        return True
+    except ValueError:
+        return False
+
+
 # Same-time repeats are kept (numbered) unless they are most of the rows, which suggests a mapping error.
 MAX_REPEAT_SHARE = 0.5
 # Fields whose table codes may be mapped to the names the paper states (e.g. a gene-target code -> 'N').
@@ -135,19 +147,67 @@ def _quote(quote, paper):
 # Columns that label replicate samples within one time point.
 REPLICATE_COLUMNS = {'replicate', 'replicateid', 'rep', 'duplicate'}
 REPLICATE_SHARE = 0.95
+# A general distinguishing column must have few distinct values relative to its rows (a label like
+# udder-quarter / gene-target / pool-replicate), not be a per-row unique id or the measurement.
+MAX_DISTINCT_LABELS = 24
 
 
-def _replicate_column(header, data, first_index, repeat_sources, chosen=None):
-    """A replicate-label column that tells apart the rows of (nearly) every same-time repeat group, or
-    None. Such repeats are real replicate samples, so they are kept even when they are most rows."""
+def _separates_repeats(header, data, first_index, repeat_sources, column, chosen=None):
+    """True when `column` gives a distinct value to the rows of (nearly) every same-time repeat group."""
+    c = header.index(column)
+    groups = [[data[i - first_index][c] for i in rows if 0 <= i - first_index < len(data)]
+              for rows in repeat_sources.values()]
+    distinct = sum(len(set(map(str, g))) == len(g) for g in groups if g)
+    return bool(groups) and distinct >= REPLICATE_SHARE * len(groups)
+
+
+def _replicate_column(header, data, first_index, repeat_sources, chosen=None, skip=()):
+    """A column that tells apart the rows of (nearly) every same-time repeat group, so those repeats are
+    distinct samples (udder quarter, gene target, pool replicate), not a wrong time/id mapping. Prefer a
+    column named like a replicate; then fall back to ANY unmapped label column that cleanly separates the
+    groups. Returns the column name or None.
+
+    The fallback matters because the model often binds the distinguishing field as a paper-wide constant
+    (SampleSource='milk', 'Mosquito pools') instead of the per-row column; deterministically recovering
+    that column keeps every row as a correct, distinct observation instead of failing the whole table."""
+    named = [col for col in header
+             if col not in (chosen or []) and re.sub(r'[^a-z]', '', col.lower()) in REPLICATE_COLUMNS]
+    for column in named:
+        if _separates_repeats(header, data, first_index, repeat_sources, column, chosen):
+            return column
+    # General fallback: an unmapped, low-cardinality label column that separates the repeat groups.
+    skip = set(skip) | set(chosen or [])
     for column in header:
-        if column not in (chosen or []) and re.sub(r'[^a-z]', '', column.lower()) not in REPLICATE_COLUMNS:
+        if column in skip or re.sub(r'[^a-z]', '', (column or '').lower()) in REPLICATE_COLUMNS:
             continue
         c = header.index(column)
-        groups = [[data[i - first_index][c] for i in rows if 0 <= i - first_index < len(data)]
-                  for rows in repeat_sources.values()]
-        distinct = sum(len(set(map(str, g))) == len(g) for g in groups if g)
-        if groups and distinct >= REPLICATE_SHARE * len(groups):
+        cells = [str(r[c]) for r in data if len(r) == len(header) and r[c] not in (None, '')]
+        values = set(cells)
+        # A label repeats across rows (a code, not a per-row unique id) and is not numeric-only noise.
+        if not (1 < len(values) <= MAX_DISTINCT_LABELS and len(values) < len(cells)):
+            continue
+        if _separates_repeats(header, data, first_index, repeat_sources, column, chosen):
+            return column
+    return None
+
+
+def _sample_id_candidate(header, data, first_index, repeat_sources, skip=()):
+    """An unmapped column that gives EVERY row of every conflicting repeat group its own value -- a
+    per-row sample/specimen identifier (e.g. 'csu_id') rather than a low-cardinality label. Named in
+    the conflict error so a wrong individual-vs-sample mapping is a fixable finding. Prefers a header
+    that reads like an id. Returns the column name or None."""
+    skip = set(skip)
+    rows = [i for group in repeat_sources.values() for i in group]
+    def unique_per_group(column):
+        c = header.index(column)
+        for group in repeat_sources.values():
+            cells = [str(data[i - first_index][c]) for i in group if 0 <= i - first_index < len(data)]
+            if len(set(cells)) != len(cells) or any(x.strip() == '' for x in cells):
+                return False
+        return bool(repeat_sources)
+    id_like = [h for h in header if h not in skip and re.search(r'(?i)\bid\b|_id$|^id_|code|specimen|sample', h or '')]
+    for column in id_like + [h for h in header if h not in skip and h not in id_like]:
+        if column and unique_per_group(column):
             return column
     return None
 
@@ -330,6 +390,27 @@ def column_problems(plan, header, data, columns):
             if stated not in constant and constant not in stated:
                 problems.append(f'fields.{field}: constant {binding.value!r} contradicts column {column!r}, '
                                 f'which states {values[0]!r}; bind the column or resolve the conflict.')
+    # A SampleSource/IndivSpecies COLUMN whose cells are identifier-like codes (PLATCOV: 'Site' holds
+    # trial-site codes 'th001', 'br001') is not a specimen/species column: binding it writes codes into
+    # a categorical field. Block it with the paper-level constant as the fix, so the model uses the
+    # stated specimen/species instead of a code column.
+    for field in ('SampleSource', 'IndivSpecies'):
+        binding = plan.fields.get(field)
+        if not binding or not binding.column or binding.column not in header:
+            continue
+        position = header.index(binding.column)
+        values = sorted({str(row[position]).strip() for row in data if len(row) == len(header)
+                         and row[position] is not None} - MISSING)
+        if not values:
+            continue
+        # A cell is specimen/species-like if the schema vocabulary recognises it OR it is a word (not a
+        # bare code like 'th001', 'A-03', '101'). A code mixes letters and digits or is purely numeric.
+        def _is_code(v):
+            return bool(re.fullmatch(r'[A-Za-z]{0,4}[-_]?\d+[A-Za-z0-9-]*', v)) or bool(re.fullmatch(r'\d+', v))
+        recognised = any(canonical_value(field, v).lower() != v.lower() for v in values)
+        if not recognised and values and all(_is_code(v) for v in values):
+            problems.append(f'fields.{field}.column: column {binding.column!r} holds identifier-like codes '
+                            f'(e.g. {values[:3]}), not {field} terms; bind a paper-stated {field} constant instead.')
     for column in [h for h in header if _letters(h) in {'article', 'study', 'publication', 'reference', 'citation'}]:
         position = header.index(column)
         sources = sorted({str(row[position]).strip() for row in data if len(row) == len(header)
@@ -476,7 +557,13 @@ def mapping_problems(plan, header, source, paper_text, fields, day_offsets=False
         bound = {f: canonical_value(f, b.value) for f, b in plan.fields.items() if b.value is not None}
         if binding.value is not None and not structural and not supporting_term(field, canonical_value(field, binding.value), binding.quote,
                                                              bound=bound):
-            errors.append(f'{path}.value: Constant {field} value {binding.value!r} is absent from its evidence quote; do not invent it.')
+            from agents.common.vocabulary import semantic_aliases
+            present = [c for c in semantic_aliases(settings.schema_path()).get(field, {})
+                       if supporting_term(field, c, binding.quote, bound=bound)]
+            hint = (f' The quote supports {present!r}; use one of those, or bind a raw column.'
+                    if present else ' Quote the exact source sentence that states the value, or bind a raw column.')
+            errors.append(f'{path}.value: Constant {field} value {binding.value!r} is absent from its evidence quote; '
+                          f'do not invent it.{hint}')
         if binding.value_map and field not in {'BelowLOD', 'Hospitalized'} | CATEGORY_MAP_FIELDS:
             errors.append(f'{path}.value_map: only boolean or assay-target category mappings are supported; remove value_map for identifiers, measurements and time.')
         for value, mapped in binding.value_map.items():
@@ -687,15 +774,39 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
     change = source.get('time_column_change') or {}
     screened_columns = ({**source.get('columns', {}), 'time': change['from']} if change.get('from')
                         else source.get('columns'))
-    if not any(s.get('status') == 'verified' and s.get('scientific_relevance') == 'relevant'
-               and s.get('columns') == screened_columns
-               and all((s.get('location') or {}).get(k) == location.get(k) for k in ('file', 'sheet'))
-               and int((s.get('location') or {}).get('row_offset') or 0) == int(location.get('row_offset') or 0)
-                   - int((source.get('header_row_change') or {}).get('to') or 0)
-               and (not (s.get('location') or {}).get('sha256') or
-                    s['location']['sha256'].removeprefix('sha256:') == artifact['sha256'])
-               for s in screened_sources):
-        raise ValueError('Bundle source does not match a verified screening source')
+
+    def _source_matches(s):
+        return (s.get('status') == 'verified' and s.get('scientific_relevance') == 'relevant'
+                and s.get('columns') == screened_columns
+                and all((s.get('location') or {}).get(k) == location.get(k) for k in ('file', 'sheet'))
+                and int((s.get('location') or {}).get('row_offset') or 0) == int(location.get('row_offset') or 0)
+                    - int((source.get('header_row_change') or {}).get('to') or 0)
+                and (not (s.get('location') or {}).get('sha256') or
+                     s['location']['sha256'].removeprefix('sha256:') == artifact['sha256']))
+
+    if not any(_source_matches(s) for s in screened_sources):
+        # Name what actually differs on the best-matching verified screened source (same file/sheet),
+        # so a handoff/column mismatch is a fixable finding rather than an opaque block. Comparing
+        # columns is where a Mapper time-column amendment most often diverges.
+        same_file = [s for s in screened_sources
+                     if s.get('status') == 'verified' and s.get('scientific_relevance') == 'relevant'
+                     and all((s.get('location') or {}).get(k) == location.get(k) for k in ('file', 'sheet'))]
+        detail = ''
+        if same_file:
+            s = same_file[0]
+            diffs = []
+            if s.get('columns') != screened_columns:
+                diffs.append(f"columns screened={s.get('columns')} vs selected={screened_columns}")
+            if int((s.get('location') or {}).get('row_offset') or 0) != int(location.get('row_offset') or 0) \
+                    - int((source.get('header_row_change') or {}).get('to') or 0):
+                diffs.append(f"header row offset {s.get('location', {}).get('row_offset')} vs {location.get('row_offset')}")
+            sha = (s.get('location') or {}).get('sha256')
+            if sha and sha.removeprefix('sha256:') != artifact['sha256']:
+                diffs.append('source bytes hash differs')
+            detail = '; '.join(diffs) or 'status/relevance differs'
+        else:
+            detail = 'no verified screening source for this file/sheet'
+        raise ValueError(f'Bundle source does not match a verified screening source ({detail})')
     raw = read_verified(root, artifact)
     header, data = _table(raw, Path(artifact['path']).suffix.lower(), plan)
     if location.get('sheet') and plan.sheet != location['sheet']:
@@ -780,6 +891,27 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
         raise ValueError('\n'.join(blocking))
     warnings.extend('(policy, accepted under lenient extraction) ' + problem for problem in lenient)
     date_refs,date_group=_date_references(plan,header,data,source.get('columns') or {})
+    # Safety net: the selected time column holds calendar dates but no date-alignment was wired
+    # (the model/Mapper left time_origin_fallback='none'), so every row would drop as an unreadable
+    # time label. Engage the honest per-individual first_sample epoch deterministically, the same
+    # table-relative day-0 prefer_offset_time uses, instead of losing all the real measurements.
+    # (H5N1 dairy-cow table s41467-025-61553-z: 'sample_date' dates with real Ct values.)
+    if date_group is None:
+        time_col = (source.get('columns') or {}).get('time')
+        if time_col in header:
+            i = header.index(time_col)
+            vals = [str(r[i]).strip() for r in data if len(r) == len(header) and r[i] not in (None, '')
+                    and str(r[i]).strip() and str(r[i]).strip() not in MISSING]
+            dated = sum(1 for v in vals if _is_source_date(v))
+            if vals and dated >= 0.8 * len(vals):
+                aligned = plan.model_copy(update={'time_origin_fallback': 'first_sample',
+                                                  'time_unit': 'days', 'time_quote_source': 'table_header'})
+                date_refs, date_group = _date_references(aligned, header, data, source.get('columns') or {})
+                if date_group is not None:
+                    plan = aligned
+                    warnings.append(f"time column {time_col!r} holds calendar dates with no stated anchor; "
+                                    f"TimeDays computed as days from each individual's earliest sample "
+                                    f"(table-relative epoch) -- confirm before approving")
     rows, provenance = [], []
     skipped, blank, duplicates = 0, 0, 0
     selected_identities = {}
@@ -792,6 +924,7 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
         if row.get('InfectionID') and row.get('GlobalInfectionID'):
             infections.setdefault(row['GlobalIndivID'], {})[row['InfectionID']] = row['GlobalInfectionID']
     skipped_results = []   # indeterminate/inconclusive cells: listed for the curator
+    time_skipped = []      # rows dropped for an UNPARSEABLE time/date label, not a measurement problem
     labelled_times = {}    # time labels read as numbers ('1 DPI' -> 1)
     # Measurement-identity fields read per row from a column: part of a derived repeat SampleID.
     varying = tuple(k for k in IDENTITY if k not in ('StudyID', 'GlobalIndivID', 'TimeDays', 'InfectionID', 'SampleID')
@@ -839,8 +972,9 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                 label = source_row[time_column]
                 if not NUMBER.fullmatch(label.strip()):
                     parsed = time_label(label, plan.time_unit)
-                    if parsed is None:   # e.g. 'Pre-challenge': no number to place; listed for the curator
+                    if parsed is None:   # e.g. 'Pre-challenge' or a bare date: no day number to place
                         skipped_results.append(f"row {index}: time label {label.strip()!r}")
+                        time_skipped.append(f"row {index}: time label {label.strip()!r}")
                         continue
                     labelled_times[label.strip()] = parsed
                     source_row = {**source_row, time_column: parsed}
@@ -1003,14 +1137,30 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
     if change:
         warnings.append(f"time column changed from {change['from']!r} (calendar dates) to {change['to']!r}, the table's own "
                         f"day offsets since {change['anchor']} declared by its header -- confirm before approving")
+    # Columns already used for a canonical field must not be reused as the row distinguisher: the
+    # time, individual-id and measurement columns, plus any other field bound to a column.
+    mapped_columns = {b.column for b in plan.fields.values() if getattr(b, 'column', None)}
+    mapped_columns |= {c for c in (
+        (source.get('columns') or {}).get('time'),
+        (source.get('columns') or {}).get('individual_id'),
+        measured) if c}
     replicate = (_replicate_column(header, data, plan.header_row + 1, repeat_sources,
-                                   [plan.replicate_column] if plan.replicate_column else None) if repeat_counts else None)
+                                   [plan.replicate_column] if plan.replicate_column else None,
+                                   skip=mapped_columns) if repeat_counts else None)
     if repeat_counts and repeated_rows > MAX_REPEAT_SHARE * max(len(rows), 1) and not replicate:
         shown = '; '.join(f'rows {repeat_sources[k]} share {dict((n, v) for n, v in zip(IDENTITY, k) if n != "StudyID" and v)} '
                           f"with quantities {[r['BiomarkerQuantity'] for r in repeat_rows[k]]}" for k in list(repeat_counts)[:5])
+        # Name an unmapped per-row identifier column (a SampleID candidate like 'csu_id' / specimen
+        # id) that gives every conflicting row its own value: mapping it as the sample id would make
+        # the rows distinct samples. This points the next run/curator at the fix rather than leaving
+        # 'wrong time or identifier column' unqualified. (WNV mosquito pools 662782: per-pool csu_id.)
+        sample_candidate = _sample_id_candidate(header, data, plan.header_row + 1, repeat_sources, mapped_columns)
+        hint = (f" Column {sample_candidate!r} has a distinct value for every conflicting row; if it is the "
+                f"sample/specimen identifier, map it as SampleID so each row is a distinct sample."
+                if sample_candidate else '')
         raise ValueError(f'Duplicate or conflicting measurement identity; {len(repeat_counts)} conflicting keys '
                          f'({repeated_rows} of {len(rows)} rows): too many same-time repeats to be repeated tests, which '
-                         f'suggests a wrong time or identifier column. {shown}. Supply evidenced sample/assay/replicate '
+                         f'suggests a wrong time or identifier column. {shown}.{hint} Supply evidenced sample/assay/replicate '
                          f'distinctions or curator review.')
     if repeat_counts:
         warnings.append(f'{len(repeat_counts)} individual/infection/time keys have repeated same-time tests '
@@ -1029,16 +1179,30 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
         if skipped:
             reasons.append(f'{skipped} had a missing/blank value in the selected measurement column '
                            f'{measurement_column!r}')
-        if skipped_results:
-            reasons.append(f'{len(skipped_results)} held an indeterminate/non-numeric result')
+        indeterminate = [r for r in skipped_results if r not in time_skipped]
+        if indeterminate:
+            reasons.append(f'{len(indeterminate)} held an indeterminate/non-numeric result')
+        if time_skipped:
+            reasons.append(f'{len(time_skipped)} had a time/date label the selected time column '
+                           f'{(source.get("columns") or {}).get("time")!r} could not be read as a day number '
+                           f'(e.g. {time_skipped[0].split(": ", 1)[-1]})')
         if blank:
             reasons.append(f'{blank} were entirely empty')
         detail = ('; '.join(reasons) + '. ') if reasons else ''
+        # When the rows were dropped for a TIME reason (not a missing measurement), the measurement
+        # column is fine; the fix is a time-origin/date-alignment column, not another table. Point the
+        # agent/curator at the real cause so a retry does not keep swapping the measurement mapping.
+        if time_skipped and not skipped and not indeterminate:
+            guidance = (f'Every row was dropped because the selected time column could not be converted to a day '
+                        f'number -- the measurement column {measurement_column!r} is fine. If the time column holds '
+                        f'calendar dates, set a date-alignment origin column (an onset/diagnosis date column) so '
+                        f'TimeDays can be computed; do not change the measurement mapping.')
+        else:
+            guidance = ('Every row was dropped, so the selected measurement column is likely wrong or the table '
+                        'reports the measurement elsewhere: check the BiomarkerQuantity mapping and the selected '
+                        'source_index/sheet, or choose another verified table.')
         raise ValueError(
-            f'Extraction produced no complete observations from {len(data)} source rows. {detail}'
-            f'Every row was dropped, so the selected measurement column is likely wrong or the table '
-            f'reports the measurement elsewhere: check the BiomarkerQuantity mapping and the selected '
-            f'source_index/sheet, or choose another verified table.')
+            f'Extraction produced no complete observations from {len(data)} source rows. {detail}{guidance}')
     validate_rows(rows, existing, schema, allow_existing=allow_existing)
     selected_mapping = mapping_id(artifact)
     unselected = sorted({mapping_id(a) for a in bundle['artifacts']} - {selected_mapping})

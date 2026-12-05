@@ -12,6 +12,7 @@ Packages are imported only for the provider in use:
     pip install langchain-ollama | langchain-openai | langchain-anthropic
 """
 from agent import settings
+from agent.usage import TRACKER
 
 _FIXED_TEMPERATURE = ("o1", "o3", "o4", "gpt-5")   # OpenAI reasoning models reject temperature=0
 
@@ -31,7 +32,8 @@ def make_chat_model(role="main"):
         except ImportError:
             raise _need("langchain-ollama", provider)
         kwargs = dict(model=model, temperature=0, num_ctx=settings.num_ctx(),
-                      num_predict=settings.num_predict(), reasoning=settings.reasoning())
+                      num_predict=settings.num_predict(), reasoning=settings.reasoning(),
+                      callbacks=[TRACKER])
         if model.split(':')[0] == 'gpt-oss':
             # gpt-oss cannot switch reasoning off; 'off' left its hidden reasoning unbounded and it could
             # return an empty answer. Use low effort (as screening does) and more room for the answer.
@@ -47,7 +49,8 @@ def make_chat_model(role="main"):
             raise _need("langchain-openai", provider)
         if not key and not url:
             raise RuntimeError("No OpenAI API key: set OPENAI_API_KEY (or KB_API_KEY).")
-        kwargs = dict(model=model, max_tokens=settings.num_predict(), api_key=key or "not-needed")
+        kwargs = dict(model=model, max_tokens=settings.num_predict(), api_key=key or "not-needed",
+                      callbacks=[TRACKER])
         if not model.lower().startswith(_FIXED_TEMPERATURE):
             kwargs["temperature"] = 0
         if url:
@@ -61,7 +64,8 @@ def make_chat_model(role="main"):
             raise _need("langchain-anthropic", provider)
         if not key:
             raise RuntimeError("No Anthropic API key: set ANTHROPIC_API_KEY (or KB_API_KEY).")
-        kwargs = dict(model=model, temperature=0, max_tokens=settings.num_predict(), api_key=key)
+        kwargs = dict(model=model, temperature=0, max_tokens=settings.num_predict(), api_key=key,
+                      callbacks=[TRACKER])
         if url:
             kwargs["base_url"] = url
         return ChatAnthropic(**kwargs)

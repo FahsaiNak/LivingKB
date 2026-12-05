@@ -324,6 +324,10 @@
           "type": "integer",
           "minimum": 1
         },
+        "paper_excerpt_chars": {
+          "type": "integer",
+          "minimum": 1000
+        },
         "mapper_model": {
           "type": [
             "string",
@@ -332,6 +336,12 @@
           "minLength": 1
         },
         "auto_recruit": {
+          "type": "boolean"
+        },
+        "lenient_extraction": {
+          "type": "boolean"
+        },
+        "accept_unactionable": {
           "type": "boolean"
         }
       }

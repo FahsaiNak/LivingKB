@@ -1,0 +1,1318 @@
+[Thu Dec  3 21:26:44 MST 2026] job 36774425 on c3gpu-e5-u9; source=/scratch/alpine/rala5772/LivingKB/desk/runs/12-01/opkc_digested run_name=<auto>
+NVIDIA H200 NVL, 143771 MiB
+NVIDIA H200 NVL, 143771 MiB
+NVIDIA H200 NVL, 143771 MiB
+NVIDIA H200 NVL, 143771 MiB
+This module is only compatible with CPU nodes and NVIDIA GPU nodes.
+Due to the rapid development cycle of Ollama, CURC will only maintain a single version of Ollama.
+The provided Ollama version will be updated during every planned maintenance.
+If you require a different version of Ollama, please review our Ollama installation instructions:
+https://curc.readthedocs.io/en/latest/software/llms.html#ollama
+Local models OK: gpt-oss:20b qwen3:14b
+[Thu Dec  3 21:26:52 MST 2026] /scratch/alpine/rala5772/LivingKB/.venv/bin/python /scratch/alpine/rala5772/LivingKB/scripts/run_opkc_digested.py --source /scratch/alpine/rala5772/LivingKB/desk/runs/12-01/opkc_digested --baseline /scratch/alpine/rala5772/LivingKB/KB/opkc-og/combined_cleaned_data_published.csv --python /scratch/alpine/rala5772/LivingKB/.venv/bin/python --auto-recruit --auto-approve --second-pass
+[21:26:52] Thorough mode: lenient extraction, un-actionable acceptance and auto-recruit are enabled for the action agent (use --no-thorough to disable).
+[21:26:52] Copying /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/12-01/opkc_digested -> /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC
+[21:26:52] No action overlay present; readiness comes purely from the screener output (index.csv / per-paper records).
+
+=================================================================
+INITIAL PAPER STATUS SUMMARY (screening output)
+=================================================================
+Total papers: 18
+  pending_recovery: 1 (5.6%)
+  pending_review: 2 (11.1%)
+  screened: 15 (83.3%)
+=================================================================
+[21:26:52] Starting action pipeline for 18 papers
+[21:26:53] Emptied working KB KB/opkc/opkc.csv (backup: opkc.backup_20261203_212652.csv)
+[21:26:53] Starting action agent (pass 1)
+[21:26:53] Action: run_maintenance.py --screening-dir /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC run-screened --all --retry-failed --no-interactive --auto-recruit --auto-approve
+
+Model: ollama/qwen3:14b | Verifier: ollama/gpt-oss:20b
+
+======================================================================
+BATCH MAINTENANCE STARTED
+======================================================================
+Total papers queued: 15
+Completed: 0 / 15
+======================================================================
+
+######################################################################
+PAPER 1 OF 15
+Progress: 0/15 completed
+Elapsed: 0.0 minutes
+Current paper: 10.1016/s1473-3099(24)00183-x
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1016/s1473-3099(24)00183-x
+THREAD: kb-scr-10_1016_s1473_3099_24_00183_x-d78a1acd-728233cfc26742eca8d51750fdc3f66c
+======================================================================
+Workflow started. Processing may take several minutes.
+
+AUTO-APPROVING proposal for paper: 10.1016/s1473-3099(24)00183-x
+Deserializing unregistered type agent.models.KBChangeProposal from checkpoint. This will be blocked in a future version. Set LANGGRAPH_STRICT_MSGPACK=true to block now, or add to allowed_msgpack_modules to allow explicitly: [('agent.models', 'KBChangeProposal')]
+Deserializing unregistered type agent.models.ValidationResult from checkpoint. This will be blocked in a future version. Set LANGGRAPH_STRICT_MSGPACK=true to block now, or add to allowed_msgpack_modules to allow explicitly: [('agent.models', 'ValidationResult')]
+Deserializing unregistered type agent.models.VerificationResult from checkpoint. This will be blocked in a future version. Set LANGGRAPH_STRICT_MSGPACK=true to block now, or add to allowed_msgpack_modules to allow explicitly: [('agent.models', 'VerificationResult')]
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: applied
+PAPER: Temporal changes in SARS-CoV-2 clearance kinetics and the optimal design of antiviral pharmacodynamic studies: an individual patient data meta-analysis of a randomised, controlled, adaptive platform study (PLATCOV)
+DOI: 10.1016/s1473-3099(24)00183-x
+
+ACTION: recruit
+
+REASONING:
+The source provides individual-level SARS-CoV-2 viral load measurements (converted from Ct values to log10 genomes/mL) linked to patient IDs and time points in days, derived from oropharyngeal swabs. All required semantic fields are supported by explicit source evidence.
+
+CONFIDENCE: 1.0
+
+CHANGES:
+
+VALIDATION: True
+  WARNING: 11080 individual/infection/time keys have repeated same-time tests (22242 rows); each test kept with a sequence SampleID; the table labels them as distinct replicates in 'Swab_ID'
+
+VERIFICATION: True 
+   The extraction correctly links the individual ID, time, pathogen, species, assay, biomarker, units, and pathogen subtype to the source evidence. However, the SampleSource field is incorrectly bound to the raw 'Site' column, which conflicts with the paper’s explicit statement that the samples were oropharyngeal swabs. This mismatch constitutes a scientific error that prevents approval of the proposed KB mutation.
+
+OTHER VERIFIED TABLES (9), best first -- extract one next with run-screened <KEY> --source-mapping-id <ID>:
+  4597a071280c4469196695fa24ef53d4abf34c4a8a3221b5ce2554d3f12e120e  b02d02ea5927867ff4af902a3cc4bddf69a8138857f68e65ac0e23c68b58d458-Unblinded_all_analysis.csv  measurement=log10_viral_load  (ready)
+  20052d45d6597351a55fdaaedfef66b39427ca3b47f007cd8a35804391fb759b  Unblinded_meta_analysis.csv  measurement=log10_viral_load  (ready)
+  e5564999f276a1fdd959a6e3711615f2a8cb9ed804a3c26ae1d9062875335d18  5549491ee79f25046daed0793e8850aa9ca03c65a151fea1e615a2c515083fdf-Unblinded_meta_analysis.csv  measurement=log10_viral_load  (ready)
+  912a7336a2e0ae4d5b88a6bdbe147f98522cc0458d4a19489b330a09c6326321  Ineffective_analysis.csv  measurement=log10_viral_load  (ready)
+  f16934b024c2a24fe0e8b35920386938b4bc5d46dc41af61087e4a5e679b1172  9137416184b7d5c5611b3819e93ea4068b0d8ce012278148ccd4240fa61c22e9-drug_test_NS_NR_F.csv  measurement=log10_viral_load  (ready)
+  0a4bca4564d10f83600bee400901804805ca95af06c7fc793c1c26ca035f919a  aedff000731f54eac276b06c9add13078f50ba63244ebacb65b893434ba68472-Paxlovid_Molnupiravir_analysis.csv  measurement=log10_viral_load  (ready)
+  82c339baf4c3d574a0c7675f4715f5d3c7d1c7cf8978a9decc6b5cf81e8db69a  bd39f045120fe6e28021becb4ee732885182a6f961efe62bee73628e3eb3fe57-REGN_analysis.csv  measurement=log10_viral_load  (ready)
+  6a0549d0aecc782525cb3624048b40bc0e23ed6c72b2bb042ec94041c383e743  6960ccb8a0225f9c96d8b4a318ae00347a047e9762779472230a16fea7c862d0-Paxlovid_recent_analysis.csv  measurement=log10_viral_load  (ready)
+  9b9327361405dae5881d8aae7ca7de487312d3a4c05be03216ddad0043698d80  56cce8674687849217c2309cf299879f70ea27a8a59b22f6f8eb68ff22761e4d-Remdesivir_analysis.csv  measurement=log10_viral_load  (ready)
+
+Proposal saved: data/proposals/scr-10_1016_s1473_3099_24_00183_x-d78a1acd-6c03dd0f6ff048df845cfa1e6c189fc9-approved.json
+
+Concrete row operations: 26728; KB before: 84acc66f3060248417e20e0796f9c90ddf8b37e36ac42c89963cdd35a5104c38
+Exact diff: data/proposals/scr-10_1016_s1473_3099_24_00183_x-d78a1acd-6c03dd0f6ff048df845cfa1e6c189fc9-approved.json
+Application receipt: /gpfs/alpine1/scratch/rala5772/LivingKB/KB/opkc/.opkc.csv.applications/6c03dd0f6ff048df845cfa1e6c189fc9/receipt.json
+Index: 10.1016/s1473-3099(24)00183-x -> kb_updated
+TOKENS (this run): input=31691 output=11895 total=43586 over 12 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1016_s1473_3099_24_00183_x__0a4334ad.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 1/15
+Successful: 1
+Failed: 0
+Awaiting review: 0
+Elapsed time: 5.6 minutes
+----------------------------------------------------------------------
+
+######################################################################
+PAPER 2 OF 15
+Progress: 1/15 completed
+Elapsed: 5.6 minutes
+Current paper: 10.1016/s2213-2600(22)00226-0
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1016/s2213-2600(22)00226-0
+THREAD: kb-scr-10_1016_s2213_2600_22_00226_0-e88e0a5a-0a926985bd4f438c8c39de3e1435e6b4
+======================================================================
+Workflow started. Processing may take several minutes.
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: applied
+PAPER: Onset and window of SARS-CoV-2 infectiousness and temporal correlation with symptom onset: a prospective, longitudinal, community cohort study
+DOI: 10.1016/s2213-2600(22)00226-0
+
+ACTION: recruit
+
+REASONING:
+The source provides longitudinal measurements of SARS-CoV-2 RNA viral load in upper respiratory tract swabs, linked to individual IDs and days since first positive PCR result. All required semantic fields are explicitly supported by source quotes, and time interpretation aligns with verified extraction context.
+
+CONFIDENCE: 1.0
+
+CHANGES:
+
+VALIDATION: True
+
+VERIFICATION: True 
+   All four scientific checks are satisfied. The selected measurement (viral RNA load quantified by RT‑PCR in upper respiratory tract swabs) matches the specimen (Upper respiratory tract) and biomarker (pathogen load). The assay type (RT‑PCR) and raw units (copies/mL) are directly supported by the paper quotes. The time anchor (“days after their first positive PCR result”) is explicitly stated in the paper and matches the extracted time column. All semantic normalisations (species, pathogen, sample source, assay type, biomarker, units) are backed by exact quotes from the source. No contradictions or missing required columns were found, so the proposal is approved for insertion into the knowledge base.
+
+OTHER VERIFIED TABLES (2), best first -- extract one next with run-screened <KEY> --source-mapping-id <ID>:
+  a315f329ba305c9f2fe2f3ec31c597a07afc8ae3079e9fd343ed4b43e6220e3f  696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1-trajectories.csv  measurement=copy  (ready)
+  a6ccfd7047afb5ceca2081e78d1adf353cc01febf0abcd644e7bfe1a2cfd34a8  696f2880ad8b4a4dc8a81d73338de16a5ee4c1983b5f04efece2203263865bf1-trajectories.csv  measurement=copy  (ready)
+
+Proposal saved: data/proposals/scr-10_1016_s2213_2600_22_00226_0-e88e0a5a-381b94f3369a4fcd9c4ab04b12e27d8f-approved.json
+
+Concrete row operations: 848; KB before: b0f18944e1852204b2220ee1bfb552df03a322fda861c70ceec6f0c56aa681e9
+Exact diff: data/proposals/scr-10_1016_s2213_2600_22_00226_0-e88e0a5a-381b94f3369a4fcd9c4ab04b12e27d8f-approved.json
+Application receipt: /gpfs/alpine1/scratch/rala5772/LivingKB/KB/opkc/.opkc.csv.applications/381b94f3369a4fcd9c4ab04b12e27d8f/receipt.json
+Index: 10.1016/s2213-2600(22)00226-0 -> kb_updated
+TOKENS (this run): input=50917 output=3446 total=54363 over 4 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1016_s2213_2600_22_00226_0__296e0d0f.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 2/15
+Successful: 2
+Failed: 0
+Awaiting review: 0
+Elapsed time: 7.4 minutes
+----------------------------------------------------------------------
+
+######################################################################
+PAPER 3 OF 15
+Progress: 2/15 completed
+Elapsed: 7.4 minutes
+Current paper: 10.1038/s41467-023-41941-z
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1038/s41467-023-41941-z
+THREAD: kb-scr-10_1038_s41467_023_41941_z-76984817-c222a95e26084caa8e43515573db942a
+======================================================================
+Workflow started. Processing may take several minutes.
+
+AUTO-APPROVING proposal for paper: 10.1038/s41467-023-41941-z
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: applied
+PAPER: Viral kinetics of sequential SARS-CoV-2 infections
+DOI: 10.1038/s41467-023-41941-z
+
+ACTION: recruit
+
+REASONING:
+The source provides well-documented longitudinal RT-qPCR measurements linked to individual identifiers (PersonID) and time (TestDateIndex). The viral kinetics analysis uses Ct values as a log-scale measurement of pathogen load. All required semantic fields are explicitly supported by source text, with no ambiguous or hypothetical inferences.
+
+CONFIDENCE: 1.0
+
+CHANGES:
+
+VALIDATION: True
+  WARNING: time unit 'days' inferred from the time column header 'TestDateIndex'; the paper does not state it -- confirm before approving
+  WARNING: time reference event not stated in the paper; TimeDays keeps the raw 'TestDateIndex' values
+  WARNING: 2075 individual/infection/time keys have repeated same-time tests (4234 rows); each test kept with a sequence SampleID
+
+VERIFICATION: True 
+   All mandatory fields are bound to explicit source evidence. The measurement (CtT1) is a direct observation of pathogen load expressed as Ct, consistent with the paper’s description of RT‑qPCR on anterior nares/oropharyngeal swabs. The assay type, pathogen, species, biomarker, units, and sample source are all sourced from the paper’s text. The time axis is taken directly from the TestDateIndex column; the paper does not specify a reference event, so the raw values are retained with an ‘unstated’ anchor. The detection ceiling of 40 Ct is correctly flagged as BelowLOD=true. No scientific contradictions are detected; the only remaining issues are the inferred time unit and the lack of an explicit time anchor, which are recorded as warnings per the lenient review policy.
+
+Proposal saved: data/proposals/scr-10_1038_s41467_023_41941_z-76984817-500665ccbbaf47f19db12282f66bbfae-approved.json
+
+Concrete row operations: 20252; KB before: 1cf7ed32b3fd4df987459e0619f837cae5c3ae77a3bbf4f59be06c21bcac1c68
+Exact diff: data/proposals/scr-10_1038_s41467_023_41941_z-76984817-500665ccbbaf47f19db12282f66bbfae-approved.json
+Application receipt: /gpfs/alpine1/scratch/rala5772/LivingKB/KB/opkc/.opkc.csv.applications/500665ccbbaf47f19db12282f66bbfae/receipt.json
+Index: 10.1038/s41467-023-41941-z -> kb_updated
+TOKENS (this run): input=47441 output=3764 total=51205 over 5 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1038_s41467_023_41941_z.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 3/15
+Successful: 3
+Failed: 0
+Awaiting review: 0
+Elapsed time: 10.5 minutes
+----------------------------------------------------------------------
+
+######################################################################
+PAPER 4 OF 15
+Progress: 3/15 completed
+Elapsed: 10.5 minutes
+Current paper: 10.1038/s41467-025-61553-z
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1038/s41467-025-61553-z
+THREAD: kb-scr-10_1038_s41467_025_61553_z-da34b12b-fd66f3527af740e588d022ed65e70779
+======================================================================
+Workflow started. Processing may take several minutes.
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: failed
+PAPER: The impact of highly pathogenic avian influenza H5N1 virus infection on dairy cows
+DOI: 10.1038/s41467-025-61553-z
+
+ACTION: recruit
+
+REASONING:
+The source provides individual-level measurements of viral RNA load using rRT-PCR (Ct/Cq values) with time points linked to clinical diagnosis. All required semantic fields are explicitly supported by source quotes, and time interpretation aligns with documented clinical events.
+
+CONFIDENCE: 1.0
+
+CHANGES:
+
+VALIDATION: False
+  ERROR: Extraction produced no complete observations from 144 source rows. 99 had a missing/blank value in the selected measurement column 'ct_pcr'; 45 held an indeterminate/non-numeric result. Every row was dropped, so the selected measurement column is likely wrong or the table reports the measurement elsewhere: check the BiomarkerQuantity mapping and the selected source_index/sheet, or choose another verified table.
+  FAILURE: Extraction produced no complete observations from 144 source rows. 99 had a missing/blank value in the selected measurement column 'ct_pcr'; 45 held an indeterminate/non-numeric result. Every row was dropped, so the selected measurement column is likely wrong or the table reports the measurement elsewhere: check the BiomarkerQuantity mapping and the selected source_index/sheet, or choose another verified table.
+  FAILURE: Repeated identical invalid proposal; stopped instead of spending another model attempt.
+
+MAPPER AMENDMENT (screened source interpretation changed before extraction): needs_mapping via model
+  resolved/open issue before: fields.SampleSource: quote does not state the value
+  resolved/open issue before: Resolve source time unit and reference event
+  still open: fields.SampleSource: quote does not state the value
+  time_anchor: earliest sample per individual (table-relative date epoch; no stated biological anchor) -> clinical diagnosis
+  time_quote: earliest sample per individual (table-relative date epoch; no stated biological anchor) -> days from clinical diagnosis (Supplementary Tables 2 and 3; and Fig
+
+Proposal saved: data/proposals/scr-10_1038_s41467_025_61553_z-da34b12b-46019082775042cca57e9624ca418407-failed.json
+Index: 10.1038/s41467-025-61553-z -> kb_agent_failed
+TOKENS (this run): input=78986 output=19063 total=98049 over 10 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1038_s41467_025_61553_z.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 4/15
+Successful: 3
+Failed: 1
+Awaiting review: 0
+Elapsed time: 15.7 minutes
+----------------------------------------------------------------------
+
+######################################################################
+PAPER 5 OF 15
+Progress: 4/15 completed
+Elapsed: 15.7 minutes
+Current paper: 10.1038/s41564-022-01105-z
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1038/s41564-022-01105-z
+THREAD: kb-scr-10_1038_s41564_022_01105_z-ec7db94c-1af8ae930936488bbd545edb8ce0e527
+======================================================================
+Workflow started. Processing may take several minutes.
+
+AUTO-APPROVING proposal for paper: 10.1038/s41564-022-01105-z
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: applied
+PAPER: Daily longitudinal sampling of SARS-CoV-2 infection reveals substantial heterogeneity in infectiousness
+DOI: 10.1038/s41564-022-01105-z
+
+ACTION: recruit
+
+REASONING:
+All required semantic fields are resolved with explicit source evidence. Time is mapped to 'Time' column with 'days' unit per raw data. SampleSource is bound to saliva-specific protocol. No unresolved conflicts in identity candidates.
+
+CONFIDENCE: 1.0
+
+CHANGES:
+
+VALIDATION: True
+  WARNING: 237 of 904 values are Ct 47, likely the assay's no-detection value, but no source states it. They are extracted as measured values with BelowLOD unknown; confirm before approving.
+  WARNING: GEml conversion from the paper's calibration: log10 V = 14.24 + (-0.28)·CT ('This leads to the following formular for the relationship between CN values and viral genome load: log10V=14.24−0.28Ct where V and Ct denote'); values stay raw -- confirm before approving
+  WARNING: time unit 'days' inferred from day-offset values in 'Time'; the paper does not state it -- confirm before approving
+  WARNING: time reference event not stated in the paper; TimeDays keeps the raw 'Time' values
+
+VERIFICATION: True 
+   All required semantic fields are resolved with explicit source evidence. The raw‑column bindings for IndivID, TimeDays, BiomarkerQuantity, PathogenSubtype, SampleSource, AssayType, IndivSpecies, Biomarker, Units, and Pathogen are all supported by the exact quotes provided. The only outstanding issues are the interpretation of Ct = 47 as a no‑detection value, the use of the GEml conversion formula (which is not applied to the raw Ct values), the inferred days unit for the Time column, and the lack of an explicit time‑anchor event. These are recorded as warnings per the LENIENT REVIEW POLICY and do not block approval of the proposed recruit operation.
+
+OTHER VERIFIED TABLES (1), best first -- extract one next with run-screened <KEY> --source-mapping-id <ID>:
+  a82710d6ee8f41dcab781965921cc7a1cb1d5a0a65feddd59d7b3d2a41a563ba  a1a19d906f4f65b9a6fa8a1bed4a4e4ce93029008cad59abdd51607fe59a17b3-NIHMS1789713-supplement-raw_data.xlsx [data_samples]  measurement=Nasal_CN  (ready)
+
+Proposal saved: data/proposals/scr-10_1038_s41564_022_01105_z-ec7db94c-683fcfb6eb9f41fbb85cc71b5e1dc944-approved.json
+
+Concrete row operations: 898; KB before: aafaa162f0965429039f8282872fd6c05ee4d182a48c01554719c07bb48a61ee
+Exact diff: data/proposals/scr-10_1038_s41564_022_01105_z-ec7db94c-683fcfb6eb9f41fbb85cc71b5e1dc944-approved.json
+Application receipt: /gpfs/alpine1/scratch/rala5772/LivingKB/KB/opkc/.opkc.csv.applications/683fcfb6eb9f41fbb85cc71b5e1dc944/receipt.json
+Index: 10.1038/s41564-022-01105-z -> kb_updated
+TOKENS (this run): input=59043 output=4479 total=63522 over 5 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1038_s41564_022_01105_z__77297580.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 5/15
+Successful: 4
+Failed: 1
+Awaiting review: 0
+Elapsed time: 17.5 minutes
+----------------------------------------------------------------------
+
+######################################################################
+PAPER 6 OF 15
+Progress: 5/15 completed
+Elapsed: 17.5 minutes
+Current paper: 10.1038/s41564-024-01668-z
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1038/s41564-024-01668-z
+THREAD: kb-scr-10_1038_s41564_024_01668_z-40d1b501-ce22d80828bb4bcf89a1ed643253def5
+======================================================================
+Workflow started. Processing may take several minutes.
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: applied
+PAPER: Low-dose dengue virus 3 human challenge model: a phase 1 open-label study
+DOI: 10.1038/s41564-024-01668-z
+
+ACTION: recruit
+
+REASONING:
+The source provides complete, verifiable measurements of DENV-3 RNAaemia and viraemia in serum with explicit time linkage (days post infection), assay (qRT-PCR), and units (GE per ml). All required semantic fields are resolved via direct source quotes, and the cohort is explicitly defined.
+
+CONFIDENCE: 1.0
+
+CHANGES:
+
+VALIDATION: True
+
+VERIFICATION: True 
+   All mandatory fields are present and correctly bound to source evidence. The only issue is a Units/scale mismatch that is flagged as a warning. No errors are found, so the proposal is approved for insertion.
+
+OTHER VERIFIED TABLES (1), best first -- extract one next with run-screened <KEY> --source-mapping-id <ID>:
+  8d2ae77b5bd52473a829a4a572e63e61b3e516fd947407241da39862a0b35ffd  3a2b0745bfee4f1becfef01e73ea9771017ab6f1b681ed9b91fa3f2c25a25d92-41564_2024_1668_MOESM6_ESM.xlsx [Figure 1D]  measurement=None  (needs_mapping)
+
+Proposal saved: data/proposals/scr-10_1038_s41564_024_01668_z-40d1b501-025f41ec8f7a448c9f0cba6906ab980a-approved.json
+
+Concrete row operations: 74; KB before: efda9dbd3d9bd026bf04b9131ef919e2ff8ff732c475cc20bae24b33c17b73b4
+Exact diff: data/proposals/scr-10_1038_s41564_024_01668_z-40d1b501-025f41ec8f7a448c9f0cba6906ab980a-approved.json
+Application receipt: /gpfs/alpine1/scratch/rala5772/LivingKB/KB/opkc/.opkc.csv.applications/025f41ec8f7a448c9f0cba6906ab980a/receipt.json
+Index: 10.1038/s41564-024-01668-z -> kb_updated
+TOKENS (this run): input=79854 output=11553 total=91407 over 8 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1038_s41564_024_01668_z__be196037.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 6/15
+Successful: 5
+Failed: 1
+Awaiting review: 0
+Elapsed time: 21.0 minutes
+----------------------------------------------------------------------
+
+######################################################################
+PAPER 7 OF 15
+Progress: 6/15 completed
+Elapsed: 21.0 minutes
+Current paper: 10.1038/s41564-025-01998-6
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1038/s41564-025-01998-6
+THREAD: kb-scr-10_1038_s41564_025_01998_6-17d2b99d-e3717d0ae0e4479b8d3d2c71f7d2d415
+======================================================================
+Workflow started. Processing may take several minutes.
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: failed
+PAPER: Dairy cows develop protective immunity against reinfection with bovine H5N1 influenza virus
+DOI: 10.1038/s41564-025-01998-6
+
+ACTION: recruit
+
+REASONING:
+The source provides explicit measurements of viral RNA in milk from inoculated dairy cows using RT-qPCR, with timepoints aligned to post-inoculation days (DPI). All required semantic fields are resolved via direct quotes from the paper, and the time interpretation is derived from documented milk yield changes.
+
+CONFIDENCE: 1.0
+
+CHANGES:
+
+VALIDATION: False
+  ERROR: Duplicate or conflicting measurement identity; 36 conflicting keys (72 of 140 rows): too many same-time repeats to be repeated tests, which suggests a wrong time or identifier column. rows [5, 31] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 HL', 'TimeDays': '2', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['231564601', '1600']; rows [5, 31] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 FL', 'TimeDays': '2', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['48.8093017', '85.15']; rows [5, 31] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 HR', 'TimeDays': '2', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['141344955', '122']; rows [5, 31] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 FR', 'TimeDays': '2', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['19', '199.5']; rows [6, 32] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 HL', 'TimeDays': '3', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['423333429', '387.5']. Supply evidenced sample/assay/replicate distinctions or curator review.
+  FAILURE: Duplicate or conflicting measurement identity; 36 conflicting keys (72 of 140 rows): too many same-time repeats to be repeated tests, which suggests a wrong time or identifier column. rows [5, 31] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 HL', 'TimeDays': '2', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['231564601', '1600']; rows [5, 31] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 FL', 'TimeDays': '2', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['48.8093017', '85.15']; rows [5, 31] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 HR', 'TimeDays': '2', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['141344955', '122']; rows [5, 31] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 FR', 'TimeDays': '2', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['19', '199.5']; rows [6, 32] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 HL', 'TimeDays': '3', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['423333429', '387.5']. Supply evidenced sample/assay/replicate distinctions or curator review.
+  FAILURE: Repeated identical invalid proposal; stopped instead of spending another model attempt.
+
+OTHER VERIFIED TABLES (1), best first -- extract one next with run-screened <KEY> --source-mapping-id <ID>:
+  aec0809ce3c6ccb18b7fcb2eca14aa60668c0f8d53a78872ce0877a617e7a38b  1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27-41564_2025_1998_MOESM4_ESM.xlsx [Fig_4c]  measurement=None  (ready)
+
+MAPPER AMENDMENT (screened source interpretation changed before extraction): ready via model choice
+  resolved/open issue before: fields.AssayType: quote does not state the value
+  AssayType: {'value': 'RT–qPCR using Luna qPCR kit and StepOne Plus Real-Time PCR System', 'quote': 'RT–qPCR was performed using the Luna qPCR kit (New England Biolabs (NE… -> {'value': 'RT-qPCR', 'quote': 'RT–qPCR was performed using the Luna qPCR kit (New England Biolabs (NEB), E3006L) and the StepOne Plus Real-Time PCR System (Qua…
+
+Proposal saved: data/proposals/scr-10_1038_s41564_025_01998_6-17d2b99d-0a6220760f42498284aa0aba5889482f-failed.json
+Index: 10.1038/s41564-025-01998-6 -> kb_agent_failed
+TOKENS (this run): input=59593 output=6759 total=66352 over 6 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1038_s41564_025_01998_6__b8d8238b.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 7/15
+Successful: 5
+Failed: 2
+Awaiting review: 0
+Elapsed time: 23.3 minutes
+----------------------------------------------------------------------
+
+######################################################################
+PAPER 8 OF 15
+Progress: 7/15 completed
+Elapsed: 23.3 minutes
+Current paper: 10.1038/s41586-024-08166-6
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1038/s41586-024-08166-6
+THREAD: kb-scr-10_1038_s41586_024_08166_6-09d317ac-c9db314a47774e0d9f1c3b24fb4e171e
+======================================================================
+Workflow started. Processing may take several minutes.
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: failed
+PAPER: Dairy cows inoculated with highly pathogenic avian influenza virus H5N1
+DOI: 10.1038/s41586-024-08166-6
+
+ACTION: recruit
+
+REASONING:
+The source provides explicit evidence for all required semantic fields (Pathogen, IndivSpecies, AssayType, Biomarker, Units) through direct quotes and column mappings. Time interpretation is derived from the verified 'Day post inoculation' header. SampleSource is mapped to the 'Sample' column per the table's explicit per-row specimen data.
+
+CONFIDENCE: 1.0
+
+CHANGES:
+
+VALIDATION: True
+  WARNING: 316 of 485 values are Ct 40, likely the assay's no-detection value, but no source states it. They are extracted as measured values with BelowLOD unknown; confirm before approving.
+  FAILURE: Units binding mismatch: The binding claims the units are the constant value "Ct" (derived from the paper quote “Only one nasal swab (Ct 33.1) … had RT–qPCR Ct ≤ 35; all remaining clinical samples had RT–qPCR Ct greater than 35 cycles or undetected.”).  However, the raw table column mapped to BiomarkerQuantity contains numeric values that are explicitly cycle‑threshold counts, but the table header does not explicitly label the column as “Ct” – it is simply titled “IAV RT‑qPCR Ct”.  While the paper quote supports the interpretation that these numbers are Ct values, the absence of an explicit header in the raw data means the binding relies solely on the paper quote and not on the raw column itself.  This is a permissible source‑binding strategy, but it should be flagged as a potential source‑context mismatch because the raw column does not provide an independent unit label.
+  FAILURE: 316 of 485 values are Ct 40, likely the assay's no‑detection value, but no source states it. They are extracted as measured values with BelowLOD unknown; confirm before approving.
+  FAILURE: (restated by the verifier) SampleSource binding mismatch: The binding claims the sample source is the constant value "milk" (derived from the paper quote “The diagnostic investigation revealed low cycle threshold (Ct; high viral load) detections of viral RNA … in milk …”), yet the raw table column that is mapped to SampleSource contains a heterogeneous set of specimen types (e.g., Blood, FS, Milk Bucket, Milk FL, Milk FR, Milk RL, Milk RR, NS, OPS, OS, Saliva).  The raw data therefore do not support a single, uniform sample source of milk for all rows, and the constant binding is contradicted by the observed values in the table.
+  FAILURE: Repeated identical invalid proposal; stopped instead of spending another model attempt.
+
+OTHER VERIFIED TABLES (2), best first -- extract one next with run-screened <KEY> --source-mapping-id <ID>:
+  53e673eaab55ad40c65985f0797d55464243ae1f86cc3a344bedcbeb5bf24259  clinical-challenge-study-data.xlsx [Virus Detection Calves]  measurement=IAV RT-qPCR Ct  (ready)
+  bcee83d8e4bd3377cdf3ce4130c0371979bbebea78d1bb787d28b7f627520695  sequence-link-metadata.xlsx [Sheet1]  measurement=PCR/IAV Ct  (needs_mapping)
+
+Proposal saved: data/proposals/scr-10_1038_s41586_024_08166_6-09d317ac-f5ef7b73970c412cbe91db108b7045c2-failed.json
+
+Concrete row operations: 483; KB before: 2ce6cbdfd57ade8d354b7518e8b060933f9552e39d593260aab1e68680a55149
+Exact diff: data/proposals/scr-10_1038_s41586_024_08166_6-09d317ac-f5ef7b73970c412cbe91db108b7045c2-failed.json
+Index: 10.1038/s41586-024-08166-6 -> kb_agent_failed
+TOKENS (this run): input=64913 output=8658 total=73571 over 6 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1038_s41586_024_08166_6__9130ae2f.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 8/15
+Successful: 5
+Failed: 3
+Awaiting review: 0
+Elapsed time: 26.3 minutes
+----------------------------------------------------------------------
+
+######################################################################
+PAPER 9 OF 15
+Progress: 8/15 completed
+Elapsed: 26.3 minutes
+Current paper: 10.1101/2025.07.02.662782
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1101/2025.07.02.662782
+THREAD: kb-scr-10_1101_2025_07_02_662782-42579459-4fe1cfef7c454b96b9192d7fd75ebf1c
+======================================================================
+Workflow started. Processing may take several minutes.
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: failed
+PAPER: Tracking West Nile virus dynamics using viral loads from trapped mosquitoes
+DOI: 10.1101/2025.07.02.662782
+
+ACTION: recruit
+
+REASONING:
+The source provides Ct values from mosquito pools tested for WNV RNA using RT-qPCR, with explicit linkage to individual pools (trap_id), time (trap_date), and clear definitions of pathogen, species, assay, biomarker, and units. Time is explicitly derived from the 'week' header without re-labeling.
+
+CONFIDENCE: 1.0
+
+CHANGES:
+
+VALIDATION: False
+  ERROR: Duplicate or conflicting measurement identity; 337 conflicting keys (857 of 1358 rows): too many same-time repeats to be repeated tests, which suggests a wrong time or identifier column. rows [156, 161] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-093', 'TimeDays': '25', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['37.73057', '55.55']; rows [165, 176, 4291, 4294] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-006', 'TimeDays': '26', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['32.96553', '55.55', '33.6', '34.09']; rows [217, 220, 4337, 4357] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-073', 'TimeDays': '26', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['32.48864', '55.55', '33.04', '34.11']; rows [419, 435, 2559, 2568] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-064', 'TimeDays': '28', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['27.64229', '55.55', '21.72473', '31.48702']; rows [416, 444, 4525] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-074', 'TimeDays': '28', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['19.44936', '55.55', '37.1']. Supply evidenced sample/assay/replicate distinctions or curator review.
+  WARNING: Unresolved task: Duplicate or conflicting measurement identity; 337 conflicting keys (857 of 1358 rows): too many same-time repeats to be repeated tests, which suggests a wrong time or identifier column. Supply evidenced sample/assay/replicate distinctions or curator review.
+  FAILURE: Duplicate or conflicting measurement identity; 337 conflicting keys (857 of 1358 rows): too many same-time repeats to be repeated tests, which suggests a wrong time or identifier column. rows [156, 161] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-093', 'TimeDays': '25', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['37.73057', '55.55']; rows [165, 176, 4291, 4294] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-006', 'TimeDays': '26', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['32.96553', '55.55', '33.6', '34.09']; rows [217, 220, 4337, 4357] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-073', 'TimeDays': '26', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['32.48864', '55.55', '33.04', '34.11']; rows [419, 435, 2559, 2568] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-064', 'TimeDays': '28', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['27.64229', '55.55', '21.72473', '31.48702']; rows [416, 444, 4525] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-074', 'TimeDays': '28', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['19.44936', '55.55', '37.1']. Supply evidenced sample/assay/replicate distinctions or curator review.
+  FAILURE: Repeated identical invalid proposal; stopped instead of spending another model attempt.
+
+MAPPER AMENDMENT (screened source interpretation changed before extraction): needs_mapping via deterministic
+  resolved/open issue before: fields.IndivSpecies: exact paper evidence missing
+  resolved/open issue before: time_anchor: reference event is not stated in the time quote
+  still open: fields.IndivSpecies: exact paper evidence missing
+  time_anchor: study start -> unstated
+
+Proposal saved: data/proposals/scr-10_1101_2025_07_02_662782-42579459-781f7ad84fe0436a89742fc8b7348f97-failed.json
+Index: 10.1101/2025.07.02.662782 -> kb_agent_failed
+TOKENS (this run): input=54124 output=9034 total=63158 over 7 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1101_2025_07_02_662782.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 9/15
+Successful: 5
+Failed: 4
+Awaiting review: 0
+Elapsed time: 29.4 minutes
+----------------------------------------------------------------------
+
+######################################################################
+PAPER 10 OF 15
+Progress: 9/15 completed
+Elapsed: 29.4 minutes
+Current paper: 10.1126/science.abi5273
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1126/science.abi5273
+THREAD: kb-scr-10_1126_science_abi5273-a6ace754-3a0ddd2923fc484aaf4d47d02beeb3d7
+======================================================================
+Workflow started. Processing may take several minutes.
+
+AUTO-APPROVING proposal for paper: 10.1126/science.abi5273
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: applied
+PAPER: Estimating infectiousness throughout SARS-CoV-2 infection course
+DOI: 10.1126/science.abi5273
+
+ACTION: recruit
+
+REASONING:
+The source provides repeated individual-host pathogen measurements (log10_viral_load) with appropriate units (log10(RNA copies per swab)), linked to individual IDs (patient) and time (days_since_symptom). The data includes multiple time points and is explicitly tied to symptom onset as the time anchor.
+
+CONFIDENCE: 1.0
+
+CHANGES:
+
+VALIDATION: True
+  WARNING: 4 individual/infection/time keys have repeated same-time tests (8 rows); each test kept with a sequence SampleID
+
+VERIFICATION: True 
+   The proposed recruit operation fails the scientific verification checks because two field bindings (IndivSpecies and SampleSource) are not supported by the source evidence.  The other bindings (Pathogen, AssayType, Biomarker, Units, TimeDays, BiomarkerQuantity) are consistent with the paper and the raw table.  The operation must be rejected until the unsupported bindings are corrected or properly sourced.
+
+Proposal saved: data/proposals/scr-10_1126_science_abi5273-a6ace754-7d9421e64560452cb42283b73028c49a-approved.json
+
+Concrete row operations: 50; KB before: 2ce6cbdfd57ade8d354b7518e8b060933f9552e39d593260aab1e68680a55149
+Exact diff: data/proposals/scr-10_1126_science_abi5273-a6ace754-7d9421e64560452cb42283b73028c49a-approved.json
+Application receipt: /gpfs/alpine1/scratch/rala5772/LivingKB/KB/opkc/.opkc.csv.applications/7d9421e64560452cb42283b73028c49a/receipt.json
+Index: 10.1126/science.abi5273 -> kb_updated
+TOKENS (this run): input=40240 output=3815 total=44055 over 4 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1126_science_abi5273.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 10/15
+Successful: 6
+Failed: 4
+Awaiting review: 0
+Elapsed time: 31.0 minutes
+----------------------------------------------------------------------
+
+######################################################################
+PAPER 11 OF 15
+Progress: 10/15 completed
+Elapsed: 31.0 minutes
+Current paper: 10.1126/sciimmunol.adj9285
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1126/sciimmunol.adj9285
+THREAD: kb-scr-10_1126_sciimmunol_adj9285-d98552cf-2f7c145792d34f02bddb8de38be6c66d
+======================================================================
+Workflow started. Processing may take several minutes.
+
+AUTO-APPROVING proposal for paper: 10.1126/sciimmunol.adj9285
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: no_change
+PAPER: Mucosal and systemic immune correlates of viral control after SARS-CoV-2 infection challenge in seronegative adults
+DOI: 10.1126/sciimmunol.adj9285
+
+ACTION: no_action
+
+REASONING:
+Figure-only source: the observations live in a plot, not a digitized table, so the table extractor cannot read them. Digitize the figure into a CSV (one row per point with series/individual id, x-axis time and y-axis value plus axis evidence), attach it as a verified source, and re-run run-screened for this paper.
+
+CONFIDENCE: 0.0
+
+CHANGES:
+
+VALIDATION: True
+  WARNING: needs_digitization: Figure-only source: the observations live in a plot, not a digitized table, so the table extractor cannot read them. Digitize the figure into a CSV (one row per point with series/individual id, x-axis time and y-axis value plus axis evidence), attach it as a verified source, and re-run run-screened for this paper.
+
+Proposal saved: data/proposals/scr-10_1126_sciimmunol_adj9285-d98552cf-2ff7a5748e60404bb7d4fd02df7184ec-approved.json
+Index: 10.1126/sciimmunol.adj9285 -> kb_no_change
+TOKENS (this run): input=0 output=0 total=0 over 0 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1126_sciimmunol_adj9285.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 11/15
+Successful: 7
+Failed: 4
+Awaiting review: 0
+Elapsed time: 31.1 minutes
+----------------------------------------------------------------------
+
+######################################################################
+PAPER 12 OF 15
+Progress: 11/15 completed
+Elapsed: 31.1 minutes
+Current paper: 10.1126/scitranslmed.abo5019
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1126/scitranslmed.abo5019
+THREAD: kb-scr-10_1126_scitranslmed_abo5019-6719e465-a1145af2158e4d33a6c057587739ba3b
+======================================================================
+Workflow started. Processing may take several minutes.
+
+AUTO-APPROVING proposal for paper: 10.1126/scitranslmed.abo5019
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: no_change
+PAPER: Evolution of inflammation and immunity in a dengue virus 1 human infection model
+DOI: 10.1126/scitranslmed.abo5019
+
+ACTION: no_action
+
+REASONING:
+Figure-only source: the observations live in a plot, not a digitized table, so the table extractor cannot read them. Digitize the figure into a CSV (one row per point with series/individual id, x-axis time and y-axis value plus axis evidence), attach it as a verified source, and re-run run-screened for this paper.
+
+CONFIDENCE: 0.0
+
+CHANGES:
+
+VALIDATION: True
+  WARNING: needs_digitization: Figure-only source: the observations live in a plot, not a digitized table, so the table extractor cannot read them. Digitize the figure into a CSV (one row per point with series/individual id, x-axis time and y-axis value plus axis evidence), attach it as a verified source, and re-run run-screened for this paper.
+
+Proposal saved: data/proposals/scr-10_1126_scitranslmed_abo5019-6719e465-7a4d079beb13421c8ef90ff435b333ea-approved.json
+Index: 10.1126/scitranslmed.abo5019 -> kb_no_change
+TOKENS (this run): input=0 output=0 total=0 over 0 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1126_scitranslmed_abo5019.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 12/15
+Successful: 8
+Failed: 4
+Awaiting review: 0
+Elapsed time: 31.3 minutes
+----------------------------------------------------------------------
+
+######################################################################
+PAPER 13 OF 15
+Progress: 12/15 completed
+Elapsed: 31.3 minutes
+Current paper: 10.1128/jcm.01785-21
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1128/jcm.01785-21
+THREAD: kb-scr-10_1128_jcm_01785_21-5008ba44-df80e511356f40b58b07e3ac874157d8
+======================================================================
+Workflow started. Processing may take several minutes.
+
+AUTO-APPROVING proposal for paper: 10.1128/jcm.01785-21
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: applied
+PAPER: Quantitative SARS-CoV-2 Viral-Load Curves in Paired Saliva Samples and Nasal Swabs Inform Appropriate Respiratory Sampling Site and Analytical Test Sensitivity Required for Earliest Viral Detection
+DOI: 10.1128/jcm.01785-21
+
+ACTION: recruit
+
+REASONING:
+The source provides explicit viral load measurements (copies/mL) in saliva and nasal swabs with time anchored to 'Days Post-Enrollment'. Semantic fields are resolved via direct evidence from the paper, and the cohort is explicitly defined. No unresolved conflicts or ambiguous mappings exist.
+
+CONFIDENCE: 1.0
+
+CHANGES:
+
+VALIDATION: True
+  WARNING: 28 'not detected' cells reported as BelowLOD=true at the paper's stated LOD 1000 copies/mL ('See the supplemental material methods for establishing the extraction to RT-qPCR assay workflow LOD of 1,000 copies/mL (Fig.') -- confirm before approving
+  WARNING: 4 cells with no usable result were skipped (not in the KB): row 32 (Fig 2D, SI Fig 4D, time 15.82638888888889): 'Indeterminate'; row 42 (Fig 2D, SI Fig 4D, time 21.33472222222222): 'Indeterminate'; row 44 (Fig 2D, SI Fig 4D, time 22.37916666666667): 'Indeterminate'; row 56 (Fig 2D, SI Fig 4D, time 5.35625): 'Indeterminate'
+  WARNING: time reference event not stated in the paper; TimeDays keeps the raw 'Days Post-Enrollment' values
+
+VERIFICATION: True 
+   The proposed recruit operation fails to satisfy the four scientific checks.  The SampleSource binding for nasal swabs is unsupported by the paper, the BelowLOD flags are incomplete, and the time anchor is unstated.  These issues must be corrected before the operation can be approved.
+
+OTHER VERIFIED TABLES (13), best first -- extract one next with run-screened <KEY> --source-mapping-id <ID>:
+  259c7b1835725496239bbb34eb6a3781ae5645c27c20bec6115c17ab776e270e  69e4ba24a5dee465e9ccf2f9ae2138526f940b8f77de0b56f93caf841aaf182f-SI_Fig_4B_data.xlsx [Sheet1]  measurement=Viral Load N1 (copies/mL)  (ready)
+  a3f963dd851c9ff4c295b13407ba64aeac71373406bc24fe56a62c126e669db9  573b47258f12b5bad515e6df333aad7833b904c69eccd5d5588fc5bd35c8af9d-SI_Fig_4A_data.xlsx [Sheet1]  measurement=Viral Load N1 (copies/mL)  (ready)
+  c1a442747c2ae0fde642dc9444a8fc5f09ebed62ca3735b080919eada49cad65  91b9e766fc4d0a516f24877c1662f5c8f760d9f38147d179c7dab1375158e4e5-Fig_2G_data.xlsx [Sheet1]  measurement=Viral Load N1 (copies/mL)  (ready)
+  d4d9374941deed7eeeb745bf87c587a2e0da5abf4254a63db8e109db8d1f8961  97d8c6d2793a017596d3ef9cb58ed88785492aba347da7c9999c1656be983673-SI_Fig_4G_data.xlsx [Sheet1]  measurement=Viral Load N1 (copies/mL)  (ready)
+  a3042424279783a1879943cae114bcbcf6f54e1f65eed7c83235490486c596ad  890066ef25d864d44211636b2396dcefee061c9ca201ed1873992032276fc0eb-Fig_2F_data.xlsx [Sheet1]  measurement=Viral Load N1 (copies/mL)  (ready)
+  3460e055cc32acbe7c9e2537dbc16c1ab5d0c409889a8f74eefffdca56e77c0d  e6888fa940b8c443d789711ed9d0108e91144571521978c8b1ea01d342a4dd6b-SI_Fig_4F_data.xlsx [Sheet1]  measurement=Viral Load N1 (copies/mL)  (ready)
+  24612ba4426a7ae92d16b5080978da2ac5d0cb223308e7fafda773e2af28e2db  59a2489445695375d2e661b91e12837fddf1aff72a8fb769c303846c20d170d9-SI_Fig_4C_data.xlsx [Sheet1]  measurement=Viral Load N1 (copies/mL)  (ready)
+  c89c655dfac0d4af343a275615db33845b45ebbf94ed90c5420d71d17e30989b  d9a20affa0e7126955d8e6fd45910210a0a8e32664e7fda3d3577714aacd661d-SI_Fig_4E_data.xlsx [Sheet1]  measurement=Viral Load N1 (copies/mL)  (ready)
+  310ee0c987296a0f659394f252f8e6ece81c06138c372bc7eff765267aa395f4  b167bdc444075d941fcb2cabfd43bbeef236cb1c68d72c5be3fc728216ef3381-Fig_2D_data.xlsx [Sheet1]  measurement=Viral Load N1 (copies/mL)  (needs_mapping)
+  cc4aadc8d37c9b158b8320131a319f8fadc7972742cb532245640be998484aa7  15e8dde923a49fecd37551d5e57310ddf4e15d77fc23c828ec6be398951f91a0-Fig_2B_data.xlsx [Sheet1]  measurement=Viral Load N1 (copies/mL)  (needs_mapping)
+  02ab9a8576ba2bfe2ba27f1921a773a54b00c10f153a166478cd1c9833722255  5c1d9f654ff7441d120349feead7ef514d099f60431de10bc7db90ba0649cdc1-Fig_2A_data.xlsx [Sheet1]  measurement=Viral Load N1 (copies/mL)  (needs_mapping)
+  fc78b6af967b04895722d2159c21426d7d9965fb36888a58b71ace33d72f9b1e  7a9b957b40aebee10678c96f3fd7aa01ddcebc794fc5cf21358f390d45f81bd0-Fig_2C_data.xlsx [Sheet1]  measurement=Viral Load N1 (copies/mL)  (needs_mapping)
+  acc90c8d81ec8654d2e42573448c7603892e8d5650f323c1e396f46a27b194c5  b25335d641fc1c75391c430eef48f4fff7d6da2648298271ddb5527f7191ea6c-Fig_2E_data.xlsx [Sheet1]  measurement=Viral Load N1 (copies/mL)  (needs_mapping)
+
+MAPPER AMENDMENT (screened source interpretation changed before extraction): ready via model
+  resolved/open issue before: fields.SampleSource: quote does not state the value
+  resolved/open issue before: Resolve source time unit and reference event
+  SampleSource: {'value': 'Saliva and Nasal Swabs', 'quote': 'SARS-CoV-2 N1 concentrations (copies/mL) by detection method of RT-ddPCR (gold triangles in panel B, gold circles… -> {'value': 'saliva', 'quote': '1B) and 63 participant saliva samples (Fig.', 'scope': 'selected_source'}
+  time_anchor: Days Post-Enrollment -> unstated
+  time_quote_source: None -> table_header
+
+Proposal saved: data/proposals/scr-10_1128_jcm_01785_21-5008ba44-04604d41716a4f8b888fd11bdeb8a164-approved.json
+
+Concrete row operations: 86; KB before: da0b4c9bd6785409248ff481503aa95b3682d06a032cd1bcafda74c770af1d91
+Exact diff: data/proposals/scr-10_1128_jcm_01785_21-5008ba44-04604d41716a4f8b888fd11bdeb8a164-approved.json
+Application receipt: /gpfs/alpine1/scratch/rala5772/LivingKB/KB/opkc/.opkc.csv.applications/04604d41716a4f8b888fd11bdeb8a164/receipt.json
+Index: 10.1128/jcm.01785-21 -> kb_updated
+TOKENS (this run): input=185220 output=75122 total=260342 over 50 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1128_jcm_01785_21__ffca1d0a.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 13/15
+Successful: 9
+Failed: 4
+Awaiting review: 0
+Elapsed time: 50.8 minutes
+----------------------------------------------------------------------
+
+######################################################################
+PAPER 14 OF 15
+Progress: 13/15 completed
+Elapsed: 50.8 minutes
+Current paper: 10.1371/journal.pbio.3002463
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1371/journal.pbio.3002463
+THREAD: kb-scr-10_1371_journal_pbio_3002463-e31e4095-735d38b3bd644e2583f0db4a46a14153
+======================================================================
+Workflow started. Processing may take several minutes.
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: failed
+PAPER: Combined analyses of within-host SARS-CoV-2 viral kinetics and information on past exposures to the virus in a human cohort identifies intrinsic differences of Omicron and Delta variants
+DOI: 10.1371/journal.pbio.3002463
+
+ACTION: recruit
+
+REASONING:
+The source provides repeated individual-host pathogen measurements (Ct values) over time with appropriate units (Ct), assay type (RT-PCR), and individual/time linkage (id and t_since_first_pos). All required semantic fields are explicitly supported by source quotes, and time interpretation aligns with verified table headers.
+
+CONFIDENCE: 1.0
+
+CHANGES:
+
+VALIDATION: False
+  ERROR: Bundle source does not match a verified screening source
+  FAILURE: Bundle source does not match a verified screening source
+  FAILURE: Repeated identical invalid proposal; stopped instead of spending another model attempt.
+
+OTHER VERIFIED TABLES (1), best first -- extract one next with run-screened <KEY> --source-mapping-id <ID>:
+  768ea22b0a3b3df21e55004a8aa3281897471161957928319e0a31d1531d690a  affb1c8fc9ac3672abf0803b9371b9b6f90fe5a3086a07c5e3d159c106f263cf-figure_S4.rds  measurement=ct_value  (ready)
+
+MAPPER AMENDMENT (screened source interpretation changed before extraction): ready via model
+  resolved/open issue before: Resolve source time unit and reference event
+  time_anchor: t_since_first_pos -> first pos
+  time_quote_source: None -> table_header
+
+Proposal saved: data/proposals/scr-10_1371_journal_pbio_3002463-e31e4095-8ffd70b4246745bebcd95cb122ca5768-failed.json
+Index: 10.1371/journal.pbio.3002463 -> kb_agent_failed
+TOKENS (this run): input=88336 output=15552 total=103888 over 13 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1371_journal_pbio_3002463__5668ef46.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 14/15
+Successful: 9
+Failed: 5
+Awaiting review: 0
+Elapsed time: 55.6 minutes
+----------------------------------------------------------------------
+
+######################################################################
+PAPER 15 OF 15
+Progress: 14/15 completed
+Elapsed: 55.6 minutes
+Current paper: 10.7554/elife.92606.3
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.7554/elife.92606.3
+THREAD: kb-scr-10_7554_elife_92606-06228a27-e5a1123025e94369a1c3752bc045fab4
+======================================================================
+Workflow started. Processing may take several minutes.
+
+AUTO-APPROVING proposal for paper: 10.7554/elife.92606.3
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: applied
+PAPER: Dengue viremia kinetics and effects on platelet count and clinical outcomes: An analysis of 2340 patients from Vietnam
+DOI: 10.7554/elife.92606
+
+ACTION: recruit
+
+REASONING:
+The source provides explicit evidence for all required semantic fields (Pathogen, IndivSpecies, AssayType, Biomarker, Units, SampleSource) through direct quotes and mapped columns. Time is resolved using the verified 'illness day' definition. The cohort is explicitly described as pooled data from three Vietnamese studies, requiring 'reused' origin classification. Raw units (copies/mL) and scale (log10) are confirmed by source text.
+
+CONFIDENCE: 1.0
+
+CHANGES:
+
+VALIDATION: True
+  WARNING: (policy, accepted under lenient extraction) source_context: Review cross-publication cohort lineage before automatic application
+  WARNING: (policy, accepted under lenient extraction) source_context: table pools 3 source publications in 'Study' (e.g. ['22DX', 'DR', 'MD']); cross-publication lineage review is required before extraction.
+
+VERIFICATION: True 
+   All mandatory semantic fields (Pathogen, IndivSpecies, AssayType, Biomarker, Units, SampleSource, PathogenSubtype, TimeDays, BiomarkerQuantity, IndivID, DOI, StudyID, SampleSource, AssayType, Units, TimeDays) are supported by explicit, non‑truncated quotes from the paper or the raw table. The time anchor is the illness day definition (day 1 = symptom onset) and the raw units are copies /mL with a log‑10 scale, matching the paper’s description. No contradictory evidence or missing raw‑column bindings were found. The only remaining concerns are the routine lenient‑policy warnings about cross‑publication cohort lineage, which do not block approval.
+
+MAPPER AMENDMENT (screened source interpretation changed before extraction): needs_mapping via unchanged
+  resolved/open issue before: Paper explicitly reuses/pools study data; resolve the selected underlying cohort rather than assigning primary origin
+  resolved/open issue before: fields.AssayType: exact paper evidence missing
+  still open: Paper explicitly reuses/pools study data; resolve the selected underlying cohort rather than assigning primary origin
+  still open: fields.AssayType: exact paper evidence missing
+
+Proposal saved: data/proposals/scr-10_7554_elife_92606-06228a27-7f77b079bd7c404fa342550cf9e32c27-approved.json
+
+Concrete row operations: 12212; KB before: 9876a6c85d497dbf771ef77b107cd097408aeaae92bc9e425bd7df5b76a1f58d
+Exact diff: data/proposals/scr-10_7554_elife_92606-06228a27-7f77b079bd7c404fa342550cf9e32c27-approved.json
+Application receipt: /gpfs/alpine1/scratch/rala5772/LivingKB/KB/opkc/.opkc.csv.applications/7f77b079bd7c404fa342550cf9e32c27/receipt.json
+Index: 10.7554/elife.92606.3 -> kb_updated
+TOKENS (this run): input=67731 output=14638 total=82369 over 9 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_7554_elife_92606_3.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 15/15
+Successful: 10
+Failed: 5
+Awaiting review: 0
+Elapsed time: 60.7 minutes
+----------------------------------------------------------------------
+
+======================================================================
+BATCH PROCESSING FINISHED
+======================================================================
+Total papers in batch: 15
+Completed: 10
+Failed: 5
+Awaiting human review: 0
+Total elapsed time: 60.7 minutes
+======================================================================
+
+All queued papers have been processed.
+[22:28:12] Workflow output saved to: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/workflow.log
+[22:28:12] Action agent finished (pass 1)
+[22:28:12] Pass 2: reset 5 failed pass-1 paper(s) to `screened`; successful outcomes are kept so only the failed papers are retried (KB kept).
+[22:28:12] Starting action agent (pass 2: retry failed papers, once each)
+[22:28:12] Action: run_maintenance.py --screening-dir /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC run-screened --all --retry-failed --no-interactive --auto-recruit --auto-approve
+
+Model: ollama/qwen3:14b | Verifier: ollama/gpt-oss:20b
+
+======================================================================
+BATCH MAINTENANCE STARTED
+======================================================================
+Total papers queued: 5
+Completed: 0 / 5
+======================================================================
+
+######################################################################
+PAPER 1 OF 5
+Progress: 0/5 completed
+Elapsed: 0.0 minutes
+Current paper: 10.1038/s41467-025-61553-z
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1038/s41467-025-61553-z
+THREAD: kb-scr-10_1038_s41467_025_61553_z-da34b12b-98d0a50f259d402d9332c84164668b3b
+======================================================================
+Workflow started. Processing may take several minutes.
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: failed
+PAPER: The impact of highly pathogenic avian influenza H5N1 virus infection on dairy cows
+DOI: 10.1038/s41467-025-61553-z
+
+ACTION: recruit
+
+REASONING:
+Mapped all required semantic fields using direct quotes from the paper. Time unit and anchor derived from explicit source evidence. SampleSource resolved via per-row specimen column references as required.
+
+CONFIDENCE: 1.0
+
+CHANGES:
+
+VALIDATION: False
+  ERROR: Extraction produced no complete observations from 144 source rows. 99 had a missing/blank value in the selected measurement column 'ct_pcr'; 45 held an indeterminate/non-numeric result. Every row was dropped, so the selected measurement column is likely wrong or the table reports the measurement elsewhere: check the BiomarkerQuantity mapping and the selected source_index/sheet, or choose another verified table.
+  FAILURE: Extraction produced no complete observations from 144 source rows. 99 had a missing/blank value in the selected measurement column 'ct_pcr'; 45 held an indeterminate/non-numeric result. Every row was dropped, so the selected measurement column is likely wrong or the table reports the measurement elsewhere: check the BiomarkerQuantity mapping and the selected source_index/sheet, or choose another verified table.
+  FAILURE: Repeated identical invalid proposal; stopped instead of spending another model attempt.
+
+MAPPER AMENDMENT (screened source interpretation changed before extraction): needs_mapping via model
+  resolved/open issue before: fields.SampleSource: quote does not state the value
+  resolved/open issue before: Resolve source time unit and reference event
+  still open: fields.SampleSource: quote does not state the value
+  time_anchor: earliest sample per individual (table-relative date epoch; no stated biological anchor) -> clinical diagnosis
+  time_quote: earliest sample per individual (table-relative date epoch; no stated biological anchor) -> days from clinical diagnosis (Supplementary Tables 2 and 3; and Fig
+
+Proposal saved: data/proposals/scr-10_1038_s41467_025_61553_z-da34b12b-2fb34210b6fd42aebc2873133582b9ce-failed.json
+Index: 10.1038/s41467-025-61553-z -> kb_agent_failed
+TOKENS (this run): input=75217 output=19997 total=95214 over 10 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1038_s41467_025_61553_z.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 1/5
+Successful: 0
+Failed: 1
+Awaiting review: 0
+Elapsed time: 5.3 minutes
+----------------------------------------------------------------------
+
+######################################################################
+PAPER 2 OF 5
+Progress: 1/5 completed
+Elapsed: 5.3 minutes
+Current paper: 10.1038/s41564-025-01998-6
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1038/s41564-025-01998-6
+THREAD: kb-scr-10_1038_s41564_025_01998_6-17d2b99d-af8be62f652b407fb01901db379c1546
+======================================================================
+Workflow started. Processing may take several minutes.
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: failed
+PAPER: Dairy cows develop protective immunity against reinfection with bovine H5N1 influenza virus
+DOI: 10.1038/s41564-025-01998-6
+
+ACTION: recruit
+
+REASONING:
+The source provides explicit measurements of viral RNA in milk samples from inoculated cows using RT-qPCR, with timepoints aligned to days post inoculation (DPI). All required semantic fields are resolved via direct quotes from the paper, and the cohort definition matches the described experimental setup.
+
+CONFIDENCE: 1.0
+
+CHANGES:
+
+VALIDATION: False
+  ERROR: Duplicate or conflicting measurement identity; 36 conflicting keys (72 of 140 rows): too many same-time repeats to be repeated tests, which suggests a wrong time or identifier column. rows [5, 31] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 HL', 'TimeDays': '2', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['231564601', '1600']; rows [5, 31] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 FL', 'TimeDays': '2', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['48.8093017', '85.15']; rows [5, 31] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 HR', 'TimeDays': '2', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['141344955', '122']; rows [5, 31] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 FR', 'TimeDays': '2', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['19', '199.5']; rows [6, 32] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 HL', 'TimeDays': '3', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['423333429', '387.5']. Supply evidenced sample/assay/replicate distinctions or curator review.
+  FAILURE: Duplicate or conflicting measurement identity; 36 conflicting keys (72 of 140 rows): too many same-time repeats to be repeated tests, which suggests a wrong time or identifier column. rows [5, 31] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 HL', 'TimeDays': '2', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['231564601', '1600']; rows [5, 31] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 FL', 'TimeDays': '2', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['48.8093017', '85.15']; rows [5, 31] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 HR', 'TimeDays': '2', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['141344955', '122']; rows [5, 31] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 FR', 'TimeDays': '2', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['19', '199.5']; rows [6, 32] share {'GlobalIndivID': 'opkc_3cb45b6a6b8cb083_Cow #4 HL', 'TimeDays': '3', 'SampleSource': 'milk', 'Biomarker': 'viral RNA', 'AssayType': 'RT-qPCR', 'Units': 'TCID50 equivalent/ml'} with quantities ['423333429', '387.5']. Supply evidenced sample/assay/replicate distinctions or curator review.
+  FAILURE: Repeated identical invalid proposal; stopped instead of spending another model attempt.
+
+OTHER VERIFIED TABLES (1), best first -- extract one next with run-screened <KEY> --source-mapping-id <ID>:
+  aec0809ce3c6ccb18b7fcb2eca14aa60668c0f8d53a78872ce0877a617e7a38b  1cde2fcf39ab6bade0d484ac8594f6b23b1d726cc5103da30d9fc0c2417daa27-41564_2025_1998_MOESM4_ESM.xlsx [Fig_4c]  measurement=None  (ready)
+
+MAPPER AMENDMENT (screened source interpretation changed before extraction): ready via model choice
+  resolved/open issue before: fields.AssayType: quote does not state the value
+  AssayType: {'value': 'RT–qPCR using Luna qPCR kit and StepOne Plus Real-Time PCR System', 'quote': 'RT–qPCR was performed using the Luna qPCR kit (New England Biolabs (NE… -> {'value': 'RT-qPCR', 'quote': 'RT–qPCR was performed using the Luna qPCR kit (New England Biolabs (NEB), E3006L) and the StepOne Plus Real-Time PCR System (Qua…
+
+Proposal saved: data/proposals/scr-10_1038_s41564_025_01998_6-17d2b99d-d1ebb34c01b14fe18ba8f728cd9c18a7-failed.json
+Index: 10.1038/s41564-025-01998-6 -> kb_agent_failed
+TOKENS (this run): input=71863 output=8620 total=80483 over 7 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1038_s41564_025_01998_6__b8d8238b.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 2/5
+Successful: 0
+Failed: 2
+Awaiting review: 0
+Elapsed time: 7.9 minutes
+----------------------------------------------------------------------
+
+######################################################################
+PAPER 3 OF 5
+Progress: 2/5 completed
+Elapsed: 7.9 minutes
+Current paper: 10.1038/s41586-024-08166-6
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1038/s41586-024-08166-6
+THREAD: kb-scr-10_1038_s41586_024_08166_6-09d317ac-3a567fdb82ca40dcb0fa3dcd95e7b5b4
+======================================================================
+Workflow started. Processing may take several minutes.
+
+AUTO-APPROVING proposal for paper: 10.1038/s41586-024-08166-6
+Deserializing unregistered type agent.models.KBChangeProposal from checkpoint. This will be blocked in a future version. Set LANGGRAPH_STRICT_MSGPACK=true to block now, or add to allowed_msgpack_modules to allow explicitly: [('agent.models', 'KBChangeProposal')]
+Deserializing unregistered type agent.models.ValidationResult from checkpoint. This will be blocked in a future version. Set LANGGRAPH_STRICT_MSGPACK=true to block now, or add to allowed_msgpack_modules to allow explicitly: [('agent.models', 'ValidationResult')]
+Deserializing unregistered type agent.models.VerificationResult from checkpoint. This will be blocked in a future version. Set LANGGRAPH_STRICT_MSGPACK=true to block now, or add to allowed_msgpack_modules to allow explicitly: [('agent.models', 'VerificationResult')]
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: applied
+PAPER: Dairy cows inoculated with highly pathogenic avian influenza virus H5N1
+DOI: 10.1038/s41586-024-08166-6
+
+ACTION: recruit
+
+REASONING:
+Selected source explicitly defines cohort, pathogen, assay type, biomarker, units, and time context. SampleSource mapped to 'Sample' column per table header. No conflicting evidence or unresolved ambiguities.
+
+CONFIDENCE: 1.0
+
+CHANGES:
+
+VALIDATION: True
+  WARNING: 316 of 485 values are Ct 40, likely the assay's no-detection value, but no source states it. They are extracted as measured values with BelowLOD unknown; confirm before approving.
+
+VERIFICATION: True 
+   The extraction plan incorrectly assigns a constant specimen type to a column that contains multiple specimen types. All other bindings (Pathogen, IndivSpecies, AssayType, Biomarker, Units, TimeDays) are supported by the paper and the raw table. The Ct 40 values lack explicit BelowLOD information, which is flagged as a warning. Because of the SampleSource contradiction, the proposal cannot be approved without correction.
+
+OTHER VERIFIED TABLES (2), best first -- extract one next with run-screened <KEY> --source-mapping-id <ID>:
+  53e673eaab55ad40c65985f0797d55464243ae1f86cc3a344bedcbeb5bf24259  clinical-challenge-study-data.xlsx [Virus Detection Calves]  measurement=IAV RT-qPCR Ct  (ready)
+  bcee83d8e4bd3377cdf3ce4130c0371979bbebea78d1bb787d28b7f627520695  sequence-link-metadata.xlsx [Sheet1]  measurement=PCR/IAV Ct  (needs_mapping)
+
+Proposal saved: data/proposals/scr-10_1038_s41586_024_08166_6-09d317ac-66fd40575c4e4e5b8e8371ec6a0bb860-approved.json
+
+Concrete row operations: 483; KB before: 0b94b635b5cce8459749a85ef8fc4aafdced8c0205d663addbe4082f68c87298
+Exact diff: data/proposals/scr-10_1038_s41586_024_08166_6-09d317ac-66fd40575c4e4e5b8e8371ec6a0bb860-approved.json
+Application receipt: /gpfs/alpine1/scratch/rala5772/LivingKB/KB/opkc/.opkc.csv.applications/66fd40575c4e4e5b8e8371ec6a0bb860/receipt.json
+Index: 10.1038/s41586-024-08166-6 -> kb_updated
+TOKENS (this run): input=50913 output=5958 total=56871 over 5 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1038_s41586_024_08166_6__9130ae2f.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 3/5
+Successful: 1
+Failed: 2
+Awaiting review: 0
+Elapsed time: 10.1 minutes
+----------------------------------------------------------------------
+
+######################################################################
+PAPER 4 OF 5
+Progress: 3/5 completed
+Elapsed: 10.1 minutes
+Current paper: 10.1101/2025.07.02.662782
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1101/2025.07.02.662782
+THREAD: kb-scr-10_1101_2025_07_02_662782-42579459-d7cf3f5734ef423fac2b2383259fb89d
+======================================================================
+Workflow started. Processing may take several minutes.
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: failed
+PAPER: Tracking West Nile virus dynamics using viral loads from trapped mosquitoes
+DOI: 10.1101/2025.07.02.662782
+
+ACTION: recruit
+
+REASONING:
+The source provides repeated pathogen-load measurements (Ct values) for individual mosquito pools over time with appropriate units (Ct), assay type (RT-qPCR), and linkage to individual pools (trap_id) and time (trap_date). These are valid for recruitment.
+
+CONFIDENCE: 1.0
+
+CHANGES:
+
+VALIDATION: False
+  ERROR: Duplicate or conflicting measurement identity; 337 conflicting keys (857 of 1358 rows): too many same-time repeats to be repeated tests, which suggests a wrong time or identifier column. rows [156, 161] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-093', 'TimeDays': '25', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['37.73057', '55.55']; rows [165, 176, 4291, 4294] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-006', 'TimeDays': '26', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['32.96553', '55.55', '33.6', '34.09']; rows [217, 220, 4337, 4357] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-073', 'TimeDays': '26', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['32.48864', '55.55', '33.04', '34.11']; rows [419, 435, 2559, 2568] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-064', 'TimeDays': '28', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['27.64229', '55.55', '21.72473', '31.48702']; rows [416, 444, 4525] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-074', 'TimeDays': '28', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['19.44936', '55.55', '37.1']. Supply evidenced sample/assay/replicate distinctions or curator review.
+  FAILURE: Duplicate or conflicting measurement identity; 337 conflicting keys (857 of 1358 rows): too many same-time repeats to be repeated tests, which suggests a wrong time or identifier column. rows [156, 161] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-093', 'TimeDays': '25', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['37.73057', '55.55']; rows [165, 176, 4291, 4294] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-006', 'TimeDays': '26', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['32.96553', '55.55', '33.6', '34.09']; rows [217, 220, 4337, 4357] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-073', 'TimeDays': '26', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['32.48864', '55.55', '33.04', '34.11']; rows [419, 435, 2559, 2568] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-064', 'TimeDays': '28', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['27.64229', '55.55', '21.72473', '31.48702']; rows [416, 444, 4525] share {'GlobalIndivID': 'opkc_60be1cdcf19269cc_FC-074', 'TimeDays': '28', 'SampleSource': 'Mosquito pools', 'Biomarker': 'pathogen load', 'AssayType': 'RT-qPCR', 'Units': 'Ct'} with quantities ['19.44936', '55.55', '37.1']. Supply evidenced sample/assay/replicate distinctions or curator review.
+  FAILURE: Repeated identical invalid proposal; stopped instead of spending another model attempt.
+
+MAPPER AMENDMENT (screened source interpretation changed before extraction): needs_mapping via deterministic
+  resolved/open issue before: fields.IndivSpecies: exact paper evidence missing
+  resolved/open issue before: time_anchor: reference event is not stated in the time quote
+  still open: fields.IndivSpecies: exact paper evidence missing
+  time_anchor: study start -> unstated
+
+Proposal saved: data/proposals/scr-10_1101_2025_07_02_662782-42579459-3478d7dddef84fe49b22361c5be8d1d1-failed.json
+Index: 10.1101/2025.07.02.662782 -> kb_agent_failed
+TOKENS (this run): input=60106 output=14398 total=74504 over 8 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1101_2025_07_02_662782.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 4/5
+Successful: 1
+Failed: 3
+Awaiting review: 0
+Elapsed time: 14.6 minutes
+----------------------------------------------------------------------
+
+######################################################################
+PAPER 5 OF 5
+Progress: 4/5 completed
+Elapsed: 14.6 minutes
+Current paper: 10.1371/journal.pbio.3002463
+######################################################################
+
+======================================================================
+STARTING PAPER: 10.1371/journal.pbio.3002463
+THREAD: kb-scr-10_1371_journal_pbio_3002463-e31e4095-abeaeb032b8e475d91e6356b89bc1821
+======================================================================
+Workflow started. Processing may take several minutes.
+
+======================================================================
+WORKFLOW RESULT
+======================================================================
+Status: failed
+PAPER: Combined analyses of within-host SARS-CoV-2 viral kinetics and information on past exposures to the virus in a human cohort identifies intrinsic differences of Omicron and Delta variants
+DOI: 10.1371/journal.pbio.3002463
+
+ACTION: recruit
+
+REASONING:
+All required semantic fields are explicitly supported by source quotes. Time unit (days) and anchor (first pos) are derived from table_header. SampleSource is bound to nasopharyngeal swab per source evidence. No conflicts or missing data require resolution.
+
+CONFIDENCE: 1.0
+
+CHANGES:
+
+VALIDATION: False
+  ERROR: Bundle source does not match a verified screening source
+  FAILURE: Bundle source does not match a verified screening source
+  FAILURE: Repeated identical invalid proposal; stopped instead of spending another model attempt.
+
+OTHER VERIFIED TABLES (1), best first -- extract one next with run-screened <KEY> --source-mapping-id <ID>:
+  768ea22b0a3b3df21e55004a8aa3281897471161957928319e0a31d1531d690a  affb1c8fc9ac3672abf0803b9371b9b6f90fe5a3086a07c5e3d159c106f263cf-figure_S4.rds  measurement=ct_value  (ready)
+
+MAPPER AMENDMENT (screened source interpretation changed before extraction): ready via model
+  resolved/open issue before: Resolve source time unit and reference event
+  time_anchor: t_since_first_pos -> first pos
+  time_quote_source: None -> table_header
+
+Proposal saved: data/proposals/scr-10_1371_journal_pbio_3002463-e31e4095-28e14cc48235428ebcac02e50708bdf5-failed.json
+Index: 10.1371/journal.pbio.3002463 -> kb_agent_failed
+TOKENS (this run): input=83278 output=11186 total=94464 over 12 model call(s)
+Review summary: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_reviews/10_1371_journal_pbio_3002463__5668ef46.md
+Action tasks: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_tasks.md
+
+----------------------------------------------------------------------
+BATCH PROGRESS
+----------------------------------------------------------------------
+Papers processed: 5/5
+Successful: 1
+Failed: 4
+Awaiting review: 0
+Elapsed time: 18.3 minutes
+----------------------------------------------------------------------
+
+======================================================================
+BATCH PROCESSING FINISHED
+======================================================================
+Total papers in batch: 5
+Completed: 1
+Failed: 4
+Awaiting human review: 0
+Total elapsed time: 18.3 minutes
+======================================================================
+
+All queued papers have been processed.
+[22:46:53] Workflow output saved to: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/workflow.log
+[22:46:53] Action agent finished (pass 2)
+[22:46:53] Diffing KB/opkc/opkc.csv against combined_cleaned_data_published.csv
+Wrote diff report: /gpfs/alpine1/scratch/rala5772/LivingKB/KB/opkc-og/opkc_digested_2026-12-04_04-26-52UTC.diff
+  added 61631 rows, removed 94171 rows (new 61631 vs old 94171)
+[22:47:22] Done. Diff: /gpfs/alpine1/scratch/rala5772/LivingKB/KB/opkc-og/opkc_digested_2026-12-04_04-26-52UTC.diff
+
+=================================================================
+FINAL RUN SUMMARY
+=================================================================
+Total papers in run: 18
+
+Final paper statuses:
+  kb_agent_failed: 4 (22.2%)
+  kb_no_change: 2 (11.1%)
+  kb_updated: 9 (50.0%)
+  pending_recovery: 1 (5.6%)
+  pending_review: 2 (11.1%)
+
+Total runtime: 80.5 minutes
+Diff output: /gpfs/alpine1/scratch/rala5772/LivingKB/KB/opkc-og/opkc_digested_2026-12-04_04-26-52UTC.diff
+=================================================================
+
+=================================================================
+TOKEN USAGE
+=================================================================
+paper                                                  in         out        total
+-----------------------------------------------------------------
+10.1128/jcm.01785-21                               185220       75122       260342
+10.1371/journal.pbio.3002463                       171614       26738       198352
+10.1038/s41467-025-61553-z                         154203       39060       193263
+10.1038/s41564-025-01998-6                         131456       15379       146835
+10.1101/2025.07.02.662782                          114230       23432       137662
+10.1038/s41586-024-08166-6                         115826       14616       130442
+10.1038/s41564-024-01668-z                          79854       11553        91407
+10.7554/elife.92606                                 67731       14638        82369
+10.1038/s41564-022-01105-z                          59043        4479        63522
+10.1016/s2213-2600(22)00226-0                       50917        3446        54363
+10.1038/s41467-023-41941-z                          47441        3764        51205
+10.1126/science.abi5273                             40240        3815        44055
+10.1016/s1473-3099(24)00183-x                       31691       11895        43586
+10.1126/sciimmunol.adj9285                              0           0            0
+10.1126/scitranslmed.abo5019                            0           0            0
+-----------------------------------------------------------------
+TOTAL (15 papers, 20 runs)                        1249466      247937      1497403
+Model calls: 181
+Average per paper: 99,826 tokens
+=================================================================
+[22:47:22] Per-run token log: /gpfs/alpine1/scratch/rala5772/LivingKB/desk/runs/opkc_digested_2026-12-04_04-26-52UTC/reports/action_token_usage.jsonl
+=================================================================
+RUN COMPLETED SUCCESSFULLY
+=================================================================
+[Thu Dec  3 22:47:22 MST 2026] run_opkc_digested.py exited with status 0

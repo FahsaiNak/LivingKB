@@ -203,3 +203,21 @@ def test_first_stream_on_an_old_entry_keeps_the_pending_proposal(screening_dir, 
     streams = intake.load_index(screening_dir)[key]['streams']
     assert streams['saliva']['kb_thread_id'] == 't-saliva' and streams['saliva']['processing_status'] == 'kb_review_pending'
     assert streams['nasal']['processing_status'] == 'kb_agent_failed'
+
+
+def test_prior_failure_reaches_the_proposal_prompt(ingestion_flow):
+    """An informed retry: a `prior_failure` recorded on the overlay is rendered into the proposer's
+    prompt so the retry addresses the pass-1 reasons instead of retrying blind."""
+    flow = ingestion_flow
+    # Seed the overlay as a retried, previously-failed paper carrying its pass-1 reasons.
+    overlay = flow.root / 'paper_status_index.json'
+    key = '10.1234/test'
+    index = {key: {'doi': key, 'paper_id': 'p1', 'record_id': flow.bundle['record_id'],
+                   'record_path': 'record.json', 'processing_status': 'screened',
+                   'screening_label': 'DE', 'review_status': 'auto_accepted',
+                   'prior_failure': ['SampleSource is incorrectly bound to the raw Site column']}}
+    overlay.write_text(json.dumps(index))
+    flow.rm.run_screened(flow.root, key, retry_failed=True)
+    prompts = '\n'.join(flow.mg.table_llm.prompts)
+    assert 'A PREVIOUS ATTEMPT ON THIS PAPER FAILED' in prompts
+    assert 'incorrectly bound to the raw Site column' in prompts

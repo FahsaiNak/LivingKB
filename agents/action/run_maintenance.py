@@ -89,7 +89,7 @@ if __name__ == "__main__":
             os.environ[_env] = _value
 
 
-from agent import application, intake, llm, settings
+from agent import application, intake, llm, settings, trajectory, usage
 from maintain_graph import graph  # noqa: E402
 
 
@@ -1045,11 +1045,20 @@ _SOURCE_LEVEL_FAILURE = re.compile(
     r"Duplicate or conflicting measurement identity|names a pathogen classification")
 
 
+# A pure time/date-conversion drop ("...the measurement column X is fine...") is NOT a source-level
+# failure: every verified table of the paper shares the same time column structure, so swapping
+# tables cannot help. The fix is a date-alignment origin, handled on the selected source.
+_TIME_ONLY_FAILURE = re.compile(r"(?i)the measurement column .* is fine|could not be read as a day number")
+
+
 def _is_source_level_failure(result) -> bool:
-    """True when a failed result's cause is the selected source itself, not the proposal."""
+    """True when a failed result's cause is the selected source itself (a wrong measurement column or
+    a conflicting identity), not the proposal and not a time-only conversion drop."""
     if (result or {}).get("status") != "failed":
         return False
     text = "\n".join(result.get("failure") or [])
+    if _TIME_ONLY_FAILURE.search(text):
+        return False   # trying another table will not fix a time-column/date-origin problem
     return bool(_SOURCE_LEVEL_FAILURE.search(text))
 
 
@@ -1088,10 +1097,37 @@ def _remember_decision(result):
         print('human decision not remembered:', exc)
 
 
+def _record_tokens(result, thread_id):
+    """Report this run's token usage and append it to KB_TOKEN_LOG when set.
+
+    Called once per source run (a paper may run several streams; the orchestrator sums them per
+    paper). Always prints a human-readable line so token spend is visible even without the log."""
+    _, doi = _paper_identity(result)
+    status = ("awaiting_review" if result.get("__interrupt__") else result.get("status"))
+    snapshot = usage.record_run(thread_id, screening_key=result.get("screening_key"),
+                                doi=doi, status=status,
+                                extra={"stream": active_stream(result)})
+    if snapshot:
+        print(f"TOKENS (this run): input={snapshot['input_tokens']} "
+              f"output={snapshot['output_tokens']} total={snapshot['total_tokens']} "
+              f"over {snapshot['model_calls']} model call(s)")
+
+
+def _record_trajectory(result, thread_id):
+    """Write this thread's node-by-node agent trajectory to an output file."""
+    _, doi = _paper_identity(result)
+    path = trajectory.record(graph, _config(thread_id), result, thread_id,
+                             screening_key=result.get("screening_key"), doi=doi)
+    if path:
+        print("Trajectory:", path)
+
+
 def _finish(result, thread_id):
     print_result(result)
     _record_status(result, thread_id)
     _remember_decision(result)
+    _record_tokens(result, thread_id)
+    _record_trajectory(result, thread_id)
     try:
         record_mapping_task(result)
     except (OSError, ValueError, KeyError) as exc:
@@ -1219,6 +1255,12 @@ def _run_source_once(
         state["data_acquisition"] = item.data_acquisition
     if item.preparation:
         state["preparation"] = item.preparation
+    if item.prior_failure:
+        # Informed retry: a previous attempt failed for these concrete reasons. The proposer and
+        # explorer see them so this attempt addresses them instead of repeating the same mistake.
+        state["prior_failure"] = item.prior_failure
+        print(f"INFORMED RETRY: {len(item.prior_failure)} reason(s) from the previous failed attempt "
+              "will be shown to the agent.")
 
     run_folder = desk_layout.run_dir(item.record_path)
     reports = desk_layout.reports_dir(run_folder)
@@ -1235,6 +1277,11 @@ def _run_source_once(
     print(f"THREAD: {thread_id}")
     print(f"{'=' * 70}")
     print("Workflow started. Processing may take several minutes.")
+
+    # Count tokens for THIS source run only: reset the shared tracker before the graph runs, so the
+    # per-paper total recorded in _finish covers exactly this paper's model calls (planner, mapper,
+    # verifier, all structured/tool-bound wrappers).
+    usage.reset_usage()
 
     result = graph.invoke(state, config)
 

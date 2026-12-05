@@ -1,0 +1,103 @@
+# KB diff: opkc_digested_2026-12-05_04-56-39UTC
+
+- **New (run):** `/gpfs/alpine1/scratch/rala5772/LivingKB/KB/opkc/opkc.csv` — 53778 rows
+- **Old (baseline):** `/gpfs/alpine1/scratch/rala5772/LivingKB/KB/opkc-og/combined_cleaned_data_published.csv` — 94171 rows
+- **Added** (in new, not in old): **53778** rows
+- **Removed** (in old, not in new): **94171** rows
+- **Net row change:** -40393
+
+## Added rows by study
+
+| StudyID | DOI | Pathogen | rows |
+| --- | --- | --- | --- |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | SARS-CoV-2 | 31114 |
+| opkc_1f47b3a66ed33e03 | 10.1038/s41467-023-41941-z | SARS-CoV-2 | 20252 |
+| opkc_b80edfb7a302de62 | 10.1038/s41564-022-01105-z | SARS-CoV-2 | 898 |
+| opkc_51a73a0d1c3de150 | 10.1016/s2213-2600(22)00226-0 | SARS-CoV-2 | 848 |
+| opkc_e1350a506928c6ed | 10.1038/s41586-024-08166-6 | Influenza | 483 |
+| opkc_7eb8a8e5c2fd07e3 | 10.1038/s41564-024-01668-z | Dengue | 74 |
+| opkc_5d041ccaa1892613 | 10.1128/jcm.01785-21 | SARS-CoV-2 | 59 |
+| opkc_4e51cf500cae43c5 | 10.1126/science.abi5273 | SARS-CoV-2 | 50 |
+
+### Sample added rows (25 of 53778)
+
+| StudyID | DOI | GlobalIndivID | InfectionID | SampleID | TimeDays | Biomarker | BiomarkerQuantity | Units | AssayType | SampleSource |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 0.0152777777777778 | pathogen load | 7.67340363533243 | log10(copies/mL) | RT-qPCR | Left_tonsil_1 |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 0.0152777777777778 | pathogen load | 7.70888069102006 | log10(copies/mL) | RT-qPCR | Right_tonsil_1 |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 0.0180555555555556 | pathogen load | 6.77760797921972 | log10(copies/mL) | RT-qPCR | Left_tonsil_2 |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 0.0180555555555556 | pathogen load | 6.3075369913586 | log10(copies/mL) | RT-qPCR | Right_tonsil_2 |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 0.913194444444444 | pathogen load | 6.95794967896519 | log10(copies/mL) | RT-qPCR | Left_tonsil |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 0.913194444444444 | pathogen load | 6.88995198889722 | log10(copies/mL) | RT-qPCR | Right_tonsil |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 1.82291666666667 | pathogen load | 5.30235374687569 | log10(copies/mL) | RT-qPCR | Left_tonsil |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 1.82291666666667 | pathogen load | 4.57211768397193 | log10(copies/mL) | RT-qPCR | Right_tonsil |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 2.82569444444444 | pathogen load | 4.0902210108816 | log10(copies/mL) | RT-qPCR | Left_tonsil |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 2.82569444444444 | pathogen load | 5.69555778074695 | log10(copies/mL) | RT-qPCR | Right_tonsil |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 3.87569444444444 | pathogen load | 4.57507410527924 | log10(copies/mL) | RT-qPCR | Left_tonsil |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 3.87569444444444 | pathogen load | 5.50043397446497 | log10(copies/mL) | RT-qPCR | Right_tonsil |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 4.97777777777778 | pathogen load | 6.0887618146182 | log10(copies/mL) | RT-qPCR | Left_tonsil |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 4.97777777777778 | pathogen load | 4.94167034738477 | log10(copies/mL) | RT-qPCR | Right_tonsil |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 5.82986111111111 | pathogen load | 2.46418929186513 | log10(copies/mL) | RT-qPCR | Left_tonsil |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 5.82986111111111 | pathogen load | 4.44203514645062 | log10(copies/mL) | RT-qPCR | Right_tonsil |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 6.81666666666667 | pathogen load | 1.53291658006479 | log10(copies/mL) | RT-qPCR | Left_tonsil |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 6.81666666666667 | pathogen load | 3.44276474458232 | log10(copies/mL) | RT-qPCR | Right_tonsil |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 14.0354166666667 | pathogen load | 1.16040749534466 | log10(copies/mL) | RT-qPCR | Left_tonsil |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-001 |  |  | 14.0354166666667 | pathogen load | 1.16040749534466 | log10(copies/mL) | RT-qPCR | Right_tonsil |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-002 |  |  | 0.0340277777777778 | pathogen load | 3.72362476877607 | log10(copies/mL) | RT-qPCR | Left_tonsil_1 |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-002 |  |  | 0.0340277777777778 | pathogen load | 2.67113878337632 | log10(copies/mL) | RT-qPCR | Right_tonsil_1 |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-002 |  |  | 0.0361111111111111 | pathogen load | 4.39473240553377 | log10(copies/mL) | RT-qPCR | Left_tonsil_2 |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-002 |  |  | 0.0361111111111111 | pathogen load | 4.11978522395463 | log10(copies/mL) | RT-qPCR | Right_tonsil_2 |
+| opkc_549214c0bc746114 | 10.1016/s1473-3099(24)00183-x | opkc_549214c0bc746114_PLT-TH1-002 |  |  | 0.815277777777778 | pathogen load | 3.24764093830034 | log10(copies/mL) | RT-qPCR | Left_tonsil |
+
+## Removed rows by study
+
+| StudyID | DOI | Pathogen | rows |
+| --- | --- | --- | --- |
+| Wongnak2024 | 10.1016/S1473-3099(24)00183-X | SARS-CoV-2 | 24559 |
+| Kissler2023 | 10.1038/s41467-023-41941-z | SARS-CoV-2 | 21554 |
+| Jones2021 | 10.1126/science.abi5273 | SARS-CoV-2 | 18136 |
+| Vuong2024 | 10.7554/eLife.92606 | Dengue | 14162 |
+| Waickman2022 | 10.1126/scitranslmed.abo5019 | Dengue | 2826 |
+| Ke2022 | 10.1038/s41564-022-01105-z | SARS-CoV-2 | 2802 |
+| Waickman2024 | 10.1038/s41564-024-01668-z | Dengue | 2430 |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | West Nile virus | 1478 |
+| Russell2024 | 10.1371/journal.pbio.3002463 | SARS-CoV-2 | 1451 |
+| Wagstaffe2024 | 10.1126/sciimmunol.adj9285 | SARS-CoV-2 | 1368 |
+| Hakki2022 | 10.1016/S2213-2600(22)00226-0 | SARS-CoV-2 | 1050 |
+| Puhach2022 | 10.1038/s41591-022-01816-0 | SARS-CoV-2 | 565 |
+| Savela2022 | 10.1128/JCM.01785-21 | SARS-CoV-2 | 544 |
+| Eales2025_Baker | 10.1101/2025.02.01.636082v1 | Influenza | 485 |
+| Facciuolo2025 | 10.1038/s41564-025-01998-6 | Influenza | 376 |
+| Eales2025_Caserta | 10.1101/2025.02.01.636082v1 | Influenza | 167 |
+| Penamosca2025 | 10.1038/s41467-025-61553-z | Influenza | 144 |
+| Eales2025_Halwe | 10.1101/2025.02.01.636082v1 | Influenza | 74 |
+
+### Sample removed rows (25 of 94171)
+
+| StudyID | DOI | GlobalIndivID | InfectionID | SampleID | TimeDays | Biomarker | BiomarkerQuantity | Units | AssayType | SampleSource |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_1 | <NA> | <NA> | 42.0 | pathogen load | 27.78 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_2 | <NA> | <NA> | 63.0 | pathogen load | 31.41 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_3 | <NA> | <NA> | 63.0 | pathogen load | 21.62 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_4 | <NA> | <NA> | 70.0 | pathogen load | 30.81 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_5 | <NA> | <NA> | 70.0 | pathogen load | 27.26 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_6 | <NA> | <NA> | 77.0 | pathogen load | 26.88 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_7 | <NA> | <NA> | 77.0 | pathogen load | 38.02 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_8 | <NA> | <NA> | 77.0 | pathogen load | 35.25 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_9 | <NA> | <NA> | 77.0 | pathogen load | 27.59 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_10 | <NA> | <NA> | 77.0 | pathogen load | 27.29 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_11 | <NA> | <NA> | 77.0 | pathogen load | 26.08 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_12 | <NA> | <NA> | 77.0 | pathogen load | 25.57 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_13 | <NA> | <NA> | 77.0 | pathogen load | 23.27 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_14 | <NA> | <NA> | 84.0 | pathogen load | 39.37 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_15 | <NA> | <NA> | 84.0 | pathogen load | 35.87 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_16 | <NA> | <NA> | 84.0 | pathogen load | 28.21 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_17 | <NA> | <NA> | 84.0 | pathogen load | 27.17 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_18 | <NA> | <NA> | 84.0 | pathogen load | 27.09 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_19 | <NA> | <NA> | 84.0 | pathogen load | 23.71 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_20 | <NA> | <NA> | 84.0 | pathogen load | 21.83 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_21 | <NA> | <NA> | 84.0 | pathogen load | 21.28 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_22 | <NA> | <NA> | 84.0 | pathogen load | 20.84 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_23 | <NA> | <NA> | 84.0 | pathogen load | 22.5 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_24 | <NA> | <NA> | 91.0 | pathogen load | 27.52 | Ct | RT-qPCR | mosquito |
+| Alahakoon2025 | 10.1101/2025.07.02.662782 | Alahakoon2025_25 | <NA> | <NA> | 91.0 | pathogen load | 24.6 | Ct | RT-qPCR | mosquito |

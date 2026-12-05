@@ -193,7 +193,7 @@ CANONICAL OPKC SCHEMA
 {json.dumps(contract)}
 
 SOURCE PAPER EXCERPTS (bounded source context, not the complete paper)
-{source_view(paper, limit=4000)}
+{source_view(paper, limit=settings.paper_excerpt_chars(default=4000))}
 
 CURRENT DATABASE RECORDS
 {current_records}

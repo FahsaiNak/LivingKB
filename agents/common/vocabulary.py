@@ -71,10 +71,12 @@ def _text(value):
 
 
 def _pattern(term):
-    # A hyphen may be any dash, a space or absent: 'RT-qPCR' states 'RTqPCR' and 'RT qPCR' too.
+    # A hyphen may be any dash, a space, absent, or a PDF line-break artifact of a dash followed by a
+    # space ('RT- PCR'): so a term hyphen matches zero or more dash/space separators. 'RT-qPCR' states
+    # 'RTqPCR', 'RT qPCR' and 'RT- PCR' too.
     # A term ending in a letter also matches its plural: 'nasopharyngeal swab' states 'nasopharyngeal swabs'.
     plural = '(?:s|es)?' if term[-1:].isalpha() else ''
-    return r'(?<!\w)' + ''.join('[-–−‑ ]?' if c in '-–−‑' else re.escape(c) for c in term) + plural + r'(?!\w)'
+    return r'(?<!\w)' + ''.join('[-–−‑ ]*' if c in '-–−‑' else re.escape(c) for c in term) + plural + r'(?!\w)'
 
 
 def canonical_value(field, value, aliases=None):
@@ -120,6 +122,18 @@ ANIMAL_TERMS = re.compile(
     r'guinea pigs?|macaques?|monkeys?|primates?|pigs?|swine|piglets?|sheep|goats?|horses?|equine|dogs?|canine|'
     r'cats?|feline|chickens?|poultry|ducks?|birds?|avian|bats?|mosquito(?:es)?|ticks?|deer|mink|camels?|'
     r'veterinar\w*|livestock|herds?|flocks?)\b')
+
+
+def canonical_from_quote(field, quote, aliases=None, context_text='', bound=None):
+    """The single canonical value the `quote` actually supports for `field`, or None when the quote
+    supports none or more than one. Used to recover a mis-stated constant: a model that writes
+    Units='copies/mL' whose quote says 'genome equivalents per ml' can be corrected to the value the
+    evidence names, instead of being rejected for inventing a value. Ambiguity (several canonical
+    values present) returns None so the caller leaves the binding for the model/verifier to resolve."""
+    values = (semantic_aliases() if aliases is None else aliases).get(field, {})
+    supported = [canonical for canonical in values
+                 if supporting_term(field, canonical, quote, aliases, context_text=context_text, bound=bound)]
+    return supported[0] if len(supported) == 1 else None
 
 
 def supporting_term(field, value, quote, aliases=None, context_text='', bound=None):

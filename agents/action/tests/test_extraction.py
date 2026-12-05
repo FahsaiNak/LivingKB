@@ -281,6 +281,30 @@ def test_mostly_repeated_keys_still_block_as_a_likely_mapping_error(extraction_c
         run(case)
 
 
+def test_conflict_error_names_a_per_row_sample_id_candidate(extraction_case):
+    """When same-time rows conflict and an unmapped per-row id column (csu_id) would make each row a
+    distinct sample, the error names it as the fix instead of an unqualified 'wrong column'. WNV
+    mosquito-pool regression (662782): trap_id+week collapse distinct pools identified by csu_id."""
+    case = _rewrite(extraction_case,
+                    b'id,hours,load,csu_id\na,0,12,S1\na,0,13,S2\na,0,14,S3\nb,0,22,S4\nb,0,25,S5\n')
+    with pytest.raises(ValueError) as exc:
+        run(case)
+    message = str(exc.value)
+    assert "'csu_id'" in message and 'map it as SampleID' in message
+
+
+def test_unmapped_label_column_rescues_same_time_repeats(extraction_case):
+    """Same individual+time repeats whose values are told apart by an unmapped, un-named label column
+    (udder quarter / gene target / pool) are kept as distinct observations, not blocked. This is the
+    cows/mosquito case where the model bound the distinguishing field as a paper-wide constant."""
+    case = _rewrite(extraction_case,
+                    b'id,hours,load,quarter\na,0,12,HL\na,0,13,FL\na,0,14,HR\nb,0,22,HL\nb,0,25,FL\n')
+    result = run(case)
+    assert len(result['rows']) == 5          # every row kept, none dropped
+    warnings = ' '.join(result['report'].get('warnings', []))
+    assert 'repeated same-time tests' in warnings and "'quarter'" in warnings
+
+
 
 def test_days_from_a_date_index_header_is_accepted_with_review_warnings(extraction_case):
     root, bundle, plan, record = _rewrite(extraction_case, b'id,TestDateIndex,load\na,0,12\na,1,15\nb,0,22\nb,2,25\n')
@@ -302,6 +326,44 @@ def test_exact_copy_of_a_numbered_repeat_collapses_into_it(extraction_case):
     assert [(r['SampleID'], r['BiomarkerQuantity']) for r in a0] == [('a_0_0_1', '40'), ('a_0_0_2', '39')]
     first = result['rows'].index(a0[0])
     assert result['provenance'][first]['BiomarkerQuantity'].get('duplicate_source_rows') == [4]
+
+
+def test_all_rows_dropped_for_time_blames_the_time_column_not_the_measurement(extraction_case):
+    """When every row is dropped because the time column holds labels that cannot become a day number
+    (not because the measurement is missing), the error names the TIME column and says the measurement
+    column is fine -- so a retry fixes the time origin instead of swapping the measurement mapping.
+    Regression for the H5N1 dairy-cow table (s41467-025-61553-z), whose real Ct values were dropped
+    for a calendar-date time column and misreported as a wrong measurement column."""
+    root, bundle, plan, record = _rewrite(
+        extraction_case, b'id,sample_date,load\na,Pre-challenge,12\na,Baseline,15\nb,Screening,22\nb,Enrollment,25\n')
+    record['data_access']['sources'][0]['columns'] = bundle['artifacts'][0]['source']['columns'] = \
+        {'individual_id': 'id', 'time': 'sample_date', 'measurement': 'load'}
+    plan['fields']['TimeDays'] = {'column': 'sample_date'}
+    plan.update(time_unit='days', time_anchor='unstated', time_quote='sample_date', time_quote_source='table_header')
+    with pytest.raises(ValueError) as exc:
+        run((root, bundle, plan, record))
+    message = str(exc.value)
+    assert 'could not be read as a day number' in message
+    assert "measurement column 'load' is fine" in message
+
+
+def test_calendar_date_time_column_is_aligned_to_each_individuals_first_sample(extraction_case):
+    """A time column of real calendar dates with no wired alignment is auto-aligned to each
+    individual's earliest sample (table-relative epoch) instead of dropping every row. This recovers
+    the H5N1 dairy-cow table (s41467-025-61553-z): real Ct values with a 'sample_date' date column."""
+    root, bundle, plan, record = _rewrite(
+        extraction_case,
+        b'id,sample_date,load\na,2024-03-29,9.67\na,2024-03-31,14.4\nb,2024-03-28,17.4\nb,2024-04-02,21.3\n')
+    record['data_access']['sources'][0]['columns'] = bundle['artifacts'][0]['source']['columns'] = \
+        {'individual_id': 'id', 'time': 'sample_date', 'measurement': 'load'}
+    plan['fields']['TimeDays'] = {'column': 'sample_date'}
+    plan.update(time_unit='days', time_anchor='unstated', time_quote='sample_date', time_quote_source='table_header')
+    result = run((root, bundle, plan, record))
+    assert len(result['rows']) == 4                       # no row dropped
+    by_id = {(r['IndivID'], r['TimeDays']) for r in result['rows']}
+    assert ('a', '0') in by_id and ('a', '2') in by_id    # a: first sample day 0, next +2 days
+    assert ('b', '0') in by_id and ('b', '5') in by_id    # b: first sample day 0, next +5 days
+    assert any('earliest sample' in w for w in result['report'].get('warnings', []))
 
 
 def test_day_offset_values_justify_days_for_a_plain_time_header(extraction_case):
@@ -379,6 +441,29 @@ def test_single_value_specimen_column_does_not_force_a_binding(extraction_case):
     _rewrite((root, bundle, plan, record), raw)
     result = run((root, bundle, plan, record))     # the constant 'nasal' agrees with the single value
     assert len(result['rows']) == 4
+
+
+def test_sample_source_bound_to_a_code_column_is_rejected(extraction_case):
+    """A SampleSource column holding identifier-like site/trial codes ('th001', 'br001') is not a
+    specimen column; binding it writes codes into a categorical field. Regression for PLATCOV
+    (s1473-3099), where SampleSource was bound to the 'Site' column of trial-site codes."""
+    root, bundle, plan, record = extraction_case
+    raw = b'id,hours,load,Site\na,0,12,th001\na,24,15,th001\nb,0,22,br001\nb,24,25,br001\n'
+    _rewrite((root, bundle, plan, record), raw)
+    plan['fields']['SampleSource'] = {'column': 'Site'}
+    with pytest.raises(ValueError, match="identifier-like codes|not SampleSource terms"):
+        run((root, bundle, plan, record))
+
+
+def test_sample_source_bound_to_a_real_specimen_column_is_accepted(extraction_case):
+    """The code-column guard must not reject a genuine specimen column whose values are specimen
+    words (Wongnak-style 'Left_tonsil_1' / Blood / Saliva)."""
+    root, bundle, plan, record = extraction_case
+    raw = b'id,hours,load,specimen\na,0,12,Saliva\na,24,15,Blood\nb,0,22,Saliva\nb,24,25,Blood\n'
+    _rewrite((root, bundle, plan, record), raw)
+    plan['fields']['SampleSource'] = {'column': 'specimen'}
+    result = run((root, bundle, plan, record))
+    assert {r['SampleSource'] for r in result['rows']} == {'saliva', 'blood'}
 
 
 def test_unchanged_column_drops_an_unrelated_quote():
