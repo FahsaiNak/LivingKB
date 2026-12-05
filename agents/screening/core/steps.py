@@ -165,7 +165,7 @@ def _react(ctx, p, owner, role, system, task, box, max_steps, tier, prior=None):
     known = dict(prior or {})
     box.served = []
     # Every step the model takes, including blocked repeats that never reach the tool_log,
-    # so tool-use quality can be audited per agent run (see trajectory_audit.py).
+    # so tool-use quality can be audited per agent run (see eval/scripts/trajectory_audit.py).
     trajectory = {"agent": owner, "role": role, "attempt": str(box.attempt),
                   "max_steps": max_steps, "steps": [], "stop": "max_steps"}
     box.trajectory = trajectory

@@ -1,6 +1,6 @@
 """Audit how well the screening agents call tools, from a desk run's screening records.
 
-    python agents/screening/trajectory_audit.py desk/runs/2026-12-01_creation [--out DIR]
+    python -B eval/scripts/trajectory_audit.py desk/runs/2026-12-01_creation [--out DIR]
 
 Only calls the model chose in its ReAct loop are scored (ids like reader-1-3, locator-d-2);
 calls the pipeline code makes itself (locator-inspect-1, reader-provenance-..., ...) are
@@ -9,16 +9,23 @@ also carry `trajectories`, which add blocked repeats and why each loop stopped; 
 records the loop is rebuilt from tool_log and its stop reason is `unknown`.
 
 Writes calls.csv (one row per agent call), runs.csv (one row per agent loop),
-papers.csv (one row per paper) and summary.md (rates by agent and tool).
+papers.csv (one row per paper) and summary.md (rates by agent and tool) to
+eval/runs/<run name>_screening/trajectory_audit/; the run is only read. It needs no answer key:
+it scores process, not agreement with the OPKC curators.
 """
 import argparse
 import csv
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-REACT_ID = re.compile(r'^(reader|locator|librarian)-(\d+|d\d*)-(\d+)$')
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'agents' / 'screening'))
+
+# The id pattern of calls the model chose in its ReAct loop, shared with the agents' working memory.
+from core.working_memory import REACT_ID  # noqa: E402
 
 ERROR_KINDS = [
     ('no_match', r'^no match'),
@@ -203,7 +210,7 @@ def summary(calls, runs, papers, crashed):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('run', type=Path, help='desk run directory (searched for */screening.json)')
-    ap.add_argument('--out', type=Path, help='output directory (default: <run>/trajectory_audit)')
+    ap.add_argument('--out', type=Path, help='output directory (default: eval/runs/<run name>_screening/trajectory_audit)')
     a = ap.parse_args()
     calls, runs, papers, crashed = [], [], [], []
     for f in sorted(a.run.rglob('screening.json')):
@@ -216,7 +223,7 @@ def main():
         calls += c
         runs += r
         papers.append(p)
-    out = a.out or a.run / 'trajectory_audit'
+    out = a.out or ROOT / 'eval/runs' / f'{a.run.name}_screening' / 'trajectory_audit'
     out.mkdir(parents=True, exist_ok=True)
     _write(out / 'calls.csv', calls)
     _write(out / 'runs.csv', runs)

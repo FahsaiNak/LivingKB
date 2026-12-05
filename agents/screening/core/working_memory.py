@@ -19,6 +19,7 @@ from .tools import valid_tool_ref
 
 # ReAct calls made by an owner (attempt number, or d/dN for Critic defences); pipeline
 # calls such as 'locator-inspect-1' or 'librarian-provenance-x-0-1' are code-driven.
+# eval/scripts/trajectory_audit.py and attribute_failures.py import this pattern.
 REACT_ID = re.compile(r'^(reader|locator|librarian)-(\d+|d\d*)-(\d+)$')
 MAX_LISTED_CALLS = 20
 MAX_LISTED_SOURCES = 8

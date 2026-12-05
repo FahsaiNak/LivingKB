@@ -41,7 +41,8 @@ from core.paper import normalize, split_sections  # noqa: E402
 from core.schema import FACT_OWNER  # noqa: E402
 from core.steps import _fmt_tool, exclusion_candidates  # noqa: E402
 from score_screening import DEFAULT_OPKC, curator_labels, curator_sources, norm_doi, source_key  # noqa: E402
-from trajectory_audit import REACT_ID, error_kind  # noqa: E402
+from core.working_memory import REACT_ID  # noqa: E402
+from trajectory_audit import error_kind  # noqa: E402
 
 ELIGIBLE = {'in_domain': {'yes'}, 'empirical': {'new_data', 'reuses_others'},
             'granularity': {'individual_longitudinal', 'pooled_vector'}}
