@@ -388,3 +388,21 @@ def test_screening_factory_builds_openai_backend(monkeypatch):
     built=object()
     monkeypatch.setattr(llm,'OpenAILLM',lambda actual:built if actual is cfg else None)
     assert llm.create_llm(cfg) is built
+
+
+def test_react_records_trajectory_with_blocked_repeats():
+    from core.paper import load_paper
+
+    actions = iter([{'action': 'list_sections', 'args': {}}] * 3)
+
+    class LLM:
+        def complete(self, *args, **kwargs):
+            return next(actions)
+
+    paper = load_paper('p1')
+    box = ToolBox(paper, 'reader', 0)
+    _react(SimpleNamespace(llm=LLM()), paper, 'reader', 'reader', 'system', 'task', box, 5, 'small')
+    traj = box.trajectory
+    assert traj['stop'] == 'repeat_guard'
+    assert [s['outcome'] for s in traj['steps']] == ['call', 'repeat_blocked', 'repeat_blocked']
+    assert traj['steps'][0]['call_id'] == box.calls[0]['id'] and len(box.calls) == 1

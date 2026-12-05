@@ -2284,6 +2284,48 @@
         }
       },
       "additionalProperties": false
+    },
+    "trajectories": {
+      "type": "array",
+      "description": "Per ReAct run: every step the model chose (tool call, blocked repeat, finish) and why the loop stopped.",
+      "items": {
+        "type": "object",
+        "required": [
+          "agent",
+          "attempt",
+          "steps",
+          "stop"
+        ],
+        "properties": {
+          "stop": {
+            "enum": [
+              "finish",
+              "max_steps",
+              "repeat_guard"
+            ]
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "step",
+                "action",
+                "outcome"
+              ],
+              "properties": {
+                "outcome": {
+                  "enum": [
+                    "call",
+                    "repeat_blocked",
+                    "finish"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "allOf": [

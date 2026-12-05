@@ -53,6 +53,7 @@ class ScreenState(TypedDict, total=False):
     data_coverage: dict
     recovery: dict
     tool_log: Annotated[list, operator.add]
+    trajectories: Annotated[list, operator.add]
     unsupported: list
     label: str
     proposed_label: Any

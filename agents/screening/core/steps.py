@@ -35,7 +35,7 @@ def init_state(paper_id):
         "debate_round": 0, "debate": [], "challenges": {}, "critic_agreed": None,
         "defended": [], "flips_without_evidence": [], "unresolved": [],
         "escalate_reasons": [], "question": None, "confidence": None,
-        "curator_answer": None, "record": None, "trace": [], "steps_done": [],
+        "curator_answer": None, "record": None, "trace": [], "trajectories": [], "steps_done": [],
     }
 
 
@@ -152,22 +152,36 @@ def _react(ctx, p, owner, role, system, task, box, max_steps, tier):
     system += ("\n\nAvailable tools and exact argument names:\n" + "\n".join(signatures)
                + '\nPut arguments in "args" using exactly those names. No-argument tools and finish use {}.')
     transcript, last, repeats = [], None, 0
-    for _ in range(max_steps):
+    # Every step the model takes, including blocked repeats that never reach the tool_log,
+    # so tool-use quality can be audited per agent run (see trajectory_audit.py).
+    trajectory = {"agent": owner, "role": role, "attempt": str(box.attempt),
+                  "max_steps": max_steps, "steps": [], "stop": "max_steps"}
+    box.trajectory = trajectory
+    for i in range(max_steps):
         user = task + ("\n\nTranscript so far:\n" + "\n".join(transcript) if transcript else "")
         step = ctx.llm.complete(f"{role}.step", p["id"], system, user,
                                 step_schema(ROLE_TOOLS[owner]), tier=tier)
         action, args = step["action"], step.get("args") or {}
         if action == "finish":
+            trajectory["steps"].append({"step": i + 1, "action": "finish", "outcome": "finish"})
+            trajectory["stop"] = "finish"
             break
         if (action, json.dumps(args, sort_keys=True)) == last:  # ReAct loop guard
             repeats += 1
+            trajectory["steps"].append({"step": i + 1, "action": action, "args": args,
+                                        "outcome": "repeat_blocked"})
             transcript.append(f"(note) You already called {action} with these arguments. "
                               "Choose a different action or finish.")
             if repeats >= 2:
+                trajectory["stop"] = "repeat_guard"
                 break
             continue
         last = (action, json.dumps(args, sort_keys=True))
-        transcript.append(_fmt_tool(box.call(action, args)))
+        entry = box.call(action, args)
+        trajectory["steps"].append({"step": i + 1, "action": action, "args": args, "outcome": "call",
+                                    "call_id": entry["id"],
+                                    "error": isinstance(entry["result"], dict) and "error" in entry["result"]})
+        transcript.append(_fmt_tool(entry))
     return transcript
 
 
@@ -228,7 +242,7 @@ def owner_step(state, ctx, owner):
                              + prompts.OWNER_FINAL, schema, tier=state["tier"])
     facts = {f: {**final["facts"][f], "owner": owner} for f in facts_of(owner) if f in final["facts"]}
     snapped = snap_evidence(facts, p)
-    upd = {"facts": facts, "tool_log": box.calls,
+    upd = {"facts": facts, "tool_log": box.calls, "trajectories": [box.trajectory],
            **_done(owner, f"{len(box.calls)} tool calls -> "
                    + ", ".join(f"{f}={v['value']}" for f, v in facts.items())
                    + (f"; quotes replaced by the paper's sentence: {', '.join(snapped)}" if snapped else ""))}
@@ -640,7 +654,7 @@ def defend(state, ctx, owner):
             if ok:
                 facts[f] = {**old, "evidence": old["evidence"] + new_items}
             notes.append(f"{f}: kept {old['value']}")
-    return {"facts": facts, "tool_log": box.calls, "flips_without_evidence": flips,
+    return {"facts": facts, "tool_log": box.calls, "trajectories": [box.trajectory], "flips_without_evidence": flips,
             "defended": [owner], "debate_round": 2,
             "debate": [{"round": 1, "cycle": state["replans"], "owner": owner, "responses": out["responses"]}],
             **_done(f"{owner}(defend)", "; ".join(notes) or "no response")}
@@ -889,6 +903,7 @@ def finalize(state, ctx):
                  "replans": state["replans"], "reflections": state["reflections"],
                  "debate": state["debate"]},
         "tool_log": state["tool_log"],
+        "trajectories": state.get("trajectories", []),
         "trace": state["trace"],
     }
     record['human_tasks'] += source_tasks(record['data_access'].get('sources',[]))
