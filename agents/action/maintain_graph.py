@@ -50,6 +50,36 @@ RETRY_NUDGE = (
     "OUTPUT JSON SCHEMA above. Do not omit any required field.")
 
 
+# A prior-attempt failure reason is worth showing the model on an informed retry ONLY when it is a
+# concrete, deterministic, fixable blocker: a wrong/mixed/code column, a conflicting identity, a
+# wrong measurement column, or a source/handoff mismatch. Verifier interpretation opinions (specimen
+# wording, 'the quote does not explicitly state...', time-anchor philosophising) are NOT shown,
+# because feeding those back makes the model abandon correct bindings, over-correct, or flip to a
+# no_action with invented quotes -- which regressed H5N1 and jcm in the 12-05 run. Policy-acceptable
+# items (unstated anchor, BelowLOD at the stated LOD) are also excluded: they are warnings, not fixes.
+_ACTIONABLE_FAILURE = re.compile(
+    r"(?i)duplicate or conflicting measurement identity|map it as sampleid|"
+    r"holds identifier-like codes|holds calendar dates|could not be read as a day number|"
+    r"no complete observations|measurement column is likely wrong|bind a raw column|"
+    r"bundle source does not match|"
+    r"numeric cells cannot represent|varies by row|wrong column|bound to the")
+_OPINION_FAILURE = re.compile(
+    r"(?i)does not explicitly (?:state|mention)|interpretation note|minor (?:semantic|inconsistency|"
+    r"documentation)|should be (?:flagged|documented|noted|reviewed)|concrete scientific error|"
+    r"must be recorded with belowlod|time anchor|reference event")
+
+
+def _actionable_prior_failures(reasons):
+    """Keep only concrete, deterministic blockers to show on an informed retry; drop verifier opinions
+    and policy-acceptable items that destabilise a sound proposal when fed back (see note above)."""
+    kept = []
+    for r in reasons or []:
+        text = str(r)
+        if _ACTIONABLE_FAILURE.search(text) and not _OPINION_FAILURE.search(text):
+            kept.append(text)
+    return kept
+
+
 # >>> CHANGED: was a hard-wired ChatOllama(...). Provider, model, key and URL now come from
 # settings (KB_PROVIDER / KB_MODEL / agent/keys.py). The Ollama-only knobs (num_ctx, reasoning)
 # are applied inside agent/llm.py. Names llm_with_tools / proposal_llm are kept: scripted.install() swaps them.
@@ -135,11 +165,11 @@ def agent_node(state: AgentState):
     if not messages:
         context = _screening_text(state)
         known = planning.build_context(state)
-        prior_failure = state.get('prior_failure') or []
+        prior_failure = _actionable_prior_failures(state.get('prior_failure') or [])
         prior_failure_note = (
-            "A PREVIOUS ATTEMPT ON THIS PAPER FAILED for these reasons; focus your tool use on "
-            "resolving them (e.g. find the right specimen/species evidence, the correct measurement "
-            "or identifier column, or the time anchor):\n"
+            "A DETERMINISTIC CHECK rejected a previous attempt on this paper for the reason(s) below. "
+            "Use tools only to resolve THIS (e.g. confirm the correct measurement/identifier column); "
+            "do not re-litigate bindings the reason does not mention:\n"
             + "\n".join(f"  - {r}" for r in prior_failure) + "\n\n"
         ) if prior_failure else ""
         prompt = (
@@ -211,11 +241,13 @@ def proposal_node(state: AgentState):
         prior=previous_view['extraction_plan']
         prior.pop('source_context',None)
         prior['fields']={name:{k:v for k,v in binding.items() if k not in {'quote'}} for name,binding in prior.get('fields',{}).items()}
-    prior_failure = state.get('prior_failure') or []
+    prior_failure = _actionable_prior_failures(state.get('prior_failure') or [])
     prior_failure_block = (
-        "\nWHY A PREVIOUS ATTEMPT ON THIS PAPER FAILED (an earlier run produced an invalid proposal "
-        "for exactly these reasons; your decision MUST resolve every one of them -- do not repeat the "
-        "same binding, column, specimen, time anchor or identity choice that caused them):\n"
+        "\nONE ISSUE TO FIX FROM A PREVIOUS ATTEMPT (a deterministic check -- not an opinion -- "
+        "rejected the earlier proposal for the reason(s) below). Address ONLY this; keep every other "
+        "binding, column, specimen, unit and time choice that was already correct exactly as the "
+        "KNOWN INPUTS give them. Do NOT rewrite fields the reason does not mention, and do NOT switch "
+        "to no_action or invent new quotes to avoid the issue:\n"
         + "\n".join(f"  - {r}" for r in prior_failure) + "\n"
     ) if prior_failure else ""
     prompt = f"""Produce the structured action decision under this contract:
@@ -626,7 +658,10 @@ _SIGNIFICANT = re.compile(r"[a-z0-9]{4,}")
 _TOPICS = {
     'detection': re.compile(r"(?i)no.?detection|below.?(?:the.)?(?:limit|lod)|belowlod|detection (?:limit|threshold)"),
     'time_unit': re.compile(r"(?i)time unit|\bunit\b[^.]{0,40}\bdays?\b|\bdays?\b[^.]{0,40}\binferred|inferred[^.]{0,40}\bdays?\b"),
-    'time_anchor': re.compile(r"(?i)\bunstated\b|reference event (?:is )?not stated|(?:does not|doesn't) (?:specify|state) what[^.]{0,40}relative"),
+    'time_anchor': re.compile(r"(?i)\bunstated\b|reference event|time[ -]?anchor|anchor[^.]{0,40}(?:unstated|missing|not stated)|"
+                              r"(?:never|not|does not|doesn't|no) (?:specif\w+|stat\w+|provide\w*|defin\w+)[^.]{0,50}"
+                              r"(?:reference event|anchor|relative to|day[- ]?count|time axis)|"
+                              r"days?[ -]?post[- ]?enrol|documented event"),
     'repeats': re.compile(r"(?i)same.time|repeated (?:same.time )?tests|sequence sampleid"),
     'time_column': re.compile(r"(?i)time column changed"),
     'replicates': re.compile(r"(?i)\breplicates?\b"),
@@ -710,7 +745,11 @@ def mapping_amendment(state):
 def _save_proposal(state, decision) -> str:
     PROPOSALS_DIR.mkdir(parents=True, exist_ok=True)
     name = state.get("screening_record_id") or Path(state.get("paper_path", "paper")).stem
-    path = PROPOSALS_DIR / f"{name}-{state.get('application_id', 'standalone')}-{decision}.json"
+    # Resolve to an ABSOLUTE path: PROPOSALS_DIR defaults to the relative 'data/proposals', and the
+    # returned string is stored in the overlay as kb_proposal_path. Later readers run from a different
+    # cwd (the batch orchestrator at the repo root, the pass-2 informed-retry lookup), so a relative
+    # path there resolves to a non-existent file. Storing the absolute path makes it unambiguous.
+    path = (PROPOSALS_DIR / f"{name}-{state.get('application_id', 'standalone')}-{decision}.json").resolve()
     path.write_text(json.dumps({
         "decision": decision,
         "workflow_configuration": state.get("workflow_configuration") or settings.effective_config(),

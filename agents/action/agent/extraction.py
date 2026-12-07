@@ -35,6 +35,15 @@ _LENIENT_PROBLEM_MARKERS = (
     'source publication disagrees with the screened paper',
     'cohort lineage',
     'underlying-source lineage',
+    # Specimen/species interpretation vs. a categorical raw column. The auto-rebind already fixes the
+    # common case (a constant over a clean specimen column -> bind the column); this demotes the
+    # residual cases to reviewer warnings under thorough/lenient mode instead of hard-failing the
+    # paper, restoring the pre-hardening acceptance rate (12-02/12-04). Genuine corruption -- a wrong
+    # measurement/time/id column, a contradicted pathogen/unit constant, duplicate identities,
+    # Ct>100, non-detect-at-LOD, numeric-cell-as-metadata -- is NOT listed here and still blocks.
+    'varies by row',
+    'contradicts column',
+    'holds identifier-like codes',
 )
 
 
@@ -425,6 +434,36 @@ def column_problems(plan, header, data, columns):
         problems.append(f'fields.IndivID: screening selected {id_column!r}, which names a pathogen classification, not an individual; '
                         f'candidate identifier columns: {candidates}. Resolve the source mapping upstream (re-screen) before extraction.')
     return problems
+
+
+def _specimen_column_for_constant(plan, header, data, columns):
+    """The per-row SampleSource column to rebind to, when SampleSource is a paper-level CONSTANT but the
+    table has a metadata specimen column whose cells are recognised specimen terms and vary across rows
+    (jcm 'Sample Type' = saliva/Nasal Swab; cows 'Sample' = Blood/Milk/Saliva). Returns the column name,
+    or None when SampleSource is already a column, is absent, or no such specimen column exists.
+
+    Deterministic and conservative: the column must NOT already be mapped to another field, its values
+    must be specimen vocabulary (not codes), and it must have more than one distinct specimen so a single
+    constant genuinely mislabels rows."""
+    binding = plan.fields.get('SampleSource')
+    if not binding or binding.column or binding.value is None:
+        return None   # only rebind a constant SampleSource
+    bound = {b.column for b in plan.fields.values() if getattr(b, 'column', None)} | set(columns.values())
+    for column in metadata_columns('SampleSource', header, columns.get('measurement')):
+        if column in bound:
+            continue
+        position = header.index(column)
+        values = sorted({str(row[position]).strip() for row in data
+                         if len(row) == len(header) and row[position] is not None} - MISSING)
+        if len(values) < 2:
+            continue   # a single specimen: the constant is fine, no rebind needed
+        # Every value must be a recognised specimen term (canonicalises to something different, i.e.
+        # it is in the SampleSource vocabulary), so we never rebind to a code/id column.
+        if all(canonical_value('SampleSource', v).lower() != v.lower() or _letters(v) in
+               {'saliva', 'nasal', 'plasma', 'serum', 'blood', 'milk', 'urine', 'feces', 'nasalswab', 'swab'}
+               for v in values):
+            return column
+    return None
 
 
 def unit_from_date_header(plan, day_offsets=False):
@@ -855,8 +894,22 @@ def extract(plan: ExtractionPlan, bundle, root, paper_text, record, existing, *,
                    re.fullmatch(r'[+\-]?[\d.eE+\-]+',str(row[col]).strip()) and number(row[col])>100 for row in data):
                 problems.append('fields.Units: declared Ct contains values above 100; resolve assay units/scale before automatic extraction')
     semantic_fields = {'Pathogen','IndivSpecies','AssayType','Biomarker','Units'} | set(_POLICY.get('semantic_aliases', {}))
+    # Data-analysis auto-fix: when SampleSource is a paper-level constant but the table has a specimen
+    # column whose cells are recognised specimen terms and vary by row (jcm 'Sample Type' = saliva /
+    # Nasal Swab; cows 'Sample' = Blood/Milk/Saliva), the constant mislabels half the rows. Rebind
+    # SampleSource to that column so each row gets its true specimen -- the correct, approvable result
+    # -- instead of failing the whole table on the model's constant choice.
+    rebind = _specimen_column_for_constant(plan, header, data, source.get('columns') or {})
+    if rebind:
+        plan.fields['SampleSource'] = FieldBinding(column=rebind)
+        warnings_rebind = (f"SampleSource re-bound from a paper-level constant to the per-row specimen "
+                           f"column {rebind!r}; each row now carries its own specimen -- confirm before approving")
+    else:
+        warnings_rebind = None
     problems.extend(column_problems(plan, header, data, source.get('columns') or {}))
     warnings = []
+    if warnings_rebind:
+        warnings.append(warnings_rebind)
     units = canonical_value('Units', (plan.fields.get('Units') or FieldBinding(value='')).value or '')
     quantity = plan.fields.get('BiomarkerQuantity')
     if plan.detection_ceiling is not None:

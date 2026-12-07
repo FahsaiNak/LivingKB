@@ -215,9 +215,12 @@ def test_prior_failure_reaches_the_proposal_prompt(ingestion_flow):
     index = {key: {'doi': key, 'paper_id': 'p1', 'record_id': flow.bundle['record_id'],
                    'record_path': 'record.json', 'processing_status': 'screened',
                    'screening_label': 'DE', 'review_status': 'auto_accepted',
-                   'prior_failure': ['SampleSource is incorrectly bound to the raw Site column']}}
+                   'prior_failure': ['Duplicate or conflicting measurement identity; 36 conflicting keys',
+                                     "Units does not explicitly state copies/mL -- interpretation note"]}}
     overlay.write_text(json.dumps(index))
     flow.rm.run_screened(flow.root, key, retry_failed=True)
     prompts = '\n'.join(flow.mg.table_llm.prompts)
-    assert 'A PREVIOUS ATTEMPT ON THIS PAPER FAILED' in prompts
-    assert 'incorrectly bound to the raw Site column' in prompts
+    assert 'ONE ISSUE TO FIX FROM A PREVIOUS ATTEMPT' in prompts
+    # The deterministic blocker is shown; the verifier interpretation opinion is filtered out.
+    assert 'Duplicate or conflicting measurement identity' in prompts
+    assert 'interpretation note' not in prompts

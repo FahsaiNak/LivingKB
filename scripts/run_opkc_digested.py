@@ -816,6 +816,18 @@ def main():
             "enabled for the action agent (use --no-thorough to disable)."
         )
 
+    # Feedback memory: force it ON for the digested run (unless already set in the environment), so
+    # each auto-approved proposal records an approve decision in desk/memory.json, standing in for
+    # the human. Keyed by DOI, so a later run of the same paper surfaces that decision to the agent.
+    # This does not depend on config.json's memory.enabled flag. Only meaningful with --auto-approve
+    # (a decision must actually be made to be remembered); set KB_MEMORY=0 to disable.
+    os.environ.setdefault("KB_MEMORY", "1")
+    if os.environ.get("KB_MEMORY", "1").strip().lower() not in ("0", "off", "false", "no"):
+        log(
+            "Feedback memory is ON (KB_MEMORY): auto-approved decisions are recorded to "
+            "desk/memory.json and recalled on a later run of the same paper."
+        )
+
     # Pass-1 outcome snapshot for the FINAL "best of both passes" summary; filled in only when a
     # second pass runs (before its reset overwrites the overlay). Empty otherwise.
     pass1_overlay = {}

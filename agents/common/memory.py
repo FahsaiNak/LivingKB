@@ -56,7 +56,25 @@ def store_path(config=None):
     """Resolve the configured memory-store path, or None when memory is disabled.
 
     Pass an explicit config to avoid re-reading the workflow configuration (an explicit
-    config without a 'memory' section is treated as memory disabled)."""
+    config without a 'memory' section is treated as memory disabled).
+
+    Two environment overrides let a specific run force memory on without editing the shared
+    config.json (used by the digested workflow so it always records human-stand-in decisions):
+      KB_MEMORY=1|0 (or on/off/true/false) forces memory enabled or disabled;
+      KB_MEMORY_PATH sets the store path (implies enabled unless KB_MEMORY=0).
+    An explicit env value wins over the config; KB_MEMORY_PATH is resolved like config paths
+    (relative paths anchor to the repo root, not the current working directory)."""
+    env_enabled = os.environ.get('KB_MEMORY')
+    env_path = os.environ.get('KB_MEMORY_PATH')
+
+    if env_enabled is not None and env_enabled.strip().lower() in ('0', 'off', 'false', 'no'):
+        return None
+
+    forced_on = (env_enabled is not None and env_enabled.strip().lower() in ('1', 'on', 'true', 'yes')) \
+        or bool(env_path)
+    if forced_on:
+        return runtime.resolve_path(env_path or DEFAULT_RELATIVE)
+
     if config is None:
         config = runtime.load()
     settings = config.get('memory') or {}

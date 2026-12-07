@@ -535,3 +535,23 @@ def test_lenient_does_not_demote_a_real_specimen_contradiction():
         'the SampleSource quote names the measurement rather than the specimen site'])
     out2 = downgrade_restated_errors(soft, [], lenient=True)
     assert out2.errors == [] and any('restated by the verifier' in w for w in out2.warnings)
+
+
+def test_unstated_time_anchor_objection_demotes_when_the_report_flagged_it():
+    """A verifier calling a missing/unstated time anchor a 'concrete error' is demoted when the
+    extraction report already warned the anchor is unstated (jcm.01785-21 regression). A genuinely
+    wrong anchor still blocks because the report would not have warned about it."""
+    from agent.models import VerificationResult
+    from maintain_graph import downgrade_restated_errors
+    report_warnings = ["time reference event not stated in the paper; TimeDays keeps the raw "
+                       "'Days Post-Enrollment' values"]
+    objection = VerificationResult(approved=False, errors=[
+        "TimeDays anchor: the paper never specifies a reference event for Days Post-Enrollment; "
+        "a missing time-anchor is a concrete error."])
+    out = downgrade_restated_errors(objection, report_warnings, lenient=True)
+    assert out.errors == [] and out.approved is True
+
+    # No report warning about the anchor -> a wrong-anchor objection still blocks.
+    wrong = VerificationResult(approved=False, errors=[
+        "The time anchor is a vaccine booster dose, not infection-related."])
+    assert downgrade_restated_errors(wrong, [], lenient=True).errors == wrong.errors

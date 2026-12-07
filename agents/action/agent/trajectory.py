@@ -5,7 +5,9 @@ validate -> verify -> human_review -> apply/no_change/failed) each advance the r
 graph normally executes silently through `graph.invoke`. This module reconstructs the
 ordered node trajectory from the graph's checkpoint history after a run (including across
 an interactive approve/reject resume, because history accumulates in the checkpointer) and
-writes it as a single JSON file per thread.
+writes it as one JSON file per run. Each run_screened / run_standalone invocation gets a
+fresh thread_id, so distinct runs never overwrite each other; a later approve/reject resume
+of the same run (same thread) extends that run's own file.
 
 The file records, for every node that executed, the node name, the keys it wrote, and a
 compact human-readable summary of the salient state at that step (action, confidence,
@@ -14,16 +16,26 @@ drives control flow.
 """
 import json
 import os
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
 
-def _trajectory_dir() -> Path:
-    """Where trajectory files are written. Shares KB_TRAJECTORY_DIR when set, else sits
-    next to the saved proposals (KB_PROPOSALS_DIR) so related run artifacts stay together."""
+def _trajectory_dir(result=None) -> Path:
+    """Where trajectory files are written, one per run.
+
+    Order of preference:
+      1. KB_TRAJECTORY_DIR when explicitly set.
+      2. the screening run's reports/action_trajectories folder, so a run's trajectory lives
+         durably beside its other per-paper reports (reviews, batch progress, token log).
+      3. otherwise next to the saved proposals (KB_PROPOSALS_DIR) for standalone runs.
+    """
     override = os.environ.get("KB_TRAJECTORY_DIR")
     if override:
         return Path(override)
+    screening_dir = (result or {}).get("screening_dir")
+    if screening_dir:
+        return Path(screening_dir) / "reports" / "action_trajectories"
     return Path(os.environ.get("KB_PROPOSALS_DIR", "data/proposals")) / "trajectories"
 
 
@@ -92,6 +104,17 @@ def _steps_from_history(graph, config) -> list[dict]:
     return steps
 
 
+def _run_name(thread_id: str, screening_key: str | None) -> str:
+    """A filesystem-safe, per-run file stem. The thread_id already makes it unique; a
+    readable screening-key prefix groups a paper's runs together when listing the folder."""
+    thread = re.sub(r"[^A-Za-z0-9_.-]+", "_", thread_id).strip("_") or "run"
+    if screening_key:
+        prefix = re.sub(r"[^A-Za-z0-9_.-]+", "_", str(screening_key)).strip("_")[:60]
+        if prefix and prefix not in thread:
+            return f"{prefix}__{thread}"
+    return thread
+
+
 def record(graph, config, result, thread_id, *, screening_key=None, doi=None) -> str | None:
     """Write the action agent's trajectory for one thread to a JSON file; return its path.
 
@@ -117,10 +140,13 @@ def record(graph, config, result, thread_id, *, screening_key=None, doi=None) ->
         "steps": steps,
     }
 
-    folder = _trajectory_dir()
+    folder = _trajectory_dir(result)
     try:
         folder.mkdir(parents=True, exist_ok=True)
-        path = folder / f"{thread_id}.trajectory.json"
+        # One file per run: thread_id is unique per run_screened/run_standalone invocation, so
+        # distinct runs never collide, while a later approve/reject resume of the SAME run
+        # (same thread) extends its own file. A readable key prefix keeps files grouped by paper.
+        path = folder / f"{_run_name(thread_id, screening_key)}.trajectory.json"
         path.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
     except OSError as exc:
         print("trajectory not written:", exc)

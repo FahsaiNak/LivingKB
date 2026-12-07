@@ -39,6 +39,9 @@
 #   ACCEPT_UNACTIONABLE  1 = accept a paper with no insertable observation (figure data needs
 #                 digitization, or every source row is indeterminate) as a no-op no_action instead of
 #                 failing it; 0 = fail it as before  (default: 1)
+#   MEMORY        1 = force feedback memory ON so each auto-approved proposal records an approve
+#                 decision (keyed by DOI in desk/memory.json) to recall on a later run of the same
+#                 paper; 0 = off  (default: 1). MEMORY_PATH overrides the store location.
 #   BASELINE      baseline KB CSV            (default: KB/opkc-og/combined_cleaned_data_published.csv)
 #   EXTRA_ARGS    any additional flags passed through to run_opkc_digested.py (e.g. --json)
 #
@@ -91,6 +94,15 @@ LENIENT_EXTRACTION=${LENIENT_EXTRACTION:-1}
 ACCEPT_UNACTIONABLE=${ACCEPT_UNACTIONABLE:-1}
 export KB_LENIENT_EXTRACTION="$LENIENT_EXTRACTION"
 export KB_ACCEPT_UNACTIONABLE="$ACCEPT_UNACTIONABLE"
+
+# Feedback memory: force it ON for the digested run so each auto-approved proposal records an
+# approve decision (keyed by DOI in desk/memory.json), standing in for the human. A later run of
+# the same paper then surfaces that decision to the agent. Set MEMORY=0 to turn it off; set
+# MEMORY_PATH to use a different store. Forced here so the digested workflow does not depend on
+# config.json's memory.enabled flag.
+MEMORY=${MEMORY:-1}
+export KB_MEMORY="$MEMORY"
+[[ -n "${MEMORY_PATH:-}" ]] && export KB_MEMORY_PATH="$MEMORY_PATH"
 
 # Resolve SOURCE relative to the repo when it is not already absolute.
 case "$SOURCE" in /*) ;; *) SOURCE="$REPO/$SOURCE" ;; esac
